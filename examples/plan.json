@@ -1,0 +1,32 @@
+{
+  "task": "اعمل مونتاج لأغنية وخلّي النص يظهر وقت الكلام واطلع PNG",
+  "type": "plan_only",
+  "steps": [
+    {
+      "id": "edit.timeline",
+      "why": "وحّد توقيت اللقطات والفعل والكلمات قبل التصدير.",
+      "inputs": "clips[], words[]?",
+      "available": true
+    },
+    {
+      "id": "edit.edl",
+      "why": "حدّد نطاقات القص وترتيبها من غير فتح الوسائط.",
+      "inputs": "assets{id:duration_ms}, cuts[{asset,in_ms,out_ms}]",
+      "available": true
+    },
+    {
+      "id": "render.stroke_png",
+      "why": "حوّل الضربات المبسطة إلى صورة PNG.",
+      "inputs": "width, height, strokes[], background?",
+      "available": true
+    },
+    {
+      "id": "render.png_integrity",
+      "why": "افحص سلامة الإخراج تقنيًا.",
+      "inputs": "png_base64",
+      "available": true
+    }
+  ],
+  "unavailable": [],
+  "limits": "اختيار مبدئي من الأدوات المحلية؛ لا توليد فيديو ولا تنفيذ تلقائي لخدمات خارجية."
+}

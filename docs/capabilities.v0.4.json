@@ -1,0 +1,282 @@
+[
+  {
+    "id": "think.retrieve_rules",
+    "purpose": "استرجاع القواعد من نصوص مدخلة مع المصدر",
+    "inputs": "query, rules[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.shot_plan",
+    "purpose": "تقسيم اللقطة والعدسة والحركة",
+    "inputs": "brief, seconds?, ratio?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "prompt.stages",
+    "purpose": "برومبت مرجعي وفيديو وكاميرا مستقل",
+    "inputs": "brief, identity[]?, seconds?, ratio?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.timeline",
+    "purpose": "خط مونتاج وفجوات ونقاط القطع",
+    "inputs": "clips[], words[]?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.srt",
+    "purpose": "كتابة SRT من كلمات موقّتة مسبقًا",
+    "inputs": "words[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.svg",
+    "purpose": "رسم متجهي متعدد الطبقات",
+    "inputs": "width, height, layers[], background?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.interpolate",
+    "purpose": "عينات حركة بين مفاتيح ثنائية الأبعاد",
+    "inputs": "keyframes[], sample_times[], easing?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.trial_balance",
+    "purpose": "جمع ميزان وفروق حسابية",
+    "inputs": "rows[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.reconcile",
+    "purpose": "مطابقة مرجع ومبلغ دون قرارات مراجعة",
+    "inputs": "left[], right[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.production_brief",
+    "purpose": "خلطة إخراج وبرومبتات وكلمات موقّتة من ملف إدخال واحد",
+    "inputs": "brief, identity[]?, rules[]?, words[]?, duration_ms?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.provenance",
+    "purpose": "سلسلة بصمات توثيقية للبيانات الوصفية المقدمة دون قراءة ملفات",
+    "inputs": "documents[{id,content_sha256,kind?,recorded_date?}], previous_sha256?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.sample",
+    "purpose": "اختيار عينة قابلة لإعادة الإنتاج من معرفات فريدة دون تكرار",
+    "inputs": "population[str], seed, size",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.journal_flags",
+    "purpose": "فحص توازن القيود ومؤشرات تكرار السطور حسابيًا",
+    "inputs": "lines[{entry_id,account,debit,credit}]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.pressure_png",
+    "purpose": "فرش ضغط وحبر وطباشير وغسلة شفافة على ورق محبّب",
+    "inputs": "width, height, strokes[], progress?, seed?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "rig.two_bone",
+    "purpose": "حل ذراع أو رجل بمفصلين وهدف قابل للوصول",
+    "inputs": "root, target, length_a, length_b, bend?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.bezier",
+    "purpose": "تحويل منحنى رباعي النقاط إلى مسار رسم",
+    "inputs": "points[4], samples?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "fx.rain_paths",
+    "purpose": "مسارات قطرات مطر حتمية مع رياح وإطارات",
+    "inputs": "seed?, count?, frames?, fps?, wind?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.export_ora",
+    "purpose": "تجميع طبقات PNG معلومة وترتيبها في ملف ORA قابل للتحرير",
+    "inputs": "width, height, merged_png_base64, layers[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.stroke_reveal",
+    "purpose": "توقيت رأس الضربة بسرعة ثابتة على طول المسار",
+    "inputs": "points[], frames",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "look.palette",
+    "purpose": "استخراج لوحة ألوان بتجميع عينات RGB",
+    "inputs": "pixels[][][], max_colors?, bin_width?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "look.color_transfer",
+    "purpose": "مطابقة تقريبية لمتوسط وتباين الألوان من عينات مرجعية",
+    "inputs": "source[][][], reference[][][], strength?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "look.mask_align",
+    "purpose": "قياس تداخل قناعين بعد إزاحة محدودة",
+    "inputs": "reference[], candidate[], max_shift?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "look.rank_masks",
+    "purpose": "ترتيب أقنعة مرشحة حسب التطابق مع المرجع",
+    "inputs": "reference[], candidates[{id,mask}], max_shift?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.edl",
+    "purpose": "ترتيب قصّات المونتاج دون قراءة الوسائط",
+    "inputs": "assets{id:duration_ms}, cuts[{asset,in_ms,out_ms}]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.rebase_words",
+    "purpose": "إعادة توقيت الكلمات المعتمدة بعد قصّ لقطة",
+    "inputs": "cut{in_ms,out_ms,timeline_in_ms}, words[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.frame_clock",
+    "purpose": "تحويل أجزاء الثانية إلى رقم إطار بمعدل كسري دقيق",
+    "inputs": "fps:string, times_ms[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.word_shots",
+    "purpose": "بناء لقطات حسب توقيت الكلمات المقدم بلا تغيير النص",
+    "inputs": "words[], duration_ms, max_shot_ms?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "think.compare_options",
+    "purpose": "مقارنة خيارات بمعايير موزونة وأدلة صريحة",
+    "inputs": "criteria[], options[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "think.skill_mix",
+    "purpose": "اختيار خلطة من بطاقات مهارات مع فصل المفقود",
+    "inputs": "brief, roles[], cards[], available[]?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audio.mix_wav",
+    "purpose": "مزج PCM محليّ فعلي مع خفض موسيقى الخلفية",
+    "inputs": "voice_wav_base64, bed_wav_base64, bed_gain?, duck_gain?, threshold?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audio.waveform",
+    "purpose": "قراءة ذروة ومستوى صوت WAV محلي",
+    "inputs": "wav_base64, block_ms?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.camera_motion",
+    "purpose": "حساب حركة كاميرا مقيسة بإطارات",
+    "inputs": "start, end, frames",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.rollforward",
+    "purpose": "ترحيل الأرصدة بفصل الشركة والعملة والحساب",
+    "inputs": "rows[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "reader.seek",
+    "purpose": "تحديد النص النشط من التوقيت المُدخل",
+    "inputs": "cues[], at_ms",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "reader.search",
+    "purpose": "بحث عربي مطبّع يرجع حدود المقاطع الموقّتة",
+    "inputs": "cues[], query, limit?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "reader.annotations",
+    "purpose": "إدارة العلامات والتظليل داخل JSON من غير حفظ",
+    "inputs": "annotations[]?, operation?, item?, id?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audio.ambience_plan",
+    "purpose": "حساب مقاطع خفض صوت الخلفية أثناء الكلام",
+    "inputs": "speech[], duration_ms, lead_ms?, tail_ms?, duck_db?, base_db?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.stroke_png",
+    "purpose": "رسم خطوط دائرية الأطراف إلى PNG محلي",
+    "inputs": "width, height, strokes[], background?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.png_integrity",
+    "purpose": "فحص بنية وصحة PNG محدود الحجم",
+    "inputs": "png_base64",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.frame_shards",
+    "purpose": "تقسيم الإطارات إلى نطاقات متوازنة",
+    "inputs": "frame_count, workers, first_frame?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  }
+]

@@ -1,0 +1,88 @@
+<!doctype html><html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر المراجع | الوردة البيضاء</title>
+<style>
+:root{color-scheme:dark;--bg:#151720;--card:#222632;--border:#44495a;--text:#f8f5ff;--sub:#d4cbe2;--accent:#dfceff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui}
+main{max-width:940px;padding:20px;margin:auto}h1{font-size:clamp(1.7rem,5vw,2.8rem);margin:.2em 0}
+a{color:#ddd0ff}nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+section,header{border-radius:14px;margin:16px 0;padding:18px;background:var(--card);border:1px solid var(--border)}
+header p{max-width:63ch}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+label,input,select,textarea,button,pre{font:inherit}input,select,textarea,pre{display:block;width:100%;padding:11px;border:1px solid #6b6e80;
+color:var(--text);background:#171b25;border-radius:8px;margin:5px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button{border:0;background:var(--accent);color:#201530;font-weight:650;padding:8px 12px;border-radius:9px;margin:4px 0}
+button:disabled{background:#3a3b4c;color:#d6cfdf}article{padding:12px;border:1px solid var(--border);border-radius:10px}
+article h3{font-size:1rem;line-height:1.45;margin:4px 0 8px}ul{padding-inline-start:20px}small{font-size:.9rem;color:var(--sub)}
+[hidden]{display:none!important}
+</style>
+<main>
+<nav aria-label="الوردة البيضاء"><a href="intake.html">تجهيز مشروع</a><a href="capabilities.html">فهرس القدرات</a></nav>
+<header><h1>مختبر مراجع الفيديو</h1><p>دروس من قناة Zane Hoyer وأفكار مطبقة بصياغة أصلية في الوردة البيضاء. افصل بين مرجع تتعلم منه، وبرنامج تشغله على الكمبيوتر.</p><small id="coverage"></small></header>
+<section aria-labelledby="workflow-label"><h2 id="workflow-label">جهّز مشروعك</h2>
+<form id="make"><label for="workflow">مسار الشغل</label><select id="workflow"></select>
+<div id="summary"></div><label for="brief">اكتب فكرة المشهد</label>
+<textarea id="brief" rows="3" maxlength="1500" required placeholder="شخصية تفتح شباك قديم والشارع فيه مطر"></textarea>
+<label for="mode">وضع التشغيل</label><select id="mode"><option value="pro">احترافي: تجهيز طلب للكمبيوتر</option><option value="mobile">خفيف: تخطيط من الموبايل</option></select>
+<label><input id="accept" type="checkbox" style="display:inline;width:auto"> اعتمد القواعد المكتوبة هنا كمراجع لهذا الطلب</label><br>
+<button type="submit">ولّد ملف المشروع</button>
+<button type="button" id="copy" disabled>انسخ JSON</button>
+<button type="button" id="save" disabled>نزّل JSON</button>
+</form><p id="status" role="status"></p><pre id="out" dir="ltr" hidden></pre>
+<small>لا تُرسَل بياناتك إلى أي موقع. الملف يجهّز الطلب؛ لا يفتح Blender أو DaVinci Resolve وحده.</small>
+</section>
+<section aria-labelledby="library-label"><h2 id="library-label">مكتبة الفيديوهات</h2>
+<label for="query">ابحث باسم الدرس أو المجال</label><input id="query" type="search">
+<p id="count" role="status"></p><div id="library" class="grid"></div></section>
+<section><h2>روابط الكود وحالة الترخيص</h2><ul id="repositories"></ul>
+<small>الملفات الخارجية لا تتنفذ ولا تتنزل تلقائيًا. الاطلاع على ملف لا يعني وجود إذن لإعادة نشره.</small>
+</section>
+</main>
+<script type="application/json" id="data">__CREATOR_LAB_DATA__</script>
+<script>
+"use strict";
+const library=JSON.parse(document.getElementById("data").textContent), byId=id=>document.getElementById(id);
+function add(parent,name,txt){const el=document.createElement(name);if(txt!==undefined)el.textContent=txt;parent.append(el);return el}
+function link(parent,label,url){if(typeof url!=="string"||!url.startsWith("https://"))return;const a=add(parent,"a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer"}
+let current="";
+function makeProject(form,preset){
+ if(!form.brief.trim())throw Error("اكتب فكرة المشروع أولًا");
+ return {brief:form.brief.trim(),mode:form.mode,deliveries:preset.deliveries,
+         approved_rules:form.accept?preset.rules:[]};
+}
+byId("coverage").textContent=library.coverage;
+for(const preset of library.workflows){const o=add(byId("workflow"),"option",preset.title);o.value=preset.id}
+function pick(){return library.workflows.find(o=>o.id===byId("workflow").value)}
+function explain(){const node=byId("summary");node.replaceChildren();const p=pick();
+ add(node,"p",p.description);
+ const steps=add(node,"ul");for(const x of p.rules)add(steps,"li",x.text);
+ link(node,"شاهد المرجع",p.rules[0].source.split(" | ")[1]);
+}
+function render(){
+ const q=byId("query").value.trim().toLocaleLowerCase();
+ byId("library").replaceChildren();let n=0;
+ for(const card of library.videos){
+  if(![card.title,card.topic,card.review].join(" ").toLocaleLowerCase().includes(q))continue;
+  n++;
+  const el=add(byId("library"),"article");
+  add(el,"small",card.topic+" · "+card.review);add(el,"h3",card.title);
+  link(el,"افتح الفيديو",card.url);
+  for(const ref of card.resources){const p=add(el,"p");link(p,ref.label,ref.url)}
+ }
+ byId("count").textContent=n+" فيديو";
+}
+for(const repo of library.code_references){const li=add(byId("repositories"),"li");
+ link(li,repo.title,repo.url);add(li,"div",repo.note)}
+byId("workflow").addEventListener("change",explain);
+byId("query").addEventListener("input",render);
+byId("make").addEventListener("submit",e=>{
+ e.preventDefault();
+ try{
+  current=JSON.stringify(makeProject({brief:byId("brief").value,mode:byId("mode").value,accept:byId("accept").checked},pick()),null,2);
+  byId("out").textContent=current;byId("out").hidden=false;byId("copy").disabled=byId("save").disabled=false;
+  byId("status").textContent="الطلب جاهز للنسخ أو التنزيل.";
+ }catch(err){byId("status").textContent=err.message;byId("out").hidden=true}
+});
+byId("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(current);byId("status").textContent="تم النسخ"}catch{byId("status").textContent="حدّد JSON وانسخه يدويًا."}});
+byId("save").addEventListener("click",()=>{const a=document.createElement("a");const u=URL.createObjectURL(new Blob([current],{type:"application/json"}));a.href=u;a.download="white-rose-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+render();explain();
+</script></html>

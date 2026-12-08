@@ -1,0 +1,94 @@
+"""Render an explicit drawing scene locally to a silent video; not an MCP tool."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from .drawing import ink_schema, paint, paper, rain
+from .production import integer
+from .rig_motion import rig
+from .local_edit import run_tool, receipt
+
+def overlay_rain(pixels, w,h,drops):
+    for x,y,tx,ty in drops:
+        x,y,tx,ty=x*w,y*h,tx*w,ty*h
+        n=min(160,max(1,round(math.hypot(x-tx,y-ty))))
+        for i in range(n):
+            t=i/n
+            ix,iy=round(tx+(x-tx)*t),round(ty+(y-ty)*t)
+            if 0<=ix<w and 0<=iy<h:
+                o=(iy*w+ix)*3
+                a=round(20+35*t)
+                for j,k in enumerate((150,208,238)):
+                    pixels[o+j]=(pixels[o+j]*(255-a)+k*a)//255
+
+def render(src,dest):
+    ff=shutil.which("ffmpeg");fp=shutil.which("ffprobe")
+    if not ff or not fp: raise ValueError("ffmpeg and ffprobe must be installed")
+    with src.open("rb") as f: raw=f.read(500_001)
+    if len(raw)>500_000: raise ValueError("oversized scene")
+    data=json.loads(raw)
+    if not isinstance(data,dict): raise ValueError("scene must be an object")
+    fps=integer(data.get("fps",20),12,30)
+    frames=integer(data.get("frames",40),2,120)
+    timing={}
+    sc=ink_schema(data,report=timing)
+    w,h=sc[:2]
+    if w%2 or h%2 or frames*w*h>24_000_000:
+        raise ValueError("even dimensions required; output must fit pixel budget")
+    strokes=sc[-1]
+    estimated=0
+    for _,_,r,_,points,_,_ in strokes:
+        steps=sum(math.ceil(math.dist(a[:2],b[:2])/max(.7,r*.28))+2 
+                  for a,b in zip(points,points[1:])) or 2
+        estimated+=steps*(2*math.ceil(r)+3)**2
+    if estimated*frames>130_000_000:
+        raise ValueError("animation stroke work budget exceeded")
+    poses=rig({**data["rig"], "frames":frames})["frames"] if "rig" in data else None
+    drops=rain({**data["rain"],"frames":frames,"fps":fps})["frames"] if "rain" in data else None
+    if drops is not None and len(drops)!=frames: raise ValueError("particle length must match scene")
+    dest=dest.absolute()
+    if dest.suffix.lower()!=".mp4" or dest.exists() or dest.is_symlink():
+        raise ValueError("output must be a new mp4")
+    with tempfile.TemporaryDirectory(dir=dest.parent,prefix=".white-rose-draw-") as folder:
+        folder=Path(folder)
+        stage=folder/"rgb.dat"; video=folder/"drawing.mp4";bg=paper(sc)
+        with stage.open("wb") as f:
+            for i in range(frames):
+                draw_sc=sc
+                if poses is not None:
+                    if estimated*frames>65_000_000: raise ValueError("reduce the scene before including a rig")
+                    fr=poses[i]; x,y=fr["root"]
+                    body=[{"points":[[x,y],[x,y-35]],"radius":4,"color":"#e3bf8e"},
+                          {"points":[[x,y-46]],"radius":8,"color":"#f3dcb6"}]
+                    for name,L in fr["limbs"].items():
+                        color="#75b9be" if name.lower().startswith("left") else "#dc807f"
+                        body.append({"points":[L["anchor"],L["joint"],L["tip"]],"radius":3.5,"color":color})
+                    extra=ink_schema({"width":w,"height":h,"strokes":body})[-1]
+                    draw_sc=(*sc[:-1],sc[-1]+extra)
+                pixels=paint(draw_sc,i/(frames-1),bg)
+                if drops is not None:
+                    pixels=bytearray(pixels)
+                    overlay_rain(pixels,w,h,drops[i])
+                f.write(pixels)
+        run_tool(ff,["-nostdin","-hide_banner","-loglevel","error","-f","rawvideo",
+                     "-pixel_format","rgb24","-video_size",f"{w}x{h}","-framerate",str(fps),
+                     "-i",str(stage),"-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p",
+                     "-crf","18","-movflags","+faststart",str(video)],timeout=40)
+        probe=receipt(fp,video);stream=probe["streams"][0]
+        if (len(probe["streams"]),stream.get("width"),stream.get("height"),int(stream.get("nb_frames",0)))!=(1,w,h,frames):
+            raise ValueError("export check failed")
+        os.link(video,dest)
+    return {"file":dest.name,"frames":frames,"fps":fps,"width":w,"height":h,"audio":False,
+            **({"stroke_schedule":timing} if timing else {})}
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("scene",type=Path);cli.add_argument("video",type=Path);a=cli.parse_args()
+    try: print(json.dumps(render(a.scene,a.video),ensure_ascii=False,indent=2))
+    except (OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as e:
+        cli.exit(2,f"white-rose local draw: {e}\n")
+if __name__=="__main__":main()

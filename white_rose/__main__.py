@@ -1,0 +1,31 @@
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from . import core
+
+
+def main():
+    p=argparse.ArgumentParser(prog="white_rose")
+    sub=p.add_subparsers(dest="mode",required=True)
+    sub.add_parser("capabilities")
+    sub.add_parser("doctor")
+    plan=sub.add_parser("plan");plan.add_argument("task");plan.add_argument("--available",nargs="*")
+    run=sub.add_parser("run");run.add_argument("capability");run.add_argument("input",type=Path)
+    a=p.parse_args()
+    try:
+        if a.mode=="capabilities": result=core.capabilities()
+        elif a.mode=="doctor":
+            result={"python":sys.version.split()[0],"registered":len(core.HANDLERS),
+                    "runtime_requires_external_repo":False,"depth":"installation_smoke_only"}
+        elif a.mode=="plan": result=core.plan(a.task,a.available)
+        else:
+            with a.input.open("rb") as f: raw=f.read(2_000_001)
+            if len(raw)>2_000_000: raise ValueError("input file exceeds 2 MB")
+            result=core.execute(a.capability,json.loads(raw))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        p.exit(2,f"white_rose: {e}\n")
+
+if __name__=="__main__": main()

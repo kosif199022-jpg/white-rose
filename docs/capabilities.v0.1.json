@@ -1,0 +1,65 @@
+[
+  {
+    "id": "think.retrieve_rules",
+    "purpose": "استرجاع القواعد من نصوص مدخلة مع المصدر",
+    "inputs": "query, rules[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.shot_plan",
+    "purpose": "تقسيم اللقطة والعدسة والحركة",
+    "inputs": "brief, seconds?, ratio?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "prompt.stages",
+    "purpose": "برومبت مرجعي وفيديو وكاميرا مستقل",
+    "inputs": "brief, identity[]?, seconds?, ratio?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.timeline",
+    "purpose": "خط مونتاج وفجوات ونقاط القطع",
+    "inputs": "clips[], words[]?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.srt",
+    "purpose": "كتابة SRT من كلمات موقّتة مسبقًا",
+    "inputs": "words[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.svg",
+    "purpose": "رسم متجهي متعدد الطبقات",
+    "inputs": "width, height, layers[], background?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.interpolate",
+    "purpose": "عينات حركة بين مفاتيح ثنائية الأبعاد",
+    "inputs": "keyframes[], sample_times[], easing?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.trial_balance",
+    "purpose": "جمع ميزان وفروق حسابية",
+    "inputs": "rows[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.reconcile",
+    "purpose": "مطابقة مرجع ومبلغ دون قرارات مراجعة",
+    "inputs": "left[], right[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  }
+]

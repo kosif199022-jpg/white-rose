@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوردة البيضاء | تجهيز مشروع</title>
+<style>
+body{background:#171821;color:#fff;font:16px/1.6 system-ui;margin:0}
+main{max-width:42rem;margin:auto;padding:18px}textarea,select,button,pre{font:inherit}
+textarea,select{width:100%;box-sizing:border-box;background:#252738;color:white;border:1px solid #676981;border-radius:8px;padding:10px;margin:6px 0 14px}
+button{background:#e0d2ff;color:#171821;border:0;padding:9px 14px;border-radius:8px;margin:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+small{display:block;margin-top:8px;color:#d3cee1}
+</style>
+<main>
+<nav><a href="creator-lab.html" style="color:#e1d2ff">مختبر مراجع الفيديو</a></nav>
+<h1>الوردة البيضاء</h1>
+<p>جهّز طلب واحد للموبايل أو للإخراج الاحترافي. الصفحة لا ترفع الملفات أو ترسل الطلب لجهاز.</p>
+<form id="form">
+<label for="brief">اكتب المشهد أو النتيجة المطلوبة</label>
+<textarea id="brief" rows="5" maxlength="2000" required placeholder="مثال: الوردة تقع من الشرفة وهو يلقطها تحت المطر"></textarea>
+<label for="mode">وضع التشغيل</label>
+<select id="mode"><option value="mobile">خفيف: صياغة وتجهيز الطلب</option><option value="pro">احترافي: تجهيز فحص الكمبيوتر</option></select>
+<button type="submit">جهّز طلب المشروع</button>
+<button type="button" id="copy" disabled>انسخ الطلب</button>
+<small id="status" role="status"></small>
+</form>
+<pre id="out" dir="ltr"></pre>
+</main>
+<script>
+"use strict";
+const form=document.querySelector('#form'), out=document.querySelector('#out'), statusBox=document.querySelector('#status'), copy=document.querySelector('#copy');
+form.addEventListener('submit', e=>{
+ e.preventDefault();const brief=document.querySelector('#brief').value.trim();
+ if(!brief){statusBox.textContent='اكتب الطلب أولًا.';return}
+ const mode=document.querySelector('#mode').value;
+ out.textContent=JSON.stringify({brief,mode},null,2);
+ copy.disabled=false;
+ statusBox.textContent='الطلب جاهز للنسخ. التنفيذ والربط بجهاز منفصل غير متاحين من الصفحة.';
+});
+copy.addEventListener('click',async()=>{
+ try { await navigator.clipboard.writeText(out.textContent);statusBox.textContent='تم النسخ.'; }
+ catch {statusBox.textContent='لو النسخ التلقائي غير متاح، حدّد النص وانسخه.';}
+});
+</script>
+</html>

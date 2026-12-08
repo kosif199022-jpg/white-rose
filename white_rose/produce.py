@@ -1,0 +1,151 @@
+"""Run an authored White Rose timeline through local render, sound and editing."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+import wave
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve
+from .production import integer
+
+def _score(path, frames, fps, accents):
+    """Original quiet test score, accented at the exact intended cut samples."""
+    sr=24000
+    count=round(frames*sr/fps)
+    marks=[round(f*sr/fps) for f in accents]
+    with wave.open(str(path),"wb") as w:
+        w.setparams((1,2,sr,0,"NONE","not compressed"))
+        b=bytearray(count*2)
+        j=-1
+        for i in range(count):
+            if j+1<len(marks) and i>=marks[j+1]:j+=1
+            seconds=i/sr
+            bed=(math.sin(seconds*2*math.pi*146.83)+.46*math.sin(seconds*2*math.pi*220))*.025
+            bed*=min(1,i/(sr*.25),(count-i)/(sr*.3))
+            note=0
+            if j>=0 and i-marks[j]<sr*.33:
+                t=(i-marks[j])/sr
+                f=(440,554.365,659.255)[j%3]
+                note=.23*min(1,t/.006)*math.exp(-13*t)*(math.sin(2*math.pi*f*t)+.3*math.sin(4*math.pi*f*t))
+            struct.pack_into("<h",b,i*2,round((bed+note)*32767))
+        w.writeframes(b)
+    return {"type":"original_synthetic_score","sample_rate":sr,"accent_samples":marks}
+
+def read_obj(path, cap):
+    with Path(path).open("rb") as f: raw=f.read(cap+1)
+    if len(raw)>cap: raise ValueError("oversized JSON")
+    obj=json.loads(raw)
+    if not isinstance(obj,dict):raise ValueError("expected JSON object")
+    return obj
+
+def produce(project, output):
+    project=Path(project).resolve(strict=True)
+    d=read_obj(project,500000)
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file"} or d.get("mode")!="pro":
+        raise ValueError("production needs a pro project with explicit timeline")
+    fps=integer(d.get("fps",24),12,30)
+    width=integer(d.get("width",216),64,1080)
+    height=integer(d.get("height",384),64,1920)
+    if width%2 or height%2:raise ValueError("use even dimensions")
+    shots=d["shots"]
+    if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
+    for s in shots:
+        if not isinstance(s,dict) or set(s)!={"kind","source","frames"} or s["kind"] not in ("draw","cinema","pixel","clip"):
+            raise ValueError("each shot needs kind, source and frames")
+        integer(s["frames"],12,96)
+    total=sum(s["frames"] for s in shots)
+    if total>fps*20:raise ValueError("maximum production length: 20s")
+    sound=d.get("sound","synthetic")
+    if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
+    src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
+    if "srt_file" in d and "words" in d:raise ValueError("use srt_file or words, not both")
+    captions=caption_import.load_srt(local_edit.input_file(d["srt_file"],project.parent,{".srt"}))["cues"] if "srt_file" in d else d.get("words")
+    uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
+    prepared=[local_edit.input_file(s["source"],project.parent,{".json"} if s["kind"]!="clip" else {".mp4",".mov",".m4v"}) for s in shots]
+    output=Path(output).absolute()
+    if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():raise ValueError("choose new MP4 output")
+    side=output.with_suffix(".srt")
+    evidence=output.with_suffix(".receipt.json")
+    if any(x.exists() or x.is_symlink() for x in (side,evidence)):raise ValueError("companion file already exists")
+    ff=shutil.which("ffmpeg")
+    if not ff:raise ValueError("FFmpeg required")
+    with tempfile.TemporaryDirectory(prefix=".white-rose-produce-",dir=output.parent) as folder:
+        work=Path(folder)
+        clips=[]; receipts=[]; at=0
+        for i,(s,source) in enumerate(zip(shots,prepared)):
+            kind=s["kind"];frames=s["frames"]
+            item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+frames}
+            name=f"shot{i:02}.mp4"
+            if kind=="draw":
+                scene=read_obj(source,300000)
+                scene.update(fps=fps,frames=frames)
+                if "rig" in scene:
+                    rig=rig_motion.rig({**scene["rig"],"frames":frames})
+                    qa=rig_motion.diagnose({"frames":rig["frames"]})
+                    if not qa.get("pass"):raise ValueError("rig failed foot-contact check")
+                    item["rig_contact_check"]=qa
+                src=work/f"draw{i:02}.json";src.write_text(json.dumps(scene),encoding="utf8")
+                drawing_result=local_draw.render(src,work/name)
+                if "stroke_schedule" in drawing_result:
+                    item["stroke_schedule"]=drawing_result["stroke_schedule"]
+            elif kind=="pixel":
+                scene=read_obj(source,200000)
+                if scene.get("frames")!=frames:
+                    raise ValueError("pixel source and production shot must have the same frame count")
+                item["pixel"]=japan_pixel.render({**scene,"fps":fps},work/name)
+            elif kind=="cinema":
+                scene=read_obj(source,50000)
+                c={**scene["cinema"],"fps":fps,"frames":frames}
+                item["camera"]=cinema.proof(c,work/name)
+            else:
+                name=f"shot{i:02}"+Path(source).suffix.lower()
+                shutil.copyfile(source,work/name)
+            clips.append({"file":name,"frames":frames})
+            receipts.append(item);at+=frames
+        edit={"width":width,"height":height,"fps":fps,"clips":clips}
+        if captions is not None:edit["words"]=captions
+        if sound=="synthetic":
+            audio=_score(work/"score.wav",total,fps,[s["start_frame"] for s in receipts])
+            edit["music"]="score.wav"
+        elif src_audio and not uses_aac:
+            shutil.copyfile(src_audio,work/"supplied.wav")
+            edit["music"]="supplied.wav"
+            audio={"type":"supplied_wav_encoded_to_aac"}
+        else:audio={"type":"none"}
+        job=work/"edit.json";job.write_text(json.dumps(edit),encoding="utf8")
+        test=work/"final.mp4"
+        result=local_edit.edit(job,test)
+        srt_path=test.with_suffix(".srt")
+        if uses_aac:
+            aac_out=work/"original-audio.mp4"
+            audio=aac_preserve.copy_into(test,src_audio,aac_out)
+            test=aac_out
+            result.update(audio="aac_packet_copy",source_audio_preserved=True,sha256=hashlib.sha256(test.read_bytes()).hexdigest())
+        local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
+        result.update(file=output.name,subtitles=side.name if captions is not None else None,shots=receipts,sound=audio,decode_verified=True)
+        if captions is not None:
+            result["subtitle_sha256"]=hashlib.sha256(srt_path.read_bytes()).hexdigest()
+        r=work/"receipt.json";r.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+        outputs=[(test,output),(r,evidence)]
+        if captions is not None: outputs.append((srt_path,side))
+        published=[]
+        try:
+            for a,b in outputs:os.link(a,b);published.append(b)
+        except OSError:
+            for p in published:p.unlink()
+            raise
+    return result
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("project",type=Path);p.add_argument("output",type=Path)
+    a=p.parse_args()
+    try:print(json.dumps(produce(a.project,a.output),ensure_ascii=False,indent=2))
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError,StopIteration) as e:
+        p.exit(2,f"White Rose production: {e}\n")
+if __name__=="__main__":main()
