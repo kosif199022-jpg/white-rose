@@ -1,7 +1,7 @@
 """Deterministic bounded planner over reviewed local handlers only."""
-from . import advisor, audit, audit_controls, drawing, knowledge, layers, look, media, montage, production, reader, rig_motion, render_tools, visual
+from . import advisor, arabic_copy, audit, audit_controls, drawing, knowledge, layers, look, media, montage, production, reader, rig_motion, render_tools, visual
 
-_EXTENSIONS=(advisor,audit_controls,drawing,layers,look,montage,production,reader,render_tools,rig_motion)
+_EXTENSIONS=(advisor,arabic_copy,audit_controls,drawing,layers,look,montage,production,reader,render_tools,rig_motion)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -116,6 +116,9 @@ def plan(task, available=None):
         if anyof("قناع أقنعة mask ماسك"):add("look.rank_masks","قارن قوالب ثنائية صريحة، من غير التعرّف التلقائي على الخط.")
         if anyof("كلمات ترجمة اغنية نص عربي صوت srt subtitles"):
             add("edit.srt","افصل الكتابة الموقّتة عن التوليد البصري.")
+            add("text.arabic_copy","افحص النص العربي قبل عرضه على الشاشة.")
+            if anyof("تشكيل شكل حروف ربط"):
+                add("text.arabic_shaping","طابق تشكيل الحروف وربطها وكسر السطور قبل التسليم.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,
