@@ -1,0 +1,89 @@
+{
+  "sample": "synthetic original dua-style lines written for this demo only; not copied from any book or lyric",
+  "source": {
+    "repo": "kosif199022-jpg/living-pen",
+    "commit": "c6f7f6d",
+    "files": [
+      "engine/film_typography.py",
+      "engine/arabic_shape.py"
+    ],
+    "note": "re-implemented in White Rose style; no Pen code copied verbatim"
+  },
+  "clean_lines": [
+    {
+      "text": "اللهم ارزقنا سكينة القلب ونور الطريق",
+      "duration_s": 4.0
+    },
+    {
+      "text": "يا رب اجعل هذا الصباح خيرا وبركة",
+      "duration_s": 3.5
+    },
+    {
+      "text": "اللهم احفظ أهلنا وأحبابنا من كل سوء",
+      "duration_s": 4.0
+    }
+  ],
+  "clean_copy_report": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "by_rule": {},
+    "text": "فحص النص العربي: 0 خطأ، 0 تحذير — يسلَّم"
+  },
+  "lines_with_errors": [
+    "سلاـم عليكم",
+    "العدد 3 والعدد ٣",
+    ""
+  ],
+  "errors_copy_report": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "line": 0,
+        "code": "tatweel-in-source",
+        "severity": "error",
+        "message": "تطويل في 'سلاـم' في السطر 0",
+        "hint": "احذف التطويل من المصدر؛ الضبط يضيفه عند العرض"
+      },
+      {
+        "line": 1,
+        "code": "mixed-digits",
+        "severity": "warning",
+        "message": "أرقام غربية وعربية-مشرقية في السطر 1",
+        "hint": "اختر نمط أرقام واحدًا للسطر"
+      },
+      {
+        "line": 2,
+        "code": "empty-line",
+        "severity": "error",
+        "message": "السطر 2 فارغ",
+        "hint": "احذف السطر الفارغ أو املأه"
+      }
+    ],
+    "by_rule": {
+      "tatweel-in-source": 1,
+      "mixed-digits": 1,
+      "empty-line": 1
+    },
+    "text": "فحص النص العربي: 2 خطأ، 1 تحذير — ممنوع التسليم\nالسطر 0 [tatweel-in-source] تطويل في 'سلاـم' في السطر 0\nالسطر 1 [mixed-digits] أرقام غربية وعربية-مشرقية في السطر 1\nالسطر 2 [empty-line] السطر 2 فارغ"
+  },
+  "shaping_report": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "probes": 15,
+    "passed": 15,
+    "findings": [],
+    "by_code": {},
+    "reference": {
+      "harfara_line_breaks": "19346/19346",
+      "harfara_word_breaks": "1944/1944",
+      "harfara_sentence_breaks": "512/512",
+      "source": "harfara/harfara (MIT)، مقارَن بـ HarfBuzz"
+    },
+    "text": "مطابقة التشكيل العربي: 15/15 مسبارًا ناجحًا، 0 خطأ — يسلَّم"
+  }
+}
