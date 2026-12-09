@@ -302,3 +302,5 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 يمكن مزج ملفَي WAV تدريجيًا حول قطع الصورة، من غير تعديل توقيت الفيديو. [إعداد الانتقال الصوتي](docs/MIGRATION-AUDIO-CROSSFADE.md).
 
 في الفيديو الرأسي، يمكن إبراز الكلمة العربية النشطة حسب الزمن المعتمد وترك السطر ثابتًا. [دليل التقسيم والتوقيت](docs/MIGRATION-ARABIC-WORD-HIGHLIGHT.md).
+
+مسار `vector` يرندر رسمة SVG هندسية محلية باستخدام Inkscape، ويحطّها مباشرة في المونتاج. [الدليل والمتطلبات](docs/MIGRATION-NATIVE-INKSCAPE.md).
