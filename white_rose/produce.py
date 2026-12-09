@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -55,7 +55,7 @@ def produce(project, output):
     shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip"):
+        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
         if "grade" in s: production_look.read_grade(s["grade"])
@@ -83,7 +83,9 @@ def produce(project, output):
         captions=d.get("words")
     burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
     uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
-    prepared=[local_edit.input_file(s["source"],project.parent,{".json"} if s["kind"]!="clip" else {".mp4",".mov",".m4v"}) for s in shots]
+    source_types = {"clip": {".mp4", ".mov", ".m4v"}, "reveal": {".png"}}
+    prepared = [local_edit.input_file(s["source"], project.parent,
+                                      source_types.get(s["kind"], {".json"})) for s in shots]
     output=Path(output).absolute()
     if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():raise ValueError("choose new MP4 output")
     side=output.with_suffix(".srt")
@@ -118,6 +120,8 @@ def produce(project, output):
                 if scene.get("frames")!=frames:
                     raise ValueError("pixel source and production shot must have the same frame count")
                 item["pixel"]=japan_pixel.render({**scene,"fps":fps},work/name)
+            elif kind=="reveal":
+                item["reveal"] = reference_reveal.render(source, work/name, fps=fps, frames=frames, ff=ff)
             elif kind=="cinema":
                 scene=read_obj(source,50000)
                 c={**scene["cinema"],"fps":fps,"frames":frames}
