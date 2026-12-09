@@ -119,6 +119,9 @@ def produce(project, output):
         captions=caption_import.load_srt(local_edit.input_file(d["srt_file"],project.parent,{".srt"}))["cues"]
     else:
         captions=d.get("words")
+    if (isinstance(d.get("burn_captions"),dict) and "word_highlight" in d["burn_captions"]
+            and "lyric_reference" not in d):
+        raise ValueError("word_highlight requires lyric_reference")
     approved_lyrics=None
     if "lyric_reference" in d:
         if (not isinstance(d.get("burn_captions"),dict)
