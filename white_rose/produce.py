@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -111,6 +111,19 @@ def produce(project, output):
     if any(x.exists() or x.is_symlink() for x in (side,evidence)):raise ValueError("companion file already exists")
     ff=shutil.which("ffmpeg")
     if not ff:raise ValueError("FFmpeg required")
+    snap_result = None
+    if "beat_cut_snap" in d:
+        if (not src_audio or storyboard is not None or len(shots) < 2 or dips
+                or captions is not None or any(s["kind"] != "clip" or s.get("reading_hold_frames") for s in shots)):
+            raise ValueError("beat cut snap needs supplied audio and explicit clip shots without captions, holds or dips")
+        fp=shutil.which("ffprobe")
+        if not fp:raise ValueError("ffprobe required for beat cut snap")
+        snap_options=beat_cut_snap.options(d["beat_cut_snap"])
+        capacities=[beat_cut_snap.capacity(local_edit.receipt(fp,src),fps) for src in prepared]
+        shots,snap_result=beat_cut_snap.snap(local_edit.run_tool,ff,src_audio,fps,shots,capacities,snap_options)
+        if cut_review is not None and cut_review[0] not in (None,snap_options[0]):
+            raise ValueError("beat cut review and snap need the same BPM")
+        cut_review=(snap_options[0],cut_review[1] if cut_review else 1)
     with tempfile.TemporaryDirectory(prefix=".white-rose-produce-",dir=output.parent) as folder:
         work=Path(folder)
         clips=[]; receipts=[]; at=0
@@ -195,6 +208,12 @@ def produce(project, output):
         if cut_review is not None:
             result["beat_cut_review"]=beat_cut_review.report(
                 local_edit.run_tool,ff,test,fps,total,result["cut_ranges"],sound is not None,cut_review)
+        if snap_result is not None:
+            result["beat_cut_snap"]=snap_result
+            moved={c["new_frame"] for c in snap_result["cuts"] if c["delta_frames"]}
+            measured={c["cut_frame"] for c in result["beat_cut_review"]["cuts"] if abs(c["delta_frames"]) <= 1}
+            if not moved <= measured:
+                raise ValueError("a moved cut did not match an audible beat in the exported soundtrack")
         result.update(file=output.name,subtitles=side.name if captions is not None else None,shots=receipts,sound=audio,decode_verified=True)
         if storyboard is not None:
             result["storyboard"] = storyboard
