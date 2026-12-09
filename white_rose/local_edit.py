@@ -81,7 +81,7 @@ def edit(project_path, output, *, pulse=None):
         n_frames+=frames
     dips, transition_receipts=transitions.compile_dips(opts.get("transitions",[]), [cut[2] for cut in cuts])
     for i, (_, _, frames, hold) in enumerate(cuts):
-        incoming, outgoing = dips[i]
+        (incoming, _), (outgoing, _) = dips[i]
         if hold and (outgoing or pulse is not None or incoming >= frames - hold):
             raise ValueError("reading hold cannot overlap a dip or changing video pulse")
         if hold:
