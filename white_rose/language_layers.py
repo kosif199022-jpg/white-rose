@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from .drawing import ink_schema
@@ -24,7 +25,13 @@ WORKERS={
     "rust":("rustc","cloud_arch.rs","rust"),
     "bash":("bash","boardwalk.sh",None),
     "awk":("awk","neon_arc.awk",None),
+    "java":("java","LanternBridge.java",None),
+    "python":("python","lantern_ripples.py",None),
+    "jq":("jq","lantern_fireflies.jq",None),
 }
+
+def _runtime(language, command):
+    return sys.executable if language == "python" else shutil.which(command)
 
 def _run(args, work, *, timeout=20):
     allow={"PATH","HOME","SYSTEMROOT","WINDIR","PATHEXT","TMP","TEMP","TMPDIR","USERPROFILE","LOCALAPPDATA","APPDATA"}
@@ -73,7 +80,7 @@ def make_scene(spec, folder):
             raise ValueError("unknown bundled language")
         seed=integer(layer["seed"],0,2**31-1)
         command,name,dialect=WORKERS[lang]
-        exe=shutil.which(command)
+        exe=_runtime(lang,command)
         if not exe: raise ValueError(f"missing runtime for {lang}: {command}")
         if any(x[0]==lang for x in requests): raise ValueError("duplicate language layer")
         requests.append((lang,seed,command,exe,ROOT/name,dialect))
@@ -96,6 +103,10 @@ def make_scene(spec, folder):
                 raw=_run([exe,"--noprofile","--norc",path.as_posix(),str(seed)],work)
             elif lang=="awk":
                 raw=_run([exe,"-v",f"seed={seed}","-f",path.as_posix()],work)
+            elif lang=="jq":
+                raw=_run([exe,"-n","-r","--argjson","seed",str(seed),"-f",str(path)],work)
+            elif lang=="python":
+                raw=_run([exe,"-I",str(path),str(seed)],work)
             else:
                 raw=_run([exe,str(path),str(seed)],work)
             strokes=_strokes(raw,width,height)
@@ -114,7 +125,7 @@ def main():
     cli.add_argument("--check",action="store_true",required=True)
     cli.parse_args()
     rows=[{"language":name,"command":worker[0],"state":
-           "detected_not_tested" if shutil.which(worker[0]) else "missing_or_not_on_path"}
+           "detected_not_tested" if _runtime(name, worker[0]) else "missing_or_not_on_path"}
           for name,worker in WORKERS.items()]
     print(json.dumps(rows,ensure_ascii=False,indent=2))
     if any(x["state"]=="missing_or_not_on_path" for x in rows):
