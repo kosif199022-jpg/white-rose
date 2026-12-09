@@ -294,3 +294,4 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 ### بتلات مرسومة تتحرك في دورة قابلة للتكرار
 `drifting_petals` يضيف طبقة بتلات أمامية بتوزيع قابل لإعادة الإنتاج. [مثال الإعداد والتحقق](docs/MIGRATION-DRIFTING-PETALS.md).
+`edge_vignette` يوجّه الانتباه بتدرّج تعتيم عند الأطراف ويحمي مكان العنصر الذي يحدده المخرج. [الضبط والتحقق](docs/MIGRATION-EDGE-VIGNETTE.md).
