@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, drawing_exposure, drifting_petals, edge_vignette, focus_light, focus_rack, highlight_glow, iris_aperture, motion_wave, spark_burst
+from . import camera_2d, camera_roll, drawing_exposure, drifting_petals, edge_vignette, focus_light, focus_rack, highlight_glow, iris_aperture, motion_wave, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -47,6 +47,7 @@ def render(src,dest, *, palette_overrides=None):
             from PIL import Image
         except ImportError as exc:
             raise ValueError("camera_2d requires Pillow") from exc
+    roll = camera_roll.prepare(data["camera_roll"], frames) if "camera_roll" in data else None
     mask = focus = None
     if "focus_light" in data:
         mask, focus = focus_light.prepare(data["focus_light"], w, h)
@@ -106,7 +107,11 @@ def render(src,dest, *, palette_overrides=None):
                     overlay_rain(pixels,w,h,drops[i])
                 if sparks is not None:
                     pixels = spark_burst.apply(pixels, w, h, i, sparks)
-                if windows is not None:
+                angle = roll[0][1][i] if roll is not None else 0
+                if angle:
+                    box = windows[i] if windows is not None else (0, 0, w, h)
+                    pixels = camera_roll.apply(pixels, w, h, box, angle, roll[0][0])
+                elif windows is not None:
                     box = windows[i]
                     if box != (0, 0, w, h):
                         raster = Image.frombytes("RGB", (w,h), bytes(pixels))
@@ -134,6 +139,7 @@ def render(src,dest, *, palette_overrides=None):
             **({"stroke_schedule":timing} if timing else {}),
             **({"drawing_palette":swatches} if swatches else {}),
             **({"camera_2d":camera} if camera else {}),
+            **({"camera_roll":roll[1]} if roll is not None else {}),
             **({"focus_light":focus} if focus else {}),
             **({"drawing_exposure":exposure[1]} if exposure is not None else {}),
             **({"spark_burst":sparks[0]} if sparks is not None else {}),
