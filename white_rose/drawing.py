@@ -5,6 +5,7 @@ import math
 import random
 import struct
 import zlib
+from . import drawing_palette
 from . import production as p
 from .stroke_schedule import schedule
 from .render_tools import PNG, _chunk, _rgb
@@ -20,7 +21,7 @@ def _point(x, extent=8192):
         raise ValueError("point must have two coordinates")
     return [float(p.num(v,-extent,extent)) for v in x]
 
-def ink_schema(data, *, report=None):
+def ink_schema(data, *, report=None, palette_overrides=None, palette_report=None):
     w=p.integer(data.get("width"),16,1024)
     h=p.integer(data.get("height"),16,1024)
     seed=p.integer(data.get("seed",0),0,2**32-1)
@@ -30,12 +31,15 @@ def ink_schema(data, *, report=None):
     if fiber not in ("none","horizontal","vertical"):
         raise ValueError("unknown paper fiber")
     rows=p.seq(data.get("strokes"),0,100)
+    palette = drawing_palette.read_palette(data.get("drawing_palette", {}))
+    if palette_overrides is not None:
+        palette.update(drawing_palette.read_palette(palette_overrides))
     strokes=[]
     for s in rows:
         if not isinstance(s,dict): raise ValueError("stroke must be an object")
         brush=s.get("brush","ink")
         if not isinstance(brush,str) or brush not in PRESETS: raise ValueError("unknown brush")
-        color=_rgb(s.get("color","#2c2434"))
+        color=_rgb(drawing_palette.stroke_color(s, palette, palette_report))
         points=[]
         for v in p.seq(s.get("points"),1,180):
             if not isinstance(v,list) or len(v) not in (2,3): raise ValueError("point needs x, y and optional pressure")
