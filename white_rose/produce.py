@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,13 +46,23 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
     height=integer(d.get("height",384),64,1920)
     if width%2 or height%2:raise ValueError("use even dimensions")
-    shots=d["shots"]
+    storyboard = None
+    if "storyboard_file" in d:
+        if "shots" in d:
+            raise ValueError("use shots or storyboard_file, not both")
+        plan_file = local_edit.input_file(d["storyboard_file"], project.parent, {".json"})
+        shots, storyboard = production_storyboard.compile_storyboard(
+            read_obj(plan_file, 300000), d.get("scene_sources"), fps, width, height)
+    else:
+        if "scene_sources" in d:
+            raise ValueError("scene_sources requires storyboard_file")
+        shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
         if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal"):
@@ -99,6 +109,8 @@ def produce(project, output):
         for i,(s,source) in enumerate(zip(shots,prepared)):
             kind=s["kind"];frames=s["frames"]
             item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+frames}
+            if storyboard is not None:
+                item["scene_id"] = storyboard["scenes"][i]["scene_id"]
             name=f"shot{i:02}.mp4"
             if kind in ("draw","language"):
                 scene=read_obj(source,300000)
@@ -167,6 +179,8 @@ def produce(project, output):
             result.update(audio="aac_packet_copy",source_audio_preserved=True,sha256=hashlib.sha256(test.read_bytes()).hexdigest())
         local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
         result.update(file=output.name,subtitles=side.name if captions is not None else None,shots=receipts,sound=audio,decode_verified=True)
+        if storyboard is not None:
+            result["storyboard"] = storyboard
         if caption_source is not None:
             result["caption_source"]=caption_source
         if captions is not None:
