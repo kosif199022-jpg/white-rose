@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 
-from .local_edit import run_tool
+from .local_edit import input_file, receipt, run_tool
 
 NS = "http://www.w3.org/2000/svg"
 NUM = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,3})?"
@@ -147,10 +147,10 @@ def _stage_plan(stages, layers, frames, width, height):
             for i,(f,n) in enumerate(result)]
 
 
-def _raster(exe,fp,svg,png,width,height):
+def _raster(exe,fp,svg,png,width,height,*,transparent=False):
     run_tool(exe,[str(svg),"--export-area-page","--export-type=png",
                   f"--export-filename={png}","--export-background=#101827",
-                  "--export-background-opacity=1"],timeout=30)
+                  f"--export-background-opacity={0 if transparent else 1}"],timeout=30)
     probe=run_tool(fp,["-v","error","-protocol_whitelist","file","-f","png_pipe",
                        "-show_entries","stream=codec_name,width,height","-of","json",str(png)],
                    stdout=True,timeout=8)
@@ -201,3 +201,51 @@ def render(source,dest,*,width,height,frames,fps,ff,stages=None):
     return {"renderer":version,"width":width,"height":height,"frames":frames,
             "shape_count":count,"source_sha256":source_sha,"raster_png_sha256":png_sha,
             **({"stages":timeline} if plan is not None else {})}
+
+
+def overlay_plan(spec, root, frames):
+    keys = {"source", "start_frame", "end_frame_exclusive"}
+    if not isinstance(spec, dict) or set(spec) != keys:
+        raise ValueError("vector_overlay needs source, start_frame and end_frame_exclusive")
+    start, end = spec["start_frame"], spec["end_frame_exclusive"]
+    if type(start) is not int or type(end) is not int or not 0 <= start < end <= frames:
+        raise ValueError("vector_overlay needs a nonempty frame range inside the shot")
+    try:
+        return input_file(spec["source"], root, {".svg"}), start, end
+    except (OSError, ValueError) as exc:
+        raise ValueError("vector_overlay needs a project-local SVG source") from exc
+
+
+def composite(source, dest, plan, *, width, height, frames, fps, ff):
+    art, start, end = plan
+    safe, count, source_sha = canonicalize(art, width, height)
+    exe, fp = (shutil.which(x) for x in ("inkscape", "ffprobe"))
+    if not exe or not fp:
+        raise ValueError("vector_overlay needs local Inkscape and ffprobe")
+    version = run_tool(exe, ["--version"], stdout=True, timeout=8).decode().strip()
+    if not version.startswith("Inkscape "):
+        raise ValueError("unexpected vector overlay renderer")
+    streams = receipt(fp, source)["streams"]
+    video = next((s for s in streams if s.get("codec_type") == "video"), {})
+    if ((video.get("width"), video.get("height")) != (width, height)
+            or video.get("sample_aspect_ratio") not in (None, "1:1", "N/A")):
+        raise ValueError("vector_overlay input must already match the project canvas with square pixels")
+    with tempfile.TemporaryDirectory(prefix="vector-alpha-", dir=Path(dest).parent) as folder:
+        work = Path(folder)
+        svg, png = work/"art.svg", work/"art.png"
+        svg.write_bytes(safe)
+        png_sha = _raster(exe, fp, svg, png, width, height, transparent=True)
+        filt = (f"[0:v:0]fps={fps},setsar=1,format=rgb24[base];"
+                "[1:v:0]format=rgba[art];"
+                f"[base][art]overlay=shortest=1:format=rgb:alpha=straight:enable='gte(n,{start})*lt(n,{end})'[picture]")
+        run_tool(ff, ["-v","error","-nostdin","-xerror",
+                      "-protocol_whitelist","file","-noautorotate","-threads","2","-f","mov","-i",str(source),
+                      "-protocol_whitelist","file","-loop","1","-framerate",str(fps),"-f","image2","-i",str(png),
+                      "-filter_complex_threads","1","-filter_complex",filt,"-map","[picture]",
+                      "-frames:v",str(frames),"-an","-sn","-dn","-c:v","libx264","-threads","2",
+                      "-crf","15","-pix_fmt","yuv420p",str(dest)], timeout=60)
+    if int(receipt(fp, dest)["streams"][0].get("nb_frames", 0)) != frames:
+        raise ValueError("vector_overlay input does not contain the requested number of frames")
+    return {"renderer": version, "shape_count": count, "width": width, "height": height,
+            "start_frame": start, "end_frame_exclusive": end, "source_sha256": source_sha,
+            "alpha_png_sha256": png_sha}
