@@ -291,3 +291,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 ### محاذاة WAV داخل مشروع الفيديو
 `sound_align_reference` يصحح تأخير نسختين من نفس التسجيل قبل المونتاج واستجابة الإضاءة. [الإعداد والحدود](docs/MIGRATION-PRODUCTION-SOUND-ALIGN.md).
+
+### بتلات مرسومة تتحرك في دورة قابلة للتكرار
+`drifting_petals` يضيف طبقة بتلات أمامية بتوزيع قابل لإعادة الإنتاج. [مثال الإعداد والتحقق](docs/MIGRATION-DRIFTING-PETALS.md).
