@@ -1,7 +1,7 @@
 """Deterministic bounded planner over reviewed local handlers only."""
-from . import advisor, arabic_copy, audit, audit_controls, delivery_check, drawing, kinetic_words, knowledge, layers, look, media, montage, production, reader, rig_motion, render_tools, visual
+from . import advisor, arabic_copy, audit, audit_controls, beat_map, character_camera, delivery_check, director, drawing, export_hd, film_plan, film_qa, kinetic_words, knowledge, layers, look, look_grade, lrc, lyric_layout, media, montage, motion_craft, production, promo_mj, reader, rig_motion, render_tools, visual, whiteboard_paint
 
-_EXTENSIONS=(advisor,arabic_copy,audit_controls,delivery_check,drawing,kinetic_words,layers,look,montage,production,reader,render_tools,rig_motion)
+_EXTENSIONS=(advisor,arabic_copy,audit_controls,beat_map,character_camera,delivery_check,director,drawing,export_hd,film_plan,film_qa,kinetic_words,layers,look,look_grade,lrc,lyric_layout,montage,motion_craft,production,promo_mj,reader,render_tools,rig_motion,whiteboard_paint)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -65,6 +65,8 @@ def plan(task, available=None):
             if anyof("ملاحظات علامات تظليل"):add("reader.annotations","أعد سجل العلامات في نتيجة JSON.")
         if anyof("خفض خلفية أجواء ambience ducking"):
             add("audio.ambience_plan","جهّز منحنى خفض الخلفية على الكلام قبل المعالجة.")
+        if anyof("إيقاع ضربات BPM نبض beat"):
+            add("audio.beat_map","احسب BPM وشبكة الضربات وخريطة توقيت القصة.")
         if anyof("قاعدة قواعد درس دروس بحث مرجع مصادر research"):
             add("think.retrieve_rules","اختَر قاعدة ذات صلة من المواد المعتمدة.")
         if anyof("مشهد فيديو فيلم ريل مطر اخراج إخراج كاميرا video scene موشن اغنية"):
@@ -75,14 +77,26 @@ def plan(task, available=None):
                 add("direct.word_shots","اضبط حدود اللقطة على الكلام الموقّت من غير تغيير الكلمات.")
             if anyof("كاميرا"):
                 add("direct.camera_motion","احسب حركة الكاميرا على كل إطار.")
+            if anyof("خطة مراحل موجز"):
+                add("direct.film_plan","حوّل الموجز إلى خطة فيلم 9 مراحل مع بوابة ادعاءات.")
+            if anyof("مخرج توجيه نقد"):
+                add("direct.director_rules","وجّه المشهد بقواعد المخرج وانقد المخالفات.")
+            if anyof("شخصية"):
+                add("direct.character_camera","رتّب أجزاء الشخصية وحرّك الكاميرا على الإطارات.")
         elif anyof("برومبت prompt برومنت"):
             add("prompt.stages","جهّز برومبتات واضحة للمخرجات المطلوبة.")
+        if anyof("برومو promo منشور"):
+            add("prompt.promo_post","اكتب منشور برومو بقواعد الدراسة الميدانية.")
+        if anyof("midjourney"):
+            add("prompt.mj_prompt","اصغ برومبت Midjourney بترتيب الموضوع ثم البارامترات.")
         if anyof("ضربات ضربة strokes") and anyof("ترتيب توقيت رسم الرسم"): 
             add("visual.stroke_schedule","احسب ترتيب ظهور الضربات واربطه بمحرك الرسم.")
         if anyof("رسم ارسم رسمة شخصية مطر طبقات فرش svg رسمه"):
             add("visual.svg","حضّر عناصر طبقات قابلة للتعديل والتبادل.")
         if anyof("حرك تحريك حركة يمشي موشن فيديو scene animation كاميرا مطر"):
             add("visual.interpolate","ضع نقاطًا للحركة وحضّر عينات بينها.")
+            if anyof("قوس parallax حلقة إيماءة"):
+                add("motion.craft","اصنع حركة: قوس وparallax وحلقات وإيماءة وضغط/تمدد.")
         if anyof("مونتاج اغنية فيديو ريل توقيت مقاطع قص edit video"):
             add("edit.timeline","وحّد توقيت اللقطات والفعل والكلمات قبل التصدير.")
         if anyof("قص مونتاج قصات"):
@@ -91,6 +105,8 @@ def plan(task, available=None):
         if anyof("اطار إطار إطارات fps"):add("edit.frame_clock","حوّل الزمن لرقم إطار بطريقة دقيقة.")
         if anyof("حبر فرشة فرش طباشير ضغط مائي"):
             add("visual.pressure_png","ارسم بفرش متدرجة الضغط مع حبيبات الورق.")
+        if anyof("وايت بورد whiteboard دهان"):
+            add("visual.whiteboard_paint","رتّب دهان الوايت بورد وافحص منطق الترتيب.")
         if anyof("مشي شخصية قدم أطراف rig walk"):
             add("rig.solve_sequence","ركّب الأطراف وقيّد نقاط التلامس المحددة.")
             add("rig.contact_qa","قِس انزلاق القدم أثناء التلامس.")
@@ -113,16 +129,27 @@ def plan(task, available=None):
         if anyof("ألوان الوان ألوانها لون palette ألوانه"):
             add("look.palette","استخرج لوحة من عينات لونية مقدّمة.")
             if anyof("مطابقة مرجع نقل"):add("look.color_transfer","قارب إحصاءات الألوان من غير ادعاء مطابقة.")
+        if anyof("تدرج إضاءة ظل LUT grade"):
+            add("look.grade","درّج المشهد: إضاءة وظل وLUT وأسلوب.")
         if anyof("قناع أقنعة mask ماسك"):add("look.rank_masks","قارن قوالب ثنائية صريحة، من غير التعرّف التلقائي على الخط.")
-        if anyof("كلمات ترجمة اغنية نص عربي صوت srt subtitles"):
+        if anyof("كلمات بكلمات ترجمة اغنية نص عربي صوت srt subtitles"):
             add("edit.srt","افصل الكتابة الموقّتة عن التوليد البصري.")
             add("text.arabic_copy","افحص النص العربي قبل عرضه على الشاشة.")
             if anyof("حركية kinetic تتحرك تسقط تدور تكبر"):
                 add("text.kinetic_words","اجعل كل كلمة تعمل ما تقوله على شبكة النبضات.")
             if anyof("تشكيل شكل حروف ربط"):
                 add("text.arabic_shaping","طابق تشكيل الحروف وربطها وكسر السطور قبل التسليم.")
+            if anyof("LRC lrc"):
+                add("edit.lrc_import","استورد كلمات موقّتة بالكلمة من ملف LRC.")
+            if anyof("تطويل بتطويل قوس وقوس كاريوكي وكاريوكي فجوات"):
+                add("text.lyric_layout","نسّق الكلمات الغنائية: تطويل وقوس وكاريوكي وفجوات.")
+        if anyof("LRC lrc"):
+            add("edit.lrc_import","استورد كلمات موقّتة بالكلمة من ملف LRC.")
         if anyof("تسليم فحص جودة تصدير delivery"):
             add("edit.delivery_check","افحص ملف التسليم قبل إرساله: الأبعاد والإطارات والصوت.")
+            add("edit.film_qa","افحص جودة الفيلم فنيًا بقواعد السينما قبل الرندر.")
+            if anyof("TikTok تصدير HD"):
+                add("edit.export_hd","خطط تصدير TikTok HD وتحقق من الملف بعد التصدير.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,
