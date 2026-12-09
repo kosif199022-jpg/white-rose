@@ -1,0 +1,15 @@
+{
+  "mode": "pro",
+  "width": 240,
+  "height": 416,
+  "fps": 16,
+  "sound": "synthetic",
+  "shots": [
+    {"kind": "draw", "source": "night-rain.json", "frames": 32, "grade": {
+      "knobs": {"temperature": -65, "contrast": 10, "saturation": 12}
+    }},
+    {"kind": "draw", "source": "night-rain.json", "frames": 32, "grade": {
+      "knobs": {"temperature": 75, "contrast": 10, "saturation": 12}
+    }}
+  ]
+}
