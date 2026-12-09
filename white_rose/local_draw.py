@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, drawing_exposure, focus_light, spark_burst
+from . import camera_2d, drawing_exposure, focus_light, motion_wave, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -54,6 +54,8 @@ def render(src,dest, *, palette_overrides=None):
               if "spark_burst" in data else None)
     exposure = (drawing_exposure.compile_exposure(data["drawing_exposure"], frames)
                 if "drawing_exposure" in data else None)
+    waves = (motion_wave.prepare(data["motion_wave"], w, h, frames)
+             if "motion_wave" in data else None)
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -89,7 +91,7 @@ def render(src,dest, *, palette_overrides=None):
                         draw_sc=(*sc[:-1],sc[-1]+extra)
                     base_pixels=paint(draw_sc,draw_frame/(frames-1),bg)
                     previous_frame=draw_frame
-                pixels = base_pixels
+                pixels = motion_wave.apply(base_pixels, w, h, i, waves) if waves is not None else base_pixels
                 if drops is not None:
                     pixels=bytearray(pixels)
                     overlay_rain(pixels,w,h,drops[i])
@@ -115,7 +117,8 @@ def render(src,dest, *, palette_overrides=None):
             **({"camera_2d":camera} if camera else {}),
             **({"focus_light":focus} if focus else {}),
             **({"drawing_exposure":exposure[1]} if exposure is not None else {}),
-            **({"spark_burst":sparks[0]} if sparks is not None else {})}
+            **({"spark_burst":sparks[0]} if sparks is not None else {}),
+            **({"motion_wave":waves[0]} if waves is not None else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
