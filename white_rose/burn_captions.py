@@ -9,9 +9,34 @@ FONT="Noto Naskh Arabic"
 COLORS={"warm":"&H00B6DEFF","white":"&H00FFFFFF"}
 
 
+def _highlight(cues, sizes):
+    if (not isinstance(sizes,list) or not 1<=len(sizes)<=48
+            or any(type(n) is not int or not 1<=n<=4 for n in sizes)
+            or sum(sizes)!=len(cues) or len(cues)>48):
+        raise ValueError("word_highlight pages must cover all 1–48 cues with 1–4 words per page")
+    decorated=[]
+    start=0
+    for n in sizes:
+        page=cues[start:start+n]
+        words=[cue["text"] for cue in page]
+        if any(len(word)>28 or not word or any(c.isspace() for c in word) for word in words):
+            raise ValueError("word_highlight requires one approved word per cue")
+        if len(" ".join(words))>84:
+            raise ValueError("word_highlight line is too long; split the page")
+        if any(a["end_ms"]!=b["start_ms"] for a,b in zip(page,page[1:])):
+            raise ValueError("word_highlight needs contiguous timings inside each page; split at pauses")
+        for active in range(n):
+            # Only generated overrides are inserted. Without per-word scaling,
+            # complex Arabic shaping and the full line keep the same layout.
+            decorated.append(" ".join(r"{\1c&H5EE4FF&}"+w+r"{\1c&HFFFFFF&}"
+                                      if i==active else w for i,w in enumerate(words)))
+        start+=n
+    return decorated
+
+
 def compile_ass(spec, cues, width, height, fps, frames):
-    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout","backplate"}:
-        raise ValueError("burn_captions accepts style, copy_check, layout and backplate")
+    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout","backplate","word_highlight"}:
+        raise ValueError("burn_captions accepts style, copy_check, layout, backplate and word_highlight")
     style=spec.get("style","warm")
     if not isinstance(style,str) or style not in COLORS:
         raise ValueError("burn_captions style must be warm or white")
@@ -28,6 +53,8 @@ def compile_ass(spec, cues, width, height, fps, frames):
         bottom=ceil(height*.325)
     if "backplate" in spec and (spec["backplate"]!="dark" or layout is None):
         raise ValueError("dark caption backplate requires vertical_safe layout")
+    # Infer the base direction for the whole highlighted line, not each span.
+    encoding=-1 if "word_highlight" in spec else 1
     head=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -37,7 +64,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Caption,{FONT},{size},{COLORS[style]},&H00FFFFFF,&H00101010,&H60101010,-1,0,0,0,100,100,0,0,1,{max(1,round(size*.09))},1,2,{margin},{margin},{bottom},1
+Style: Caption,{FONT},{size},{COLORS[style]},&H00FFFFFF,&H00101010,&H60101010,-1,0,0,0,100,100,0,0,1,{max(1,round(size*.09))},1,2,{margin},{margin},{bottom},{encoding}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -51,9 +78,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         review=arabic_copy.arabic_copy_report(arabic_copy.arabic_copy_plan(lines))
         if gate=="strict" and not review["ok"]:
             raise ValueError("Arabic copy check rejected the cues; run in report mode to inspect findings")
+    pages=None
+    if "word_highlight" in spec:
+        if layout is None or style!="white":
+            raise ValueError("word_highlight requires vertical_safe layout and white style")
+        pages=_highlight(cues,spec["word_highlight"])
     events=[]
     covered=[]
-    for cue in cues:
+    for i,cue in enumerate(cues):
         text=cue["text"]
         if any(c in "{}\\<>" or unicodedata.category(c)[0]=="C" for c in text):
             raise ValueError("burn_captions needs plain text without control codes or markup")
@@ -66,9 +98,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         def stamp(frame):
             centiseconds=frame*100//fps
             return f"{centiseconds//360000}:{centiseconds//6000%60:02}:{centiseconds//100%60:02}.{centiseconds%100:02}"
-        events.append(f"Dialogue: 0,{stamp(start)},{stamp(stop)},Caption,,0,0,0,,{text}")
+        display=pages[i] if pages is not None else text
+        events.append(f"Dialogue: 0,{stamp(start)},{stamp(stop)},Caption,,0,0,0,,{display}")
         covered.append([start,stop])
     details={"style":style,"font":FONT,"cue_frame_ranges":covered}
+    if pages is not None:
+        details["word_highlight"]={"page_sizes":spec["word_highlight"],"active_hex":"#FFE45E",
+                                   "timing":"exact_authored_word_intervals","layout":"fixed_full_line"}
     if review is not None:
         details["copy_check"]=review
     if layout is not None:
@@ -136,6 +172,17 @@ def render(ff, source, target, ass, expected, *, contrast_reference=None):
     if "layout" in expected:
         layout=expected["layout"]
         layout["cue_boxes_px"]=caption_vertical_safe.verify(ff,ass,layout,len(expected["cue_frame_ranges"]))
+        if "word_highlight" in expected:
+            # Fix the plate to the union of measured boxes on the same page.
+            # Accent-colored edge pixels can cross the luma threshold by 1 px.
+            boxes=layout["cue_boxes_px"]
+            i=0
+            for size in expected["word_highlight"]["page_sizes"]:
+                group=boxes[i:i+size]
+                fixed=[min(b[0] for b in group),min(b[1] for b in group),
+                       max(b[2] for b in group),max(b[3] for b in group)]
+                boxes[i:i+size]=[fixed[:] for _ in group]
+                i+=size
         layout["bbox_luma_threshold"]=caption_vertical_safe.LUMA_THRESHOLD
     if "backplate" in expected:
         body=ass.read_text(encoding="utf-8")
