@@ -19,14 +19,18 @@ WORKERS={
     "cpp":("g++","terrain.cpp","c++17"),
     "perl":("perl","stars.pl",None),
     "tcl":("tclsh","wisps.tcl",None),
+    "ruby":("ruby","lotus.rb",None),
+    "go":("go","bamboo.go","go"),
+    "rust":("rustc","cloud_arch.rs","rust"),
 }
 
-def _run(args, work):
-    allow={"PATH","HOME","SYSTEMROOT","WINDIR","PATHEXT","TMP","TEMP","TMPDIR"}
+def _run(args, work, *, timeout=20):
+    allow={"PATH","HOME","SYSTEMROOT","WINDIR","PATHEXT","TMP","TEMP","TMPDIR","USERPROFILE","LOCALAPPDATA","APPDATA"}
     env={k:v for k,v in os.environ.items() if k.upper() in allow}
-    env["LC_ALL"]="C"
+    env.update(LC_ALL="C", GOPROXY="off", GOSUMDB="off", GOTOOLCHAIN="local",
+               GOWORK="off", GOENV="off", GOFLAGS="", CGO_ENABLED="0")
     with tempfile.TemporaryFile() as err:
-        run=subprocess.run(args,cwd=work,env=env,check=False,timeout=20,stdin=subprocess.DEVNULL,
+        run=subprocess.run(args,cwd=work,env=env,check=False,timeout=timeout,stdin=subprocess.DEVNULL,
                            stdout=subprocess.PIPE,stderr=err)
         if run.returncode or len(run.stdout)>40000:
             err.seek(max(0,err.tell()-450))
@@ -56,8 +60,8 @@ def make_scene(spec, folder):
     height=integer(spec.get("height"),64,640)
     if width%2 or height%2: raise ValueError("language scene needs even dimensions")
     layers=spec.get("layers")
-    if not isinstance(layers,list) or not 1<=len(layers)<=5:
-        raise ValueError("expected 1–5 bundled language layers")
+    if not isinstance(layers,list) or not 1<=len(layers)<=len(WORKERS):
+        raise ValueError("expected 1–8 bundled language layers")
     requests=[]
     for layer in layers:
         if not isinstance(layer,dict) or set(layer)!={"language","seed"}:
@@ -78,7 +82,13 @@ def make_scene(spec, folder):
         for lang,seed,command,exe,path,dialect in requests:
             if dialect:
                 target=Path(work)/(lang+(".exe" if os.name=="nt" else ".bin"))
-                _run([exe,f"-std={dialect}","-O2",str(path),"-o",str(target)],work)
+                if dialect=="go":
+                    command_line=[exe,"build","-trimpath","-o",str(target),str(path)]
+                elif dialect=="rust":
+                    command_line=[exe,"--edition=2021","-O",str(path),"-o",str(target)]
+                else:
+                    command_line=[exe,f"-std={dialect}","-O2",str(path),"-o",str(target)]
+                _run(command_line,work,timeout=65)
                 raw=_run([str(target),str(seed)],work)
             else:
                 raw=_run([exe,str(path),str(seed)],work)
