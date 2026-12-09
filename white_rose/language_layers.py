@@ -14,6 +14,9 @@ from .production import integer
 from .visual import _color, _number
 
 ROOT=Path(__file__).resolve().parent/"workers"
+FENNEL_ENV="WHITE_ROSE_FENNEL_COMPILER"
+FENNEL_SHA256="7edd9c6b0bb055e29434e655766100609c255be021336f5bb2b572672c55cc10"
+FENNEL_VERSION="Fennel 1.5.3 on PUC Lua 5.4"
 WORKERS={
     "javascript":("node","orbits.cjs",None),
     "c":("gcc","moon.c","c99"),
@@ -30,7 +33,22 @@ WORKERS={
     "jq":("jq","lantern_fireflies.jq",None),
     "typescript":("node","aurora_ribbons.ts",None),
     "lua":("lua","river_lanterns.lua",None),
+    "fennel":("lua5.4","copper_fern.fnl",None),
 }
+
+def _fennel_profile():
+    configured=os.environ.get(FENNEL_ENV)
+    if not configured:
+        raise ValueError("set WHITE_ROSE_FENNEL_COMPILER to the pinned Fennel 1.5.3 compiler")
+    source=Path(configured)
+    if not source.is_absolute() or not source.is_file():
+        raise ValueError("WHITE_ROSE_FENNEL_COMPILER needs an absolute local file path")
+    with source.open("rb") as f:
+        data=f.read(1_048_577)
+    if not 0 < len(data) <= 1_048_576 or hashlib.sha256(data).hexdigest()!=FENNEL_SHA256:
+        raise ValueError("Fennel compiler SHA-256 mismatch")
+    return data
+
 
 def _runtime(language, command):
     if language == "python":
@@ -96,7 +114,16 @@ def make_scene(spec, folder):
     all_strokes=[]; reports=[]
     with tempfile.TemporaryDirectory(prefix="native-layers-",dir=folder) as work:
         for lang,seed,command,exe,path,dialect in requests:
-            if dialect:
+            profile_proof={}
+            if lang=="fennel":
+                checked=Path(work)/"fennel-1.5.3.lua"
+                checked.write_bytes(_fennel_profile())
+                version=_run([exe,str(checked),"--version"],work).decode("ascii").strip()
+                if version!=FENNEL_VERSION:
+                    raise ValueError("unexpected Fennel or Lua version")
+                raw=_run([exe,str(checked),str(path),str(seed)],work)
+                profile_proof={"runtime":version,"compiler_sha256":FENNEL_SHA256}
+            elif dialect:
                 target=Path(work)/(lang+(".exe" if os.name=="nt" else ".bin"))
                 if dialect=="go":
                     command_line=[exe,"build","-trimpath","-o",str(target),str(path)]
@@ -122,7 +149,7 @@ def make_scene(spec, folder):
             all_strokes.extend(strokes)
             canonical=json.dumps(strokes,sort_keys=True,separators=(",",":")).encode()
             reports.append({"language":lang,"runtime":Path(exe).name if lang=="lua" else command,"seed":seed,"strokes":len(strokes),
-                            "stroke_sha256":hashlib.sha256(canonical).hexdigest()})
+                            "stroke_sha256":hashlib.sha256(canonical).hexdigest(), **profile_proof})
     scene={"width":width,"height":height,"background":background,"paper_grain":.018,"strokes":all_strokes}
     if "camera_2d" in spec: scene["camera_2d"]=spec["camera_2d"]
     ink_schema(scene)
@@ -135,9 +162,18 @@ def main():
     cli.parse_args()
     rows=[{"language":name,"command":worker[0],"state":
            "detected_not_tested" if _runtime(name, worker[0]) else "missing_or_not_on_path"}
-          for name,worker in WORKERS.items()]
+          for name,worker in WORKERS.items() if name!="fennel"]
+    if os.environ.get(FENNEL_ENV):
+        try:
+            _fennel_profile()
+            fennel_state="detected_not_tested" if _runtime("fennel","lua5.4") else "missing_or_not_on_path"
+        except (ValueError,OSError):
+            fennel_state="invalid_profile"
+    else:
+        fennel_state="optional_profile_not_configured"
+    rows.append({"language":"fennel","command":"lua5.4","state":fennel_state})
     print(json.dumps(rows,ensure_ascii=False,indent=2))
-    if any(x["state"]=="missing_or_not_on_path" for x in rows):
+    if any(x["state"] in ("missing_or_not_on_path","invalid_profile") for x in rows):
         return 2
     return 0
 
