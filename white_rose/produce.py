@@ -65,7 +65,7 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
@@ -73,6 +73,9 @@ def produce(project, output):
             raise ValueError("generated shots need at least 12 moving frames before a reading hold")
         if "vector_stages" in s and (s["kind"]!="vector" or not isinstance(s["vector_stages"],list)):
             raise ValueError("vector_stages needs a list on a vector shot")
+        if "vector_overlay" in s and (
+                s["kind"] != "clip" or hold or "reframe_9_16" in s or "beat_cut_snap" in d):
+            raise ValueError("vector_overlay needs a canvas-ready clip without reframing, holds or beat cut snap")
         if "grade" in s: production_look.read_grade(s["grade"])
         if "reframe_9_16" in s:
             if s["kind"] != "clip":
@@ -136,6 +139,8 @@ def produce(project, output):
     source_types = {"clip": {".mp4", ".mov", ".m4v"}, "reveal": {".png"}, "vector": {".svg"}}
     prepared = [local_edit.input_file(s["source"], project.parent,
                                       source_types.get(s["kind"], {".json"})) for s in shots]
+    overlay_plans = [native_vector.overlay_plan(s["vector_overlay"], project.parent, s["frames"])
+                     if "vector_overlay" in s else None for s in shots]
     output=Path(output).absolute()
     if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():raise ValueError("choose new MP4 output")
     side=output.with_suffix(".srt")
@@ -209,6 +214,10 @@ def produce(project, output):
                 scene=read_obj(source,50000)
                 c={**scene["cinema"],"fps":fps,"frames":frames}
                 item["camera"]=cinema.proof(c,work/name)
+            elif overlay_plans[i] is not None:
+                item["vector_overlay"] = native_vector.composite(
+                    source, work/name, overlay_plans[i], width=width, height=height,
+                    frames=frames, fps=fps, ff=ff)
             else:
                 name=f"shot{i:02}"+Path(source).suffix.lower()
                 shutil.copyfile(source,work/name)
