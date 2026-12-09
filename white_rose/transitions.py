@@ -1,40 +1,62 @@
-"""Sequence-local dips that do not overlap, remove, or retime frames."""
+"""Sequence-local color dips that do not overlap, remove, or retime frames."""
+import re
+
 from .production import integer
+
+_RGB = re.compile(r"#[0-9a-fA-F]{6}")
+_EMPTY = (0, "black")
 
 
 def compile_dips(spec, clip_frames):
-    """Return incoming/outgoing lengths and evidence in cut order."""
+    """Return incoming/outgoing (length, color) pairs and evidence in cut order."""
     if not isinstance(spec,list) or len(spec)>len(clip_frames)-1:
         raise ValueError("transitions must be a list with at most one dip per cut")
     by_cut={}
     for item in spec:
-        if not isinstance(item,dict) or set(item)!={"after_shot","type","frames"}:
+        if not isinstance(item,dict) or not {"after_shot","type","frames"} <= item.keys():
             raise ValueError("transition needs after_shot, type and frames")
         cut=integer(item["after_shot"],1,len(clip_frames)-1)
-        if item["type"]!="dip_black" or cut in by_cut:
-            raise ValueError("expected unique dip_black transitions")
-        by_cut[cut]=integer(item["frames"],2,30)
+        if cut in by_cut:
+            raise ValueError("expected unique transitions")
+        kind=item["type"]
+        fields={"after_shot","type","frames"}
+        if kind=="dip_black" and set(item)==fields:
+            color="black"
+        elif kind=="dip_color" and set(item)==fields|{"color"}:
+            raw=item["color"]
+            if not isinstance(raw,str) or not _RGB.fullmatch(raw):
+                raise ValueError("dip_color expects #RRGGBB")
+            color="0x"+raw[1:].lower()
+        else:
+            raise ValueError("expected dip_black or dip_color with a color")
+        by_cut[cut]=(integer(item["frames"],2,30),color)
     windows=[]
     at=0
     reports=[]
     for i,count in enumerate(clip_frames):
-        incoming,outgoing=by_cut.get(i,0),by_cut.get(i+1,0)
-        if incoming+outgoing>=count:
+        incoming,outgoing=by_cut.get(i,_EMPTY),by_cut.get(i+1,_EMPTY)
+        if incoming[0]+outgoing[0]>=count:
             raise ValueError("transition would consume the entire shot")
         windows.append((incoming,outgoing))
         at+=count
-        if outgoing:
-            reports.append({"type":"dip_black","after_shot":i+1,"cut_frame":at,
-                            "start_frame":at-outgoing,"end_frame_exclusive":at+outgoing,
-                            "frames_per_side":outgoing,"duration_preserved":True})
+        length,color=outgoing
+        if length:
+            proof={"type":"dip_black" if color=="black" else "dip_color","after_shot":i+1,
+                   "cut_frame":at,"start_frame":at-length,"end_frame_exclusive":at+length,
+                   "frames_per_side":length,"duration_preserved":True}
+            if color!="black":
+                proof["color"]="#"+color[2:]
+            reports.append(proof)
     return windows,reports
 
 
 def filter_suffix(frame_count,incoming,outgoing):
-    """All filter arguments come from bounded integers and a fixed color."""
+    """Filter args come only from bounded integers and normalized color tokens."""
     filters=[]
-    if incoming:
-        filters.append(f"fade=t=in:s=0:n={incoming-1}:color=black")
-    if outgoing:
-        filters.append(f"fade=t=out:s={frame_count-outgoing}:n={outgoing-1}:color=black")
+    length,color=incoming
+    if length:
+        filters.append(f"fade=t=in:s=0:n={length-1}:color={color}")
+    length,color=outgoing
+    if length:
+        filters.append(f"fade=t=out:s={frame_count-length}:n={length-1}:color={color}")
     return "".join(","+f for f in filters)
