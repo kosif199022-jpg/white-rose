@@ -40,6 +40,8 @@ def beat_pulses(samples, fps, frames, strength, bpm):
             "strength":strength,"pixels_adjusted":bool(marks),"method":"beat_grid",
             "beat_bpm":tempo if marks else None,"bpm_source":"provided" if bpm is not None else "estimated",
             "grid_frames":sorted({round(t*fps) for t in beats if 0<=round(t*fps)<frames}),
+            "supported_grid_frames":sorted({round(t*fps) for t in supported if 0<=round(t*fps)<frames}),
+            "grid_bpm":tempo,
             "onset_support":round(confidence,3)}
 
 
