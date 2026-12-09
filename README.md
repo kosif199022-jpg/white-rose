@@ -296,3 +296,5 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 `drifting_petals` يضيف طبقة بتلات أمامية بتوزيع قابل لإعادة الإنتاج. [مثال الإعداد والتحقق](docs/MIGRATION-DRIFTING-PETALS.md).
 `edge_vignette` يوجّه الانتباه بتدرّج تعتيم عند الأطراف ويحمي مكان العنصر الذي يحدده المخرج. [الضبط والتحقق](docs/MIGRATION-EDGE-VIGNETTE.md).
 `camera_roll` يميل بالكادر لحظة مقصودة، ويقص الأطراف لتظل الصورة مالية مساحة الفريم. [الميل السينمائي](docs/MIGRATION-CAMERA-ROLL.md).
+
+يمكن الآن تشطيب لقطات لغات الرسم مباشرة بالكاميرا والتركيز والإضاءة والفتحة الدائرية. [مثال ودليل التحقق](docs/MIGRATION-NATIVE-FINISH.md).
