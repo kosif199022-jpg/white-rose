@@ -16,12 +16,14 @@ ENV = "WHITE_ROSE_NADESIKO_ROOT"
 
 
 class NadesikoProfile(unittest.TestCase):
-    def test_missing_profile_is_not_an_implicit_fallback(self):
+    @patch("white_rose.language_layers._runtime", return_value="node")
+    def test_missing_profile_is_not_an_implicit_fallback(self, _runtime):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,{ENV:""}):
             with self.assertRaisesRegex(ValueError,ENV):
                 make_scene(SPEC,folder)
 
-    def test_missing_or_wrong_package_version_does_not_run_cli(self):
+    @patch("white_rose.language_layers._runtime", return_value="node")
+    def test_missing_or_wrong_package_version_does_not_run_cli(self, _runtime):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,{ENV:folder}):
             package=Path(folder)/"node_modules"/"nadesiko3"
             package.mkdir(parents=True)
