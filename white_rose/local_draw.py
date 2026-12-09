@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, focus_light
+from . import camera_2d, focus_light, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -50,6 +50,8 @@ def render(src,dest):
     mask = focus = None
     if "focus_light" in data:
         mask, focus = focus_light.prepare(data["focus_light"], w, h)
+    sparks = (spark_burst.prepare(data["spark_burst"], w, h, frames)
+              if "spark_burst" in data else None)
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -84,6 +86,8 @@ def render(src,dest):
                 if drops is not None:
                     pixels=bytearray(pixels)
                     overlay_rain(pixels,w,h,drops[i])
+                if sparks is not None:
+                    pixels = spark_burst.apply(pixels, w, h, i, sparks)
                 if windows is not None:
                     box = windows[i]
                     if box != (0, 0, w, h):
@@ -101,7 +105,8 @@ def render(src,dest):
     return {"file":dest.name,"frames":frames,"fps":fps,"width":w,"height":h,"audio":False,
             **({"stroke_schedule":timing} if timing else {}),
             **({"camera_2d":camera} if camera else {}),
-            **({"focus_light":focus} if focus else {})}
+            **({"focus_light":focus} if focus else {}),
+            **({"spark_burst":sparks[0]} if sparks is not None else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
