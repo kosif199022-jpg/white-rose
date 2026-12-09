@@ -285,3 +285,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 ### توهّج ضوء المشهد من غير تفتيح الخلفية كلها
 `highlight_glow` يضيف هالة موضعية إلى ألوان المناطق المضيئة في الرسم. [الإعداد والتحقق](docs/MIGRATION-HIGHLIGHT-GLOW.md).
+
+### فتحة دائرية للإخراج
+`iris_aperture` يفتح أو يقفل مشهد الرسم من مركز تحدده. [مثال الإعداد والتحقق](docs/MIGRATION-IRIS-APERTURE.md).
