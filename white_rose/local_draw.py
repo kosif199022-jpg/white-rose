@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, focus_light, spark_burst
+from . import camera_2d, drawing_exposure, focus_light, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -52,6 +52,8 @@ def render(src,dest):
         mask, focus = focus_light.prepare(data["focus_light"], w, h)
     sparks = (spark_burst.prepare(data["spark_burst"], w, h, frames)
               if "spark_burst" in data else None)
+    exposure = (drawing_exposure.compile_exposure(data["drawing_exposure"], frames)
+                if "drawing_exposure" in data else None)
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -70,19 +72,24 @@ def render(src,dest):
         folder=Path(folder)
         stage=folder/"rgb.dat"; video=folder/"drawing.mp4";bg=paper(sc)
         with stage.open("wb") as f:
+            previous_frame = None
             for i in range(frames):
-                draw_sc=sc
-                if poses is not None:
-                    if estimated*frames>65_000_000: raise ValueError("reduce the scene before including a rig")
-                    fr=poses[i]; x,y=fr["root"]
-                    body=[{"points":[[x,y],[x,y-35]],"radius":4,"color":"#e3bf8e"},
-                          {"points":[[x,y-46]],"radius":8,"color":"#f3dcb6"}]
-                    for name,L in fr["limbs"].items():
-                        color="#75b9be" if name.lower().startswith("left") else "#dc807f"
-                        body.append({"points":[L["anchor"],L["joint"],L["tip"]],"radius":3.5,"color":color})
-                    extra=ink_schema({"width":w,"height":h,"strokes":body})[-1]
-                    draw_sc=(*sc[:-1],sc[-1]+extra)
-                pixels=paint(draw_sc,i/(frames-1),bg)
+                draw_frame = exposure[0][i] if exposure is not None else i
+                if draw_frame != previous_frame:
+                    draw_sc=sc
+                    if poses is not None:
+                        if estimated*frames>65_000_000: raise ValueError("reduce the scene before including a rig")
+                        fr=poses[draw_frame]; x,y=fr["root"]
+                        body=[{"points":[[x,y],[x,y-35]],"radius":4,"color":"#e3bf8e"},
+                              {"points":[[x,y-46]],"radius":8,"color":"#f3dcb6"}]
+                        for name,L in fr["limbs"].items():
+                            color="#75b9be" if name.lower().startswith("left") else "#dc807f"
+                            body.append({"points":[L["anchor"],L["joint"],L["tip"]],"radius":3.5,"color":color})
+                        extra=ink_schema({"width":w,"height":h,"strokes":body})[-1]
+                        draw_sc=(*sc[:-1],sc[-1]+extra)
+                    base_pixels=paint(draw_sc,draw_frame/(frames-1),bg)
+                    previous_frame=draw_frame
+                pixels = base_pixels
                 if drops is not None:
                     pixels=bytearray(pixels)
                     overlay_rain(pixels,w,h,drops[i])
@@ -106,6 +113,7 @@ def render(src,dest):
             **({"stroke_schedule":timing} if timing else {}),
             **({"camera_2d":camera} if camera else {}),
             **({"focus_light":focus} if focus else {}),
+            **({"drawing_exposure":exposure[1]} if exposure is not None else {}),
             **({"spark_burst":sparks[0]} if sparks is not None else {})}
 
 def main():
