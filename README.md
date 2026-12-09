@@ -304,3 +304,5 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 في الفيديو الرأسي، يمكن إبراز الكلمة العربية النشطة حسب الزمن المعتمد وترك السطر ثابتًا. [دليل التقسيم والتوقيت](docs/MIGRATION-ARABIC-WORD-HIGHLIGHT.md).
 
 مسار `vector` يرندر رسمة SVG هندسية محلية باستخدام Inkscape، ويحطّها مباشرة في المونتاج. [الدليل والمتطلبات](docs/MIGRATION-NATIVE-INKSCAPE.md).
+
+يمكن كشف طبقات SVG في الفريمات التي تختارها من غير تحريك أو قص يدوي. [جدول الظهور](docs/MIGRATION-VECTOR-STAGES.md).

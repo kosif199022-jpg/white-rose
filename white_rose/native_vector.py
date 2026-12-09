@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -125,30 +126,78 @@ def canonicalize(source,width,height):
     return ET.tostring(rebuilt,encoding="utf-8"),count,hashlib.sha256(raw).hexdigest()
 
 
-def render(source,dest,*,width,height,frames,fps,ff):
+def _stage_plan(stages, layers, frames, width, height):
+    if not isinstance(stages,list) or not 2<=len(stages)<=min(8,layers,frames):
+        raise ValueError("vector_stages needs 2–8 authored layer stages")
+    result=[]
+    for row in stages:
+        if (not isinstance(row,dict) or set(row)!={"frame","visible_layers"}
+                or type(row["frame"]) is not int or type(row["visible_layers"]) is not int):
+            raise ValueError("vector_stages entries need integer frame and visible_layers")
+        f,n=row["frame"],row["visible_layers"]
+        if (not 0<=f<frames or not 1<=n<=layers
+                or (result and (f<=result[-1][0] or n<=result[-1][1]))):
+            raise ValueError("vector_stages frames and counts must increase inside the shot")
+        result.append((f,n))
+    if result[0][0]!=0 or result[-1][1]!=layers:
+        raise ValueError("vector_stages must start at frame zero and finish showing every layer")
+    if len(result)*width*height>13_000_000:
+        raise ValueError("vector_stages exceeds the native raster budget")
+    return [(f,result[i+1][0] if i+1<len(result) else frames,n)
+            for i,(f,n) in enumerate(result)]
+
+
+def _raster(exe,fp,svg,png,width,height):
+    run_tool(exe,[str(svg),"--export-area-page","--export-type=png",
+                  f"--export-filename={png}","--export-background=#101827",
+                  "--export-background-opacity=1"],timeout=30)
+    probe=run_tool(fp,["-v","error","-protocol_whitelist","file","-f","png_pipe",
+                       "-show_entries","stream=codec_name,width,height","-of","json",str(png)],
+                   stdout=True,timeout=8)
+    stream=json.loads(probe)["streams"][0]
+    if (stream.get("codec_name"),stream.get("width"),stream.get("height"))!=("png",width,height):
+        raise ValueError("Inkscape output does not match the vector canvas")
+    return hashlib.sha256(png.read_bytes()).hexdigest()
+
+
+def render(source,dest,*,width,height,frames,fps,ff,stages=None):
     safe,count,source_sha=canonicalize(source,width,height)
+    if stages is not None:
+        page=ET.fromstring(safe)
+        layers=list(page)
+        plan=_stage_plan(stages,len(layers),frames,width,height)
+    else:
+        plan=None
     exe,fp=(shutil.which(x) for x in ("inkscape","ffprobe"))
     if not exe or not fp:
         raise ValueError("vector render needs local Inkscape and ffprobe")
     version=run_tool(exe,["--version"],stdout=True,timeout=8).decode().strip()
     if not version.startswith("Inkscape "):
         raise ValueError("unexpected vector renderer")
+    timeline=[]
     with tempfile.TemporaryDirectory(prefix="vector-",dir=Path(dest).parent) as folder:
         work=Path(folder)
-        svg,png=work/"art.svg",work/"art.png"
-        svg.write_bytes(safe)
-        run_tool(exe,[str(svg),"--export-area-page","--export-type=png",
-                      f"--export-filename={png}","--export-background=#101827",
-                      "--export-background-opacity=1"],timeout=30)
-        probe=run_tool(fp,["-v","error","-protocol_whitelist","file","-f","png_pipe",
-                           "-show_entries","stream=codec_name,width,height","-of","json",str(png)],
-                       stdout=True,timeout=8)
-        stream=json.loads(probe)["streams"][0]
-        if (stream.get("codec_name"),stream.get("width"),stream.get("height"))!=("png",width,height):
-            raise ValueError("Inkscape output does not match the vector canvas")
-        png_sha=hashlib.sha256(png.read_bytes()).hexdigest()
-        run_tool(ff,["-v","error","-nostdin","-loop","1","-framerate",str(fps),"-i",str(png),
-                    "-frames:v",str(frames),"-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p",
-                    "-crf","18","-movflags","+faststart",str(dest)],timeout=45)
+        svg=work/"art.svg"
+        if plan is None:
+            png=work/"art.png"
+            svg.write_bytes(safe)
+            png_sha=_raster(exe,fp,svg,png,width,height)
+            inp=["-loop","1","-framerate",str(fps),"-i",str(png)]
+        else:
+            # Use independent snapshots on the same page coordinate system.
+            for i,(start,end,n) in enumerate(plan):
+                raster=work/f"stage{i}.png"
+                page[:]=layers[:n]
+                svg.write_bytes(ET.tostring(page,encoding="utf-8"))
+                png_sha=_raster(exe,fp,svg,raster,width,height)
+                timeline.append({"start_frame":start,"end_frame_exclusive":end,
+                                 "visible_layers":n,"png_sha256":png_sha})
+                for f in range(start,end):
+                    os.link(raster,work/f"frame{f:03d}.png")
+            inp=["-f","image2","-framerate",str(fps),"-start_number","0","-i",str(work/"frame%03d.png")]
+        run_tool(ff,["-v","error","-nostdin",*inp,"-frames:v",str(frames),"-an","-c:v","libx264",
+                    "-threads","2","-pix_fmt","yuv420p","-crf","18","-movflags","+faststart",str(dest)],
+                 timeout=45)
     return {"renderer":version,"width":width,"height":height,"frames":frames,
-            "shape_count":count,"source_sha256":source_sha,"raster_png_sha256":png_sha}
+            "shape_count":count,"source_sha256":source_sha,"raster_png_sha256":png_sha,
+            **({"stages":timeline} if plan is not None else {})}
