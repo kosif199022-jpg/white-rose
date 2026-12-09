@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, drawing_exposure, focus_light, focus_rack, motion_wave, spark_burst
+from . import camera_2d, drawing_exposure, focus_light, focus_rack, highlight_glow, motion_wave, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -58,6 +58,7 @@ def render(src,dest, *, palette_overrides=None):
              if "motion_wave" in data else None)
     rack = (focus_rack.prepare(data["focus_rack"], w, h, frames)
             if "focus_rack" in data else None)
+    glow = highlight_glow.prepare(data["highlight_glow"]) if "highlight_glow" in data else None
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -106,7 +107,11 @@ def render(src,dest, *, palette_overrides=None):
                         pixels = raster.resize((w,h), resample=Image.Resampling.BICUBIC, box=box).tobytes()
                 if rack is not None:
                     pixels = focus_rack.apply(pixels, w, h, i, rack)
-                f.write(focus_light.apply(pixels, w, h, mask) if mask is not None else pixels)
+                if mask is not None:
+                    pixels=focus_light.apply(pixels,w,h,mask)
+                if glow is not None:
+                    pixels=highlight_glow.apply(pixels,w,h,glow)
+                f.write(pixels)
         run_tool(ff,["-nostdin","-hide_banner","-loglevel","error","-f","rawvideo",
                      "-pixel_format","rgb24","-video_size",f"{w}x{h}","-framerate",str(fps),
                      "-i",str(stage),"-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p",
@@ -123,7 +128,8 @@ def render(src,dest, *, palette_overrides=None):
             **({"drawing_exposure":exposure[1]} if exposure is not None else {}),
             **({"spark_burst":sparks[0]} if sparks is not None else {}),
             **({"motion_wave":waves[0]} if waves is not None else {}),
-            **({"focus_rack":rack[0]} if rack is not None else {})}
+            **({"focus_rack":rack[0]} if rack is not None else {}),
+            **({"highlight_glow":glow[1]} if glow is not None else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
