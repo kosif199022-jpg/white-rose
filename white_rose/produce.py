@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -65,7 +65,7 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector","shader"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector","shader","diagram"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
@@ -205,6 +205,9 @@ def produce(project, output):
                 item["ink"] = production_ink.render(read_obj(source, 50000), work/name,
                                                     width=width, height=height, fps=fps,
                                                     frames=frames, ff=ff)
+            elif kind=="diagram":
+                item["diagram"]=native_graph.render(read_obj(source, 16000),work/name,
+                                    width=width,height=height,frames=frames,fps=fps,ff=ff)
             elif kind=="shader":
                 layer_plan=overlay_plans[i]
                 shader_output=work/(f"shader{i:02}.mp4" if layer_plan else name)
