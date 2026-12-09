@@ -1,0 +1,22 @@
+# Computing ten petal paths without canvas, files, network, or external plugins.
+種=__WHITE_ROSE_SEED__
+位相=(種%72)*0.08726646259971647
+長さ=38+(種%23)
+花=[]
+K=0
+10回
+  花弁=[]
+  J=0
+  33回
+    T=3.141592653589793*J/32
+    A=0.6283185307179586*K+(J-16)*0.027+位相
+    R=長さ*(SIN(T)^1.4)
+    X=90+R*COS(A)
+    Y=157+R*SIN(A)
+    花弁に[X,Y]を配列追加
+    J=J+1
+  ここまで
+  花に花弁を配列追加
+  K=K+1
+ここまで
+花をJSONエンコードして表示。

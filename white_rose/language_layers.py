@@ -14,6 +14,8 @@ from .production import integer
 from .visual import _color, _number
 
 ROOT=Path(__file__).resolve().parent/"workers"
+NADESIKO_ENV="WHITE_ROSE_NADESIKO_ROOT"
+NADESIKO_VERSION="3.8.12"
 FENNEL_ENV="WHITE_ROSE_FENNEL_COMPILER"
 FENNEL_SHA256="7edd9c6b0bb055e29434e655766100609c255be021336f5bb2b572672c55cc10"
 FENNEL_VERSION="Fennel 1.5.3 on PUC Lua 5.4"
@@ -34,6 +36,7 @@ WORKERS={
     "typescript":("node","aurora_ribbons.ts",None),
     "lua":("lua","river_lanterns.lua",None),
     "fennel":("lua5.4","copper_fern.fnl",None),
+    "nadesiko":("node","rosette.nako3",None),
 }
 
 def _fennel_profile():
@@ -48,6 +51,57 @@ def _fennel_profile():
     if not 0 < len(data) <= 1_048_576 or hashlib.sha256(data).hexdigest()!=FENNEL_SHA256:
         raise ValueError("Fennel compiler SHA-256 mismatch")
     return data
+
+
+def _nadesiko_entry():
+    configured=os.environ.get(NADESIKO_ENV)
+    if not configured or not Path(configured).is_absolute():
+        raise ValueError(f"set {NADESIKO_ENV} to a trusted absolute npm profile directory")
+    root=Path(configured).resolve()
+    package=(root/"node_modules"/"nadesiko3").resolve()
+    metadata=(package/"package.json").resolve()
+    entry=(package/"src"/"cnako3.mjs").resolve()
+    if (not package.is_relative_to(root) or not metadata.is_relative_to(package)
+            or not entry.is_relative_to(package) or not entry.is_file()):
+        raise ValueError(f"expected the Nadesiko {NADESIKO_VERSION} CLI in {NADESIKO_ENV}")
+    try:
+        with metadata.open("rb") as f:
+            data=json.loads(f.read(32769))
+        if (not isinstance(data,dict) or data.get("name")!="nadesiko3"
+                or data.get("version")!=NADESIKO_VERSION):
+            raise ValueError
+    except (OSError,ValueError) as error:
+        raise ValueError(f"expected nadesiko3 package version {NADESIKO_VERSION}") from error
+    return entry
+
+
+def _nadesiko_geometry(exe, path, seed, work):
+    entry=_nadesiko_entry()
+    version=_run([exe,str(entry),"--version"],work).decode("ascii").strip()
+    if version!="v"+NADESIKO_VERSION:
+        raise ValueError("unexpected Nadesiko CLI version")
+    template=path.read_text(encoding="utf-8")
+    token="__WHITE_ROSE_SEED__"
+    if template.count(token)!=1:
+        raise ValueError("invalid bundled Nadesiko worker")
+    script=Path(work)/"rosette.nako3"
+    script.write_text(template.replace(token,str(seed)),encoding="utf-8")
+    petals=json.loads(_run([exe,str(entry),str(script)],work))
+    if not isinstance(petals,list) or len(petals)!=10:
+        raise ValueError("expected ten Nadesiko petal paths")
+    colors=("#ffbf68","#f08b88","#facc98","#db9dca","#ffd27f")
+    lines=[]
+    for i,points in enumerate(petals):
+        if not isinstance(points,list) or len(points)!=33:
+            raise ValueError("expected 33 points per Nadesiko petal")
+        geometry=[]
+        for point in points:
+            if not isinstance(point,list) or len(point)!=2:
+                raise ValueError("invalid Nadesiko point")
+            geometry.extend((_number(point[0],0,180),_number(point[1],0,320)))
+        lines.append(f"{colors[i%len(colors)]} 1.5 {i*.047:.3f} {.31+i*.047:.3f} "+
+                     " ".join(f"{x:.9f}" for x in geometry))
+    return "\n".join(lines).encode("ascii"), version
 
 
 def _runtime(language, command):
@@ -123,6 +177,9 @@ def make_scene(spec, folder):
                     raise ValueError("unexpected Fennel or Lua version")
                 raw=_run([exe,str(checked),str(path),str(seed)],work)
                 profile_proof={"runtime":version,"compiler_sha256":FENNEL_SHA256}
+            elif lang=="nadesiko":
+                raw,version=_nadesiko_geometry(exe,path,seed,work)
+                profile_proof={"runtime":f"Nadesiko {version} on Node.js"}
             elif dialect:
                 target=Path(work)/(lang+(".exe" if os.name=="nt" else ".bin"))
                 if dialect=="go":
@@ -162,7 +219,7 @@ def main():
     cli.parse_args()
     rows=[{"language":name,"command":worker[0],"state":
            "detected_not_tested" if _runtime(name, worker[0]) else "missing_or_not_on_path"}
-          for name,worker in WORKERS.items() if name!="fennel"]
+          for name,worker in WORKERS.items() if name not in ("fennel","nadesiko")]
     if os.environ.get(FENNEL_ENV):
         try:
             _fennel_profile()
@@ -172,6 +229,14 @@ def main():
     else:
         fennel_state="optional_profile_not_configured"
     rows.append({"language":"fennel","command":"lua5.4","state":fennel_state})
+    nadesiko_state="optional_profile_not_configured"
+    if os.environ.get(NADESIKO_ENV):
+        try:
+            _nadesiko_entry()
+            nadesiko_state="detected_not_tested" if _runtime("nadesiko","node") else "missing_or_not_on_path"
+        except (OSError,ValueError):
+            nadesiko_state="invalid_profile"
+    rows.append({"language":"nadesiko","command":"node","state":nadesiko_state})
     print(json.dumps(rows,ensure_ascii=False,indent=2))
     if any(x["state"] in ("missing_or_not_on_path","invalid_profile") for x in rows):
         return 2
