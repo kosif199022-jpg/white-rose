@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -97,6 +97,11 @@ def produce(project, output):
         if hold and (outgoing or pulse_options is not None or incoming >= shot["frames"]-hold):
             raise ValueError("reading hold cannot overlap a dip or changing video pulse")
     src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
+    align_reference=None
+    if "sound_align_reference" in d:
+        if not src_audio or Path(src_audio).suffix.lower()!=".wav" or "beat_cut_snap" in d:
+            raise ValueError("sound alignment needs a supplied WAV and cannot be combined with beat_cut_snap")
+        align_reference=local_edit.input_file(d["sound_align_reference"],project.parent,{".wav"})
     if sum(k in d for k in ("srt_file", "words", "lrc_file")) > 1:
         raise ValueError("use only one caption input: srt_file, words, or lrc_file")
     if "lrc_unit" in d and "lrc_file" not in d:
@@ -143,6 +148,12 @@ def produce(project, output):
         cut_review=(snap_options[0],cut_review[1] if cut_review else 1)
     with tempfile.TemporaryDirectory(prefix=".white-rose-produce-",dir=output.parent) as folder:
         work=Path(folder)
+        alignment=None
+        if align_reference is not None:
+            corrected=work/"supplied.wav"
+            alignment=wave_exact.align_wav(align_reference,src_audio,corrected)
+            alignment.update(reference_file=Path(align_reference).name,target_file=Path(src_audio).name)
+            src_audio=corrected
         clips=[]; receipts=[]; at=0
         used_swatches = set()
         for i,(s,source) in enumerate(zip(shots,prepared)):
@@ -205,9 +216,12 @@ def produce(project, output):
             audio=_score(work/"score.wav",total,fps,[s["start_frame"] for s in receipts])
             edit["music"]="score.wav"
         elif src_audio and not uses_aac:
-            shutil.copyfile(src_audio,work/"supplied.wav")
+            if alignment is None:
+                shutil.copyfile(src_audio,work/"supplied.wav")
             edit["music"]="supplied.wav"
             audio={"type":"supplied_wav_encoded_to_aac"}
+            if alignment is not None:
+                audio["alignment"]=alignment
         else:audio={"type":"none"}
         job=work/"edit.json";job.write_text(json.dumps(edit),encoding="utf8")
         test=work/"final.mp4"
