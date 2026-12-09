@@ -141,6 +141,18 @@ def _strokes(raw,width,height):
         out.append({"color":c,"radius":max(.5,rad),"start":t0,"end":t1,"points":pts})
     return out
 
+def _layer_window(value):
+    if not isinstance(value,list) or len(value)!=2:
+        raise ValueError("language layer window expects [start, end]")
+    try:
+        start,end=(_number(v,0,1) for v in value)
+    except ValueError as error:
+        raise ValueError("language layer window must be finite and inside [0, 1]") from error
+    if end<=start:
+        raise ValueError("language layer window must have positive length")
+    return start,end
+
+
 def make_scene(spec, folder):
     if not isinstance(spec,dict) or set(spec)-{"width","height","background","layers","camera_2d"}:
         raise ValueError("invalid language scene keys")
@@ -152,8 +164,9 @@ def make_scene(spec, folder):
         raise ValueError("expected 1–8 bundled language layers")
     requests=[]
     for layer in layers:
-        if not isinstance(layer,dict) or set(layer)!={"language","seed"}:
-            raise ValueError("language layers need language and seed only")
+        if not isinstance(layer,dict) or set(layer)-{"window"}!={"language","seed"}:
+            raise ValueError("language layers need language, seed and an optional window")
+        window=_layer_window(layer["window"]) if "window" in layer else None
         lang=layer["language"]
         if not isinstance(lang,str) or lang not in WORKERS:
             raise ValueError("unknown bundled language")
@@ -162,12 +175,12 @@ def make_scene(spec, folder):
         exe=_runtime(lang,command)
         if not exe: raise ValueError(f"missing runtime for {lang}: {command}")
         if any(x[0]==lang for x in requests): raise ValueError("duplicate language layer")
-        requests.append((lang,seed,command,exe,ROOT/name,dialect))
+        requests.append((lang,seed,command,exe,ROOT/name,dialect,window))
     background=_color(spec.get("background","#151a31"))
     if background=="none": raise ValueError("language scene needs a solid background")
     all_strokes=[]; reports=[]
     with tempfile.TemporaryDirectory(prefix="native-layers-",dir=folder) as work:
-        for lang,seed,command,exe,path,dialect in requests:
+        for lang,seed,command,exe,path,dialect,window in requests:
             profile_proof={}
             if lang=="fennel":
                 checked=Path(work)/"fennel-1.5.3.lua"
@@ -203,6 +216,13 @@ def make_scene(spec, folder):
             else:
                 raw=_run([exe,str(path),str(seed)],work)
             strokes=_strokes(raw,width,height)
+            if window is not None:
+                start,end=window
+                for stroke in strokes:
+                    # Clamp roundoff at the endpoints without changing geometry.
+                    for key in ("start","end"):
+                        stroke[key]=min(end,max(start,start+(end-start)*stroke[key]))
+                profile_proof["window"]=list(window)
             all_strokes.extend(strokes)
             canonical=json.dumps(strokes,sort_keys=True,separators=(",",":")).encode()
             reports.append({"language":lang,"runtime":Path(exe).name if lang=="lua" else command,"seed":seed,"strokes":len(strokes),
