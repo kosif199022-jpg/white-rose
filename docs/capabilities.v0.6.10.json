@@ -105,6 +105,13 @@
     "external_calls": false
   },
   {
+    "id": "edit.delivery_check",
+    "purpose": "افحص ملف MP4 قبل التسليم — أبعاد وإطارات وصوت و loudness",
+    "inputs": "path, target?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "visual.stroke_schedule",
     "purpose": "رتّب مراحل الرسم ووقت ظهور الضربات من غير تغيير ترتيب الطبقات",
     "inputs": "width, height, strokes[], stroke_schedule?",
@@ -136,6 +143,13 @@
     "id": "fx.rain_paths",
     "purpose": "مسارات قطرات مطر حتمية مع رياح وإطارات",
     "inputs": "seed?, count?, frames?, fps?, wind?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.kinetic_words",
+    "purpose": "كل كلمة تعمل ما تقوله — حركة الكلمات الغنائية على شبكة نبضات",
+    "inputs": "lines[], fps?, bpm?, font_px?",
     "status": "implemented_unverified",
     "external_calls": false
   },
