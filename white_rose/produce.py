@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -65,7 +65,7 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal"):
+        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
         if "grade" in s: production_look.read_grade(s["grade"])
@@ -132,6 +132,10 @@ def produce(project, output):
                 if scene.get("frames")!=frames:
                     raise ValueError("pixel source and production shot must have the same frame count")
                 item["pixel"]=japan_pixel.render({**scene,"fps":fps},work/name)
+            elif kind=="ink":
+                item["ink"] = production_ink.render(read_obj(source, 50000), work/name,
+                                                    width=width, height=height, fps=fps,
+                                                    frames=frames, ff=ff)
             elif kind=="reveal":
                 item["reveal"] = reference_reveal.render(source, work/name, fps=fps, frames=frames, ff=ff)
             elif kind=="cinema":
