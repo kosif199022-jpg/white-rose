@@ -10,8 +10,8 @@ COLORS={"warm":"&H00B6DEFF","white":"&H00FFFFFF"}
 
 
 def compile_ass(spec, cues, width, height, fps, frames):
-    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout"}:
-        raise ValueError("burn_captions accepts style, copy_check and layout")
+    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout","backplate"}:
+        raise ValueError("burn_captions accepts style, copy_check, layout and backplate")
     style=spec.get("style","warm")
     if not isinstance(style,str) or style not in COLORS:
         raise ValueError("burn_captions style must be warm or white")
@@ -26,6 +26,8 @@ def compile_ass(spec, cues, width, height, fps, frames):
         layout=caption_vertical_safe.prepare(width,height,len(cues))
         margin=max(margin,ceil(width*.145))
         bottom=ceil(height*.325)
+    if "backplate" in spec and (spec["backplate"]!="dark" or layout is None):
+        raise ValueError("dark caption backplate requires vertical_safe layout")
     head=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -71,10 +73,59 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         details["copy_check"]=review
     if layout is not None:
         details["layout"]=layout
+    if "backplate" in spec:
+        details["backplate"]="dark"
     return head+"\n".join(events)+"\n", details
 
 
-def render(ff, source, target, ass, expected):
+def _plate_script(body, layout, *, text_visible):
+    """Raster-verified caption area with padding, bound to the same ASS timestamps."""
+    raw_lines=body.splitlines()
+    glyphs=[line for line in raw_lines if line.startswith("Dialogue: 0,")]
+    boxes=layout["cue_boxes_px"]
+    if len(glyphs)!=len(boxes):
+        raise ValueError("caption backplate cue count mismatch")
+    width=layout["canvas_px"][0]
+    padding=max(3,round(width*.02))
+    sl,st,sr,sb=layout["safe_box_px"]
+    plates=[]
+    regions=[]
+    for line,box in zip(glyphs,boxes):
+        left,top,right,bottom=box
+        l,t,r,b=left-padding,top-padding,right+padding,bottom+padding
+        if not (sl<=l<r<=sr and st<=t<b<=sb):
+            raise ValueError("caption backplate leaves the safe region; shorten the cue")
+        _,start,end,_=line.split(",",3)
+        # This path is constructed entirely from measured integer pixels.
+        drawing=r"{\an7\pos(0,0)\bord0\shad0\p1}"+f"m {l} {t} l {r+1} {t} {r+1} {b+1} {l} {b+1}"
+        plates.append(f"Dialogue: 0,{start},{end},Plate,,0,0,0,,{drawing}")
+        regions.append([l,t,r,b])
+    out=[]
+    for line in raw_lines:
+        if line.startswith("Dialogue: 0,"):
+            continue
+        out.append(line)
+        if line.startswith("Style: Caption,"):
+            fields=line.split(",")
+            fields[0]="Style: Plate"
+            fields[3]="&H18201912"
+            out.append(",".join(fields))
+    if text_visible:
+        layout["plate_boxes_px"]=regions
+    return "\n".join(out+plates+([line.replace("Dialogue: 0,","Dialogue: 1,",1) for line in glyphs]
+                                if text_visible else []))+"\n"
+
+
+def _encode(ff, source, target, ass):
+    local_edit.run_tool(ff,["-v","error","-nostdin","-filter_threads","1",
+                         "-protocol_whitelist","file","-f","mov","-threads","2","-i",str(source),
+                         "-map","0:v:0","-map","0:a:0?","-vf",f"ass=filename={ass.name}:shaping=complex",
+                         "-c:v","libx264","-threads","2","-preset","veryfast","-crf","18",
+                         "-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart",str(target)],
+                         timeout=90,cwd=ass.parent)
+
+
+def render(ff, source, target, ass, expected, *, contrast_reference=None):
     fc=shutil.which("fc-match")
     fp=shutil.which("ffprobe")
     if not fc or not fp:
@@ -86,13 +137,15 @@ def render(ff, source, target, ass, expected):
         layout=expected["layout"]
         layout["cue_boxes_px"]=caption_vertical_safe.verify(ff,ass,layout,len(expected["cue_frame_ranges"]))
         layout["bbox_luma_threshold"]=caption_vertical_safe.LUMA_THRESHOLD
+    if "backplate" in expected:
+        body=ass.read_text(encoding="utf-8")
+        ass.write_text(_plate_script(body,layout,text_visible=True),encoding="utf-8")
+        if contrast_reference is not None:
+            baseline=ass.with_name("plate-only.ass")
+            baseline.write_text(_plate_script(body,layout,text_visible=False),encoding="utf-8")
+            _encode(ff,source,contrast_reference,baseline)
     before=local_edit.receipt(fp,source)["streams"]
-    local_edit.run_tool(ff,["-v","error","-nostdin","-filter_threads","1",
-                         "-protocol_whitelist","file","-f","mov","-threads","2","-i",str(source),
-                         "-map","0:v:0","-map","0:a:0?","-vf","ass=filename=captions.ass:shaping=complex",
-                         "-c:v","libx264","-threads","2","-preset","veryfast","-crf","18",
-                         "-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart",str(target)],
-                         timeout=90,cwd=ass.parent)
+    _encode(ff,source,target,ass)
     after=local_edit.receipt(fp,target)["streams"]
     info=lambda streams:[(x.get("width"),x.get("height"),x.get("nb_frames"),x.get("avg_frame_rate"))
                          for x in streams if x.get("codec_type")=="video"]

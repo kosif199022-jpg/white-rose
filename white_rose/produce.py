@@ -224,7 +224,10 @@ def produce(project, output):
             ass=work/"captions.ass"
             ass.write_text(burn[0],encoding="utf-8")
             burned=work/"burned.mp4"
-            result["burn_captions"]=burn_captions.render(ff,test,burned,ass,burn[1])
+            reference=work/"plate-only.mp4" if approved_lyrics and "backplate" in burn[1] else None
+            result["burn_captions"]=burn_captions.render(ff,test,burned,ass,burn[1],contrast_reference=reference)
+            if reference is not None:
+                unburned=reference
             test=burned
             result["sha256"]=hashlib.sha256(test.read_bytes()).hexdigest()
         if uses_aac:
