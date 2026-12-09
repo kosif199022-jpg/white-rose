@@ -105,9 +105,30 @@
     "external_calls": false
   },
   {
+    "id": "audio.beat_map",
+    "purpose": "احسب BPM وشبكة الضربات وخريطة توقيت القصة",
+    "inputs": "audio, fps?, bpm?, scenes[]?, words[]?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.character_camera",
+    "purpose": "رتّب أجزاء الشخصية وحرّك الكاميرا على الإطارات",
+    "inputs": "character, camera, frames",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "edit.delivery_check",
     "purpose": "افحص ملف MP4 قبل التسليم — أبعاد وإطارات وصوت و loudness",
     "inputs": "path, target?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.director_rules",
+    "purpose": "وجّه المشهد بقواعد المخرج وانقد المخالفات — برومبت مفصّل من موجز ونقد نصّي",
+    "inputs": "brief, kind?, observations?, view?, light?, aspect?, setting?, action?",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -143,6 +164,27 @@
     "id": "fx.rain_paths",
     "purpose": "مسارات قطرات مطر حتمية مع رياح وإطارات",
     "inputs": "seed?, count?, frames?, fps?, wind?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.export_hd",
+    "purpose": "خطط تصدير TikTok HD وتحقق من الملف بعد التصدير",
+    "inputs": "file, format?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.film_plan",
+    "purpose": "حوّل موجزًا إلى خطة فيلم 9 مراحل مع بوابة ادعاءات",
+    "inputs": "brief, fps?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.film_qa",
+    "purpose": "افحص جودة الفيلم فنيًا بقواعد السينما قبل الرندر",
+    "inputs": "shots[], approved_texts?, critic?",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -196,6 +238,27 @@
     "external_calls": false
   },
   {
+    "id": "look.grade",
+    "purpose": "درّج المشهد: إضاءة وظل وLUT وأسلوب",
+    "inputs": "scene, mood?, knobs?, shadow?, lut?, style?, palette_count?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.lrc_import",
+    "purpose": "استورد كلمات موقّتة بالكلمة من LRC — سطور وأوقات كلمات من الملف نفسه",
+    "inputs": "lrc_text",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.lyric_layout",
+    "purpose": "نسّق الكلمات الغنائية: تطويل وقوس وكاريوكي وفجوات",
+    "inputs": "words[], width?, shape?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "edit.edl",
     "purpose": "ترتيب قصّات المونتاج دون قراءة الوسائط",
     "inputs": "assets{id:duration_ms}, cuts[{asset,in_ms,out_ms}]",
@@ -213,6 +276,13 @@
     "id": "edit.frame_clock",
     "purpose": "تحويل أجزاء الثانية إلى رقم إطار بمعدل كسري دقيق",
     "inputs": "fps:string, times_ms[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "motion.craft",
+    "purpose": "اصنع حركة: قوس وparallax وحلقات وإيماءة وضغط/تمدد",
+    "inputs": "track, kind",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -262,6 +332,20 @@
     "id": "audit.rollforward",
     "purpose": "ترحيل الأرصدة بفصل الشركة والعملة والحساب",
     "inputs": "rows[]",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "prompt.promo_post",
+    "purpose": "اكتب منشور برومو بقواعد الدراسة الميدانية",
+    "inputs": "topic, image?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "prompt.mj_prompt",
+    "purpose": "اصغ برومبت Midjourney بترتيب الموضوع ثم البارامترات",
+    "inputs": "subject, style?",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -332,6 +416,13 @@
     "id": "rig.contact_qa",
     "purpose": "قياس انزلاق نقاط التلامس التي حددها المستخدم",
     "inputs": "frames[], tolerance?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.whiteboard_paint",
+    "purpose": "رتّب دهان الوايت بورد وافحص منطق الترتيب",
+    "inputs": "elements[], duration_s?, draw_percent?",
     "status": "implemented_unverified",
     "external_calls": false
   }

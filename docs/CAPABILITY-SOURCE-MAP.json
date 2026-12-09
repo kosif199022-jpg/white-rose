@@ -446,7 +446,22 @@
     "rig.contact_qa",
     "visual.stroke_schedule",
     "text.arabic_copy",
-    "text.arabic_shaping"
+    "text.arabic_shaping",
+    "text.kinetic_words",
+    "edit.delivery_check",
+    "edit.lrc_import",
+    "direct.director_rules",
+    "audio.beat_map",
+    "direct.film_plan",
+    "edit.film_qa",
+    "edit.export_hd",
+    "visual.whiteboard_paint",
+    "direct.character_camera",
+    "prompt.promo_post",
+    "prompt.mj_prompt",
+    "text.lyric_layout",
+    "motion.craft",
+    "look.grade"
    ],
    "still_not_transferred": "مطابقة HarfBuzz الكاملة (19,346 كسر سطر) والضبط بالتطويل justify_arabic_line وقياس عرض الخط واختيار خط عربي من النظام؛ إعادة الترتيب المرئي في الوردة البيضاء مبسطة وليست خوارزمية اتجاه كاملة؛ توليد مشي تلقائي وموازنة الجسد وتصادم ومحاكاة الحبر ومحوّلات اللغات غير مكتملة.",
    "related_explicit_local_runner": [
@@ -454,14 +469,15 @@
     "white_rose.repaint",
     "white_rose.arabic_copy"
    ],
-   "latest_reviewed_sha": "c6f7f6d",
+   "latest_reviewed_sha": "c25b0f1",
    "new_paths_reviewed": [
     "engine/living_pen/plan.py",
     "engine/living_pen/paper.py",
     "engine/living_pen/paper_surface.py",
     "engine/living_pen/inverse.py"
    ],
-   "latest_analysis": "docs/MIGRATION-0.6.11.md"
+   "latest_analysis": "docs/LIVING-PEN-FULL-MERGE-INVENTORY.md",
+   "merge_note": "Full merge DONE locally 2026-12-09 (owner order 03:29). 12 slices S1-S12 implemented + registered: 48 -> 61 capabilities. Tests 351/351. Report: docs/LIVING-PEN-MERGE-REPORT-2026-12-09.md. Full inventory: docs/LIVING-PEN-FULL-MERGE-INVENTORY.md. NOT uploaded to GitHub. Remaining gaps: full HarfBuzz conformance, film_pipeline full render (40k lines), Blender/MCP, paid/external generation, AI video (regionally blocked)."
   },
   {
    "repo": "elkosif0-cmd/cloude",
