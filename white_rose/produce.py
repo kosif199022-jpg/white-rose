@@ -146,7 +146,7 @@ def produce(project, output):
                     item["rig_contact_check"]=qa
                 src=work/f"draw{i:02}.json";src.write_text(json.dumps(scene),encoding="utf8")
                 drawing_result=local_draw.render(src,work/name)
-                for proof in ("stroke_schedule", "camera_2d", "focus_light"):
+                for proof in ("stroke_schedule", "camera_2d", "focus_light", "spark_burst"):
                     if proof in drawing_result:
                         item[proof]=drawing_result[proof]
             elif kind=="pixel":
