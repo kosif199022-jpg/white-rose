@@ -1,0 +1,76 @@
+{
+  "source": "stroke video re-rendered locally by white_rose.produce; tone mp4 synthesized with ffmpeg lavfi",
+  "stroke_video": {
+    "capability": "edit.delivery_check",
+    "measured": {
+      "path": "/tmp/rose-proof/stroke.mp4",
+      "duration_s": 3.6,
+      "width": 252,
+      "height": 448,
+      "fps": 20.0,
+      "codec": "h264",
+      "audio": false,
+      "black_spans": [],
+      "loudness": null
+    },
+    "target": {
+      "codec": "h264",
+      "duration_s": 3.6,
+      "fps": 20,
+      "height": 448,
+      "loudness_lufs": -14.0,
+      "loudness_tol": 1.0,
+      "max_silence_s": 2.0,
+      "true_peak_dbtp": -1.0,
+      "width": 252
+    },
+    "findings": [
+      {
+        "code": "no-audio",
+        "severity": "warning",
+        "message": "لا يوجد مسار صوتي؛ فحص الـ loudness متخطّى",
+        "measured": null,
+        "target": null
+      }
+    ],
+    "errors": 0,
+    "warnings": 1,
+    "ok": true,
+    "text": "فحص التسليم /tmp/rose-proof/stroke.mp4: 3.60 ث، 252x448 @ 20.00 fps، h264، بلا صوت — يُسلَّم\n[no-audio] لا يوجد مسار صوتي؛ فحص الـ loudness متخطّى"
+  },
+  "tone_video": {
+    "capability": "edit.delivery_check",
+    "measured": {
+      "path": "/tmp/rose-proof/tone.mp4",
+      "duration_s": 2.0,
+      "width": 252,
+      "height": 448,
+      "fps": 20.0,
+      "codec": "h264",
+      "audio": true,
+      "black_spans": [],
+      "loudness": {
+        "input_i": -14.05,
+        "input_tp": -9.86,
+        "input_lra": 0.0
+      },
+      "silence_spans": []
+    },
+    "target": {
+      "codec": "h264",
+      "duration_s": 2.0,
+      "fps": 20,
+      "height": 448,
+      "loudness_lufs": -14.0,
+      "loudness_tol": 1.0,
+      "max_silence_s": 2.0,
+      "true_peak_dbtp": -1.0,
+      "width": 252
+    },
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "ok": true,
+    "text": "فحص التسليم /tmp/rose-proof/tone.mp4: 2.00 ث، 252x448 @ 20.00 fps، h264، مع صوت — يُسلَّم\nالـ loudness -14.1 LUFS، true peak -9.9 dBTP"
+  }
+}
