@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -65,12 +65,15 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
+        hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
+        if hold and s["kind"] != "clip" and s["frames"]-hold < 12:
+            raise ValueError("generated shots need at least 12 moving frames before a reading hold")
         if "grade" in s: production_look.read_grade(s["grade"])
     dips=d.get("transitions",[])
-    transitions.compile_dips(dips,[s["frames"] for s in shots])
+    dip_windows,_ = transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
     if total>fps*20:raise ValueError("maximum production length: 20s")
     sound=d.get("sound","synthetic")
@@ -78,6 +81,10 @@ def produce(project, output):
     pulse_options=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
+    for shot, (incoming, outgoing) in zip(shots, dip_windows):
+        hold = shot.get("reading_hold_frames",0)
+        if hold and (outgoing or pulse_options is not None or incoming >= shot["frames"]-hold):
+            raise ValueError("reading hold cannot overlap a dip or changing video pulse")
     src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
     if sum(k in d for k in ("srt_file", "words", "lrc_file")) > 1:
         raise ValueError("use only one caption input: srt_file, words, or lrc_file")
@@ -107,8 +114,9 @@ def produce(project, output):
         work=Path(folder)
         clips=[]; receipts=[]; at=0
         for i,(s,source) in enumerate(zip(shots,prepared)):
-            kind=s["kind"];frames=s["frames"]
-            item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+frames}
+            kind=s["kind"];shot_frames=s["frames"]
+            hold=s.get("reading_hold_frames",0);frames=shot_frames-hold
+            item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+shot_frames}
             if storyboard is not None:
                 item["scene_id"] = storyboard["scenes"][i]["scene_id"]
             name=f"shot{i:02}.mp4"
@@ -145,10 +153,11 @@ def produce(project, output):
             else:
                 name=f"shot{i:02}"+Path(source).suffix.lower()
                 shutil.copyfile(source,work/name)
-            clip={"file":name,"frames":frames}
+            clip={"file":name,"frames":shot_frames}
+            if hold: clip["reading_hold_frames"]=hold
             if "grade" in s: clip["grade"]=s["grade"]
             clips.append(clip)
-            receipts.append(item);at+=frames
+            receipts.append(item);at+=shot_frames
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions
         if sound=="synthetic":
