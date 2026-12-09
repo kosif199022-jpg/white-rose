@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -52,23 +52,31 @@ def edit(project_path, output, *, pulse=None):
     if width%2 or height%2: raise ValueError("even dimensions required")
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
-    timeline=[]; cuts=[]; looks=[]; look_proofs=[]; n_frames=0
+    timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
         start=p.integer(c.get("start_ms",0),0,300000)
         frames=p.integer(c["frames"],1,30*30)
+        hold=reading_hold.frame_count(c.get("reading_hold_frames",0),frames,fps)
+        active=frames-hold
         src_meta=receipt(fp,f)
         video=next((s for s in src_meta.get("streams",[]) if s.get("codec_type")=="video"),None)
         if not video or not 1<=video.get("width",0)<=3840 or not 1<=video.get("height",0)<=2160:
             raise ValueError("unsupported source video dimensions")
-        if start/1000+frames/fps>float(src_meta["format"]["duration"])+.002:
+        if start/1000+active/fps>float(src_meta["format"]["duration"])+.002:
             raise ValueError("clip trim exceeds source duration")
-        cuts.append((f,start,frames))
+        cuts.append((f,start,frames,hold))
         looks.append(production_look.compile_grade(c["grade"]) if "grade" in c else None)
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
     dips, transition_receipts=transitions.compile_dips(opts.get("transitions",[]), [cut[2] for cut in cuts])
+    for i, (_, _, frames, hold) in enumerate(cuts):
+        incoming, outgoing = dips[i]
+        if hold and (outgoing or pulse is not None or incoming >= frames - hold):
+            raise ValueError("reading hold cannot overlap a dip or changing video pulse")
+        if hold:
+            hold_proofs.append(reading_hold.evidence(i,timeline[i]["start_frame"],frames,hold,fps))
     if n_frames>fps*90: raise ValueError("output duration exceeds 90 seconds")
     audio=input_file(opts["music"],root,{".wav"}) if opts.get("music") else None
     subtitles=None
@@ -85,7 +93,7 @@ def edit(project_path, output, *, pulse=None):
         temp=Path(temp)
         common=["-hide_banner","-loglevel","error","-nostdin","-nostats","-filter_threads","1","-filter_complex_threads","1"]
         encoding=["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-threads","2"]
-        for i,(src,start,frames) in enumerate(cuts):
+        for i,(src,start,frames,hold) in enumerate(cuts):
             target=temp/f"piece{i:03}.mp4"
             look_filter=""
             if looks[i] is not None:
@@ -95,7 +103,8 @@ def edit(project_path, output, *, pulse=None):
                 look_proofs.append({"shot":i,"start_frame":timeline[i]["start_frame"],
                                     "end_frame_exclusive":timeline[i]["end_frame_exclusive"],
                                     **look_proof})
-            filt=(f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=decrease"
+            filt=(f"fps={fps}" + reading_hold.filter_suffix(frames-hold,hold)
+                  +f",scale={width}:{height}:force_original_aspect_ratio=decrease"
                   +look_filter
                   +f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
@@ -138,7 +147,8 @@ def edit(project_path, output, *, pulse=None):
             "source_audio_preserved":False,"audio":"aac_from_supplied_wav" if audio else "none",
             "sha256":digest.hexdigest(),"cut_ranges":timeline,
             **({"transitions":transition_receipts} if transition_receipts else {}),
-            **({"shot_looks":look_proofs} if look_proofs else {})}
+            **({"shot_looks":look_proofs} if look_proofs else {}),
+            **({"reading_holds":hold_proofs} if hold_proofs else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)

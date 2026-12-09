@@ -45,7 +45,7 @@ def compile_storyboard(plan, bindings, fps, width, height):
         if start != last_ms or end <= start:
             raise ValueError("storyboard scenes must be contiguous and ordered")
         source = bindings.get(scene_id)
-        if not isinstance(source, dict) or set(source) - {"grade"} != {"kind", "source"}:
+        if not isinstance(source, dict) or set(source) - {"grade","reading_hold_frames"} != {"kind", "source"}:
             raise ValueError("each scene source needs an explicit kind and local file")
         # Snap cumulative boundaries, not individual durations, to avoid accumulated drift.
         a, b = [(ms * fps + 500) // 1000 for ms in (start, end)]
