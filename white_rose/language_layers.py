@@ -28,10 +28,17 @@ WORKERS={
     "java":("java","LanternBridge.java",None),
     "python":("python","lantern_ripples.py",None),
     "jq":("jq","lantern_fireflies.jq",None),
+    "typescript":("node","aurora_ribbons.ts",None),
+    "lua":("lua","river_lanterns.lua",None),
 }
 
 def _runtime(language, command):
-    return sys.executable if language == "python" else shutil.which(command)
+    if language == "python":
+        return sys.executable
+    if language == "lua":
+        return next((exe for name in ("lua", "lua5.4", "lua5.3", "texlua")
+                     if (exe := shutil.which(name))), None)
+    return shutil.which(command)
 
 def _run(args, work, *, timeout=20):
     allow={"PATH","HOME","SYSTEMROOT","WINDIR","PATHEXT","TMP","TEMP","TMPDIR","USERPROFILE","LOCALAPPDATA","APPDATA"}
@@ -107,12 +114,14 @@ def make_scene(spec, folder):
                 raw=_run([exe,"-n","-r","--argjson","seed",str(seed),"-f",str(path)],work)
             elif lang=="python":
                 raw=_run([exe,"-I",str(path),str(seed)],work)
+            elif lang=="typescript":
+                raw=_run([exe,"--experimental-strip-types",str(path),str(seed)],work)
             else:
                 raw=_run([exe,str(path),str(seed)],work)
             strokes=_strokes(raw,width,height)
             all_strokes.extend(strokes)
             canonical=json.dumps(strokes,sort_keys=True,separators=(",",":")).encode()
-            reports.append({"language":lang,"runtime":command,"seed":seed,"strokes":len(strokes),
+            reports.append({"language":lang,"runtime":Path(exe).name if lang=="lua" else command,"seed":seed,"strokes":len(strokes),
                             "stroke_sha256":hashlib.sha256(canonical).hexdigest()})
     scene={"width":width,"height":height,"background":background,"paper_grain":.018,"strokes":all_strokes}
     if "camera_2d" in spec: scene["camera_2d"]=spec["camera_2d"]
