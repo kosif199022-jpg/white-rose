@@ -1,0 +1,586 @@
+{
+  "source": "synthetic rose scene, original (no book/media text): sketch, then petals, then fill",
+  "scene": [
+    {
+      "id": "sketch-stem",
+      "layer": "sketch",
+      "center": [
+        800,
+        620
+      ]
+    },
+    {
+      "id": "sketch-bloom",
+      "layer": "sketch",
+      "center": [
+        800,
+        350
+      ],
+      "area": 2.0
+    },
+    {
+      "id": "sketch-leaf",
+      "layer": "sketch",
+      "center": [
+        640,
+        640
+      ]
+    },
+    {
+      "id": "ink-stem",
+      "layer": "ink",
+      "center": [
+        800,
+        620
+      ],
+      "after": [
+        "sketch-stem"
+      ]
+    },
+    {
+      "id": "ink-bloom",
+      "layer": "ink",
+      "center": [
+        800,
+        350
+      ],
+      "area": 2.0,
+      "after": [
+        "sketch-bloom"
+      ]
+    },
+    {
+      "id": "ink-leaf",
+      "layer": "ink",
+      "center": [
+        640,
+        640
+      ],
+      "after": [
+        "sketch-leaf"
+      ]
+    },
+    {
+      "id": "fill-bloom",
+      "layer": "fill",
+      "center": [
+        800,
+        350
+      ],
+      "area": 3.0,
+      "color": "red",
+      "after": [
+        "ink-bloom"
+      ]
+    },
+    {
+      "id": "fill-leaf",
+      "layer": "fill",
+      "center": [
+        640,
+        640
+      ],
+      "area": 1.5,
+      "color": "green",
+      "after": [
+        "ink-leaf"
+      ]
+    },
+    {
+      "id": "detail-highlight",
+      "layer": "detail",
+      "center": [
+        780,
+        320
+      ],
+      "area": 0.5,
+      "after": [
+        "fill-bloom",
+        "detail-thorn"
+      ]
+    },
+    {
+      "id": "detail-thorn",
+      "layer": "detail",
+      "center": [
+        790,
+        560
+      ],
+      "area": 0.5,
+      "after": [
+        "ink-stem"
+      ]
+    }
+  ],
+  "plan": {
+    "format": "white-rose-wb-paint/1",
+    "board": [
+      1600,
+      900
+    ],
+    "duration_s": 12.0,
+    "draw_s": 9.6,
+    "hold_s": 2.4,
+    "draw_percent": 0.8,
+    "layers": [
+      {
+        "id": "layer-sketch",
+        "layer": "sketch",
+        "label_ar": "تخطيط",
+        "elements": [
+          {
+            "id": "sketch-leaf",
+            "layer": "sketch",
+            "center": [
+              640.0,
+              640.0
+            ],
+            "area": 1.0,
+            "color": "black",
+            "after": [],
+            "visible_until_s": null,
+            "start_s": 0.0,
+            "duration_s": 0.7111
+          },
+          {
+            "id": "sketch-stem",
+            "layer": "sketch",
+            "center": [
+              800.0,
+              620.0
+            ],
+            "area": 1.0,
+            "color": "black",
+            "after": [],
+            "visible_until_s": null,
+            "start_s": 0.7111,
+            "duration_s": 0.7111
+          },
+          {
+            "id": "sketch-bloom",
+            "layer": "sketch",
+            "center": [
+              800.0,
+              350.0
+            ],
+            "area": 2.0,
+            "color": "black",
+            "after": [],
+            "visible_until_s": null,
+            "start_s": 1.4222,
+            "duration_s": 1.4222
+          }
+        ],
+        "start_s": 0.0,
+        "duration_s": 2.8444,
+        "travel_px": 1098.9
+      },
+      {
+        "id": "layer-ink",
+        "layer": "ink",
+        "label_ar": "حبر",
+        "elements": [
+          {
+            "id": "ink-bloom",
+            "layer": "ink",
+            "center": [
+              800.0,
+              350.0
+            ],
+            "area": 2.0,
+            "color": "black",
+            "after": [
+              "sketch-bloom"
+            ],
+            "visible_until_s": null,
+            "start_s": 2.8444,
+            "duration_s": 1.4222
+          },
+          {
+            "id": "ink-stem",
+            "layer": "ink",
+            "center": [
+              800.0,
+              620.0
+            ],
+            "area": 1.0,
+            "color": "black",
+            "after": [
+              "sketch-stem"
+            ],
+            "visible_until_s": null,
+            "start_s": 4.2667,
+            "duration_s": 0.7111
+          },
+          {
+            "id": "ink-leaf",
+            "layer": "ink",
+            "center": [
+              640.0,
+              640.0
+            ],
+            "area": 1.0,
+            "color": "black",
+            "after": [
+              "sketch-leaf"
+            ],
+            "visible_until_s": null,
+            "start_s": 4.9778,
+            "duration_s": 0.7111
+          }
+        ],
+        "start_s": 2.8444,
+        "duration_s": 2.8445,
+        "travel_px": 431.2
+      },
+      {
+        "id": "layer-fill",
+        "layer": "fill",
+        "label_ar": "تعبئة",
+        "elements": [
+          {
+            "id": "fill-leaf",
+            "layer": "fill",
+            "center": [
+              640.0,
+              640.0
+            ],
+            "area": 1.5,
+            "color": "green",
+            "after": [
+              "ink-leaf"
+            ],
+            "visible_until_s": null,
+            "start_s": 5.6889,
+            "duration_s": 1.0667
+          },
+          {
+            "id": "fill-bloom",
+            "layer": "fill",
+            "center": [
+              800.0,
+              350.0
+            ],
+            "area": 3.0,
+            "color": "red",
+            "after": [
+              "ink-bloom"
+            ],
+            "visible_until_s": null,
+            "start_s": 6.7556,
+            "duration_s": 2.1333
+          }
+        ],
+        "start_s": 5.6889,
+        "duration_s": 3.2,
+        "travel_px": 331.2
+      },
+      {
+        "id": "layer-detail",
+        "layer": "detail",
+        "label_ar": "تفاصيل",
+        "elements": [
+          {
+            "id": "detail-thorn",
+            "layer": "detail",
+            "center": [
+              790.0,
+              560.0
+            ],
+            "area": 0.5,
+            "color": "black",
+            "after": [
+              "ink-stem"
+            ],
+            "visible_until_s": null,
+            "start_s": 8.8889,
+            "duration_s": 0.3556
+          },
+          {
+            "id": "detail-highlight",
+            "layer": "detail",
+            "center": [
+              780.0,
+              320.0
+            ],
+            "area": 0.5,
+            "color": "black",
+            "after": [
+              "fill-bloom",
+              "detail-thorn"
+            ],
+            "visible_until_s": null,
+            "start_s": 9.2444,
+            "duration_s": 0.3556
+          }
+        ],
+        "start_s": 8.8889,
+        "duration_s": 0.7111,
+        "travel_px": 450.4
+      }
+    ],
+    "elements": [
+      {
+        "id": "sketch-leaf",
+        "layer": "sketch",
+        "center": [
+          640.0,
+          640.0
+        ],
+        "area": 1.0,
+        "color": "black",
+        "after": [],
+        "visible_until_s": null,
+        "start_s": 0.0,
+        "duration_s": 0.7111
+      },
+      {
+        "id": "sketch-stem",
+        "layer": "sketch",
+        "center": [
+          800.0,
+          620.0
+        ],
+        "area": 1.0,
+        "color": "black",
+        "after": [],
+        "visible_until_s": null,
+        "start_s": 0.7111,
+        "duration_s": 0.7111
+      },
+      {
+        "id": "sketch-bloom",
+        "layer": "sketch",
+        "center": [
+          800.0,
+          350.0
+        ],
+        "area": 2.0,
+        "color": "black",
+        "after": [],
+        "visible_until_s": null,
+        "start_s": 1.4222,
+        "duration_s": 1.4222
+      },
+      {
+        "id": "ink-bloom",
+        "layer": "ink",
+        "center": [
+          800.0,
+          350.0
+        ],
+        "area": 2.0,
+        "color": "black",
+        "after": [
+          "sketch-bloom"
+        ],
+        "visible_until_s": null,
+        "start_s": 2.8444,
+        "duration_s": 1.4222
+      },
+      {
+        "id": "ink-stem",
+        "layer": "ink",
+        "center": [
+          800.0,
+          620.0
+        ],
+        "area": 1.0,
+        "color": "black",
+        "after": [
+          "sketch-stem"
+        ],
+        "visible_until_s": null,
+        "start_s": 4.2667,
+        "duration_s": 0.7111
+      },
+      {
+        "id": "ink-leaf",
+        "layer": "ink",
+        "center": [
+          640.0,
+          640.0
+        ],
+        "area": 1.0,
+        "color": "black",
+        "after": [
+          "sketch-leaf"
+        ],
+        "visible_until_s": null,
+        "start_s": 4.9778,
+        "duration_s": 0.7111
+      },
+      {
+        "id": "fill-leaf",
+        "layer": "fill",
+        "center": [
+          640.0,
+          640.0
+        ],
+        "area": 1.5,
+        "color": "green",
+        "after": [
+          "ink-leaf"
+        ],
+        "visible_until_s": null,
+        "start_s": 5.6889,
+        "duration_s": 1.0667
+      },
+      {
+        "id": "fill-bloom",
+        "layer": "fill",
+        "center": [
+          800.0,
+          350.0
+        ],
+        "area": 3.0,
+        "color": "red",
+        "after": [
+          "ink-bloom"
+        ],
+        "visible_until_s": null,
+        "start_s": 6.7556,
+        "duration_s": 2.1333
+      },
+      {
+        "id": "detail-thorn",
+        "layer": "detail",
+        "center": [
+          790.0,
+          560.0
+        ],
+        "area": 0.5,
+        "color": "black",
+        "after": [
+          "ink-stem"
+        ],
+        "visible_until_s": null,
+        "start_s": 8.8889,
+        "duration_s": 0.3556
+      },
+      {
+        "id": "detail-highlight",
+        "layer": "detail",
+        "center": [
+          780.0,
+          320.0
+        ],
+        "area": 0.5,
+        "color": "black",
+        "after": [
+          "fill-bloom",
+          "detail-thorn"
+        ],
+        "visible_until_s": null,
+        "start_s": 9.2444,
+        "duration_s": 0.3556
+      }
+    ],
+    "paint_order": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom",
+      "ink-bloom",
+      "ink-stem",
+      "ink-leaf",
+      "fill-leaf",
+      "fill-bloom",
+      "detail-thorn",
+      "detail-highlight"
+    ],
+    "travel_px": 2311.8,
+    "travel_input_px": 3433.4,
+    "travel_saved_px": 1121.7
+  },
+  "report": {
+    "capability": "visual.whiteboard_paint",
+    "elements": 10,
+    "layers": [
+      "sketch",
+      "ink",
+      "fill",
+      "detail"
+    ],
+    "duration_s": 12.0,
+    "draw_s": 9.6,
+    "hold_s": 2.4,
+    "travel_px": 2311.8,
+    "travel_input_px": 3433.4,
+    "travel_saved_px": 1121.7,
+    "paint_order": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom",
+      "ink-bloom",
+      "ink-stem",
+      "ink-leaf",
+      "fill-leaf",
+      "fill-bloom",
+      "detail-thorn",
+      "detail-highlight"
+    ],
+    "check": {
+      "findings": [],
+      "errors": 0,
+      "warnings": 0,
+      "ok": true
+    },
+    "ok": true,
+    "text": "تخطيط: 3 عنصر، 2.8 ث — sketch-leaf، sketch-stem، sketch-bloom\nحبر: 3 عنصر، 2.8 ث — ink-bloom، ink-stem، ink-leaf\nتعبئة: 2 عنصر، 3.2 ث — fill-leaf، fill-bloom\nتفاصيل: 2 عنصر، 0.7 ث — detail-thorn، detail-highlight\nدهان 9.6 ث + تثبيت 2.4 ث = 12.0 ث؛ مسار اليد 2312 بكسل (وفّر 1122 بكسل) — يُسلَّم"
+  },
+  "frame_at_end": {
+    "t": 12.0,
+    "duration_s": 12.0,
+    "phase": "done",
+    "layer": null,
+    "element": null,
+    "progress": 1.0,
+    "hand": null,
+    "painted": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom",
+      "ink-bloom",
+      "ink-stem",
+      "ink-leaf",
+      "fill-leaf",
+      "fill-bloom",
+      "detail-thorn",
+      "detail-highlight"
+    ],
+    "visible": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom",
+      "ink-bloom",
+      "ink-stem",
+      "ink-leaf",
+      "fill-leaf",
+      "fill-bloom",
+      "detail-thorn",
+      "detail-highlight"
+    ]
+  },
+  "frame_at_3s": {
+    "t": 3.0,
+    "duration_s": 12.0,
+    "phase": "ink",
+    "layer": "ink",
+    "element": "ink-bloom",
+    "progress": 0.1094,
+    "hand": [
+      800.0,
+      350.0
+    ],
+    "painted": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom"
+    ],
+    "visible": [
+      "sketch-leaf",
+      "sketch-stem",
+      "sketch-bloom"
+    ]
+  }
+}

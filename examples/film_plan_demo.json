@@ -1,0 +1,433 @@
+{
+  "source": "synthetic original Arabic dua-reel brief (no book/media text)",
+  "brief": {
+    "id": "dua-reel-30s",
+    "mode": "narrated",
+    "audience": "متابعو ريلات الدعاء",
+    "message": "دعاء الصباح يشرح الصدر ويطمئن القلب",
+    "duration_target_seconds": 30,
+    "brand": {
+      "name": "الوردة البيضاء"
+    },
+    "beats": [
+      {
+        "label": "دعاء الصباح يشرح الصدر",
+        "at_seconds": 0
+      },
+      {
+        "label": "الطمأنينة تملأ القلب",
+        "at_seconds": 6
+      },
+      {
+        "label": "الرزق يأتي مع الفجر",
+        "at_seconds": 12
+      },
+      {
+        "label": "دعاء الصباح نور وهداية",
+        "at_seconds": 18
+      },
+      {
+        "label": "خاتمة دعاء الصباح",
+        "at_seconds": 24
+      }
+    ],
+    "approved_claims": [
+      "دعاء الصباح يشرح الصدر",
+      "الطمأنينة تملأ القلب",
+      "الرزق يأتي مع الفجر"
+    ],
+    "audio": {
+      "narration": "دعاء الصباح بصوت المرجع",
+      "music": "",
+      "subtitles": [
+        "دعاء الصباح"
+      ]
+    },
+    "characters": [],
+    "layers": [
+      "text",
+      "background"
+    ]
+  },
+  "plan": {
+    "ok": true,
+    "errors": [],
+    "direction": {
+      "id": "dua-reel-30s",
+      "mode": "narrated",
+      "audience": "متابعو ريلات الدعاء",
+      "message": "دعاء الصباح يشرح الصدر ويطمئن القلب",
+      "idea": "دعاء الصباح يشرح الصدر ويطمئن القلب",
+      "mood": "سرد ودود مطمئن",
+      "palette": [
+        "#0f172a",
+        "#14b8a6",
+        "#f8fafc"
+      ],
+      "style": "drawn",
+      "cta": null,
+      "duration_target_seconds": 30.0,
+      "brand": {
+        "name": "الوردة البيضاء",
+        "tokens": {}
+      },
+      "beats": [
+        {
+          "label": "دعاء الصباح يشرح الصدر",
+          "at_seconds": 0.0,
+          "kind": "claim"
+        },
+        {
+          "label": "الطمأنينة تملأ القلب",
+          "at_seconds": 6.0,
+          "kind": "claim"
+        },
+        {
+          "label": "الرزق يأتي مع الفجر",
+          "at_seconds": 12.0,
+          "kind": "claim"
+        },
+        {
+          "label": "دعاء الصباح نور وهداية",
+          "at_seconds": 18.0,
+          "kind": "claim"
+        },
+        {
+          "label": "خاتمة دعاء الصباح",
+          "at_seconds": 24.0,
+          "kind": "claim"
+        }
+      ],
+      "shots": [
+        {
+          "label": "دعاء الصباح يشرح الصدر",
+          "start_s": 0.0,
+          "duration_s": 6.0,
+          "kind": "claim"
+        },
+        {
+          "label": "الطمأنينة تملأ القلب",
+          "start_s": 6.0,
+          "duration_s": 6.0,
+          "kind": "claim"
+        },
+        {
+          "label": "الرزق يأتي مع الفجر",
+          "start_s": 12.0,
+          "duration_s": 6.0,
+          "kind": "claim"
+        },
+        {
+          "label": "دعاء الصباح نور وهداية",
+          "start_s": 18.0,
+          "duration_s": 6.0,
+          "kind": "claim"
+        },
+        {
+          "label": "خاتمة دعاء الصباح",
+          "start_s": 24.0,
+          "duration_s": 6.0,
+          "kind": "claim"
+        }
+      ],
+      "approved_claims": [
+        "دعاء الصباح يشرح الصدر",
+        "الطمأنينة تملأ القلب",
+        "الرزق يأتي مع الفجر"
+      ],
+      "outputs": [
+        {
+          "name": "master",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30
+        }
+      ],
+      "audio": {
+        "music": "",
+        "narration": "دعاء الصباح بصوت المرجع",
+        "subtitles": [
+          "دعاء الصباح"
+        ]
+      },
+      "characters": [],
+      "layers": [
+        "text",
+        "background"
+      ]
+    },
+    "stages": [
+      {
+        "stage": "storyboard",
+        "order": 0,
+        "purpose_ar": "قائمة اللقطات: ماذا يحدث وبأي ترتيب ولمدة كم",
+        "artifact": "storyboard.json",
+        "produces": "storyboard.json",
+        "inputs": [
+          "shots",
+          "message",
+          "audience"
+        ],
+        "inputs_provided": [
+          "shots",
+          "message",
+          "audience"
+        ],
+        "missing_inputs": [],
+        "depends_on": [],
+        "status": "planned"
+      },
+      {
+        "stage": "animatic",
+        "order": 1,
+        "purpose_ar": "توقيت الستوريبورد: عدد الإطارات لكل لقطة والانتقالات",
+        "artifact": "animatic.json",
+        "produces": "animatic.json",
+        "inputs": [
+          "shots",
+          "fps",
+          "duration_s"
+        ],
+        "inputs_provided": [
+          "shots",
+          "fps",
+          "duration_s"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "storyboard"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "animation",
+        "order": 2,
+        "purpose_ar": "حركة الشخصيات والمشاهد على اللقطات",
+        "artifact": "animation.json",
+        "produces": "animation.json",
+        "inputs": [
+          "shots",
+          "characters"
+        ],
+        "inputs_provided": [
+          "shots",
+          "characters"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "animatic"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "lighting",
+        "order": 3,
+        "purpose_ar": "إضاءة النهار والغروب والليل والتوهج",
+        "artifact": "lighting.json",
+        "produces": "lighting.json",
+        "inputs": [
+          "shots",
+          "palette",
+          "mood"
+        ],
+        "inputs_provided": [
+          "shots",
+          "palette",
+          "mood"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "animation"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "rendering",
+        "order": 4,
+        "purpose_ar": "رسم الإطارات — تخطيط فقط، لا رندر فعلي في هذه الوحدة",
+        "artifact": "frames/",
+        "produces": "frames/",
+        "inputs": [
+          "shots",
+          "fps",
+          "outputs"
+        ],
+        "inputs_provided": [
+          "shots",
+          "fps",
+          "outputs"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "lighting"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "compositing",
+        "order": 5,
+        "purpose_ar": "ترتيب الطبقات بالعمق والمفاتيح والمسحات",
+        "artifact": "composite.json",
+        "produces": "composite.json",
+        "inputs": [
+          "shots",
+          "layers"
+        ],
+        "inputs_provided": [
+          "shots",
+          "layers"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "rendering"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "sound",
+        "order": 6,
+        "purpose_ar": "تصميم الصوت: شبكة النبضات والموسيقى والمؤثرات والمزج",
+        "artifact": "audio_mix.wav",
+        "produces": "audio_mix.wav",
+        "inputs": [
+          "audio",
+          "duration_s"
+        ],
+        "inputs_provided": [
+          "audio",
+          "duration_s"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "compositing"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "grade",
+        "order": 7,
+        "purpose_ar": "تدرج الألوان",
+        "artifact": "grade.json",
+        "produces": "grade.json",
+        "inputs": [
+          "shots",
+          "palette"
+        ],
+        "inputs_provided": [
+          "shots",
+          "palette"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "sound"
+        ],
+        "status": "planned"
+      },
+      {
+        "stage": "export",
+        "order": 8,
+        "purpose_ar": "تصدير الإطارات والصوت إلى MP4 والتحقق منه",
+        "artifact": "out.mp4",
+        "produces": "out.mp4",
+        "inputs": [
+          "outputs",
+          "fps",
+          "duration_s"
+        ],
+        "inputs_provided": [
+          "outputs",
+          "fps",
+          "duration_s"
+        ],
+        "missing_inputs": [],
+        "depends_on": [
+          "grade"
+        ],
+        "status": "planned"
+      }
+    ],
+    "claims": {
+      "ok": true,
+      "findings": [],
+      "covered_claims": [
+        "دعاء الصباح يشرح الصدر",
+        "الطمأنينة تملأ القلب",
+        "الرزق يأتي مع الفجر"
+      ],
+      "uncovered_claims": [],
+      "uncovered_beats": []
+    },
+    "local_only": true,
+    "paid_routes": false,
+    "shots": [
+      {
+        "label": "دعاء الصباح يشرح الصدر",
+        "start_s": 0.0,
+        "duration_s": 6.0,
+        "kind": "claim"
+      },
+      {
+        "label": "الطمأنينة تملأ القلب",
+        "start_s": 6.0,
+        "duration_s": 6.0,
+        "kind": "claim"
+      },
+      {
+        "label": "الرزق يأتي مع الفجر",
+        "start_s": 12.0,
+        "duration_s": 6.0,
+        "kind": "claim"
+      },
+      {
+        "label": "دعاء الصباح نور وهداية",
+        "start_s": 18.0,
+        "duration_s": 6.0,
+        "kind": "claim"
+      },
+      {
+        "label": "خاتمة دعاء الصباح",
+        "start_s": 24.0,
+        "duration_s": 6.0,
+        "kind": "claim"
+      }
+    ],
+    "duration_s": 30.0,
+    "total_frames": 900,
+    "fps": 30
+  },
+  "claims_check": {
+    "ok": true,
+    "findings": [],
+    "covered_claims": [
+      "دعاء الصباح يشرح الصدر",
+      "الطمأنينة تملأ القلب",
+      "الرزق يأتي مع الفجر"
+    ],
+    "uncovered_claims": [],
+    "uncovered_beats": []
+  },
+  "report": {
+    "capability": "direct.film_plan",
+    "stages": 9,
+    "duration_s": 30.0,
+    "total_frames": 900,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "missing": {},
+    "claims": {
+      "ok": true,
+      "findings": [],
+      "covered_claims": [
+        "دعاء الصباح يشرح الصدر",
+        "الطمأنينة تملأ القلب",
+        "الرزق يأتي مع الفجر"
+      ],
+      "uncovered_claims": [],
+      "uncovered_beats": []
+    },
+    "claims_ok": true,
+    "ok": true,
+    "text": "خطة فيلم: 9 مراحل / 30.0 ث / 900 إطار، 0 خطأ — جاهزة"
+  }
+}

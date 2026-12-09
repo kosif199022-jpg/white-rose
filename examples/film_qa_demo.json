@@ -1,0 +1,192 @@
+{
+  "capability": "edit.film_qa",
+  "note": "خطة لقطات تركيبية: حالة سليمة + حالة مخالفة",
+  "clean_case": {
+    "capability": "edit.film_qa",
+    "duration_s": 10.0,
+    "shots": 2,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "rules_checked": [
+      "bloom",
+      "camera_move",
+      "cut_time_jump",
+      "duration",
+      "grain",
+      "haze",
+      "label_square",
+      "light",
+      "one_idea",
+      "parallax",
+      "text_in_frame",
+      "unapproved_text"
+    ],
+    "ok": true,
+    "critic": {
+      "ok": true,
+      "ship": true,
+      "errors": 0,
+      "worst3": [
+        "readability",
+        "collision",
+        "label_alignment"
+      ],
+      "min_score": 9.0,
+      "round_no": 1,
+      "scores": {
+        "readability": 9.0,
+        "collision": 9.0,
+        "label_alignment": 9.0,
+        "text_contrast": 9.0,
+        "safe_zones": 9.0,
+        "edge_cuts": 9.0,
+        "seam_continuity": 9.0,
+        "motion_alive": 9.0
+      },
+      "findings": [],
+      "text": "الناقد جولة 1: 8 معايير، أسوأ 3 هي كل عنصر يُقرأ 9.0/10, لا تصادم 9.0/10, محاذاة التسميات 9.0/10؛ الأدنى 9.0/10 — يُشحَن"
+    },
+    "text": "فحص جودة الفيلم: 2 لقطة / 10.0 ث، 0 خطأ و0 تحذير — جاهز للرندر\nالناقد جولة 1: 8 معايير، أسوأ 3 هي كل عنصر يُقرأ 9.0/10, لا تصادم 9.0/10, محاذاة التسميات 9.0/10؛ الأدنى 9.0/10 — يُشحَن"
+  },
+  "violating_case": {
+    "capability": "edit.film_qa",
+    "duration_s": 12.5,
+    "shots": 2,
+    "errors": 4,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "bloom",
+        "severity": "warning",
+        "shot": "shot-2",
+        "rule": "التوهج",
+        "start_s": 0.0,
+        "end_s": 5.0,
+        "message": "وضع التوهج 'flat' توهج مسطح موحّد",
+        "hint": "استخدم حافة ساطعة رفيعة مع ضباب متدرج بدل التوهج المسطح."
+      },
+      {
+        "code": "camera_move",
+        "severity": "error",
+        "shot": "shot-2",
+        "rule": "حركة الكاميرا",
+        "start_s": 0.0,
+        "end_s": 5.0,
+        "message": "لا حركة كاميرا: كاميرا ثابتة تُقرأ كعرض شرائح",
+        "hint": "أضف حركة كاميرا بطيئة: اقتراب أو انجراف أو دوران 10–40 درجة."
+      },
+      {
+        "code": "grain",
+        "severity": "warning",
+        "shot": "shot-2",
+        "rule": "الحبيبات",
+        "start_s": 0.0,
+        "end_s": 5.0,
+        "message": "الحبيبات 0.40 فوق الحد 0.05",
+        "hint": "أبقِ الحبيبات منخفضة جدًا ودَع المُنقّي يقوم بعمله."
+      },
+      {
+        "code": "haze",
+        "severity": "warning",
+        "shot": "shot-2",
+        "rule": "الضباب",
+        "start_s": 0.0,
+        "end_s": 5.0,
+        "message": "لا ضباب: الموضوع يطفو على لا شيء",
+        "hint": "أضف قليلًا من الضباب (0.1–0.3) ليجلس الموضوع في شيء."
+      },
+      {
+        "code": "light",
+        "severity": "error",
+        "shot": "shot-2",
+        "rule": "الضوء الرئيسي",
+        "start_s": 0.0,
+        "end_s": 5.0,
+        "message": "لا ضوء رئيسي: اللقطة بلا اتجاه ضوء واضح",
+        "hint": "سمِّ الضوء الرئيسي واتجاهه في الموجز، وأضف حافة أو ملئًا."
+      },
+      {
+        "code": "cut_time_jump",
+        "severity": "error",
+        "shot": "shot-2",
+        "rule": "اتصال القطع",
+        "start_s": 7.5,
+        "end_s": 7.5,
+        "message": "القطع بين shot-1 وshot-2 يقفز زمنيًا 2.500 ث (بداية 7.500 بعد نهاية 5.000)",
+        "hint": "ألصق اللقطات زمنيًا: بداية كل لقطة تساوي نهاية سابقتها."
+      },
+      {
+        "code": "unapproved_text",
+        "severity": "error",
+        "shot": "shot-2",
+        "rule": "النص المعتمد",
+        "start_s": 7.5,
+        "end_s": 12.5,
+        "message": "نص غير معتمد على الشاشة في shot-2: 'نص لم يعتمده أحد'",
+        "hint": "اعتمد النص أولًا أو احذفه من اللقطة."
+      }
+    ],
+    "rules_checked": [
+      "bloom",
+      "camera_move",
+      "cut_time_jump",
+      "duration",
+      "grain",
+      "haze",
+      "label_square",
+      "light",
+      "one_idea",
+      "parallax",
+      "text_in_frame",
+      "unapproved_text"
+    ],
+    "ok": false,
+    "critic": {
+      "ok": false,
+      "ship": false,
+      "errors": 2,
+      "worst3": [
+        "motion_alive",
+        "seam_continuity",
+        "readability"
+      ],
+      "min_score": 5.0,
+      "round_no": 1,
+      "scores": {
+        "readability": 9.0,
+        "collision": 9.0,
+        "label_alignment": 9.0,
+        "text_contrast": 9.0,
+        "safe_zones": 9.0,
+        "edge_cuts": 9.0,
+        "seam_continuity": 6.0,
+        "motion_alive": 5.0
+      },
+      "findings": [
+        {
+          "code": "critic-below-ship",
+          "severity": "error",
+          "shot": "",
+          "rule": "وصلات نظيفة",
+          "start_s": 7.0,
+          "end_s": 7.0,
+          "message": "الناقد: وصلات نظيفة سجّل 6.0/10 (أقل من 8 للشحن): لا دليل مسجّل",
+          "hint": "أصلح وصلات نظيفة إلى 8/10 على الأقل قبل الشحن"
+        },
+        {
+          "code": "critic-below-ship",
+          "severity": "error",
+          "shot": "",
+          "rule": "الحركة حية",
+          "start_s": 8.0,
+          "end_s": 8.0,
+          "message": "الناقد: الحركة حية سجّل 5.0/10 (أقل من 8 للشحن): لا دليل مسجّل",
+          "hint": "أصلح الحركة حية إلى 8/10 على الأقل قبل الشحن"
+        }
+      ],
+      "text": "الناقد جولة 1: 8 معايير، أسوأ 3 هي الحركة حية 5.0/10, وصلات نظيفة 6.0/10, كل عنصر يُقرأ 9.0/10؛ الأدنى 5.0/10 — لا يُشحَن"
+    },
+    "text": "فحص جودة الفيلم: 2 لقطة / 12.5 ث، 4 خطأ و3 تحذير — ممنوع الرندر\n[bloom] shot-2: وضع التوهج 'flat' توهج مسطح موحّد\n[camera_move] shot-2: لا حركة كاميرا: كاميرا ثابتة تُقرأ كعرض شرائح\n[grain] shot-2: الحبيبات 0.40 فوق الحد 0.05\n[haze] shot-2: لا ضباب: الموضوع يطفو على لا شيء\n[light] shot-2: لا ضوء رئيسي: اللقطة بلا اتجاه ضوء واضح\n[cut_time_jump] shot-2: القطع بين shot-1 وshot-2 يقفز زمنيًا 2.500 ث (بداية 7.500 بعد نهاية 5.000)\n[unapproved_text] shot-2: نص غير معتمد على الشاشة في shot-2: 'نص لم يعتمده أحد'\nالناقد جولة 1: 8 معايير، أسوأ 3 هي الحركة حية 5.0/10, وصلات نظيفة 6.0/10, كل عنصر يُقرأ 9.0/10؛ الأدنى 5.0/10 — لا يُشحَن"
+  }
+}

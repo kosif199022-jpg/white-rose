@@ -1,0 +1,259 @@
+{
+  "source": "synthetic brief and synthetic scene observations (no book/media text, no real image)",
+  "brief": "dua reel at dusk: the two characters listen to a recitation in a quiet courtyard, lantern light",
+  "kind": "figure",
+  "direction": {
+    "kind": "figure",
+    "brief": "dua reel at dusk: the two characters listen to a recitation in a quiet courtyard, lantern light",
+    "shot_plan": {
+      "view": "three-quarter view, full figure, about two metres away",
+      "framing": "full figure with the enclosing rectangle fixed first",
+      "light": "single warm lantern light from the side",
+      "palette": "limited harmonious palette: burgundy, maroon, grey, warm skin tones",
+      "background": "plain unobtrusive background that stays behind the figures",
+      "style": "classical figure painting, natural proportions",
+      "mood": "calm and warm, gentle movement",
+      "subject": "the two characters as they usually appear, in everyday dress",
+      "composition": "figures on thirds intersections, clear ground line",
+      "role": "figure painter",
+      "medium": "oil painting",
+      "aspect": "9:16",
+      "setting": "a quiet courtyard at dusk, one lantern",
+      "action": "standing side by side, listening"
+    },
+    "characters": {
+      "girl": "a girl with a long brown braid, burgundy coat and red boots",
+      "boy": "a boy with curly brown hair, black glasses, maroon scarf and grey coat"
+    },
+    "image_prompt": "Role: figure painter.\nSubject: dua reel at dusk: the two characters listen to a recitation in a quiet courtyard, lantern light.\nCharacters: a girl with a long brown braid, burgundy coat and red boots; a boy with curly brown hair, black glasses, maroon scarf and grey coat. Only these two characters appear; no third character, no extra people, no invented names.\nAction: standing side by side, listening.\nSetting: a quiet courtyard at dusk, one lantern.\nCamera: three-quarter view, full figure, about two metres away; framing: full figure with the enclosing rectangle fixed first.\nLight: single warm lantern light from the side.\nPalette: limited harmonious palette: burgundy, maroon, grey, warm skin tones.\nBackground: plain unobtrusive background that stays behind the figures.\nComposition: figures on thirds intersections, clear ground line.\nStyle: classical figure painting, natural proportions, oil painting.\nMood: calm and warm, gentle movement.\nFormat: still image, aspect ratio 9:16.\nExclude: no on-screen text, no subtitles, no watermark, no third character, no extra characters, no caricature, no deformed hands, no blurry, no low quality.\nFacts to check: the girl keeps her long brown braid, burgundy coat and red boots; the boy keeps his curly brown hair, black glasses, maroon scarf and grey coat.",
+    "negative_prompt": "no on-screen text, no subtitles, no watermark, no third character, no extra characters, no caricature, no deformed hands, no blurry, no low quality",
+    "rules_applied": [
+      "COLLIER-5",
+      "COLLIER-7",
+      "COLLIER-9",
+      "CIVARDI-9",
+      "CIVARDI-10",
+      "CIVARDI-12",
+      "BARGUE-7",
+      "BARGUE-14",
+      "BARGUE-16",
+      "BARGUE-17",
+      "GURNEY-7",
+      "GURNEY-8",
+      "GURNEY-23",
+      "PROMPT-PERSONA",
+      "PROMPT-TEMPLATE",
+      "PROMPT-FACTCHECK",
+      "PROMPT-REFLECTION",
+      "PROMPT-CONTEXT",
+      "PROMPT-ALTERNATIVES",
+      "DIRECTOR-RULE-PROMPT-ANATOMY",
+      "DIRECTOR-RULE-WORKFLOW-4Q",
+      "DIRECTOR-RULE-PROGRAMMING-PROMPT-ANATOMY-6",
+      "DIRECTOR-RULE-FUNNEL-IMAGE-BRIEF",
+      "DIRECTOR-RULE-CREATOR-PROMPT-COMPLETE",
+      "DIRECTOR-RULE-VAULT-SLOTS-8",
+      "DIRECTOR-RULE-PROMPT-ANATOMY-6",
+      "DIRECTOR-RULE-ASKING-ANATOMY",
+      "SCHMIDT-ELICIT",
+      "SCHMIDT-STOP",
+      "SCHMIDT-CONTRADICTION",
+      "SCHMIDT-DERIVE",
+      "SCHMIDT-QUALITY",
+      "SCHMIDT-NARROW",
+      "DIRECTOR-RULE-ROLE-PRECISION-CONTEXT",
+      "DIRECTOR-RULE-DEV-PROMPT-DISCIPLINE",
+      "DIRECTOR-RULE-STEELE-4-INGREDIENTS",
+      "PROMPTENG-34",
+      "DIRECTOR-RULE-COPY-CHAIN-A-B",
+      "PROMPT-FORMULA",
+      "DIRECTOR-RULE-CREATE-SLOTS",
+      "DIRECTOR-RULE-DOMAIN-PACK",
+      "DIRECTOR-RULE-ENTERPRISE-PROMPT-STRUCTURE",
+      "DIRECTOR-RULE-EXPLICIT-CONSTRAINT",
+      "DIRECTOR-RULE-PROMPT-PRESCRIPTIVE-STRUCTURE",
+      "profit_prompt_slots",
+      "educational_prompt_slots",
+      "EDU-PROMPT-NUMBERS",
+      "EDU-PROMPT-ONE-AT-A-TIME",
+      "DIRECTOR-RULE-ARABIC-500-SHAPE",
+      "DIRECTOR-RULE-MICROSOFT-ANATOMY",
+      "gemini_prompt_ten_components",
+      "prompt_injection_guard",
+      "arabic_openai_prompt_structure",
+      "midjourney_four_slot_structure",
+      "midjourney_prompt_formula",
+      "photoreal_prompt_slots",
+      "fantasy_prompt_world",
+      "midjourney_three_parts",
+      "mj_v5_params",
+      "abstract_prompt_slots",
+      "sref_style_lock",
+      "midjourney_craft_11",
+      "image_formula_10",
+      "dalle_photo_variables",
+      "sd_two_structures",
+      "leonardo_prompt_formula",
+      "leonardo_generator_two_structures",
+      "leonardo_examples_two_modes",
+      "firefly_prompt_formula",
+      "dalle_prompt_ladder",
+      "sd_prompt_anatomy",
+      "letsenhance_three_part_prompt",
+      "knight_dragon_identity_lock",
+      "illustration_prompt_ladder",
+      "ugc_ad_five_step_prompt",
+      "faceless_fitness_workflow",
+      "AHLFORS-4",
+      "AHLFORS-34",
+      "APOSTOL-13",
+      "APOSTOL-30",
+      "STEWART-24",
+      "STEWART-34",
+      "STEWART-42",
+      "SPIVAK-6",
+      "JUDSON-12",
+      "BURTON-36",
+      "AXLER-27"
+    ],
+    "rules_total": 102,
+    "overrides": [
+      {
+        "option": "light",
+        "value": "single warm lantern light from the side",
+        "rules_touched": [
+          "CIVARDI-12"
+        ],
+        "note": "overrides rule default CIVARDI-12"
+      },
+      {
+        "option": "setting",
+        "value": "a quiet courtyard at dusk, one lantern",
+        "rules_touched": [],
+        "note": "no lesson rule attached"
+      }
+    ]
+  },
+  "observations": {
+    "characters": "the two characters plus a third man standing behind them",
+    "likeness": "likeness is clear and recognisable",
+    "usual_appearance": "both in everyday dress as usual",
+    "caricature": "natural proportions, no exaggeration",
+    "dignity": "calm and dignified expressions",
+    "framing": "full figure, well framed",
+    "view": "three-quarter view",
+    "background": "plain unobtrusive background",
+    "light": "single soft lantern light",
+    "value_separation": "clear separation of light and shadow",
+    "shadow": "shadow with detail and reflected light",
+    "gamut": "limited harmonious palette",
+    "text_in_image": "the dua words written as title text inside the image"
+  },
+  "critique": {
+    "verdict": "revise",
+    "failed": [
+      "characters",
+      "text_in_image"
+    ],
+    "checks": [
+      {
+        "rule": "ROSE-CHARACTER-LOCK",
+        "aspect": "characters",
+        "status": "fail",
+        "note": "observation contradicts the rule: the two characters plus a third man standing behind them"
+      },
+      {
+        "rule": "COLLIER-1",
+        "aspect": "likeness",
+        "status": "pass",
+        "note": "observation matches the rule: likeness is clear and recognisable"
+      },
+      {
+        "rule": "COLLIER-3",
+        "aspect": "usual_appearance",
+        "status": "pass",
+        "note": "observation matches the rule: both in everyday dress as usual"
+      },
+      {
+        "rule": "COLLIER-5",
+        "aspect": "caricature",
+        "status": "pass",
+        "note": "observation matches the rule: natural proportions, no exaggeration"
+      },
+      {
+        "rule": "COLLIER-7",
+        "aspect": "dignity",
+        "status": "pass",
+        "note": "observation matches the rule: calm and dignified expressions"
+      },
+      {
+        "rule": "CIVARDI-7",
+        "aspect": "framing",
+        "status": "pass",
+        "note": "observation matches the rule: full figure, well framed"
+      },
+      {
+        "rule": "CIVARDI-9",
+        "aspect": "view",
+        "status": "pass",
+        "note": "observation matches the rule: three-quarter view"
+      },
+      {
+        "rule": "CIVARDI-11",
+        "aspect": "background",
+        "status": "pass",
+        "note": "observation matches the rule: plain unobtrusive background"
+      },
+      {
+        "rule": "CIVARDI-12",
+        "aspect": "light",
+        "status": "pass",
+        "note": "observation matches the rule: single soft lantern light"
+      },
+      {
+        "rule": "GURNEY-7",
+        "aspect": "value_separation",
+        "status": "pass",
+        "note": "observation matches the rule: clear separation of light and shadow"
+      },
+      {
+        "rule": "GURNEY-8",
+        "aspect": "shadow",
+        "status": "pass",
+        "note": "observation matches the rule: shadow with detail and reflected light"
+      },
+      {
+        "rule": "GURNEY-23",
+        "aspect": "gamut",
+        "status": "pass",
+        "note": "observation matches the rule: limited harmonious palette"
+      },
+      {
+        "rule": "ROSE-NO-TEXT",
+        "aspect": "text_in_image",
+        "status": "fail",
+        "note": "observation contradicts the rule: the dua words written as title text inside the image"
+      },
+      {
+        "rule": "DIRECTOR-RULE-PROMPT-ANATOMY",
+        "aspect": "prompt_anatomy",
+        "status": "pass",
+        "note": "prompt anatomy complete: role, subject, characters, action, camera, format"
+      },
+      {
+        "rule": "ROSE-CHARACTER-LOCK",
+        "aspect": "prompt_characters",
+        "status": "pass",
+        "note": "prompt names exactly the two approved characters"
+      },
+      {
+        "rule": "ROSE-NO-TEXT",
+        "aspect": "prompt_no_text",
+        "status": "pass",
+        "note": "prompt excludes on-screen text"
+      }
+    ],
+    "revised_prompt": "Role: figure painter.\nSubject: dua reel at dusk: the two characters listen to a recitation in a quiet courtyard, lantern light.\nCharacters: a girl with a long brown braid, burgundy coat and red boots; a boy with curly brown hair, black glasses, maroon scarf and grey coat. Only these two characters appear; no third character, no extra people, no invented names.\nAction: standing side by side, listening.\nSetting: a quiet courtyard at dusk, one lantern.\nCamera: three-quarter view, full figure, about two metres away; framing: full figure with the enclosing rectangle fixed first.\nLight: single warm lantern light from the side.\nPalette: limited harmonious palette: burgundy, maroon, grey, warm skin tones.\nBackground: plain unobtrusive background that stays behind the figures.\nComposition: figures on thirds intersections, clear ground line.\nStyle: classical figure painting, natural proportions, oil painting.\nMood: calm and warm, gentle movement.\nFormat: still image, aspect ratio 9:16.\nExclude: no on-screen text, no subtitles, no watermark, no third character, no extra characters, no caricature, no deformed hands, no blurry, no low quality.\nFacts to check: the girl keeps her long brown braid, burgundy coat and red boots; the boy keeps his curly brown hair, black glasses, maroon scarf and grey coat.\n\nCorrections (address only these):\n- [ROSE-CHARACTER-LOCK] characters: Keep only the two approved characters; remove any third or extra person from the scene.\n- [ROSE-NO-TEXT] text_in_image: Remove all text from inside the image; words belong on the video, not in the picture."
+  },
+  "text": "المخرج (figure): 87 قاعدة مطبقة من 102، البرومبت جاهز\nالنقد: يُراجَع — 2 مخالفة: characters, text_in_image\n[ROSE-CHARACTER-LOCK] characters: observation contradicts the rule: the two characters plus a third man standing behind them\n[ROSE-NO-TEXT] text_in_image: observation contradicts the rule: the dua words written as title text inside the image\nالبرومبت المراجَع جاهز في revised_prompt."
+}

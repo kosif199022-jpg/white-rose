@@ -1,0 +1,1271 @@
+{
+  "source": "synthetic original scene (no book/media material): a character walks along a gentle arc with a parallax background",
+  "capability": "motion.craft",
+  "spec": {
+    "fps": 30,
+    "duration_s": 4.0,
+    "arc": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          50,
+          0
+        ],
+        [
+          75,
+          -5
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          125,
+          5
+        ],
+        [
+          150,
+          0
+        ],
+        [
+          175,
+          -5
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "radius_px": 100.0,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start_angle_rad": -1.5707963267948966,
+      "direction": 1
+    },
+    "parallax": {
+      "layers": [
+        {
+          "name": "sky",
+          "width": 1080,
+          "parallax": 0.0,
+          "speed": 0.0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "name": "hills",
+          "width": 540,
+          "parallax": 0.25,
+          "speed": 135.0,
+          "y": 620,
+          "z": 1
+        },
+        {
+          "name": "trees",
+          "width": 360,
+          "parallax": 0.5,
+          "speed": 90.0,
+          "y": 780,
+          "z": 2
+        },
+        {
+          "name": "bushes",
+          "width": 270,
+          "parallax": 0.9,
+          "speed": 135.0,
+          "y": 980,
+          "z": 3
+        }
+      ],
+      "loop_s": 4.0,
+      "viewport_w": 1080,
+      "camera_speed_px_s": 60.0
+    },
+    "cel": {
+      "loop_frames": 48,
+      "actors": [
+        {
+          "name": "walker",
+          "cels": 8
+        },
+        {
+          "name": "bird",
+          "cels": 6
+        },
+        {
+          "name": "flag",
+          "cels": 4
+        }
+      ]
+    },
+    "gesture": {
+      "masses": [
+        {
+          "kind": "ellipse",
+          "bbox": [
+            85,
+            10,
+            115,
+            40
+          ]
+        },
+        {
+          "kind": "ellipse",
+          "bbox": [
+            70,
+            45,
+            130,
+            110
+          ]
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              80,
+              110
+            ],
+            [
+              95,
+              110
+            ],
+            [
+              100,
+              145
+            ],
+            [
+              75,
+              145
+            ]
+          ]
+        }
+      ],
+      "skeleton": [
+        [
+          100,
+          20
+        ],
+        [
+          95,
+          50
+        ],
+        [
+          105,
+          80
+        ],
+        [
+          98,
+          110
+        ],
+        [
+          102,
+          140
+        ]
+      ],
+      "size": [
+        200,
+        150
+      ]
+    },
+    "squash": {
+      "width": 120.0,
+      "height": 180.0,
+      "steps": [
+        {
+          "t": 0.0,
+          "stretch": 1.0
+        },
+        {
+          "t": 0.4,
+          "stretch": 1.15
+        },
+        {
+          "t": 0.8,
+          "stretch": 0.85
+        },
+        {
+          "t": 1.2,
+          "stretch": 1.0
+        }
+      ],
+      "fps": 30,
+      "duration_s": 1.2
+    }
+  },
+  "plan": {
+    "kind": "scene",
+    "fps": 30,
+    "duration_s": 4.0,
+    "sections": {
+      "arc": {
+        "kind": "arc",
+        "radius_px": 100.0,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "direction": 1,
+        "start_angle_rad": -1.5707963267948966,
+        "span_rad": 2.0,
+        "span_requested_rad": 2.0,
+        "span_clamped": false,
+        "tracking_scale": 1.0,
+        "total_length_px": 200.0,
+        "points": [
+          {
+            "x": 0.0,
+            "y": -100.0,
+            "angle_rad": -1.570796,
+            "rotation_deg": 0.0,
+            "offset_y": 0.0,
+            "arc_length": 0.0
+          },
+          {
+            "x": 25.977416,
+            "y": -101.735804,
+            "angle_rad": -1.320796,
+            "rotation_deg": 14.323945,
+            "offset_y": 5.0,
+            "arc_length": 25.0
+          },
+          {
+            "x": 47.942554,
+            "y": -87.758256,
+            "angle_rad": -1.070796,
+            "rotation_deg": 28.64789,
+            "offset_y": 0.0,
+            "arc_length": 50.0
+          },
+          {
+            "x": 64.755682,
+            "y": -69.510443,
+            "angle_rad": -0.820796,
+            "rotation_deg": 42.971835,
+            "offset_y": -5.0,
+            "arc_length": 75.0
+          },
+          {
+            "x": 84.147098,
+            "y": -54.030231,
+            "angle_rad": -0.570796,
+            "rotation_deg": 57.29578,
+            "offset_y": 0.0,
+            "arc_length": 100.0
+          },
+          {
+            "x": 99.643385,
+            "y": -33.108848,
+            "angle_rad": -0.320796,
+            "rotation_deg": 71.619724,
+            "offset_y": 5.0,
+            "arc_length": 125.0
+          },
+          {
+            "x": 99.749499,
+            "y": -7.07372,
+            "angle_rad": -0.070796,
+            "rotation_deg": 85.943669,
+            "offset_y": 0.0,
+            "arc_length": 150.0
+          },
+          {
+            "x": 93.478665,
+            "y": 16.933375,
+            "angle_rad": 0.179204,
+            "rotation_deg": 100.267614,
+            "offset_y": -5.0,
+            "arc_length": 175.0
+          },
+          {
+            "x": 90.929743,
+            "y": 41.614684,
+            "angle_rad": 0.429204,
+            "rotation_deg": 114.591559,
+            "offset_y": 0.0,
+            "arc_length": 200.0
+          }
+        ],
+        "chord_sagitta_px": [
+          0.784326,
+          0.784326,
+          0.784326,
+          0.784326,
+          0.784326,
+          0.784326,
+          0.784326,
+          0.784326
+        ]
+      },
+      "parallax": {
+        "kind": "parallax",
+        "loop_s": 4.0,
+        "viewport_w": 1080,
+        "camera_speed_px_s": 60.0,
+        "layers": [
+          {
+            "name": "sky",
+            "width": 1080.0,
+            "parallax": 0.0,
+            "speed": 0.0,
+            "y": 0.0,
+            "z": 0,
+            "order": 0,
+            "repeat": true,
+            "tiles": 3,
+            "travel_px": 0.0,
+            "tiles_exact": 0.0,
+            "closes": true,
+            "remainder_px": 0.0,
+            "fix_speeds": []
+          },
+          {
+            "name": "hills",
+            "width": 540.0,
+            "parallax": 0.25,
+            "speed": 135.0,
+            "y": 620.0,
+            "z": 1,
+            "order": 1,
+            "repeat": true,
+            "tiles": 4,
+            "travel_px": 540.0,
+            "tiles_exact": 1.0,
+            "closes": true,
+            "remainder_px": 0.0,
+            "fix_speeds": []
+          },
+          {
+            "name": "trees",
+            "width": 360.0,
+            "parallax": 0.5,
+            "speed": 90.0,
+            "y": 780.0,
+            "z": 2,
+            "order": 2,
+            "repeat": true,
+            "tiles": 5,
+            "travel_px": 360.0,
+            "tiles_exact": 1.0,
+            "closes": true,
+            "remainder_px": 0.0,
+            "fix_speeds": []
+          },
+          {
+            "name": "bushes",
+            "width": 270.0,
+            "parallax": 0.9,
+            "speed": 135.0,
+            "y": 980.0,
+            "z": 3,
+            "order": 3,
+            "repeat": true,
+            "tiles": 6,
+            "travel_px": 540.0,
+            "tiles_exact": 2.0,
+            "closes": true,
+            "remainder_px": 0.0,
+            "fix_speeds": []
+          }
+        ]
+      },
+      "cel": {
+        "kind": "cel",
+        "loop_frames": 48,
+        "actors": [
+          {
+            "name": "walker",
+            "cels": 8,
+            "closes": true,
+            "cycles": 6.0,
+            "frames_per_cel": 6.0,
+            "fix_loop_frames": []
+          },
+          {
+            "name": "bird",
+            "cels": 6,
+            "closes": true,
+            "cycles": 8.0,
+            "frames_per_cel": 8.0,
+            "fix_loop_frames": []
+          },
+          {
+            "name": "flag",
+            "cels": 4,
+            "closes": true,
+            "cycles": 12.0,
+            "frames_per_cel": 12.0,
+            "fix_loop_frames": []
+          }
+        ]
+      },
+      "gesture": {
+        "kind": "gesture",
+        "size": [
+          200,
+          150
+        ],
+        "silhouette": {
+          "areas": [
+            716,
+            3068,
+            700
+          ],
+          "worst_overlap": 0.0,
+          "worst_pair": null,
+          "silhouette_fraction": 0.149467,
+          "components": 3,
+          "legible": true
+        },
+        "masses": [
+          {
+            "kind": "ellipse",
+            "bbox": [
+              85,
+              10,
+              115,
+              40
+            ]
+          },
+          {
+            "kind": "ellipse",
+            "bbox": [
+              70,
+              45,
+              130,
+              110
+            ]
+          },
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                80,
+                110
+              ],
+              [
+                95,
+                110
+              ],
+              [
+                100,
+                145
+              ],
+              [
+                75,
+                145
+              ]
+            ]
+          }
+        ],
+        "flow": {
+          "max_turn_deg": 31.568971,
+          "mean_turn_deg": 26.731636,
+          "smooth": true,
+          "curve": "s",
+          "curvature_sign_changes": 2
+        },
+        "skeleton": [
+          [
+            100.0,
+            20.0
+          ],
+          [
+            95.0,
+            50.0
+          ],
+          [
+            105.0,
+            80.0
+          ],
+          [
+            98.0,
+            110.0
+          ],
+          [
+            102.0,
+            140.0
+          ]
+        ]
+      },
+      "squash": {
+        "kind": "squash",
+        "width": 120.0,
+        "height": 180.0,
+        "steps": [
+          {
+            "t": 0.0,
+            "stretch": 1.0
+          },
+          {
+            "t": 0.4,
+            "stretch": 1.15
+          },
+          {
+            "t": 0.8,
+            "stretch": 0.85
+          },
+          {
+            "t": 1.2,
+            "stretch": 1.0
+          }
+        ],
+        "fps": 30,
+        "duration_s": 1.2,
+        "area": 21600.0
+      }
+    }
+  },
+  "report": {
+    "capability": "motion.craft",
+    "duration_s": 4.0,
+    "fps": 30,
+    "sections": [
+      "arc",
+      "cel",
+      "gesture",
+      "parallax",
+      "squash"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "ok": true,
+    "text": "حرفة حركة: أقسام arc, cel, gesture, parallax, squash، 0 خطأ — تُسلَّم\nكل الأقسام تُغلق وتُقرأ: القوس على دائرته، والطبقات بلا قفزة، والخلايا تعيد نفسها، والصورة الظلية مقروءة، والمساحة محفوظة."
+  },
+  "frames": {
+    "0.0": {
+      "t": 0.0,
+      "arc": [
+        {
+          "x": 0.0,
+          "y": -100.0,
+          "angle_rad": -1.570796,
+          "rotation_deg": 0.0,
+          "offset_y": 0.0,
+          "arc_length": 0.0
+        },
+        {
+          "x": 25.977416,
+          "y": -101.735804,
+          "angle_rad": -1.320796,
+          "rotation_deg": 14.323945,
+          "offset_y": 5.0,
+          "arc_length": 25.0
+        },
+        {
+          "x": 47.942554,
+          "y": -87.758256,
+          "angle_rad": -1.070796,
+          "rotation_deg": 28.64789,
+          "offset_y": 0.0,
+          "arc_length": 50.0
+        },
+        {
+          "x": 64.755682,
+          "y": -69.510443,
+          "angle_rad": -0.820796,
+          "rotation_deg": 42.971835,
+          "offset_y": -5.0,
+          "arc_length": 75.0
+        },
+        {
+          "x": 84.147098,
+          "y": -54.030231,
+          "angle_rad": -0.570796,
+          "rotation_deg": 57.29578,
+          "offset_y": 0.0,
+          "arc_length": 100.0
+        },
+        {
+          "x": 99.643385,
+          "y": -33.108848,
+          "angle_rad": -0.320796,
+          "rotation_deg": 71.619724,
+          "offset_y": 5.0,
+          "arc_length": 125.0
+        },
+        {
+          "x": 99.749499,
+          "y": -7.07372,
+          "angle_rad": -0.070796,
+          "rotation_deg": 85.943669,
+          "offset_y": 0.0,
+          "arc_length": 150.0
+        },
+        {
+          "x": 93.478665,
+          "y": 16.933375,
+          "angle_rad": 0.179204,
+          "rotation_deg": 100.267614,
+          "offset_y": -5.0,
+          "arc_length": 175.0
+        },
+        {
+          "x": 90.929743,
+          "y": 41.614684,
+          "angle_rad": 0.429204,
+          "rotation_deg": 114.591559,
+          "offset_y": 0.0,
+          "arc_length": 200.0
+        }
+      ],
+      "parallax": {
+        "camera_x": 0.0,
+        "layers": [
+          {
+            "name": "sky",
+            "y": 0.0,
+            "xs": [
+              -1080.0,
+              0.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "hills",
+            "y": 620.0,
+            "xs": [
+              -540.0,
+              0.0,
+              540.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "trees",
+            "y": 780.0,
+            "xs": [
+              -360.0,
+              0.0,
+              360.0,
+              720.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "bushes",
+            "y": 980.0,
+            "xs": [
+              -270.0,
+              0.0,
+              270.0,
+              540.0,
+              810.0,
+              1080.0
+            ]
+          }
+        ]
+      },
+      "cel": {
+        "frame": 0,
+        "wrapped_frame": 0,
+        "cels": {
+          "walker": 0,
+          "bird": 0,
+          "flag": 0
+        }
+      },
+      "gesture": {
+        "legible": true,
+        "flow_smooth": true,
+        "curve": "s"
+      },
+      "squash": {
+        "t": 0.0,
+        "stretch": 1.0,
+        "width": 120.0,
+        "height": 180.0,
+        "area": 21600.0
+      }
+    },
+    "1.0": {
+      "t": 1.0,
+      "arc": [
+        {
+          "x": 0.0,
+          "y": -100.0,
+          "angle_rad": -1.570796,
+          "rotation_deg": 0.0,
+          "offset_y": 0.0,
+          "arc_length": 0.0
+        },
+        {
+          "x": 25.977416,
+          "y": -101.735804,
+          "angle_rad": -1.320796,
+          "rotation_deg": 14.323945,
+          "offset_y": 5.0,
+          "arc_length": 25.0
+        },
+        {
+          "x": 47.942554,
+          "y": -87.758256,
+          "angle_rad": -1.070796,
+          "rotation_deg": 28.64789,
+          "offset_y": 0.0,
+          "arc_length": 50.0
+        },
+        {
+          "x": 64.755682,
+          "y": -69.510443,
+          "angle_rad": -0.820796,
+          "rotation_deg": 42.971835,
+          "offset_y": -5.0,
+          "arc_length": 75.0
+        },
+        {
+          "x": 84.147098,
+          "y": -54.030231,
+          "angle_rad": -0.570796,
+          "rotation_deg": 57.29578,
+          "offset_y": 0.0,
+          "arc_length": 100.0
+        },
+        {
+          "x": 99.643385,
+          "y": -33.108848,
+          "angle_rad": -0.320796,
+          "rotation_deg": 71.619724,
+          "offset_y": 5.0,
+          "arc_length": 125.0
+        },
+        {
+          "x": 99.749499,
+          "y": -7.07372,
+          "angle_rad": -0.070796,
+          "rotation_deg": 85.943669,
+          "offset_y": 0.0,
+          "arc_length": 150.0
+        },
+        {
+          "x": 93.478665,
+          "y": 16.933375,
+          "angle_rad": 0.179204,
+          "rotation_deg": 100.267614,
+          "offset_y": -5.0,
+          "arc_length": 175.0
+        },
+        {
+          "x": 90.929743,
+          "y": 41.614684,
+          "angle_rad": 0.429204,
+          "rotation_deg": 114.591559,
+          "offset_y": 0.0,
+          "arc_length": 200.0
+        }
+      ],
+      "parallax": {
+        "camera_x": 60.0,
+        "layers": [
+          {
+            "name": "sky",
+            "y": 0.0,
+            "xs": [
+              -1080.0,
+              0.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "hills",
+            "y": 620.0,
+            "xs": [
+              -15.0,
+              525.0,
+              1065.0,
+              1605.0
+            ]
+          },
+          {
+            "name": "trees",
+            "y": 780.0,
+            "xs": [
+              -30.0,
+              330.0,
+              690.0,
+              1050.0,
+              1410.0
+            ]
+          },
+          {
+            "name": "bushes",
+            "y": 980.0,
+            "xs": [
+              -54.0,
+              216.0,
+              486.0,
+              756.0,
+              1026.0,
+              1296.0
+            ]
+          }
+        ]
+      },
+      "cel": {
+        "frame": 30,
+        "wrapped_frame": 30,
+        "cels": {
+          "walker": 5,
+          "bird": 3,
+          "flag": 2
+        }
+      },
+      "gesture": {
+        "legible": true,
+        "flow_smooth": true,
+        "curve": "s"
+      },
+      "squash": {
+        "t": 1.0,
+        "stretch": 0.925,
+        "width": 129.72973,
+        "height": 166.5,
+        "area": 21600.000045
+      }
+    },
+    "2.0": {
+      "t": 2.0,
+      "arc": [
+        {
+          "x": 0.0,
+          "y": -100.0,
+          "angle_rad": -1.570796,
+          "rotation_deg": 0.0,
+          "offset_y": 0.0,
+          "arc_length": 0.0
+        },
+        {
+          "x": 25.977416,
+          "y": -101.735804,
+          "angle_rad": -1.320796,
+          "rotation_deg": 14.323945,
+          "offset_y": 5.0,
+          "arc_length": 25.0
+        },
+        {
+          "x": 47.942554,
+          "y": -87.758256,
+          "angle_rad": -1.070796,
+          "rotation_deg": 28.64789,
+          "offset_y": 0.0,
+          "arc_length": 50.0
+        },
+        {
+          "x": 64.755682,
+          "y": -69.510443,
+          "angle_rad": -0.820796,
+          "rotation_deg": 42.971835,
+          "offset_y": -5.0,
+          "arc_length": 75.0
+        },
+        {
+          "x": 84.147098,
+          "y": -54.030231,
+          "angle_rad": -0.570796,
+          "rotation_deg": 57.29578,
+          "offset_y": 0.0,
+          "arc_length": 100.0
+        },
+        {
+          "x": 99.643385,
+          "y": -33.108848,
+          "angle_rad": -0.320796,
+          "rotation_deg": 71.619724,
+          "offset_y": 5.0,
+          "arc_length": 125.0
+        },
+        {
+          "x": 99.749499,
+          "y": -7.07372,
+          "angle_rad": -0.070796,
+          "rotation_deg": 85.943669,
+          "offset_y": 0.0,
+          "arc_length": 150.0
+        },
+        {
+          "x": 93.478665,
+          "y": 16.933375,
+          "angle_rad": 0.179204,
+          "rotation_deg": 100.267614,
+          "offset_y": -5.0,
+          "arc_length": 175.0
+        },
+        {
+          "x": 90.929743,
+          "y": 41.614684,
+          "angle_rad": 0.429204,
+          "rotation_deg": 114.591559,
+          "offset_y": 0.0,
+          "arc_length": 200.0
+        }
+      ],
+      "parallax": {
+        "camera_x": 120.0,
+        "layers": [
+          {
+            "name": "sky",
+            "y": 0.0,
+            "xs": [
+              -1080.0,
+              0.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "hills",
+            "y": 620.0,
+            "xs": [
+              -30.0,
+              510.0,
+              1050.0,
+              1590.0
+            ]
+          },
+          {
+            "name": "trees",
+            "y": 780.0,
+            "xs": [
+              -60.0,
+              300.0,
+              660.0,
+              1020.0,
+              1380.0
+            ]
+          },
+          {
+            "name": "bushes",
+            "y": 980.0,
+            "xs": [
+              -108.0,
+              162.0,
+              432.0,
+              702.0,
+              972.0,
+              1242.0
+            ]
+          }
+        ]
+      },
+      "cel": {
+        "frame": 60,
+        "wrapped_frame": 12,
+        "cels": {
+          "walker": 2,
+          "bird": 1,
+          "flag": 1
+        }
+      },
+      "gesture": {
+        "legible": true,
+        "flow_smooth": true,
+        "curve": "s"
+      },
+      "squash": {
+        "t": 2.0,
+        "stretch": 1.0,
+        "width": 120.0,
+        "height": 180.0,
+        "area": 21600.0
+      }
+    },
+    "3.0": {
+      "t": 3.0,
+      "arc": [
+        {
+          "x": 0.0,
+          "y": -100.0,
+          "angle_rad": -1.570796,
+          "rotation_deg": 0.0,
+          "offset_y": 0.0,
+          "arc_length": 0.0
+        },
+        {
+          "x": 25.977416,
+          "y": -101.735804,
+          "angle_rad": -1.320796,
+          "rotation_deg": 14.323945,
+          "offset_y": 5.0,
+          "arc_length": 25.0
+        },
+        {
+          "x": 47.942554,
+          "y": -87.758256,
+          "angle_rad": -1.070796,
+          "rotation_deg": 28.64789,
+          "offset_y": 0.0,
+          "arc_length": 50.0
+        },
+        {
+          "x": 64.755682,
+          "y": -69.510443,
+          "angle_rad": -0.820796,
+          "rotation_deg": 42.971835,
+          "offset_y": -5.0,
+          "arc_length": 75.0
+        },
+        {
+          "x": 84.147098,
+          "y": -54.030231,
+          "angle_rad": -0.570796,
+          "rotation_deg": 57.29578,
+          "offset_y": 0.0,
+          "arc_length": 100.0
+        },
+        {
+          "x": 99.643385,
+          "y": -33.108848,
+          "angle_rad": -0.320796,
+          "rotation_deg": 71.619724,
+          "offset_y": 5.0,
+          "arc_length": 125.0
+        },
+        {
+          "x": 99.749499,
+          "y": -7.07372,
+          "angle_rad": -0.070796,
+          "rotation_deg": 85.943669,
+          "offset_y": 0.0,
+          "arc_length": 150.0
+        },
+        {
+          "x": 93.478665,
+          "y": 16.933375,
+          "angle_rad": 0.179204,
+          "rotation_deg": 100.267614,
+          "offset_y": -5.0,
+          "arc_length": 175.0
+        },
+        {
+          "x": 90.929743,
+          "y": 41.614684,
+          "angle_rad": 0.429204,
+          "rotation_deg": 114.591559,
+          "offset_y": 0.0,
+          "arc_length": 200.0
+        }
+      ],
+      "parallax": {
+        "camera_x": 180.0,
+        "layers": [
+          {
+            "name": "sky",
+            "y": 0.0,
+            "xs": [
+              -1080.0,
+              0.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "hills",
+            "y": 620.0,
+            "xs": [
+              -45.0,
+              495.0,
+              1035.0,
+              1575.0
+            ]
+          },
+          {
+            "name": "trees",
+            "y": 780.0,
+            "xs": [
+              -90.0,
+              270.0,
+              630.0,
+              990.0,
+              1350.0
+            ]
+          },
+          {
+            "name": "bushes",
+            "y": 980.0,
+            "xs": [
+              -162.0,
+              108.0,
+              378.0,
+              648.0,
+              918.0,
+              1188.0
+            ]
+          }
+        ]
+      },
+      "cel": {
+        "frame": 90,
+        "wrapped_frame": 42,
+        "cels": {
+          "walker": 7,
+          "bird": 5,
+          "flag": 3
+        }
+      },
+      "gesture": {
+        "legible": true,
+        "flow_smooth": true,
+        "curve": "s"
+      },
+      "squash": {
+        "t": 3.0,
+        "stretch": 1.0,
+        "width": 120.0,
+        "height": 180.0,
+        "area": 21600.0
+      }
+    },
+    "4.0": {
+      "t": 4.0,
+      "arc": [
+        {
+          "x": 0.0,
+          "y": -100.0,
+          "angle_rad": -1.570796,
+          "rotation_deg": 0.0,
+          "offset_y": 0.0,
+          "arc_length": 0.0
+        },
+        {
+          "x": 25.977416,
+          "y": -101.735804,
+          "angle_rad": -1.320796,
+          "rotation_deg": 14.323945,
+          "offset_y": 5.0,
+          "arc_length": 25.0
+        },
+        {
+          "x": 47.942554,
+          "y": -87.758256,
+          "angle_rad": -1.070796,
+          "rotation_deg": 28.64789,
+          "offset_y": 0.0,
+          "arc_length": 50.0
+        },
+        {
+          "x": 64.755682,
+          "y": -69.510443,
+          "angle_rad": -0.820796,
+          "rotation_deg": 42.971835,
+          "offset_y": -5.0,
+          "arc_length": 75.0
+        },
+        {
+          "x": 84.147098,
+          "y": -54.030231,
+          "angle_rad": -0.570796,
+          "rotation_deg": 57.29578,
+          "offset_y": 0.0,
+          "arc_length": 100.0
+        },
+        {
+          "x": 99.643385,
+          "y": -33.108848,
+          "angle_rad": -0.320796,
+          "rotation_deg": 71.619724,
+          "offset_y": 5.0,
+          "arc_length": 125.0
+        },
+        {
+          "x": 99.749499,
+          "y": -7.07372,
+          "angle_rad": -0.070796,
+          "rotation_deg": 85.943669,
+          "offset_y": 0.0,
+          "arc_length": 150.0
+        },
+        {
+          "x": 93.478665,
+          "y": 16.933375,
+          "angle_rad": 0.179204,
+          "rotation_deg": 100.267614,
+          "offset_y": -5.0,
+          "arc_length": 175.0
+        },
+        {
+          "x": 90.929743,
+          "y": 41.614684,
+          "angle_rad": 0.429204,
+          "rotation_deg": 114.591559,
+          "offset_y": 0.0,
+          "arc_length": 200.0
+        }
+      ],
+      "parallax": {
+        "camera_x": 240.0,
+        "layers": [
+          {
+            "name": "sky",
+            "y": 0.0,
+            "xs": [
+              -1080.0,
+              0.0,
+              1080.0
+            ]
+          },
+          {
+            "name": "hills",
+            "y": 620.0,
+            "xs": [
+              -60.0,
+              480.0,
+              1020.0,
+              1560.0
+            ]
+          },
+          {
+            "name": "trees",
+            "y": 780.0,
+            "xs": [
+              -120.0,
+              240.0,
+              600.0,
+              960.0,
+              1320.0
+            ]
+          },
+          {
+            "name": "bushes",
+            "y": 980.0,
+            "xs": [
+              -216.0,
+              54.0,
+              324.0,
+              594.0,
+              864.0,
+              1134.0
+            ]
+          }
+        ]
+      },
+      "cel": {
+        "frame": 120,
+        "wrapped_frame": 24,
+        "cels": {
+          "walker": 4,
+          "bird": 3,
+          "flag": 2
+        }
+      },
+      "gesture": {
+        "legible": true,
+        "flow_smooth": true,
+        "curve": "s"
+      },
+      "squash": {
+        "t": 4.0,
+        "stretch": 1.0,
+        "width": 120.0,
+        "height": 180.0,
+        "area": 21600.0
+      }
+    }
+  }
+}
