@@ -288,3 +288,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 ### فتحة دائرية للإخراج
 `iris_aperture` يفتح أو يقفل مشهد الرسم من مركز تحدده. [مثال الإعداد والتحقق](docs/MIGRATION-IRIS-APERTURE.md).
+
+### محاذاة WAV داخل مشروع الفيديو
+`sound_align_reference` يصحح تأخير نسختين من نفس التسجيل قبل المونتاج واستجابة الإضاءة. [الإعداد والحدود](docs/MIGRATION-PRODUCTION-SOUND-ALIGN.md).
