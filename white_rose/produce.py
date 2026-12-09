@@ -92,7 +92,7 @@ def produce(project, output):
         raise ValueError("audio_pulse is not supported with sound_mix")
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
-    for shot, (incoming, outgoing) in zip(shots, dip_windows):
+    for shot, ((incoming, _), (outgoing, _)) in zip(shots, dip_windows):
         hold = shot.get("reading_hold_frames",0)
         if hold and (outgoing or pulse_options is not None or incoming >= shot["frames"]-hold):
             raise ValueError("reading hold cannot overlap a dip or changing video pulse")
