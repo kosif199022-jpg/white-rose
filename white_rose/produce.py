@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -78,6 +78,7 @@ def produce(project, output):
     if total>fps*20:raise ValueError("maximum production length: 20s")
     sound=d.get("sound","synthetic")
     if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
+    cut_review=beat_cut_review.options(d["beat_cut_review"]) if "beat_cut_review" in d else None
     pulse_options=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
@@ -191,6 +192,9 @@ def produce(project, output):
             test=aac_out
             result.update(audio="aac_packet_copy",source_audio_preserved=True,sha256=hashlib.sha256(test.read_bytes()).hexdigest())
         local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
+        if cut_review is not None:
+            result["beat_cut_review"]=beat_cut_review.report(
+                local_edit.run_tool,ff,test,fps,total,result["cut_ranges"],sound is not None,cut_review)
         result.update(file=output.name,subtitles=side.name if captions is not None else None,shots=receipts,sound=audio,decode_verified=True)
         if storyboard is not None:
             result["storyboard"] = storyboard
