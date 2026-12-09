@@ -177,7 +177,7 @@ def produce(project, output):
                 drawing_result=local_draw.render(src,work/name,palette_overrides=palette if kind=="draw" else None)
                 if kind=="draw":
                     used_swatches.update(drawing_result.get("drawing_palette", {}))
-                for proof in ("stroke_schedule", "camera_2d", "focus_light", "spark_burst", "drawing_exposure", "drawing_palette", "motion_wave", "focus_rack", "highlight_glow", "iris_aperture", "drifting_petals"):
+                for proof in ("stroke_schedule", "camera_2d", "focus_light", "spark_burst", "drawing_exposure", "drawing_palette", "motion_wave", "focus_rack", "highlight_glow", "iris_aperture", "drifting_petals", "edge_vignette"):
                     if proof in drawing_result:
                         item[proof]=drawing_result[proof]
             elif kind=="pixel":
