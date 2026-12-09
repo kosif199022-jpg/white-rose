@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -33,7 +33,7 @@ def run_tool(program, args, *, stdout=False, timeout=30, cwd=None):
 
 def receipt(ffprobe, path):
     return json.loads(run_tool(ffprobe,["-v","error","-protocol_whitelist","file","-f","mov",
-                       "-show_entries","stream=codec_name,codec_type,width,height,nb_frames,avg_frame_rate:format=duration",
+                       "-show_entries","stream=codec_name,codec_type,width,height,nb_frames,avg_frame_rate,sample_aspect_ratio:format=duration",
                        "-of","json",str(path)],stdout=True))
 
 def edit(project_path, output, *, pulse=None):
@@ -53,6 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
+    reframes=[]; reframe_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -66,7 +67,15 @@ def edit(project_path, output, *, pulse=None):
             raise ValueError("unsupported source video dimensions")
         if start/1000+active/fps>float(src_meta["format"]["duration"])+.002:
             raise ValueError("clip trim exceeds source duration")
+        reframe=None
+        if "reframe_9_16" in c:
+            if video.get("sample_aspect_ratio") not in (None,"1:1","N/A") or min(video["width"],video["height"])<32:
+                raise ValueError("reframe_9_16 needs square pixels and at least 32 pixels on each source side")
+            reframe=clip_reframe.prepare(c["reframe_9_16"],width,height,active)
+            reframe_proofs.append({"shot":len(cuts),"start_frame":n_frames,
+                                   "end_frame_exclusive":n_frames+frames,**reframe})
         cuts.append((f,start,frames,hold))
+        reframes.append(reframe)
         looks.append(production_look.compile_grade(c["grade"]) if "grade" in c else None)
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
@@ -103,10 +112,13 @@ def edit(project_path, output, *, pulse=None):
                 look_proofs.append({"shot":i,"start_frame":timeline[i]["start_frame"],
                                     "end_frame_exclusive":timeline[i]["end_frame_exclusive"],
                                     **look_proof})
-            filt=(f"fps={fps}" + reading_hold.filter_suffix(frames-hold,hold)
-                  +f",scale={width}:{height}:force_original_aspect_ratio=decrease"
-                  +look_filter
-                  +f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
+            reframe=reframes[i]
+            crop=clip_reframe.crop_filter(reframe) if reframe else ""
+            size=(f",scale={width}:{height}" if reframe
+                  else f",scale={width}:{height}:force_original_aspect_ratio=decrease")
+            pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
+            filt=(f"fps={fps}" + crop + reading_hold.filter_suffix(frames-hold,hold)
+                  +size+look_filter+pad+",setsar=1"
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
@@ -148,7 +160,8 @@ def edit(project_path, output, *, pulse=None):
             "sha256":digest.hexdigest(),"cut_ranges":timeline,
             **({"transitions":transition_receipts} if transition_receipts else {}),
             **({"shot_looks":look_proofs} if look_proofs else {}),
-            **({"reading_holds":hold_proofs} if hold_proofs else {})}
+            **({"reading_holds":hold_proofs} if hold_proofs else {}),
+            **({"clip_reframes":reframe_proofs} if reframe_proofs else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
