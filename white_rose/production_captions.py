@@ -1,1 +1,48 @@
-IiIiVHJhbnNsYXRlIHJldmlld2VkIGxvY2FsIExSQyB0aW1pbmdzIHRvIHRoZSBwcm9kdWN0aW9uIGNhcHRpb24gY29udHJhY3QuIiIiCmltcG9ydCBoYXNobGliCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgcmUKCmZyb20gLiBpbXBvcnQgbHJjLCBtZWRpYQoKCmRlZiBsb2FkX2xyY19jdWVzKHBhdGgsIHVuaXQsIGZyYW1lcywgZnBzKToKICAgIGlmIHVuaXQgbm90IGluICgibGluZSIsICJ3b3JkIik6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigibHJjX3VuaXQgbXVzdCBiZSBsaW5lIG9yIHdvcmQiKQogICAgd2l0aCBQYXRoKHBhdGgpLm9wZW4oInJiIikgYXMgc291cmNlOgogICAgICAgIHJhdyA9IHNvdXJjZS5yZWFkKDIwMDAwMSkKICAgIGlmIGxlbihyYXcpID4gMjAwMDAwOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIkxSQyBleGNlZWRzIDIwMCBrQiIpCiAgICBib2R5ID0gcmF3LmRlY29kZSgidXRmLTgtc2lnIikKICAgIGlmICJcMCIgaW4gYm9keSBvciByZS5zZWFyY2gociIoP2ltKV5ccypcW1xzKm9mZnNldFxzKjoiLCBib2R5KToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJMUkMgb2Zmc2V0IHRhZ3MgYW5kIE5VTCBhcmUgdW5zdXBwb3J0ZWQ7IHByb3ZpZGUgZmluYWwgdGltZXN0YW1wcyIpCiAgICBwbGFuID0gbHJjLmxyY19wbGFuKGJvZHkpCiAgICBlbmhhbmNlZCA9IHBsYW5bIm1vZGUiXSA9PSAiZW5oYW5jZWQiCiAgICBpZiB1bml0ID09ICJ3b3JkIiBhbmQgbm90IGVuaGFuY2VkOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoImxyY191bml0IHdvcmQgbmVlZHMgZW5oYW5jZWQgTFJDIHdvcmQgdGltZXN0YW1wcyIpCiAgICBpZiBlbmhhbmNlZCBhbmQgcGxhblsiZHJvcHBlZF9vcGVuX3dvcmRzIl06CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiZW5oYW5jZWQgTFJDIG5lZWRzIGFuIGV4cGxpY2l0IGNsb3NpbmcgdGltZXN0YW1wIikKICAgIGlmIGVuaGFuY2VkIGFuZCBub3QgbHJjLmxyY19jaGVjayhwbGFuKVsib2siXToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJlbmhhbmNlZCBMUkMgdGltaW5ncyBkaWQgbm90IHBhc3MgdmFsaWRhdGlvbiIpCiAgICBjdWVzID0gW10KICAgIGVuZF9wb2xpY3kgPSAic291cmNlX3RpbWVzdGFtcHMiCiAgICByb3dzID0gcGxhblsid29yZF90aW1lcyJdIGlmIHVuaXQgPT0gIndvcmQiIGVsc2UgcGxhblsibGluZXMiXQogICAgZm9yIGl0ZW0gaW4gcm93czoKICAgICAgICBlbmQgPSBpdGVtWyJlbmQiXQogICAgICAgIGlmIGVuZCBpcyBOb25lOgogICAgICAgICAgICBlbmRfbXMgPSAoZnJhbWVzICogMTAwMCkgLy8gZnBzCiAgICAgICAgICAgIGVuZF9wb2xpY3kgPSAidmlkZW9fZW5kX2Zvcl9maW5hbF9wbGFpbl9saW5lIgogICAgICAgIGVsc2U6CiAgICAgICAgICAgIGVuZF9tcyA9IHJvdW5kKGVuZCAqIDEwMDApCiAgICAgICAgc3RhcnRfbXMgPSByb3VuZChpdGVtWyJzdGFydCJdICogMTAwMCkKICAgICAgICBpZiBub3QgMCA8PSBzdGFydF9tcyA8IGVuZF9tcyBvciBlbmRfbXMgKiBmcHMgPiBmcmFtZXMgKiAxMDAwOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJMUkMgY3VlIGlzIG91dHNpZGUgdGhlIHByb2R1Y3Rpb24gdGltZWxpbmUiKQogICAgICAgIHRleHQgPSBpdGVtWyJ3b3JkIl0gaWYgdW5pdCA9PSAid29yZCIgZWxzZSBpdGVtWyJ0ZXh0Il0KICAgICAgICBjdWVzLmFwcGVuZCh7InRleHQiOiB0ZXh0LCAic3RhcnRfbXMiOiBzdGFydF9tcywgImVuZF9tcyI6IGVuZF9tc30pCiAgICBtZWRpYS5jYXB0aW9ucyh7IndvcmRzIjogY3Vlc30pCiAgICByZXR1cm4gY3VlcywgewogICAgICAgICJmb3JtYXQiOiAibHJjIiwgIm1vZGUiOiBwbGFuWyJtb2RlIl0sICJ1bml0IjogdW5pdCwKICAgICAgICAiY3VlX2NvdW50IjogbGVuKGN1ZXMpLCAiZW5kX3BvbGljeSI6IGVuZF9wb2xpY3ksCiAgICAgICAgInRpbWluZyI6ICJhdXRob3JlZF9scmNfbm90X2F1ZGlvX2FsaWdubWVudCIsCiAgICAgICAgInNvdXJjZV9zaGEyNTYiOiBoYXNobGliLnNoYTI1NihyYXcpLmhleGRpZ2VzdCgpLAogICAgfQo=
+"""Translate reviewed local LRC timings to the production caption contract."""
+import hashlib
+from pathlib import Path
+import re
+
+from . import lrc, media
+
+
+def load_lrc_cues(path, unit, frames, fps):
+    if unit not in ("line", "word"):
+        raise ValueError("lrc_unit must be line or word")
+    with Path(path).open("rb") as source:
+        raw = source.read(200001)
+    if len(raw) > 200000:
+        raise ValueError("LRC exceeds 200 kB")
+    body = raw.decode("utf-8-sig")
+    if "\0" in body or re.search(r"(?im)^\s*\[\s*offset\s*:", body):
+        raise ValueError("LRC offset tags and NUL are unsupported; provide final timestamps")
+    plan = lrc.lrc_plan(body)
+    enhanced = plan["mode"] == "enhanced"
+    if unit == "word" and not enhanced:
+        raise ValueError("lrc_unit word needs enhanced LRC word timestamps")
+    if enhanced and plan["dropped_open_words"]:
+        raise ValueError("enhanced LRC needs an explicit closing timestamp")
+    if enhanced and not lrc.lrc_check(plan)["ok"]:
+        raise ValueError("enhanced LRC timings did not pass validation")
+    cues = []
+    end_policy = "source_timestamps"
+    rows = plan["word_times"] if unit == "word" else plan["lines"]
+    for item in rows:
+        end = item["end"]
+        if end is None:
+            end_ms = (frames * 1000) // fps
+            end_policy = "video_end_for_final_plain_line"
+        else:
+            end_ms = round(end * 1000)
+        start_ms = round(item["start"] * 1000)
+        if not 0 <= start_ms < end_ms or end_ms * fps > frames * 1000:
+            raise ValueError("LRC cue is outside the production timeline")
+        text = item["word"] if unit == "word" else item["text"]
+        cues.append({"text": text, "start_ms": start_ms, "end_ms": end_ms})
+    media.captions({"words": cues})
+    return cues, {
+        "format": "lrc", "mode": plan["mode"], "unit": unit,
+        "cue_count": len(cues), "end_policy": end_policy,
+        "timing": "authored_lrc_not_audio_alignment",
+        "source_sha256": hashlib.sha256(raw).hexdigest(),
+    }

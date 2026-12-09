@@ -1,1 +1,185 @@
-IiIiUnVuIGFuIGF1dGhvcmVkIFdoaXRlIFJvc2UgdGltZWxpbmUgdGhyb3VnaCBsb2NhbCByZW5kZXIsIHNvdW5kIGFuZCBlZGl0aW5nLiIiIgppbXBvcnQgYXJncGFyc2UKaW1wb3J0IGhhc2hsaWIKaW1wb3J0IGpzb24KaW1wb3J0IG1hdGgKaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgc2h1dGlsCmltcG9ydCBzdHJ1Y3QKaW1wb3J0IHN1YnByb2Nlc3MKaW1wb3J0IHRlbXBmaWxlCmltcG9ydCB3YXZlCmZyb20gLiBpbXBvcnQgY2luZW1hLCBsb2NhbF9kcmF3LCBsb2NhbF9lZGl0LCByaWdfbW90aW9uLCBqYXBhbl9waXhlbCwgY2FwdGlvbl9pbXBvcnQsIGFhY19wcmVzZXJ2ZSwgdHJhbnNpdGlvbnMsIGF1ZGlvX3B1bHNlLCBidXJuX2NhcHRpb25zLCBsYW5ndWFnZV9sYXllcnMsIHByb2R1Y3Rpb25fY2FwdGlvbnMKZnJvbSAucHJvZHVjdGlvbiBpbXBvcnQgaW50ZWdlcgoKZGVmIF9zY29yZShwYXRoLCBmcmFtZXMsIGZwcywgYWNjZW50cyk6CiAgICAiIiJPcmlnaW5hbCBxdWlldCB0ZXN0IHNjb3JlLCBhY2NlbnRlZCBhdCB0aGUgZXhhY3QgaW50ZW5kZWQgY3V0IHNhbXBsZXMuIiIiCiAgICBzcj0yNDAwMAogICAgY291bnQ9cm91bmQoZnJhbWVzKnNyL2ZwcykKICAgIG1hcmtzPVtyb3VuZChmKnNyL2ZwcykgZm9yIGYgaW4gYWNjZW50c10KICAgIHdpdGggd2F2ZS5vcGVuKHN0cihwYXRoKSwid2IiKSBhcyB3OgogICAgICAgIHcuc2V0cGFyYW1zKCgxLDIsc3IsMCwiTk9ORSIsIm5vdCBjb21wcmVzc2VkIikpCiAgICAgICAgYj1ieXRlYXJyYXkoY291bnQqMikKICAgICAgICBqPS0xCiAgICAgICAgZm9yIGkgaW4gcmFuZ2UoY291bnQpOgogICAgICAgICAgICBpZiBqKzE8bGVuKG1hcmtzKSBhbmQgaT49bWFya3NbaisxXTpqKz0xCiAgICAgICAgICAgIHNlY29uZHM9aS9zcgogICAgICAgICAgICBiZWQ9KG1hdGguc2luKHNlY29uZHMqMiptYXRoLnBpKjE0Ni44MykrLjQ2Km1hdGguc2luKHNlY29uZHMqMiptYXRoLnBpKjIyMCkpKi4wMjUKICAgICAgICAgICAgYmVkKj1taW4oMSxpLyhzciouMjUpLChjb3VudC1pKS8oc3IqLjMpKQogICAgICAgICAgICBub3RlPTAKICAgICAgICAgICAgaWYgaj49MCBhbmQgaS1tYXJrc1tqXTxzciouMzM6CiAgICAgICAgICAgICAgICB0PShpLW1hcmtzW2pdKS9zcgogICAgICAgICAgICAgICAgZj0oNDQwLDU1NC4zNjUsNjU5LjI1NSlbaiUzXQogICAgICAgICAgICAgICAgbm90ZT0uMjMqbWluKDEsdC8uMDA2KSptYXRoLmV4cCgtMTMqdCkqKG1hdGguc2luKDIqbWF0aC5waSpmKnQpKy4zKm1hdGguc2luKDQqbWF0aC5waSpmKnQpKQogICAgICAgICAgICBzdHJ1Y3QucGFja19pbnRvKCI8aCIsYixpKjIscm91bmQoKGJlZCtub3RlKSozMjc2NykpCiAgICAgICAgdy53cml0ZWZyYW1lcyhiKQogICAgcmV0dXJuIHsidHlwZSI6Im9yaWdpbmFsX3N5bnRoZXRpY19zY29yZSIsInNhbXBsZV9yYXRlIjpzciwiYWNjZW50X3NhbXBsZXMiOm1hcmtzfQoKZGVmIHJlYWRfb2JqKHBhdGgsIGNhcCk6CiAgICB3aXRoIFBhdGgocGF0aCkub3BlbigicmIiKSBhcyBmOiByYXc9Zi5yZWFkKGNhcCsxKQogICAgaWYgbGVuKHJhdyk+Y2FwOiByYWlzZSBWYWx1ZUVycm9yKCJvdmVyc2l6ZWQgSlNPTiIpCiAgICBvYmo9anNvbi5sb2FkcyhyYXcpCiAgICBpZiBub3QgaXNpbnN0YW5jZShvYmosZGljdCk6cmFpc2UgVmFsdWVFcnJvcigiZXhwZWN0ZWQgSlNPTiBvYmplY3QiKQogICAgcmV0dXJuIG9iagoKZGVmIHByb2R1Y2UocHJvamVjdCwgb3V0cHV0KToKICAgIHByb2plY3Q9UGF0aChwcm9qZWN0KS5yZXNvbHZlKHN0cmljdD1UcnVlKQogICAgZD1yZWFkX29iaihwcm9qZWN0LDUwMDAwMCkKICAgIGlmIGQua2V5cygpLXsibW9kZSIsImZwcyIsIndpZHRoIiwiaGVpZ2h0Iiwic2hvdHMiLCJzb3VuZCIsIndvcmRzIiwic3J0X2ZpbGUiLCJscmNfZmlsZSIsImxyY191bml0IiwidHJhbnNpdGlvbnMiLCJhdWRpb19wdWxzZSIsImJ1cm5fY2FwdGlvbnMifSBvciBkLmdldCgibW9kZSIpIT0icHJvIjoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJwcm9kdWN0aW9uIG5lZWRzIGEgcHJvIHByb2plY3Qgd2l0aCBleHBsaWNpdCB0aW1lbGluZSIpCiAgICBmcHM9aW50ZWdlcihkLmdldCgiZnBzIiwyNCksMTIsMzApCiAgICB3aWR0aD1pbnRlZ2VyKGQuZ2V0KCJ3aWR0aCIsMjE2KSw2NCwxMDgwKQogICAgaGVpZ2h0PWludGVnZXIoZC5nZXQoImhlaWdodCIsMzg0KSw2NCwxOTIwKQogICAgaWYgd2lkdGglMiBvciBoZWlnaHQlMjpyYWlzZSBWYWx1ZUVycm9yKCJ1c2UgZXZlbiBkaW1lbnNpb25zIikKICAgIHNob3RzPWRbInNob3RzIl0KICAgIGlmIG5vdCBpc2luc3RhbmNlKHNob3RzLGxpc3QpIG9yIG5vdCAxPD1sZW4oc2hvdHMpPD02OnJhaXNlIFZhbHVlRXJyb3IoIjHigJM2IHNob3RzIHJlcXVpcmVkIikKICAgIGZvciBzIGluIHNob3RzOgogICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKHMsZGljdCkgb3Igc2V0KHMpIT17ImtpbmQiLCJzb3VyY2UiLCJmcmFtZXMifSBvciBzWyJraW5kIl0gbm90IGluICgiZHJhdyIsImxhbmd1YWdlIiwiY2luZW1hIiwicGl4ZWwiLCJjbGlwIik6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoImVhY2ggc2hvdCBuZWVkcyBraW5kLCBzb3VyY2UgYW5kIGZyYW1lcyIpCiAgICAgICAgaW50ZWdlcihzWyJmcmFtZXMiXSwxMiw5NikKICAgIGRpcHM9ZC5nZXQoInRyYW5zaXRpb25zIixbXSkKICAgIHRyYW5zaXRpb25zLmNvbXBpbGVfZGlwcyhkaXBzLFtzWyJmcmFtZXMiXSBmb3IgcyBpbiBzaG90c10pCiAgICB0b3RhbD1zdW0oc1siZnJhbWVzIl0gZm9yIHMgaW4gc2hvdHMpCiAgICBpZiB0b3RhbD5mcHMqMjA6cmFpc2UgVmFsdWVFcnJvcigibWF4aW11bSBwcm9kdWN0aW9uIGxlbmd0aDogMjBzIikKICAgIHNvdW5kPWQuZ2V0KCJzb3VuZCIsInN5bnRoZXRpYyIpCiAgICBpZiBzb3VuZCBpcyBub3QgTm9uZSBhbmQgbm90IGlzaW5zdGFuY2Uoc291bmQsc3RyKTpyYWlzZSBWYWx1ZUVycm9yKCJleHBlY3RlZCBzeW50aGV0aWMsIGEgV0FWIG9yIEFBQyBNNEEgZmlsZW5hbWUsIG9yIG51bGwiKQogICAgc3RyZW5ndGg9YXVkaW9fcHVsc2UucmVhZF9vcHRpb25zKGRbImF1ZGlvX3B1bHNlIl0pIGlmICJhdWRpb19wdWxzZSIgaW4gZCBlbHNlIE5vbmUKICAgIGlmIHN0cmVuZ3RoIGlzIG5vdCBOb25lIGFuZCBzb3VuZCBpcyBOb25lOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoImF1ZGlvX3B1bHNlIG5lZWRzIGEgc3VwcGxpZWQgc291bmQgdHJhY2sgb3Igc3ludGhldGljIGF1ZGlvIikKICAgIHNyY19hdWRpbz1sb2NhbF9lZGl0LmlucHV0X2ZpbGUoc291bmQscHJvamVjdC5wYXJlbnQseyIud2F2IiwiLm00YSJ9KSBpZiBzb3VuZCBub3QgaW4gKE5vbmUsInN5bnRoZXRpYyIpIGVsc2UgTm9uZQogICAgaWYgc3VtKGsgaW4gZCBmb3IgayBpbiAoInNydF9maWxlIiwgIndvcmRzIiwgImxyY19maWxlIikpID4gMToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJ1c2Ugb25seSBvbmUgY2FwdGlvbiBpbnB1dDogc3J0X2ZpbGUsIHdvcmRzLCBvciBscmNfZmlsZSIpCiAgICBpZiAibHJjX3VuaXQiIGluIGQgYW5kICJscmNfZmlsZSIgbm90IGluIGQ6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigibHJjX3VuaXQgcmVxdWlyZXMgbHJjX2ZpbGUiKQogICAgY2FwdGlvbl9zb3VyY2U9Tm9uZQogICAgaWYgImxyY19maWxlIiBpbiBkOgogICAgICAgIHNvdXJjZT1sb2NhbF9lZGl0LmlucHV0X2ZpbGUoZFsibHJjX2ZpbGUiXSxwcm9qZWN0LnBhcmVudCx7Ii5scmMifSkKICAgICAgICBjYXB0aW9ucyxjYXB0aW9uX3NvdXJjZT1wcm9kdWN0aW9uX2NhcHRpb25zLmxvYWRfbHJjX2N1ZXMoc291cmNlLGQuZ2V0KCJscmNfdW5pdCIsImxpbmUiKSx0b3RhbCxmcHMpCiAgICBlbGlmICJzcnRfZmlsZSIgaW4gZDoKICAgICAgICBjYXB0aW9ucz1jYXB0aW9uX2ltcG9ydC5sb2FkX3NydChsb2NhbF9lZGl0LmlucHV0X2ZpbGUoZFsic3J0X2ZpbGUiXSxwcm9qZWN0LnBhcmVudCx7Ii5zcnQifSkpWyJjdWVzIl0KICAgIGVsc2U6CiAgICAgICAgY2FwdGlvbnM9ZC5nZXQoIndvcmRzIikKICAgIGJ1cm49YnVybl9jYXB0aW9ucy5jb21waWxlX2FzcyhkWyJidXJuX2NhcHRpb25zIl0sY2FwdGlvbnMsd2lkdGgsaGVpZ2h0LGZwcyx0b3RhbCkgaWYgImJ1cm5fY2FwdGlvbnMiIGluIGQgZWxzZSBOb25lCiAgICB1c2VzX2FhYz1ib29sKHNyY19hdWRpbyBhbmQgUGF0aChzcmNfYXVkaW8pLnN1ZmZpeC5sb3dlcigpPT0iLm00YSIpCiAgICBwcmVwYXJlZD1bbG9jYWxfZWRpdC5pbnB1dF9maWxlKHNbInNvdXJjZSJdLHByb2plY3QucGFyZW50LHsiLmpzb24ifSBpZiBzWyJraW5kIl0hPSJjbGlwIiBlbHNlIHsiLm1wNCIsIi5tb3YiLCIubTR2In0pIGZvciBzIGluIHNob3RzXQogICAgb3V0cHV0PVBhdGgob3V0cHV0KS5hYnNvbHV0ZSgpCiAgICBpZiBvdXRwdXQuc3VmZml4Lmxvd2VyKCkhPSIubXA0IiBvciBvdXRwdXQuZXhpc3RzKCkgb3Igb3V0cHV0LmlzX3N5bWxpbmsoKTpyYWlzZSBWYWx1ZUVycm9yKCJjaG9vc2UgbmV3IE1QNCBvdXRwdXQiKQogICAgc2lkZT1vdXRwdXQud2l0aF9zdWZmaXgoIi5zcnQiKQogICAgZXZpZGVuY2U9b3V0cHV0LndpdGhfc3VmZml4KCIucmVjZWlwdC5qc29uIikKICAgIGlmIGFueSh4LmV4aXN0cygpIG9yIHguaXNfc3ltbGluaygpIGZvciB4IGluIChzaWRlLGV2aWRlbmNlKSk6cmFpc2UgVmFsdWVFcnJvcigiY29tcGFuaW9uIGZpbGUgYWxyZWFkeSBleGlzdHMiKQogICAgZmY9c2h1dGlsLndoaWNoKCJmZm1wZWciKQogICAgaWYgbm90IGZmOnJhaXNlIFZhbHVlRXJyb3IoIkZGbXBlZyByZXF1aXJlZCIpCiAgICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeURpcmVjdG9yeShwcmVmaXg9Ii53aGl0ZS1yb3NlLXByb2R1Y2UtIixkaXI9b3V0cHV0LnBhcmVudCkgYXMgZm9sZGVyOgogICAgICAgIHdvcms9UGF0aChmb2xkZXIpCiAgICAgICAgY2xpcHM9W107IHJlY2VpcHRzPVtdOyBhdD0wCiAgICAgICAgZm9yIGksKHMsc291cmNlKSBpbiBlbnVtZXJhdGUoemlwKHNob3RzLHByZXBhcmVkKSk6CiAgICAgICAgICAgIGtpbmQ9c1sia2luZCJdO2ZyYW1lcz1zWyJmcmFtZXMiXQogICAgICAgICAgICBpdGVtPXsia2luZCI6a2luZCwic3RhcnRfZnJhbWUiOmF0LCJlbmRfZnJhbWVfZXhjbHVzaXZlIjphdCtmcmFtZXN9CiAgICAgICAgICAgIG5hbWU9ZiJzaG90e2k6MDJ9Lm1wNCIKICAgICAgICAgICAgaWYga2luZCBpbiAoImRyYXciLCJsYW5ndWFnZSIpOgogICAgICAgICAgICAgICAgc2NlbmU9cmVhZF9vYmooc291cmNlLDMwMDAwMCkKICAgICAgICAgICAgICAgIGlmIGtpbmQ9PSJsYW5ndWFnZSI6CiAgICAgICAgICAgICAgICAgICAgc2NlbmUsaXRlbVsibGFuZ3VhZ2Vfd29ya2VycyJdPWxhbmd1YWdlX2xheWVycy5tYWtlX3NjZW5lKHNjZW5lLHdvcmspCiAgICAgICAgICAgICAgICBzY2VuZS51cGRhdGUoZnBzPWZwcyxmcmFtZXM9ZnJhbWVzKQogICAgICAgICAgICAgICAgaWYgInJpZyIgaW4gc2NlbmU6CiAgICAgICAgICAgICAgICAgICAgcmlnPXJpZ19tb3Rpb24ucmlnKHsqKnNjZW5lWyJyaWciXSwiZnJhbWVzIjpmcmFtZXN9KQogICAgICAgICAgICAgICAgICAgIHFhPXJpZ19tb3Rpb24uZGlhZ25vc2UoeyJmcmFtZXMiOnJpZ1siZnJhbWVzIl19KQogICAgICAgICAgICAgICAgICAgIGlmIG5vdCBxYS5nZXQoInBhc3MiKTpyYWlzZSBWYWx1ZUVycm9yKCJyaWcgZmFpbGVkIGZvb3QtY29udGFjdCBjaGVjayIpCiAgICAgICAgICAgICAgICAgICAgaXRlbVsicmlnX2NvbnRhY3RfY2hlY2siXT1xYQogICAgICAgICAgICAgICAgc3JjPXdvcmsvZiJkcmF3e2k6MDJ9Lmpzb24iO3NyYy53cml0ZV90ZXh0KGpzb24uZHVtcHMoc2NlbmUpLGVuY29kaW5nPSJ1dGY4IikKICAgICAgICAgICAgICAgIGRyYXdpbmdfcmVzdWx0PWxvY2FsX2RyYXcucmVuZGVyKHNyYyx3b3JrL25hbWUpCiAgICAgICAgICAgICAgICBmb3IgcHJvb2YgaW4gKCJzdHJva2Vfc2NoZWR1bGUiLCAiY2FtZXJhXzJkIik6CiAgICAgICAgICAgICAgICAgICAgaWYgcHJvb2YgaW4gZHJhd2luZ19yZXN1bHQ6CiAgICAgICAgICAgICAgICAgICAgICAgIGl0ZW1bcHJvb2ZdPWRyYXdpbmdfcmVzdWx0W3Byb29mXQogICAgICAgICAgICBlbGlmIGtpbmQ9PSJwaXhlbCI6CiAgICAgICAgICAgICAgICBzY2VuZT1yZWFkX29iaihzb3VyY2UsMjAwMDAwKQogICAgICAgICAgICAgICAgaWYgc2NlbmUuZ2V0KCJmcmFtZXMiKSE9ZnJhbWVzOgogICAgICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoInBpeGVsIHNvdXJjZSBhbmQgcHJvZHVjdGlvbiBzaG90IG11c3QgaGF2ZSB0aGUgc2FtZSBmcmFtZSBjb3VudCIpCiAgICAgICAgICAgICAgICBpdGVtWyJwaXhlbCJdPWphcGFuX3BpeGVsLnJlbmRlcih7KipzY2VuZSwiZnBzIjpmcHN9LHdvcmsvbmFtZSkKICAgICAgICAgICAgZWxpZiBraW5kPT0iY2luZW1hIjoKICAgICAgICAgICAgICAgIHNjZW5lPXJlYWRfb2JqKHNvdXJjZSw1MDAwMCkKICAgICAgICAgICAgICAgIGM9eyoqc2NlbmVbImNpbmVtYSJdLCJmcHMiOmZwcywiZnJhbWVzIjpmcmFtZXN9CiAgICAgICAgICAgICAgICBpdGVtWyJjYW1lcmEiXT1jaW5lbWEucHJvb2YoYyx3b3JrL25hbWUpCiAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICBuYW1lPWYic2hvdHtpOjAyfSIrUGF0aChzb3VyY2UpLnN1ZmZpeC5sb3dlcigpCiAgICAgICAgICAgICAgICBzaHV0aWwuY29weWZpbGUoc291cmNlLHdvcmsvbmFtZSkKICAgICAgICAgICAgY2xpcHMuYXBwZW5kKHsiZmlsZSI6bmFtZSwiZnJhbWVzIjpmcmFtZXN9KQogICAgICAgICAgICByZWNlaXB0cy5hcHBlbmQoaXRlbSk7YXQrPWZyYW1lcwogICAgICAgIGVkaXQ9eyJ3aWR0aCI6d2lkdGgsImhlaWdodCI6aGVpZ2h0LCJmcHMiOmZwcywiY2xpcHMiOmNsaXBzLCJ0cmFuc2l0aW9ucyI6ZGlwc30KICAgICAgICBpZiBjYXB0aW9ucyBpcyBub3QgTm9uZTplZGl0WyJ3b3JkcyJdPWNhcHRpb25zCiAgICAgICAgaWYgc291bmQ9PSJzeW50aGV0aWMiOgogICAgICAgICAgICBhdWRpbz1fc2NvcmUod29yay8ic2NvcmUud2F2Iix0b3RhbCxmcHMsW3NbInN0YXJ0X2ZyYW1lIl0gZm9yIHMgaW4gcmVjZWlwdHNdKQogICAgICAgICAgICBlZGl0WyJtdXNpYyJdPSJzY29yZS53YXYiCiAgICAgICAgZWxpZiBzcmNfYXVkaW8gYW5kIG5vdCB1c2VzX2FhYzoKICAgICAgICAgICAgc2h1dGlsLmNvcHlmaWxlKHNyY19hdWRpbyx3b3JrLyJzdXBwbGllZC53YXYiKQogICAgICAgICAgICBlZGl0WyJtdXNpYyJdPSJzdXBwbGllZC53YXYiCiAgICAgICAgICAgIGF1ZGlvPXsidHlwZSI6InN1cHBsaWVkX3dhdl9lbmNvZGVkX3RvX2FhYyJ9CiAgICAgICAgZWxzZTphdWRpbz17InR5cGUiOiJub25lIn0KICAgICAgICBqb2I9d29yay8iZWRpdC5qc29uIjtqb2Iud3JpdGVfdGV4dChqc29uLmR1bXBzKGVkaXQpLGVuY29kaW5nPSJ1dGY4IikKICAgICAgICB0ZXN0PXdvcmsvImZpbmFsLm1wNCIKICAgICAgICBwdWxzZT1Ob25lCiAgICAgICAgaWYgc3RyZW5ndGggaXMgbm90IE5vbmU6CiAgICAgICAgICAgIGFuYWx5c2lzX3NvdXJjZT13b3JrLyJzY29yZS53YXYiIGlmIHNvdW5kPT0ic3ludGhldGljIiBlbHNlIHNyY19hdWRpbwogICAgICAgICAgICBwdWxzZT1hdWRpb19wdWxzZS5hbmFseXplKGxvY2FsX2VkaXQucnVuX3Rvb2wsZmYsYW5hbHlzaXNfc291cmNlLGZwcyx0b3RhbCxzdHJlbmd0aCkKICAgICAgICByZXN1bHQ9bG9jYWxfZWRpdC5lZGl0KGpvYix0ZXN0LHB1bHNlPXB1bHNlKQogICAgICAgIGlmIHB1bHNlIGlzIG5vdCBOb25lOgogICAgICAgICAgICByZXN1bHRbImF1ZGlvX3B1bHNlIl09cHVsc2UKICAgICAgICBzcnRfcGF0aD10ZXN0LndpdGhfc3VmZml4KCIuc3J0IikKICAgICAgICBpZiBidXJuOgogICAgICAgICAgICBhc3M9d29yay8iY2FwdGlvbnMuYXNzIgogICAgICAgICAgICBhc3Mud3JpdGVfdGV4dChidXJuWzBdLGVuY29kaW5nPSJ1dGYtOCIpCiAgICAgICAgICAgIGJ1cm5lZD13b3JrLyJidXJuZWQubXA0IgogICAgICAgICAgICByZXN1bHRbImJ1cm5fY2FwdGlvbnMiXT1idXJuX2NhcHRpb25zLnJlbmRlcihmZix0ZXN0LGJ1cm5lZCxhc3MsYnVyblsxXSkKICAgICAgICAgICAgdGVzdD1idXJuZWQKICAgICAgICAgICAgcmVzdWx0WyJzaGEyNTYiXT1oYXNobGliLnNoYTI1Nih0ZXN0LnJlYWRfYnl0ZXMoKSkuaGV4ZGlnZXN0KCkKICAgICAgICBpZiB1c2VzX2FhYzoKICAgICAgICAgICAgYWFjX291dD13b3JrLyJvcmlnaW5hbC1hdWRpby5tcDQiCiAgICAgICAgICAgIGF1ZGlvPWFhY19wcmVzZXJ2ZS5jb3B5X2ludG8odGVzdCxzcmNfYXVkaW8sYWFjX291dCkKICAgICAgICAgICAgdGVzdD1hYWNfb3V0CiAgICAgICAgICAgIHJlc3VsdC51cGRhdGUoYXVkaW89ImFhY19wYWNrZXRfY29weSIsc291cmNlX2F1ZGlvX3ByZXNlcnZlZD1UcnVlLHNoYTI1Nj1oYXNobGliLnNoYTI1Nih0ZXN0LnJlYWRfYnl0ZXMoKSkuaGV4ZGlnZXN0KCkpCiAgICAgICAgbG9jYWxfZWRpdC5ydW5fdG9vbChmZixbIi12IiwiZXJyb3IiLCIteGVycm9yIiwiLW5vc3RkaW4iLCItcHJvdG9jb2xfd2hpdGVsaXN0IiwiZmlsZSIsIi1mIiwibW92IiwiLWkiLHN0cih0ZXN0KSwiLWYiLCJudWxsIiwiLSJdLHRpbWVvdXQ9OTApCiAgICAgICAgcmVzdWx0LnVwZGF0ZShmaWxlPW91dHB1dC5uYW1lLHN1YnRpdGxlcz1zaWRlLm5hbWUgaWYgY2FwdGlvbnMgaXMgbm90IE5vbmUgZWxzZSBOb25lLHNob3RzPXJlY2VpcHRzLHNvdW5kPWF1ZGlvLGRlY29kZV92ZXJpZmllZD1UcnVlKQogICAgICAgIGlmIGNhcHRpb25fc291cmNlIGlzIG5vdCBOb25lOgogICAgICAgICAgICByZXN1bHRbImNhcHRpb25fc291cmNlIl09Y2FwdGlvbl9zb3VyY2UKICAgICAgICBpZiBjYXB0aW9ucyBpcyBub3QgTm9uZToKICAgICAgICAgICAgcmVzdWx0WyJzdWJ0aXRsZV9zaGEyNTYiXT1oYXNobGliLnNoYTI1NihzcnRfcGF0aC5yZWFkX2J5dGVzKCkpLmhleGRpZ2VzdCgpCiAgICAgICAgcj13b3JrLyJyZWNlaXB0Lmpzb24iO3Iud3JpdGVfdGV4dChqc29uLmR1bXBzKHJlc3VsdCxlbnN1cmVfYXNjaWk9RmFsc2UsaW5kZW50PTIpKyJcbiIsZW5jb2Rpbmc9InV0ZjgiKQogICAgICAgIG91dHB1dHM9Wyh0ZXN0LG91dHB1dCksKHIsZXZpZGVuY2UpXQogICAgICAgIGlmIGNhcHRpb25zIGlzIG5vdCBOb25lOiBvdXRwdXRzLmFwcGVuZCgoc3J0X3BhdGgsc2lkZSkpCiAgICAgICAgcHVibGlzaGVkPVtdCiAgICAgICAgdHJ5OgogICAgICAgICAgICBmb3IgYSxiIGluIG91dHB1dHM6b3MubGluayhhLGIpO3B1Ymxpc2hlZC5hcHBlbmQoYikKICAgICAgICBleGNlcHQgT1NFcnJvcjoKICAgICAgICAgICAgZm9yIHAgaW4gcHVibGlzaGVkOnAudW5saW5rKCkKICAgICAgICAgICAgcmFpc2UKICAgIHJldHVybiByZXN1bHQKCmRlZiBtYWluKCk6CiAgICBwPWFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKGRlc2NyaXB0aW9uPV9fZG9jX18pCiAgICBwLmFkZF9hcmd1bWVudCgicHJvamVjdCIsdHlwZT1QYXRoKTtwLmFkZF9hcmd1bWVudCgib3V0cHV0Iix0eXBlPVBhdGgpCiAgICBhPXAucGFyc2VfYXJncygpCiAgICB0cnk6cHJpbnQoanNvbi5kdW1wcyhwcm9kdWNlKGEucHJvamVjdCxhLm91dHB1dCksZW5zdXJlX2FzY2lpPUZhbHNlLGluZGVudD0yKSkKICAgIGV4Y2VwdCAoT1NFcnJvcixWYWx1ZUVycm9yLEtleUVycm9yLFR5cGVFcnJvcixzdWJwcm9jZXNzLlN1YnByb2Nlc3NFcnJvcixTdG9wSXRlcmF0aW9uKSBhcyBlOgogICAgICAgIHAuZXhpdCgyLGYiV2hpdGUgUm9zZSBwcm9kdWN0aW9uOiB7ZX1cbiIpCmlmIF9fbmFtZV9fPT0iX19tYWluX18iOm1haW4oKQo=
+"""Run an authored White Rose timeline through local render, sound and editing."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+import wave
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions
+from .production import integer
+
+def _score(path, frames, fps, accents):
+    """Original quiet test score, accented at the exact intended cut samples."""
+    sr=24000
+    count=round(frames*sr/fps)
+    marks=[round(f*sr/fps) for f in accents]
+    with wave.open(str(path),"wb") as w:
+        w.setparams((1,2,sr,0,"NONE","not compressed"))
+        b=bytearray(count*2)
+        j=-1
+        for i in range(count):
+            if j+1<len(marks) and i>=marks[j+1]:j+=1
+            seconds=i/sr
+            bed=(math.sin(seconds*2*math.pi*146.83)+.46*math.sin(seconds*2*math.pi*220))*.025
+            bed*=min(1,i/(sr*.25),(count-i)/(sr*.3))
+            note=0
+            if j>=0 and i-marks[j]<sr*.33:
+                t=(i-marks[j])/sr
+                f=(440,554.365,659.255)[j%3]
+                note=.23*min(1,t/.006)*math.exp(-13*t)*(math.sin(2*math.pi*f*t)+.3*math.sin(4*math.pi*f*t))
+            struct.pack_into("<h",b,i*2,round((bed+note)*32767))
+        w.writeframes(b)
+    return {"type":"original_synthetic_score","sample_rate":sr,"accent_samples":marks}
+
+def read_obj(path, cap):
+    with Path(path).open("rb") as f: raw=f.read(cap+1)
+    if len(raw)>cap: raise ValueError("oversized JSON")
+    obj=json.loads(raw)
+    if not isinstance(obj,dict):raise ValueError("expected JSON object")
+    return obj
+
+def produce(project, output):
+    project=Path(project).resolve(strict=True)
+    d=read_obj(project,500000)
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions"} or d.get("mode")!="pro":
+        raise ValueError("production needs a pro project with explicit timeline")
+    fps=integer(d.get("fps",24),12,30)
+    width=integer(d.get("width",216),64,1080)
+    height=integer(d.get("height",384),64,1920)
+    if width%2 or height%2:raise ValueError("use even dimensions")
+    shots=d["shots"]
+    if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
+    for s in shots:
+        if not isinstance(s,dict) or set(s)!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip"):
+            raise ValueError("each shot needs kind, source and frames")
+        integer(s["frames"],12,96)
+    dips=d.get("transitions",[])
+    transitions.compile_dips(dips,[s["frames"] for s in shots])
+    total=sum(s["frames"] for s in shots)
+    if total>fps*20:raise ValueError("maximum production length: 20s")
+    sound=d.get("sound","synthetic")
+    if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
+    strength=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
+    if strength is not None and sound is None:
+        raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
+    src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
+    if sum(k in d for k in ("srt_file", "words", "lrc_file")) > 1:
+        raise ValueError("use only one caption input: srt_file, words, or lrc_file")
+    if "lrc_unit" in d and "lrc_file" not in d:
+        raise ValueError("lrc_unit requires lrc_file")
+    caption_source=None
+    if "lrc_file" in d:
+        source=local_edit.input_file(d["lrc_file"],project.parent,{".lrc"})
+        captions,caption_source=production_captions.load_lrc_cues(source,d.get("lrc_unit","line"),total,fps)
+    elif "srt_file" in d:
+        captions=caption_import.load_srt(local_edit.input_file(d["srt_file"],project.parent,{".srt"}))["cues"]
+    else:
+        captions=d.get("words")
+    burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
+    uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
+    prepared=[local_edit.input_file(s["source"],project.parent,{".json"} if s["kind"]!="clip" else {".mp4",".mov",".m4v"}) for s in shots]
+    output=Path(output).absolute()
+    if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():raise ValueError("choose new MP4 output")
+    side=output.with_suffix(".srt")
+    evidence=output.with_suffix(".receipt.json")
+    if any(x.exists() or x.is_symlink() for x in (side,evidence)):raise ValueError("companion file already exists")
+    ff=shutil.which("ffmpeg")
+    if not ff:raise ValueError("FFmpeg required")
+    with tempfile.TemporaryDirectory(prefix=".white-rose-produce-",dir=output.parent) as folder:
+        work=Path(folder)
+        clips=[]; receipts=[]; at=0
+        for i,(s,source) in enumerate(zip(shots,prepared)):
+            kind=s["kind"];frames=s["frames"]
+            item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+frames}
+            name=f"shot{i:02}.mp4"
+            if kind in ("draw","language"):
+                scene=read_obj(source,300000)
+                if kind=="language":
+                    scene,item["language_workers"]=language_layers.make_scene(scene,work)
+                scene.update(fps=fps,frames=frames)
+                if "rig" in scene:
+                    rig=rig_motion.rig({**scene["rig"],"frames":frames})
+                    qa=rig_motion.diagnose({"frames":rig["frames"]})
+                    if not qa.get("pass"):raise ValueError("rig failed foot-contact check")
+                    item["rig_contact_check"]=qa
+                src=work/f"draw{i:02}.json";src.write_text(json.dumps(scene),encoding="utf8")
+                drawing_result=local_draw.render(src,work/name)
+                for proof in ("stroke_schedule", "camera_2d"):
+                    if proof in drawing_result:
+                        item[proof]=drawing_result[proof]
+            elif kind=="pixel":
+                scene=read_obj(source,200000)
+                if scene.get("frames")!=frames:
+                    raise ValueError("pixel source and production shot must have the same frame count")
+                item["pixel"]=japan_pixel.render({**scene,"fps":fps},work/name)
+            elif kind=="cinema":
+                scene=read_obj(source,50000)
+                c={**scene["cinema"],"fps":fps,"frames":frames}
+                item["camera"]=cinema.proof(c,work/name)
+            else:
+                name=f"shot{i:02}"+Path(source).suffix.lower()
+                shutil.copyfile(source,work/name)
+            clips.append({"file":name,"frames":frames})
+            receipts.append(item);at+=frames
+        edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
+        if captions is not None:edit["words"]=captions
+        if sound=="synthetic":
+            audio=_score(work/"score.wav",total,fps,[s["start_frame"] for s in receipts])
+            edit["music"]="score.wav"
+        elif src_audio and not uses_aac:
+            shutil.copyfile(src_audio,work/"supplied.wav")
+            edit["music"]="supplied.wav"
+            audio={"type":"supplied_wav_encoded_to_aac"}
+        else:audio={"type":"none"}
+        job=work/"edit.json";job.write_text(json.dumps(edit),encoding="utf8")
+        test=work/"final.mp4"
+        pulse=None
+        if strength is not None:
+            analysis_source=work/"score.wav" if sound=="synthetic" else src_audio
+            pulse=audio_pulse.analyze(local_edit.run_tool,ff,analysis_source,fps,total,strength)
+        result=local_edit.edit(job,test,pulse=pulse)
+        if pulse is not None:
+            result["audio_pulse"]=pulse
+        srt_path=test.with_suffix(".srt")
+        if burn:
+            ass=work/"captions.ass"
+            ass.write_text(burn[0],encoding="utf-8")
+            burned=work/"burned.mp4"
+            result["burn_captions"]=burn_captions.render(ff,test,burned,ass,burn[1])
+            test=burned
+            result["sha256"]=hashlib.sha256(test.read_bytes()).hexdigest()
+        if uses_aac:
+            aac_out=work/"original-audio.mp4"
+            audio=aac_preserve.copy_into(test,src_audio,aac_out)
+            test=aac_out
+            result.update(audio="aac_packet_copy",source_audio_preserved=True,sha256=hashlib.sha256(test.read_bytes()).hexdigest())
+        local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
+        result.update(file=output.name,subtitles=side.name if captions is not None else None,shots=receipts,sound=audio,decode_verified=True)
+        if caption_source is not None:
+            result["caption_source"]=caption_source
+        if captions is not None:
+            result["subtitle_sha256"]=hashlib.sha256(srt_path.read_bytes()).hexdigest()
+        r=work/"receipt.json";r.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+        outputs=[(test,output),(r,evidence)]
+        if captions is not None: outputs.append((srt_path,side))
+        published=[]
+        try:
+            for a,b in outputs:os.link(a,b);published.append(b)
+        except OSError:
+            for p in published:p.unlink()
+            raise
+    return result
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("project",type=Path);p.add_argument("output",type=Path)
+    a=p.parse_args()
+    try:print(json.dumps(produce(a.project,a.output),ensure_ascii=False,indent=2))
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError,StopIteration) as e:
+        p.exit(2,f"White Rose production: {e}\n")
+if __name__=="__main__":main()
