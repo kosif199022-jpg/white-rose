@@ -64,8 +64,8 @@ def produce(project, output):
     if total>fps*20:raise ValueError("maximum production length: 20s")
     sound=d.get("sound","synthetic")
     if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
-    strength=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
-    if strength is not None and sound is None:
+    pulse_options=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
+    if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
     src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
     if sum(k in d for k in ("srt_file", "words", "lrc_file")) > 1:
@@ -139,9 +139,9 @@ def produce(project, output):
         job=work/"edit.json";job.write_text(json.dumps(edit),encoding="utf8")
         test=work/"final.mp4"
         pulse=None
-        if strength is not None:
+        if pulse_options is not None:
             analysis_source=work/"score.wav" if sound=="synthetic" else src_audio
-            pulse=audio_pulse.analyze(local_edit.run_tool,ff,analysis_source,fps,total,strength)
+            pulse=audio_pulse.analyze(local_edit.run_tool,ff,analysis_source,fps,total,pulse_options)
         result=local_edit.edit(job,test,pulse=pulse)
         if pulse is not None:
             result["audio_pulse"]=pulse
