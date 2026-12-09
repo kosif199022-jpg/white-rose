@@ -70,6 +70,13 @@
     "external_calls": false
   },
   {
+    "id": "audit.approval_board",
+    "purpose": "سجل اعتماد وتفويض لبنود المراجعة — طلب واعتماد ورفض وتفويض مع فصل مهام، نموذج فقط بلا إرسال",
+    "inputs": "records",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "text.arabic_copy",
     "purpose": "افحص نصًا عربيًا قبل عرضه — 11 قاعدة نسخ",
     "inputs": "lines[], letter_spacing_px?",
@@ -80,6 +87,13 @@
     "id": "text.arabic_shaping",
     "purpose": "طابق تشكيل الحروف العربية وكسر السطور — 11 مسبار كلمة + 4 مسبار سطر",
     "inputs": "word_probes[]?, line_break_probes[]?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.arabic_justify",
+    "purpose": "ضبط سطر عربي بعرض هدف بالكشيدة — توزيع متساوٍ على الوصلات الصالحة بلا كشيدة في موضع محرم",
+    "inputs": "text, target_width",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -112,9 +126,37 @@
     "external_calls": false
   },
   {
+    "id": "direct.bg_rotation",
+    "purpose": "دوّر خلفيات الريل بلا إعادة استخدام داخل الريل الواحد، مع احترام وسوم المزاج",
+    "inputs": "backgrounds, shots, used_before",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "think.cap_pack",
+    "purpose": "ابنِ حزمة قدرات موقوتة بإصدار ببيان هاشات وتحقق منها",
+    "inputs": "name, version, description, capabilities",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "direct.character_camera",
     "purpose": "رتّب أجزاء الشخصية وحرّك الكاميرا على الإطارات",
     "inputs": "character, camera, frames",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.coa_map",
+    "purpose": "عيّن أسماء حسابات لدليل قياسي — مطابقة بتطبيع التوكنات مع تقرير المطابَق وغير المطابَق وتحقق من التعيين المكرر",
+    "inputs": "accounts",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "physics.collision",
+    "purpose": "محاكاة تصادم ثنائية الأبعاد: دوائر وصناديق محورية بجاذبية وارتداد واحتكاك ونوم ولقطات",
+    "inputs": "bodies[], gravity?, time_step?, ground_y?, duration_s?, sample_every?",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -168,6 +210,13 @@
     "external_calls": false
   },
   {
+    "id": "audit.evidence_bundle",
+    "purpose": "حزمة أدلة: بيان ملفات بهاش sha256 ومصدر ونطاق إذن، مع تحقق بإعادة الحساب وفرض النطاق",
+    "inputs": "entries, base_dir?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "edit.export_hd",
     "purpose": "خطط تصدير TikTok HD وتحقق من الملف بعد التصدير",
     "inputs": "file, format?",
@@ -185,6 +234,55 @@
     "id": "edit.film_qa",
     "purpose": "افحص جودة الفيلم فنيًا بقواعد السينما قبل الرندر",
     "inputs": "shots[], approved_texts?, critic?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.film_render",
+    "purpose": "رندر لقطات خطة فيلم إلى إطارات PNG وجمّعها MP4 صامت بـ ffmpeg المحلي",
+    "inputs": "plan, out_dir, mp4?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.font_match",
+    "purpose": "طابق نصًا مرجعيًا مع خطوط مرشحة: ارسم النص بكل وجه وقارن نسبة الأبعاد والتداخل وسماكة الضربة وبروفايل الحبر",
+    "inputs": "reference_png, text, font_paths[], size?, top?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.font_metrics",
+    "purpose": "قياس عرض نص (عربي/لاتيني) بخط حقيقي واختيار خط النظام حسب السكربت",
+    "inputs": "text, size?, script?, prefer?, font_dirs?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "think.fts_index",
+    "purpose": "ابحث نصيًا كاملًا (FTS5) فوق مستندات القواعد/القدرات — نتائج مرتبة بالأهمية مع مقتطف",
+    "inputs": "documents, queries?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.html_report",
+    "purpose": "ولّد تقرير إنتاج HTML مستقلًا بلا أصول خارجية — عنوان وملخص ولقطات وفحص وتوقيتات",
+    "inputs": "title",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.ink_sim",
+    "purpose": "محاكاة حبر فرشاة على ورق: قطرات وضربات وانتشار وتدفق حتمي مع تعتيم حواف وتصيير PNG",
+    "inputs": "size?, drops[]?, strokes[]?, steps?, dt?, viscosity?, diffusion?, edge_strength?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.job_retry",
+    "purpose": "شغّل مهمة تصيير بخطوات متتابعة مع إعادة محاولة ونقطة تفتيش للاستئناف",
+    "inputs": "steps",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -259,6 +357,20 @@
     "external_calls": false
   },
   {
+    "id": "audit.materiality",
+    "purpose": "احسب الأهمية النسبية والأداء ودرجة مخاطر كل حساب من ميزان مراجعة — نموذج حسابي لا قرار مراجعة",
+    "inputs": "rows, basis, basis_amount",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "edit.media_manifest",
+    "purpose": "بيان وسائط نسخ الإنتاج والتحقق منها بالهاش والحجم من قايمة ملفات صريحة",
+    "inputs": "entries, base_dir?, present?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "edit.edl",
     "purpose": "ترتيب قصّات المونتاج دون قراءة الوسائط",
     "inputs": "assets{id:duration_ms}, cuts[{asset,in_ms,out_ms}]",
@@ -283,6 +395,27 @@
     "id": "motion.craft",
     "purpose": "اصنع حركة: قوس وparallax وحلقات وإيماءة وضغط/تمدد",
     "inputs": "track, kind",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "reader.pdf_text",
+    "purpose": "استخرج نص ملف PDF بمكتبة قياسية فقط — FlateDecode وTj/TJ وWinAnsi وToUnicode",
+    "inputs": "pdf_bytes",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.period_close",
+    "purpose": "قائمة قفل فترة مع تحققات: توازن ميزان المراجعة، لا بنود غير مطابَقة، لا نقد سالب، كل القيود مرحّلة، الفترة السابقة مقفلة — نموذج تحقق وليس قرار قفل مهنيًا",
+    "inputs": "period, trial_balance, reconciliation",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audit.permission_log",
+    "purpose": "سجل صلاحيات ومراجعة: من منح ماذا ولمن ومتى ونطاق الإذن، مع فحص السريان وسجل مراجعة append-only بهاش متسلسل وتصدير evidence",
+    "inputs": "grants, at?",
     "status": "implemented_unverified",
     "external_calls": false
   },
@@ -378,6 +511,27 @@
     "external_calls": false
   },
   {
+    "id": "edit.reencode",
+    "purpose": "أعد ترميز ملف فيديو موجود: كودك/CRF/معدل بت/دقة/إطارات، مع حفظ الصوت أو إعادة ترميزه، وتقرير probe قبل/بعد متحقق منه",
+    "inputs": "source, output, options?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.reel_assemble",
+    "purpose": "جمّع ريلًا كاملًا: لقطات + صوت + نص + خلفية + خاتمة في خطة إنتاج واحدة",
+    "inputs": "shots, audio, text_lines?, backgrounds?, outro?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "render.reel_render",
+    "purpose": "رندر ريل كامل فعليًا: خطة reel_assemble ← إطارات film_render ← MP4 + صوت أصلي stream-copy بلا إعادة ترميز",
+    "inputs": "plan, out_mp4, audio?, width?, height?, fps?, frames_dir?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "render.stroke_png",
     "purpose": "رسم خطوط دائرية الأطراف إلى PNG محلي",
     "inputs": "width, height, strokes[], background?",
@@ -420,9 +574,65 @@
     "external_calls": false
   },
   {
+    "id": "edit.scene_history",
+    "purpose": "عدّل مشهدًا (strokes + look) مع تراجع وإعادة كاملين",
+    "inputs": "scene, ops",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.shot_analysis",
+    "purpose": "حلّل لقطة من PNG: سطوع وتباين وتشبع وشبكة أثلاث وحكم منطقة نص آمنة",
+    "inputs": "png_bytes",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "direct.shot_board",
+    "purpose": "لوحة لقطات: بطاقات بمرحلة وحالة وترتيب واعتماديات",
+    "inputs": "cards, title?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "prompt.template_catalog",
+    "purpose": "ابحث في كتالوج قوالب برومبت (86 قالبًا، 14 فئة) واملأ قالبًا بموضوعك",
+    "inputs": "category?, keyword?, slug?, topic_or_script?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "visual.video_analysis",
+    "purpose": "حلّل فيديو تلقائيًا: عينات إطارات عبر ffmpeg، كشف قطعات بفرق الهستوجرام/السطوع، وملخص حركة وسطوع لكل مقطع",
+    "inputs": "path",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "audio.wave_align",
+    "purpose": "حاذِ موجة صوت مع مرجعها ±6 ثوانٍ — تأخير وثقة من مغلّف الطاقة",
+    "inputs": "ref_path, target_path",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "motion.walk_cycle",
+    "purpose": "دورة مشي إجرائية + موازنة جذع: أطوار تلامس/تأرجح وkeyframes لخط الأنابيب",
+    "inputs": "leg_length?, stride_length?, steps_per_second?, fps?, cycles?/duration_s?, start_x?, direction?, lean_deg?, sway_fraction?, roll_deg?, arm_swing_deg?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "visual.whiteboard_paint",
     "purpose": "رتّب دهان الوايت بورد وافحص منطق الترتيب",
     "inputs": "elements[], duration_s?, draw_percent?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "text.word_track",
+    "purpose": "تتبع مواضع الكلمات فوق اللقطة — موضع حتمي لكل كلمة في كل إطار مع بوابات الحدود والتداخل والتوقيت",
+    "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
     "status": "implemented_unverified",
     "external_calls": false
   }
