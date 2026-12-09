@@ -1,0 +1,74 @@
+{
+  "source": "synthetic capabilities only (no book/media text)",
+  "input": {
+    "name": "حزمة تجريبية تركيبية",
+    "version": "0.1.0",
+    "description": "حزمة تركيبية لاختبار باني حزم القدرات",
+    "capabilities": [
+      {
+        "id": "think.demo_one",
+        "description": "قدرة تركيبية أولى",
+        "module": "demo_one",
+        "record_hash": "7bbc555a5deefba8363a4e162e3818855c6a750bc5e22431f8ad54f0003ba101"
+      },
+      {
+        "id": "edit.demo_two",
+        "description": "قدرة تركيبية ثانية",
+        "module": "demo_two",
+        "record_hash": "241663d45fd951814ef3228ebcaac00acfe2eedd040bf8ec56016fa6d728d90d"
+      },
+      {
+        "id": "text.demo_three",
+        "description": "قدرة تركيبية ثالثة",
+        "module": "demo_three",
+        "record_hash": "1043aa177ddc23a547204595b4a2545029b9205cd31b991f0da052946fbb39cb"
+      }
+    ],
+    "created_at": "2026-12-09T05:00:00+00:00"
+  },
+  "pack": {
+    "kind": "white-rose-cap-pack/1",
+    "name": "حزمة تجريبية تركيبية",
+    "version": "0.1.0",
+    "description": "حزمة تركيبية لاختبار باني حزم القدرات",
+    "created_at": "2026-12-09T05:00:00+00:00",
+    "capabilities": [
+      {
+        "id": "think.demo_one",
+        "description": "قدرة تركيبية أولى",
+        "module": "demo_one",
+        "record_hash": "7bbc555a5deefba8363a4e162e3818855c6a750bc5e22431f8ad54f0003ba101",
+        "hash": "278340d4e2741dcdc56aa69b4594610c738dec36b28ea7d1132ed5953122ede5"
+      },
+      {
+        "id": "edit.demo_two",
+        "description": "قدرة تركيبية ثانية",
+        "module": "demo_two",
+        "record_hash": "241663d45fd951814ef3228ebcaac00acfe2eedd040bf8ec56016fa6d728d90d",
+        "hash": "e42b3001ec5bcf34610fa3a43160e03f745bc6da8722671bfed3e40246a29916"
+      },
+      {
+        "id": "text.demo_three",
+        "description": "قدرة تركيبية ثالثة",
+        "module": "demo_three",
+        "record_hash": "1043aa177ddc23a547204595b4a2545029b9205cd31b991f0da052946fbb39cb",
+        "hash": "92092e65642df7c7cbf038825ee9bff74325f9a9059f18b9727063a4af74e0a4"
+      }
+    ],
+    "manifest": {
+      "version": "0.1.0",
+      "capabilities": {
+        "think.demo_one": "278340d4e2741dcdc56aa69b4594610c738dec36b28ea7d1132ed5953122ede5",
+        "edit.demo_two": "e42b3001ec5bcf34610fa3a43160e03f745bc6da8722671bfed3e40246a29916",
+        "text.demo_three": "92092e65642df7c7cbf038825ee9bff74325f9a9059f18b9727063a4af74e0a4"
+      }
+    },
+    "pack_hash": "1e26959e6a1758b1f5c6181103f4fe3cbd30d2f6c1fd38d584877bfb0d7ab395"
+  },
+  "verify": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  }
+}

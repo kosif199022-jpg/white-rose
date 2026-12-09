@@ -1,0 +1,91 @@
+{
+  "entries": [
+    {
+      "path": "clip.mp4",
+      "role": "video",
+      "sha256": "19520bf2154202450527db05854007fb264cc5e989bd83ea0931b2f5d13daae3",
+      "size": 54
+    },
+    {
+      "path": "voice.wav",
+      "role": "audio",
+      "sha256": "e1b7f313efcb096b7281a8d4b9f228d338543f908d7fe48f2fba784a22e3398c",
+      "size": 43
+    },
+    {
+      "path": "caption.srt",
+      "role": "caption",
+      "sha256": "ca0a0a971bcb1c1e9c6d0adefd1743d1af8263aa4d1edcff9f8e6b043b0ce3dd",
+      "size": 31
+    }
+  ],
+  "report": {
+    "capability": "edit.media_manifest",
+    "changed": [],
+    "checked": 3,
+    "errors": 0,
+    "extra": [],
+    "file_count": 3,
+    "files": [
+      {
+        "path": "clip.mp4",
+        "role": "video",
+        "sha256": "19520bf2154202450527db05854007fb264cc5e989bd83ea0931b2f5d13daae3",
+        "size": 54
+      },
+      {
+        "path": "voice.wav",
+        "role": "audio",
+        "sha256": "e1b7f313efcb096b7281a8d4b9f228d338543f908d7fe48f2fba784a22e3398c",
+        "size": 43
+      },
+      {
+        "path": "caption.srt",
+        "role": "caption",
+        "sha256": "ca0a0a971bcb1c1e9c6d0adefd1743d1af8263aa4d1edcff9f8e6b043b0ce3dd",
+        "size": 31
+      }
+    ],
+    "findings": [],
+    "kind": "white-rose-media-manifest/1",
+    "missing": [],
+    "ok": true,
+    "ok_count": 3,
+    "results": [
+      {
+        "actual_sha256": "19520bf2154202450527db05854007fb264cc5e989bd83ea0931b2f5d13daae3",
+        "actual_size": 54,
+        "detail": "match",
+        "expected_sha256": "19520bf2154202450527db05854007fb264cc5e989bd83ea0931b2f5d13daae3",
+        "expected_size": 54,
+        "path": "clip.mp4",
+        "role": "video",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "e1b7f313efcb096b7281a8d4b9f228d338543f908d7fe48f2fba784a22e3398c",
+        "actual_size": 43,
+        "detail": "match",
+        "expected_sha256": "e1b7f313efcb096b7281a8d4b9f228d338543f908d7fe48f2fba784a22e3398c",
+        "expected_size": 43,
+        "path": "voice.wav",
+        "role": "audio",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "ca0a0a971bcb1c1e9c6d0adefd1743d1af8263aa4d1edcff9f8e6b043b0ce3dd",
+        "actual_size": 31,
+        "detail": "match",
+        "expected_sha256": "ca0a0a971bcb1c1e9c6d0adefd1743d1af8263aa4d1edcff9f8e6b043b0ce3dd",
+        "expected_size": 31,
+        "path": "caption.srt",
+        "role": "caption",
+        "status": "ok"
+      }
+    ],
+    "text": "بيان وسائط: 3 ملف (128 بايت)، 3 سليم، 0 مفقود، 0 متغير، 0 زائد — يُسلَّم",
+    "total_size": 128,
+    "warnings": 0
+  },
+  "source": "synthetic files only (no book/media text); paths are relative, no timestamps — regenerating this file gives the same sha256"
+}

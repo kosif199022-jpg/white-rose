@@ -1,0 +1,453 @@
+{
+  "after_ops": {
+    "look": {
+      "name": "night",
+      "warmth": 0.2
+    },
+    "strokes": [
+      {
+        "color": "blue",
+        "id": "s2",
+        "points": [
+          [
+            5,
+            5
+          ],
+          [
+            15,
+            25
+          ]
+        ]
+      },
+      {
+        "color": "red",
+        "id": "s1",
+        "points": [
+          [
+            3,
+            -4
+          ],
+          [
+            13,
+            16
+          ]
+        ]
+      }
+    ]
+  },
+  "initial_scene": {
+    "look": "light",
+    "strokes": []
+  },
+  "ops": [
+    {
+      "op": "add_stroke",
+      "stroke": {
+        "color": "red",
+        "id": "s1",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            10,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add_stroke",
+      "stroke": {
+        "color": "blue",
+        "id": "s2",
+        "points": [
+          [
+            5,
+            5
+          ],
+          [
+            15,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "dx": 3,
+      "dy": -4,
+      "id": "s1",
+      "op": "move_stroke"
+    },
+    {
+      "look": {
+        "name": "night",
+        "warmth": 0.2
+      },
+      "op": "set_look"
+    },
+    {
+      "op": "reorder_strokes",
+      "order": [
+        "s2",
+        "s1"
+      ]
+    }
+  ],
+  "redo": {
+    "did_redo": true,
+    "scene": {
+      "look": {
+        "name": "night",
+        "warmth": 0.2
+      },
+      "strokes": [
+        {
+          "color": "blue",
+          "id": "s2",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              15,
+              25
+            ]
+          ]
+        },
+        {
+          "color": "red",
+          "id": "s1",
+          "points": [
+            [
+              3,
+              -4
+            ],
+            [
+              13,
+              16
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "report": {
+    "applied": 5,
+    "can_redo": false,
+    "can_undo": true,
+    "capability": "edit.scene_history",
+    "errors": 0,
+    "failed": 0,
+    "findings": [],
+    "history": {
+      "kind": "white-rose-scene-history/1",
+      "log": [
+        {
+          "op": "add_stroke",
+          "stroke": {
+            "color": "red",
+            "id": "s1",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                20
+              ]
+            ]
+          }
+        },
+        {
+          "op": "add_stroke",
+          "stroke": {
+            "color": "blue",
+            "id": "s2",
+            "points": [
+              [
+                5,
+                5
+              ],
+              [
+                15,
+                25
+              ]
+            ]
+          }
+        },
+        {
+          "dx": 3,
+          "dy": -4,
+          "id": "s1",
+          "op": "move_stroke"
+        },
+        {
+          "look": {
+            "name": "night",
+            "warmth": 0.2
+          },
+          "op": "set_look"
+        },
+        {
+          "op": "reorder_strokes",
+          "order": [
+            "s2",
+            "s1"
+          ]
+        }
+      ],
+      "redo": [],
+      "scene": {
+        "look": {
+          "name": "night",
+          "warmth": 0.2
+        },
+        "strokes": [
+          {
+            "color": "blue",
+            "id": "s2",
+            "points": [
+              [
+                5,
+                5
+              ],
+              [
+                15,
+                25
+              ]
+            ]
+          },
+          {
+            "color": "red",
+            "id": "s1",
+            "points": [
+              [
+                3,
+                -4
+              ],
+              [
+                13,
+                16
+              ]
+            ]
+          }
+        ]
+      },
+      "undo": [
+        {
+          "look": "light",
+          "strokes": []
+        },
+        {
+          "look": "light",
+          "strokes": [
+            {
+              "color": "red",
+              "id": "s1",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  20
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "look": "light",
+          "strokes": [
+            {
+              "color": "red",
+              "id": "s1",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  20
+                ]
+              ]
+            },
+            {
+              "color": "blue",
+              "id": "s2",
+              "points": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  15,
+                  25
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "look": "light",
+          "strokes": [
+            {
+              "color": "red",
+              "id": "s1",
+              "points": [
+                [
+                  3,
+                  -4
+                ],
+                [
+                  13,
+                  16
+                ]
+              ]
+            },
+            {
+              "color": "blue",
+              "id": "s2",
+              "points": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  15,
+                  25
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "look": {
+            "name": "night",
+            "warmth": 0.2
+          },
+          "strokes": [
+            {
+              "color": "red",
+              "id": "s1",
+              "points": [
+                [
+                  3,
+                  -4
+                ],
+                [
+                  13,
+                  16
+                ]
+              ]
+            },
+            {
+              "color": "blue",
+              "id": "s2",
+              "points": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  15,
+                  25
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "kind": "white-rose-scene-history/1",
+    "ok": true,
+    "op_count": 5,
+    "redo_depth": 0,
+    "scene": {
+      "look": {
+        "name": "night",
+        "warmth": 0.2
+      },
+      "strokes": [
+        {
+          "color": "blue",
+          "id": "s2",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              15,
+              25
+            ]
+          ]
+        },
+        {
+          "color": "red",
+          "id": "s1",
+          "points": [
+            [
+              3,
+              -4
+            ],
+            [
+              13,
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    "text": "المشهد: 2 stroke، look={'name': 'night', 'warmth': 0.2}، 5 عملية (5 ناجحة، 0 فاشلة)، تراجع متاح (5)، إعادة غير متاحة — تُسلَّم",
+    "undo_depth": 5,
+    "warnings": 0
+  },
+  "serialized_history": "{\"kind\": \"white-rose-scene-history/1\", \"log\": [{\"op\": \"add_stroke\", \"stroke\": {\"color\": \"red\", \"id\": \"s1\", \"points\": [[0, 0], [10, 20]]}}, {\"op\": \"add_stroke\", \"stroke\": {\"color\": \"blue\", \"id\": \"s2\", \"points\": [[5, 5], [15, 25]]}}, {\"dx\": 3, \"dy\": -4, \"id\": \"s1\", \"op\": \"move_stroke\"}, {\"look\": {\"name\": \"night\", \"warmth\": 0.2}, \"op\": \"set_look\"}, {\"op\": \"reorder_strokes\", \"order\": [\"s2\", \"s1\"]}], \"redo\": [], \"scene\": {\"look\": {\"name\": \"night\", \"warmth\": 0.2}, \"strokes\": [{\"color\": \"blue\", \"id\": \"s2\", \"points\": [[5, 5], [15, 25]]}, {\"color\": \"red\", \"id\": \"s1\", \"points\": [[3, -4], [13, 16]]}]}, \"undo\": [{\"look\": \"light\", \"strokes\": []}, {\"look\": \"light\", \"strokes\": [{\"color\": \"red\", \"id\": \"s1\", \"points\": [[0, 0], [10, 20]]}]}, {\"look\": \"light\", \"strokes\": [{\"color\": \"red\", \"id\": \"s1\", \"points\": [[0, 0], [10, 20]]}, {\"color\": \"blue\", \"id\": \"s2\", \"points\": [[5, 5], [15, 25]]}]}, {\"look\": \"light\", \"strokes\": [{\"color\": \"red\", \"id\": \"s1\", \"points\": [[3, -4], [13, 16]]}, {\"color\": \"blue\", \"id\": \"s2\", \"points\": [[5, 5], [15, 25]]}]}, {\"look\": {\"name\": \"night\", \"warmth\": 0.2}, \"strokes\": [{\"color\": \"red\", \"id\": \"s1\", \"points\": [[3, -4], [13, 16]]}, {\"color\": \"blue\", \"id\": \"s2\", \"points\": [[5, 5], [15, 25]]}]}]}",
+  "source": "synthetic strokes (no book/media text, no copied code)",
+  "undo": {
+    "did_undo": true,
+    "scene": {
+      "look": {
+        "name": "night",
+        "warmth": 0.2
+      },
+      "strokes": [
+        {
+          "color": "red",
+          "id": "s1",
+          "points": [
+            [
+              3,
+              -4
+            ],
+            [
+              13,
+              16
+            ]
+          ]
+        },
+        {
+          "color": "blue",
+          "id": "s2",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              15,
+              25
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

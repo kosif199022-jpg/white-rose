@@ -1,0 +1,124 @@
+{
+  "operations": [
+    {
+      "by": "مدير المراجعة",
+      "id": "AB-001",
+      "note": "طابقت الأرصدة التركيبية",
+      "op": "approve"
+    },
+    {
+      "by": "مدير المراجعة",
+      "id": "AB-002",
+      "note": "إجازة قصيرة",
+      "op": "delegate",
+      "to": "مراجع أول"
+    },
+    {
+      "by": "مراجع أول",
+      "id": "AB-003",
+      "note": "المستند التركيبي ناقص",
+      "op": "reject"
+    }
+  ],
+  "records": [
+    {
+      "approver": "مدير المراجعة",
+      "id": "AB-001",
+      "item": "اعتماد قائمة جرد تركيبية — فرع الرياض",
+      "requested_by": "أمين المستودع"
+    },
+    {
+      "approver": "مدير المراجعة",
+      "id": "AB-002",
+      "item": "اعتماد مصروف نقل تركيبي",
+      "requested_by": "محاسب الفرع"
+    },
+    {
+      "approver": "مراجع أول",
+      "id": "AB-003",
+      "item": "اعتماد قيد تسوية تركيبي",
+      "requested_by": "محاسب الفرع"
+    },
+    {
+      "approver": "مدير المراجعة",
+      "id": "AB-004",
+      "item": "اعتماد جرد مفاجئ تركيبي",
+      "requested_by": "أمين المستودع"
+    }
+  ],
+  "report": {
+    "approved": 1,
+    "capability": "audit.approval_board",
+    "delegated": 1,
+    "errors": 0,
+    "findings": [],
+    "kind": "white-rose-approval-board/1",
+    "ok": true,
+    "pending": 2,
+    "record_count": 4,
+    "records": [
+      {
+        "approver": "مدير المراجعة",
+        "delegated_to": null,
+        "history": [
+          {
+            "action": "approve",
+            "by": "مدير المراجعة",
+            "note": "طابقت الأرصدة التركيبية",
+            "seq": 1
+          }
+        ],
+        "id": "AB-001",
+        "item": "اعتماد قائمة جرد تركيبية — فرع الرياض",
+        "requested_by": "أمين المستودع",
+        "status": "approved"
+      },
+      {
+        "approver": "مدير المراجعة",
+        "delegated_to": "مراجع أول",
+        "history": [
+          {
+            "action": "delegate",
+            "by": "مدير المراجعة",
+            "note": "إجازة قصيرة",
+            "seq": 1,
+            "to": "مراجع أول"
+          }
+        ],
+        "id": "AB-002",
+        "item": "اعتماد مصروف نقل تركيبي",
+        "requested_by": "محاسب الفرع",
+        "status": "pending"
+      },
+      {
+        "approver": "مراجع أول",
+        "delegated_to": null,
+        "history": [
+          {
+            "action": "reject",
+            "by": "مراجع أول",
+            "note": "المستند التركيبي ناقص",
+            "seq": 1
+          }
+        ],
+        "id": "AB-003",
+        "item": "اعتماد قيد تسوية تركيبي",
+        "requested_by": "محاسب الفرع",
+        "status": "rejected"
+      },
+      {
+        "approver": "مدير المراجعة",
+        "delegated_to": null,
+        "history": [],
+        "id": "AB-004",
+        "item": "اعتماد جرد مفاجئ تركيبي",
+        "requested_by": "أمين المستودع",
+        "status": "pending"
+      }
+    ],
+    "rejected": 1,
+    "text": "مجلس الاعتماد: 4 سجل، 2 معلّق، 1 معتمَد، 1 مرفوض، 1 مفوَّض — يُسلَّم",
+    "warnings": 0
+  },
+  "source": "synthetic original Arabic records (no book/media text)"
+}

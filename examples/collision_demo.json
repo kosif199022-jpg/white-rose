@@ -1,0 +1,3725 @@
+{
+  "source": "synthetic original drop scene (no book/media material): three balls and one crate fall onto the floor, bounce, slide and settle",
+  "capability": "physics.collision",
+  "plan": {
+    "ok": true,
+    "errors": [],
+    "kind": "collision",
+    "fingerprint": "4ac88662a85fe0d72a114ff9f73306b03d9dbc49264557468c1af5ea0a541173",
+    "steps": 180,
+    "samples": 91,
+    "local_only": true,
+    "paid_routes": false,
+    "bodies": [
+      {
+        "name": "red",
+        "shape": "circle",
+        "type": "dynamic",
+        "mass": 1.0,
+        "restitution": 0.55,
+        "friction": 0.4,
+        "x": 0.0,
+        "y": 5.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "r": 0.35
+      },
+      {
+        "name": "gold",
+        "shape": "circle",
+        "type": "dynamic",
+        "mass": 1.0,
+        "restitution": 0.7,
+        "friction": 0.3,
+        "x": 0.9,
+        "y": 6.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "r": 0.3
+      },
+      {
+        "name": "blue",
+        "shape": "circle",
+        "type": "dynamic",
+        "mass": 1.0,
+        "restitution": 0.45,
+        "friction": 0.5,
+        "x": -0.9,
+        "y": 5.5,
+        "vx": 0.0,
+        "vy": 0.0,
+        "r": 0.28
+      },
+      {
+        "name": "crate",
+        "shape": "box",
+        "type": "dynamic",
+        "mass": 1.0,
+        "restitution": 0.3,
+        "friction": 0.6,
+        "x": -1.6,
+        "y": 4.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "hx": 0.35,
+        "hy": 0.35
+      }
+    ],
+    "gravity": [
+      0.0,
+      -9.81
+    ],
+    "time_step": 0.016666666666666666,
+    "ground_y": 0.0,
+    "duration_s": 3.0,
+    "sample_every": 2,
+    "sleep_speed": 0.05,
+    "sleep_time": 0.5
+  },
+  "trajectory": {
+    "kind": "collision_trajectory",
+    "capability": "physics.collision",
+    "steps": 180,
+    "samples": [
+      {
+        "step": 0,
+        "t": 0.0,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 5.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 6.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.5,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 4.0,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "t": 0.033333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.993869,
+            "vx": 0.0,
+            "vy": -0.327,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.993869,
+            "vx": 0.0,
+            "vy": -0.327,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.493869,
+            "vx": 0.0,
+            "vy": -0.327,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.993869,
+            "vx": 0.0,
+            "vy": -0.327,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 4,
+        "t": 0.066667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.976838,
+            "vx": 0.0,
+            "vy": -0.654,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.976838,
+            "vx": 0.0,
+            "vy": -0.654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.476838,
+            "vx": 0.0,
+            "vy": -0.654,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.976838,
+            "vx": 0.0,
+            "vy": -0.654,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 6,
+        "t": 0.1,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.948906,
+            "vx": 0.0,
+            "vy": -0.981,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.948906,
+            "vx": 0.0,
+            "vy": -0.981,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.448906,
+            "vx": 0.0,
+            "vy": -0.981,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.948906,
+            "vx": 0.0,
+            "vy": -0.981,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 8,
+        "t": 0.133333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.910075,
+            "vx": 0.0,
+            "vy": -1.308,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.910075,
+            "vx": 0.0,
+            "vy": -1.308,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.410075,
+            "vx": 0.0,
+            "vy": -1.308,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.910075,
+            "vx": 0.0,
+            "vy": -1.308,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 10,
+        "t": 0.166667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.860344,
+            "vx": 0.0,
+            "vy": -1.635,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.860344,
+            "vx": 0.0,
+            "vy": -1.635,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.360344,
+            "vx": 0.0,
+            "vy": -1.635,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.860344,
+            "vx": 0.0,
+            "vy": -1.635,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 12,
+        "t": 0.2,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.799713,
+            "vx": 0.0,
+            "vy": -1.962,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.799713,
+            "vx": 0.0,
+            "vy": -1.962,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.299713,
+            "vx": 0.0,
+            "vy": -1.962,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.799713,
+            "vx": 0.0,
+            "vy": -1.962,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 14,
+        "t": 0.233333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.728181,
+            "vx": 0.0,
+            "vy": -2.289,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.728181,
+            "vx": 0.0,
+            "vy": -2.289,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.228181,
+            "vx": 0.0,
+            "vy": -2.289,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.728181,
+            "vx": 0.0,
+            "vy": -2.289,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 16,
+        "t": 0.266667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.64575,
+            "vx": 0.0,
+            "vy": -2.616,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.64575,
+            "vx": 0.0,
+            "vy": -2.616,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.14575,
+            "vx": 0.0,
+            "vy": -2.616,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.64575,
+            "vx": 0.0,
+            "vy": -2.616,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 18,
+        "t": 0.3,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.552419,
+            "vx": 0.0,
+            "vy": -2.943,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.552419,
+            "vx": 0.0,
+            "vy": -2.943,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 5.052419,
+            "vx": 0.0,
+            "vy": -2.943,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.552419,
+            "vx": 0.0,
+            "vy": -2.943,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 20,
+        "t": 0.333333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.448187,
+            "vx": 0.0,
+            "vy": -3.27,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.448187,
+            "vx": 0.0,
+            "vy": -3.27,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.948187,
+            "vx": 0.0,
+            "vy": -3.27,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.448187,
+            "vx": 0.0,
+            "vy": -3.27,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 22,
+        "t": 0.366667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.333056,
+            "vx": 0.0,
+            "vy": -3.597,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.333056,
+            "vx": 0.0,
+            "vy": -3.597,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.833056,
+            "vx": 0.0,
+            "vy": -3.597,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.333056,
+            "vx": 0.0,
+            "vy": -3.597,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 24,
+        "t": 0.4,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.207025,
+            "vx": 0.0,
+            "vy": -3.924,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.207025,
+            "vx": 0.0,
+            "vy": -3.924,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.707025,
+            "vx": 0.0,
+            "vy": -3.924,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.207025,
+            "vx": 0.0,
+            "vy": -3.924,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 26,
+        "t": 0.433333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 4.070094,
+            "vx": 0.0,
+            "vy": -4.251,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 5.070094,
+            "vx": 0.0,
+            "vy": -4.251,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.570094,
+            "vx": 0.0,
+            "vy": -4.251,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 3.070094,
+            "vx": 0.0,
+            "vy": -4.251,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 28,
+        "t": 0.466667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.922262,
+            "vx": 0.0,
+            "vy": -4.578,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.922262,
+            "vx": 0.0,
+            "vy": -4.578,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.422262,
+            "vx": 0.0,
+            "vy": -4.578,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.922262,
+            "vx": 0.0,
+            "vy": -4.578,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 30,
+        "t": 0.5,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.763531,
+            "vx": 0.0,
+            "vy": -4.905,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.763531,
+            "vx": 0.0,
+            "vy": -4.905,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.263531,
+            "vx": 0.0,
+            "vy": -4.905,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.763531,
+            "vx": 0.0,
+            "vy": -4.905,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 32,
+        "t": 0.533333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.5939,
+            "vx": 0.0,
+            "vy": -5.232,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.5939,
+            "vx": 0.0,
+            "vy": -5.232,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 4.0939,
+            "vx": 0.0,
+            "vy": -5.232,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.5939,
+            "vx": 0.0,
+            "vy": -5.232,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 34,
+        "t": 0.566667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.413369,
+            "vx": 0.0,
+            "vy": -5.559,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.413369,
+            "vx": 0.0,
+            "vy": -5.559,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 3.913369,
+            "vx": 0.0,
+            "vy": -5.559,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.413369,
+            "vx": 0.0,
+            "vy": -5.559,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 36,
+        "t": 0.6,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.221937,
+            "vx": 0.0,
+            "vy": -5.886,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.221937,
+            "vx": 0.0,
+            "vy": -5.886,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 3.721937,
+            "vx": 0.0,
+            "vy": -5.886,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.221937,
+            "vx": 0.0,
+            "vy": -5.886,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 38,
+        "t": 0.633333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 3.019606,
+            "vx": 0.0,
+            "vy": -6.213,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 4.019606,
+            "vx": 0.0,
+            "vy": -6.213,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 3.519606,
+            "vx": 0.0,
+            "vy": -6.213,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 2.019606,
+            "vx": 0.0,
+            "vy": -6.213,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 40,
+        "t": 0.666667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 2.806375,
+            "vx": 0.0,
+            "vy": -6.54,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.806375,
+            "vx": 0.0,
+            "vy": -6.54,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 3.306375,
+            "vx": 0.0,
+            "vy": -6.54,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 1.806375,
+            "vx": 0.0,
+            "vy": -6.54,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 42,
+        "t": 0.7,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 2.582244,
+            "vx": 0.0,
+            "vy": -6.867,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.582244,
+            "vx": 0.0,
+            "vy": -6.867,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 3.082244,
+            "vx": 0.0,
+            "vy": -6.867,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 1.582244,
+            "vx": 0.0,
+            "vy": -6.867,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 44,
+        "t": 0.733333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 2.347212,
+            "vx": 0.0,
+            "vy": -7.194,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.347213,
+            "vx": 0.0,
+            "vy": -7.194,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 2.847212,
+            "vx": 0.0,
+            "vy": -7.194,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 1.347212,
+            "vx": 0.0,
+            "vy": -7.194,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 46,
+        "t": 0.766667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 2.101281,
+            "vx": 0.0,
+            "vy": -7.521,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.101281,
+            "vx": 0.0,
+            "vy": -7.521,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 2.601281,
+            "vx": 0.0,
+            "vy": -7.521,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 1.101281,
+            "vx": 0.0,
+            "vy": -7.521,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 48,
+        "t": 0.8,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.84445,
+            "vx": 0.0,
+            "vy": -7.848,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.84445,
+            "vx": 0.0,
+            "vy": -7.848,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 2.34445,
+            "vx": 0.0,
+            "vy": -7.848,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.84445,
+            "vx": 0.0,
+            "vy": -7.848,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 50,
+        "t": 0.833333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.576719,
+            "vx": 0.0,
+            "vy": -8.175,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.576719,
+            "vx": 0.0,
+            "vy": -8.175,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 2.076719,
+            "vx": 0.0,
+            "vy": -8.175,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.576719,
+            "vx": 0.0,
+            "vy": -8.175,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 52,
+        "t": 0.866667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.298088,
+            "vx": 0.0,
+            "vy": -8.502,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.298088,
+            "vx": 0.0,
+            "vy": -8.502,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.798088,
+            "vx": 0.0,
+            "vy": -8.502,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.360406,
+            "vx": 0.0,
+            "vy": 2.497462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 54,
+        "t": 0.9,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.008556,
+            "vx": 0.0,
+            "vy": -8.829,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.008556,
+            "vx": 0.0,
+            "vy": -8.829,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.508556,
+            "vx": 0.0,
+            "vy": -8.829,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.437524,
+            "vx": 0.0,
+            "vy": 2.170462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 56,
+        "t": 0.933333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.708125,
+            "vx": 0.0,
+            "vy": -9.156,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.708125,
+            "vx": 0.0,
+            "vy": -9.156,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.208125,
+            "vx": 0.0,
+            "vy": -9.156,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.503741,
+            "vx": 0.0,
+            "vy": 1.843462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 58,
+        "t": 0.966667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.396794,
+            "vx": 0.0,
+            "vy": -9.483,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.396794,
+            "vx": 0.0,
+            "vy": -9.483,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.896794,
+            "vx": 0.0,
+            "vy": -9.483,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.559059,
+            "vx": 0.0,
+            "vy": 1.516462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 60,
+        "t": 1.0,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.477939,
+            "vx": 0.0,
+            "vy": 5.015362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.074563,
+            "vx": 0.0,
+            "vy": -9.81,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.574563,
+            "vx": 0.0,
+            "vy": -9.81,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.603476,
+            "vx": 0.0,
+            "vy": 1.189462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 62,
+        "t": 1.033333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.638986,
+            "vx": 0.0,
+            "vy": 4.688362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.741431,
+            "vx": 0.0,
+            "vy": -10.137,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 4.56165,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.636994,
+            "vx": 0.0,
+            "vy": 0.862462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 64,
+        "t": 1.066667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.789134,
+            "vx": 0.0,
+            "vy": 4.361362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.3974,
+            "vx": 0.0,
+            "vy": -10.464,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.425924,
+            "vx": 0.0,
+            "vy": 4.23465,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.659611,
+            "vx": 0.0,
+            "vy": 0.535462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 66,
+        "t": 1.1,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.928381,
+            "vx": 0.0,
+            "vy": 4.034362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.451834,
+            "vx": 0.0,
+            "vy": 7.206262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.560947,
+            "vx": 0.0,
+            "vy": 3.90765,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.671329,
+            "vx": 0.0,
+            "vy": 0.208462,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 68,
+        "t": 1.133333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.056729,
+            "vx": 0.0,
+            "vy": 3.707362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.685911,
+            "vx": 0.0,
+            "vy": 6.879262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.685071,
+            "vx": 0.0,
+            "vy": 3.58065,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.672146,
+            "vx": 0.0,
+            "vy": -0.118538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 70,
+        "t": 1.166667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.174176,
+            "vx": 0.0,
+            "vy": 3.380362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.909089,
+            "vx": 0.0,
+            "vy": 6.552262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.798295,
+            "vx": 0.0,
+            "vy": 3.25365,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.662064,
+            "vx": 0.0,
+            "vy": -0.445538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 72,
+        "t": 1.2,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.280724,
+            "vx": 0.0,
+            "vy": 3.053362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.121366,
+            "vx": 0.0,
+            "vy": 6.225262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.900619,
+            "vx": 0.0,
+            "vy": 2.92665,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.641081,
+            "vx": 0.0,
+            "vy": -0.772538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 74,
+        "t": 1.233333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.376371,
+            "vx": 0.0,
+            "vy": 2.726362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.322744,
+            "vx": 0.0,
+            "vy": 5.898262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.992042,
+            "vx": 0.0,
+            "vy": 2.59965,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.609199,
+            "vx": 0.0,
+            "vy": -1.099538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 76,
+        "t": 1.266667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.461119,
+            "vx": 0.0,
+            "vy": 2.399362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.513221,
+            "vx": 0.0,
+            "vy": 5.571262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.072566,
+            "vx": 0.0,
+            "vy": 2.27265,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.566416,
+            "vx": 0.0,
+            "vy": -1.426538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 78,
+        "t": 1.3,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.534966,
+            "vx": 0.0,
+            "vy": 2.072362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.692799,
+            "vx": 0.0,
+            "vy": 5.244262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.14219,
+            "vx": 0.0,
+            "vy": 1.94565,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.512734,
+            "vx": 0.0,
+            "vy": -1.753538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 80,
+        "t": 1.333333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.597914,
+            "vx": 0.0,
+            "vy": 1.745362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.861476,
+            "vx": 0.0,
+            "vy": 4.917262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.200914,
+            "vx": 0.0,
+            "vy": 1.61865,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.448151,
+            "vx": 0.0,
+            "vy": -2.080538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 82,
+        "t": 1.366667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.649961,
+            "vx": 0.0,
+            "vy": 1.418362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.019254,
+            "vx": 0.0,
+            "vy": 4.590262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.248737,
+            "vx": 0.0,
+            "vy": 1.29165,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.372669,
+            "vx": 0.0,
+            "vy": -2.407538,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 84,
+        "t": 1.4,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.691109,
+            "vx": 0.0,
+            "vy": 1.091362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.166131,
+            "vx": 0.0,
+            "vy": 4.263262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.285661,
+            "vx": 0.0,
+            "vy": 0.96465,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.363259,
+            "vx": 0.0,
+            "vy": 0.554674,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 86,
+        "t": 1.433333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.721356,
+            "vx": 0.0,
+            "vy": 0.764362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.302109,
+            "vx": 0.0,
+            "vy": 3.936263,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.311685,
+            "vx": 0.0,
+            "vy": 0.63765,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.375617,
+            "vx": 0.0,
+            "vy": 0.227674,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 88,
+        "t": 1.466667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.740704,
+            "vx": 0.0,
+            "vy": 0.437362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.427186,
+            "vx": 0.0,
+            "vy": 3.609262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.326809,
+            "vx": 0.0,
+            "vy": 0.31065,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.377075,
+            "vx": 0.0,
+            "vy": -0.099326,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 90,
+        "t": 1.5,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.749151,
+            "vx": 0.0,
+            "vy": 0.110362,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.541364,
+            "vx": 0.0,
+            "vy": 3.282262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.331032,
+            "vx": 0.0,
+            "vy": -0.01635,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.367632,
+            "vx": 0.0,
+            "vy": -0.426326,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 92,
+        "t": 1.533333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.746699,
+            "vx": 0.0,
+            "vy": -0.216638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.644641,
+            "vx": 0.0,
+            "vy": 2.955262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.324356,
+            "vx": 0.0,
+            "vy": -0.34335,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.225998,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 94,
+        "t": 1.566667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.733346,
+            "vx": 0.0,
+            "vy": -0.543638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.737019,
+            "vx": 0.0,
+            "vy": 2.628262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.30678,
+            "vx": 0.0,
+            "vy": -0.67035,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.351402,
+            "vx": 0.0,
+            "vy": -0.101002,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 96,
+        "t": 1.6,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.709094,
+            "vx": 0.0,
+            "vy": -0.870638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.818496,
+            "vx": 0.0,
+            "vy": 2.301262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.278304,
+            "vx": 0.0,
+            "vy": -0.99735,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 98,
+        "t": 1.633333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.673941,
+            "vx": 0.0,
+            "vy": -1.197638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.889074,
+            "vx": 0.0,
+            "vy": 1.974262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.238927,
+            "vx": 0.0,
+            "vy": -1.32435,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 100,
+        "t": 1.666667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.627889,
+            "vx": 0.0,
+            "vy": -1.524638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.948751,
+            "vx": 0.0,
+            "vy": 1.647262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.188651,
+            "vx": 0.0,
+            "vy": -1.65135,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 102,
+        "t": 1.7,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.570936,
+            "vx": 0.0,
+            "vy": -1.851638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.997529,
+            "vx": 0.0,
+            "vy": 1.320262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.127475,
+            "vx": 0.0,
+            "vy": -1.97835,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 104,
+        "t": 1.733333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.503084,
+            "vx": 0.0,
+            "vy": -2.178638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.035406,
+            "vx": 0.0,
+            "vy": 0.993262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 1.055399,
+            "vx": 0.0,
+            "vy": -2.30535,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 106,
+        "t": 1.766667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.424331,
+            "vx": 0.0,
+            "vy": -2.505638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.062384,
+            "vx": 0.0,
+            "vy": 0.666262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.972422,
+            "vx": 0.0,
+            "vy": -2.63235,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 108,
+        "t": 1.8,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.334679,
+            "vx": 0.0,
+            "vy": -2.832638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.078461,
+            "vx": 0.0,
+            "vy": 0.339262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.878546,
+            "vx": 0.0,
+            "vy": -2.95935,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 110,
+        "t": 1.833333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.234126,
+            "vx": 0.0,
+            "vy": -3.159638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.083639,
+            "vx": 0.0,
+            "vy": 0.012262,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.77377,
+            "vx": 0.0,
+            "vy": -3.28635,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 112,
+        "t": 1.866667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.122674,
+            "vx": 0.0,
+            "vy": -3.486638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.077916,
+            "vx": 0.0,
+            "vy": -0.314738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.658094,
+            "vx": 0.0,
+            "vy": -3.61335,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 114,
+        "t": 1.9,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 1.000321,
+            "vx": 0.0,
+            "vy": -3.813638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.061294,
+            "vx": 0.0,
+            "vy": -0.641738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.531517,
+            "vx": 0.0,
+            "vy": -3.94035,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 116,
+        "t": 1.933333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.867069,
+            "vx": 0.0,
+            "vy": -4.140638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 3.033771,
+            "vx": 0.0,
+            "vy": -0.968738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.394041,
+            "vx": 0.0,
+            "vy": -4.26735,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 118,
+        "t": 1.966667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.722916,
+            "vx": 0.0,
+            "vy": -4.467638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.995349,
+            "vx": 0.0,
+            "vy": -1.295738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.288367,
+            "vx": 0.0,
+            "vy": 2.008189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 120,
+        "t": 2.0,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.567864,
+            "vx": 0.0,
+            "vy": -4.794638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.946026,
+            "vx": 0.0,
+            "vy": -1.622738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.349176,
+            "vx": 0.0,
+            "vy": 1.681189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 122,
+        "t": 2.033333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.401911,
+            "vx": 0.0,
+            "vy": -5.121638,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.885804,
+            "vx": 0.0,
+            "vy": -1.949738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.399084,
+            "vx": 0.0,
+            "vy": 1.354189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 124,
+        "t": 2.066667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.407536,
+            "vx": 0.0,
+            "vy": 2.679969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.814681,
+            "vx": 0.0,
+            "vy": -2.276738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.438093,
+            "vx": 0.0,
+            "vy": 1.027189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          }
+        ]
+      },
+      {
+        "step": 126,
+        "t": 2.1,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.490737,
+            "vx": 0.0,
+            "vy": 2.352969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.732659,
+            "vx": 0.0,
+            "vy": -2.603738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.466201,
+            "vx": 0.0,
+            "vy": 0.700189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 128,
+        "t": 2.133333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.563038,
+            "vx": 0.0,
+            "vy": 2.025969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.639736,
+            "vx": 0.0,
+            "vy": -2.930738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.483409,
+            "vx": 0.0,
+            "vy": 0.373189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 130,
+        "t": 2.166667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.624439,
+            "vx": 0.0,
+            "vy": 1.698969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.535914,
+            "vx": 0.0,
+            "vy": -3.257738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.489718,
+            "vx": 0.0,
+            "vy": 0.046189,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 132,
+        "t": 2.2,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.67494,
+            "vx": 0.0,
+            "vy": 1.371969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.421191,
+            "vx": 0.0,
+            "vy": -3.584738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.485126,
+            "vx": 0.0,
+            "vy": -0.280811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 134,
+        "t": 2.233333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.714541,
+            "vx": 0.0,
+            "vy": 1.044969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.295569,
+            "vx": 0.0,
+            "vy": -3.911738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.469634,
+            "vx": 0.0,
+            "vy": -0.607811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 136,
+        "t": 2.266667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.743242,
+            "vx": 0.0,
+            "vy": 0.717969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.159046,
+            "vx": 0.0,
+            "vy": -4.238738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.443243,
+            "vx": 0.0,
+            "vy": -0.934811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 138,
+        "t": 2.3,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.761043,
+            "vx": 0.0,
+            "vy": 0.390969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 2.011624,
+            "vx": 0.0,
+            "vy": -4.565738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.405951,
+            "vx": 0.0,
+            "vy": -1.261811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 140,
+        "t": 2.333333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.767944,
+            "vx": 0.0,
+            "vy": 0.063969,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.853301,
+            "vx": 0.0,
+            "vy": -4.892738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.35776,
+            "vx": 0.0,
+            "vy": -1.588811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 142,
+        "t": 2.366667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.763945,
+            "vx": 0.0,
+            "vy": -0.263031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.684079,
+            "vx": 0.0,
+            "vy": -5.219738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.298668,
+            "vx": 0.0,
+            "vy": -1.915811,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 144,
+        "t": 2.4,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.749046,
+            "vx": 0.0,
+            "vy": -0.590031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.503956,
+            "vx": 0.0,
+            "vy": -5.546738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.296556,
+            "vx": 0.0,
+            "vy": 0.712921,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 146,
+        "t": 2.433333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.723248,
+            "vx": 0.0,
+            "vy": -0.917031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.312934,
+            "vx": 0.0,
+            "vy": -5.873738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.314188,
+            "vx": 0.0,
+            "vy": 0.385921,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 148,
+        "t": 2.466667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.686549,
+            "vx": 0.0,
+            "vy": -1.244031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.111011,
+            "vx": 0.0,
+            "vy": -6.200738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.320921,
+            "vx": 0.0,
+            "vy": 0.058921,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 150,
+        "t": 2.5,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.63895,
+            "vx": 0.0,
+            "vy": -1.571031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.898189,
+            "vx": 0.0,
+            "vy": -6.527738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.316754,
+            "vx": 0.0,
+            "vy": -0.268079,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 152,
+        "t": 2.533333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.580451,
+            "vx": 0.0,
+            "vy": -1.898031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.674466,
+            "vx": 0.0,
+            "vy": -6.854738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.301687,
+            "vx": 0.0,
+            "vy": -0.595079,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 154,
+        "t": 2.566667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.511052,
+            "vx": 0.0,
+            "vy": -2.225031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.439844,
+            "vx": 0.0,
+            "vy": -7.181738,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.281482,
+            "vx": 0.0,
+            "vy": 0.355667,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 156,
+        "t": 2.6,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.430753,
+            "vx": 0.0,
+            "vy": -2.552031,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.363607,
+            "vx": 0.0,
+            "vy": 5.047654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.287206,
+            "vx": 0.0,
+            "vy": 0.028667,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 158,
+        "t": 2.633333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 1.583467,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.52573,
+            "vx": 0.0,
+            "vy": 4.720654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.282031,
+            "vx": 0.0,
+            "vy": -0.298333,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 160,
+        "t": 2.666667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.396651,
+            "vx": 0.0,
+            "vy": 1.256467,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.676954,
+            "vx": 0.0,
+            "vy": 4.393654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.280699,
+            "vx": 0.0,
+            "vy": -0.074212,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 162,
+        "t": 2.7,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.432402,
+            "vx": 0.0,
+            "vy": 0.929467,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.817278,
+            "vx": 0.0,
+            "vy": 4.066654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 164,
+        "t": 2.733333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.457253,
+            "vx": 0.0,
+            "vy": 0.602467,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 0.946702,
+            "vx": 0.0,
+            "vy": 3.739654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 166,
+        "t": 2.766667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.471204,
+            "vx": 0.0,
+            "vy": 0.275467,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.065226,
+            "vx": 0.0,
+            "vy": 3.412654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 168,
+        "t": 2.8,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.474255,
+            "vx": 0.0,
+            "vy": -0.051533,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.17285,
+            "vx": 0.0,
+            "vy": 3.085654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 170,
+        "t": 2.833333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.466406,
+            "vx": 0.0,
+            "vy": -0.378533,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.269574,
+            "vx": 0.0,
+            "vy": 2.758654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 172,
+        "t": 2.866667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.447657,
+            "vx": 0.0,
+            "vy": -0.705533,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.355398,
+            "vx": 0.0,
+            "vy": 2.431654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 174,
+        "t": 2.9,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.418008,
+            "vx": 0.0,
+            "vy": -1.032533,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.430321,
+            "vx": 0.0,
+            "vy": 2.104654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 176,
+        "t": 2.933333,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.377459,
+            "vx": 0.0,
+            "vy": -1.359533,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.494345,
+            "vx": 0.0,
+            "vy": 1.777654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 178,
+        "t": 2.966667,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.35973,
+            "vx": 0.0,
+            "vy": 0.737524,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.547469,
+            "vx": 0.0,
+            "vy": 1.450654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      },
+      {
+        "step": 180,
+        "t": 3.0,
+        "bodies": [
+          {
+            "name": "red",
+            "x": 0.0,
+            "y": 0.378183,
+            "vx": 0.0,
+            "vy": 0.410524,
+            "sleeping": false
+          },
+          {
+            "name": "gold",
+            "x": 0.9,
+            "y": 1.589693,
+            "vx": 0.0,
+            "vy": 1.123654,
+            "sleeping": false
+          },
+          {
+            "name": "blue",
+            "x": -0.9,
+            "y": 0.28,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": false
+          },
+          {
+            "name": "crate",
+            "x": -1.6,
+            "y": 0.35,
+            "vx": 0.0,
+            "vy": 0.0,
+            "sleeping": true
+          }
+        ]
+      }
+    ],
+    "final": [
+      {
+        "name": "red",
+        "x": 0.0,
+        "y": 0.378183,
+        "vx": 0.0,
+        "vy": 0.410524,
+        "sleeping": false
+      },
+      {
+        "name": "gold",
+        "x": 0.9,
+        "y": 1.589693,
+        "vx": 0.0,
+        "vy": 1.123654,
+        "sleeping": false
+      },
+      {
+        "name": "blue",
+        "x": -0.9,
+        "y": 0.28,
+        "vx": 0.0,
+        "vy": 0.0,
+        "sleeping": false
+      },
+      {
+        "name": "crate",
+        "x": -1.6,
+        "y": 0.35,
+        "vx": 0.0,
+        "vy": 0.0,
+        "sleeping": true
+      }
+    ],
+    "events": [
+      {
+        "step": 51,
+        "pair": [
+          "crate",
+          "floor"
+        ]
+      },
+      {
+        "step": 58,
+        "pair": [
+          "red",
+          "floor"
+        ]
+      },
+      {
+        "step": 61,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 64,
+        "pair": [
+          "gold",
+          "floor"
+        ]
+      },
+      {
+        "step": 82,
+        "pair": [
+          "crate",
+          "floor"
+        ]
+      },
+      {
+        "step": 91,
+        "pair": [
+          "crate",
+          "floor"
+        ]
+      },
+      {
+        "step": 92,
+        "pair": [
+          "crate",
+          "floor"
+        ]
+      },
+      {
+        "step": 94,
+        "pair": [
+          "crate",
+          "floor"
+        ]
+      },
+      {
+        "step": 117,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 122,
+        "pair": [
+          "red",
+          "floor"
+        ]
+      },
+      {
+        "step": 142,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 153,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 155,
+        "pair": [
+          "gold",
+          "floor"
+        ]
+      },
+      {
+        "step": 157,
+        "pair": [
+          "red",
+          "floor"
+        ]
+      },
+      {
+        "step": 158,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 158,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 160,
+        "pair": [
+          "blue",
+          "floor"
+        ]
+      },
+      {
+        "step": 177,
+        "pair": [
+          "red",
+          "floor"
+        ]
+      }
+    ],
+    "collisions": 18,
+    "energy_initial": 201.105,
+    "energy_final": 26.200728,
+    "max_ground_penetration": 0.0,
+    "max_overlap": 0.0,
+    "settled": 1
+  },
+  "trajectory_sha256": "f7873030fd572fd3cec939966f8663f48a5145a78dc99b252fbb50d55de03648",
+  "check": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "collisions": 18,
+    "energy_initial": 201.105,
+    "energy_final": 26.200728,
+    "max_ground_penetration": 0.0,
+    "max_overlap": 0.0,
+    "settled": 1
+  }
+}

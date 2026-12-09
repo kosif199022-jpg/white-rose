@@ -1,0 +1,191 @@
+{
+  "arabic": {
+    "arabic_font_available": true,
+    "capability": "text.font_metrics",
+    "fallback": false,
+    "fallback_note": null,
+    "font_family": "Noto Naskh Arabic",
+    "font_path": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+    "fonts_found": 1854,
+    "kind": "white-rose-font-metrics/1",
+    "line_count": 1,
+    "lines": [
+      {
+        "ascent": 69,
+        "bbox": [
+          0,
+          25,
+          315,
+          83
+        ],
+        "descent": 41,
+        "fallback": false,
+        "font_family": "Noto Naskh Arabic",
+        "font_path": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+        "height": 58,
+        "length": 314.688,
+        "size": 64,
+        "text": "الوردة البيضاء",
+        "width": 315
+      }
+    ],
+    "max_width": 315,
+    "script": "arabic",
+    "shaped": true,
+    "size": 64,
+    "text": "الوردة البيضاء",
+    "total_height": 110
+  },
+  "demo_sha256": "ef3792a7b430e5417c4aaf4bbfe2fa1bac4b9a247f4d75a4c9054fa9e5dcb7fd",
+  "fallback_note": "An Arabic font was found locally, so no fallback was needed in this demo. The declared-fallback path (Latin font + fallback:true + fallback_note) is exercised in tests/test_font_metrics.py with a Latin-only font directory.",
+  "fonts": {
+    "arabic_available": true,
+    "arabic_families": [
+      "Amiri",
+      "Aref Ruqaa",
+      "DejaVu Sans",
+      "DejaVu Sans Mono",
+      "Gulzar",
+      "Noto Kufi Arabic",
+      "Noto Naskh Arabic",
+      "Noto Nastaliq Urdu",
+      "Noto Sans Arabic"
+    ],
+    "fonts_found": 1854,
+    "latin_families": [
+      "Amiri",
+      "Aref Ruqaa",
+      "DejaVu Sans",
+      "DejaVu Sans Mono",
+      "DejaVu Serif",
+      "Gulzar",
+      "Liberation Mono",
+      "Liberation Sans",
+      "Liberation Serif",
+      "Noto Mono",
+      "Noto Naskh Arabic",
+      "Noto Sans",
+      "Noto Sans CJK JP",
+      "Noto Sans Display",
+      "Noto Sans Math",
+      "Noto Sans Mono",
+      "Noto Sans Mono CJK SC",
+      "Noto Sans Symbols",
+      "Noto Serif",
+      "Noto Serif CJK SC",
+      "Noto Serif CJK TC",
+      "Noto Serif Display",
+      "Noto Traditional Nushu",
+      "cmex10",
+      "cmmi10",
+      "cmr10",
+      "cmsy10",
+      "esint10",
+      "eufm10",
+      "msam10",
+      "msbm10",
+      "stmary10",
+      "wasy10"
+    ]
+  },
+  "hash_note": "demo_sha256 is sha256 of the canonical JSON of this file's content excluding the demo_sha256 and hash_note fields themselves (json.dumps, sort_keys=True, ensure_ascii=False, separators=(',', ':')). Recompute it to verify the demo.",
+  "inputs": {
+    "arabic_text": "الوردة البيضاء",
+    "latin_text": "White Rose",
+    "multiline_text": "الوردة البيضاء\nWhite Rose",
+    "size": 64
+  },
+  "latin": {
+    "arabic_font_available": true,
+    "capability": "text.font_metrics",
+    "fallback": false,
+    "fallback_note": null,
+    "font_family": "DejaVu Sans",
+    "font_path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "fonts_found": 1854,
+    "kind": "white-rose-font-metrics/1",
+    "line_count": 1,
+    "lines": [
+      {
+        "ascent": 60,
+        "bbox": [
+          0,
+          11,
+          360,
+          61
+        ],
+        "descent": 16,
+        "fallback": false,
+        "font_family": "DejaVu Sans",
+        "font_path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "height": 50,
+        "length": 359.906,
+        "size": 64,
+        "text": "White Rose",
+        "width": 360
+      }
+    ],
+    "max_width": 360,
+    "script": "latin",
+    "shaped": true,
+    "size": 64,
+    "text": "White Rose",
+    "total_height": 76
+  },
+  "multiline": {
+    "arabic_font_available": true,
+    "capability": "text.font_metrics",
+    "fallback": false,
+    "fallback_note": null,
+    "font_family": "Noto Naskh Arabic",
+    "font_path": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+    "fonts_found": 1854,
+    "kind": "white-rose-font-metrics/1",
+    "line_count": 2,
+    "lines": [
+      {
+        "ascent": 69,
+        "bbox": [
+          0,
+          25,
+          315,
+          83
+        ],
+        "descent": 41,
+        "fallback": false,
+        "font_family": "Noto Naskh Arabic",
+        "font_path": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+        "height": 58,
+        "length": 314.688,
+        "size": 64,
+        "text": "الوردة البيضاء",
+        "width": 315
+      },
+      {
+        "ascent": 69,
+        "bbox": [
+          0,
+          1,
+          386,
+          86
+        ],
+        "descent": 41,
+        "fallback": false,
+        "font_family": "Noto Naskh Arabic",
+        "font_path": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+        "height": 85,
+        "length": 386.234,
+        "size": 64,
+        "text": "White Rose",
+        "width": 386
+      }
+    ],
+    "max_width": 386,
+    "script": "arabic",
+    "shaped": true,
+    "size": 64,
+    "text": "الوردة البيضاء\nWhite Rose",
+    "total_height": 220
+  },
+  "source": "synthetic original text (no book/media text)"
+}

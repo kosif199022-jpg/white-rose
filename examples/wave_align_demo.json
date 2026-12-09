@@ -1,0 +1,26 @@
+{
+  "demo": "wave_align",
+  "capability": "audio.wave_align",
+  "source": "synthetic 440 Hz tone with a distinctive amplitude pattern (8 s, 8000 Hz, 16-bit PCM); target is the same tone delayed by 2.5 s of silence — no book/media text, no real audio",
+  "ref": "synthetic reference tone, 8.0 s",
+  "target": "same tone delayed by 2.5 s",
+  "report": {
+    "capability": "audio.wave_align",
+    "kind": "white-rose-wave-align/1",
+    "alignable": true,
+    "delay_s": 2.5,
+    "confidence": 0.955,
+    "reason": null,
+    "reason_ar": null,
+    "ref_duration_s": 8.0,
+    "target_duration_s": 10.5,
+    "sample_rate": 8000,
+    "window_s": 6.0,
+    "errors": 0,
+    "warnings": 0,
+    "ok": true,
+    "findings": [],
+    "peak_margin": 0.279,
+    "text": "محاذاة موجة: /tmp/wave_align_ref.wav — تأخير 2.500 ثانية، ثقة 0.955"
+  }
+}

@@ -1,0 +1,3984 @@
+{
+  "source": "synthetic original walk (no book/media material): a character walks two cycles at 2 steps/s, leg 100 px, stride 60 px",
+  "capability": "motion.walk_cycle",
+  "plan": {
+    "ok": true,
+    "errors": [],
+    "kind": "walk_cycle",
+    "fingerprint": "6ff97ce94456bd243a9e840aeb927cef7d742e93cf63ba0073820eb4fa351b3f",
+    "cycle_s": 1.0,
+    "duration_s": 2.0,
+    "frames": 60,
+    "speed_px_s": 60.0,
+    "distance_px": 120.0,
+    "stance_fraction": 0.6,
+    "local_only": true,
+    "paid_routes": false,
+    "leg_length": 100.0,
+    "thigh": 50.0,
+    "shin": 50.0,
+    "stride_length": 60.0,
+    "steps_per_second": 2.0,
+    "ground_y": 0.0,
+    "foot_lift": 8.0,
+    "fps": 30,
+    "cycles": 2,
+    "start_x": 0.0,
+    "direction": 1,
+    "lean_deg": 5.699999999999999,
+    "sway_fraction": 0.05,
+    "roll_deg": 4.0,
+    "arm_swing_deg": 20.0
+  },
+  "keyframes": {
+    "kind": "walk_cycle_keyframes",
+    "capability": "motion.walk_cycle",
+    "fps": 30,
+    "frames": 60,
+    "duration_s": 2.0,
+    "cycles": 2,
+    "stride_length": 60.0,
+    "frames_out": [
+      {
+        "frame": 0,
+        "t": 0.0,
+        "phase": 0.0,
+        "hip": [
+          0.0,
+          96.399328
+        ],
+        "hip_height": 96.399328,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              18.0,
+              0.0
+            ],
+            "knee": [
+              18.621074,
+              49.996143
+            ],
+            "pitch_deg": 25.0,
+            "knee_flex_deg": 22.576751,
+            "reach": 98.065439
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              -12.0,
+              0.0
+            ],
+            "foot_rel": [
+              -12.0,
+              0.0
+            ],
+            "knee": [
+              5.774719,
+              46.733921
+            ],
+            "pitch_deg": -23.333333,
+            "knee_flex_deg": 27.455887,
+            "reach": 97.14335
+          }
+        },
+        "torso": {
+          "lean_deg": 6.7,
+          "sway_x": 0.0,
+          "roll_deg": 0.0,
+          "bob_px": 96.399328,
+          "arm_left_deg": 0.0,
+          "arm_right_deg": 0.0
+        }
+      },
+      {
+        "frame": 1,
+        "t": 0.033333,
+        "phase": 0.033333,
+        "hip": [
+          2.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              16.0,
+              0.0
+            ],
+            "knee": [
+              19.690045,
+              49.971429
+            ],
+            "pitch_deg": 22.222222,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              -12.0,
+              0.0
+            ],
+            "foot_rel": [
+              -14.0,
+              0.0
+            ],
+            "knee": [
+              5.448872,
+              46.856556
+            ],
+            "pitch_deg": -27.222222,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": 1.039558,
+          "roll_deg": 0.831647,
+          "bob_px": 96.737467,
+          "arm_left_deg": -4.158234,
+          "arm_right_deg": 4.158234
+        }
+      },
+      {
+        "frame": 2,
+        "t": 0.066667,
+        "phase": 0.066667,
+        "hip": [
+          4.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              14.0,
+              0.0
+            ],
+            "knee": [
+              21.448872,
+              49.880911
+            ],
+            "pitch_deg": 19.444444,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              -12.0,
+              0.0
+            ],
+            "foot_rel": [
+              -16.0,
+              0.0
+            ],
+            "knee": [
+              5.690045,
+              46.766038
+            ],
+            "pitch_deg": -31.111111,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": 2.033683,
+          "roll_deg": 1.626947,
+          "bob_px": 96.737467,
+          "arm_left_deg": -8.134733,
+          "arm_right_deg": 8.134733
+        }
+      },
+      {
+        "frame": 3,
+        "t": 0.1,
+        "phase": 0.1,
+        "hip": [
+          6.0,
+          96.332757
+        ],
+        "hip_height": 96.332757,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              12.0,
+              0.0
+            ],
+            "knee": [
+              23.907966,
+              49.649732
+            ],
+            "pitch_deg": 16.666667,
+            "knee_flex_deg": 27.773081,
+            "reach": 97.077289
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              -12.0,
+              0.0
+            ],
+            "foot_rel": [
+              -18.0,
+              0.0
+            ],
+            "knee": [
+              6.7806,
+              46.33885
+            ],
+            "pitch_deg": -35.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": 2.938926,
+          "roll_deg": 2.351141,
+          "bob_px": 96.332757,
+          "arm_left_deg": -11.755705,
+          "arm_right_deg": 11.755705
+        }
+      },
+      {
+        "frame": 4,
+        "t": 0.133333,
+        "phase": 0.133333,
+        "hip": [
+          8.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              10.0,
+              0.0
+            ],
+            "knee": [
+              22.848345,
+              49.76438
+            ],
+            "pitch_deg": 13.888889,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              -9.291667,
+              2.070552
+            ],
+            "foot_rel": [
+              -17.291667,
+              2.070552
+            ],
+            "knee": [
+              11.330308,
+              47.619802
+            ],
+            "pitch_deg": -28.333333,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": 3.715724,
+          "roll_deg": 2.972579,
+          "bob_px": 97.508769,
+          "arm_left_deg": -14.862897,
+          "arm_right_deg": 14.862897
+        }
+      },
+      {
+        "frame": 5,
+        "t": 0.166667,
+        "phase": 0.166667,
+        "hip": [
+          10.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              8.0,
+              0.0
+            ],
+            "knee": [
+              23.884891,
+              49.652473
+            ],
+            "pitch_deg": 11.111111,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              -5.333333,
+              4.0
+            ],
+            "foot_rel": [
+              -15.333333,
+              4.0
+            ],
+            "knee": [
+              17.841965,
+              48.30469
+            ],
+            "pitch_deg": -21.666667,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": 4.330127,
+          "roll_deg": 3.464102,
+          "bob_px": 97.685897,
+          "arm_left_deg": -17.320508,
+          "arm_right_deg": 17.320508
+        }
+      },
+      {
+        "frame": 6,
+        "t": 0.2,
+        "phase": 0.2,
+        "hip": [
+          12.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              6.0,
+              0.0
+            ],
+            "knee": [
+              24.913319,
+              49.519754
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              -0.375,
+              5.656854
+            ],
+            "foot_rel": [
+              -12.375,
+              5.656854
+            ],
+            "knee": [
+              24.034975,
+              49.293457
+            ],
+            "pitch_deg": -15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": 4.755283,
+          "roll_deg": 3.804226,
+          "bob_px": 97.823441,
+          "arm_left_deg": -19.02113,
+          "arm_right_deg": 19.02113
+        }
+      },
+      {
+        "frame": 7,
+        "t": 0.233333,
+        "phase": 0.233333,
+        "hip": [
+          14.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              4.0,
+              0.0
+            ],
+            "knee": [
+              25.933627,
+              49.366563
+            ],
+            "pitch_deg": 5.555556,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              5.333333,
+              6.928203
+            ],
+            "foot_rel": [
+              -8.666667,
+              6.928203
+            ],
+            "knee": [
+              29.855195,
+              50.502029
+            ],
+            "pitch_deg": -8.333333,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": 4.972609,
+          "roll_deg": 3.978088,
+          "bob_px": 97.921569,
+          "arm_left_deg": -19.890438,
+          "arm_right_deg": 19.890438
+        }
+      },
+      {
+        "frame": 8,
+        "t": 0.266667,
+        "phase": 0.266667,
+        "hip": [
+          16.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              2.0,
+              0.0
+            ],
+            "knee": [
+              26.945812,
+              49.193215
+            ],
+            "pitch_deg": 2.777778,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              11.541667,
+              7.727407
+            ],
+            "foot_rel": [
+              -4.458333,
+              7.727407
+            ],
+            "knee": [
+              35.160406,
+              51.797297
+            ],
+            "pitch_deg": -1.666667,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": 4.972609,
+          "roll_deg": 3.978088,
+          "bob_px": 97.980398,
+          "arm_left_deg": -19.890438,
+          "arm_right_deg": 19.890438
+        }
+      },
+      {
+        "frame": 9,
+        "t": 0.3,
+        "phase": 0.3,
+        "hip": [
+          18.0,
+          98.0
+        ],
+        "hip_height": 98.0,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              0.0,
+              0.0
+            ],
+            "knee": [
+              27.949874,
+              49.0
+            ],
+            "pitch_deg": 0.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              18.0,
+              8.0
+            ],
+            "foot_rel": [
+              0.0,
+              8.0
+            ],
+            "knee": [
+              39.794495,
+              53.0
+            ],
+            "pitch_deg": 5.0,
+            "knee_flex_deg": 51.683866,
+            "reach": 90.0
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": 4.755283,
+          "roll_deg": 3.804226,
+          "bob_px": 98.0,
+          "arm_left_deg": -19.02113,
+          "arm_right_deg": 19.02113
+        }
+      },
+      {
+        "frame": 10,
+        "t": 0.333333,
+        "phase": 0.333333,
+        "hip": [
+          20.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -2.0,
+              0.0
+            ],
+            "knee": [
+              28.945812,
+              48.787183
+            ],
+            "pitch_deg": -3.888889,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              24.458333,
+              7.727407
+            ],
+            "foot_rel": [
+              4.458333,
+              7.727407
+            ],
+            "knee": [
+              43.618739,
+              53.910508
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": 4.330127,
+          "roll_deg": 3.464102,
+          "bob_px": 97.980398,
+          "arm_left_deg": -17.320508,
+          "arm_right_deg": 17.320508
+        }
+      },
+      {
+        "frame": 11,
+        "t": 0.366667,
+        "phase": 0.366667,
+        "hip": [
+          22.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -4.0,
+              0.0
+            ],
+            "knee": [
+              29.933627,
+              48.555005
+            ],
+            "pitch_deg": -7.777778,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              30.666667,
+              6.928203
+            ],
+            "foot_rel": [
+              8.666667,
+              6.928203
+            ],
+            "knee": [
+              46.521862,
+              54.347743
+            ],
+            "pitch_deg": 11.666667,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": 3.715724,
+          "roll_deg": 2.972579,
+          "bob_px": 97.921569,
+          "arm_left_deg": -14.862897,
+          "arm_right_deg": 14.862897
+        }
+      },
+      {
+        "frame": 12,
+        "t": 0.4,
+        "phase": 0.4,
+        "hip": [
+          24.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -6.0,
+              0.0
+            ],
+            "knee": [
+              30.913319,
+              48.303687
+            ],
+            "pitch_deg": -11.666667,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              36.375,
+              5.656854
+            ],
+            "foot_rel": [
+              12.375,
+              5.656854
+            ],
+            "knee": [
+              48.409975,
+              54.186838
+            ],
+            "pitch_deg": 15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": 2.938926,
+          "roll_deg": 2.351141,
+          "bob_px": 97.823441,
+          "arm_left_deg": -11.755705,
+          "arm_right_deg": 11.755705
+        }
+      },
+      {
+        "frame": 13,
+        "t": 0.433333,
+        "phase": 0.433333,
+        "hip": [
+          26.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -8.0,
+              0.0
+            ],
+            "knee": [
+              31.884891,
+              48.033424
+            ],
+            "pitch_deg": -15.555556,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              41.333333,
+              4.0
+            ],
+            "foot_rel": [
+              15.333333,
+              4.0
+            ],
+            "knee": [
+              49.175298,
+              53.381207
+            ],
+            "pitch_deg": 18.333333,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": 2.033683,
+          "roll_deg": 1.626947,
+          "bob_px": 97.685897,
+          "arm_left_deg": -8.134733,
+          "arm_right_deg": 8.134733
+        }
+      },
+      {
+        "frame": 14,
+        "t": 0.466667,
+        "phase": 0.466667,
+        "hip": [
+          28.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -10.0,
+              0.0
+            ],
+            "knee": [
+              32.848345,
+              47.744389
+            ],
+            "pitch_deg": -19.444444,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              45.291667,
+              2.070552
+            ],
+            "foot_rel": [
+              17.291667,
+              2.070552
+            ],
+            "knee": [
+              48.621975,
+              51.959519
+            ],
+            "pitch_deg": 21.666667,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": 1.039558,
+          "roll_deg": 0.831647,
+          "bob_px": 97.508769,
+          "arm_left_deg": -4.158234,
+          "arm_right_deg": 4.158234
+        }
+      },
+      {
+        "frame": 15,
+        "t": 0.5,
+        "phase": 0.5,
+        "hip": [
+          30.0,
+          96.399328
+        ],
+        "hip_height": 96.399328,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -12.0,
+              0.0
+            ],
+            "knee": [
+              35.774719,
+              46.733921
+            ],
+            "pitch_deg": -23.333333,
+            "knee_flex_deg": 27.455887,
+            "reach": 97.14335
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              18.0,
+              0.0
+            ],
+            "knee": [
+              48.621074,
+              49.996143
+            ],
+            "pitch_deg": 25.0,
+            "knee_flex_deg": 22.576751,
+            "reach": 98.065439
+          }
+        },
+        "torso": {
+          "lean_deg": 6.7,
+          "sway_x": 0.0,
+          "roll_deg": 0.0,
+          "bob_px": 96.399328,
+          "arm_left_deg": 0.0,
+          "arm_right_deg": 0.0
+        }
+      },
+      {
+        "frame": 16,
+        "t": 0.533333,
+        "phase": 0.533333,
+        "hip": [
+          32.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -14.0,
+              0.0
+            ],
+            "knee": [
+              35.448872,
+              46.856556
+            ],
+            "pitch_deg": -27.222222,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              16.0,
+              0.0
+            ],
+            "knee": [
+              49.690045,
+              49.971429
+            ],
+            "pitch_deg": 22.222222,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": -1.039558,
+          "roll_deg": -0.831647,
+          "bob_px": 96.737467,
+          "arm_left_deg": 4.158234,
+          "arm_right_deg": -4.158234
+        }
+      },
+      {
+        "frame": 17,
+        "t": 0.566667,
+        "phase": 0.566667,
+        "hip": [
+          34.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -16.0,
+              0.0
+            ],
+            "knee": [
+              35.690045,
+              46.766038
+            ],
+            "pitch_deg": -31.111111,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              14.0,
+              0.0
+            ],
+            "knee": [
+              51.448872,
+              49.880911
+            ],
+            "pitch_deg": 19.444444,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": -2.033683,
+          "roll_deg": -1.626947,
+          "bob_px": 96.737467,
+          "arm_left_deg": 8.134733,
+          "arm_right_deg": -8.134733
+        }
+      },
+      {
+        "frame": 18,
+        "t": 0.6,
+        "phase": 0.6,
+        "hip": [
+          36.0,
+          96.332757
+        ],
+        "hip_height": 96.332757,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              18.0,
+              0.0
+            ],
+            "foot_rel": [
+              -18.0,
+              0.0
+            ],
+            "knee": [
+              36.7806,
+              46.33885
+            ],
+            "pitch_deg": -35.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              12.0,
+              0.0
+            ],
+            "knee": [
+              53.907966,
+              49.649732
+            ],
+            "pitch_deg": 16.666667,
+            "knee_flex_deg": 27.773081,
+            "reach": 97.077289
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": -2.938926,
+          "roll_deg": -2.351141,
+          "bob_px": 96.332757,
+          "arm_left_deg": 11.755705,
+          "arm_right_deg": -11.755705
+        }
+      },
+      {
+        "frame": 19,
+        "t": 0.633333,
+        "phase": 0.633333,
+        "hip": [
+          38.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              20.708333,
+              2.070552
+            ],
+            "foot_rel": [
+              -17.291667,
+              2.070552
+            ],
+            "knee": [
+              41.330308,
+              47.619802
+            ],
+            "pitch_deg": -28.333333,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              10.0,
+              0.0
+            ],
+            "knee": [
+              52.848345,
+              49.76438
+            ],
+            "pitch_deg": 13.888889,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": -3.715724,
+          "roll_deg": -2.972579,
+          "bob_px": 97.508769,
+          "arm_left_deg": 14.862897,
+          "arm_right_deg": -14.862897
+        }
+      },
+      {
+        "frame": 20,
+        "t": 0.666667,
+        "phase": 0.666667,
+        "hip": [
+          40.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              24.666667,
+              4.0
+            ],
+            "foot_rel": [
+              -15.333333,
+              4.0
+            ],
+            "knee": [
+              47.841965,
+              48.30469
+            ],
+            "pitch_deg": -21.666667,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              8.0,
+              0.0
+            ],
+            "knee": [
+              53.884891,
+              49.652473
+            ],
+            "pitch_deg": 11.111111,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": -4.330127,
+          "roll_deg": -3.464102,
+          "bob_px": 97.685897,
+          "arm_left_deg": 17.320508,
+          "arm_right_deg": -17.320508
+        }
+      },
+      {
+        "frame": 21,
+        "t": 0.7,
+        "phase": 0.7,
+        "hip": [
+          42.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              29.625,
+              5.656854
+            ],
+            "foot_rel": [
+              -12.375,
+              5.656854
+            ],
+            "knee": [
+              54.034975,
+              49.293457
+            ],
+            "pitch_deg": -15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              6.0,
+              0.0
+            ],
+            "knee": [
+              54.913319,
+              49.519754
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": -4.755283,
+          "roll_deg": -3.804226,
+          "bob_px": 97.823441,
+          "arm_left_deg": 19.02113,
+          "arm_right_deg": -19.02113
+        }
+      },
+      {
+        "frame": 22,
+        "t": 0.733333,
+        "phase": 0.733333,
+        "hip": [
+          44.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              35.333333,
+              6.928203
+            ],
+            "foot_rel": [
+              -8.666667,
+              6.928203
+            ],
+            "knee": [
+              59.855195,
+              50.502029
+            ],
+            "pitch_deg": -8.333333,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              4.0,
+              0.0
+            ],
+            "knee": [
+              55.933627,
+              49.366563
+            ],
+            "pitch_deg": 5.555556,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": -4.972609,
+          "roll_deg": -3.978088,
+          "bob_px": 97.921569,
+          "arm_left_deg": 19.890438,
+          "arm_right_deg": -19.890438
+        }
+      },
+      {
+        "frame": 23,
+        "t": 0.766667,
+        "phase": 0.766667,
+        "hip": [
+          46.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              41.541667,
+              7.727407
+            ],
+            "foot_rel": [
+              -4.458333,
+              7.727407
+            ],
+            "knee": [
+              65.160406,
+              51.797297
+            ],
+            "pitch_deg": -1.666667,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              2.0,
+              0.0
+            ],
+            "knee": [
+              56.945812,
+              49.193215
+            ],
+            "pitch_deg": 2.777778,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": -4.972609,
+          "roll_deg": -3.978088,
+          "bob_px": 97.980398,
+          "arm_left_deg": 19.890438,
+          "arm_right_deg": -19.890438
+        }
+      },
+      {
+        "frame": 24,
+        "t": 0.8,
+        "phase": 0.8,
+        "hip": [
+          48.0,
+          98.0
+        ],
+        "hip_height": 98.0,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              48.0,
+              8.0
+            ],
+            "foot_rel": [
+              0.0,
+              8.0
+            ],
+            "knee": [
+              69.794495,
+              53.0
+            ],
+            "pitch_deg": 5.0,
+            "knee_flex_deg": 51.683866,
+            "reach": 90.0
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -0.0,
+              0.0
+            ],
+            "knee": [
+              57.949874,
+              49.0
+            ],
+            "pitch_deg": -0.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": -4.755283,
+          "roll_deg": -3.804226,
+          "bob_px": 98.0,
+          "arm_left_deg": 19.02113,
+          "arm_right_deg": -19.02113
+        }
+      },
+      {
+        "frame": 25,
+        "t": 0.833333,
+        "phase": 0.833333,
+        "hip": [
+          50.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              54.458333,
+              7.727407
+            ],
+            "foot_rel": [
+              4.458333,
+              7.727407
+            ],
+            "knee": [
+              73.618739,
+              53.910508
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -2.0,
+              0.0
+            ],
+            "knee": [
+              58.945812,
+              48.787183
+            ],
+            "pitch_deg": -3.888889,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": -4.330127,
+          "roll_deg": -3.464102,
+          "bob_px": 97.980398,
+          "arm_left_deg": 17.320508,
+          "arm_right_deg": -17.320508
+        }
+      },
+      {
+        "frame": 26,
+        "t": 0.866667,
+        "phase": 0.866667,
+        "hip": [
+          52.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              60.666667,
+              6.928203
+            ],
+            "foot_rel": [
+              8.666667,
+              6.928203
+            ],
+            "knee": [
+              76.521862,
+              54.347743
+            ],
+            "pitch_deg": 11.666667,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -4.0,
+              0.0
+            ],
+            "knee": [
+              59.933627,
+              48.555005
+            ],
+            "pitch_deg": -7.777778,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": -3.715724,
+          "roll_deg": -2.972579,
+          "bob_px": 97.921569,
+          "arm_left_deg": 14.862897,
+          "arm_right_deg": -14.862897
+        }
+      },
+      {
+        "frame": 27,
+        "t": 0.9,
+        "phase": 0.9,
+        "hip": [
+          54.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              66.375,
+              5.656854
+            ],
+            "foot_rel": [
+              12.375,
+              5.656854
+            ],
+            "knee": [
+              78.409975,
+              54.186838
+            ],
+            "pitch_deg": 15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -6.0,
+              0.0
+            ],
+            "knee": [
+              60.913319,
+              48.303687
+            ],
+            "pitch_deg": -11.666667,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": -2.938926,
+          "roll_deg": -2.351141,
+          "bob_px": 97.823441,
+          "arm_left_deg": 11.755705,
+          "arm_right_deg": -11.755705
+        }
+      },
+      {
+        "frame": 28,
+        "t": 0.933333,
+        "phase": 0.933333,
+        "hip": [
+          56.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              71.333333,
+              4.0
+            ],
+            "foot_rel": [
+              15.333333,
+              4.0
+            ],
+            "knee": [
+              79.175298,
+              53.381207
+            ],
+            "pitch_deg": 18.333333,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -8.0,
+              0.0
+            ],
+            "knee": [
+              61.884891,
+              48.033424
+            ],
+            "pitch_deg": -15.555556,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": -2.033683,
+          "roll_deg": -1.626947,
+          "bob_px": 97.685897,
+          "arm_left_deg": 8.134733,
+          "arm_right_deg": -8.134733
+        }
+      },
+      {
+        "frame": 29,
+        "t": 0.966667,
+        "phase": 0.966667,
+        "hip": [
+          58.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              75.291667,
+              2.070552
+            ],
+            "foot_rel": [
+              17.291667,
+              2.070552
+            ],
+            "knee": [
+              78.621975,
+              51.959519
+            ],
+            "pitch_deg": 21.666667,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -10.0,
+              0.0
+            ],
+            "knee": [
+              62.848345,
+              47.744389
+            ],
+            "pitch_deg": -19.444444,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": -1.039558,
+          "roll_deg": -0.831647,
+          "bob_px": 97.508769,
+          "arm_left_deg": 4.158234,
+          "arm_right_deg": -4.158234
+        }
+      },
+      {
+        "frame": 30,
+        "t": 1.0,
+        "phase": 0.0,
+        "hip": [
+          60.0,
+          96.399328
+        ],
+        "hip_height": 96.399328,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              18.0,
+              0.0
+            ],
+            "knee": [
+              78.621074,
+              49.996143
+            ],
+            "pitch_deg": 25.0,
+            "knee_flex_deg": 22.576751,
+            "reach": 98.065439
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -12.0,
+              0.0
+            ],
+            "knee": [
+              65.774719,
+              46.733921
+            ],
+            "pitch_deg": -23.333333,
+            "knee_flex_deg": 27.455887,
+            "reach": 97.14335
+          }
+        },
+        "torso": {
+          "lean_deg": 6.7,
+          "sway_x": 0.0,
+          "roll_deg": 0.0,
+          "bob_px": 96.399328,
+          "arm_left_deg": 0.0,
+          "arm_right_deg": 0.0
+        }
+      },
+      {
+        "frame": 31,
+        "t": 1.033333,
+        "phase": 0.033333,
+        "hip": [
+          62.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              16.0,
+              0.0
+            ],
+            "knee": [
+              79.690045,
+              49.971429
+            ],
+            "pitch_deg": 22.222222,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -14.0,
+              0.0
+            ],
+            "knee": [
+              65.448872,
+              46.856556
+            ],
+            "pitch_deg": -27.222222,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": 1.039558,
+          "roll_deg": 0.831647,
+          "bob_px": 96.737467,
+          "arm_left_deg": -4.158234,
+          "arm_right_deg": 4.158234
+        }
+      },
+      {
+        "frame": 32,
+        "t": 1.066667,
+        "phase": 0.066667,
+        "hip": [
+          64.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              14.0,
+              0.0
+            ],
+            "knee": [
+              81.448872,
+              49.880911
+            ],
+            "pitch_deg": 19.444444,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -16.0,
+              0.0
+            ],
+            "knee": [
+              65.690045,
+              46.766038
+            ],
+            "pitch_deg": -31.111111,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": 2.033683,
+          "roll_deg": 1.626947,
+          "bob_px": 96.737467,
+          "arm_left_deg": -8.134733,
+          "arm_right_deg": 8.134733
+        }
+      },
+      {
+        "frame": 33,
+        "t": 1.1,
+        "phase": 0.1,
+        "hip": [
+          66.0,
+          96.332757
+        ],
+        "hip_height": 96.332757,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              12.0,
+              0.0
+            ],
+            "knee": [
+              83.907966,
+              49.649732
+            ],
+            "pitch_deg": 16.666667,
+            "knee_flex_deg": 27.773081,
+            "reach": 97.077289
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              48.0,
+              0.0
+            ],
+            "foot_rel": [
+              -18.0,
+              0.0
+            ],
+            "knee": [
+              66.7806,
+              46.33885
+            ],
+            "pitch_deg": -35.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": 2.938926,
+          "roll_deg": 2.351141,
+          "bob_px": 96.332757,
+          "arm_left_deg": -11.755705,
+          "arm_right_deg": 11.755705
+        }
+      },
+      {
+        "frame": 34,
+        "t": 1.133333,
+        "phase": 0.133333,
+        "hip": [
+          68.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              10.0,
+              0.0
+            ],
+            "knee": [
+              82.848345,
+              49.76438
+            ],
+            "pitch_deg": 13.888889,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              50.708333,
+              2.070552
+            ],
+            "foot_rel": [
+              -17.291667,
+              2.070552
+            ],
+            "knee": [
+              71.330308,
+              47.619802
+            ],
+            "pitch_deg": -28.333333,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": 3.715724,
+          "roll_deg": 2.972579,
+          "bob_px": 97.508769,
+          "arm_left_deg": -14.862897,
+          "arm_right_deg": 14.862897
+        }
+      },
+      {
+        "frame": 35,
+        "t": 1.166667,
+        "phase": 0.166667,
+        "hip": [
+          70.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              8.0,
+              0.0
+            ],
+            "knee": [
+              83.884891,
+              49.652473
+            ],
+            "pitch_deg": 11.111111,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              54.666667,
+              4.0
+            ],
+            "foot_rel": [
+              -15.333333,
+              4.0
+            ],
+            "knee": [
+              77.841965,
+              48.30469
+            ],
+            "pitch_deg": -21.666667,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": 4.330127,
+          "roll_deg": 3.464102,
+          "bob_px": 97.685897,
+          "arm_left_deg": -17.320508,
+          "arm_right_deg": 17.320508
+        }
+      },
+      {
+        "frame": 36,
+        "t": 1.2,
+        "phase": 0.2,
+        "hip": [
+          72.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              6.0,
+              0.0
+            ],
+            "knee": [
+              84.913319,
+              49.519754
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              59.625,
+              5.656854
+            ],
+            "foot_rel": [
+              -12.375,
+              5.656854
+            ],
+            "knee": [
+              84.034975,
+              49.293457
+            ],
+            "pitch_deg": -15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": 4.755283,
+          "roll_deg": 3.804226,
+          "bob_px": 97.823441,
+          "arm_left_deg": -19.02113,
+          "arm_right_deg": 19.02113
+        }
+      },
+      {
+        "frame": 37,
+        "t": 1.233333,
+        "phase": 0.233333,
+        "hip": [
+          74.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              4.0,
+              0.0
+            ],
+            "knee": [
+              85.933627,
+              49.366563
+            ],
+            "pitch_deg": 5.555556,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              65.333333,
+              6.928203
+            ],
+            "foot_rel": [
+              -8.666667,
+              6.928203
+            ],
+            "knee": [
+              89.855195,
+              50.502029
+            ],
+            "pitch_deg": -8.333333,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": 4.972609,
+          "roll_deg": 3.978088,
+          "bob_px": 97.921569,
+          "arm_left_deg": -19.890438,
+          "arm_right_deg": 19.890438
+        }
+      },
+      {
+        "frame": 38,
+        "t": 1.266667,
+        "phase": 0.266667,
+        "hip": [
+          76.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              2.0,
+              0.0
+            ],
+            "knee": [
+              86.945812,
+              49.193215
+            ],
+            "pitch_deg": 2.777778,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              71.541667,
+              7.727407
+            ],
+            "foot_rel": [
+              -4.458333,
+              7.727407
+            ],
+            "knee": [
+              95.160406,
+              51.797297
+            ],
+            "pitch_deg": -1.666667,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": 4.972609,
+          "roll_deg": 3.978088,
+          "bob_px": 97.980398,
+          "arm_left_deg": -19.890438,
+          "arm_right_deg": 19.890438
+        }
+      },
+      {
+        "frame": 39,
+        "t": 1.3,
+        "phase": 0.3,
+        "hip": [
+          78.0,
+          98.0
+        ],
+        "hip_height": 98.0,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -0.0,
+              0.0
+            ],
+            "knee": [
+              87.949874,
+              49.0
+            ],
+            "pitch_deg": -0.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              78.0,
+              8.0
+            ],
+            "foot_rel": [
+              0.0,
+              8.0
+            ],
+            "knee": [
+              99.794495,
+              53.0
+            ],
+            "pitch_deg": 5.0,
+            "knee_flex_deg": 51.683866,
+            "reach": 90.0
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": 4.755283,
+          "roll_deg": 3.804226,
+          "bob_px": 98.0,
+          "arm_left_deg": -19.02113,
+          "arm_right_deg": 19.02113
+        }
+      },
+      {
+        "frame": 40,
+        "t": 1.333333,
+        "phase": 0.333333,
+        "hip": [
+          80.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -2.0,
+              0.0
+            ],
+            "knee": [
+              88.945812,
+              48.787183
+            ],
+            "pitch_deg": -3.888889,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              84.458333,
+              7.727407
+            ],
+            "foot_rel": [
+              4.458333,
+              7.727407
+            ],
+            "knee": [
+              103.618739,
+              53.910508
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": 4.330127,
+          "roll_deg": 3.464102,
+          "bob_px": 97.980398,
+          "arm_left_deg": -17.320508,
+          "arm_right_deg": 17.320508
+        }
+      },
+      {
+        "frame": 41,
+        "t": 1.366667,
+        "phase": 0.366667,
+        "hip": [
+          82.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -4.0,
+              0.0
+            ],
+            "knee": [
+              89.933627,
+              48.555005
+            ],
+            "pitch_deg": -7.777778,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              90.666667,
+              6.928203
+            ],
+            "foot_rel": [
+              8.666667,
+              6.928203
+            ],
+            "knee": [
+              106.521862,
+              54.347743
+            ],
+            "pitch_deg": 11.666667,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": 3.715724,
+          "roll_deg": 2.972579,
+          "bob_px": 97.921569,
+          "arm_left_deg": -14.862897,
+          "arm_right_deg": 14.862897
+        }
+      },
+      {
+        "frame": 42,
+        "t": 1.4,
+        "phase": 0.4,
+        "hip": [
+          84.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -6.0,
+              0.0
+            ],
+            "knee": [
+              90.913319,
+              48.303687
+            ],
+            "pitch_deg": -11.666667,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              96.375,
+              5.656854
+            ],
+            "foot_rel": [
+              12.375,
+              5.656854
+            ],
+            "knee": [
+              108.409975,
+              54.186838
+            ],
+            "pitch_deg": 15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": 2.938926,
+          "roll_deg": 2.351141,
+          "bob_px": 97.823441,
+          "arm_left_deg": -11.755705,
+          "arm_right_deg": 11.755705
+        }
+      },
+      {
+        "frame": 43,
+        "t": 1.433333,
+        "phase": 0.433333,
+        "hip": [
+          86.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -8.0,
+              0.0
+            ],
+            "knee": [
+              91.884891,
+              48.033424
+            ],
+            "pitch_deg": -15.555556,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              101.333333,
+              4.0
+            ],
+            "foot_rel": [
+              15.333333,
+              4.0
+            ],
+            "knee": [
+              109.175298,
+              53.381207
+            ],
+            "pitch_deg": 18.333333,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": 2.033683,
+          "roll_deg": 1.626947,
+          "bob_px": 97.685897,
+          "arm_left_deg": -8.134733,
+          "arm_right_deg": 8.134733
+        }
+      },
+      {
+        "frame": 44,
+        "t": 1.466667,
+        "phase": 0.466667,
+        "hip": [
+          88.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -10.0,
+              0.0
+            ],
+            "knee": [
+              92.848345,
+              47.744389
+            ],
+            "pitch_deg": -19.444444,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          },
+          "right": {
+            "stance": false,
+            "foot": [
+              105.291667,
+              2.070552
+            ],
+            "foot_rel": [
+              17.291667,
+              2.070552
+            ],
+            "knee": [
+              108.621975,
+              51.959519
+            ],
+            "pitch_deg": 21.666667,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": 1.039558,
+          "roll_deg": 0.831647,
+          "bob_px": 97.508769,
+          "arm_left_deg": -4.158234,
+          "arm_right_deg": 4.158234
+        }
+      },
+      {
+        "frame": 45,
+        "t": 1.5,
+        "phase": 0.5,
+        "hip": [
+          90.0,
+          96.399328
+        ],
+        "hip_height": 96.399328,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -12.0,
+              0.0
+            ],
+            "knee": [
+              95.774719,
+              46.733921
+            ],
+            "pitch_deg": -23.333333,
+            "knee_flex_deg": 27.455887,
+            "reach": 97.14335
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              18.0,
+              0.0
+            ],
+            "knee": [
+              108.621074,
+              49.996143
+            ],
+            "pitch_deg": 25.0,
+            "knee_flex_deg": 22.576751,
+            "reach": 98.065439
+          }
+        },
+        "torso": {
+          "lean_deg": 6.7,
+          "sway_x": 0.0,
+          "roll_deg": 0.0,
+          "bob_px": 96.399328,
+          "arm_left_deg": 0.0,
+          "arm_right_deg": 0.0
+        }
+      },
+      {
+        "frame": 46,
+        "t": 1.533333,
+        "phase": 0.533333,
+        "hip": [
+          92.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -14.0,
+              0.0
+            ],
+            "knee": [
+              95.448872,
+              46.856556
+            ],
+            "pitch_deg": -27.222222,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              16.0,
+              0.0
+            ],
+            "knee": [
+              109.690045,
+              49.971429
+            ],
+            "pitch_deg": 22.222222,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": -1.039558,
+          "roll_deg": -0.831647,
+          "bob_px": 96.737467,
+          "arm_left_deg": 4.158234,
+          "arm_right_deg": -4.158234
+        }
+      },
+      {
+        "frame": 47,
+        "t": 1.566667,
+        "phase": 0.566667,
+        "hip": [
+          94.0,
+          96.737467
+        ],
+        "hip_height": 96.737467,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -16.0,
+              0.0
+            ],
+            "knee": [
+              95.690045,
+              46.766038
+            ],
+            "pitch_deg": -31.111111,
+            "knee_flex_deg": 22.656989,
+            "reach": 98.051709
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              14.0,
+              0.0
+            ],
+            "knee": [
+              111.448872,
+              49.880911
+            ],
+            "pitch_deg": 19.444444,
+            "knee_flex_deg": 24.38004,
+            "reach": 97.745269
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": -2.033683,
+          "roll_deg": -1.626947,
+          "bob_px": 96.737467,
+          "arm_left_deg": 8.134733,
+          "arm_right_deg": -8.134733
+        }
+      },
+      {
+        "frame": 48,
+        "t": 1.6,
+        "phase": 0.6,
+        "hip": [
+          96.0,
+          96.332757
+        ],
+        "hip_height": 96.332757,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              78.0,
+              0.0
+            ],
+            "foot_rel": [
+              -18.0,
+              0.0
+            ],
+            "knee": [
+              96.7806,
+              46.33885
+            ],
+            "pitch_deg": -35.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              12.0,
+              0.0
+            ],
+            "knee": [
+              113.907966,
+              49.649732
+            ],
+            "pitch_deg": 16.666667,
+            "knee_flex_deg": 27.773081,
+            "reach": 97.077289
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": -2.938926,
+          "roll_deg": -2.351141,
+          "bob_px": 96.332757,
+          "arm_left_deg": 11.755705,
+          "arm_right_deg": -11.755705
+        }
+      },
+      {
+        "frame": 49,
+        "t": 1.633333,
+        "phase": 0.633333,
+        "hip": [
+          98.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              80.708333,
+              2.070552
+            ],
+            "foot_rel": [
+              -17.291667,
+              2.070552
+            ],
+            "knee": [
+              101.330308,
+              47.619802
+            ],
+            "pitch_deg": -28.333333,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              10.0,
+              0.0
+            ],
+            "knee": [
+              112.848345,
+              49.76438
+            ],
+            "pitch_deg": 13.888889,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": -3.715724,
+          "roll_deg": -2.972579,
+          "bob_px": 97.508769,
+          "arm_left_deg": 14.862897,
+          "arm_right_deg": -14.862897
+        }
+      },
+      {
+        "frame": 50,
+        "t": 1.666667,
+        "phase": 0.666667,
+        "hip": [
+          100.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              84.666667,
+              4.0
+            ],
+            "foot_rel": [
+              -15.333333,
+              4.0
+            ],
+            "knee": [
+              107.841965,
+              48.30469
+            ],
+            "pitch_deg": -21.666667,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              8.0,
+              0.0
+            ],
+            "knee": [
+              113.884891,
+              49.652473
+            ],
+            "pitch_deg": 11.111111,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": -4.330127,
+          "roll_deg": -3.464102,
+          "bob_px": 97.685897,
+          "arm_left_deg": 17.320508,
+          "arm_right_deg": -17.320508
+        }
+      },
+      {
+        "frame": 51,
+        "t": 1.7,
+        "phase": 0.7,
+        "hip": [
+          102.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              89.625,
+              5.656854
+            ],
+            "foot_rel": [
+              -12.375,
+              5.656854
+            ],
+            "knee": [
+              114.034975,
+              49.293457
+            ],
+            "pitch_deg": -15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              6.0,
+              0.0
+            ],
+            "knee": [
+              114.913319,
+              49.519754
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": -4.755283,
+          "roll_deg": -3.804226,
+          "bob_px": 97.823441,
+          "arm_left_deg": 19.02113,
+          "arm_right_deg": -19.02113
+        }
+      },
+      {
+        "frame": 52,
+        "t": 1.733333,
+        "phase": 0.733333,
+        "hip": [
+          104.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              95.333333,
+              6.928203
+            ],
+            "foot_rel": [
+              -8.666667,
+              6.928203
+            ],
+            "knee": [
+              119.855195,
+              50.502029
+            ],
+            "pitch_deg": -8.333333,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              4.0,
+              0.0
+            ],
+            "knee": [
+              115.933627,
+              49.366563
+            ],
+            "pitch_deg": 5.555556,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": -4.972609,
+          "roll_deg": -3.978088,
+          "bob_px": 97.921569,
+          "arm_left_deg": 19.890438,
+          "arm_right_deg": -19.890438
+        }
+      },
+      {
+        "frame": 53,
+        "t": 1.766667,
+        "phase": 0.766667,
+        "hip": [
+          106.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              101.541667,
+              7.727407
+            ],
+            "foot_rel": [
+              -4.458333,
+              7.727407
+            ],
+            "knee": [
+              125.160406,
+              51.797297
+            ],
+            "pitch_deg": -1.666667,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              2.0,
+              0.0
+            ],
+            "knee": [
+              116.945812,
+              49.193215
+            ],
+            "pitch_deg": 2.777778,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          }
+        },
+        "torso": {
+          "lean_deg": 4.721852,
+          "sway_x": -4.972609,
+          "roll_deg": -3.978088,
+          "bob_px": 97.980398,
+          "arm_left_deg": 19.890438,
+          "arm_right_deg": -19.890438
+        }
+      },
+      {
+        "frame": 54,
+        "t": 1.8,
+        "phase": 0.8,
+        "hip": [
+          108.0,
+          98.0
+        ],
+        "hip_height": 98.0,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              108.0,
+              8.0
+            ],
+            "foot_rel": [
+              0.0,
+              8.0
+            ],
+            "knee": [
+              129.794495,
+              53.0
+            ],
+            "pitch_deg": 5.0,
+            "knee_flex_deg": 51.683866,
+            "reach": 90.0
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -0.0,
+              0.0
+            ],
+            "knee": [
+              117.949874,
+              49.0
+            ],
+            "pitch_deg": -0.0,
+            "knee_flex_deg": 22.956682,
+            "reach": 98.0
+          }
+        },
+        "torso": {
+          "lean_deg": 4.890983,
+          "sway_x": -4.755283,
+          "roll_deg": -3.804226,
+          "bob_px": 98.0,
+          "arm_left_deg": 19.02113,
+          "arm_right_deg": -19.02113
+        }
+      },
+      {
+        "frame": 55,
+        "t": 1.833333,
+        "phase": 0.833333,
+        "hip": [
+          110.0,
+          97.980398
+        ],
+        "hip_height": 97.980398,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              114.458333,
+              7.727407
+            ],
+            "foot_rel": [
+              4.458333,
+              7.727407
+            ],
+            "knee": [
+              133.618739,
+              53.910508
+            ],
+            "pitch_deg": 8.333333,
+            "knee_flex_deg": 50.721102,
+            "reach": 90.363041
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -2.0,
+              0.0
+            ],
+            "knee": [
+              118.945812,
+              48.787183
+            ],
+            "pitch_deg": -3.888889,
+            "knee_flex_deg": 22.952028,
+            "reach": 98.000808
+          }
+        },
+        "torso": {
+          "lean_deg": 5.2,
+          "sway_x": -4.330127,
+          "roll_deg": -3.464102,
+          "bob_px": 97.980398,
+          "arm_left_deg": 17.320508,
+          "arm_right_deg": -17.320508
+        }
+      },
+      {
+        "frame": 56,
+        "t": 1.866667,
+        "phase": 0.866667,
+        "hip": [
+          112.0,
+          97.921569
+        ],
+        "hip_height": 97.921569,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              120.666667,
+              6.928203
+            ],
+            "foot_rel": [
+              8.666667,
+              6.928203
+            ],
+            "knee": [
+              136.521862,
+              54.347743
+            ],
+            "pitch_deg": 11.666667,
+            "knee_flex_deg": 47.857196,
+            "reach": 91.405162
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -4.0,
+              0.0
+            ],
+            "knee": [
+              119.933627,
+              48.555005
+            ],
+            "pitch_deg": -7.777778,
+            "knee_flex_deg": 22.93806,
+            "reach": 98.003233
+          }
+        },
+        "torso": {
+          "lean_deg": 5.595472,
+          "sway_x": -3.715724,
+          "roll_deg": -2.972579,
+          "bob_px": 97.921569,
+          "arm_left_deg": 14.862897,
+          "arm_right_deg": -14.862897
+        }
+      },
+      {
+        "frame": 57,
+        "t": 1.9,
+        "phase": 0.9,
+        "hip": [
+          114.0,
+          97.823441
+        ],
+        "hip_height": 97.823441,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              126.375,
+              5.656854
+            ],
+            "foot_rel": [
+              12.375,
+              5.656854
+            ],
+            "knee": [
+              138.409975,
+              54.186838
+            ],
+            "pitch_deg": 15.0,
+            "knee_flex_deg": 43.150139,
+            "reach": 92.993658
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -6.0,
+              0.0
+            ],
+            "knee": [
+              120.913319,
+              48.303687
+            ],
+            "pitch_deg": -11.666667,
+            "knee_flex_deg": 22.914762,
+            "reach": 98.007273
+          }
+        },
+        "torso": {
+          "lean_deg": 6.009017,
+          "sway_x": -2.938926,
+          "roll_deg": -2.351141,
+          "bob_px": 97.823441,
+          "arm_left_deg": 11.755705,
+          "arm_right_deg": -11.755705
+        }
+      },
+      {
+        "frame": 58,
+        "t": 1.933333,
+        "phase": 0.933333,
+        "hip": [
+          116.0,
+          97.685897
+        ],
+        "hip_height": 97.685897,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              131.333333,
+              4.0
+            ],
+            "foot_rel": [
+              15.333333,
+              4.0
+            ],
+            "knee": [
+              139.175298,
+              53.381207
+            ],
+            "pitch_deg": 18.333333,
+            "knee_flex_deg": 36.637059,
+            "reach": 94.932388
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -8.0,
+              0.0
+            ],
+            "knee": [
+              121.884891,
+              48.033424
+            ],
+            "pitch_deg": -15.555556,
+            "knee_flex_deg": 22.882107,
+            "reach": 98.01293
+          }
+        },
+        "torso": {
+          "lean_deg": 6.369131,
+          "sway_x": -2.033683,
+          "roll_deg": -1.626947,
+          "bob_px": 97.685897,
+          "arm_left_deg": 8.134733,
+          "arm_right_deg": -8.134733
+        }
+      },
+      {
+        "frame": 59,
+        "t": 1.966667,
+        "phase": 0.966667,
+        "hip": [
+          118.0,
+          97.508769
+        ],
+        "hip_height": 97.508769,
+        "legs": {
+          "left": {
+            "stance": false,
+            "foot": [
+              135.291667,
+              2.070552
+            ],
+            "foot_rel": [
+              17.291667,
+              2.070552
+            ],
+            "knee": [
+              138.621975,
+              51.959519
+            ],
+            "pitch_deg": 21.666667,
+            "knee_flex_deg": 28.177252,
+            "reach": 96.992036
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -10.0,
+              0.0
+            ],
+            "knee": [
+              122.848345,
+              47.744389
+            ],
+            "pitch_deg": -19.444444,
+            "knee_flex_deg": 22.840058,
+            "reach": 98.020202
+          }
+        },
+        "torso": {
+          "lean_deg": 6.613545,
+          "sway_x": -1.039558,
+          "roll_deg": -0.831647,
+          "bob_px": 97.508769,
+          "arm_left_deg": 4.158234,
+          "arm_right_deg": -4.158234
+        }
+      },
+      {
+        "frame": 60,
+        "t": 2.0,
+        "phase": 0.0,
+        "hip": [
+          120.0,
+          96.399328
+        ],
+        "hip_height": 96.399328,
+        "legs": {
+          "left": {
+            "stance": true,
+            "foot": [
+              138.0,
+              0.0
+            ],
+            "foot_rel": [
+              18.0,
+              0.0
+            ],
+            "knee": [
+              138.621074,
+              49.996143
+            ],
+            "pitch_deg": 25.0,
+            "knee_flex_deg": 22.576751,
+            "reach": 98.065439
+          },
+          "right": {
+            "stance": true,
+            "foot": [
+              108.0,
+              0.0
+            ],
+            "foot_rel": [
+              -12.0,
+              0.0
+            ],
+            "knee": [
+              125.774719,
+              46.733921
+            ],
+            "pitch_deg": -23.333333,
+            "knee_flex_deg": 27.455887,
+            "reach": 97.14335
+          }
+        },
+        "torso": {
+          "lean_deg": 6.7,
+          "sway_x": 0.0,
+          "roll_deg": 0.0,
+          "bob_px": 96.399328,
+          "arm_left_deg": 0.0,
+          "arm_right_deg": 0.0
+        }
+      }
+    ]
+  },
+  "keyframes_sha256": "9872ca864cfe9c33ead53b3aa2f923756d7ffe600ad4dcf821f5cc528dbf31c9",
+  "check": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "bob_px": 1.667243,
+    "hip_height_min": 96.332757,
+    "hip_height_max": 98.0,
+    "max_slide_px": 0.0,
+    "samples": 61
+  },
+  "report": "دورة مشي: 2 دورة / 2.0 ث / 60 إطار، سرعة 60.0 بكسل/ث، تمايل ورك 1.667243 بكسل، انزلاق قدم 0.0 بكسل، 0 خطأ — تُسلَّم\nالدورة تُغلق بلا قفزة، والقدم الواقفة لا تنزلق، والجذع داخل حدود الموازنة.",
+  "rig_export": {
+    "frames": 60,
+    "root": [
+      {
+        "frame": 0,
+        "xy": [
+          0.0,
+          96.399328
+        ]
+      },
+      {
+        "frame": 5,
+        "xy": [
+          10.0,
+          97.685897
+        ]
+      },
+      {
+        "frame": 10,
+        "xy": [
+          20.0,
+          97.980398
+        ]
+      },
+      {
+        "frame": 15,
+        "xy": [
+          30.0,
+          96.399328
+        ]
+      },
+      {
+        "frame": 20,
+        "xy": [
+          40.0,
+          97.685897
+        ]
+      },
+      {
+        "frame": 25,
+        "xy": [
+          50.0,
+          97.980398
+        ]
+      },
+      {
+        "frame": 30,
+        "xy": [
+          60.0,
+          96.399328
+        ]
+      },
+      {
+        "frame": 35,
+        "xy": [
+          70.0,
+          97.685897
+        ]
+      },
+      {
+        "frame": 40,
+        "xy": [
+          80.0,
+          97.980398
+        ]
+      },
+      {
+        "frame": 45,
+        "xy": [
+          90.0,
+          96.399328
+        ]
+      },
+      {
+        "frame": 50,
+        "xy": [
+          100.0,
+          97.685897
+        ]
+      },
+      {
+        "frame": 55,
+        "xy": [
+          110.0,
+          97.980398
+        ]
+      },
+      {
+        "frame": 59,
+        "xy": [
+          118.0,
+          97.508769
+        ]
+      }
+    ],
+    "limbs": [
+      {
+        "id": "left_leg",
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "targets": [
+          {
+            "frame": 0,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 3,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 6,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 9,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 12,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 15,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 17,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 18,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 21,
+            "xy": [
+              29.625,
+              5.656854
+            ]
+          },
+          {
+            "frame": 24,
+            "xy": [
+              48.0,
+              8.0
+            ]
+          },
+          {
+            "frame": 27,
+            "xy": [
+              66.375,
+              5.656854
+            ]
+          },
+          {
+            "frame": 29,
+            "xy": [
+              75.291667,
+              2.070552
+            ]
+          },
+          {
+            "frame": 30,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 33,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 36,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 39,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 42,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 45,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 47,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 51,
+            "xy": [
+              89.625,
+              5.656854
+            ]
+          },
+          {
+            "frame": 54,
+            "xy": [
+              108.0,
+              8.0
+            ]
+          },
+          {
+            "frame": 57,
+            "xy": [
+              126.375,
+              5.656854
+            ]
+          },
+          {
+            "frame": 59,
+            "xy": [
+              135.291667,
+              2.070552
+            ]
+          }
+        ],
+        "a": 50.0,
+        "b": 50.0,
+        "bend": 1,
+        "target_space": "world",
+        "locks": [
+          {
+            "start": 0,
+            "stop": 18,
+            "xy": [
+              18.0,
+              0.0
+            ]
+          },
+          {
+            "start": 30,
+            "stop": 48,
+            "xy": [
+              78.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "right_leg",
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "targets": [
+          {
+            "frame": 0,
+            "xy": [
+              -12.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 2,
+            "xy": [
+              -12.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 3,
+            "xy": [
+              -12.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 6,
+            "xy": [
+              -0.375,
+              5.656854
+            ]
+          },
+          {
+            "frame": 9,
+            "xy": [
+              18.0,
+              8.0
+            ]
+          },
+          {
+            "frame": 12,
+            "xy": [
+              36.375,
+              5.656854
+            ]
+          },
+          {
+            "frame": 14,
+            "xy": [
+              45.291667,
+              2.070552
+            ]
+          },
+          {
+            "frame": 15,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 18,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 21,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 24,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 27,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 30,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 32,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 33,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 36,
+            "xy": [
+              59.625,
+              5.656854
+            ]
+          },
+          {
+            "frame": 39,
+            "xy": [
+              78.0,
+              8.0
+            ]
+          },
+          {
+            "frame": 42,
+            "xy": [
+              96.375,
+              5.656854
+            ]
+          },
+          {
+            "frame": 44,
+            "xy": [
+              105.291667,
+              2.070552
+            ]
+          },
+          {
+            "frame": 45,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 51,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 54,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 57,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 59,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          }
+        ],
+        "a": 50.0,
+        "b": 50.0,
+        "bend": 1,
+        "target_space": "world",
+        "locks": [
+          {
+            "start": 0,
+            "stop": 3,
+            "xy": [
+              -12.0,
+              0.0
+            ]
+          },
+          {
+            "start": 15,
+            "stop": 33,
+            "xy": [
+              48.0,
+              0.0
+            ]
+          },
+          {
+            "start": 45,
+            "stop": 60,
+            "xy": [
+              108.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "source": "synthetic original Arabic production report (no book/media text)",
+  "input": {
+    "title": "تقرير إنتاج تركيبي — ليلة ممطرة",
+    "summary": "ثلاث لقطات تركيبية لفيلم قصير؛ بلا أخطاء، مع تحذير واحد عن طول لقطة.",
+    "shots": [
+      {
+        "name": "لقطة الافتتاح",
+        "description": "مطر خفيف فوق سطح",
+        "duration_s": 4.0,
+        "status": "جاهزة"
+      },
+      {
+        "name": "لقطة الوسط",
+        "description": "مشي تحت المطر",
+        "duration_s": 6.5,
+        "status": "جاهزة"
+      },
+      {
+        "name": "لقطة الختام",
+        "description": "توقف المطر",
+        "duration_s": 3.25,
+        "status": "قيد المراجعة"
+      }
+    ],
+    "findings": [
+      {
+        "code": "long-shot",
+        "severity": "warning",
+        "message": "لقطة الوسط أطول من المعتاد",
+        "hint": "قصّها إلى 5 ثوانٍ أو أقل"
+      },
+      {
+        "code": "audio-ok",
+        "severity": "info",
+        "message": "الصوت ضمن المستوى",
+        "hint": ""
+      }
+    ],
+    "timings": [
+      {
+        "stage": "التصيير",
+        "seconds": 12.5
+      },
+      {
+        "stage": "الفحص",
+        "seconds": 1.75
+      },
+      {
+        "stage": "التجميع",
+        "seconds": 0.5
+      }
+    ]
+  },
+  "report_summary": {
+    "capability": "edit.html_report",
+    "kind": "white-rose-html-report/1",
+    "title": "تقرير إنتاج تركيبي — ليلة ممطرة",
+    "shot_count": 3,
+    "finding_count": 2,
+    "timing_count": 3,
+    "total_seconds": 14.75,
+    "errors": 0,
+    "warnings": 1,
+    "ok": true,
+    "text": "تقرير HTML «تقرير إنتاج تركيبي — ليلة ممطرة»: 3 لقطة، 2 نتيجة فحص (0 خطأ، 1 تحذير)، 3 توقيت، إجمالي 14.750 ث — يُسلَّم\n[long-shot] لقطة الوسط أطول من المعتاد\n[audio-ok] الصوت ضمن المستوى"
+  },
+  "html_sha256": "89e71dccf19fa77e63f32af75d090d827338e82d28cd91f02957279632772684",
+  "html_chars": 1837
+}

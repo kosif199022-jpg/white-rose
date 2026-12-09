@@ -1,0 +1,113 @@
+{
+  "payload": {
+    "audio": {
+      "duration": 12.0,
+      "path": "audio/demo-synthetic.wav"
+    },
+    "backgrounds": {
+      "s1": "خلفية فجر تركيبية",
+      "s2": "خلفية غروب تركيبية",
+      "s3": "خلفية ليل تركيبية"
+    },
+    "outro": {
+      "duration": 2.0,
+      "text": "تابعونا — خاتمة تركيبية"
+    },
+    "shots": [
+      {
+        "description": "لقطة افتتاحية تركيبية: فجر هادئ",
+        "duration": 4.0,
+        "id": "s1"
+      },
+      {
+        "description": "لقطة وسطى تركيبية: غروب دافئ",
+        "duration": 3.5,
+        "id": "s2"
+      },
+      {
+        "description": "لقطة ختامية تركيبية: ليل ساكن",
+        "duration": 2.5,
+        "id": "s3"
+      }
+    ],
+    "text_lines": [
+      {
+        "end": 3.5,
+        "start": 0.5,
+        "text": "سطر تركيبي أول"
+      },
+      {
+        "end": 7.5,
+        "start": 4.5,
+        "text": "سطر تركيبي ثانٍ"
+      }
+    ]
+  },
+  "report": {
+    "audio_duration_s": 12.0,
+    "audio_path": "audio/demo-synthetic.wav",
+    "capability": "direct.reel_assemble",
+    "duration_s": 12.0,
+    "errors": 0,
+    "findings": [],
+    "has_outro": true,
+    "kind": "white-rose-reel-assemble/1",
+    "ok": true,
+    "segment_count": 4,
+    "segments": [
+      {
+        "background": "خلفية فجر تركيبية",
+        "description": "لقطة افتتاحية تركيبية: فجر هادئ",
+        "duration": 4.0,
+        "end": 4.0,
+        "id": "s1",
+        "kind": "shot",
+        "start": 0.0
+      },
+      {
+        "background": "خلفية غروب تركيبية",
+        "description": "لقطة وسطى تركيبية: غروب دافئ",
+        "duration": 3.5,
+        "end": 7.5,
+        "id": "s2",
+        "kind": "shot",
+        "start": 4.0
+      },
+      {
+        "background": "خلفية ليل تركيبية",
+        "description": "لقطة ختامية تركيبية: ليل ساكن",
+        "duration": 2.5,
+        "end": 10.0,
+        "id": "s3",
+        "kind": "shot",
+        "start": 7.5
+      },
+      {
+        "background": null,
+        "description": "تابعونا — خاتمة تركيبية",
+        "duration": 2.0,
+        "end": 12.0,
+        "id": "outro",
+        "kind": "outro",
+        "start": 10.0
+      }
+    ],
+    "shot_count": 3,
+    "text": "تجميع ريل: 12.000 ث، 3 لقطة، 2 سطر نص، خاتمة 2.000s، تُسلَّم",
+    "text_line_count": 2,
+    "text_lines": [
+      {
+        "end": 3.5,
+        "start": 0.5,
+        "text": "سطر تركيبي أول"
+      },
+      {
+        "end": 7.5,
+        "start": 4.5,
+        "text": "سطر تركيبي ثانٍ"
+      }
+    ],
+    "warnings": 0
+  },
+  "source": "synthetic original demo data (no book/media text); model studied only: kosif199022-jpg/golden-dragon-alloy-private @ cf87f36f"
+}

@@ -1,0 +1,186 @@
+{
+  "payload": {
+    "accounts": [
+      {
+        "code": "101",
+        "name": "النَّقْدِيَّةُ وَالصُّنْدُوقُ"
+      },
+      {
+        "code": "102",
+        "name": "حساب بنكي جاري"
+      },
+      {
+        "code": "120",
+        "name": "ذمم مدينة — عملاء"
+      },
+      {
+        "code": "131",
+        "name": "مخزون بضاعة"
+      },
+      {
+        "code": "141",
+        "name": "مصروفات مدفوعة مقدماً"
+      },
+      {
+        "code": "211",
+        "name": "Accounts Payable"
+      },
+      {
+        "code": "310",
+        "name": "رأس المال"
+      },
+      {
+        "code": "410",
+        "name": "إيرادات خدمات"
+      },
+      {
+        "code": "510",
+        "name": "رواتب وأجور"
+      },
+      {
+        "code": "999",
+        "name": "فوائد الأجل الطويل"
+      }
+    ]
+  },
+  "report": {
+    "account_count": 10,
+    "allowlist": [],
+    "capability": "audit.coa_map",
+    "errors": 0,
+    "findings": [
+      {
+        "code": "unmatched-account",
+        "hint": "map it by hand or add an alias to the standard chart",
+        "message": "account 999 (فوائد الأجل الطويل) has no standard match",
+        "severity": "warning"
+      }
+    ],
+    "kind": "white-rose-coa-map/1",
+    "matched": [
+      {
+        "code": "101",
+        "group": "أصول",
+        "method": "exact",
+        "name": "النَّقْدِيَّةُ وَالصُّنْدُوقُ",
+        "score": 1.0,
+        "standard_code": "AST-CASH",
+        "standard_name_ar": "النقدية والصندوق",
+        "standard_name_en": "Cash and cash equivalents"
+      },
+      {
+        "code": "102",
+        "group": "أصول",
+        "method": "token-containment",
+        "name": "حساب بنكي جاري",
+        "score": 0.9,
+        "standard_code": "AST-BANK",
+        "standard_name_ar": "البنك",
+        "standard_name_en": "Bank accounts"
+      },
+      {
+        "code": "120",
+        "group": "أصول",
+        "method": "token-containment",
+        "name": "ذمم مدينة — عملاء",
+        "score": 0.9,
+        "standard_code": "AST-RECV",
+        "standard_name_ar": "ذمم مدينة",
+        "standard_name_en": "Accounts receivable"
+      },
+      {
+        "code": "131",
+        "group": "أصول",
+        "method": "exact",
+        "name": "مخزون بضاعة",
+        "score": 1.0,
+        "standard_code": "AST-INV",
+        "standard_name_ar": "المخزون",
+        "standard_name_en": "Inventory"
+      },
+      {
+        "code": "141",
+        "group": "أصول",
+        "method": "exact",
+        "name": "مصروفات مدفوعة مقدماً",
+        "score": 1.0,
+        "standard_code": "AST-PREPAID",
+        "standard_name_ar": "مصروفات مقدمة",
+        "standard_name_en": "Prepaid expenses"
+      },
+      {
+        "code": "211",
+        "group": "خصوم",
+        "method": "exact",
+        "name": "Accounts Payable",
+        "score": 1.0,
+        "standard_code": "LIA-PAY",
+        "standard_name_ar": "ذمم دائنة",
+        "standard_name_en": "Accounts payable"
+      },
+      {
+        "code": "310",
+        "group": "حقوق ملكية",
+        "method": "exact",
+        "name": "رأس المال",
+        "score": 1.0,
+        "standard_code": "EQ-CAPITAL",
+        "standard_name_ar": "رأس المال",
+        "standard_name_en": "Capital"
+      },
+      {
+        "code": "410",
+        "group": "إيرادات",
+        "method": "exact",
+        "name": "إيرادات خدمات",
+        "score": 1.0,
+        "standard_code": "REV-SERVICE",
+        "standard_name_ar": "إيرادات خدمات",
+        "standard_name_en": "Service revenue"
+      },
+      {
+        "code": "510",
+        "group": "مصروفات",
+        "method": "exact",
+        "name": "رواتب وأجور",
+        "score": 1.0,
+        "standard_code": "EXP-SALARY",
+        "standard_name_ar": "رواتب وأجور",
+        "standard_name_en": "Salaries and wages"
+      }
+    ],
+    "matched_by_group": {
+      "أصول": 5,
+      "إيرادات": 1,
+      "حقوق ملكية": 1,
+      "خصوم": 1,
+      "مصروفات": 1
+    },
+    "matched_count": 9,
+    "ok": true,
+    "text": "تعيين دليل حسابات: 10 حسابًا (9 مطابَق، 1 غير مطابَق)، تُسلَّم\n[unmatched-account] account 999 (فوائد الأجل الطويل) has no standard match",
+    "unmatched": [
+      {
+        "code": "999",
+        "name": "فوائد الأجل الطويل",
+        "suggestions": [
+          {
+            "group": "خصوم",
+            "score": 0.5,
+            "standard_code": "LIA-LOAN-LT",
+            "standard_name_ar": "قروض طويلة الأجل"
+          },
+          {
+            "group": "خصوم",
+            "score": 0.333,
+            "standard_code": "LIA-LOAN-ST",
+            "standard_name_ar": "قروض قصيرة الأجل"
+          }
+        ]
+      }
+    ],
+    "unmatched_count": 1,
+    "warnings": 1
+  },
+  "source": "synthetic original account names (no real business records)"
+}

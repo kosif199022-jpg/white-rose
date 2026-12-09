@@ -1,0 +1,87 @@
+{
+  "checkpoint": {
+    "attempts": {
+      "package": 1,
+      "render": 2
+    },
+    "completed": [
+      "render",
+      "package"
+    ],
+    "kind": "white-rose-job-retry-checkpoint/1"
+  },
+  "report": {
+    "attempts": {
+      "package": 1,
+      "render": 2
+    },
+    "capability": "render.job_retry",
+    "checkpoint_path": "job_retry_checkpoint.json",
+    "completed": [
+      "render",
+      "package"
+    ],
+    "error": null,
+    "errors": 0,
+    "failed_step": null,
+    "findings": [
+      {
+        "code": "checkpoint-error",
+        "hint": "delete the checkpoint file to run the job from scratch",
+        "message": "step 'render' is already complete in the checkpoint and will be skipped",
+        "severity": "warning"
+      },
+      {
+        "code": "checkpoint-error",
+        "hint": "delete the checkpoint file to run the job from scratch",
+        "message": "step 'package' is already complete in the checkpoint and will be skipped",
+        "severity": "warning"
+      }
+    ],
+    "kind": "white-rose-job-retry/1",
+    "log": [
+      {
+        "attempts": 2,
+        "status": "done",
+        "step": "render"
+      },
+      {
+        "attempts": 1,
+        "status": "done",
+        "step": "package"
+      }
+    ],
+    "ok": true,
+    "status": "ok",
+    "steps": [
+      {
+        "delay_s": 0.5,
+        "max_attempts": 3,
+        "name": "render"
+      },
+      {
+        "delay_s": 0.0,
+        "max_attempts": 2,
+        "name": "package"
+      }
+    ],
+    "text": "مهمة تصيير: 2 خطوة، 2 مكتملة، اكتملت\n✓ render: نجحت في المحاولة 2\n✓ package: نجحت في المحاولة 1\n[checkpoint-error] step 'render' is already complete in the checkpoint and will be skipped\n[checkpoint-error] step 'package' is already complete in the checkpoint and will be skipped",
+    "warnings": 2
+  },
+  "source": "synthetic steps, no book/media text — flaky render step fails once then succeeds",
+  "steps": [
+    {
+      "delay_s": 0.5,
+      "max_attempts": 3,
+      "name": "render"
+    },
+    {
+      "delay_s": 0.0,
+      "max_attempts": 2,
+      "name": "package"
+    }
+  ],
+  "waits_s": [
+    0.5
+  ]
+}

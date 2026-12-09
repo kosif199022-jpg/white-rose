@@ -1,0 +1,172 @@
+{
+  "payload": {
+    "basis": "revenue",
+    "basis_amount": "2400000",
+    "prior_rows": [
+      {
+        "account": "نقدية",
+        "amount": "100000"
+      },
+      {
+        "account": "عملاء",
+        "amount": "200000"
+      },
+      {
+        "account": "مخزون",
+        "amount": "500000"
+      },
+      {
+        "account": "مصروفات مدفوعة مقدمًا",
+        "amount": "15000"
+      },
+      {
+        "account": "أصول ثابتة",
+        "amount": "900000"
+      }
+    ],
+    "rows": [
+      {
+        "account": "نقدية",
+        "amount": "120000"
+      },
+      {
+        "account": "عملاء",
+        "amount": "310000"
+      },
+      {
+        "account": "مخزون",
+        "amount": "540000"
+      },
+      {
+        "account": "مصروفات مدفوعة مقدمًا",
+        "amount": "15000"
+      },
+      {
+        "account": "أصول ثابتة",
+        "amount": "850000"
+      }
+    ]
+  },
+  "report": {
+    "above_overall_accounts": [
+      "أصول ثابتة",
+      "عملاء",
+      "مخزون",
+      "نقدية"
+    ],
+    "accounts": [
+      {
+        "above_overall": true,
+        "above_performance": true,
+        "account": "أصول ثابتة",
+        "amount": "850000",
+        "change": "-50000",
+        "change_pct": "-5.56",
+        "prior_amount": "900000",
+        "risk": "high"
+      },
+      {
+        "above_overall": true,
+        "above_performance": true,
+        "account": "عملاء",
+        "amount": "310000",
+        "change": "110000",
+        "change_pct": "55.00",
+        "prior_amount": "200000",
+        "risk": "high"
+      },
+      {
+        "above_overall": true,
+        "above_performance": true,
+        "account": "مخزون",
+        "amount": "540000",
+        "change": "40000",
+        "change_pct": "8.00",
+        "prior_amount": "500000",
+        "risk": "high"
+      },
+      {
+        "above_overall": false,
+        "above_performance": false,
+        "account": "مصروفات مدفوعة مقدمًا",
+        "amount": "15000",
+        "change": "0",
+        "change_pct": "0.00",
+        "prior_amount": "15000",
+        "risk": "low"
+      },
+      {
+        "above_overall": true,
+        "above_performance": true,
+        "account": "نقدية",
+        "amount": "120000",
+        "change": "20000",
+        "change_pct": "20.00",
+        "prior_amount": "100000",
+        "risk": "high"
+      }
+    ],
+    "basis": "revenue",
+    "basis_amount": "2400000",
+    "capability": "audit.materiality",
+    "duplicate_accounts": [],
+    "errors": 0,
+    "findings": [
+      {
+        "account": "أصول ثابتة",
+        "code": "above-overall",
+        "hint": "review this account first",
+        "message": "account 'أصول ثابتة' at 850000 is at or above overall materiality 120000",
+        "severity": "warning"
+      },
+      {
+        "account": "عملاء",
+        "code": "above-overall",
+        "hint": "review this account first",
+        "message": "account 'عملاء' at 310000 is at or above overall materiality 120000",
+        "severity": "warning"
+      },
+      {
+        "account": "مخزون",
+        "code": "above-overall",
+        "hint": "review this account first",
+        "message": "account 'مخزون' at 540000 is at or above overall materiality 120000",
+        "severity": "warning"
+      },
+      {
+        "account": "نقدية",
+        "code": "above-overall",
+        "hint": "review this account first",
+        "message": "account 'نقدية' at 120000 is at or above overall materiality 120000",
+        "severity": "warning"
+      }
+    ],
+    "flagged_accounts": [
+      "أصول ثابتة",
+      "عملاء",
+      "مخزون",
+      "نقدية"
+    ],
+    "has_prior": true,
+    "kind": "white-rose-materiality/1",
+    "limitation": "نموذج حسابي حتمي لفرز الحسابات وترتيب أولوياتها، وليس قرار مراجعة مهنيًا ولا رأي مراجعة.",
+    "new_accounts": [],
+    "ok": true,
+    "overall_materiality": "120000",
+    "overall_pct": "5",
+    "overall_risk": "high",
+    "performance_materiality": "90000",
+    "performance_pct": "75",
+    "risk_counts": {
+      "high": 4,
+      "low": 1,
+      "medium": 0
+    },
+    "row_count": 5,
+    "scope": "arithmetic_model_only",
+    "text": "أهمية نسبية (revenue 2400000): كلية 120000، أداء 90000، مخاطر كلية high، 4 حساب مُعلَّم، تُسلَّم\n[above-overall] account 'أصول ثابتة' at 850000 is at or above overall materiality 120000\n[above-overall] account 'عملاء' at 310000 is at or above overall materiality 120000\n[above-overall] account 'مخزون' at 540000 is at or above overall materiality 120000\n[above-overall] account 'نقدية' at 120000 is at or above overall materiality 120000",
+    "vanished_accounts": [],
+    "warnings": 4
+  },
+  "source": "synthetic original Arabic trial-balance rows (no book/media text, no real business records)"
+}

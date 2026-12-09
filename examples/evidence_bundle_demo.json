@@ -1,0 +1,100 @@
+{
+  "entries": [
+    {
+      "path": "clip.mp4",
+      "scope": ".",
+      "sha256": "7115e3dd4ee6cb1ffd5facec25276dc0da8e87d1a91f04531435aacdd70a0063",
+      "size": 50,
+      "source": "synthetic:demo/clip"
+    },
+    {
+      "path": "note.txt",
+      "scope": ".",
+      "sha256": "33f8b1170215b29faf1b9ac2c3703a72930b5800eee4d0d3dab92be532b99572",
+      "size": 41,
+      "source": "synthetic:demo/note"
+    },
+    {
+      "path": "voice.wav",
+      "scope": ".",
+      "sha256": "9bdc7e1b0dbe54e3ef87611d895f1df694d7efda65de805cf219c3566523c6b8",
+      "size": 42,
+      "source": "synthetic:demo/voice"
+    }
+  ],
+  "report": {
+    "capability": "audit.evidence_bundle",
+    "changed": [],
+    "checked": 3,
+    "errors": 0,
+    "findings": [],
+    "item_count": 3,
+    "items": [
+      {
+        "path": "clip.mp4",
+        "scope": ".",
+        "sha256": "7115e3dd4ee6cb1ffd5facec25276dc0da8e87d1a91f04531435aacdd70a0063",
+        "size": 50,
+        "source": "synthetic:demo/clip"
+      },
+      {
+        "path": "note.txt",
+        "scope": ".",
+        "sha256": "33f8b1170215b29faf1b9ac2c3703a72930b5800eee4d0d3dab92be532b99572",
+        "size": 41,
+        "source": "synthetic:demo/note"
+      },
+      {
+        "path": "voice.wav",
+        "scope": ".",
+        "sha256": "9bdc7e1b0dbe54e3ef87611d895f1df694d7efda65de805cf219c3566523c6b8",
+        "size": 42,
+        "source": "synthetic:demo/voice"
+      }
+    ],
+    "kind": "white-rose-evidence-bundle/1",
+    "missing": [],
+    "ok": true,
+    "ok_count": 3,
+    "out_of_scope": [],
+    "results": [
+      {
+        "actual_sha256": "7115e3dd4ee6cb1ffd5facec25276dc0da8e87d1a91f04531435aacdd70a0063",
+        "actual_size": 50,
+        "detail": "match",
+        "expected_sha256": "7115e3dd4ee6cb1ffd5facec25276dc0da8e87d1a91f04531435aacdd70a0063",
+        "expected_size": 50,
+        "path": "clip.mp4",
+        "scope": ".",
+        "source": "synthetic:demo/clip",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "33f8b1170215b29faf1b9ac2c3703a72930b5800eee4d0d3dab92be532b99572",
+        "actual_size": 41,
+        "detail": "match",
+        "expected_sha256": "33f8b1170215b29faf1b9ac2c3703a72930b5800eee4d0d3dab92be532b99572",
+        "expected_size": 41,
+        "path": "note.txt",
+        "scope": ".",
+        "source": "synthetic:demo/note",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "9bdc7e1b0dbe54e3ef87611d895f1df694d7efda65de805cf219c3566523c6b8",
+        "actual_size": 42,
+        "detail": "match",
+        "expected_sha256": "9bdc7e1b0dbe54e3ef87611d895f1df694d7efda65de805cf219c3566523c6b8",
+        "expected_size": 42,
+        "path": "voice.wav",
+        "scope": ".",
+        "source": "synthetic:demo/voice",
+        "status": "ok"
+      }
+    ],
+    "text": "حزمة أدلة: 3 بند (133 بايت)، 3 سليم، 0 مفقود، 0 متغير، 0 خارج النطاق — تُسلَّم",
+    "total_size": 133,
+    "warnings": 0
+  },
+  "source": "synthetic files only (no book/media text); paths are relative, no timestamps — regenerating this file gives the same sha256"
+}

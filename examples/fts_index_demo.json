@@ -1,0 +1,122 @@
+{
+  "capability": "think.fts_index",
+  "documents": [
+    {
+      "id": "cap-fts",
+      "kind": "rule",
+      "text": "فهرس البحث النصي يجد القواعد والقدرات بالكلمات العربية",
+      "title": "فهرس البحث النصي"
+    },
+    {
+      "id": "cap-lrc",
+      "kind": "rule",
+      "text": "استيراد كلمات الأغنية من ملف LRC مع توقيت كل كلمة",
+      "title": "استيراد كلمات الأغنية"
+    },
+    {
+      "id": "cap-draw",
+      "kind": "rule",
+      "text": "القلم الحي يرسم خطوطا حية ويحركها على الشاشة",
+      "title": "الرسم بالقلم الحي"
+    },
+    {
+      "id": "cap-moon",
+      "kind": "note",
+      "text": "قمر قمر يضيء الليل الهادئ فوق الوردة البيضاء",
+      "title": "قمر الليل الهادئ"
+    }
+  ],
+  "queries": [
+    "القلم الحي",
+    "قمر الليل",
+    "زقزوق",
+    "كلمات الأغنية"
+  ],
+  "reindex_proof": {
+    "after_update_search_زقزوق": {
+      "count": 1,
+      "query": "زقزوق",
+      "results": [
+        {
+          "id": "cap-moon",
+          "kind": "note",
+          "rank": -1.202616,
+          "snippet": "[زقزوق] يغني في الليل الهادئ فوق الوردة البيضاء",
+          "title": "زقزوق الليل"
+        }
+      ]
+    },
+    "after_update_search_قمر": {
+      "count": 0,
+      "query": "قمر",
+      "results": []
+    },
+    "before_update_search_زقزوق": {
+      "count": 0,
+      "query": "زقزوق",
+      "results": []
+    }
+  },
+  "report": {
+    "capability": "think.fts_index",
+    "document_count": 4,
+    "errors": 0,
+    "findings": [],
+    "kind": "white-rose-fts/1",
+    "kinds": [
+      "note",
+      "rule"
+    ],
+    "ok": true,
+    "searches": [
+      {
+        "count": 1,
+        "query": "القلم الحي",
+        "results": [
+          {
+            "id": "cap-draw",
+            "kind": "rule",
+            "rank": -2.042099,
+            "snippet": "[القلم] [الحي] يرسم خطوطا حية ويحركها على الشاشة",
+            "title": "الرسم بالقلم الحي"
+          }
+        ]
+      },
+      {
+        "count": 1,
+        "query": "قمر الليل",
+        "results": [
+          {
+            "id": "cap-moon",
+            "kind": "note",
+            "rank": -2.523447,
+            "snippet": "[قمر] [قمر] يضيء [الليل] الهادئ فوق الوردة البيضاء",
+            "title": "قمر الليل الهادئ"
+          }
+        ]
+      },
+      {
+        "count": 0,
+        "query": "زقزوق",
+        "results": []
+      },
+      {
+        "count": 1,
+        "query": "كلمات الأغنية",
+        "results": [
+          {
+            "id": "cap-lrc",
+            "kind": "rule",
+            "rank": -2.247616,
+            "snippet": "استيراد [كلمات] [الأغنية] من ملف LRC مع توقيت كل كلمة",
+            "title": "استيراد كلمات الأغنية"
+          }
+        ]
+      }
+    ],
+    "text": "FTS (think.fts_index): 4 مستند، 191 حرفًا، أنواع note, rule، تُسلَّم\n«القلم الحي»: 1 نتيجة، أولها cap-draw (rank -2.042099)\n«قمر الليل»: 1 نتيجة، أولها cap-moon (rank -2.523447)\n«زقزوق»: لا نتائج\n«كلمات الأغنية»: 1 نتيجة، أولها cap-lrc (rank -2.247616)",
+    "total_chars": 191,
+    "warnings": 0
+  },
+  "source": "synthetic original Arabic capability notes (no book/media text)"
+}

@@ -1,0 +1,288 @@
+{
+  "checks": [
+    {
+      "allowed": true,
+      "at": "2026-12-09T12:00:00+00:00",
+      "grant_id": "perm-001",
+      "grantee": "sara",
+      "permission": "media/read",
+      "reason": "allowed",
+      "scope": "media/read/clips"
+    },
+    {
+      "allowed": false,
+      "at": "2026-12-09T12:00:00+00:00",
+      "grant_id": "perm-002",
+      "grantee": "omar",
+      "permission": "media/edit",
+      "reason": "expired",
+      "scope": "media/edit/clips"
+    },
+    {
+      "allowed": false,
+      "at": "2026-12-09T12:00:00+00:00",
+      "grant_id": "perm-003",
+      "grantee": "sara",
+      "permission": "media/publish",
+      "reason": "revoked",
+      "scope": "media/publish"
+    },
+    {
+      "allowed": false,
+      "at": "2026-12-09T12:00:00+00:00",
+      "grant_id": "perm-001",
+      "grantee": "sara",
+      "permission": "media/read",
+      "reason": "scope-not-covered",
+      "scope": "media"
+    }
+  ],
+  "demo_sha256": "8065396b0068178ef2da16d70d7ae836ba4d8b19f1ef482a318380c9de71e219",
+  "evidence": {
+    "at": "2026-12-09T12:00:00+00:00",
+    "capability": "audit.permission_log",
+    "changed": [],
+    "checked": 3,
+    "errors": 0,
+    "findings": [],
+    "grants": [
+      {
+        "expires_at": "2026-12-31T23:59:59+00:00",
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "sara",
+        "granter": "mina",
+        "id": "perm-001",
+        "permission": "media/read",
+        "scope": "media/read",
+        "status": "active"
+      },
+      {
+        "expires_at": "2026-12-05T00:00:00+00:00",
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "omar",
+        "granter": "mina",
+        "id": "perm-002",
+        "permission": "media/edit",
+        "scope": "media/edit/clips",
+        "status": "active"
+      },
+      {
+        "expires_at": null,
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "sara",
+        "granter": "layla",
+        "id": "perm-003",
+        "permission": "media/publish",
+        "scope": "media/publish",
+        "status": "revoked"
+      }
+    ],
+    "item_count": 3,
+    "items": [
+      {
+        "path": "media/read/perm-001.json",
+        "scope": "media/read",
+        "sha256": "20e808b9173c5a829c846ae53a09dca2be53389a206578724b0fa77556147d10",
+        "size": 198,
+        "source": "permission-log:mina->sara"
+      },
+      {
+        "path": "media/edit/clips/perm-002.json",
+        "scope": "media/edit/clips",
+        "sha256": "1e4327032744e8d907d11e1890f0f3a444187b54d3afef14a1424633df213d56",
+        "size": 204,
+        "source": "permission-log:mina->omar"
+      },
+      {
+        "path": "media/publish/perm-003.json",
+        "scope": "media/publish",
+        "sha256": "c2324e8bae849b239a0ddd09b251f8f53fc1e0c9b4e2c68b287689345f9eb92a",
+        "size": 183,
+        "source": "permission-log:layla->sara"
+      }
+    ],
+    "kind": "white-rose-permission-log/1",
+    "missing": [],
+    "ok": true,
+    "ok_count": 3,
+    "out_of_scope": [],
+    "results": [
+      {
+        "actual_sha256": "20e808b9173c5a829c846ae53a09dca2be53389a206578724b0fa77556147d10",
+        "actual_size": 198,
+        "detail": "match",
+        "expected_sha256": "20e808b9173c5a829c846ae53a09dca2be53389a206578724b0fa77556147d10",
+        "expected_size": 198,
+        "path": "media/read/perm-001.json",
+        "scope": "media/read",
+        "source": "permission-log:mina->sara",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "1e4327032744e8d907d11e1890f0f3a444187b54d3afef14a1424633df213d56",
+        "actual_size": 204,
+        "detail": "match",
+        "expected_sha256": "1e4327032744e8d907d11e1890f0f3a444187b54d3afef14a1424633df213d56",
+        "expected_size": 204,
+        "path": "media/edit/clips/perm-002.json",
+        "scope": "media/edit/clips",
+        "source": "permission-log:mina->omar",
+        "status": "ok"
+      },
+      {
+        "actual_sha256": "c2324e8bae849b239a0ddd09b251f8f53fc1e0c9b4e2c68b287689345f9eb92a",
+        "actual_size": 183,
+        "detail": "match",
+        "expected_sha256": "c2324e8bae849b239a0ddd09b251f8f53fc1e0c9b4e2c68b287689345f9eb92a",
+        "expected_size": 183,
+        "path": "media/publish/perm-003.json",
+        "scope": "media/publish",
+        "source": "permission-log:layla->sara",
+        "status": "ok"
+      }
+    ],
+    "text": "سجل صلاحيات: 3 إذن، 2 ساري، 1 ملغى، 4 مدخل مراجعة — يُسلَّم\n[grant-expired] grant 'perm-002' (mina -> omar, media/edit) expired at 2026-12-05T00:00:00+00:00",
+    "total_size": 585,
+    "trail_entries": 4,
+    "trail_ok": true,
+    "warnings": 0
+  },
+  "grants": [
+    {
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "granted_at": "2026-12-01T00:00:00+00:00",
+      "grantee": "sara",
+      "granter": "mina",
+      "permission": "media/read",
+      "scope": "media/read"
+    },
+    {
+      "expires_at": "2026-12-05T00:00:00+00:00",
+      "granted_at": "2026-12-01T00:00:00+00:00",
+      "grantee": "omar",
+      "granter": "mina",
+      "permission": "media/edit",
+      "scope": "media/edit/clips"
+    },
+    {
+      "expires_at": null,
+      "granted_at": "2026-12-01T00:00:00+00:00",
+      "grantee": "sara",
+      "granter": "layla",
+      "permission": "media/publish",
+      "scope": "media/publish"
+    }
+  ],
+  "hash_note": "demo_sha256 is sha256 of the canonical JSON (json.dumps, sort_keys=True, indent=2, ensure_ascii=False) of this file without the demo_sha256 field itself; all times are fixed, so regenerating this file gives the same sha256. Synthetic data only (no real people or permissions).",
+  "operations": [
+    {
+      "action": "grant",
+      "expires_at": null,
+      "granted_at": "2026-12-01T00:00:00+00:00",
+      "grantee": "sara",
+      "granter": "layla",
+      "permission": "media/publish",
+      "scope": "media/publish"
+    },
+    {
+      "action": "revoke",
+      "by": "layla",
+      "grant_id": "perm-003",
+      "note": "role changed"
+    }
+  ],
+  "report": {
+    "active": 2,
+    "at": "2026-12-09T12:00:00+00:00",
+    "capability": "audit.permission_log",
+    "errors": 0,
+    "expired": 1,
+    "findings": [
+      {
+        "code": "grant-expired",
+        "grant": "perm-002",
+        "hint": "it is refused by check_permission; revoke it explicitly or renew it with a new grant",
+        "message": "grant 'perm-002' (mina -> omar, media/edit) expired at 2026-12-05T00:00:00+00:00",
+        "severity": "warning"
+      }
+    ],
+    "grant_count": 3,
+    "grants": [
+      {
+        "expires_at": "2026-12-31T23:59:59+00:00",
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "sara",
+        "granter": "mina",
+        "id": "perm-001",
+        "permission": "media/read",
+        "scope": "media/read",
+        "status": "active"
+      },
+      {
+        "expires_at": "2026-12-05T00:00:00+00:00",
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "omar",
+        "granter": "mina",
+        "id": "perm-002",
+        "permission": "media/edit",
+        "scope": "media/edit/clips",
+        "status": "active"
+      },
+      {
+        "expires_at": null,
+        "granted_at": "2026-12-01T00:00:00+00:00",
+        "grantee": "sara",
+        "granter": "layla",
+        "id": "perm-003",
+        "permission": "media/publish",
+        "scope": "media/publish",
+        "status": "revoked"
+      }
+    ],
+    "kind": "white-rose-permission-log/1",
+    "ok": true,
+    "revoked": 1,
+    "text": "سجل صلاحيات: 3 إذن، 2 ساري، 1 ملغى، 4 مدخل مراجعة — يُسلَّم\n[grant-expired] grant 'perm-002' (mina -> omar, media/edit) expired at 2026-12-05T00:00:00+00:00",
+    "trail": [
+      {
+        "action": "grant",
+        "by": "mina",
+        "entry_hash": "fb9810678df12a9ca07332b91407194c9fad649623b4ea5bfbed02f81d7f070c",
+        "grant_id": "perm-001",
+        "note": "",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "seq": 1
+      },
+      {
+        "action": "grant",
+        "by": "mina",
+        "entry_hash": "9e5ecc190ccadeb05858ebb948daa6fe4a26f6547876325e6479be24fa92f8c9",
+        "grant_id": "perm-002",
+        "note": "",
+        "prev_hash": "fb9810678df12a9ca07332b91407194c9fad649623b4ea5bfbed02f81d7f070c",
+        "seq": 2
+      },
+      {
+        "action": "grant",
+        "by": "layla",
+        "entry_hash": "c311f5754e01b130224f09dc9046717e7979492d16a51047afb542a56b274477",
+        "grant_id": "perm-003",
+        "note": "",
+        "prev_hash": "9e5ecc190ccadeb05858ebb948daa6fe4a26f6547876325e6479be24fa92f8c9",
+        "seq": 3
+      },
+      {
+        "action": "revoke",
+        "by": "layla",
+        "entry_hash": "3302eba06abda24d03a07eebb019f67dd20f8adad6aaf71e6c8e098b4d142001",
+        "grant_id": "perm-003",
+        "note": "role changed",
+        "prev_hash": "c311f5754e01b130224f09dc9046717e7979492d16a51047afb542a56b274477",
+        "seq": 4
+      }
+    ],
+    "trail_ok": true,
+    "warnings": 1
+  },
+  "trail_ok": true
+}

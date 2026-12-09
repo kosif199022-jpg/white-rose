@@ -1,0 +1,450 @@
+{
+  "capability": "text.arabic_justify",
+  "cases": [
+    {
+      "input": {
+        "target_width": 7,
+        "text": "سلام"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 3,
+          "min": 3,
+          "per_slot": [
+            3
+          ],
+          "total_slots": 1
+        },
+        "justified": true,
+        "kashida_count": 3,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 4.0,
+        "original": "سلام",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 3,
+            "slots": 1,
+            "word": "سلام"
+          }
+        ],
+        "reason": null,
+        "slot_counts": [
+          [
+            3
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 7.0,
+        "text": "ســـلام",
+        "width": 7.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 20,
+        "text": "السلام عليكم"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 2,
+          "min": 1,
+          "per_slot": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total_slots": 6
+        },
+        "justified": true,
+        "kashida_count": 8,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 12.0,
+        "original": "السلام عليكم",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 4,
+            "slots": 2,
+            "word": "السلام"
+          },
+          {
+            "index": 1,
+            "kashidas": 4,
+            "slots": 4,
+            "word": "عليكم"
+          }
+        ],
+        "reason": null,
+        "slot_counts": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 20.0,
+        "text": "الــســلام عـلـيـكـم",
+        "width": 20.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 40,
+        "text": "بسم الله الرحمن الرحيم"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 2,
+          "min": 1,
+          "per_slot": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "total_slots": 10
+        },
+        "justified": true,
+        "kashida_count": 18,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 22.0,
+        "original": "بسم الله الرحمن الرحيم",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 4,
+            "slots": 2,
+            "word": "بسم"
+          },
+          {
+            "index": 1,
+            "kashidas": 4,
+            "slots": 2,
+            "word": "الله"
+          },
+          {
+            "index": 2,
+            "kashidas": 6,
+            "slots": 3,
+            "word": "الرحمن"
+          },
+          {
+            "index": 3,
+            "kashidas": 4,
+            "slots": 3,
+            "word": "الرحيم"
+          }
+        ],
+        "reason": null,
+        "slot_counts": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 40.0,
+        "text": "بــســم الــلــه الــرحــمــن الــرحـيـم",
+        "width": 40.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 12,
+        "text": "مُحَمَّد"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 3,
+          "min": 2,
+          "per_slot": [
+            3,
+            3,
+            2
+          ],
+          "total_slots": 3
+        },
+        "justified": true,
+        "kashida_count": 8,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 4.0,
+        "original": "مُحَمَّد",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 8,
+            "slots": 3,
+            "word": "مُحَمَّد"
+          }
+        ],
+        "reason": null,
+        "slot_counts": [
+          [
+            3,
+            3,
+            2
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 12.0,
+        "text": "مُـــحَـــمَّــد",
+        "width": 12.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 12,
+        "text": "سلام hello"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 2,
+          "min": 2,
+          "per_slot": [
+            2
+          ],
+          "total_slots": 1
+        },
+        "justified": true,
+        "kashida_count": 2,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 10.0,
+        "original": "سلام hello",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 2,
+            "slots": 1,
+            "word": "سلام"
+          },
+          {
+            "index": 1,
+            "kashidas": 0,
+            "slots": 0,
+            "word": "hello"
+          }
+        ],
+        "reason": null,
+        "slot_counts": [
+          [
+            2
+          ],
+          []
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 12.0,
+        "text": "ســلام hello",
+        "width": 12.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 5,
+        "text": "السلام عليكم"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 0,
+          "min": 0,
+          "per_slot": [],
+          "total_slots": 6
+        },
+        "justified": false,
+        "kashida_count": 0,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 12.0,
+        "original": "السلام عليكم",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 0,
+            "slots": 2,
+            "word": "السلام"
+          },
+          {
+            "index": 1,
+            "kashidas": 0,
+            "slots": 4,
+            "word": "عليكم"
+          }
+        ],
+        "reason": "cannot_justify",
+        "slot_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 5.0,
+        "text": "السلام عليكم",
+        "width": 12.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 10,
+        "text": ""
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 0,
+          "min": 0,
+          "per_slot": [],
+          "total_slots": 0
+        },
+        "justified": false,
+        "kashida_count": 0,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 0.0,
+        "original": "",
+        "per_word": [],
+        "reason": "empty",
+        "slot_counts": [],
+        "stripped_tatweel": 0,
+        "target_width": 10.0,
+        "text": "",
+        "width": 0.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 20,
+        "text": "hello world"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 0,
+          "min": 0,
+          "per_slot": [],
+          "total_slots": 0
+        },
+        "justified": false,
+        "kashida_count": 0,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 11.0,
+        "original": "hello world",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 0,
+            "slots": 0,
+            "word": "hello"
+          },
+          {
+            "index": 1,
+            "kashidas": 0,
+            "slots": 0,
+            "word": "world"
+          }
+        ],
+        "reason": "no_slots",
+        "slot_counts": [
+          [],
+          []
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 20.0,
+        "text": "hello world",
+        "width": 11.0
+      }
+    },
+    {
+      "input": {
+        "target_width": 100,
+        "text": "سلام"
+      },
+      "output": {
+        "distribution": {
+          "even": true,
+          "max": 6,
+          "min": 6,
+          "per_slot": [
+            6
+          ],
+          "total_slots": 1
+        },
+        "justified": false,
+        "kashida_count": 6,
+        "kind": "arabic_justify",
+        "measure": "default",
+        "natural_width": 4.0,
+        "original": "سلام",
+        "per_word": [
+          {
+            "index": 0,
+            "kashidas": 6,
+            "slots": 1,
+            "word": "سلام"
+          }
+        ],
+        "reason": "cap_reached",
+        "slot_counts": [
+          [
+            6
+          ]
+        ],
+        "stripped_tatweel": 0,
+        "target_width": 100.0,
+        "text": "ســــــلام",
+        "width": 10.0
+      }
+    }
+  ],
+  "demo_sha256": "6d945bcb7acd800ea7f104851a55dd7fc1dbe6a43bedd33cdf28b0b7785da600",
+  "hash_note": "demo_sha256 is sha256 of the canonical JSON of the 'cases' array only (sort_keys=True, ensure_ascii=False, separators=(',', ':')); recompute by removing demo_sha256/hash_note and hashing cases. It is NOT the hash of this file's bytes.",
+  "measure": "default (character-count units: letter/space/tatweel = 1, diacritic = 0)",
+  "source": "synthetic original Arabic lines (no book/media text)"
+}

@@ -1,0 +1,179 @@
+{
+  "demo_sha256": "77c66114893c08ea52a1ca7fb220c9b3b2a4a1938fec58df65d1797148db8261",
+  "demo_sha256_note": "demo_sha256 is the sha256 of the canonical JSON (json.dumps with sort_keys=True, separators=(',', ':')) of this file's other fields; recompute it to verify the demo.",
+  "inputs": {
+    "cut_threshold": 0.35,
+    "sample_fps": 2.0
+  },
+  "report": {
+    "capability": "visual.video_analysis",
+    "codec": "h264",
+    "errors": 0,
+    "findings": [],
+    "frames": [
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 75.65,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 0.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 75.65,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 0.5
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 75.65,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 1.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 75.65,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 1.5
+      },
+      {
+        "brightness_jump": 0.288,
+        "brightness_mean": 149.1,
+        "cut_score": 1.0,
+        "hist_diff": 1.0,
+        "is_cut": true,
+        "saturation_mean": 1.0,
+        "t": 2.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 149.1,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 2.5
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 149.1,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 3.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 149.1,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 3.5
+      },
+      {
+        "brightness_jump": 0.4711,
+        "brightness_mean": 28.96,
+        "cut_score": 1.0,
+        "hist_diff": 1.0,
+        "is_cut": true,
+        "saturation_mean": 1.0,
+        "t": 4.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 28.96,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 4.5
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 28.96,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 5.0
+      },
+      {
+        "brightness_jump": 0.0,
+        "brightness_mean": 28.96,
+        "cut_score": 0.0,
+        "hist_diff": 0.0,
+        "is_cut": false,
+        "saturation_mean": 1.0,
+        "t": 5.5
+      }
+    ],
+    "height": 90,
+    "kind": "white-rose-video-analysis/1",
+    "ok": true,
+    "path": "demo.mp4",
+    "segments": [
+      {
+        "brightness_mean": 75.65,
+        "duration": 2.0,
+        "end": 2.0,
+        "frame_count": 4,
+        "index": 0,
+        "motion_index": 0.0,
+        "start": 0.0
+      },
+      {
+        "brightness_mean": 149.1,
+        "duration": 2.0,
+        "end": 4.0,
+        "frame_count": 4,
+        "index": 1,
+        "motion_index": 0.0,
+        "start": 2.0
+      },
+      {
+        "brightness_mean": 28.96,
+        "duration": 2.0,
+        "end": 6.0,
+        "frame_count": 4,
+        "index": 2,
+        "motion_index": 0.0,
+        "start": 4.0
+      }
+    ],
+    "summary": {
+      "cut_count": 2,
+      "cut_threshold": 0.35,
+      "cut_times": [
+        2.0,
+        4.0
+      ],
+      "frames_sampled": 12,
+      "longest_segment_s": 2.0,
+      "mean_brightness": 84.57,
+      "sample_fps": 2.0,
+      "segment_count": 3,
+      "shortest_segment_s": 2.0,
+      "total_duration": 6.0
+    },
+    "text": "فيديو demo.mp4: 3 مقطعًا، 2 قطعة، مدة 6.0s، سطوع 84.6، أطول مقطع 2.0s، أقصر مقطع 2.0s\nمقطع 0: 0.0s–2.0s (2.0s)، سطوع 75.7، حركة 0.000\nمقطع 1: 2.0s–4.0s (2.0s)، سطوع 149.1، حركة 0.000\nمقطع 2: 4.0s–6.0s (2.0s)، سطوع 29.0، حركة 0.000",
+    "warnings": 0,
+    "width": 160
+  },
+  "scene": "three solid-colour scenes, 160x90, 10 fps, 6 s total: red 0-2s, lime 2-4s, blue 4-6s",
+  "source": "synthetic video generated with ffmpeg lavfi color sources (no real media)",
+  "video_generation": "ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i color=c=red:s=160x90:r=10:d=2 -f lavfi -i color=c=lime:s=160x90:r=10:d=2 -f lavfi -i color=c=blue:s=160x90:r=10:d=2 -filter_complex [0:v][1:v][2:v]concat=n=3:v=1:a=0[v] -map [v] -c:v libx264 -pix_fmt yuv420p -r 10 /tmp/va-demo/demo.mp4",
+  "video_sha256": "3f3dd9e9f473cae78438129e99ad1afb73687df3b696df54821699f609fa3d69"
+}

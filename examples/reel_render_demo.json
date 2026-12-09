@@ -1,0 +1,257 @@
+{
+  "audio_source": {
+    "channels": 1,
+    "duration_s": 2.0,
+    "freq_hz": 440.0,
+    "path": "/home/hatch/workspace/white-rose/examples/reel_render_demo.wav",
+    "sample_count": 16000,
+    "sample_rate": 8000,
+    "sha256": "758d66b60ccff5d29e0cb9137806951c4a359f53bae23d9ce77c517acad9771c"
+  },
+  "demo_sha256": "ed49cefc04ab40944ff815d36333052a39d9b886250ca2c28298e496a6732f2d",
+  "film_shots": [
+    {
+      "background": "#21534d",
+      "duration_s": 0.8,
+      "elements": 4,
+      "frames": 4,
+      "label": "s1"
+    },
+    {
+      "background": "#da9ab8",
+      "duration_s": 0.8,
+      "elements": 5,
+      "frames": 4,
+      "label": "s2"
+    },
+    {
+      "background": "#134e4a",
+      "duration_s": 0.4,
+      "elements": 4,
+      "frames": 2,
+      "label": "outro"
+    }
+  ],
+  "hash_note": "demo_sha256 is the deterministic render-data hash (reel plan + frame PNG sha256 list), NOT the MP4 bytes: MP4 container bytes may differ between ffmpeg builds/versions. Audio stream-copy is proven separately: report.audio.payload_match is true and the output audio payload hash equals the source WAV payload hash.",
+  "limits": [
+    "no GPU",
+    "no motion blur",
+    "no AI video generation (regionally blocked)",
+    "no Blender",
+    "no camera moves — static frames, elements reveal by shot-local time only",
+    "audio is stream-copied (-c:a copy): its codec is kept as-is (WAV stays pcm_s16le inside MP4)",
+    "max 480x854, 30 fps, 300 frames total"
+  ],
+  "payload": {
+    "audio": {
+      "duration": 2.0,
+      "path": "examples/reel_render_demo.wav"
+    },
+    "backgrounds": {
+      "s1": "فجر وردي",
+      "s2": "غروب دافئ"
+    },
+    "outro": {
+      "duration": 0.4,
+      "text": "تابعونا"
+    },
+    "shots": [
+      {
+        "description": "فجر هادئ",
+        "duration": 0.8,
+        "id": "s1"
+      },
+      {
+        "description": "غروب دافئ",
+        "duration": 0.8,
+        "id": "s2"
+      }
+    ],
+    "text_lines": [
+      {
+        "end": 1.4,
+        "start": 0.2,
+        "text": "صباح الورد"
+      },
+      {
+        "end": 1.9,
+        "start": 1.0,
+        "text": "الطمأنينة"
+      }
+    ]
+  },
+  "plan": {
+    "audio": {
+      "duration": 2.0,
+      "path": "examples/reel_render_demo.wav"
+    },
+    "duration_s": 2.0,
+    "kind": "white-rose-reel-assemble/1",
+    "outro": {
+      "duration": 0.4,
+      "text": "تابعونا"
+    },
+    "segments": [
+      {
+        "background": "فجر وردي",
+        "description": "فجر هادئ",
+        "duration": 0.8,
+        "end": 0.8,
+        "id": "s1",
+        "kind": "shot",
+        "start": 0.0
+      },
+      {
+        "background": "غروب دافئ",
+        "description": "غروب دافئ",
+        "duration": 0.8,
+        "end": 1.6,
+        "id": "s2",
+        "kind": "shot",
+        "start": 0.8
+      },
+      {
+        "background": null,
+        "description": "تابعونا",
+        "duration": 0.4,
+        "end": 2.0,
+        "id": "outro",
+        "kind": "outro",
+        "start": 1.6
+      }
+    ],
+    "shot_ids": [
+      "s1",
+      "s2"
+    ],
+    "text_lines": [
+      {
+        "end": 1.4,
+        "start": 0.2,
+        "text": "صباح الورد"
+      },
+      {
+        "end": 1.9,
+        "start": 1.0,
+        "text": "الطمأنينة"
+      }
+    ]
+  },
+  "report": {
+    "audio": {
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "copied": true,
+      "duration_s": 2.0,
+      "output_payload_sha256": "6c2b105ec3e152bd7a002ec0e7a8a7052a23dbf26c48b496ba80c7927cd25cfd",
+      "path": "examples/reel_render_demo.wav",
+      "payload_match": true,
+      "payload_sha256": "6c2b105ec3e152bd7a002ec0e7a8a7052a23dbf26c48b496ba80c7927cd25cfd",
+      "sample_rate": 8000
+    },
+    "audio_duration_s": 2.0,
+    "audio_path": "examples/reel_render_demo.wav",
+    "capability": "render.reel_render",
+    "duration_s": 2.0,
+    "errors": 0,
+    "findings": [],
+    "fps": 5,
+    "frame_count": 10,
+    "frame_files": [
+      "frame_0001.png",
+      "frame_0002.png",
+      "frame_0003.png",
+      "frame_0004.png",
+      "frame_0005.png",
+      "frame_0006.png",
+      "frame_0007.png",
+      "frame_0008.png",
+      "frame_0009.png",
+      "frame_0010.png"
+    ],
+    "frame_sha256": [
+      "f7b4c882a81ddb580e4bc923117893ea15832b2904d79243584169cd23b0fc13",
+      "afc60c71b18870b0403b1e41d5832d082614fba7e419bf1b7af58fabaa059720",
+      "b48cd4c209490c8f91d2a9d553d8f9f58ddda7952004837ec11755fc1dcbe0bd",
+      "4e0aa1b4ea7c0e92230a1d04c8e7320e330487acdd14e63d048e4bf34d668e72",
+      "8520e3f980ddd84ac3bb00a7dc7128d14195c1dc8a41185bf8ded27e329d9469",
+      "ea54fd29216f28ab150da9db3a1d4757016b8ebcae5f65a233879c4f27486a4c",
+      "12b561221d83419b251bc52f932d4bc87908601fade785b7d1a36c995e7bf4c2",
+      "7d14cc58b48433df891af21bade9c5eaac842c4d25fc991d79e2685a9fdede4c",
+      "4e3cdf08613073fd2fdf310b021b83806c88c1d64dbe6e726897222ab6dc37d3",
+      "a6dbb6b28e4644e18d631e81177aa4f9713a012b01186d3c4b830b431708ef75"
+    ],
+    "height": 426,
+    "kind": "white-rose-reel-render/1",
+    "ok": true,
+    "probe": {
+      "audio": {
+        "channels": 1,
+        "codec": "pcm_s16le",
+        "duration_s": 2.0,
+        "sample_rate": 8000
+      },
+      "duration_s": 2.0,
+      "stream_count": 2,
+      "video": {
+        "codec": "h264",
+        "duration_s": 2.0,
+        "fps": 5.0,
+        "frames": 10,
+        "height": 426,
+        "width": 240
+      }
+    },
+    "render_data_sha256": "ed49cefc04ab40944ff815d36333052a39d9b886250ca2c28298e496a6732f2d",
+    "segment_count": 3,
+    "segments": [
+      {
+        "background": "فجر وردي",
+        "description": "فجر هادئ",
+        "duration": 0.8,
+        "end": 0.8,
+        "id": "s1",
+        "kind": "shot",
+        "start": 0.0
+      },
+      {
+        "background": "غروب دافئ",
+        "description": "غروب دافئ",
+        "duration": 0.8,
+        "end": 1.6,
+        "id": "s2",
+        "kind": "shot",
+        "start": 0.8
+      },
+      {
+        "background": null,
+        "description": "تابعونا",
+        "duration": 0.4,
+        "end": 2.0,
+        "id": "outro",
+        "kind": "outro",
+        "start": 1.6
+      }
+    ],
+    "shot_count": 3,
+    "skipped_text": [],
+    "text": "رندر ريل: 240x426 / 5 fps / 3 لقطة / 10 إطار / 2.0 ث — جاهزة للرندر — صوت: examples/reel_render_demo.wav",
+    "text_line_count": 2,
+    "text_lines": [
+      {
+        "end": 1.4,
+        "start": 0.2,
+        "text": "صباح الورد"
+      },
+      {
+        "end": 1.9,
+        "start": 1.0,
+        "text": "الطمأنينة"
+      }
+    ],
+    "total_frames": 10,
+    "warnings": 0,
+    "width": 240
+  },
+  "source": "synthetic original two-shot reel (no book/media text); model studied only: kosif199022-jpg/golden-dragon-alloy-private"
+}

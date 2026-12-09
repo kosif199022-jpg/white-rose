@@ -1,0 +1,161 @@
+{
+  "payload": {
+    "cash": [
+      {
+        "account": "نقدية",
+        "balance": "5000.00"
+      },
+      {
+        "account": "بنك",
+        "balance": "250.00"
+      }
+    ],
+    "entries": [
+      {
+        "id": "JE-001",
+        "posted": true
+      },
+      {
+        "id": "JE-002",
+        "posted": true
+      },
+      {
+        "id": "JE-003",
+        "posted": true
+      }
+    ],
+    "period": "2026-12",
+    "previous_period_closed": true,
+    "reconciliation": {
+      "left": [
+        {
+          "amount": "1200.00",
+          "reference": "كشف-1"
+        },
+        {
+          "amount": "800.00",
+          "reference": "كشف-2"
+        }
+      ],
+      "right": [
+        {
+          "amount": "1200.00",
+          "reference": "كشف-1"
+        },
+        {
+          "amount": "800.00",
+          "reference": "كشف-2"
+        }
+      ]
+    },
+    "trial_balance": {
+      "rows": [
+        {
+          "account": "نقدية",
+          "credit": "0",
+          "debit": "5000.00"
+        },
+        {
+          "account": "مبيعات",
+          "credit": "3000.00",
+          "debit": "0"
+        },
+        {
+          "account": "رأس مال",
+          "credit": "2000.00",
+          "debit": "0"
+        }
+      ]
+    }
+  },
+  "report": {
+    "capability": "audit.period_close",
+    "cash_account_count": 2,
+    "checks": [
+      {
+        "code": "trial-balance-balanced",
+        "evidence": {
+          "difference": "0.00",
+          "row_count": 3,
+          "rows_with_both_sides": [],
+          "total_credit": "5000.00",
+          "total_debit": "5000.00"
+        },
+        "hint": "no action needed",
+        "message": "trial balance balanced: debit 5000.00 = credit 5000.00",
+        "passed": true
+      },
+      {
+        "code": "no-unmatched-items",
+        "evidence": {
+          "amount_mismatches": [],
+          "left_duplicate_references": [],
+          "left_only": [],
+          "matched_reference_count": 2,
+          "right_duplicate_references": [],
+          "right_only": []
+        },
+        "hint": "no action needed",
+        "message": "all references matched (2)",
+        "passed": true
+      },
+      {
+        "code": "no-negative-cash",
+        "evidence": {
+          "cash_account_count": 2,
+          "negative_cash_accounts": []
+        },
+        "hint": "no action needed",
+        "message": "no negative cash in 2 account(s)",
+        "passed": true
+      },
+      {
+        "code": "all-entries-posted",
+        "evidence": {
+          "entry_count": 3,
+          "unposted_entry_ids": []
+        },
+        "hint": "no action needed",
+        "message": "all 3 entries posted",
+        "passed": true
+      },
+      {
+        "code": "previous-period-closed",
+        "evidence": {
+          "previous_period_closed": true
+        },
+        "hint": "no action needed",
+        "message": "previous period is closed",
+        "passed": true
+      }
+    ],
+    "close_allowed": true,
+    "entry_count": 3,
+    "failed": 0,
+    "failed_codes": [],
+    "kind": "white-rose-period-close/1",
+    "limitation": "نموذج قائمة تحقق حسابية فقط — ليس قرار قفل محاسبي مهنيًا ولا رأي تدقيق، ولا يغني عن مراجعة محاسب مؤهل.",
+    "ok": true,
+    "passed": 5,
+    "period": "2026-12",
+    "reconciliation": {
+      "amount_mismatches": [],
+      "left_duplicate_references": [],
+      "left_only": [],
+      "matched_reference_count": 2,
+      "right_duplicate_references": [],
+      "right_only": [],
+      "unmatched_count": 0
+    },
+    "text": "قفل فترة 2026-12: 5/5 تحققات ناجحة — يُسمَح بالإغلاق\n✓ [trial-balance-balanced] trial balance balanced: debit 5000.00 = credit 5000.00\n✓ [no-unmatched-items] all references matched (2)\n✓ [no-negative-cash] no negative cash in 2 account(s)\n✓ [all-entries-posted] all 3 entries posted\n✓ [previous-period-closed] previous period is closed",
+    "trial_balance": {
+      "balanced": true,
+      "difference": "0.00",
+      "row_count": 3,
+      "rows_with_both_sides": [],
+      "total_credit": "5000.00",
+      "total_debit": "5000.00"
+    }
+  },
+  "source": "synthetic accounting data (no real business records)"
+}

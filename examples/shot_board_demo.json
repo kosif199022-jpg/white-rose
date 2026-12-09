@@ -1,0 +1,254 @@
+{
+  "source": "synthetic original Arabic dua-reel board (no book/media text)",
+  "cards": [
+    {
+      "id": "open",
+      "title": "افتتاحية دعاء الصباح",
+      "stage": "storyboard"
+    },
+    {
+      "id": "idea",
+      "title": "الفكرة تشرح الصدر",
+      "stage": "storyboard",
+      "depends_on": [
+        "open"
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "توقيت اللقطات",
+      "stage": "animatic",
+      "depends_on": [
+        "idea"
+      ]
+    },
+    {
+      "id": "move",
+      "title": "حركة الشخصيات",
+      "stage": "animation",
+      "depends_on": [
+        "timing"
+      ]
+    },
+    {
+      "id": "light",
+      "title": "إضاءة الفجر",
+      "stage": "lighting",
+      "depends_on": [
+        "move"
+      ]
+    },
+    {
+      "id": "export",
+      "title": "التصدير النهائي",
+      "stage": "export",
+      "depends_on": [
+        "light"
+      ]
+    }
+  ],
+  "plan": {
+    "kind": "white-rose-shot-board/1",
+    "title": "دعاء الصباح — ريل 30 ث",
+    "cards": [
+      {
+        "id": "open",
+        "title": "افتتاحية دعاء الصباح",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 0,
+        "depends_on": []
+      },
+      {
+        "id": "idea",
+        "title": "الفكرة تشرح الصدر",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 1,
+        "depends_on": [
+          "open"
+        ]
+      },
+      {
+        "id": "timing",
+        "title": "توقيت اللقطات",
+        "stage": "animatic",
+        "status": "todo",
+        "order": 2,
+        "depends_on": [
+          "idea"
+        ]
+      },
+      {
+        "id": "move",
+        "title": "حركة الشخصيات",
+        "stage": "animation",
+        "status": "todo",
+        "order": 3,
+        "depends_on": [
+          "timing"
+        ]
+      },
+      {
+        "id": "light",
+        "title": "إضاءة الفجر",
+        "stage": "lighting",
+        "status": "todo",
+        "order": 4,
+        "depends_on": [
+          "move"
+        ]
+      },
+      {
+        "id": "export",
+        "title": "التصدير النهائي",
+        "stage": "export",
+        "status": "todo",
+        "order": 5,
+        "depends_on": [
+          "light"
+        ]
+      }
+    ]
+  },
+  "worked": {
+    "kind": "white-rose-shot-board/1",
+    "title": "دعاء الصباح — ريل 30 ث",
+    "cards": [
+      {
+        "id": "open",
+        "title": "افتتاحية دعاء الصباح",
+        "stage": "storyboard",
+        "status": "done",
+        "order": 0,
+        "depends_on": []
+      },
+      {
+        "id": "idea",
+        "title": "الفكرة تشرح الصدر",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 1,
+        "depends_on": [
+          "open"
+        ]
+      },
+      {
+        "id": "timing",
+        "title": "توقيت اللقطات",
+        "stage": "animatic",
+        "status": "todo",
+        "order": 2,
+        "depends_on": [
+          "idea"
+        ]
+      },
+      {
+        "id": "move",
+        "title": "حركة الشخصيات",
+        "stage": "animation",
+        "status": "todo",
+        "order": 3,
+        "depends_on": [
+          "timing"
+        ]
+      },
+      {
+        "id": "light",
+        "title": "إضاءة الفجر",
+        "stage": "lighting",
+        "status": "todo",
+        "order": 4,
+        "depends_on": [
+          "move"
+        ]
+      },
+      {
+        "id": "export",
+        "title": "التصدير النهائي",
+        "stage": "export",
+        "status": "todo",
+        "order": 5,
+        "depends_on": [
+          "light"
+        ]
+      }
+    ]
+  },
+  "report": {
+    "capability": "direct.shot_board",
+    "kind": "white-rose-shot-board/1",
+    "title": "دعاء الصباح — ريل 30 ث",
+    "cards": 6,
+    "by_status": {
+      "todo": 5,
+      "in_progress": 0,
+      "review": 0,
+      "done": 1,
+      "blocked": 0
+    },
+    "by_stage": {
+      "storyboard": 2,
+      "animatic": 1,
+      "animation": 1,
+      "lighting": 1,
+      "export": 1
+    },
+    "ready": [
+      "idea"
+    ],
+    "blocked": [],
+    "done": 1,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "ok": true,
+    "text": "لوحة لقطات 'دعاء الصباح — ريل 30 ث': 6 بطاقة، 1 منجزة، جاهزة للتسليم\nجاهز للبدء: idea (الفكرة تشرح الصدر)"
+  },
+  "ready": [
+    {
+      "id": "idea",
+      "title": "الفكرة تشرح الصدر",
+      "stage": "storyboard",
+      "status": "todo",
+      "order": 1,
+      "depends_on": [
+        "open"
+      ]
+    }
+  ],
+  "from_shots": {
+    "kind": "white-rose-shot-board/1",
+    "title": "دعاء الصباح — من اللقطات",
+    "cards": [
+      {
+        "id": "shot-01",
+        "title": "دعاء الصباح يشرح الصدر",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 0,
+        "depends_on": []
+      },
+      {
+        "id": "shot-02",
+        "title": "الطمأنينة تملأ القلب",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 1,
+        "depends_on": [
+          "shot-01"
+        ]
+      },
+      {
+        "id": "shot-03",
+        "title": "خاتمة دعاء الصباح",
+        "stage": "storyboard",
+        "status": "todo",
+        "order": 2,
+        "depends_on": [
+          "shot-02"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "backgrounds": [
+    {
+      "duration": 8.0,
+      "id": "bg_fajr",
+      "moods": [
+        "هادئ",
+        "فجر"
+      ]
+    },
+    {
+      "duration": 10.0,
+      "id": "bg_layl",
+      "moods": [
+        "هادئ",
+        "ليل"
+      ]
+    },
+    {
+      "duration": 6.0,
+      "id": "bg_bahr",
+      "moods": [
+        "فرح",
+        "بحر"
+      ]
+    },
+    {
+      "duration": 12.0,
+      "id": "bg_ghaym",
+      "moods": [
+        "حزين",
+        "غيم"
+      ]
+    },
+    {
+      "duration": 9.0,
+      "id": "bg_wahat",
+      "moods": [
+        "فرح",
+        "واحة"
+      ]
+    }
+  ],
+  "report": {
+    "assignments": [
+      {
+        "background_id": "bg_layl",
+        "forced_repeat": false,
+        "matched_mood": true,
+        "reused": true,
+        "shot_id": "shot_1"
+      },
+      {
+        "background_id": "bg_bahr",
+        "forced_repeat": false,
+        "matched_mood": true,
+        "reused": false,
+        "shot_id": "shot_2"
+      },
+      {
+        "background_id": "bg_ghaym",
+        "forced_repeat": false,
+        "matched_mood": true,
+        "reused": false,
+        "shot_id": "shot_3"
+      },
+      {
+        "background_id": "bg_fajr",
+        "forced_repeat": false,
+        "matched_mood": true,
+        "reused": true,
+        "shot_id": "shot_4"
+      },
+      {
+        "background_id": "bg_wahat",
+        "forced_repeat": false,
+        "matched_mood": true,
+        "reused": false,
+        "shot_id": "shot_5"
+      },
+      {
+        "background_id": "bg_layl",
+        "forced_repeat": true,
+        "matched_mood": true,
+        "reused": true,
+        "shot_id": "shot_6"
+      }
+    ],
+    "background_count": 5,
+    "capability": "direct.bg_rotation",
+    "errors": 0,
+    "findings": [
+      {
+        "code": "forced-repeat",
+        "hint": "add more backgrounds or shorten the reel",
+        "message": "shot 'shot_6' reuses background 'bg_layl': no fresh background was left",
+        "severity": "warning"
+      }
+    ],
+    "forced_repeats": 1,
+    "kind": "white-rose-bg-rotation/1",
+    "mood_mismatches": 0,
+    "ok": true,
+    "shot_count": 6,
+    "text": "تدوير خلفيات: 6 لقطة على 5 خلفية، 1 تكرار اضطراري، 0 عدم مطابقة مزاج، 0 خلفية غير مستخدمة — تُسلَّم\nshot_1 ← bg_layl [مزاج مطابق] (مستخدمة قبلًا)\nshot_2 ← bg_bahr [مزاج مطابق]\nshot_3 ← bg_ghaym [مزاج مطابق]\nshot_4 ← bg_fajr [مزاج مطابق] (مستخدمة قبلًا)\nshot_5 ← bg_wahat [مزاج مطابق]\nshot_6 ← bg_layl [مزاج مطابق] (تكرار اضطراري)\n[forced-repeat] shot 'shot_6' reuses background 'bg_layl': no fresh background was left",
+    "unused_backgrounds": [],
+    "warnings": 1
+  },
+  "shots": [
+    {
+      "duration": 5.0,
+      "id": "shot_1",
+      "moods": [
+        "هادئ"
+      ]
+    },
+    {
+      "duration": 5.0,
+      "id": "shot_2",
+      "moods": [
+        "فرح"
+      ]
+    },
+    {
+      "duration": 5.0,
+      "id": "shot_3",
+      "moods": [
+        "حزين"
+      ]
+    },
+    {
+      "duration": 7.0,
+      "id": "shot_4",
+      "moods": [
+        "هادئ"
+      ]
+    },
+    {
+      "duration": 4.0,
+      "id": "shot_5",
+      "moods": [
+        "فرح"
+      ]
+    },
+    {
+      "duration": 5.0,
+      "id": "shot_6",
+      "moods": [
+        "هادئ"
+      ]
+    }
+  ],
+  "source": "synthetic backgrounds and shots (no book/media text)",
+  "used_before": [
+    "bg_fajr",
+    "bg_fajr",
+    "bg_layl"
+  ]
+}

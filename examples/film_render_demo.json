@@ -1,0 +1,174 @@
+{
+  "source": "synthetic original two-shot film plan (no book/media text)",
+  "plan": {
+    "width": 240,
+    "height": 426,
+    "fps": 5,
+    "shots": [
+      {
+        "label": "فجر وردي",
+        "duration_s": 1.0,
+        "background": "#0f172a",
+        "elements": [
+          {
+            "type": "stroke",
+            "points": [
+              [
+                20,
+                300
+              ],
+              [
+                120,
+                200
+              ],
+              [
+                220,
+                300
+              ]
+            ],
+            "color": "#14b8a6",
+            "radius": 4,
+            "start": 0.0,
+            "end": 1.0
+          },
+          {
+            "type": "circle",
+            "center": [
+              120,
+              120
+            ],
+            "radius": 30,
+            "color": "#f8fafc",
+            "fill": true,
+            "start": 0.0,
+            "end": 0.6
+          },
+          {
+            "type": "text",
+            "text": "صباح الورد",
+            "position": [
+              120,
+              380
+            ],
+            "size": 28,
+            "color": "#f8fafc",
+            "start": 0.0,
+            "end": 1.0
+          }
+        ]
+      },
+      {
+        "label": "قلب مطمئن",
+        "duration_s": 1.0,
+        "background": "#14b8a6",
+        "elements": [
+          {
+            "type": "rect",
+            "box": [
+              40,
+              150,
+              200,
+              280
+            ],
+            "color": "#f8fafc",
+            "fill": false,
+            "start": 0.0,
+            "end": 1.0
+          },
+          {
+            "type": "line",
+            "points": [
+              [
+                40,
+                360
+              ],
+              [
+                200,
+                360
+              ]
+            ],
+            "color": "#0f172a",
+            "width": 4,
+            "start": 0.2,
+            "end": 0.8
+          },
+          {
+            "type": "text",
+            "text": "الطمأنينة",
+            "position": [
+              120,
+              213
+            ],
+            "size": 28,
+            "color": "#0f172a",
+            "start": 0.0,
+            "end": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "report": {
+    "capability": "render.film_render",
+    "width": 240,
+    "height": 426,
+    "fps": 5,
+    "shot_count": 2,
+    "total_frames": 10,
+    "duration_s": 2.0,
+    "text_elements": 2,
+    "arabic_text_elements": 2,
+    "arabic_font": "/home/hatch/.local/share/fonts/NotoNaskhArabic-Regular.ttf",
+    "errors": 0,
+    "warnings": 0,
+    "ok": true,
+    "findings": [],
+    "frame_count": 10,
+    "frame_files": [
+      "frame_0001.png",
+      "frame_0002.png",
+      "frame_0003.png",
+      "frame_0004.png",
+      "frame_0005.png",
+      "frame_0006.png",
+      "frame_0007.png",
+      "frame_0008.png",
+      "frame_0009.png",
+      "frame_0010.png"
+    ],
+    "frame_sha256": [
+      "fbebb45809da4db52b37ce09ab0d18f35409bf509bf80f412ec21719d349dbde",
+      "2948e6b7ccb19fbae64808adcf5de57ef2195cf292e7c118adffefdfc0919a43",
+      "8a84c06517abf7c931a20574dfb8aa8e914490377fc526ca3a410726bfe78b06",
+      "63d19926c122d2f8c9f87a70aa3e0c0690c5cb042691546b0032f8250564bcf0",
+      "c11b6375122e6125aba10e92696786254733cd4d339474a85961155c399d08da",
+      "26c6d8eab13c8273f78153ce5338bdb0f7699546c0a7f36cef9f85b4d6bcba16",
+      "2a3ac28a4bbb6e4fe0f955fab4ca1a6a4fb2afd56f034c4503e3c0a3fbf54e3a",
+      "58486063290a9b1aa704483b61fac28a924e90dc181349a0f77ab666410eb3cc",
+      "9f4375a206071cdaa788e61ceeeee691ecd2114d2feb4ef7c83e564b0adfe718",
+      "98e4c247483eb8897585e2e76fc306eaebdbf6cf6f75ba3f9e233377f87d40b5"
+    ],
+    "probe": {
+      "codec": "h264",
+      "width": 240,
+      "height": 426,
+      "fps": 5.0,
+      "frames": 10,
+      "duration_s": 2.0,
+      "audio": false
+    },
+    "render_data_sha256": "9f7d3558cba30f18e618f408101ae9fdbcf6c1dc1403e99172c66f1e967e8a72",
+    "text": "رندر فيلم: 240x426 / 5 fps / 2 لقطة / 10 إطار / 2.0 ث — جاهزة للرندر — خط عربي: NotoNaskhArabic-Regular.ttf"
+  },
+  "demo_sha256": "9f7d3558cba30f18e618f408101ae9fdbcf6c1dc1403e99172c66f1e967e8a72",
+  "hash_note": "demo_sha256 is the deterministic render-data hash (plan + frame PNG sha256 list), NOT the MP4 bytes: MP4 container bytes may differ between ffmpeg builds/versions.",
+  "limits": [
+    "no GPU",
+    "no motion blur",
+    "no AI video generation (regionally blocked)",
+    "no Blender",
+    "silent MP4 (no audio)",
+    "no camera moves — static frames, elements reveal by shot-local time only",
+    "max 480x854, 30 fps, 300 frames total"
+  ]
+}
