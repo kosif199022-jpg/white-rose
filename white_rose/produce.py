@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -65,13 +65,17 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
         if hold and s["kind"] != "clip" and s["frames"]-hold < 12:
             raise ValueError("generated shots need at least 12 moving frames before a reading hold")
         if "grade" in s: production_look.read_grade(s["grade"])
+        if "reframe_9_16" in s:
+            if s["kind"] != "clip":
+                raise ValueError("reframe_9_16 is for imported clips only")
+            clip_reframe.prepare(s["reframe_9_16"],width,height,s["frames"]-hold)
     dips=d.get("transitions",[])
     dip_windows,_ = transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
@@ -175,6 +179,7 @@ def produce(project, output):
             clip={"file":name,"frames":shot_frames}
             if hold: clip["reading_hold_frames"]=hold
             if "grade" in s: clip["grade"]=s["grade"]
+            if "reframe_9_16" in s: clip["reframe_9_16"]=s["reframe_9_16"]
             clips.append(clip)
             receipts.append(item);at+=shot_frames
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
