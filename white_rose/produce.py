@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -76,10 +76,15 @@ def produce(project, output):
     dip_windows,_ = transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
     if total>fps*20:raise ValueError("maximum production length: 20s")
-    sound=d.get("sound","synthetic")
+    if "sound_mix" in d and "sound" in d:
+        raise ValueError("use sound_mix or sound, not both")
+    mix_plan=duck_audio.prepare(d["sound_mix"],project.parent,total,fps) if "sound_mix" in d else None
+    sound=d.get("sound",None if mix_plan else "synthetic")
     if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
     cut_review=beat_cut_review.options(d["beat_cut_review"]) if "beat_cut_review" in d else None
     pulse_options=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
+    if pulse_options is not None and mix_plan is not None:
+        raise ValueError("audio_pulse is not supported with sound_mix")
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
     for shot, (incoming, outgoing) in zip(shots, dip_windows):
@@ -174,7 +179,10 @@ def produce(project, output):
             receipts.append(item);at+=shot_frames
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions
-        if sound=="synthetic":
+        if mix_plan:
+            audio=duck_audio.mix(mix_plan,work/"ducked-mix.wav")
+            edit["music"]="ducked-mix.wav"
+        elif sound=="synthetic":
             audio=_score(work/"score.wav",total,fps,[s["start_frame"] for s in receipts])
             edit["music"]="score.wav"
         elif src_audio and not uses_aac:
@@ -207,7 +215,7 @@ def produce(project, output):
         local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
         if cut_review is not None:
             result["beat_cut_review"]=beat_cut_review.report(
-                local_edit.run_tool,ff,test,fps,total,result["cut_ranges"],sound is not None,cut_review)
+                local_edit.run_tool,ff,test,fps,total,result["cut_ranges"],sound is not None or mix_plan is not None,cut_review)
         if snap_result is not None:
             result["beat_cut_snap"]=snap_result
             moved={c["new_frame"] for c in snap_result["cuts"] if c["delta_frames"]}
