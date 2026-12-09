@@ -1,7 +1,7 @@
 """Deterministic bounded planner over reviewed local handlers only."""
-from . import advisor, arabic_copy, audit, audit_controls, beat_map, character_camera, delivery_check, director, drawing, export_hd, film_plan, film_qa, kinetic_words, knowledge, layers, look, look_grade, lrc, lyric_layout, media, montage, motion_craft, production, promo_mj, reader, rig_motion, render_tools, visual, whiteboard_paint
+from . import advisor, approval_board, arabic_copy, arabic_justify, audit, audit_controls, beat_map, bg_rotation, cap_pack, character_camera, coa_map, collision, delivery_check, director, drawing, evidence_bundle, export_hd, film_plan, film_qa, film_render, font_match, font_metrics, fts_index, html_report, ink_sim, job_retry, kinetic_words, knowledge, layers, look, look_grade, lrc, lyric_layout, materiality, media, media_manifest, montage, motion_craft, pdf_text, period_close, permission_log, production, promo_mj, reader, reencode, reel_assemble, reel_render, rig_motion, render_tools, scene_history, shot_analysis, shot_board, template_catalog, video_analysis, visual, walk_cycle, wave_align, whiteboard_paint, word_track
 
-_EXTENSIONS=(advisor,arabic_copy,audit_controls,beat_map,character_camera,delivery_check,director,drawing,export_hd,film_plan,film_qa,kinetic_words,layers,look,look_grade,lrc,lyric_layout,montage,motion_craft,production,promo_mj,reader,render_tools,rig_motion,whiteboard_paint)
+_EXTENSIONS=(advisor,approval_board,arabic_copy,arabic_justify,audit_controls,beat_map,bg_rotation,cap_pack,character_camera,coa_map,collision,delivery_check,director,drawing,evidence_bundle,export_hd,film_plan,film_qa,film_render,font_match,font_metrics,fts_index,html_report,ink_sim,job_retry,kinetic_words,layers,look,look_grade,lrc,lyric_layout,materiality,media_manifest,montage,motion_craft,pdf_text,period_close,permission_log,production,promo_mj,reader,reencode,reel_assemble,reel_render,render_tools,rig_motion,scene_history,shot_analysis,shot_board,template_catalog,video_analysis,wave_align,walk_cycle,whiteboard_paint,word_track)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -58,17 +58,49 @@ def plan(task, available=None):
         if anyof("عينة عينه وعينة عينات sample"):add("audit.sample","اختيار تقني قابل لإعادة الإنتاج من قائمة مصرح بها.")
         if anyof("دليل أدلة وثائق مستندات"):add("audit.provenance","سجّل بصمات الأدلة دون رفعها أو المصادقة عليها.")
         if anyof("قيود يومية journal"):add("audit.journal_flags","افحص اتزان القيود ومؤشرات التكرار فقط.")
+        if anyof("أهمية نسبية مخاطر"):
+            add("audit.materiality","احسب الأهمية النسبية ودرجة مخاطر كل حساب.")
+        if anyof("حسابات تعيين"):
+            add("audit.coa_map","عيّن أسماء الحسابات لدليل قياسي.")
+        if anyof("قفل فترة فترات إغلاق"):
+            add("audit.period_close","افحص قائمة قفل الفترة قبل الإغلاق.")
+        if anyof("اعتماد تفويض مجلس"):
+            add("audit.approval_board","سجّل الاعتماد والتفويض مع فصل المهام.")
+        if anyof("حزمة أدلة"):
+            add("audit.evidence_bundle","ابنِ حزمة أدلة وتحقق منها بالهاش والنطاق.")
+        if anyof("صلاحيات إذن أذونات"):
+            add("audit.permission_log","سجّل الصلاحيات وافحص سريانها وصدّر تقرير evidence.")
     else:
+        if anyof("أهمية نسبية مخاطر"):
+            add("audit.materiality","احسب الأهمية النسبية ودرجة مخاطر كل حساب.")
+        if anyof("حسابات تعيين"):
+            add("audit.coa_map","عيّن أسماء الحسابات لدليل قياسي.")
+        if anyof("قفل فترة إغلاق"):
+            add("audit.period_close","افحص قائمة قفل الفترة قبل الإغلاق.")
+        if anyof("اعتماد تفويض مجلس"):
+            add("audit.approval_board","سجّل الاعتماد والتفويض مع فصل المهام.")
+        if anyof("حزمة أدلة"):
+            add("audit.evidence_bundle","ابنِ حزمة أدلة وتحقق منها بالهاش والنطاق.")
+        if anyof("صلاحيات إذن أذونات"):
+            add("audit.permission_log","سجّل الصلاحيات وافحص سريانها وصدّر تقرير evidence.")
         if anyof("كتاب قارئ قراءة مقروء كتب audiobook"):
             add("reader.search","ابحث في نص مصرح به واحتفظ بتوقيت المطابقة.")
             add("reader.seek","حدد المقطع النشط عبر توقيته المدخل.")
             if anyof("ملاحظات علامات تظليل"):add("reader.annotations","أعد سجل العلامات في نتيجة JSON.")
+        if anyof("PDF pdf"):
+            add("reader.pdf_text","استخرج نص ملف PDF بمكتبة قياسية فقط.")
         if anyof("خفض خلفية أجواء ambience ducking"):
             add("audio.ambience_plan","جهّز منحنى خفض الخلفية على الكلام قبل المعالجة.")
         if anyof("إيقاع ضربات BPM نبض beat"):
             add("audio.beat_map","احسب BPM وشبكة الضربات وخريطة توقيت القصة.")
+        if anyof("محاذاة بمحاذاة موجة تأخير مزامنة"):
+            add("audio.wave_align","حاذِ موجة صوت مع مرجعها ±6 ثوانٍ.")
         if anyof("قاعدة قواعد درس دروس بحث مرجع مصادر research"):
             add("think.retrieve_rules","اختَر قاعدة ذات صلة من المواد المعتمدة.")
+        if anyof("فهرس FTS"):
+            add("think.fts_index","ابحث نصيًا كاملًا فوق مستندات القواعد والقدرات.")
+        if anyof("حزمة"):
+            add("think.cap_pack","ابنِ حزمة قدرات موقوتة بإصدار وتحقق منها.")
         if anyof("مشهد فيديو فيلم ريل مطر اخراج إخراج كاميرا video scene موشن اغنية"):
             add("direct.production_brief","كوّن موجزًا موحّدًا يستعين ببطاقات المهارات والدروس المتاحة.")
             add("direct.shot_plan","حدّد الهدف واللقطات وحركة الكاميرا قبل صياغة تفاصيل التوليد.")
@@ -83,12 +115,16 @@ def plan(task, available=None):
                 add("direct.director_rules","وجّه المشهد بقواعد المخرج وانقد المخالفات.")
             if anyof("شخصية"):
                 add("direct.character_camera","رتّب أجزاء الشخصية وحرّك الكاميرا على الإطارات.")
+            if anyof("خلفية خلفيات تدوير بتدوير"):
+                add("direct.bg_rotation","دوّر خلفيات الريل بلا إعادة استخدام.")
         elif anyof("برومبت prompt برومنت"):
             add("prompt.stages","جهّز برومبتات واضحة للمخرجات المطلوبة.")
         if anyof("برومو promo منشور"):
             add("prompt.promo_post","اكتب منشور برومو بقواعد الدراسة الميدانية.")
         if anyof("midjourney"):
             add("prompt.mj_prompt","اصغ برومبت Midjourney بترتيب الموضوع ثم البارامترات.")
+        if anyof("قوالب برومبت كتالوج أطلس"):
+            add("prompt.template_catalog","ابحث في كتالوج قوالب البرومبت واملأ قالبًا بموضوعك.")
         if anyof("ضربات ضربة strokes") and anyof("ترتيب توقيت رسم الرسم"): 
             add("visual.stroke_schedule","احسب ترتيب ظهور الضربات واربطه بمحرك الرسم.")
         if anyof("رسم ارسم رسمة شخصية مطر طبقات فرش svg رسمه"):
@@ -99,17 +135,31 @@ def plan(task, available=None):
                 add("motion.craft","اصنع حركة: قوس وparallax وحلقات وإيماءة وضغط/تمدد.")
         if anyof("مونتاج اغنية فيديو ريل توقيت مقاطع قص edit video"):
             add("edit.timeline","وحّد توقيت اللقطات والفعل والكلمات قبل التصدير.")
+        if anyof("تجميع بتجميع جمع ريل"):
+            add("direct.reel_assemble","جمّع ريلًا كاملًا: لقطات وصوت ونص وخلفية وخاتمة.")
+        if anyof("تراجع undo"):
+            add("edit.scene_history","عدّل مشهدًا مع تراجع وإعادة.")
+        if anyof("لوحة لقطات"):
+            add("direct.shot_board","رتّب اللقطات على لوحة بحالات واعتماديات.")
         if anyof("قص مونتاج قصات"):
             add("edit.edl","حدّد نطاقات القص وترتيبها من غير فتح الوسائط.")
             if anyof("كلمات ترجمة نص"):add("edit.rebase_words","حافظ على توقيت الكلمات بعد القص.")
+        if anyof("ترميز إعادة ترميز reencode"):
+            add("edit.reencode","أعد ترميز ملف فيديو: كودك/CRF/دقة مع تقرير probe قبل/بعد.")
         if anyof("اطار إطار إطارات fps"):add("edit.frame_clock","حوّل الزمن لرقم إطار بطريقة دقيقة.")
         if anyof("حبر فرشة فرش طباشير ضغط مائي"):
             add("visual.pressure_png","ارسم بفرش متدرجة الضغط مع حبيبات الورق.")
+        if anyof("محاكاة حبر انتشار حبر تدفق حبر"):
+            add("visual.ink_sim","حاكِ انتشار حبر فرشاة على ورق: قطرات وضربات وتدفق.")
         if anyof("وايت بورد whiteboard دهان"):
             add("visual.whiteboard_paint","رتّب دهان الوايت بورد وافحص منطق الترتيب.")
         if anyof("مشي شخصية قدم أطراف rig walk"):
             add("rig.solve_sequence","ركّب الأطراف وقيّد نقاط التلامس المحددة.")
             add("rig.contact_qa","قِس انزلاق القدم أثناء التلامس.")
+            if anyof("دورة مشي تلقائي موازنة"):
+                add("motion.walk_cycle","ولّد دورة مشي إجرائية بموازنة جذع وkeyframes لخط الأنابيب.")
+        if anyof("تصادم اصطدام ارتداد فيزياء أجسام"):
+            add("physics.collision","حاكِ تصادم أجسام ثنائية الأبعاد بجاذبية وارتداد واحتكاك.")
         if anyof("مسار keyframe"):
             add("motion.track","حوّل مفاتيح الموضع إلى عينات لكل إطار.")
         if anyof("مفصل ركبة ذراع ik"):
@@ -125,7 +175,17 @@ def plan(task, available=None):
         if anyof("png بكسل raster"):
             add("render.stroke_png","حوّل الضربات المبسطة إلى صورة PNG.")
             add("render.png_integrity","افحص سلامة الإخراج تقنيًا.")
+        if anyof("تحليل بتحليل سطوع"):
+            add("visual.shot_analysis","حلّل لقطة من PNG: سطوع وتباين وتشبع وشبكة أثلاث.")
+            if anyof("فيديو قطعات مقاطع"):
+                add("visual.video_analysis","حلّل فيديو: قطعات وحركة وسطوع لكل مقطع.")
         if anyof("توزيع دفعات workers"):add("render.frame_shards","قسّم الإطارات قبل تشغيل العمال.")
+        if anyof("محاولة استئناف"):
+            add("render.job_retry","شغّل مهمة تصيير مع إعادة محاولة ونقطة تفتيش.")
+        if anyof("رندر فيلم إطارات MP4 تصيير"):
+            add("render.film_render","رندر لقطات خطة فيلم إلى إطارات PNG وجمّعها MP4.")
+            if anyof("ريل"):
+                add("render.reel_render","رندر ريلًا كاملًا: إطارات + MP4 + صوت أصلي stream-copy.")
         if anyof("ألوان الوان ألوانها لون palette ألوانه"):
             add("look.palette","استخرج لوحة من عينات لونية مقدّمة.")
             if anyof("مطابقة مرجع نقل"):add("look.color_transfer","قارب إحصاءات الألوان من غير ادعاء مطابقة.")
@@ -143,11 +203,23 @@ def plan(task, available=None):
                 add("edit.lrc_import","استورد كلمات موقّتة بالكلمة من ملف LRC.")
             if anyof("تطويل بتطويل قوس وقوس كاريوكي وكاريوكي فجوات"):
                 add("text.lyric_layout","نسّق الكلمات الغنائية: تطويل وقوس وكاريوكي وفجوات.")
+            if anyof("تتبع بتتبع مواضع"):
+                add("text.word_track","تتبع مواضع الكلمات فوق اللقطة في كل إطار.")
+            if anyof("ضبط كشيدة تطويل"):
+                add("text.arabic_justify","اضبط السطر العربي بالكشيدة حتى عرض هدف.")
+            if anyof("قياس عرض خط مقاس"):
+                add("text.font_metrics","قس عرض النص بخط حقيقي واختر خط النظام حسب السكربت.")
+            if anyof("مطابقة خط مرجع خط"):
+                add("text.font_match","طابق نصًا مرجعيًا مع خطوط مرشحة بالرسم والمقارنة.")
         if anyof("LRC lrc"):
             add("edit.lrc_import","استورد كلمات موقّتة بالكلمة من ملف LRC.")
         if anyof("تسليم فحص جودة تصدير delivery"):
             add("edit.delivery_check","افحص ملف التسليم قبل إرساله: الأبعاد والإطارات والصوت.")
             add("edit.film_qa","افحص جودة الفيلم فنيًا بقواعد السينما قبل الرندر.")
+        if anyof("بيان وسائط"):
+            add("edit.media_manifest","ابنِ بيان وسائط الإنتاج وتحقق منه بالهاش والحجم.")
+        if anyof("تقرير HTML"):
+            add("edit.html_report","ولّد تقرير إنتاج HTML مستقلًا.")
             if anyof("TikTok تصدير HD"):
                 add("edit.export_hd","خطط تصدير TikTok HD وتحقق من الملف بعد التصدير.")
     if not selected:
