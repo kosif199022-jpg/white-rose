@@ -24,7 +24,6 @@ WORKERS={
     "rust":("rustc","cloud_arch.rs","rust"),
     "bash":("bash","boardwalk.sh",None),
     "awk":("awk","neon_arc.awk",None),
-    "powershell":("powershell","harbor.ps1",None),
 }
 
 def _run(args, work, *, timeout=20):
@@ -97,8 +96,6 @@ def make_scene(spec, folder):
                 raw=_run([exe,"--noprofile","--norc",path.as_posix(),str(seed)],work)
             elif lang=="awk":
                 raw=_run([exe,"-v",f"seed={seed}","-f",path.as_posix()],work)
-            elif lang=="powershell":
-                raw=_run([exe,"-NoLogo","-NoProfile","-NonInteractive","-File",str(path),str(seed)],work)
             else:
                 raw=_run([exe,str(path),str(seed)],work)
             strokes=_strokes(raw,width,height)
