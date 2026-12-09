@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from . import camera_2d
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -39,6 +40,13 @@ def render(src,dest):
     w,h=sc[:2]
     if w%2 or h%2 or frames*w*h>24_000_000:
         raise ValueError("even dimensions required; output must fit pixel budget")
+    windows = camera = None
+    if "camera_2d" in data:
+        windows, camera = camera_2d.track(data["camera_2d"], frames, w, h)
+        try:
+            from PIL import Image
+        except ImportError as exc:
+            raise ValueError("camera_2d requires Pillow") from exc
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -73,6 +81,11 @@ def render(src,dest):
                 if drops is not None:
                     pixels=bytearray(pixels)
                     overlay_rain(pixels,w,h,drops[i])
+                if windows is not None:
+                    box = windows[i]
+                    if box != (0, 0, w, h):
+                        raster = Image.frombytes("RGB", (w,h), bytes(pixels))
+                        pixels = raster.resize((w,h), resample=Image.Resampling.BICUBIC, box=box).tobytes()
                 f.write(pixels)
         run_tool(ff,["-nostdin","-hide_banner","-loglevel","error","-f","rawvideo",
                      "-pixel_format","rgb24","-video_size",f"{w}x{h}","-framerate",str(fps),
@@ -83,7 +96,8 @@ def render(src,dest):
             raise ValueError("export check failed")
         os.link(video,dest)
     return {"file":dest.name,"frames":frames,"fps":fps,"width":w,"height":h,"audio":False,
-            **({"stroke_schedule":timing} if timing else {})}
+            **({"stroke_schedule":timing} if timing else {}),
+            **({"camera_2d":camera} if camera else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)

@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","words","srt_file","transitions","audio_pulse","burn_captions"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -55,16 +55,22 @@ def produce(project, output):
     shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)!={"kind","source","frames"} or s["kind"] not in ("draw","cinema","pixel","clip"):
+        if not isinstance(s,dict) or set(s)!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
+    dips=d.get("transitions",[])
+    transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
     if total>fps*20:raise ValueError("maximum production length: 20s")
     sound=d.get("sound","synthetic")
     if sound is not None and not isinstance(sound,str):raise ValueError("expected synthetic, a WAV or AAC M4A filename, or null")
+    strength=audio_pulse.read_options(d["audio_pulse"]) if "audio_pulse" in d else None
+    if strength is not None and sound is None:
+        raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
     src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
     if "srt_file" in d and "words" in d:raise ValueError("use srt_file or words, not both")
     captions=caption_import.load_srt(local_edit.input_file(d["srt_file"],project.parent,{".srt"}))["cues"] if "srt_file" in d else d.get("words")
+    burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
     uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
     prepared=[local_edit.input_file(s["source"],project.parent,{".json"} if s["kind"]!="clip" else {".mp4",".mov",".m4v"}) for s in shots]
     output=Path(output).absolute()
@@ -81,8 +87,10 @@ def produce(project, output):
             kind=s["kind"];frames=s["frames"]
             item={"kind":kind,"start_frame":at,"end_frame_exclusive":at+frames}
             name=f"shot{i:02}.mp4"
-            if kind=="draw":
+            if kind in ("draw","language"):
                 scene=read_obj(source,300000)
+                if kind=="language":
+                    scene,item["language_workers"]=language_layers.make_scene(scene,work)
                 scene.update(fps=fps,frames=frames)
                 if "rig" in scene:
                     rig=rig_motion.rig({**scene["rig"],"frames":frames})
@@ -91,8 +99,9 @@ def produce(project, output):
                     item["rig_contact_check"]=qa
                 src=work/f"draw{i:02}.json";src.write_text(json.dumps(scene),encoding="utf8")
                 drawing_result=local_draw.render(src,work/name)
-                if "stroke_schedule" in drawing_result:
-                    item["stroke_schedule"]=drawing_result["stroke_schedule"]
+                for proof in ("stroke_schedule", "camera_2d"):
+                    if proof in drawing_result:
+                        item[proof]=drawing_result[proof]
             elif kind=="pixel":
                 scene=read_obj(source,200000)
                 if scene.get("frames")!=frames:
@@ -107,7 +116,7 @@ def produce(project, output):
                 shutil.copyfile(source,work/name)
             clips.append({"file":name,"frames":frames})
             receipts.append(item);at+=frames
-        edit={"width":width,"height":height,"fps":fps,"clips":clips}
+        edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions
         if sound=="synthetic":
             audio=_score(work/"score.wav",total,fps,[s["start_frame"] for s in receipts])
@@ -119,8 +128,21 @@ def produce(project, output):
         else:audio={"type":"none"}
         job=work/"edit.json";job.write_text(json.dumps(edit),encoding="utf8")
         test=work/"final.mp4"
-        result=local_edit.edit(job,test)
+        pulse=None
+        if strength is not None:
+            analysis_source=work/"score.wav" if sound=="synthetic" else src_audio
+            pulse=audio_pulse.analyze(local_edit.run_tool,ff,analysis_source,fps,total,strength)
+        result=local_edit.edit(job,test,pulse=pulse)
+        if pulse is not None:
+            result["audio_pulse"]=pulse
         srt_path=test.with_suffix(".srt")
+        if burn:
+            ass=work/"captions.ass"
+            ass.write_text(burn[0],encoding="utf-8")
+            burned=work/"burned.mp4"
+            result["burn_captions"]=burn_captions.render(ff,test,burned,ass,burn[1])
+            test=burned
+            result["sha256"]=hashlib.sha256(test.read_bytes()).hexdigest()
         if uses_aac:
             aac_out=work/"original-audio.mp4"
             audio=aac_preserve.copy_into(test,src_audio,aac_out)

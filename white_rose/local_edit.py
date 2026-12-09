@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p
+from . import media, production as p, transitions, audio_pulse
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -19,13 +19,13 @@ def input_file(path, root, suffix):
         raise ValueError("input files must be between 1 byte and 150 MB")
     return str(resolved)
 
-def run_tool(program, args, *, stdout=False, timeout=30):
+def run_tool(program, args, *, stdout=False, timeout=30, cwd=None):
     e=dict(os.environ,LC_ALL="C")
     e.pop("FFREPORT",None)
     with tempfile.TemporaryFile() as log:
         result=subprocess.run([program,*args], stdin=subprocess.DEVNULL,
                               stderr=log,stdout=subprocess.PIPE if stdout else subprocess.DEVNULL,
-                              timeout=timeout,check=False,env=e)
+                              timeout=timeout,check=False,env=e,cwd=cwd)
         if result.returncode:
             log.seek(max(0,log.tell()-1200))
             raise ValueError(f"{Path(program).name} failed: "+log.read(1200).decode(errors="replace").strip())
@@ -36,7 +36,7 @@ def receipt(ffprobe, path):
                        "-show_entries","stream=codec_name,codec_type,width,height,nb_frames,avg_frame_rate:format=duration",
                        "-of","json",str(path)],stdout=True))
 
-def edit(project_path, output):
+def edit(project_path, output, *, pulse=None):
     ff=shutil.which("ffmpeg"); fp=shutil.which("ffprobe")
     if not ff or not fp: raise ValueError("FFmpeg and ffprobe must already be installed")
     project_path=project_path.resolve(strict=True); root=project_path.parent
@@ -54,6 +54,7 @@ def edit(project_path, output):
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; n_frames=0
     for c in clips:
+        if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
         start=p.integer(c.get("start_ms",0),0,300000)
         frames=p.integer(c["frames"],1,30*30)
@@ -66,6 +67,7 @@ def edit(project_path, output):
         cuts.append((f,start,frames))
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
+    dips, transition_receipts=transitions.compile_dips(opts.get("transitions",[]), [cut[2] for cut in cuts])
     if n_frames>fps*90: raise ValueError("output duration exceeds 90 seconds")
     audio=input_file(opts["music"],root,{".wav"}) if opts.get("music") else None
     subtitles=None
@@ -85,7 +87,9 @@ def edit(project_path, output):
         for i,(src,start,frames) in enumerate(cuts):
             target=temp/f"piece{i:03}.mp4"
             filt=(f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=decrease,"
-                  f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1")
+                  f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
+                  +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
+                  +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
                         "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn","-vf",filt,
                         "-frames:v",str(frames)]+encoding+[str(target)])
@@ -122,7 +126,8 @@ def edit(project_path, output):
     return {"file":output.name,"frames":n_frames,"fps":fps,"width":width,"height":height,
             "subtitles":sidecar.name if subtitles is not None else None,
             "source_audio_preserved":False,"audio":"aac_from_supplied_wav" if audio else "none",
-            "sha256":digest.hexdigest(),"cut_ranges":timeline}
+            "sha256":digest.hexdigest(),"cut_ranges":timeline,
+            **({"transitions":transition_receipts} if transition_receipts else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)

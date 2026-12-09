@@ -1,0 +1,40 @@
+"""Bounded, aspect-preserving camera windows for the independent drawing renderer."""
+from .production import integer
+from .visual import _number
+
+
+def track(spec, frames, width, height):
+    """Sample normalized windows at integer frames, holding aspect ratio."""
+    if not isinstance(spec, dict) or set(spec) - {"keyframes", "easing"}:
+        raise ValueError("invalid camera_2d object")
+    keys = spec.get("keyframes")
+    easing = spec.get("easing", "smoothstep")
+    if not isinstance(keys, list) or not 2 <= len(keys) <= min(32, frames):
+        raise ValueError("camera_2d needs 2–32 keyframes")
+    if easing not in ("linear", "smoothstep"):
+        raise ValueError("camera_2d easing needs linear or smoothstep")
+    points = []
+    for raw in keys:
+        if not isinstance(raw, dict) or set(raw) != {"frame", "x", "y", "scale"}:
+            raise ValueError("camera_2d keys need frame, x, y and scale")
+        frame = integer(raw["frame"], 0, frames-1)
+        if points and frame <= points[-1][0]:
+            raise ValueError("camera_2d frame numbers must increase")
+        x, y = (_number(raw[k], 0, 1) for k in ("x", "y"))
+        half = _number(raw["scale"], .25, 1)/2
+        box = (x-half, y-half, x+half, y+half)
+        if min(box[:2]) < -1e-12 or max(box[2:]) > 1+1e-12:
+            raise ValueError("camera_2d window falls outside the drawing")
+        points.append((frame, box))
+    if points[0][0] != 0 or points[-1][0] != frames-1:
+        raise ValueError("camera_2d must cover the first and last frame")
+    windows = []
+    for (f0, b0), (f1, b1) in zip(points, points[1:]):
+        for f in range(f0, f1):
+            t = (f-f0)/(f1-f0)
+            if easing == "smoothstep":
+                t = t*t*(3-2*t)
+            windows.append(tuple(a+(b-a)*t for a,b in zip(b0,b1)))
+    windows.append(points[-1][1])
+    return ([tuple(min(1.,max(0.,v))*s for v,s in zip(b,(width,height,width,height))) for b in windows],
+            {"easing":easing,"frames":frames,"keyframes":keys})

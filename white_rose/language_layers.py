@@ -1,0 +1,109 @@
+"""Run only shipped native drawing workers; no project code or runtime downloads."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+from .drawing import ink_schema
+from .production import integer
+from .visual import _color, _number
+
+ROOT=Path(__file__).resolve().parent/"workers"
+WORKERS={
+    "javascript":("node","orbits.cjs",None),
+    "c":("gcc","moon.c","c99"),
+    "cpp":("g++","terrain.cpp","c++17"),
+    "perl":("perl","stars.pl",None),
+    "tcl":("tclsh","wisps.tcl",None),
+}
+
+def _run(args, work):
+    allow={"PATH","HOME","SYSTEMROOT","WINDIR","PATHEXT","TMP","TEMP","TMPDIR"}
+    env={k:v for k,v in os.environ.items() if k.upper() in allow}
+    env["LC_ALL"]="C"
+    with tempfile.TemporaryFile() as err:
+        run=subprocess.run(args,cwd=work,env=env,check=False,timeout=20,stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE,stderr=err)
+        if run.returncode or len(run.stdout)>40000:
+            err.seek(max(0,err.tell()-450))
+            raise ValueError(f"bundled language worker failed: {err.read(450).decode(errors='replace').strip()}")
+    return run.stdout
+
+def _strokes(raw,width,height):
+    lines=raw.decode("ascii").splitlines()
+    if not 1<=len(lines)<=28: raise ValueError("unexpected language stroke count")
+    out=[]
+    for row in lines:
+        c,*numbers=row.split()
+        if not re.fullmatch(r"#[0-9a-f]{6}",c) or not 5<=len(numbers)<=125 or len(numbers)%2!=1:
+            raise ValueError("malformed language stroke")
+        rad,start,end,*p=map(float,numbers)
+        rad=_number(rad,.5,32)*width/180
+        t0=_number(start,0,1); t1=_number(end,t0,1)
+        pts=[[_number(x,0,180)*width/180,_number(y,0,320)*height/320]
+             for x,y in zip(p[::2],p[1::2])]
+        out.append({"color":c,"radius":max(.5,rad),"start":t0,"end":t1,"points":pts})
+    return out
+
+def make_scene(spec, folder):
+    if not isinstance(spec,dict) or set(spec)-{"width","height","background","layers","camera_2d"}:
+        raise ValueError("invalid language scene keys")
+    width=integer(spec.get("width"),64,480)
+    height=integer(spec.get("height"),64,640)
+    if width%2 or height%2: raise ValueError("language scene needs even dimensions")
+    layers=spec.get("layers")
+    if not isinstance(layers,list) or not 1<=len(layers)<=5:
+        raise ValueError("expected 1–5 bundled language layers")
+    requests=[]
+    for layer in layers:
+        if not isinstance(layer,dict) or set(layer)!={"language","seed"}:
+            raise ValueError("language layers need language and seed only")
+        lang=layer["language"]
+        if not isinstance(lang,str) or lang not in WORKERS:
+            raise ValueError("unknown bundled language")
+        seed=integer(layer["seed"],0,2**31-1)
+        command,name,dialect=WORKERS[lang]
+        exe=shutil.which(command)
+        if not exe: raise ValueError(f"missing runtime for {lang}: {command}")
+        if any(x[0]==lang for x in requests): raise ValueError("duplicate language layer")
+        requests.append((lang,seed,command,exe,ROOT/name,dialect))
+    background=_color(spec.get("background","#151a31"))
+    if background=="none": raise ValueError("language scene needs a solid background")
+    all_strokes=[]; reports=[]
+    with tempfile.TemporaryDirectory(prefix="native-layers-",dir=folder) as work:
+        for lang,seed,command,exe,path,dialect in requests:
+            if dialect:
+                target=Path(work)/(lang+(".exe" if os.name=="nt" else ".bin"))
+                _run([exe,f"-std={dialect}","-O2",str(path),"-o",str(target)],work)
+                raw=_run([str(target),str(seed)],work)
+            else:
+                raw=_run([exe,str(path),str(seed)],work)
+            strokes=_strokes(raw,width,height)
+            all_strokes.extend(strokes)
+            canonical=json.dumps(strokes,sort_keys=True,separators=(",",":")).encode()
+            reports.append({"language":lang,"runtime":command,"seed":seed,"strokes":len(strokes),
+                            "stroke_sha256":hashlib.sha256(canonical).hexdigest()})
+    scene={"width":width,"height":height,"background":background,"paper_grain":.018,"strokes":all_strokes}
+    if "camera_2d" in spec: scene["camera_2d"]=spec["camera_2d"]
+    ink_schema(scene)
+    return scene,reports
+
+def main():
+    import argparse
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check",action="store_true",required=True)
+    cli.parse_args()
+    rows=[{"language":name,"command":worker[0],"state":
+           "detected_not_tested" if shutil.which(worker[0]) else "missing_or_not_on_path"}
+          for name,worker in WORKERS.items()]
+    print(json.dumps(rows,ensure_ascii=False,indent=2))
+    if any(x["state"]=="missing_or_not_on_path" for x in rows):
+        return 2
+    return 0
+
+if __name__=="__main__":
+    raise SystemExit(main())
