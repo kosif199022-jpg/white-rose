@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -55,9 +55,10 @@ def produce(project, output):
     shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip"):
+        if not isinstance(s,dict) or set(s)-{"grade"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,96)
+        if "grade" in s: production_look.read_grade(s["grade"])
     dips=d.get("transitions",[])
     transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
@@ -124,7 +125,9 @@ def produce(project, output):
             else:
                 name=f"shot{i:02}"+Path(source).suffix.lower()
                 shutil.copyfile(source,work/name)
-            clips.append({"file":name,"frames":frames})
+            clip={"file":name,"frames":frames}
+            if "grade" in s: clip["grade"]=s["grade"]
+            clips.append(clip)
             receipts.append(item);at+=frames
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions

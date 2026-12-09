@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse
+from . import media, production as p, transitions, audio_pulse, production_look
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -52,7 +52,7 @@ def edit(project_path, output, *, pulse=None):
     if width%2 or height%2: raise ValueError("even dimensions required")
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
-    timeline=[]; cuts=[]; n_frames=0
+    timeline=[]; cuts=[]; looks=[]; look_proofs=[]; n_frames=0
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -65,6 +65,7 @@ def edit(project_path, output, *, pulse=None):
         if start/1000+frames/fps>float(src_meta["format"]["duration"])+.002:
             raise ValueError("clip trim exceeds source duration")
         cuts.append((f,start,frames))
+        looks.append(production_look.compile_grade(c["grade"]) if "grade" in c else None)
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
     dips, transition_receipts=transitions.compile_dips(opts.get("transitions",[]), [cut[2] for cut in cuts])
@@ -86,13 +87,22 @@ def edit(project_path, output, *, pulse=None):
         encoding=["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-threads","2"]
         for i,(src,start,frames) in enumerate(cuts):
             target=temp/f"piece{i:03}.mp4"
-            filt=(f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=decrease,"
-                  f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
+            look_filter=""
+            if looks[i] is not None:
+                cube, look_proof=looks[i]
+                (temp/production_look.LUT_NAME).write_bytes(cube.encode("ascii"))
+                look_filter=production_look.FILTER
+                look_proofs.append({"shot":i,"start_frame":timeline[i]["start_frame"],
+                                    "end_frame_exclusive":timeline[i]["end_frame_exclusive"],
+                                    **look_proof})
+            filt=(f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=decrease"
+                  +look_filter
+                  +f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
                         "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn","-vf",filt,
-                        "-frames:v",str(frames)]+encoding+[str(target)])
+                        "-frames:v",str(frames)]+encoding+[str(target)],cwd=temp if look_filter else None)
             streams=receipt(fp,target)["streams"]
             if int(streams[0].get("nb_frames",0))!=frames:
                 raise ValueError("decoded clip timing did not yield requested frame count")
@@ -127,7 +137,8 @@ def edit(project_path, output, *, pulse=None):
             "subtitles":sidecar.name if subtitles is not None else None,
             "source_audio_preserved":False,"audio":"aac_from_supplied_wav" if audio else "none",
             "sha256":digest.hexdigest(),"cut_ranges":timeline,
-            **({"transitions":transition_receipts} if transition_receipts else {})}
+            **({"transitions":transition_receipts} if transition_receipts else {}),
+            **({"shot_looks":look_proofs} if look_proofs else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
