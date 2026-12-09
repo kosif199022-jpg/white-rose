@@ -129,9 +129,15 @@ class ChooseFontTests(unittest.TestCase):
     def test_choose_font_prefer_is_respected(self):
         chosen = fm.choose_font("latin", prefer=["DejaVu Serif"])
         self.assertEqual(chosen["family"], "DejaVu Serif")
-        chosen_ar = fm.choose_font("arabic", prefer=["Amiri"])
-        if any(f["supports_arabic"] for f in fm.list_fonts()):
-            self.assertEqual(chosen_ar["family"], "Amiri")
+        available = {f["family"] for f in fm.list_fonts() if f["supports_arabic"]}
+        default_ar = fm.choose_font("arabic")["family"]
+        alternate = next((name for name in ("Amiri", "Noto Kufi Arabic", "Noto Sans Arabic")
+                          if name in available and name != default_ar), None)
+        if alternate:
+            self.assertEqual(fm.choose_font("arabic", prefer=[alternate])["family"], alternate)
+        elif available:
+            self.assertEqual(fm.choose_font("arabic", prefer=["Unavailable Face"])["family"],
+                             default_ar)
 
     def test_choose_font_invalid_script(self):
         with self.assertRaises(ValueError):
