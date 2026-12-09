@@ -1,1 +1,75 @@
-aW1wb3J0IGpzb24KZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBzaHV0aWwKaW1wb3J0IHRlbXBmaWxlCmltcG9ydCB1bml0dGVzdApmcm9tIHdoaXRlX3Jvc2UuY2FwdGlvbl9pbXBvcnQgaW1wb3J0IGxvYWRfc3J0CmZyb20gd2hpdGVfcm9zZS5wcm9kdWNlIGltcG9ydCBwcm9kdWNlCmZyb20gd2hpdGVfcm9zZS5wcm9kdWN0aW9uX2NhcHRpb25zIGltcG9ydCBsb2FkX2xyY19jdWVzCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudHNbMV0KRU5IQU5DRUQgPSAiWzAwOjAwLjIwXTwwMDowMC4yMD7ZitmO2KcgPDAwOjAxLjAwPtix2Y7YqNmQ2ZFcblswMDowMi4wMF1cbiIKCmNsYXNzIFRlc3RQcm9kdWN0aW9uTHJjKHVuaXR0ZXN0LlRlc3RDYXNlKToKICAgIGRlZiBzZXRVcChzZWxmKToKICAgICAgICBzZWxmLnRlbXAgPSB0ZW1wZmlsZS5UZW1wb3JhcnlEaXJlY3RvcnkoKQogICAgICAgIHNlbGYuYWRkQ2xlYW51cChzZWxmLnRlbXAuY2xlYW51cCkKICAgICAgICBzZWxmLnJvb3QgPSBQYXRoKHNlbGYudGVtcC5uYW1lKQogICAgICAgIHNlbGYuc291cmNlID0gc2VsZi5yb290LyJ3b3Jkcy5scmMiCgogICAgZGVmIHJlYWQoc2VsZiwgc291cmNlLCB1bml0PSJ3b3JkIik6CiAgICAgICAgc2VsZi5zb3VyY2Uud3JpdGVfdGV4dChzb3VyY2UsIGVuY29kaW5nPSJ1dGYtOC1zaWciKQogICAgICAgIHJldHVybiBsb2FkX2xyY19jdWVzKHNlbGYuc291cmNlLCB1bml0LCA0OCwgMTYpCgogICAgZGVmIHRlc3RfZW5oYW5jZWRfd29yZHNfYW5kX2xpbmUoc2VsZik6CiAgICAgICAgd29yZCwgcHJvb2YgPSBzZWxmLnJlYWQoRU5IQU5DRUQpCiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbCh3b3JkLCBbCiAgICAgICAgICAgIHsidGV4dCI6ICLZitmO2KciLCAic3RhcnRfbXMiOiAyMDAsICJlbmRfbXMiOiAxMDAwfSwKICAgICAgICAgICAgeyJ0ZXh0IjogItix2Y7YqNmQ2ZEiLCAic3RhcnRfbXMiOiAxMDAwLCAiZW5kX21zIjogMjAwMH0sCiAgICAgICAgXSkKICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHByb29mWyJlbmRfcG9saWN5Il0sICJzb3VyY2VfdGltZXN0YW1wcyIpCiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChzZWxmLnJlYWQoRU5IQU5DRUQsICJsaW5lIilbMF0sIFsKICAgICAgICAgICAgeyJ0ZXh0IjogItmK2Y7YpyDYsdmO2KjZkNmRIiwgInN0YXJ0X21zIjogMjAwLCAiZW5kX21zIjogMjAwMH0KICAgICAgICBdKQogICAgICAgIHJlcGVhdGVkID0gIlswMDowMC4yMF08MDA6MDAuMjA+2YrZjtinIDwwMDowMS4wMD7ZitmO2KdcblswMDowMi4wMF1cbiIKICAgICAgICBzZWxmLmFzc2VydEVxdWFsKFtpWyJ0ZXh0Il0gZm9yIGkgaW4gc2VsZi5yZWFkKHJlcGVhdGVkKVswXV0sIFsi2YrZjtinIiwgItmK2Y7YpyJdKQoKICAgIGRlZiB0ZXN0X3BsYWluX25ldmVyX2VzdGltYXRlc193b3JkX3RpbWluZyhzZWxmKToKICAgICAgICB0ZXh0ID0gIlswMDowMC4yMF0g2KPZiNmEINiz2LfYsVxuWzAwOjAxLjIwXSDYq9in2YbZiiDYs9i32LFcbiIKICAgICAgICB3aXRoIHNlbGYuYXNzZXJ0UmFpc2VzUmVnZXgoVmFsdWVFcnJvciwgImVuaGFuY2VkIik6CiAgICAgICAgICAgIHNlbGYucmVhZCh0ZXh0KQogICAgICAgIGN1ZXMsIHByb29mID0gc2VsZi5yZWFkKHRleHQsICJsaW5lIikKICAgICAgICBzZWxmLmFzc2VydEVxdWFsKGN1ZXNbLTFdLCB7InRleHQiOiAi2KvYp9mG2Yog2LPYt9ixIiwgInN0YXJ0X21zIjogMTIwMCwgImVuZF9tcyI6IDMwMDB9KQogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwocHJvb2ZbImVuZF9wb2xpY3kiXSwgInZpZGVvX2VuZF9mb3JfZmluYWxfcGxhaW5fbGluZSIpCgogICAgZGVmIHRlc3RfaW5jb21wbGV0ZV9hbmRfb3V0X29mX2JvdW5kc19mYWlsX2Nsb3NlZChzZWxmKToKICAgICAgICB3aXRoIHNlbGYuYXNzZXJ0UmFpc2VzUmVnZXgoVmFsdWVFcnJvciwgImNsb3NpbmciKToKICAgICAgICAgICAgc2VsZi5yZWFkKEVOSEFOQ0VELnNwbGl0bGluZXMoKVswXSwgImxpbmUiKQogICAgICAgIHdpdGggc2VsZi5hc3NlcnRSYWlzZXNSZWdleChWYWx1ZUVycm9yLCAidGltZWxpbmUiKToKICAgICAgICAgICAgc2VsZi5yZWFkKEVOSEFOQ0VELnJlcGxhY2UoIlswMDowMi4wMF0iLCAiWzAwOjA1LjAwXSIpKQogICAgICAgIHdpdGggc2VsZi5hc3NlcnRSYWlzZXNSZWdleChWYWx1ZUVycm9yLCAib2Zmc2V0Iik6CiAgICAgICAgICAgIHNlbGYucmVhZCgiW29mZnNldDorNTAwXVxuIiArIEVOSEFOQ0VEKQogICAgICAgIHdpdGggc2VsZi5hc3NlcnRSYWlzZXNSZWdleChWYWx1ZUVycm9yLCAiMjAwIik6CiAgICAgICAgICAgIHNlbGYucmVhZCgieCIgKiAyMDAwMDEpCgogICAgZGVmIHRlc3RfZXhjbHVzaXZlX2lucHV0cyhzZWxmKToKICAgICAgICBwID0gUk9PVC8iZXhhbXBsZXMiLyJscmMtcHJvZHVjdGlvbi5qc29uIgogICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHAucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpKQogICAgICAgIGRhdGFbIndvcmRzIl0gPSBbXQogICAgICAgIGNmZyA9IHNlbGYucm9vdC8iam9iLmpzb24iCiAgICAgICAgY2ZnLndyaXRlX3RleHQoanNvbi5kdW1wcyhkYXRhKSwgZW5jb2Rpbmc9InV0Zi04IikKICAgICAgICB3aXRoIHNlbGYuYXNzZXJ0UmFpc2VzUmVnZXgoVmFsdWVFcnJvciwgIm9ubHkgb25lIik6CiAgICAgICAgICAgIHByb2R1Y2UoY2ZnLCBzZWxmLnJvb3QvIm91dC5tcDQiKQogICAgICAgIHNlbGYuYXNzZXJ0RmFsc2UoKHNlbGYucm9vdC8ib3V0Lm1wNCIpLmV4aXN0cygpKQoKICAgIEB1bml0dGVzdC5za2lwVW5sZXNzKHNodXRpbC53aGljaCgiZmZtcGVnIikgYW5kIHNodXRpbC53aGljaCgiZmZwcm9iZSIpLCAiRkZtcGVnIHRvb2xzIG5vdCBpbnN0YWxsZWQiKQogICAgZGVmIHRlc3RfcmVuZGVyX2FuZF9yb3VuZHRyaXBfc3VidGl0bGVzKHNlbGYpOgogICAgICAgIG91dCA9IHNlbGYucm9vdC8icHJvb2YubXA0IgogICAgICAgIHIgPSBwcm9kdWNlKFJPT1QvImV4YW1wbGVzIi8ibHJjLXByb2R1Y3Rpb24uanNvbiIsIG91dCkKICAgICAgICBzZWxmLmFzc2VydFRydWUoclsiZGVjb2RlX3ZlcmlmaWVkIl0pCiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChyWyJmcmFtZXMiXSwgNjQpCiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChyWyJjYXB0aW9uX3NvdXJjZSJdWyJ1bml0Il0sICJ3b3JkIikKICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHJbImJ1cm5fY2FwdGlvbnMiXVsiY3VlX2ZyYW1lX3JhbmdlcyJdLCBbWzgsIDIwXSwgWzIwLCAzMl0sIFszMiwgNDRdLCBbNDQsIDU2XV0pCiAgICAgICAgdHJhY2sgPSBsb2FkX3NydChvdXQud2l0aF9zdWZmaXgoIi5zcnQiKSlbImN1ZXMiXQogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoW3hbInRleHQiXSBmb3IgeCBpbiB0cmFja10sIFsi2LbZjtmI2ZLYodmMIiwgItmB2Y7ZiNmS2YLZjiIsICLZhdmO2KfYodmQIiwgItin2YTZhNmO2ZHZitmS2YTZkCJdKQogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoW3hbInN0YXJ0X21zIl0gZm9yIHggaW4gdHJhY2tdLCBbNTAwLCAxMjUwLCAyMDAwLCAyNzUwXSkK
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from white_rose.caption_import import load_srt
+from white_rose.produce import produce
+from white_rose.production_captions import load_lrc_cues
+
+ROOT = Path(__file__).resolve().parents[1]
+ENHANCED = "[00:00.20]<00:00.20>يَا <00:01.00>رَبِّ\n[00:02.00]\n"
+
+class TestProductionLrc(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source = self.root/"words.lrc"
+
+    def read(self, source, unit="word"):
+        self.source.write_text(source, encoding="utf-8-sig")
+        return load_lrc_cues(self.source, unit, 48, 16)
+
+    def test_enhanced_words_and_line(self):
+        word, proof = self.read(ENHANCED)
+        self.assertEqual(word, [
+            {"text": "يَا", "start_ms": 200, "end_ms": 1000},
+            {"text": "رَبِّ", "start_ms": 1000, "end_ms": 2000},
+        ])
+        self.assertEqual(proof["end_policy"], "source_timestamps")
+        self.assertEqual(self.read(ENHANCED, "line")[0], [
+            {"text": "يَا رَبِّ", "start_ms": 200, "end_ms": 2000}
+        ])
+        repeated = "[00:00.20]<00:00.20>يَا <00:01.00>يَا\n[00:02.00]\n"
+        self.assertEqual([i["text"] for i in self.read(repeated)[0]], ["يَا", "يَا"])
+
+    def test_plain_never_estimates_word_timing(self):
+        text = "[00:00.20] أول سطر\n[00:01.20] ثاني سطر\n"
+        with self.assertRaisesRegex(ValueError, "enhanced"):
+            self.read(text)
+        cues, proof = self.read(text, "line")
+        self.assertEqual(cues[-1], {"text": "ثاني سطر", "start_ms": 1200, "end_ms": 3000})
+        self.assertEqual(proof["end_policy"], "video_end_for_final_plain_line")
+
+    def test_incomplete_and_out_of_bounds_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, "closing"):
+            self.read(ENHANCED.splitlines()[0], "line")
+        with self.assertRaisesRegex(ValueError, "timeline"):
+            self.read(ENHANCED.replace("[00:02.00]", "[00:05.00]"))
+        with self.assertRaisesRegex(ValueError, "offset"):
+            self.read("[offset:+500]\n" + ENHANCED)
+        with self.assertRaisesRegex(ValueError, "200"):
+            self.read("x" * 200001)
+
+    def test_exclusive_inputs(self):
+        p = ROOT/"examples"/"lrc-production.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["words"] = []
+        cfg = self.root/"job.json"
+        cfg.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "only one"):
+            produce(cfg, self.root/"out.mp4")
+        self.assertFalse((self.root/"out.mp4").exists())
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg tools not installed")
+    def test_render_and_roundtrip_subtitles(self):
+        out = self.root/"proof.mp4"
+        r = produce(ROOT/"examples"/"lrc-production.json", out)
+        self.assertTrue(r["decode_verified"])
+        self.assertEqual(r["frames"], 64)
+        self.assertEqual(r["caption_source"]["unit"], "word")
+        self.assertEqual(r["burn_captions"]["cue_frame_ranges"], [[8, 20], [20, 32], [32, 44], [44, 56]])
+        track = load_srt(out.with_suffix(".srt"))["cues"]
+        self.assertEqual([x["text"] for x in track], ["ضَوْءٌ", "فَوْقَ", "مَاءِ", "اللَّيْلِ"])
+        self.assertEqual([x["start_ms"] for x in track], [500, 1250, 2000, 2750])
