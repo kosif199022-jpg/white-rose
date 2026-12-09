@@ -22,6 +22,8 @@ WORKERS={
     "ruby":("ruby","lotus.rb",None),
     "go":("go","bamboo.go","go"),
     "rust":("rustc","cloud_arch.rs","rust"),
+    "bash":("bash","boardwalk.sh",None),
+    "awk":("awk","neon_arc.awk",None),
 }
 
 def _run(args, work, *, timeout=20):
@@ -60,7 +62,7 @@ def make_scene(spec, folder):
     height=integer(spec.get("height"),64,640)
     if width%2 or height%2: raise ValueError("language scene needs even dimensions")
     layers=spec.get("layers")
-    if not isinstance(layers,list) or not 1<=len(layers)<=len(WORKERS):
+    if not isinstance(layers,list) or not 1<=len(layers)<=8:
         raise ValueError("expected 1–8 bundled language layers")
     requests=[]
     for layer in layers:
@@ -90,6 +92,10 @@ def make_scene(spec, folder):
                     command_line=[exe,f"-std={dialect}","-O2",str(path),"-o",str(target)]
                 _run(command_line,work,timeout=65)
                 raw=_run([str(target),str(seed)],work)
+            elif lang=="bash":
+                raw=_run([exe,"--noprofile","--norc",path.as_posix(),str(seed)],work)
+            elif lang=="awk":
+                raw=_run([exe,"-v",f"seed={seed}","-f",path.as_posix()],work)
             else:
                 raw=_run([exe,str(path),str(seed)],work)
             strokes=_strokes(raw,width,height)
