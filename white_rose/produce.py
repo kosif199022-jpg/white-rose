@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -76,6 +76,7 @@ def produce(project, output):
             if s["kind"] != "clip":
                 raise ValueError("reframe_9_16 is for imported clips only")
             clip_reframe.prepare(s["reframe_9_16"],width,height,s["frames"]-hold)
+    palette = drawing_palette.read_palette(d.get("drawing_palette", {}))
     dips=d.get("transitions",[])
     dip_windows,_ = transitions.compile_dips(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
@@ -136,6 +137,7 @@ def produce(project, output):
     with tempfile.TemporaryDirectory(prefix=".white-rose-produce-",dir=output.parent) as folder:
         work=Path(folder)
         clips=[]; receipts=[]; at=0
+        used_swatches = set()
         for i,(s,source) in enumerate(zip(shots,prepared)):
             kind=s["kind"];shot_frames=s["frames"]
             hold=s.get("reading_hold_frames",0);frames=shot_frames-hold
@@ -154,8 +156,10 @@ def produce(project, output):
                     if not qa.get("pass"):raise ValueError("rig failed foot-contact check")
                     item["rig_contact_check"]=qa
                 src=work/f"draw{i:02}.json";src.write_text(json.dumps(scene),encoding="utf8")
-                drawing_result=local_draw.render(src,work/name)
-                for proof in ("stroke_schedule", "camera_2d", "focus_light", "spark_burst", "drawing_exposure"):
+                drawing_result=local_draw.render(src,work/name,palette_overrides=palette if kind=="draw" else None)
+                if kind=="draw":
+                    used_swatches.update(drawing_result.get("drawing_palette", {}))
+                for proof in ("stroke_schedule", "camera_2d", "focus_light", "spark_burst", "drawing_exposure", "drawing_palette"):
                     if proof in drawing_result:
                         item[proof]=drawing_result[proof]
             elif kind=="pixel":
@@ -182,6 +186,9 @@ def produce(project, output):
             if "reframe_9_16" in s: clip["reframe_9_16"]=s["reframe_9_16"]
             clips.append(clip)
             receipts.append(item);at+=shot_frames
+        unseen = sorted(palette.keys() - used_swatches)
+        if unseen:
+            raise ValueError("unused drawing_palette swatches: " + ", ".join(unseen))
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions
         if mix_plan:

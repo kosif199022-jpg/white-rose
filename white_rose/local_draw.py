@@ -26,7 +26,7 @@ def overlay_rain(pixels, w,h,drops):
                 for j,k in enumerate((150,208,238)):
                     pixels[o+j]=(pixels[o+j]*(255-a)+k*a)//255
 
-def render(src,dest):
+def render(src,dest, *, palette_overrides=None):
     ff=shutil.which("ffmpeg");fp=shutil.which("ffprobe")
     if not ff or not fp: raise ValueError("ffmpeg and ffprobe must be installed")
     with src.open("rb") as f: raw=f.read(500_001)
@@ -35,8 +35,8 @@ def render(src,dest):
     if not isinstance(data,dict): raise ValueError("scene must be an object")
     fps=integer(data.get("fps",20),12,30)
     frames=integer(data.get("frames",40),2,120)
-    timing={}
-    sc=ink_schema(data,report=timing)
+    timing, swatches = {}, {}
+    sc=ink_schema(data,report=timing,palette_overrides=palette_overrides,palette_report=swatches)
     w,h=sc[:2]
     if w%2 or h%2 or frames*w*h>24_000_000:
         raise ValueError("even dimensions required; output must fit pixel budget")
@@ -111,6 +111,7 @@ def render(src,dest):
         os.link(video,dest)
     return {"file":dest.name,"frames":frames,"fps":fps,"width":w,"height":h,"audio":False,
             **({"stroke_schedule":timing} if timing else {}),
+            **({"drawing_palette":swatches} if swatches else {}),
             **({"camera_2d":camera} if camera else {}),
             **({"focus_light":focus} if focus else {}),
             **({"drawing_exposure":exposure[1]} if exposure is not None else {}),
