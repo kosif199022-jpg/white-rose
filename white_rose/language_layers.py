@@ -19,6 +19,8 @@ NADESIKO_VERSION="3.8.12"
 FENNEL_ENV="WHITE_ROSE_FENNEL_COMPILER"
 FENNEL_SHA256="7edd9c6b0bb055e29434e655766100609c255be021336f5bb2b572672c55cc10"
 FENNEL_VERSION="Fennel 1.5.3 on PUC Lua 5.4"
+_FINISH_KEYS=("camera_2d", "camera_roll", "focus_rack", "focus_light",
+              "highlight_glow", "edge_vignette", "iris_aperture")
 WORKERS={
     "javascript":("node","orbits.cjs",None),
     "c":("gcc","moon.c","c99"),
@@ -154,7 +156,7 @@ def _layer_window(value):
 
 
 def make_scene(spec, folder):
-    if not isinstance(spec,dict) or set(spec)-{"width","height","background","layers","camera_2d"}:
+    if not isinstance(spec,dict) or set(spec)-{"width","height","background","layers",*_FINISH_KEYS}:
         raise ValueError("invalid language scene keys")
     width=integer(spec.get("width"),64,480)
     height=integer(spec.get("height"),64,640)
@@ -228,7 +230,8 @@ def make_scene(spec, folder):
             reports.append({"language":lang,"runtime":Path(exe).name if lang=="lua" else command,"seed":seed,"strokes":len(strokes),
                             "stroke_sha256":hashlib.sha256(canonical).hexdigest(), **profile_proof})
     scene={"width":width,"height":height,"background":background,"paper_grain":.018,"strokes":all_strokes}
-    if "camera_2d" in spec: scene["camera_2d"]=spec["camera_2d"]
+    # local_draw validates fixed effect schemas against the actual shot duration.
+    scene.update({k:spec[k] for k in _FINISH_KEYS if k in spec})
     ink_schema(scene)
     return scene,reports
 
