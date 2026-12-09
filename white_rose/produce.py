@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -67,7 +67,7 @@ def produce(project, output):
     for s in shots:
         if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink"):
             raise ValueError("each shot needs kind, source and frames")
-        integer(s["frames"],12,96)
+        integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
         if hold and s["kind"] != "clip" and s["frames"]-hold < 12:
             raise ValueError("generated shots need at least 12 moving frames before a reading hold")
@@ -109,6 +109,13 @@ def produce(project, output):
         captions=caption_import.load_srt(local_edit.input_file(d["srt_file"],project.parent,{".srt"}))["cues"]
     else:
         captions=d.get("words")
+    approved_lyrics=None
+    if "lyric_reference" in d:
+        if (not isinstance(d.get("burn_captions"),dict)
+                or d["burn_captions"].get("layout")!="vertical_safe" or captions is None):
+            raise ValueError("lyric_reference requires burned vertical_safe captions")
+        approved_path=local_edit.input_file(d["lyric_reference"],project.parent,{".json"})
+        approved_lyrics=lyric_review.reference(approved_path,captions)
     burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
     uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
     source_types = {"clip": {".mp4", ".mov", ".m4v"}, "reveal": {".png"}}
@@ -213,6 +220,7 @@ def produce(project, output):
             result["audio_pulse"]=pulse
         srt_path=test.with_suffix(".srt")
         if burn:
+            unburned=test
             ass=work/"captions.ass"
             ass.write_text(burn[0],encoding="utf-8")
             burned=work/"burned.mp4"
@@ -241,6 +249,8 @@ def produce(project, output):
             result["caption_source"]=caption_source
         if captions is not None:
             result["subtitle_sha256"]=hashlib.sha256(srt_path.read_bytes()).hexdigest()
+        if approved_lyrics:
+            result["lyric_review"]=lyric_review.report(ff,unburned,test,srt_path,approved_lyrics,result["burn_captions"])
         r=work/"receipt.json";r.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         outputs=[(test,output),(r,evidence)]
         if captions is not None: outputs.append((srt_path,side))
