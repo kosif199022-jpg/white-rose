@@ -74,8 +74,8 @@ def produce(project, output):
         if "vector_stages" in s and (s["kind"]!="vector" or not isinstance(s["vector_stages"],list)):
             raise ValueError("vector_stages needs a list on a vector shot")
         if "vector_overlay" in s and (
-                s["kind"] != "clip" or hold or "reframe_9_16" in s or "beat_cut_snap" in d):
-            raise ValueError("vector_overlay needs a canvas-ready clip without reframing, holds or beat cut snap")
+                s["kind"] not in ("clip", "shader") or hold or "reframe_9_16" in s or "beat_cut_snap" in d):
+            raise ValueError("vector_overlay needs a shader or canvas-ready clip without reframing, holds or beat cut snap")
         if "grade" in s: production_look.read_grade(s["grade"])
         if "reframe_9_16" in s:
             if s["kind"] != "clip":
@@ -206,8 +206,14 @@ def produce(project, output):
                                                     width=width, height=height, fps=fps,
                                                     frames=frames, ff=ff)
             elif kind=="shader":
-                item["shader"]=native_shader.render(read_obj(source, 4096),work/name,
+                layer_plan=overlay_plans[i]
+                shader_output=work/(f"shader{i:02}.mp4" if layer_plan else name)
+                item["shader"]=native_shader.render(read_obj(source, 4096),shader_output,
                                     width=width,height=height,frames=frames,fps=fps,ff=ff)
+                if layer_plan:
+                    item["vector_overlay"]=native_vector.composite(
+                        shader_output,work/name,layer_plan,width=width,height=height,
+                        frames=frames,fps=fps,ff=ff)
             elif kind=="vector":
                 item["vector"]=native_vector.render(source,work/name,width=width,height=height,
                                                     frames=frames,fps=fps,ff=ff,stages=s.get("vector_stages"))
