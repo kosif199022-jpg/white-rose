@@ -65,12 +65,14 @@ def produce(project, output):
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
         if hold and s["kind"] != "clip" and s["frames"]-hold < 12:
             raise ValueError("generated shots need at least 12 moving frames before a reading hold")
+        if "vector_stages" in s and (s["kind"]!="vector" or not isinstance(s["vector_stages"],list)):
+            raise ValueError("vector_stages needs a list on a vector shot")
         if "grade" in s: production_look.read_grade(s["grade"])
         if "reframe_9_16" in s:
             if s["kind"] != "clip":
@@ -200,7 +202,7 @@ def produce(project, output):
                                                     frames=frames, ff=ff)
             elif kind=="vector":
                 item["vector"]=native_vector.render(source,work/name,width=width,height=height,
-                                                    frames=frames,fps=fps,ff=ff)
+                                                    frames=frames,fps=fps,ff=ff,stages=s.get("vector_stages"))
             elif kind=="reveal":
                 item["reveal"] = reference_reveal.render(source, work/name, fps=fps, frames=frames, ff=ff)
             elif kind=="cinema":
