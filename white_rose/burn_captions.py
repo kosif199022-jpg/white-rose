@@ -1,16 +1,17 @@
 """Typeset approved one-line cues into an ASS track without interpreting markup."""
+from math import ceil
 import shutil
 import unicodedata
 
-from . import aac_preserve, arabic_copy, local_edit, media
+from . import aac_preserve, arabic_copy, caption_vertical_safe, local_edit, media
 
 FONT="Noto Naskh Arabic"
 COLORS={"warm":"&H00B6DEFF","white":"&H00FFFFFF"}
 
 
 def compile_ass(spec, cues, width, height, fps, frames):
-    if not isinstance(spec,dict) or set(spec)-{"style","copy_check"}:
-        raise ValueError("burn_captions accepts style and copy_check")
+    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout"}:
+        raise ValueError("burn_captions accepts style, copy_check and layout")
     style=spec.get("style","warm")
     if not isinstance(style,str) or style not in COLORS:
         raise ValueError("burn_captions style must be warm or white")
@@ -18,6 +19,13 @@ def compile_ass(spec, cues, width, height, fps, frames):
     size=max(14,round(min(width,height)*.085))
     margin=max(4,round(width*.085))
     bottom=max(6,round(height*.13))
+    layout=None
+    if "layout" in spec:
+        if spec["layout"] != "vertical_safe":
+            raise ValueError("burn_captions layout must be vertical_safe")
+        layout=caption_vertical_safe.prepare(width,height,len(cues))
+        margin=max(margin,ceil(width*.145))
+        bottom=ceil(height*.325)
     head=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -61,6 +69,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     details={"style":style,"font":FONT,"cue_frame_ranges":covered}
     if review is not None:
         details["copy_check"]=review
+    if layout is not None:
+        details["layout"]=layout
     return head+"\n".join(events)+"\n", details
 
 
@@ -72,6 +82,10 @@ def render(ff, source, target, ass, expected):
     family=local_edit.run_tool(fc,["-f","%{family}",FONT],stdout=True,timeout=6).decode()
     if FONT not in family.split(","):
         raise ValueError(f"burn_captions requires the {FONT} font")
+    if "layout" in expected:
+        layout=expected["layout"]
+        layout["cue_boxes_px"]=caption_vertical_safe.verify(ff,ass,layout,len(expected["cue_frame_ranges"]))
+        layout["bbox_luma_threshold"]=caption_vertical_safe.LUMA_THRESHOLD
     before=local_edit.receipt(fp,source)["streams"]
     local_edit.run_tool(ff,["-v","error","-nostdin","-filter_threads","1",
                          "-protocol_whitelist","file","-f","mov","-threads","2","-i",str(source),
