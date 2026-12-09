@@ -3,7 +3,7 @@ fn main() {
     let seed=env::args().nth(1).expect("seed").parse::<u32>().expect("integer seed");
     let cx=108.0+f64::from(seed%5);
     for j in 0..5 {
-        let rad=23.0+7.0*f64::from(j);
+        let rad=23.0+7.0*(j as f64);
         let colors=["#f1bf8c","#d9a48b","#b68391","#91799a","#727d9b"];
         print!("{} {:.2} {:.3} {:.3}",colors[j],2.0-f64::from(j as u32)*0.24,0.13+0.04*f64::from(j as u32),0.64+0.045*f64::from(j as u32));
         for i in 0..=26 {
