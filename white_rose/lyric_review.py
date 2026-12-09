@@ -79,4 +79,5 @@ def report(ff, unburned, final, sidecar, approved, burn):
     return {"exact_words_and_times":True,"cue_count":len(expected),"reference_sha256":ref_hash,
             "video_sha256":_sha(final),"subtitle_sha256":_sha(sidecar),
             "visible_samples":checks,"sample_canvas_px":[w,h],"luma_delta_threshold":42,
+            "visual_baseline":("same_caption_plate_without_glyphs" if "backplate" in burn else "unburned"),
             "scope":"checks authorized text/timing and sampled visual contrast; not OCR or audio alignment"}
