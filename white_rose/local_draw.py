@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d
+from . import camera_2d, focus_light
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -47,6 +47,9 @@ def render(src,dest):
             from PIL import Image
         except ImportError as exc:
             raise ValueError("camera_2d requires Pillow") from exc
+    mask = focus = None
+    if "focus_light" in data:
+        mask, focus = focus_light.prepare(data["focus_light"], w, h)
     strokes=sc[-1]
     estimated=0
     for _,_,r,_,points,_,_ in strokes:
@@ -86,7 +89,7 @@ def render(src,dest):
                     if box != (0, 0, w, h):
                         raster = Image.frombytes("RGB", (w,h), bytes(pixels))
                         pixels = raster.resize((w,h), resample=Image.Resampling.BICUBIC, box=box).tobytes()
-                f.write(pixels)
+                f.write(focus_light.apply(pixels, w, h, mask) if mask is not None else pixels)
         run_tool(ff,["-nostdin","-hide_banner","-loglevel","error","-f","rawvideo",
                      "-pixel_format","rgb24","-video_size",f"{w}x{h}","-framerate",str(fps),
                      "-i",str(stage),"-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p",
@@ -97,7 +100,8 @@ def render(src,dest):
         os.link(video,dest)
     return {"file":dest.name,"frames":frames,"fps":fps,"width":w,"height":h,"audio":False,
             **({"stroke_schedule":timing} if timing else {}),
-            **({"camera_2d":camera} if camera else {})}
+            **({"camera_2d":camera} if camera else {}),
+            **({"focus_light":focus} if focus else {})}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
