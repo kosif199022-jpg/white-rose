@@ -490,7 +490,7 @@ class SpringsegGateTests(unittest.TestCase):
 class SpringsegRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.springseg", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 227)
+        self.assertEqual(len(core.HANDLERS), 229)
 
     def test_measure_mode(self):
         payload = bundle()
@@ -518,7 +518,7 @@ class SpringsegRegistrationTests(unittest.TestCase):
         with open("examples/springseg_demo.json",
                   encoding="utf-8") as fh:
             demo = json.load(fh)
-        self.assertEqual(demo["capabilities"], 227)
+        self.assertEqual(demo["capabilities"], 229)
         body = {k: v for k, v in demo.items()
                 if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
