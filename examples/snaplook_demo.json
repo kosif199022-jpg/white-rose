@@ -1,0 +1,374 @@
+{
+  "capabilities": 205,
+  "sample_application": {
+    "final_picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+    "height": 18,
+    "looks": [
+      {
+        "after_step": 1,
+        "blank": false,
+        "change_bbox": [
+          3,
+          2,
+          21,
+          9
+        ],
+        "change_coverage": 1.0,
+        "crop": [
+          0,
+          0,
+          24,
+          12
+        ],
+        "crop_sha256": "e4a5be02414a140dd27c3653f1c6e245b77a2e0b61a48102b38902f4fab4f390",
+        "display_px": [
+          72,
+          36
+        ],
+        "distinct_colours": 13,
+        "dominant_colour": "#2A4A7F",
+        "dominant_share": 0.6215,
+        "edge_density": 0.1704,
+        "id": "sun",
+        "ink_coverage": 0.8333,
+        "mean_luminance": 89.02,
+        "picture_sha256": "5c75c87fe3945859e7b0f05c9d4ffeb5452f6b6b9c116c4e80c8e9e0006c69c0",
+        "purpose": "sun arc shape",
+        "step_name": "sun arc",
+        "zoom": 3.0
+      },
+      {
+        "after_step": 3,
+        "blank": false,
+        "change_bbox": [
+          11,
+          4,
+          13,
+          8
+        ],
+        "change_coverage": 1.0,
+        "crop": [
+          7,
+          1,
+          11,
+          11
+        ],
+        "crop_sha256": "17201be60ff45dd2f49177519d993a0994e41ded67ad5bc3e4523ca9cb511929",
+        "display_px": [
+          44,
+          44
+        ],
+        "distinct_colours": 11,
+        "dominant_colour": "#2A4A7F",
+        "dominant_share": 0.3967,
+        "edge_density": 0.2182,
+        "id": "glow",
+        "ink_coverage": 0.8182,
+        "mean_luminance": 102.31,
+        "picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+        "purpose": "glow centre",
+        "step_name": "glow stroke",
+        "zoom": 4.0
+      },
+      {
+        "after_step": 6,
+        "blank": false,
+        "change_bbox": [
+          0,
+          13,
+          23,
+          17
+        ],
+        "change_coverage": 1.0,
+        "crop": [
+          0,
+          0,
+          24,
+          18
+        ],
+        "crop_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+        "display_px": [
+          48,
+          36
+        ],
+        "distinct_colours": 18,
+        "dominant_colour": "#101018",
+        "dominant_share": 0.4444,
+        "edge_density": 0.1229,
+        "id": "final",
+        "ink_coverage": 0.5556,
+        "mean_luminance": 66.19,
+        "picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+        "purpose": "whole dawn, bad stroke gone",
+        "step_name": "undo bad stroke",
+        "zoom": 2.0
+      }
+    ],
+    "sha256": "a27ad7eda1ff7973f804f5bff45f8601e1b56f55c9cac34767d9787d8c47c815",
+    "stats": {
+      "blank_looks": 0,
+      "distinct_crops": 3,
+      "final_looked": true,
+      "looks": 3,
+      "low_zoom_looks": 0,
+      "mean_change_coverage": 1.0,
+      "min_zoom": 2.0,
+      "min_zoom_seen": 2.0,
+      "purpose_missing": 0,
+      "steps": 7,
+      "steps_looked": 3,
+      "uncovered_change_steps": []
+    },
+    "width": 24
+  },
+  "sha256": "6de9241aef1b7a1d4a6bd06b61deddbc97d3fb218e4835e8e977ed10eaf7e450",
+  "snaplook_failure": {
+    "by_code": {
+      "snaplook-all-blank": 1,
+      "snaplook-change-uncovered": 1,
+      "snaplook-final-not-looked": 1,
+      "snaplook-licence": 1,
+      "snaplook-single-look": 1,
+      "snaplook-unlooked-changes": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "crop hash from actual pixels",
+          "stage": "looked",
+          "status": "covered"
+        },
+        {
+          "note": "crop vs change bbox measured",
+          "stage": "covered",
+          "status": "covered"
+        },
+        {
+          "note": "zoom + display size measured",
+          "stage": "zoomed",
+          "status": "covered"
+        },
+        {
+          "note": "ink/dominant/edge/blank",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG overlay",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "final_looked": false,
+      "looks": 1,
+      "mean_change_coverage": 0.0,
+      "sha256": "35efdbc25134dd7fe980a1fa6606a4d43c10db019bde50076092d1a9a0eb7024",
+      "steps": 7
+    },
+    "findings": [
+      {
+        "code": "snaplook-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; the paint host stays outside",
+        "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+        "severity": "error"
+      },
+      {
+        "code": "snaplook-final-not-looked",
+        "guarantee": "looked",
+        "hint": "snapshot-and-look after the last step",
+        "message": "no look at the final picture; the agent never saw what it ships",
+        "severity": "error"
+      },
+      {
+        "code": "snaplook-change-uncovered",
+        "guarantee": "covered",
+        "hint": "crop around the changed pixels",
+        "message": "looks cover only 0.00 of the changes they follow",
+        "severity": "error"
+      },
+      {
+        "code": "snaplook-all-blank",
+        "guarantee": "measured",
+        "hint": "look where the ink is",
+        "message": "every look is blank background",
+        "severity": "error"
+      },
+      {
+        "code": "snaplook-unlooked-changes",
+        "guarantee": "covered",
+        "hint": "look at each changed region",
+        "message": "changed steps never covered by a later look: [0, 1, 3, 5, 6]",
+        "severity": "warning"
+      },
+      {
+        "code": "snaplook-single-look",
+        "guarantee": "looked",
+        "hint": "look as you paint, not only at the end",
+        "message": "one look for 7 steps",
+        "severity": "warning"
+      }
+    ],
+    "ok": false,
+    "snaplook_ready": false,
+    "snaplook_verified": true,
+    "text": "snaplook: 4 error(s), 2 warning(s), snaplook_ready=False — BLOCKED\n[snaplook-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[snaplook-final-not-looked] no look at the final picture; the agent never saw what it ships\n[snaplook-change-uncovered] looks cover only 0.00 of the changes they follow\n[snaplook-all-blank] every look is blank background\n[snaplook-unlooked-changes] changed steps never covered by a later look: [0, 1, 3, 5, 6]\n[snaplook-single-look] one look for 7 steps",
+    "waived": [],
+    "warnings": 2
+  },
+  "snaplook_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "crop hash from actual pixels",
+          "stage": "looked",
+          "status": "covered"
+        },
+        {
+          "note": "crop vs change bbox measured",
+          "stage": "covered",
+          "status": "covered"
+        },
+        {
+          "note": "zoom + display size measured",
+          "stage": "zoomed",
+          "status": "covered"
+        },
+        {
+          "note": "ink/dominant/edge/blank",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG overlay",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "final_looked": true,
+      "looks": 3,
+      "mean_change_coverage": 1.0,
+      "sha256": "a27ad7eda1ff7973f804f5bff45f8601e1b56f55c9cac34767d9787d8c47c815",
+      "steps": 7
+    },
+    "findings": [],
+    "ok": true,
+    "snaplook_ready": true,
+    "snaplook_verified": true,
+    "text": "snaplook: 0 error(s), 0 warning(s), snaplook_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "snaplook_warnings": {
+    "by_code": {
+      "snaplook-low-zoom": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "crop hash from actual pixels",
+          "stage": "looked",
+          "status": "covered"
+        },
+        {
+          "note": "crop vs change bbox measured",
+          "stage": "covered",
+          "status": "covered"
+        },
+        {
+          "note": "zoom + display size measured",
+          "stage": "zoomed",
+          "status": "covered"
+        },
+        {
+          "note": "ink/dominant/edge/blank",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG overlay",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "final_looked": true,
+      "looks": 3,
+      "mean_change_coverage": 1.0,
+      "sha256": "d58233c494a38e061781da84a9d4eca3f410e8c3f349d003b27d71f573fdc038",
+      "steps": 7
+    },
+    "findings": [
+      {
+        "code": "snaplook-low-zoom",
+        "guarantee": "zoomed",
+        "hint": "zoom in so pixels are legible",
+        "message": "1 look(s) below zoom 2.0",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "snaplook_ready": true,
+    "snaplook_verified": true,
+    "text": "snaplook: 0 error(s), 1 warning(s), snaplook_ready=True — SHIPS\n[snaplook-low-zoom] 1 look(s) below zoom 2.0",
+    "waived": [],
+    "warnings": 1
+  }
+}
