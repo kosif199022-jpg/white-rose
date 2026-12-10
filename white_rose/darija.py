@@ -40,6 +40,7 @@ import json
 from .codeswitch import _char_class
 from .word_caption import word_caption_compile
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.darija"
 
@@ -589,15 +590,8 @@ def darija_report(plan):
 
 def darija_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = darija_check(plan)
-    lines = ["darija: %d error(s), %d warning(s), "
-             "darija_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["darija_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("darija", darija_check, plan)
+
 
 
 def darija_coverage():

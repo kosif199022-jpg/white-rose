@@ -43,6 +43,7 @@ import json
 import math
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.ctc"
 
@@ -608,15 +609,8 @@ def ctc_report(plan):
 
 def ctc_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = ctc_check(plan)
-    lines = ["ctc: %d error(s), %d warning(s), "
-             "ctc_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["ctc_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("ctc", ctc_check, plan)
+
 
 
 def ctc_coverage():

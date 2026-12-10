@@ -34,6 +34,7 @@ import json
 import math
 
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.gridinspect"
 
@@ -686,17 +687,8 @@ def gridinspect_report(plan):
 
 def gridinspect_text(plan):
     """One-line summary + one line per finding."""
-    result = gridinspect_check(plan)
-    lines = ["gridinspect: %d error(s), %d warning(s), "
-             "gridinspect_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["gridinspect_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"],
-                        finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("gridinspect", gridinspect_check, plan)
+
 
 
 def gridinspect_coverage():

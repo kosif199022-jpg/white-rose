@@ -58,6 +58,7 @@ from .foldkey import arabic_fold_key
 from .word_caption import word_caption_compile
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.cohere"
 
@@ -688,15 +689,8 @@ def cohere_report(plan):
 
 def cohere_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = cohere_check(plan)
-    lines = ["cohere: %d error(s), %d warning(s), "
-             "cohere_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["cohere_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("cohere", cohere_check, plan)
+
 
 
 def cohere_coverage():

@@ -45,6 +45,7 @@
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.cueseg"
 
@@ -611,15 +612,8 @@ def cueseg_report(plan):
 
 def cueseg_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = cueseg_check(plan)
-    lines = ["cueseg: %d error(s), %d warning(s), "
-             "cueseg_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["cueseg_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("cueseg", cueseg_check, plan)
+
 
 
 def cueseg_coverage():

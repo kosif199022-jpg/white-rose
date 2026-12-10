@@ -49,6 +49,7 @@ import math
 
 from .word_caption import word_caption_parse_vtt
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.egwhisper"
 
@@ -728,15 +729,8 @@ def egwhisper_report(plan):
 
 def egwhisper_text(plan):
     """One-line summary + one line per finding."""
-    result = egwhisper_check(plan)
-    lines = ["egwhisper: %d error(s), %d warning(s), "
-             "egwhisper_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["egwhisper_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("egwhisper", egwhisper_check, plan)
+
 
 
 def egwhisper_coverage():

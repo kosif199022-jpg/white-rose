@@ -27,6 +27,7 @@
 
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.caption_qa"
 
@@ -419,15 +420,8 @@ def caption_qa_report(plan):
 
 def caption_qa_text(plan):
     """سطر ملخص + سطر لكل ملاحظة."""
-    result = caption_qa_check(plan)
-    lines = ["caption_qa: %d error(s), %d warning(s), "
-             "caption_qa_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["caption_qa_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    lines += ["[%s] %s" % (f["code"], f["message"])
-              for f in result["findings"]]
-    return "\n".join(lines)
+    return _gate_text("caption_qa", caption_qa_check, plan)
+
 
 
 def caption_qa_coverage():

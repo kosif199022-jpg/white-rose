@@ -11,6 +11,16 @@ _gate_report`` حتى ``57d5f77``): أجسام
 (حقول إضافية، عدّ بقاعدة، مرجع) تبقى منفصلة في
 وحداتها كما في القلم. لا قدرة مسجّلة هنا — بنية
 داخلية فقط.
+
+تدقيق run 78 (2026-12-10، مقابل شريحة القلم
+``audit run 78 gate-text collapse`` حتى
+``edd747d``): أجسام ``*_text`` المُقَولبة (سطر
+أخطاء/تحذيرات و``<kind>_ready`` ثم سطر لكل نتيجة)
+طُويت في :func:`gate_text` أدناه؛ كل نص عام يحتفظ
+باسمه وتوثيقه ويفوّض هنا، فصيغة الملخص توجد مرة
+واحدة بالضبط، والنصوص ذات الشكل المختلف تبقى
+منفصلة في وحداتها كما في القلم. لا قدرة جديدة —
+إعادة تنظيم داخلية بمخرجات مطابقة حرفيًا.
 """
 
 
@@ -26,3 +36,20 @@ def gate_report(check, text, plan):
     result["by_code"] = by_code
     result["text"] = text(plan)
     return result
+
+
+def gate_text(kind, check, plan):
+    """Shared body of the templated gate ``*_text``
+    summaries: one header line naming errors/warnings
+    and ``<kind>_ready``, then one line per finding."""
+    result = check(plan)
+    lines = ["%s: %d error(s), %d warning(s), "
+             "%s_ready=%s — %s"
+             % (kind, result["errors"],
+                result["warnings"], kind,
+                result[kind + "_ready"],
+                "SHIPS" if result["ok"] else "BLOCKED")]
+    for finding in result["findings"]:
+        lines.append("[%s] %s" % (finding["code"],
+                                  finding["message"]))
+    return "\n".join(lines)

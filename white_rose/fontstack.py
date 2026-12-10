@@ -45,6 +45,7 @@ import json
 from .font_qa import MARK_FEATURES, SHAPING_FEATURES
 from .font_qa import font_qa_probe, font_qa_required
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.fontstack"
 
@@ -502,15 +503,8 @@ def fontstack_report(plan):
 
 def fontstack_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = fontstack_check(plan)
-    lines = ["fontstack: %d error(s), %d warning(s), "
-             "fontstack_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["fontstack_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("fontstack", fontstack_check, plan)
+
 
 
 def fontstack_coverage():

@@ -29,6 +29,7 @@
 
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.arabic_spell"
 
@@ -439,15 +440,8 @@ def arabic_spell_report(plan):
 
 def arabic_spell_text(plan):
     """سطر ملخص + سطر لكل ملاحظة."""
-    result = arabic_spell_check(plan)
-    lines = ["arabic_spell: %d error(s), %d warning(s), "
-             "arabic_spell_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["arabic_spell_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    lines += ["[%s] %s" % (f["code"], f["message"])
-              for f in result["findings"]]
-    return "\n".join(lines)
+    return _gate_text("arabic_spell", arabic_spell_check, plan)
+
 
 
 def arabic_spell_coverage():

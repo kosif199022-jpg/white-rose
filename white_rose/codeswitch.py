@@ -52,6 +52,7 @@ from .phoneme_timing import (PHONEME_DIALECTS,
                              PHONEME_VOCAL_MIN,
                              arabic_phoneme_timing)
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.codeswitch"
 
@@ -643,15 +644,8 @@ def codeswitch_report(plan):
 
 def codeswitch_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = codeswitch_check(plan)
-    lines = ["codeswitch: %d error(s), %d warning(s), "
-             "codeswitch_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["codeswitch_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("codeswitch", codeswitch_check, plan)
+
 
 
 def codeswitch_coverage():

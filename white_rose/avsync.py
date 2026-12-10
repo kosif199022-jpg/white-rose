@@ -46,6 +46,7 @@ import hashlib
 import json
 import statistics
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.avsync"
 
@@ -547,15 +548,8 @@ def avsync_report(plan):
 
 def avsync_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = avsync_check(plan)
-    lines = ["avsync: %d error(s), %d warning(s), "
-             "avsync_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["avsync_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("avsync", avsync_check, plan)
+
 
 
 def avsync_coverage():

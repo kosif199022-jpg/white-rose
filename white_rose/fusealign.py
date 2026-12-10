@@ -41,6 +41,7 @@ import math
 
 from .word_caption import word_caption_compile
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.fusealign"
 
@@ -598,15 +599,8 @@ def fusealign_report(plan):
 
 def fusealign_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = fusealign_check(plan)
-    lines = ["fusealign: %d error(s), %d warning(s), "
-             "fusealign_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["fusealign_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("fusealign", fusealign_check, plan)
+
 
 
 def fusealign_coverage():

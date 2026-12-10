@@ -34,6 +34,7 @@ import json
 import math
 import struct
 import wave
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.audiofeat"
 
@@ -327,16 +328,8 @@ def audiofeat_report(plan):
 
 
 def audiofeat_text(plan):
-    result = audiofeat_check(plan)
-    lines = ["audiofeat: %d error(s), %d warning(s), "
-             "audiofeat_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["audiofeat_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("audiofeat", audiofeat_check, plan)
+
 
 
 def audiofeat_coverage():

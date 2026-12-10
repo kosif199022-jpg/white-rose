@@ -34,6 +34,7 @@ import hashlib
 import io
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.deadcode"
 
@@ -386,15 +387,8 @@ def deadcode_report(plan):
 
 def deadcode_text(plan):
     """One-line summary + one line per finding."""
-    result = deadcode_check(plan)
-    lines = ["deadcode: %d error(s), %d warning(s), "
-             "deadcode_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["deadcode_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("deadcode", deadcode_check, plan)
+
 
 
 def deadcode_coverage():

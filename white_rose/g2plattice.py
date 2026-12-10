@@ -49,6 +49,7 @@ import math
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.g2p"
 
@@ -570,15 +571,8 @@ def g2p_report(plan):
 
 def g2p_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = g2p_check(plan)
-    lines = ["g2p: %d error(s), %d warning(s), "
-             "g2p_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["g2p_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("g2p", g2p_check, plan)
+
 
 
 def g2p_coverage():

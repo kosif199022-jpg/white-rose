@@ -37,6 +37,7 @@ import math
 from . import grade_lut
 from .numeric import gate_is_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.auto_grade"
 
@@ -437,15 +438,8 @@ def auto_grade_report(plan):
 
 def auto_grade_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = auto_grade_check(plan)
-    lines = ["auto_grade: %d error(s), %d warning(s), "
-             "auto_grade_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["auto_grade_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("auto_grade", auto_grade_check, plan)
+
 
 
 def auto_grade_coverage():

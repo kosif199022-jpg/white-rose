@@ -45,6 +45,7 @@ import io
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.brushstudio"
 
@@ -909,15 +910,8 @@ def brushstudio_report(plan):
 
 def brushstudio_text(plan):
     """One-line summary + one line per finding."""
-    result = brushstudio_check(plan)
-    lines = ["brushstudio: %d error(s), %d warning(s), "
-             "brushstudio_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["brushstudio_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("brushstudio", brushstudio_check, plan)
+
 
 
 def brushstudio_coverage():

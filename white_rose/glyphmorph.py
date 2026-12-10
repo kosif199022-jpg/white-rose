@@ -44,6 +44,7 @@ import json
 import math
 import os
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.glyphmorph"
 
@@ -735,15 +736,8 @@ def glyphmorph_report(plan):
 
 def glyphmorph_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = glyphmorph_check(plan)
-    lines = ["glyphmorph: %d error(s), %d warning(s), "
-             "glyphmorph_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["glyphmorph_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("glyphmorph", glyphmorph_check, plan)
+
 
 
 def glyphmorph_coverage():

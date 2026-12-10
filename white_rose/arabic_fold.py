@@ -41,6 +41,7 @@
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "text.arabic_fold"
 
@@ -480,16 +481,8 @@ def arabic_fold_report(plan):
 
 def arabic_fold_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = arabic_fold_check(plan)
-    lines = ["arabic_fold: %d error(s), %d warning(s), "
-             "arabic_fold_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["arabic_fold_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("arabic_fold", arabic_fold_check, plan)
+
 
 
 def arabic_fold_coverage():

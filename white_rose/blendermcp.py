@@ -33,6 +33,7 @@ import hashlib
 import json
 import shutil
 import socket
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.blendermcp"
 
@@ -240,16 +241,8 @@ def blendermcp_report(plan):
 
 
 def blendermcp_text(plan):
-    result = blendermcp_check(plan)
-    lines = ["blendermcp: %d error(s), %d warning(s), "
-             "blendermcp_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["blendermcp_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("blendermcp", blendermcp_check, plan)
+
 
 
 def blendermcp_coverage():

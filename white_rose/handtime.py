@@ -54,6 +54,7 @@ import json
 
 from .wordcaps import caption_doc_build
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.handtime"
 
@@ -630,15 +631,8 @@ def handtime_report(plan):
 
 def handtime_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = handtime_check(plan)
-    lines = ["handtime: %d error(s), %d warning(s), "
-             "handtime_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["handtime_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("handtime", handtime_check, plan)
+
 
 
 def handtime_coverage():

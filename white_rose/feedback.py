@@ -39,6 +39,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.feedback"
 
@@ -665,15 +666,8 @@ def feedback_report(plan):
 
 def feedback_text(plan):
     """One-line summary + one line per finding."""
-    result = feedback_check(plan)
-    lines = ["feedback: %d error(s), %d warning(s), "
-             "feedback_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["feedback_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("feedback", feedback_check, plan)
+
 
 
 def feedback_coverage():
