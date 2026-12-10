@@ -1,0 +1,290 @@
+{
+ "capabilities": 171,
+ "doodla_failure": {
+  "by_code": {
+   "doodla-film-undeclared": 1,
+   "doodla-output-failed": 1,
+   "doodla-rendered-mismatch": 1,
+   "doodla-source-undeclared": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "deterministic",
+    "scale",
+    "facts",
+    "ink",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, props, seed, time",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "seeded jitter, byte-identical PNG",
+     "stage": "deterministic",
+     "status": "covered"
+    },
+    {
+     "note": "preview/final ink ratio ~4",
+     "stage": "scale",
+     "status": "covered"
+    },
+    {
+     "note": "ink/bbox/length re-derived",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "empty/flood/jitter checked",
+     "stage": "ink",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "doodla_ready": false,
+  "doodla_verified": false,
+  "errors": 4,
+  "facts": {
+   "ink_pixels": 5128,
+   "ink_ratio": 4.3746,
+   "ink_share": 0.034776,
+   "length_doc": 1379.242,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "stroke_count": 6,
+   "strokes_drawn": 6
+  },
+  "findings": [
+   {
+    "code": "doodla-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film not declared",
+    "severity": "error"
+   },
+   {
+    "code": "doodla-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (props origin + date)",
+    "message": "sketch source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "doodla-rendered-mismatch",
+    "guarantee": "deterministic",
+    "hint": "ship sketch_proof(...) verbatim",
+    "message": "shipped pixels are not the re-derived props+seed+time render",
+    "severity": "error"
+   },
+   {
+    "code": "doodla-output-failed",
+    "guarantee": "output",
+    "hint": "fix the job before shipping",
+    "message": "the sketch render job failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "doodla: 4 error(s), 0 warning(s), doodla_ready=False — BLOCKED\n[doodla-film-undeclared] film not declared\n[doodla-source-undeclared] sketch source not declared\n[doodla-rendered-mismatch] shipped pixels are not the re-derived props+seed+time render\n[doodla-output-failed] the sketch render job failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "doodla_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "deterministic",
+    "scale",
+    "facts",
+    "ink",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, props, seed, time",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "seeded jitter, byte-identical PNG",
+     "stage": "deterministic",
+     "status": "covered"
+    },
+    {
+     "note": "preview/final ink ratio ~4",
+     "stage": "scale",
+     "status": "covered"
+    },
+    {
+     "note": "ink/bbox/length re-derived",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "empty/flood/jitter checked",
+     "stage": "ink",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "doodla_ready": true,
+  "doodla_verified": true,
+  "errors": 0,
+  "facts": {
+   "ink_pixels": 5128,
+   "ink_ratio": 4.3746,
+   "ink_share": 0.034776,
+   "length_doc": 1379.242,
+   "sha256": "0cff7758fbba3ded8f75e7ce2e519ce08bedc5a1565740c2422f489f4c3858e4",
+   "stroke_count": 6,
+   "strokes_drawn": 6
+  },
+  "findings": [],
+  "ok": true,
+  "text": "doodla: 0 error(s), 0 warning(s), doodla_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "doodla_warnings": {
+  "by_code": {
+   "doodla-jitter-high": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "deterministic",
+    "scale",
+    "facts",
+    "ink",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, props, seed, time",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "seeded jitter, byte-identical PNG",
+     "stage": "deterministic",
+     "status": "covered"
+    },
+    {
+     "note": "preview/final ink ratio ~4",
+     "stage": "scale",
+     "status": "covered"
+    },
+    {
+     "note": "ink/bbox/length re-derived",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "empty/flood/jitter checked",
+     "stage": "ink",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "doodla_ready": false,
+  "doodla_verified": false,
+  "errors": 0,
+  "facts": {
+   "ink_pixels": 6607,
+   "ink_ratio": 4.313,
+   "ink_share": 0.044807,
+   "length_doc": 1379.242,
+   "sha256": "c3034aff92766e8fefa2661511468f59a9a62441fb563600cb1b45201dd818a4",
+   "stroke_count": 6,
+   "strokes_drawn": 6
+  },
+  "findings": [
+   {
+    "code": "doodla-jitter-high",
+    "guarantee": "ink",
+    "hint": "keep jitter <= 8",
+    "message": "jitter 12.0 doc units may swallow the drawing",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "doodla: 0 error(s), 1 warning(s), doodla_ready=False — SHIPS\n[doodla-jitter-high] jitter 12.0 doc units may swallow the drawing",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "final": {
+   "height_px": 576,
+   "ink_bbox": [
+    0,
+    93,
+    1023,
+    528
+   ],
+   "ink_pixels": 22433,
+   "ink_share": 0.038033,
+   "length_doc": 1379.242,
+   "png_bytes": 6456,
+   "png_sha256": "50655c1de8cf6ba1d8c0b5dfcbd64d1fd18607fc929fd49998cce04ec3d015b7",
+   "points_drawn": 56,
+   "scale": 2.0,
+   "seed": 7,
+   "strokes_drawn": 6,
+   "strokes_total": 6,
+   "time_s": 3.0,
+   "width_px": 1024
+  },
+  "ink_ratio": 4.3746,
+  "preview": {
+   "height_px": 288,
+   "ink_bbox": [
+    0,
+    46,
+    511,
+    264
+   ],
+   "ink_pixels": 5128,
+   "ink_share": 0.034776,
+   "length_doc": 1379.242,
+   "png_bytes": 2670,
+   "png_sha256": "bc1065e1187f02e4eb2ed91caab8c60a908525b2972202c64f743a22d27b77f2",
+   "points_drawn": 56,
+   "scale": 1.0,
+   "seed": 7,
+   "strokes_drawn": 6,
+   "strokes_total": 6,
+   "time_s": 3.0,
+   "width_px": 512
+  },
+  "sha256": "0cff7758fbba3ded8f75e7ce2e519ce08bedc5a1565740c2422f489f4c3858e4",
+  "status": "completed"
+ },
+ "sha256": "542d786871e28476d47f09e26b2c880d33ed4290cd32c2e7fe12e05709bd64ef"
+}

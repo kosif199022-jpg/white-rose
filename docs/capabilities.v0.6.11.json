@@ -196,6 +196,13 @@
   "external_calls": false
  },
  {
+  "id": "film.doodla",
+  "purpose": "بوابة السكتش الحتمي: خصائص رسم معلنة وبذرة وزمن يرندرون نفس البكسلات على أي جهاز بوحدات مستند، المعاينة والنهائي نفس الكود بمقياسين وحبر ينمو ~4x، وحقائق مرسومة (حبر/صندوق/طول) معاد اشتقاقها بهاش مثبّت — بخلاف أنماط الرسم الوصفية، هذه ترندر وتحكم على البكسلات قبل الشحن",
+  "inputs": "film{name}, source, props{width,height,background?,strokes[{points,width?,colour?,jitter?,passes?,reveal?}]}, seed, time_s, rendered? | props + seed + time_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
