@@ -39,6 +39,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -631,21 +632,8 @@ def feedback_plan(bundle):
 def feedback_check(plan):
     """Validate a :func:`feedback_plan` dict; findings
     are re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "feedback":
-        raise ValueError("not a feedback_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors, warnings = _counts(findings)
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "feedback_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "feedback_verified": verified,
-            "facts": facts,
-            "coverage": feedback_coverage()}
+    return _gate_check("feedback", "a", _evaluate,
+                       feedback_coverage, plan)
 
 
 def feedback_report(plan):

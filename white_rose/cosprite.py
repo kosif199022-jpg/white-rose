@@ -40,6 +40,7 @@ import io
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -767,24 +768,8 @@ def cosprite_plan(d):
 def cosprite_check(plan):
     """Validate a :func:`cosprite_plan` dict; findings are
     re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "cosprite":
-        raise ValueError("not a cosprite_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "cosprite_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "cosprite_verified": verified,
-            "facts": facts,
-            "coverage": cosprite_coverage()}
+    return _gate_check("cosprite", "a", _evaluate,
+                       cosprite_coverage, plan)
 
 
 def cosprite_report(plan):

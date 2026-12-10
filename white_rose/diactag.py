@@ -47,6 +47,7 @@ import hashlib
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -491,23 +492,8 @@ def diactag_plan(bundle):
 def diactag_check(plan):
     """تحقق من قاموس :func:`diactag_plan`؛ النتائج يعاد
     اشتقاقها ولا تُؤخذ من الخطة أبدًا."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "diactag":
-        raise ValueError("not a diactag_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "diactag_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "diactag_verified": verified,
-            "facts": facts,
-            "coverage": diactag_coverage()}
+    return _gate_check("diactag", "a", _evaluate,
+                       diactag_coverage, plan)
 
 
 def diactag_report(plan):

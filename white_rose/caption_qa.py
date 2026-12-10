@@ -27,6 +27,7 @@
 
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.caption_qa"
@@ -398,19 +399,8 @@ def caption_qa_plan(bundle):
 
 def caption_qa_check(plan):
     """تحقق من dict خطة؛ الملاحظات تُشتق من جديد ولا تُوثق."""
-    if not isinstance(plan, dict) or plan.get("kind") != "caption_qa":
-        raise ValueError("not a caption_qa_plan dict")
-    findings, waived, complete, verified, facts = _evaluate(plan)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "caption_qa_ready": errors == 0 and complete and verified,
-            "complete": complete,
-            "caption_qa_verified": verified,
-            "facts": facts,
-            "coverage": caption_qa_coverage()}
+    return _gate_check("caption_qa", "a", _evaluate,
+                       caption_qa_coverage, plan)
 
 
 def caption_qa_report(plan):

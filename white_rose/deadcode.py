@@ -34,6 +34,7 @@ import hashlib
 import io
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -346,24 +347,8 @@ def deadcode_plan(d):
 def deadcode_check(plan):
     """Validate a :func:`deadcode_plan` dict; findings are
     re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "deadcode":
-        raise ValueError("not a deadcode_plan dict")
-    findings, waived, complete, verified, facts = \
-        _deadcode_evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "deadcode_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "deadcode_verified": verified,
-            "facts": facts,
-            "coverage": deadcode_coverage()}
+    return _gate_check("deadcode", "a", _deadcode_evaluate,
+                       deadcode_coverage, plan)
 
 
 def deadcode_report(plan):

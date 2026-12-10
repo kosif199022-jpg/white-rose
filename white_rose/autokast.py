@@ -45,6 +45,7 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_text as _gate_text
 
@@ -710,24 +711,8 @@ def autokast_plan(d):
 def autokast_check(plan):
     """Validate an :func:`autokast_plan` dict; findings
     are re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "autokast":
-        raise ValueError("not an autokast_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "autokast_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "autokast_verified": verified,
-            "facts": facts,
-            "coverage": autokast_coverage()}
+    return _gate_check("autokast", "an", _evaluate,
+                       autokast_coverage, plan)
 
 
 def autokast_report(plan):

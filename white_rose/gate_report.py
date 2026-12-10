@@ -22,6 +22,17 @@ _gate_report`` حتى ``57d5f77``): أجسام
 منفصلة في وحداتها كما في القلم. لا قدرة جديدة —
 إعادة تنظيم داخلية بمخرجات مطابقة حرفيًا.
 
+تدقيق gate-check (2026-12-10، مقابل شريحة القلم
+``gate check audit collapse`` حتى ``88aa4a1``):
+أجسام ``*_check`` المُقَولبة (رفض غير خطة النوع
+ثم إعادة اشتقاق النتائج وعدّ أخطاء/تحذيرات وختم
+``<kind>_ready``/complete/``<kind>_verified``/
+facts/coverage) طُويت في :func:`gate_check`
+أدناه؛ كل فحص عام يحتفظ باسمه وتوثيقه ويفوّض
+هنا، فأسلاك التحقق توجد مرة واحدة بالضبط،
+والفحوص ذات الشكل المختلف تبقى منفصلة في
+وحداتها كما في القلم.
+
 تدقيق gate-plan (2026-12-10، مقابل شريحة القلم
 ``gate-plan audit collapse`` حتى ``845b76e``):
 أجسام ``*_plan`` المُقَولبة (تطبيع ثم تقييم ثم
@@ -95,3 +106,38 @@ def gate_plan(kind, normalise, evaluate, d,
         prefix + "_verified": verified,
         "facts": facts})
     return normalised
+
+
+def gate_check(kind, article, evaluate, coverage, plan,
+               ready_prefix=None, plan_name=None):
+    """Shared body of the templated gate ``*_check``
+    validators: refuse a dict that is not a
+    ``<kind>_plan`` (the article is passed in so each
+    gate's exact ``not a/an <kind>_plan dict`` message
+    survives), re-derive findings via the gate's
+    evaluate, count error/warning findings, and stamp
+    ok/waived/``<kind>_ready``/complete/
+    ``<kind>_verified``/facts/coverage.
+    ``ready_prefix``/``plan_name`` default to ``kind``
+    (the vad gate's kind is ``vad_gate`` but its ready
+    key is ``vad_ready`` and its plan is ``vad_plan``)."""
+    if not isinstance(plan, dict) \
+            or plan.get("kind") != kind:
+        raise ValueError("not %s %s_plan dict"
+                         % (article, plan_name or kind))
+    findings, waived, complete, verified, facts = \
+        evaluate(plan)
+    errors = sum(1 for f in findings
+                 if f["severity"] == "error")
+    warnings = sum(1 for f in findings
+                   if f["severity"] == "warning")
+    prefix = ready_prefix or kind
+    return {"ok": errors == 0, "errors": errors,
+            "warnings": warnings, "findings": findings,
+            "waived": waived,
+            prefix + "_ready": errors == 0 and complete
+            and verified,
+            "complete": complete,
+            prefix + "_verified": verified,
+            "facts": facts,
+            "coverage": coverage()}

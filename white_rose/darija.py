@@ -40,6 +40,7 @@ import json
 from .codeswitch import _char_class
 from .word_caption import word_caption_compile
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -549,24 +550,8 @@ def darija_plan(d):
 def darija_check(plan):
     """تحقق من قاموس :func:`darija_plan`؛ النتائج معاد
     اشتقاقها ولا تُؤخذ من الخطة."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "darija":
-        raise ValueError("not a darija_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "darija_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "darija_verified": verified,
-            "facts": facts,
-            "coverage": darija_coverage()}
+    return _gate_check("darija", "a", _evaluate,
+                       darija_coverage, plan)
 
 
 def darija_report(plan):
