@@ -210,6 +210,13 @@
   "external_calls": false
  },
  {
+  "id": "film.glyphmorph",
+  "purpose": "بوابة تحويل كلمة عربية مشكولة كاملة إلى أخرى: تُرسم الكلمتان بـ RAQM على Amiri-Bold (أبدًا حرفًا حرفًا)، تُتتبع خطوط الحبر الخارجية والثقوب وتُعاد عيّنتها بطول القوس وتُزوَّج بأقرب مركز (وبلا زوج ينمو من نقطة/ينكمش إليها)، وتُقاس أمانة الطرفين IoU ومنحنى الحبر وسفر النقاط بهاش مثبّت — بخلاف تحويل مضلع واحد، هذه تحوّل كلمة كاملة متعددة الخطوط وتثبت أن طرفيها يُقرآن",
+  "inputs": "film{name}, source, words[from,to], points?, size?, ks?, rendered? | words, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
