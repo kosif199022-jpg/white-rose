@@ -1,0 +1,335 @@
+{
+  "capabilities": [
+    "film.caption_qa"
+  ],
+  "caption_qa_failure": {
+    "by_code": {
+      "caption-qa-cue-overlap": 1,
+      "caption-qa-cue-too-long": 1,
+      "caption-qa-cue-too-short": 1,
+      "caption-qa-film-undeclared": 1,
+      "caption-qa-line-too-long": 1,
+      "caption-qa-not-verbatim": 1,
+      "caption-qa-parse-errors": 1,
+      "caption-qa-reading-too-fast": 1,
+      "caption-qa-source-undeclared": 1,
+      "caption-qa-too-many-lines": 1
+    },
+    "caption_qa_ready": false,
+    "caption_qa_verified": false,
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمصدر مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "الترتيب والتداخل ونهاية الفيلم محكوم عليها",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "حرف/ثانية والمدد مقاسة",
+          "stage": "reading",
+          "status": "covered"
+        },
+        {
+          "note": "الأسطر وطولها محدودة",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "مطابقة حرفية للنص المنطوق",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "أخطاء القراءة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "caption_qa_parse يقرأ srt/vtt",
+          "stage": "parse",
+          "status": "covered"
+        },
+        {
+          "note": "حرق الترجمة شغل العارض",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 10,
+    "facts": {
+      "cue_count": 2,
+      "film_duration_s": null,
+      "first_start": 0.0,
+      "format": "srt",
+      "last_end": 12.0,
+      "max_cps": 125.0,
+      "mean_cps": 63.31,
+      "parse_errors": 1
+    },
+    "findings": [
+      {
+        "code": "caption-qa-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name and film.duration_s",
+        "message": "film name/duration not declared",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-source-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.format (srt/vtt) and source.path",
+        "message": "caption source format/path not declared",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-cue-too-short",
+        "guarantee": "reading",
+        "hint": "hold each cue at least 0.6s",
+        "message": "cue 1 shows only 0.40s",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-reading-too-fast",
+        "guarantee": "reading",
+        "hint": "give the words more time or fewer chars",
+        "message": "cue 1 reads at 125.0 chars/s (max 20)",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-line-too-long",
+        "guarantee": "layout",
+        "hint": "break the line",
+        "message": "cue 1 line is 50 chars (max 42)",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-cue-overlap",
+        "guarantee": "timing",
+        "hint": "cues must not overlap",
+        "message": "cue 2 starts 0.100s before previous cue ends",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-cue-too-long",
+        "guarantee": "reading",
+        "hint": "split cues longer than 10s",
+        "message": "cue 2 holds 11.70s",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-too-many-lines",
+        "guarantee": "layout",
+        "hint": "at most two lines per cue",
+        "message": "cue 2 has 3 lines",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-not-verbatim",
+        "guarantee": "verbatim",
+        "hint": "captions must carry the words verbatim",
+        "message": "cue text differs from transcript (75 vs 14 chars)",
+        "severity": "error"
+      },
+      {
+        "code": "caption-qa-parse-errors",
+        "guarantee": "output",
+        "hint": "fix the caption file syntax",
+        "message": "1 parse error(s): block without timing: 'garbage block'",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "caption_qa: 10 error(s), 0 warning(s), caption_qa_ready=False — BLOCKED\n[caption-qa-film-undeclared] film name/duration not declared\n[caption-qa-source-undeclared] caption source format/path not declared\n[caption-qa-cue-too-short] cue 1 shows only 0.40s\n[caption-qa-reading-too-fast] cue 1 reads at 125.0 chars/s (max 20)\n[caption-qa-line-too-long] cue 1 line is 50 chars (max 42)\n[caption-qa-cue-overlap] cue 2 starts 0.100s before previous cue ends\n[caption-qa-cue-too-long] cue 2 holds 11.70s\n[caption-qa-too-many-lines] cue 2 has 3 lines\n[caption-qa-not-verbatim] cue text differs from transcript (75 vs 14 chars)\n[caption-qa-parse-errors] 1 parse error(s): block without timing: 'garbage block'",
+    "waived": [],
+    "warnings": 0
+  },
+  "caption_qa_success": {
+    "by_code": {},
+    "capability": "film.caption_qa",
+    "caption_qa_ready": true,
+    "caption_qa_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمصدر مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "الترتيب والتداخل ونهاية الفيلم محكوم عليها",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "حرف/ثانية والمدد مقاسة",
+          "stage": "reading",
+          "status": "covered"
+        },
+        {
+          "note": "الأسطر وطولها محدودة",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "مطابقة حرفية للنص المنطوق",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "أخطاء القراءة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "caption_qa_parse يقرأ srt/vtt",
+          "stage": "parse",
+          "status": "covered"
+        },
+        {
+          "note": "حرق الترجمة شغل العارض",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "film_duration_s": 9.0,
+      "first_start": 0.5,
+      "format": "srt",
+      "last_end": 6.0,
+      "max_cps": 8.4,
+      "mean_cps": 7.4,
+      "parse_errors": 0
+    },
+    "findings": [],
+    "mode": "parse",
+    "ok": true,
+    "text": "caption_qa: 0 error(s), 0 warning(s), caption_qa_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "caption_qa_warnings": {
+    "by_code": {
+      "caption-qa-gap-flash": 1,
+      "caption-qa-reading-fast": 1
+    },
+    "caption_qa_ready": false,
+    "caption_qa_verified": false,
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمصدر مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "الترتيب والتداخل ونهاية الفيلم محكوم عليها",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "حرف/ثانية والمدد مقاسة",
+          "stage": "reading",
+          "status": "covered"
+        },
+        {
+          "note": "الأسطر وطولها محدودة",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "مطابقة حرفية للنص المنطوق",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "أخطاء القراءة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "caption_qa_parse يقرأ srt/vtt",
+          "stage": "parse",
+          "status": "covered"
+        },
+        {
+          "note": "حرق الترجمة شغل العارض",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "film_duration_s": 9.0,
+      "first_start": 0.0,
+      "format": "srt",
+      "last_end": 5.0,
+      "max_cps": 19.2,
+      "mean_cps": 10.0,
+      "parse_errors": 0
+    },
+    "findings": [
+      {
+        "code": "caption-qa-reading-fast",
+        "guarantee": "reading",
+        "hint": "dua/lyric captions read best under 17 cps",
+        "message": "cue 1 reads at 19.2 chars/s",
+        "severity": "warning"
+      },
+      {
+        "code": "caption-qa-gap-flash",
+        "guarantee": "timing",
+        "hint": "leave a visible gap between cues",
+        "message": "cue 2 follows previous cue after only 0.040s",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "caption_qa: 0 error(s), 2 warning(s), caption_qa_ready=False — SHIPS\n[caption-qa-reading-fast] cue 1 reads at 19.2 chars/s\n[caption-qa-gap-flash] cue 2 follows previous cue after only 0.040s",
+    "waived": [],
+    "warnings": 2
+  }
+}
