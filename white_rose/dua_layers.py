@@ -25,6 +25,37 @@ def _png(path):
     return str(path)
 
 
+def _motion(values,start,end,fps):
+    if not isinstance(values,list) or not 1 <= len(values) <= 24:
+        raise GateError("motion requires 1 to 24 measured keyframes")
+    result=[]
+    previous=start-1
+    for row in values:
+        if not isinstance(row,dict) or set(row)!={"frame","x","y"}:
+            raise GateError("each keyframe requires frame, x and y")
+        n,x,y=(row[k] for k in ("frame","x","y"))
+        if any(type(v) is not int for v in (n,x,y)) or not previous < n < end:
+            raise GateError("keyframe frame numbers must increase inside the layer")
+        if not -1080 <= x <= 1080 or not -1920 <= y <= 1920:
+            raise GateError("motion offset exceeds the canvas")
+        result.append((n,x,y))
+        previous=n
+    if result[0][0]!=start:
+        raise GateError("first keyframe must be at the entrance frame")
+    clock=f"floor(t*{int(fps)}+0.5)"
+    def axis(i):
+        expr=str(result[-1][i])
+        for a,b in reversed(list(zip(result,result[1:]))):
+            n0,n1=a[0],b[0]
+            x0,x1=a[i],b[i]
+            segment=f"floor({x0}+({x1-x0})*({clock}-{n0})/{n1-n0}+0.5)"
+            expr=f"if(lt({clock},{n1}),{segment},{expr})"
+        return expr
+    return f"x='{axis(1)}':y='{axis(2)}':eval=frame:format=yuv444:", [
+        {"frame":n,"x":x,"y":y} for n,x,y in result
+    ]
+
+
 def render(background, layers, output):
     """Apply ordered 0-based, half-open frame windows; later layers appear above earlier ones."""
     if not isinstance(layers,list) or not 1 <= len(layers) <= 12:
@@ -50,19 +81,24 @@ def render(background, layers, output):
     inputs, graph, report, files = [], [], [], []
     current = "0:v:0"
     for i,item in enumerate(layers,1):
-        if not isinstance(item,dict) or set(item) != {"path","start_frame","end_frame"}:
+        if not isinstance(item,dict) or set(item)-{"motion"} != {"path","start_frame","end_frame"}:
             raise GateError("every layer needs path, start_frame, end_frame")
         start,end = item["start_frame"],item["end_frame"]
         if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(frames):
             raise GateError("layer frame window lies outside the background")
+        motion, keyframes = _motion(item["motion"],start,end,fps) if "motion" in item else ("",None)
         src = _png(item["path"])
         digest = _fingerprint(src)
         files.append((src,digest))
         inputs.extend(["-threads","1","-f","image2","-pattern_type","none","-i",src])
-        graph.append(f"[{current}][{i}:v:0]overlay=eof_action=repeat:alpha=straight:"
-                     f"enable='between(n,{start},{end-1})'[layer{i}]")
+        graph.append(f"[{current}][{i}:v:0]overlay=eof_action=repeat:alpha=straight:{motion}"
+                     f"enable='between(n,{start},{end-1})',"
+                     f"format=yuv420p[layer{i}]")
         current = f"layer{i}"
-        report.append({"sha256":digest,"start_frame":start,"end_frame_exclusive":end})
+        record = {"sha256":digest,"start_frame":start,"end_frame_exclusive":end}
+        if keyframes is not None:
+            record["motion"] = keyframes
+        report.append(record)
     with tempfile.TemporaryDirectory(dir=dst.parent,prefix=".dua-layer-") as temp:
         tmp = Path(temp)/"output.mp4"
         _tool("ffmpeg", ["-v","error","-nostdin","-xerror","-protocol_whitelist","file",
