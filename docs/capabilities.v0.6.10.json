@@ -1048,5 +1048,19 @@
     "inputs": "film{name}, source{look,still}, measured? | recipe{} + pixels[] + size?, accepted?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "film.auto_grade",
+    "purpose": "قياس صبغة وتعريض لقطة ثابتة وحل وصفة توازن أبيض وتعريض ثم إعادة القياس",
+    "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "film.word_caption",
+    "purpose": "بوابة توليد وفحص ترجمة الكلمات الموقّتة وإظهار الكلمات في مسار WebVTT",
+    "inputs": "film{}, source{}, words[] | measured{}, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
