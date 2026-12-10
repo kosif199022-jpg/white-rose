@@ -1559,5 +1559,19 @@
   "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, hold_s?, ease_s?, captions?, hide_cursor_typing?, rendered? | title+events+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.elemzoom",
+  "purpose": "بوابة التكبير الواعي بالعنصر: كل نقرة تُحلّ إلى أصغر عنصر مكتشف حاوٍ ومقياس التكبير يُفتّ على العنصر زائد حشوة محصورًا بين حدين، والمناطق تُخفَّف وتُبقي والمتداخلة تندمج ومركز الكاميرا يخفّ نحو مركز العنصر والقصّ محصور داخل المصدر، واحتواء العنصر يُقاس لكل إطار إبقاء، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, elements, clicks, duration_s, fps?, width?, height?, pad_frac?, min_zoom?, max_zoom?, hold_s?, ease_s?, min_confidence?, captions?, rendered? | title+elements+clicks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.settlezoom",
+  "purpose": "بوابة التكبير عند استقرار المؤشر: من سجل أحداث مؤشر تُكتشف الاستقرارات (بقاء داخل نصف قطر مدة كافية) ودفعات الكتابة وعناقيد النقرات وتتحول إلى مفتاحية تكبير بمقياس من الانتشار تندمج القريبة منها زمنًا ومكانًا، والكاميرا تستوفي بتخفيف smoothstep وتخرج إلى 1.0 في الفجوات الطويلة والقصّ محصور داخل المصدر، واحتواء المؤشر المستقر يُقاس لكل إطار استقرار، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, settle_s?, settle_radius?, hold_s?, ease_s?, min_zoom?, max_zoom?, merge_gap_s?, merge_dist?, typing_gap_s?, click_gap_s?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
