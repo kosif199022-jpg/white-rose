@@ -1503,5 +1503,19 @@
   "inputs": "board{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.demoreel",
+  "purpose": "بوابة ريل السيناريو المسجّل: مقاطع مقصوصة من المصدر ومسرَّعة تُبلّط خط مخرجات واحدًا بدقة الإطار، وعلامات الخط الزمني تهبط عند أزمنة المخرجات والمكرر منها يُسمّى، وإطارات التكبير المفتاحية تُستوفى بتنعيم وقصّها يُحصر داخل الإطار، والتنبيهات تثبّت نصًا داخل الإطار، وتغطية التعليقات وسرعة قراءتها وتداخلات المصدر وفجواته تُقاس، وورقة PNG وخط SVG وفصول ffmetadata وبيان مونتاج ffmpeg قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, width?, height?, fps?, rendered? | title+segments, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.autokast",
+  "purpose": "بوابة كاميرا وبقعة ضوء التسجيل الشاشي: أحداث مؤشر حركة/نقر/مفتاح/تمرير تُرتَّب زمنيًا ويُقاس سفر المؤشر وسرعته، وكاميرا ملساء تتبع المؤشر وتكبّر عند النشاط وتخبو عند الخمول وقصّها يُحصر داخل الإطار كل إطار، وبقعة ضوء تتبع المؤشر وتموّجات النقر وتراكبات المفاتيح مؤقَّتة والنقر بلا عنوان يُسمّى، وتغطية تعليقات الأحداث تُقاس، وورقة PNG ومسار كاميرا SVG وفصول ffmetadata وبيان قصّ ffmpeg قبل الشحن",
+  "inputs": "board{name}, licence, title, events, width?, height?, fps?, duration_s?, zoom?, spotlight_radius?, smoothing?, rendered? | title+events, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
