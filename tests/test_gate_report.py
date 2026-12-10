@@ -57,11 +57,38 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 55)
+        self.assertEqual(delegates, 56)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count('by_code[finding["code"]]'), 1)
+
+    def test_gate_text_synthetic(self):
+        def check(plan):
+            return {"ok": False, "errors": 1,
+                    "warnings": 1, "demo_ready": False,
+                    "findings": [
+                        {"code": "a", "message": "m1"},
+                        {"code": "b", "message": "m2"}]}
+        self.assertEqual(
+            gate_report.gate_text("demo", check, {}),
+            "demo: 1 error(s), 1 warning(s), "
+            "demo_ready=False — BLOCKED\n"
+            "[a] m1\n[b] m2")
+
+    def test_gate_text_single_implementation(self):
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count("return _gate_text(")
+        self.assertEqual(delegates, 62)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count('error(s), %d warning(s)'), 1)
+        self.assertEqual(
+            shared.count('result[kind + "_ready"]'), 1)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
