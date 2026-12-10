@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    {
+      "id": "film.font_qa",
+      "inputs": "texts[], font{family,path} | font_path, film?, measured?, accepted?",
+      "purpose_ar": "بوابة جودة الخط العربي: قِس ملف الخط الحقيقي (cmap وميزات GSUB/GPOS) واحكم على تغطية نصوص الفيلم والتشكيل init/medi/fina وmark/mkmk والمقاييس وتطابق العائلة قبل الشحن"
+    }
+  ],
+  "demo": "examples/font_qa_demo.json",
+  "demo_sha256": "b3c95ea2d220e421ac60c6448f977002d1cc599f89a9a297b66ebc8661697d61",
+  "description": "قدرة جديدة من القلم الحي بعد 0395864 حتى b228ccc (1,667 كوميت)، إعادة تنفيذ مستقلة stdlib فقط من دراسة font_qa_* في film_check.py: font_qa_probe يقرأ ملف الخط الحقيقي (sfnt/ttc، cmap 4/12، head/maxp/hhea، name، وسوم GSUB/GPOS) ويقيس تغطية النصوص الدقيقة؛ بوابة ست ضمانات (إعلان، تغطية كل نقطة ترميز، تشكيل init/medi/fina ورفض أشكال العرض في المصدر، mark/mkmk عند التشكيل، مقاييس سليمة upem 1000/2048، تطابق عائلة واكتمال) بأكواد font-qa-* وإعفاءات accepted بكود دقيق+سبب، والتحذير يسحب verified حتى بعد الإعفاء. handler يقيس من font_path حقيقي (mode probe) أو يحكم على measured مُعلن. demo بقياس Amiri-Bold الحقيقي: تغطية 20/20، 6551 رسمًا، cmap 1548، جاهز؛ وفشل اصطناعي 7 أخطاء وتحذيران.",
+  "import_line": "from . import font_qa",
+  "module": "font_qa",
+  "plan_triggers": "خط عربي جودة خط بوابة خط تشكيل glyphs cmap font qa arabic font shaping",
+  "test_file": "tests/test_font_qa.py",
+  "tests": 23
+}
