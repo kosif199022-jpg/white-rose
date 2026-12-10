@@ -189,6 +189,13 @@
   "external_calls": false
  },
  {
+  "id": "film.foldkey",
+  "purpose": "بوابة إزالة التكرار بالمفتاح المطوي: اشتق لكل عنصر مدونة مفتاحًا مطويًا (تشكيل/تاء/مقصورة/همزات/تطويل/أرقام/ترقيم) وجمّع المتطابق تحت أول ظهور، واعرض الأزواج القريبة بجاكارد الكلمات دون دمج آلي، ونص العرض حرفيًا بهاش مثبّت — بخلاف text.arabic_fold التي تطوي وتبحث داخل نص واحد، هذه تزيل تكرار المدونة كلها قبل الشحن",
+  "inputs": "film{name}, source, items[{id, text}], near_threshold?, measured? | items[] + near_threshold?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
