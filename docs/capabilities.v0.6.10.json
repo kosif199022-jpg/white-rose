@@ -224,6 +224,62 @@
   "external_calls": false
  },
  {
+  "id": "film.keylib",
+  "purpose": "بوابة مكتبة الرسوم المفتاحية المسمّاة: مفاتيح تُرسم مرة بأجزاء مسمّاة بأعضاء الجسم وتُسجَّل على طوبولوجيا قالب المفتاح الأول، إعادة معاينة بطول القوس وإزاحات مفاصل وتبديل أجزاء بمصدر وبين-إطار على أقواس ومرآة left/right وتسلسل ورقة تعريض موسّع إطارًا إطارًا وهاش مثبّت؛ بخلاف تحويل شكل واحد، هذه المكتبة التي تُوضَع منها الإطارات",
+  "inputs": "film{name}, source{engine,licence}, keys[], sheet?, params?, rendered? | keys, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.fusealign",
+  "purpose": "بوابة محاذاة الحضور/الموضوع: كل كلمة نص تحمل احتمال حضور، فمن بلغ العتبة موضوع بتوقيته المقيس ومن دونها غير موضوع يُعلَّم بنافذة مقدَّرة موسومة أبدًا لا تُقدَّم كتوقيت مسموع، والترجمة تحمل الموضوع فقط حرفيًا بهاش مثبّت؛ بخلاف المحاذاة القسرية، هذه تحكم على أي كلمات النص سُمعت فعلًا",
+  "inputs": "film{name}, source{engine,licence}, words[], duration_s, threshold?, rendered? | words, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.darija",
+  "purpose": "بوابة توجيه ترجمة تبديل اللغة كلمةً كلمة: كل كلمة مؤقّتة تحمل لغتها (معلنة، أو مستنتجة من الخط حيث لا لبس — اللاتينية لا تُخمَّن أبدًا) وتُوجَّه إلى مُحاذي لغتها وتحفظ خطّها بلا نقحرة، وترجمة WebVTT حرفية بالترتيب وهاش مثبّت؛ بخلاف تقطيع النص غير المؤقّت، هذه تحكم على توجيه كلمات مؤقّتة جاهزة",
+  "inputs": "film{name}, source{engine,licence}, words[], aligners{}, duration_s?, rendered? | words+aligners, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.snapwords",
+  "purpose": "بوابة قصّ يلتصق بالكلمات الكاملة: قصّ تقريبي مكتوب بالأذن يُلصق بتوقيتات كلمات مقيسة فلا يقطع كلمة أبدًا، وحشوة صغيرة تبقى في الوقفة فقط لا داخل كلمة محذوفة، والالتصاق البعيد يُرفض بدل تخمينه، وتسميات WebVTT حرفية للكلمات المحفوظة معاد أساسها لبداية القصّ وهاش مثبّت؛ بخلاف وصل المحاولات وتقسيم التسميات، هذه تحكم على مجال قصّ واحد مقابل توقيتات الكلمات",
+  "inputs": "film{name}, source{engine,licence}, words[], start_s, end_s, duration_s?, pad_s?, max_snap_s?, rendered? | words+start_s+end_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.pgrid",
+  "purpose": "بوابة فحص سبرايت شبكة النص .pgrid: صفوف خلايا بحرف واحد ضد لوحة مقفلة #RRGGBB/شفافة، يتامى نفس الحرف مقيسون وداخل حد معلن، استعمال وصندوق إحاطة وتماثل وتغطية مقيسة، PNG بمقياس صحيح وجوار أقرب، وهاش مثبّت معاد اشتقاقه؛ بخلاف تجميع سبرايت عام، هذه تقفل اللوحة وتحكم على الشاردات لا تسقطها",
+  "inputs": "film{name}, source{engine,licence}, rows[], palette{char:#RRGGBB|transparent}, max_orphans?, rendered? | rows+palette, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.subalign",
+  "purpose": "بوابة إعادة محاذاة الترجمة لكل إشارة: إشارات معتمدة تُعاد محاذاتها إشارةً إشارة إلى كلمات مسموعة مؤقّتة بمطابقة مفتاح عربي مطوي وبرمجة ديناميكية تحفظ الترتيب وتفضّل القرب من نافذة الإشارة، والنص المعتمد حرفي لا يُمسّ، وغير المسموع مستكمَل معلَّم estimated والمسموع الزائد مسرد والتداخل مقصوص عند المنتصف مقاسًا، مع إزاحة عامة وانجراف وVTT مؤقّت بالكلمة وهاش مثبّت — بدل إزاحة عامة واحدة تخفي الانجراف",
+  "inputs": "film{name}, source{engine,licence}, cues[{start_s,end_s,text}], heard[{word,start_s,end_s}], max_shift_s?, rendered? | cues+heard, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.phonepost",
+  "purpose": "بوابة التوقيت من احتمالات الفونيمات وVAD: تُجمَّع إطارات {vad, phones} كل 20ms إلى مقاطع كلام بتباطؤ VAD وجريانات فونيم أرجح داخل الكلام فقط، مصححة التأخر المعلن، والضعيف «?» غير مؤكد لا يُخترع، بهاش مثبّت ومعدل خطأ معلن — محاذٍ زمني أولي لا نص مفرّغ أبدًا؛ بخلاف قطع الكلام من طاقة الصوت أو تنبؤ التوقيت من النص، هذه تحكم على قياسات المستخرج لكل إطار",
+  "inputs": "film{name}, source{engine,licence,per_percent}, frames[{vad,phones}], frame_ms?, lag_ms?, rendered? | frames, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.g2p",
+  "purpose": "بوابة شبكة النطق المرشّحة ودرجة الجودة: كل كلمة مرشّحو IPA مرتّبون بتكاليف ووسوم قواعد (المعلنة، الوقف، اللهجة الأخرى، حركات غير مكتوبة مُكلَّفة لا تُختار خفية) واحتمالات softmax وإنتروبيا وهامش ونسبة غموض، ودرجة جودة المواصفة وPER يسافران مع الشبكة — الاستعمال الإنتاجي دون beta مرفوض؛ بخلاف مسار الفونيمات الواحد، هذه تُبقي بدائل النطق ظاهرة وتحكم عليها",
+  "inputs": "film{name}, source{engine,licence,tier,per_percent,use}, text, dialect?, rendered? | text, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
