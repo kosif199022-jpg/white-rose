@@ -175,6 +175,13 @@
   "external_calls": false
  },
  {
+  "id": "film.avsync",
+  "purpose": "بوابة تزامن الصوت والصورة: زوّج لحظات الضربة (بدايات صوت مقابل تغيرات صورة) واحدًا لواحد بجشع عالمي داخل نافذة معلنة، وقِس الإزاحة الوسيطة بالملي ثانية والانجراف الخطي والباقي بعد إزاحة التصحيح وغير المزوَّج على الجانبين بهاش مثبّت — بخلاف cue_mark_audit التي تدقق علامات الكلمات مقابل الإيقاع، هذه تثبت أن الصوت يقع على الصورة أصلًا",
+  "inputs": "film{name}, source, audio_onsets[], picture_changes[], duration_s, max_pair_ms?, measured? | audio_onsets[] + picture_changes[] + duration_s?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
