@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import wave
 
-from . import creative_rapier, local_edit, produce, spark_burst
+from . import creative_librosa, creative_rapier, local_edit, produce, spark_burst
 
 WIDTH, HEIGHT, FPS = 216, 384, 24
 ACTIVE, HOLD, CINEMA = 48, 24, 24
@@ -169,14 +169,23 @@ def painted_frames(seed, onset, *, motion=None):
         yield Image.frombytes("RGB",im.size,spark_burst.apply(im.tobytes(),WIDTH,HEIGHT,f,fx))
 
 
-def render(audio, output, *, seed=2026, rapier_runtime=None):
+def render(audio, output, *, seed=2026, rapier_runtime=None, onset_engine="local"):
     if type(seed) is not int or not 0<=seed<=2**32-1:
         raise ValueError("seed must be an unsigned 32-bit integer")
     ff=shutil.which("ffmpeg")
     if not ff or not shutil.which("blender"):
         raise ValueError("creative suite needs FFmpeg and Blender on this computer")
     audio=Path(audio).resolve(strict=True)
-    marks=onset_frames(soundtrack(audio))
+    samples=soundtrack(audio)
+    if onset_engine=="librosa":
+        onset_receipt=creative_librosa.analyze(samples,rate=RATE,fps=FPS,
+                                               first_frame=12,last_frame=ACTIVE-13)
+        marks=[p["frame"] for p in onset_receipt["ticks"]]
+    elif onset_engine=="local":
+        marks=onset_frames(samples)
+        onset_receipt={"engine":"white_rose_log_flux","candidate_frames":marks}
+    else:
+        raise ValueError("unknown onset analysis engine")
     if not marks:
         raise ValueError("no reliable audio onset in the first shot's impact window")
     onset=max(marks,key=lambda f:(-abs(f-24),-f))
@@ -211,7 +220,7 @@ def render(audio, output, *, seed=2026, rapier_runtime=None):
               "first_contact_frame":hits[0],"contact_frames":hits,"spark_start_frame":onset,
               "spark_end_frame_exclusive":onset+12,"drawn_source_frames":len(set(hashes)),
               "max_seal_center_y":max(tracks),"reading_hold_frames":HOLD,"native_blender_frames":CINEMA,
-              "physics":physics,"uses_external_mcp":False}}
+              "physics":physics,"audio_analysis":onset_receipt,"uses_external_mcp":False}}
 
 
 def main():
@@ -220,9 +229,10 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--seed",type=int,default=2026)
     parser.add_argument("--rapier-runtime",type=Path,help="explicit pinned Rapier CJS file")
+    parser.add_argument("--onset-engine",choices=("local","librosa"),default="local")
     a=parser.parse_args()
     try:
-        print(json.dumps(render(a.audio,a.output,seed=a.seed,rapier_runtime=a.rapier_runtime),indent=2))
+        print(json.dumps(render(a.audio,a.output,seed=a.seed,rapier_runtime=a.rapier_runtime,onset_engine=a.onset_engine),indent=2))
     except (OSError,ValueError,wave.Error) as exc:
         parser.exit(2,f"{exc}\n")
 
