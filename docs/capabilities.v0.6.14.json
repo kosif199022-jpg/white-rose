@@ -63,6 +63,307 @@
   "external_calls": false
  },
  {
+  "id": "film.camkey",
+  "purpose": "بوابة الكاميرا ذات الإطارات المفتاحية: المؤلف يعلن إطارات بزمن ومركز وتكبير ودوران وتخفيف لكل مقطع (خطي وsmoothstep وease وcubic-bezier) وعنوان ونقطة تركيز، وكل مقطع يستوفي المركز ولوغاريتم التكبير والدوران والتركيز إطارًا إطارًا وتثبت الكاميرا قبل الأول وبعد الأخير ويُحصر القصّ داخل الإطار، ومسافة المقطع وسرعتاه ومقاطع الثبات وطول المسار واحتواء التركيز وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, keyframes, duration_s, fps?, width?, height?, max_zoom?, captions?, rendered? | title+keyframes+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.a11ytarget",
+  "purpose": "بوابة الأهداف المسمّاة بإمكانية الوصول: النيّات (نقر/كتابة/تمرير) تشير إلى هدفها باسم إمكانية الوصول ودوره الاختياري مقابل شجرة عناصر معلنة، فالمطابقة الدقيقة تُحلّ وتعددها غموض وانعدامها بلا حل والمعطّل والمخفي والمكرر عبر الأدوار ودون 24px يُسمّى، وقصّ الكاميرا يُفتّ على الهدف زائد الحشو وينتقل بتنعيم بين النيّات ويخرج للإطار الكامل في الفجوات، والاحتواء والتعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, elements, intents, duration_s, fps?, width?, height?, pad_px?, max_zoom?, transition_s?, hold_s?, min_target_px?, captions?, rendered? | title+elements+intents+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.edgesettle",
+  "purpose": "بوابة كاميرا الحافة والاستقرار: مرساة تثبت بينما يهتز المؤشر داخل منطقة ميتة حولها والحركات الدقيقة تُكبت وتُعدّ، ولا يعاد تثبيتها إلا عند حافة — خروج من المنطقة الميتة ثم استقرار داخل نصف قطر الاستقرار مدة الاستقرار أو حدث نقر/مفتاح — ومركز القصّ ولوغاريتم مقياسه يخفّان أسيًّا نحو المرساة ويُحصر داخل الإطار، والمشغّلات وزمن الثبات ومسافة الكاميرا وذروة سرعتها واحتواء المؤشر وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, deadzone_px?, settle_radius_px?, settle_s?, zoom?, smoothing_tau_s?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.activeregion",
+  "purpose": "بوابة قصّ المنطقة النشطة: مستطيلات نشاط مؤقّتة تتّحد في نافذة النظر لكل إطار وتتوسّع بالحشو وتأخذ نسبة أبعاد الإطار وتحترم أقصى تكبير وتُحصر داخل الإطار، ومركز القصّ ولوغاريتم عرضه يخفّان أسيًّا نحو الهدف (الخروج أسرع من الدخول) ويثبت عبر الخمول القصير ثم يعود للإطار الكامل، واحتواء مساحة النشاط ونسبة مساحة القصّ ومسافة الكاميرا وذروة سرعتها وتغطية التعليقات وسرعة قراءتها تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, samples, duration_s, fps?, width?, height?, padding?, window_s?, max_zoom?, min_weight?, smoothing_tau_s?, hold_s?, captions?, rendered? | title+samples+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.springseg",
+  "purpose": "بوابة مقاطع التكبير النابضة المندمجة: مقاطع إطارات نقر مفتاحية معلنة لكلٍّ منها نابضه الخاص (صلابة وتخميد) والمتداخلة أو المتجاورة القريبة مكانًا ومقياسًا ونابضًا تندمج محتفظة بكل عنوان وعضو، ومركز الكاميرا ولوغاريتم مقياسها يُكاملان بنابض درجة ثانية مخمد حرجيًا وتخرج إلى 1.0 في الفجوات والقصّ محصور في الإطار، والتجاوز عن الهدف وزمن الاستقرار واحتواء المركز تُقاس لكل مقطع، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, duration_s, fps?, width?, height?, merge_gap_s?, merge_dist?, scale_tol?, stiffness?, damping_ratio?, min_zoom?, max_zoom?, captions?, rendered? | title+segments+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.clickblock",
+  "purpose": "بوابة كتل التكبير عند النقر: كل نقرة تصير كتلة تكبير تلقائية والكتل اليدوية المعلنة (قرص/مفتاح) تنضم إليها والمتداخلة أو المتجاورة القريبة مكانًا تندمج محتفظة بكل مصدر ونقرة وعنوان، والكاميرا تخفف وتنبض بين الكتل وتخرج إلى 1.0 في الفجوات والقصّ محصور داخل المصدر، واحتواء النقرات يُقاس لكل إطار كتلة وتموّج النقرة ثابت على الشاشة مقابل هالة مقيّسة بالمصدر يُقاسان لكل نقرة، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, blocks, duration_s, fps?, width?, height?, auto_zoom?, lead_s?, hold_s?, ease_s?, min_zoom?, max_zoom?, merge_gap_s?, merge_dist?, ripple_radius?, halo_radius?, auto?, captions?, rendered? | title+events+blocks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.settlezoom",
+  "purpose": "بوابة التكبير عند استقرار المؤشر: من سجل أحداث مؤشر تُكتشف الاستقرارات (بقاء داخل نصف قطر مدة كافية) ودفعات الكتابة وعناقيد النقرات وتتحول إلى مفتاحية تكبير بمقياس من الانتشار تندمج القريبة منها زمنًا ومكانًا، والكاميرا تستوفي بتخفيف smoothstep وتخرج إلى 1.0 في الفجوات الطويلة والقصّ محصور داخل المصدر، واحتواء المؤشر المستقر يُقاس لكل إطار استقرار، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, settle_s?, settle_radius?, hold_s?, ease_s?, min_zoom?, max_zoom?, merge_gap_s?, merge_dist?, typing_gap_s?, click_gap_s?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.elemzoom",
+  "purpose": "بوابة التكبير الواعي بالعنصر: كل نقرة تُحلّ إلى أصغر عنصر مكتشف حاوٍ ومقياس التكبير يُفتّ على العنصر زائد حشوة محصورًا بين حدين، والمناطق تُخفَّف وتُبقي والمتداخلة تندمج ومركز الكاميرا يخفّ نحو مركز العنصر والقصّ محصور داخل المصدر، واحتواء العنصر يُقاس لكل إطار إبقاء، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, elements, clicks, duration_s, fps?, width?, height?, pad_frac?, min_zoom?, max_zoom?, hold_s?, ease_s?, min_confidence?, captions?, rendered? | title+elements+clicks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.caretzoom",
+  "purpose": "بوابة التكبير التلقائي بتتبع مؤشر النص: النقرات ودفعات الكتابة تتحول تلقائيًا إلى مناطق تكبير متداخلها يندمج وفجواتها تبقى واسعة، ومركز الكاميرا يتبع المؤشر بتنعيم أسي فيُقاس احتواؤه داخل القصّ لكل إطار، والمقياس يُخفَّف دخولًا وخروجًا والقصّ محصور داخل المصدر، والمؤشر يُخفى أثناء الكتابة، وورقة PNG ومسار SVG وفصول وبيان مناطق قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, hold_s?, ease_s?, captions?, hide_cursor_typing?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.tracklay",
+  "purpose": "بوابة تخطيط المسارات المتعددة: خط زمني بمسارات فيديو/تكبير/قناع/تعليق/صوت/مفاتيح كل مسار ممر وكل مقطع مستطيل بكسل بدقة الإطار، وتداخلات المسار الواحد والفجوات وتغطية الاتحاد للفيديو والتعليقات وتجاوزات المصدر وذروة الصوت المجموعة خطيًا وقصّها وسرعة قراءة التعليقات تُقاس، وورقة PNG وخط SVG زمني وقائمة EDL وبيان تخطيط قبل الشحن",
+  "inputs": "board{name}, licence, title, tracks, fps?, px_per_s?, lane_height?, rendered? | title+tracks, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.springcam",
+  "purpose": "بوابة كاميرا النابض وتسريع الخمول: سجل أحداث خام يُعاد توقيته بتسريع فائض الخمول، والنقرات تُجمَّع بالزمن والمسافة أهداف كاميرا يطاردها مركزها ومقياسها بنابض درجة ثانية يُكامَل لكل إطار فيُقاس التجاوز والاستقرار والسفر وذروة السرعة، ورقائق مفاتيح وتغطية تعليقات على المخرجات، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, width?, height?, source_width?, source_height?, fps?, idle_threshold_s?, idle_speed?, stiffness?, damping_ratio?, zoom?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.focuszone",
+  "purpose": "بوابة مناطق تركيز العرض الصامت: نصّ ضربات تركيز/واسعة يُبلّط خط المخرجات بدقة الإطار، وكاميرا قصّ متمركزة على مستطيل التركيز عند تكبير الضربة ومحصورة داخل المصدر مع قياس الاحتواء والهوامش، وانتقال كاميرا مخفف smoothstep سفره وسرعته يُسمّيان، ومعدل التقاط يُقاس ضد المطلوب ونقصه فشل صلب، وتغطية تعليقات وسرعة قراءتها تُقاسان والضربات الصامتة تُسمّى، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
+  "inputs": "board{name}, licence, title, beats, width?, height?, source_width?, source_height?, fps?, capture_fps?, required_fps?, transition_s?, rendered? | title+beats, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.recordly",
+  "purpose": "بوابة إطار مشروع التسجيل: مشاهد تُبلَّط بدقة الإطار داخل لوحة بحشوة خلفية ونصف قطر زوايا ومستطيل محتوى مقيس، وكاميرا ويب صورة-داخل-صورة بزاوية وحجم وشكل تُجمَّع إلى مستطيلات بكسل وسفرها بين المشاهد يُقاس وحركتها تُخفَّف عبر انتقال، وحجبها لمستطيل التركيز ومنطقة أمان التعليق يُحسب، وتغطية التعليقات وسرعة قراءتها وتشوه نسبة التصدير تُقاس، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان إطارات قبل الشحن",
+  "inputs": "board{name}, licence, title, scenes, width?, height?, fps?, padding?, corner_radius?, background?, webcam_margin?, transition_s?, rendered? | title+scenes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.openscreen",
+  "purpose": "بوابة تحرير مشروع التسجيل الشاشي: مقاطع مصدر تُقصّ وتُسرَّع في خط مخرجات بدقة الإطار، وقصّ داخل المصدر وحشوة خلفية ونصف قطر زوايا يُقاسان وتشوه النسبة يُسمّى، ومناطق تكبير مخففة بمقياس ومركز مستوفَين لكل إطار وقصّها الفعّال يُحصر داخل القصّ الأساسي، وعيّنات مؤشر مملّسة سفرها يُقاس قبل/بعد، وتغطية التعليقات وسرعة قراءتها تُقاسان، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان مونتاج قبل الشحن",
+  "inputs": "board{name}, licence, title, clips, width?, height?, fps?, padding?, corner_radius?, background?, cursor_smoothing?, rendered? | title+clips, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.autokast",
+  "purpose": "بوابة كاميرا وبقعة ضوء التسجيل الشاشي: أحداث مؤشر حركة/نقر/مفتاح/تمرير تُرتَّب زمنيًا ويُقاس سفر المؤشر وسرعته، وكاميرا ملساء تتبع المؤشر وتكبّر عند النشاط وتخبو عند الخمول وقصّها يُحصر داخل الإطار كل إطار، وبقعة ضوء تتبع المؤشر وتموّجات النقر وتراكبات المفاتيح مؤقَّتة والنقر بلا عنوان يُسمّى، وتغطية تعليقات الأحداث تُقاس، وورقة PNG ومسار كاميرا SVG وفصول ffmetadata وبيان قصّ ffmpeg قبل الشحن",
+  "inputs": "board{name}, licence, title, events, width?, height?, fps?, duration_s?, zoom?, spotlight_radius?, smoothing?, rendered? | title+events, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.demoreel",
+  "purpose": "بوابة ريل السيناريو المسجّل: مقاطع مقصوصة من المصدر ومسرَّعة تُبلّط خط مخرجات واحدًا بدقة الإطار، وعلامات الخط الزمني تهبط عند أزمنة المخرجات والمكرر منها يُسمّى، وإطارات التكبير المفتاحية تُستوفى بتنعيم وقصّها يُحصر داخل الإطار، والتنبيهات تثبّت نصًا داخل الإطار، وتغطية التعليقات وسرعة قراءتها وتداخلات المصدر وفجواته تُقاس، وورقة PNG وخط SVG وفصول ffmetadata وبيان مونتاج ffmpeg قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, width?, height?, fps?, rendered? | title+segments, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.aidemo",
+  "purpose": "بوابة إعادة تشغيل الستوري بورد: خطوات انتقال/نقر/كتابة/تمرير/انتظار/تأكيد/تحويم تُبلّط بدقة الإطار وكل فعل يحمل هدفه أو رابطه أو نصه، ومسار المؤشر يُقاس ويُستوفى بتنعيم عند أي زمن، وقصّ التكبير التلقائي يُحصر داخل الإطار والأهداف الصغيرة تُسمّى، وخطوات التأكيد تثبّت النص المتوقع، وكلمات السرد تقود المدة الغائبة وتتحقق من المعلنة، والتعليقات SRT وبيان إعادة التشغيل وورقة PNG وخط SVG قبل الشحن",
+  "inputs": "board{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.animatic",
+  "purpose": "بوابة الأنيماتيك القابل للبحث: لوحات ستوري بورد تُبلّط الخط الزمني بدقة الإطار وأي زمن يُبحث عنه فيرجع اللوحة والإزاحة والإطار والكاميرا المستوفاة ومزج الانتقال، وحركة الكاميرا والانتقالات تُقاس مقابل الجارين، وكلمات الحوار تقود المدة الغائبة وتتحقق من المعلنة، والصامت والطويل والساكن والسريع وغياب إشارة الصوت تُسمّى، والتعليقات SRT وفصول ffmetadata وبيان concat وورقة PNG وخط SVG قبل الشحن",
+  "inputs": "board{name}, licence, title, panels, width?, height?, fps?, seek_times?, rendered? | title+panels, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.demostudio",
+  "purpose": "بوابة الستوري بورد إلى ديمو: خطوات عنوان/مخطط/لقطة شاشة/كود تُجمَّع إلى ديمو مسرود — كلمات السرد تقود المدة الغائبة وتتحقق من المعلنة، عقد المخطط على شبكة حتمية وحوافها وإبرازها تُقاس، تركيز لقطة الشاشة والليتربوكس يُقاسان، والتعليقات SRT وتغطيتها وسرعة قراءتها والصامت والطويل وسطر الكود الطويل تُسمّى، وورقة PNG وخط SVG وبيان concat قبل الشحن",
+  "inputs": "demo{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.vertfilm",
+  "purpose": "بوابة الفيلم العمودي الإجرائي: مشاهد بلا أصول — أشكال يرسمها الكود بسرعة حركة وإشارات نغمة/ضجيج تُركَّب إلى عيّنات حقيقية — تبلّط الخط الزمني وإطاراتها وذروة الصوت وRMS والتداخل والتجاوز والصامت والساكن وتغطية التعليقات وسرعة قراءتها تُقاس، وورقة اتصال PNG وخط زمني SVG ومسار WAV قبل الشحن",
+  "inputs": "film{name}, licence, title, scenes, width?, height?, fps?, sample_rate?, rendered? | title+scenes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.liveboard",
+  "purpose": "بوابة اللوحة المشتركة الحية: سجل عمليات (إضافة/تحديث/نقل/حذف) يُعاد بترتيب لامبورت/فاعل/تسلسل فيتقارب الجميع إلى اللوحة نفسها مهما اختلف ترتيب الوصول، والمكرر يُطبق مرة ويُسمّى، والكتابة على أساس قديم أو عنصر محذوف تُقاس تعارضًا، ونشاط المشاركين ومؤشراتهم تُقاس، ورسم SVG وPNG للوحة المتقاربة قبل الشحن",
+  "inputs": "film{name}, licence, title, participants, ops, width?, height?, rendered? | title+participants+ops, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.algostory",
+  "purpose": "بوابة قصص الخوارزميات المصوّرة: خطوات خوارزمية (مقارنة/تبديل/كتابة/تعليم/ملاحظة) تُعاد على المصفوفة الحقيقية فلا يدّعي إطار حالة لم تُبلغ، والانقلابات والخلايا المتغيرة والخطوات العاطلة والنهاية المرتبة المتوقعة وتغطية السرد وسرعة قراءته تُقاس، وشريط أعمدة SVG وPNG يُرسم من إعادة التشغيل قبل الشحن",
+  "inputs": "film{name}, licence, title, initial, steps, expect_sorted?, rendered? | title+initial+steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.coordgrid",
+  "purpose": "بوابة التثبيت على شبكة الإحداثيات: لقطة مغطاة بشبكة مسمّاة (حروف أعمدة وأرقام صفوف) وكل نقطة يدّعيها الوكيل لهدف تُقاس — داخل صندوقه أم خارجه وهامشها عن الحافة وبعدها عن المركز وغموضها بين أهداف متراكبة وصدق خليتها المدّعاة وغير الملتقط والمكرر والصغير ومنخفض الثقة — ورسم SVG وPNG بتراكب الشبكة والأهداف والنقاط قبل الشحن",
+  "inputs": "film{name}, licence, viewport, targets, picks?, cols?, rows?, rendered? | viewport+targets+picks, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.flowdesc",
+  "purpose": "بوابة وصف منطق سير العمل: عقد لوحة لا نهائية بأدوار منطقية (بدء/خطوة/قرار/إدخال/إخراج/ملاحظة/نهاية) تُرقَّم طوبولوجيًا في تدفق مقروء، وأعضاء الدورة يُسمَّون ولا يُرقَّمون، والفجوات تُقاس — فروع قرار ناقصة ويتامى وغير قابل للوصول ومسدودات وعناوين مكررة ومفقودة — ونص تدفق مرقّم ورسم SVG وPNG يقرأه الوكيل راجعًا قبل الشحن",
+  "inputs": "film{name}, licence, nodes, edges?, rendered? | nodes+edges, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.gridinspect",
+  "purpose": "بوابة فحص اللوحة بشبكة مغطاة: اللوحة تُقسم خلايا مسمّاة (حروف أعمدة وأرقام صفوف وخطوط رئيسة) وكل عنصر يُقاس — خلاياه الممتدة وانحرافه عن الشبكة وهدف التصاقه والتراكبات والهوامش وخارج اللوحة والخلايا المزدحمة والفارغة — ورقع #id تُطبق على عناصر مسمّاة فقط والمجهول يُرفض، ورسم PNG وSVG بتراكب الشبكة ومعرّفات العناصر ليقرأه الوكيل قبل الشحن",
+  "inputs": "film{name}, licence, canvas, elements, cell?, major_every?, patches?, rendered? | canvas+elements, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.readback",
+  "purpose": "بوابة قراءة المخطط الراجعة: آخر نسخة تُقرأ وتُهشَّم عقدة عقدة وحافة حافة وتُقارن بآخر نسخة للوكيل — المضاف والمحذوف والمنقول والمعاد تسميته والمغيَّر حجمه وحوافه — والتغييرات مؤطَّرة بثوانٍ معلنة وصندوق تغيير، ونسخة الوكيل مثبّتة بالهاش للاسترجاع وخطوات التراجع تُعدّ، ورسم PNG وSVG بالتغييرات مؤطَّرة — تحكم على أن الوكيل رأى تعديلات الإنسان قبل أن يكمل",
+  "inputs": "film{name}, licence, versions, read_back_version?, outline_s?, rendered? | versions, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.snaplook",
+  "purpose": "بوابة النظرة الملتقطة: كل نظرة قصّ فعلي من الصورة بعد خطوة مسمّاة يُهشَّم من بكسلات حقيقية، وتُقاس تغطيته لصندوق تغيير خطوته وتكبيره وحبره ولونه المهيمن وكثافة حوافه، والنظرات الفارغة والتغييرات غير المنظورة تُعدّ، ورسم PNG وSVG بإطارات القصّ — تحكم على أن الوكيل رأى ما يشحنه قبل الشحن",
+  "inputs": "film{name}, licence, canvas, steps, looks, min_zoom?, rendered? | canvas+steps+looks, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.particles",
+  "purpose": "بوابة محاكاة الجسيمات الحتمية: باعث ببذرة splitmix64 داخل الكود (معدل ودفعة وسرعة وزاوية وانتشار وعمر وحجم ومنحدرا لون وعتامة) يُحاكى بخطوة ثابتة تحت جاذبية وريح ومقاومة وحدود kill/bounce/wrap/none تُعدّ، وذروة الأحياء تُقاس مقابل ميزانية والإطارات الفارغة والمتميزة تُهشَّم، ورسم PNG وSVG لآخر إطار — تحكم على المؤثر قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, emitter?, duration?, fps?, seed?, max_alive?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.stylecard",
+  "purpose": "بوابة بطاقة الأسلوب: بطاقة أصلية عامة (لوحة/حركة/كاميرا/صوت/خط/افعل/لا تفعل) تُجمَّع لموجز وقائمة فحص مع قياس تباين اللوحة ورفض أي نص أسلوب منسوخ؛ مكتبة الأساليب الخارجية اختيارية بإذن فقط",
+  "inputs": "film, licence, source{link_mode}, card{name,category,palette,motion,camera,sound,typography,do,dont} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.manimscene",
+  "purpose": "بوابة مشهد الشرح الرياضي: مواصفة كائنات وتحريكات موقّتة تُتحقق وتُجمَّع لملف مشهد ManimCE أصلي وخط زمني مقيس بهاش؛ Manim الخارجي اختياري بإذن ولا يُدّعى رندر بغيابه",
+  "inputs": "film, licence, source{link_mode}, spec{class_name,objects[],animations[]} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.pixelfx",
+  "purpose": "بوابة مؤثرات البكسل: مؤثر أصلي (شرر/انفجار/أثر/حلقة) على شبكة بكسل ولوحة مقفلة ببذرة حتمية، إطارات مرسومة وورقة سبرايت PNG وحبر مقيس لكل إطار؛ الخط المستثنى من المصدر لا يدخل أبدًا",
+  "inputs": "film, licence, source{link_mode}, spec{effect,width,height,frames,fps,particles,palette,seed} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.audiofeat",
+  "purpose": "بوابة خصائص الصوت: طاقة وعبور صفري ومركز طيفي لكل إطار ومغلّف بدايات وتقدير إيقاع وشبكة ضربات للمونتاج، كلها بمكتبة قياسية من العينات نفسها؛ librosa اختياري خارجي لا يُستورد في النواة",
+  "inputs": "film, licence, source{link_mode}, samples[], sample_rate or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.shotcraft",
+  "purpose": "بوابة وصفات اللقطات: بطاقات برومو أصلية (هدف/كاميرا/إضاءة/نص/انتقال) تُركَّب في ستوري بورد موقّت وتُثبَّت قطعاته على ضربات مقيسة مع ميزانية قراءة للنص؛ الرندر الخارجي اختياري برخصته المنفصلة",
+  "inputs": "film, licence, source{link_mode}, cards[], target_seconds?, beat_times[] or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.blendermcp",
+  "purpose": "بوابة عقد Blender MCP: اتصال محلي فقط بمنفذ معلن وقائمة أدوات مسموحة وخطوات فحص صحة ونسخة احتياطية، مع رفض المضيف البعيد والكود الحر غير المعلن؛ المصدر GPL فلا يُضمَّن أبدًا وBlender غائب يُعلن بصدق",
+  "inputs": "film, licence, source{link_mode:optional-external}, config{host,port,tools[],allow_free_code,scene_backup} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.rapier",
+  "purpose": "بوابة مشهد الفيزياء: أجسام صلبة ثنائية بمحاكاة خطوات ثابتة حتمية (جاذبية/تصادم/ارتداد/مفاصل) وطاقة واستقرار مقيسان ومقتطف JSX أصلي للربط الخارجي الاختياري",
+  "inputs": "film, licence, source{link_mode}, spec{gravity,steps,dt,bodies[],joints[]} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.feedback",
+  "purpose": "بوابة دورة ملاحظات المعاينة: كل بند نقر/تحديد/ملاحظة مثبّت على هاش الصورة التي رآها الإنسان، وكل إغلاق بدليل (صورة متغيرة لـfixed وسبب لـwontfix وهدف حقيقي لـduplicate)، وmust المفتوح يحجب الشحن وshould/nice يحذّران، والقديم على صورة أقدم وغير المثبّت والتكرار القريب تُقاس، ورسم PNG وSVG بعلامات ملوّنة بالحالة/الأهمية — تحكم على الدورة قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, items?, resolutions?, current_picture_sha?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.scatter",
+  "purpose": "بوابة التوزيع الحتمي: مواضع ببذرة splitmix64 داخل الكود قابلة لإعادة الإنتاج بايتًا، ومسافة دنيا مفروضة برفض شبكة ومقيسة، وتدرّج كثافة uniform/linear-y/radial يُتحقق منه بكثافات نطاقات، ومستطيلات استبعاد تبقي الشخصيات خالية، وحجم ودوران وعتامة من نطاقات مُعلنة ونمو منظور مع y، ورسم PNG وSVG لكل نقطة — تحكم على التوزيع قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, region?, count?, seed?, min_distance?, size_range?, rotation_range?, opacity_range?, shape?, colours?, falloff?, perspective?, exclusions?, margin?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.poseguide",
+  "purpose": "بوابة دليل الوضعية: هيكل مفاصل مسمّاة بإحداثيات مطبَّعة وعظام تُقاس تناسباته بوحدات الرأس مقابل أسلوب مُعلن (تشيبي/طفل/واقعي/بطولي)، وتناظر أطراف يسار/يمين وتوازن حوض فوق الكاحلين وزوايا مفاصل وعلامات تقصير وطيّ، وتراكب دليل بشبكة وحدات رأس وخطوط أرض وأفق PNG وSVG — تحكم على الوضعية قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, joints{}, style?, bones?, ground_y?, horizon_y?, rendered? | canvas + joints, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.brushstudio",
+  "purpose": "بوابة استوديو الفرش: مكتبة فرش مُعلنة بحجم وعتامة وصلابة وتباعد وملمس ومنحنى ضغط تتشكّل بها البكسلات المختومة فعلًا، وتناظر يرآة كل ختم حول مركز اللوحة، ومعاينة localhost فقط تُعاد ملاحظات نقرها ومربعاتها إلى بكسلات وتُقاس على الحبر، وإطارات بينية مُصيَّرة ومُهشَّشة، وتصدير مُعلن وSVG مولَّد من الضربات — تحكم على جلسة الرسم قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height,background}, brushes[], strokes[], preview?, tween?, exports?, rendered? | canvas + brushes + strokes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.paintback",
+  "purpose": "بوابة لوحة رسم تُعيد الصورة: كل استدعاء أداة فرشاة بضغط أو ملء أو مرشح أو طبقة أو تراجع يُعيد الصورة المركّبة بهاش وبكسلات متغيرة وتغطية حبر، والخطوة التالية تؤكّد seen_sha وإلا فهي عمياء وطبقات الإنسان والمقفلة لا تُكتب والعرض الحي localhost فقط — تحكم على جلسة الرسم قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height,background,layers}, steps[], live_view?, rendered? | canvas + steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.cosprite",
+  "purpose": "بوابة سجل كتابة حية تعاونية للسبرايت: مشروع طبقات وإطارات ووسوم يُقرأ كاملًا وطبقات الإنسان والمقفلة لا تُكتب وكل عملية وكيل مسمّاة في سجل بمعكوسها الدقيق وهاش قبل/بعد وتراجع واسترجاع لقطة وورقة سبرايت — تحكم على الكتابة المشتركة قبل الشحن",
+  "inputs": "film{name}, licence, project{width,height,palette,layers,frames,tags}, agent_ops[], live_review?, rendered? | project + agent_ops, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.inklayer",
+  "purpose": "بوابة طبقة حبر مشتركة: كل ضربة موجودة تُقرأ وخطوط الإنسان أولًا مطابقة بايتًا وضربات الوكيل إضافة فقط بمعرّفات جديدة ولقطة بهاش مثبّت واسترجاع وإيصال تراجع Ctrl+Z مسمّى ونسبة حبر مقيسة — تحكم على الرسم المشترك قبل الشحن",
+  "inputs": "film{name}, licence, existing[], agent_strokes[], canvas?, snapshot?, live_bridge?, rendered? | existing + agent_strokes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.egwhisper",
+  "purpose": "بوابة Whisper المصري بتوقيت كلمات: علم توجيه predict_timestamps شغّال وخلطة توقيت معلنة وشبكة 20ms مقيسة أبدًا لا تُقرَّب وكلمة سقطت محاذاتها تحتفظ بنصها بتقدير معلَّم وإشارات مجمّعة من الكلمات وإملاء إملائي مقيس وعون ملاحة فقط — تحكم على نتيجة ASR المصري نفسه قبل الشحن",
+  "inputs": "film{name}, licence, wer?, words[], predict_timestamps?, timestamp_mix_pct?, group_gap_s?, max_cue_s?, max_cue_chars?, speakers?, register?, purpose?, rendered? | words, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.metro",
   "purpose": "بوابة Metro-ASR: فكّ شعاع بادئة CTC لإطارات 40ms برأس لغة n-gram قابل للفصل يصوّت alpha/beta والجشع بجانبه فتغيير نموذج اللغة ظاهر، ونطاقات كلمات وتبديل لغوي مقيس وإيصال تبديل رأس مثبّت بهاش الصوتيات — تحكم على فكّ ASR المصري نفسه قبل الشحن",
   "inputs": "film{name}, licence, wer?, frames[], mode?, beam_width?, language_head?, previous_head?, alpha?, beta?, frame_seconds?, rendered? | frames, accepted?",
@@ -1312,293 +1613,6 @@
   "id": "text.word_track",
   "purpose": "تتبع مواضع الكلمات فوق اللقطة — موضع حتمي لكل كلمة في كل إطار مع بوابات الحدود والتداخل والتوقيت",
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.egwhisper",
-  "purpose": "بوابة Whisper المصري بتوقيت كلمات: علم توجيه predict_timestamps شغّال وخلطة توقيت معلنة وشبكة 20ms مقيسة أبدًا لا تُقرَّب وكلمة سقطت محاذاتها تحتفظ بنصها بتقدير معلَّم وإشارات مجمّعة من الكلمات وإملاء إملائي مقيس وعون ملاحة فقط — تحكم على نتيجة ASR المصري نفسه قبل الشحن",
-  "inputs": "film{name}, licence, wer?, words[], predict_timestamps?, timestamp_mix_pct?, group_gap_s?, max_cue_s?, max_cue_chars?, speakers?, register?, purpose?, rendered? | words, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.inklayer",
-  "purpose": "بوابة طبقة حبر مشتركة: كل ضربة موجودة تُقرأ وخطوط الإنسان أولًا مطابقة بايتًا وضربات الوكيل إضافة فقط بمعرّفات جديدة ولقطة بهاش مثبّت واسترجاع وإيصال تراجع Ctrl+Z مسمّى ونسبة حبر مقيسة — تحكم على الرسم المشترك قبل الشحن",
-  "inputs": "film{name}, licence, existing[], agent_strokes[], canvas?, snapshot?, live_bridge?, rendered? | existing + agent_strokes, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.cosprite",
-  "purpose": "بوابة سجل كتابة حية تعاونية للسبرايت: مشروع طبقات وإطارات ووسوم يُقرأ كاملًا وطبقات الإنسان والمقفلة لا تُكتب وكل عملية وكيل مسمّاة في سجل بمعكوسها الدقيق وهاش قبل/بعد وتراجع واسترجاع لقطة وورقة سبرايت — تحكم على الكتابة المشتركة قبل الشحن",
-  "inputs": "film{name}, licence, project{width,height,palette,layers,frames,tags}, agent_ops[], live_review?, rendered? | project + agent_ops, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.paintback",
-  "purpose": "بوابة لوحة رسم تُعيد الصورة: كل استدعاء أداة فرشاة بضغط أو ملء أو مرشح أو طبقة أو تراجع يُعيد الصورة المركّبة بهاش وبكسلات متغيرة وتغطية حبر، والخطوة التالية تؤكّد seen_sha وإلا فهي عمياء وطبقات الإنسان والمقفلة لا تُكتب والعرض الحي localhost فقط — تحكم على جلسة الرسم قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height,background,layers}, steps[], live_view?, rendered? | canvas + steps, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.brushstudio",
-  "purpose": "بوابة استوديو الفرش: مكتبة فرش مُعلنة بحجم وعتامة وصلابة وتباعد وملمس ومنحنى ضغط تتشكّل بها البكسلات المختومة فعلًا، وتناظر يرآة كل ختم حول مركز اللوحة، ومعاينة localhost فقط تُعاد ملاحظات نقرها ومربعاتها إلى بكسلات وتُقاس على الحبر، وإطارات بينية مُصيَّرة ومُهشَّشة، وتصدير مُعلن وSVG مولَّد من الضربات — تحكم على جلسة الرسم قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height,background}, brushes[], strokes[], preview?, tween?, exports?, rendered? | canvas + brushes + strokes, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.poseguide",
-  "purpose": "بوابة دليل الوضعية: هيكل مفاصل مسمّاة بإحداثيات مطبَّعة وعظام تُقاس تناسباته بوحدات الرأس مقابل أسلوب مُعلن (تشيبي/طفل/واقعي/بطولي)، وتناظر أطراف يسار/يمين وتوازن حوض فوق الكاحلين وزوايا مفاصل وعلامات تقصير وطيّ، وتراكب دليل بشبكة وحدات رأس وخطوط أرض وأفق PNG وSVG — تحكم على الوضعية قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height}, joints{}, style?, bones?, ground_y?, horizon_y?, rendered? | canvas + joints, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.scatter",
-  "purpose": "بوابة التوزيع الحتمي: مواضع ببذرة splitmix64 داخل الكود قابلة لإعادة الإنتاج بايتًا، ومسافة دنيا مفروضة برفض شبكة ومقيسة، وتدرّج كثافة uniform/linear-y/radial يُتحقق منه بكثافات نطاقات، ومستطيلات استبعاد تبقي الشخصيات خالية، وحجم ودوران وعتامة من نطاقات مُعلنة ونمو منظور مع y، ورسم PNG وSVG لكل نقطة — تحكم على التوزيع قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height}, region?, count?, seed?, min_distance?, size_range?, rotation_range?, opacity_range?, shape?, colours?, falloff?, perspective?, exclusions?, margin?, rendered? | canvas, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.feedback",
-  "purpose": "بوابة دورة ملاحظات المعاينة: كل بند نقر/تحديد/ملاحظة مثبّت على هاش الصورة التي رآها الإنسان، وكل إغلاق بدليل (صورة متغيرة لـfixed وسبب لـwontfix وهدف حقيقي لـduplicate)، وmust المفتوح يحجب الشحن وshould/nice يحذّران، والقديم على صورة أقدم وغير المثبّت والتكرار القريب تُقاس، ورسم PNG وSVG بعلامات ملوّنة بالحالة/الأهمية — تحكم على الدورة قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height}, items?, resolutions?, current_picture_sha?, rendered? | canvas, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.stylecard",
-  "purpose": "بوابة بطاقة الأسلوب: بطاقة أصلية عامة (لوحة/حركة/كاميرا/صوت/خط/افعل/لا تفعل) تُجمَّع لموجز وقائمة فحص مع قياس تباين اللوحة ورفض أي نص أسلوب منسوخ؛ مكتبة الأساليب الخارجية اختيارية بإذن فقط",
-  "inputs": "film, licence, source{link_mode}, card{name,category,palette,motion,camera,sound,typography,do,dont} or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.manimscene",
-  "purpose": "بوابة مشهد الشرح الرياضي: مواصفة كائنات وتحريكات موقّتة تُتحقق وتُجمَّع لملف مشهد ManimCE أصلي وخط زمني مقيس بهاش؛ Manim الخارجي اختياري بإذن ولا يُدّعى رندر بغيابه",
-  "inputs": "film, licence, source{link_mode}, spec{class_name,objects[],animations[]} or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.pixelfx",
-  "purpose": "بوابة مؤثرات البكسل: مؤثر أصلي (شرر/انفجار/أثر/حلقة) على شبكة بكسل ولوحة مقفلة ببذرة حتمية، إطارات مرسومة وورقة سبرايت PNG وحبر مقيس لكل إطار؛ الخط المستثنى من المصدر لا يدخل أبدًا",
-  "inputs": "film, licence, source{link_mode}, spec{effect,width,height,frames,fps,particles,palette,seed} or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.audiofeat",
-  "purpose": "بوابة خصائص الصوت: طاقة وعبور صفري ومركز طيفي لكل إطار ومغلّف بدايات وتقدير إيقاع وشبكة ضربات للمونتاج، كلها بمكتبة قياسية من العينات نفسها؛ librosa اختياري خارجي لا يُستورد في النواة",
-  "inputs": "film, licence, source{link_mode}, samples[], sample_rate or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.shotcraft",
-  "purpose": "بوابة وصفات اللقطات: بطاقات برومو أصلية (هدف/كاميرا/إضاءة/نص/انتقال) تُركَّب في ستوري بورد موقّت وتُثبَّت قطعاته على ضربات مقيسة مع ميزانية قراءة للنص؛ الرندر الخارجي اختياري برخصته المنفصلة",
-  "inputs": "film, licence, source{link_mode}, cards[], target_seconds?, beat_times[] or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.blendermcp",
-  "purpose": "بوابة عقد Blender MCP: اتصال محلي فقط بمنفذ معلن وقائمة أدوات مسموحة وخطوات فحص صحة ونسخة احتياطية، مع رفض المضيف البعيد والكود الحر غير المعلن؛ المصدر GPL فلا يُضمَّن أبدًا وBlender غائب يُعلن بصدق",
-  "inputs": "film, licence, source{link_mode:optional-external}, config{host,port,tools[],allow_free_code,scene_backup} or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.rapier",
-  "purpose": "بوابة مشهد الفيزياء: أجسام صلبة ثنائية بمحاكاة خطوات ثابتة حتمية (جاذبية/تصادم/ارتداد/مفاصل) وطاقة واستقرار مقيسان ومقتطف JSX أصلي للربط الخارجي الاختياري",
-  "inputs": "film, licence, source{link_mode}, spec{gravity,steps,dt,bodies[],joints[]} or rendered, status, accepted[]",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.particles",
-  "purpose": "بوابة محاكاة الجسيمات الحتمية: باعث ببذرة splitmix64 داخل الكود (معدل/دفعة/سرعة/زاوية/انتشار/عمر/حجم/منحدرا لون وعتامة) يُحاكى بخطوة ثابتة تحت جاذبية وريح ومقاومة وحدود kill/bounce/wrap/none تُعدّ، وذروة الأحياء مقابل ميزانية والإطارات الفارغة والمتميزة تُقاس، ورسم PNG وSVG لآخر إطار — تحكم على المؤثر قبل الشحن",
-  "inputs": "film{name}, licence, canvas{width,height}, emitter?, duration?, fps?, seed?, max_alive?, rendered? | canvas, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.snaplook",
-  "purpose": "بوابة النظرة الملتقطة: كل نظرة قصّ فعلي من الصورة بعد خطوة مسمّاة يُهشَّم من بكسلات حقيقية، وتُقاس تغطيته لصندوق تغيير خطوته وتكبيره وحبره ولونه المهيمن وكثافة حوافه، والنظرات الفارغة والتغييرات غير المنظورة تُعدّ، ورسم PNG وSVG بإطارات القصّ — تحكم على أن الوكيل رأى ما يشحنه قبل الشحن",
-  "inputs": "film{name}, licence, canvas, steps, looks, min_zoom?, rendered? | canvas+steps+looks, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.readback",
-  "purpose": "بوابة قراءة المخطط الراجعة: آخر نسخة تُقرأ وتُهشَّم عقدة عقدة وحافة حافة وتُقارن بآخر نسخة للوكيل — المضاف والمحذوف والمنقول والمعاد تسميته والمغيَّر حجمه وحوافه — والتغييرات مؤطَّرة بثوانٍ معلنة وصندوق تغيير، ونسخة الوكيل مثبّتة بالهاش للاسترجاع وخطوات التراجع تُعدّ، ورسم PNG وSVG بالتغييرات مؤطَّرة — تحكم على أن الوكيل رأى تعديلات الإنسان قبل أن يكمل",
-  "inputs": "film{name}, licence, versions, read_back_version?, outline_s?, rendered? | versions, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.gridinspect",
-  "purpose": "بوابة فحص اللوحة بشبكة مغطاة: اللوحة تُقسم خلايا مسمّاة (حروف أعمدة وأرقام صفوف وخطوط رئيسة) وكل عنصر يُقاس — خلاياه الممتدة وانحرافه عن الشبكة وهدف التصاقه والتراكبات والهوامش وخارج اللوحة والخلايا المزدحمة والفارغة — ورقع #id تُطبق على عناصر مسمّاة فقط والمجهول يُرفض، ورسم PNG وSVG بتراكب الشبكة ومعرّفات العناصر ليقرأه الوكيل قبل الشحن",
-  "inputs": "film{name}, licence, canvas, elements, cell?, major_every?, patches?, rendered? | canvas+elements, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.flowdesc",
-  "purpose": "بوابة وصف منطق سير العمل: عقد لوحة لا نهائية بأدوار منطقية (بدء/خطوة/قرار/إدخال/إخراج/ملاحظة/نهاية) تُرقَّم طوبولوجيًا في تدفق مقروء، وأعضاء الدورة يُسمَّون ولا يُرقَّمون، والفجوات تُقاس — فروع قرار ناقصة ويتامى وغير قابل للوصول ومسدودات وعناوين مكررة ومفقودة — ونص تدفق مرقّم ورسم SVG وPNG يقرأه الوكيل راجعًا قبل الشحن",
-  "inputs": "film{name}, licence, nodes, edges?, rendered? | nodes+edges, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.coordgrid",
-  "purpose": "بوابة التثبيت على شبكة الإحداثيات: لقطة مغطاة بشبكة مسمّاة (حروف أعمدة وأرقام صفوف) وكل نقطة يدّعيها الوكيل لهدف تُقاس — داخل صندوقه أم خارجه وهامشها عن الحافة وبعدها عن المركز وغموضها بين أهداف متراكبة وصدق خليتها المدّعاة وغير الملتقط والمكرر والصغير ومنخفض الثقة — ورسم SVG وPNG بتراكب الشبكة والأهداف والنقاط قبل الشحن",
-  "inputs": "film{name}, licence, viewport, targets, picks?, cols?, rows?, rendered? | viewport+targets+picks, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.algostory",
-  "purpose": "بوابة قصص الخوارزميات المصوّرة: خطوات خوارزمية (مقارنة/تبديل/كتابة/تعليم/ملاحظة) تُعاد على المصفوفة الحقيقية فلا يدّعي إطار حالة لم تُبلغ، والانقلابات والخلايا المتغيرة والخطوات العاطلة والنهاية المرتبة المتوقعة وتغطية السرد وسرعة قراءته تُقاس، وشريط أعمدة SVG وPNG يُرسم من إعادة التشغيل قبل الشحن",
-  "inputs": "film{name}, licence, title, initial, steps, expect_sorted?, rendered? | title+initial+steps, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.liveboard",
-  "purpose": "بوابة اللوحة المشتركة الحية: سجل عمليات (إضافة/تحديث/نقل/حذف) يُعاد بترتيب لامبورت/فاعل/تسلسل فيتقارب الجميع إلى اللوحة نفسها مهما اختلف ترتيب الوصول، والمكرر يُطبق مرة ويُسمّى، والكتابة على أساس قديم أو عنصر محذوف تُقاس تعارضًا، ونشاط المشاركين ومؤشراتهم تُقاس، ورسم SVG وPNG للوحة المتقاربة قبل الشحن",
-  "inputs": "film{name}, licence, title, participants, ops, width?, height?, rendered? | title+participants+ops, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.vertfilm",
-  "purpose": "بوابة الفيلم العمودي الإجرائي: مشاهد بلا أصول — أشكال يرسمها الكود بسرعة حركة وإشارات نغمة/ضجيج تُركَّب إلى عيّنات حقيقية — تبلّط الخط الزمني وإطاراتها وذروة الصوت وRMS والتداخل والتجاوز والصامت والساكن وتغطية التعليقات وسرعة قراءتها تُقاس، وورقة اتصال PNG وخط زمني SVG ومسار WAV قبل الشحن",
-  "inputs": "film{name}, licence, title, scenes, width?, height?, fps?, sample_rate?, rendered? | title+scenes, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.demostudio",
-  "purpose": "بوابة الستوري بورد إلى ديمو: خطوات عنوان/مخطط/لقطة شاشة/كود تُجمَّع إلى ديمو مسرود — كلمات السرد تقود المدة الغائبة وتتحقق من المعلنة، عقد المخطط على شبكة حتمية وحوافها وإبرازها تُقاس، تركيز لقطة الشاشة والليتربوكس يُقاسان، والتعليقات SRT وتغطيتها وسرعة قراءتها والصامت والطويل وسطر الكود الطويل تُسمّى، وورقة PNG وخط SVG وبيان concat قبل الشحن",
-  "inputs": "demo{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.animatic",
-  "purpose": "بوابة الأنيماتيك القابل للبحث: لوحات ستوري بورد تُبلّط الخط الزمني بدقة الإطار وأي زمن يُبحث عنه فيرجع اللوحة والإزاحة والإطار والكاميرا المستوفاة ومزج الانتقال، وحركة الكاميرا والانتقالات تُقاس مقابل الجارين، وكلمات الحوار تقود المدة الغائبة وتتحقق من المعلنة، والصامت والطويل والساكن والسريع وغياب إشارة الصوت تُسمّى، والتعليقات SRT وفصول ffmetadata وبيان concat وورقة PNG وخط SVG قبل الشحن",
-  "inputs": "board{name}, licence, title, panels, width?, height?, fps?, seek_times?, rendered? | title+panels, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.aidemo",
-  "purpose": "بوابة إعادة تشغيل الستوري بورد: خطوات انتقال/نقر/كتابة/تمرير/انتظار/تأكيد/تحويم تُبلّط بدقة الإطار وكل فعل يحمل هدفه أو رابطه أو نصه، ومسار المؤشر يُقاس ويُستوفى بتنعيم عند أي زمن، وقصّ التكبير التلقائي يُحصر داخل الإطار والأهداف الصغيرة تُسمّى، وخطوات التأكيد تثبّت النص المتوقع، وكلمات السرد تقود المدة الغائبة وتتحقق من المعلنة، والتعليقات SRT وبيان إعادة التشغيل وورقة PNG وخط SVG قبل الشحن",
-  "inputs": "board{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.demoreel",
-  "purpose": "بوابة ريل السيناريو المسجّل: مقاطع مقصوصة من المصدر ومسرَّعة تُبلّط خط مخرجات واحدًا بدقة الإطار، وعلامات الخط الزمني تهبط عند أزمنة المخرجات والمكرر منها يُسمّى، وإطارات التكبير المفتاحية تُستوفى بتنعيم وقصّها يُحصر داخل الإطار، والتنبيهات تثبّت نصًا داخل الإطار، وتغطية التعليقات وسرعة قراءتها وتداخلات المصدر وفجواته تُقاس، وورقة PNG وخط SVG وفصول ffmetadata وبيان مونتاج ffmpeg قبل الشحن",
-  "inputs": "board{name}, licence, title, segments, width?, height?, fps?, rendered? | title+segments, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.autokast",
-  "purpose": "بوابة كاميرا وبقعة ضوء التسجيل الشاشي: أحداث مؤشر حركة/نقر/مفتاح/تمرير تُرتَّب زمنيًا ويُقاس سفر المؤشر وسرعته، وكاميرا ملساء تتبع المؤشر وتكبّر عند النشاط وتخبو عند الخمول وقصّها يُحصر داخل الإطار كل إطار، وبقعة ضوء تتبع المؤشر وتموّجات النقر وتراكبات المفاتيح مؤقَّتة والنقر بلا عنوان يُسمّى، وتغطية تعليقات الأحداث تُقاس، وورقة PNG ومسار كاميرا SVG وفصول ffmetadata وبيان قصّ ffmpeg قبل الشحن",
-  "inputs": "board{name}, licence, title, events, width?, height?, fps?, duration_s?, zoom?, spotlight_radius?, smoothing?, rendered? | title+events, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.openscreen",
-  "purpose": "بوابة تحرير مشروع التسجيل الشاشي: مقاطع مصدر تُقصّ وتُسرَّع في خط مخرجات بدقة الإطار، وقصّ داخل المصدر وحشوة خلفية ونصف قطر زوايا يُقاسان وتشوه النسبة يُسمّى، ومناطق تكبير مخففة بمقياس ومركز مستوفَين لكل إطار وقصّها الفعّال يُحصر داخل القصّ الأساسي، وعيّنات مؤشر مملّسة سفرها يُقاس قبل/بعد، وتغطية التعليقات وسرعة قراءتها تُقاسان، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان مونتاج قبل الشحن",
-  "inputs": "board{name}, licence, title, clips, width?, height?, fps?, padding?, corner_radius?, background?, cursor_smoothing?, rendered? | title+clips, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.recordly",
-  "purpose": "بوابة إطار مشروع التسجيل: مشاهد تُبلَّط بدقة الإطار داخل لوحة بحشوة خلفية ونصف قطر زوايا ومستطيل محتوى مقيس، وكاميرا ويب صورة-داخل-صورة بزاوية وحجم وشكل تُجمَّع إلى مستطيلات بكسل وسفرها بين المشاهد يُقاس وحركتها تُخفَّف عبر انتقال، وحجبها لمستطيل التركيز ومنطقة أمان التعليق يُحسب، وتغطية التعليقات وسرعة قراءتها وتشوه نسبة التصدير تُقاس، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان إطارات قبل الشحن",
-  "inputs": "board{name}, licence, title, scenes, width?, height?, fps?, padding?, corner_radius?, background?, webcam_margin?, transition_s?, rendered? | title+scenes, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.focuszone",
-  "purpose": "بوابة مناطق تركيز العرض الصامت: نصّ ضربات تركيز/واسعة يُبلّط خط المخرجات بدقة الإطار، وكاميرا قصّ متمركزة على مستطيل التركيز عند تكبير الضربة ومحصورة داخل المصدر مع قياس الاحتواء والهوامش، وانتقال كاميرا مخفف smoothstep سفره وسرعته يُسمّيان، ومعدل التقاط يُقاس ضد المطلوب ونقصه فشل صلب، وتغطية تعليقات وسرعة قراءتها تُقاسان والضربات الصامتة تُسمّى، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
-  "inputs": "board{name}, licence, title, beats, width?, height?, source_width?, source_height?, fps?, capture_fps?, required_fps?, transition_s?, rendered? | title+beats, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.springcam",
-  "purpose": "بوابة كاميرا النابض وتسريع الخمول: سجل أحداث خام يُعاد توقيته بتسريع فائض الخمول، والنقرات تُجمَّع بالزمن والمسافة أهداف كاميرا يطاردها مركزها ومقياسها بنابض درجة ثانية يُكامَل لكل إطار فيُقاس التجاوز والاستقرار والسفر وذروة السرعة، ورقائق مفاتيح وتغطية تعليقات على المخرجات، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, width?, height?, source_width?, source_height?, fps?, idle_threshold_s?, idle_speed?, stiffness?, damping_ratio?, zoom?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.tracklay",
-  "purpose": "بوابة تخطيط المسارات المتعددة: خط زمني بمسارات فيديو/تكبير/قناع/تعليق/صوت/مفاتيح كل مسار ممر وكل مقطع مستطيل بكسل بدقة الإطار، وتداخلات المسار الواحد والفجوات وتغطية الاتحاد للفيديو والتعليقات وتجاوزات المصدر وذروة الصوت المجموعة خطيًا وقصّها وسرعة قراءة التعليقات تُقاس، وورقة PNG وخط SVG زمني وقائمة EDL وبيان تخطيط قبل الشحن",
-  "inputs": "board{name}, licence, title, tracks, fps?, px_per_s?, lane_height?, rendered? | title+tracks, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.caretzoom",
-  "purpose": "بوابة التكبير التلقائي بتتبع مؤشر النص: النقرات ودفعات الكتابة تتحول تلقائيًا إلى مناطق تكبير متداخلها يندمج وفجواتها تبقى واسعة، ومركز الكاميرا يتبع المؤشر بتنعيم أسي فيُقاس احتواؤه داخل القصّ لكل إطار، والمقياس يُخفَّف دخولًا وخروجًا والقصّ محصور داخل المصدر، والمؤشر يُخفى أثناء الكتابة، وورقة PNG ومسار SVG وفصول وبيان مناطق قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, hold_s?, ease_s?, captions?, hide_cursor_typing?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.elemzoom",
-  "purpose": "بوابة التكبير الواعي بالعنصر: كل نقرة تُحلّ إلى أصغر عنصر مكتشف حاوٍ ومقياس التكبير يُفتّ على العنصر زائد حشوة محصورًا بين حدين، والمناطق تُخفَّف وتُبقي والمتداخلة تندمج ومركز الكاميرا يخفّ نحو مركز العنصر والقصّ محصور داخل المصدر، واحتواء العنصر يُقاس لكل إطار إبقاء، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, elements, clicks, duration_s, fps?, width?, height?, pad_frac?, min_zoom?, max_zoom?, hold_s?, ease_s?, min_confidence?, captions?, rendered? | title+elements+clicks+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.settlezoom",
-  "purpose": "بوابة التكبير عند استقرار المؤشر: من سجل أحداث مؤشر تُكتشف الاستقرارات (بقاء داخل نصف قطر مدة كافية) ودفعات الكتابة وعناقيد النقرات وتتحول إلى مفتاحية تكبير بمقياس من الانتشار تندمج القريبة منها زمنًا ومكانًا، والكاميرا تستوفي بتخفيف smoothstep وتخرج إلى 1.0 في الفجوات الطويلة والقصّ محصور داخل المصدر، واحتواء المؤشر المستقر يُقاس لكل إطار استقرار، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, settle_s?, settle_radius?, hold_s?, ease_s?, min_zoom?, max_zoom?, merge_gap_s?, merge_dist?, typing_gap_s?, click_gap_s?, captions?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.clickblock",
-  "purpose": "بوابة كتل التكبير عند النقر: كل نقرة تصير كتلة تكبير تلقائية والكتل اليدوية المعلنة (قرص/مفتاح) تنضم إليها والمتداخلة أو المتجاورة القريبة مكانًا تندمج محتفظة بكل مصدر ونقرة وعنوان، والكاميرا تخفف وتنبض بين الكتل وتخرج إلى 1.0 في الفجوات والقصّ محصور داخل المصدر، واحتواء النقرات يُقاس لكل إطار كتلة وتموّج النقرة ثابت على الشاشة مقابل هالة مقيّسة بالمصدر يُقاسان لكل نقرة، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, blocks, duration_s, fps?, width?, height?, auto_zoom?, lead_s?, hold_s?, ease_s?, min_zoom?, max_zoom?, merge_gap_s?, merge_dist?, ripple_radius?, halo_radius?, auto?, captions?, rendered? | title+events+blocks+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.springseg",
-  "purpose": "بوابة مقاطع التكبير النابضة المندمجة: مقاطع إطارات نقر مفتاحية معلنة لكلٍّ منها نابضه الخاص (صلابة وتخميد) والمتداخلة أو المتجاورة القريبة مكانًا ومقياسًا ونابضًا تندمج محتفظة بكل عنوان وعضو، ومركز الكاميرا ولوغاريتم مقياسها يُكاملان بنابض درجة ثانية مخمد حرجيًا وتخرج إلى 1.0 في الفجوات والقصّ محصور في الإطار، والتجاوز عن الهدف وزمن الاستقرار واحتواء المركز تُقاس لكل مقطع، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, segments, duration_s, fps?, width?, height?, merge_gap_s?, merge_dist?, scale_tol?, stiffness?, damping_ratio?, min_zoom?, max_zoom?, captions?, rendered? | title+segments+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.activeregion",
-  "purpose": "بوابة قصّ المنطقة النشطة: مستطيلات نشاط مؤقّتة تتّحد في نافذة النظر لكل إطار وتتوسّع بالحشو وتأخذ نسبة أبعاد الإطار وتحترم أقصى تكبير وتُحصر داخل الإطار، ومركز القصّ ولوغاريتم عرضه يخفّان أسيًّا نحو الهدف (الخروج أسرع من الدخول) ويثبت عبر الخمول القصير ثم يعود للإطار الكامل، واحتواء مساحة النشاط ونسبة مساحة القصّ ومسافة الكاميرا وذروة سرعتها وتغطية التعليقات وسرعة قراءتها تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, samples, duration_s, fps?, width?, height?, padding?, window_s?, max_zoom?, min_weight?, smoothing_tau_s?, hold_s?, captions?, rendered? | title+samples+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.edgesettle",
-  "purpose": "بوابة كاميرا الحافة والاستقرار: مرساة تثبت بينما يهتز المؤشر داخل منطقة ميتة حولها والحركات الدقيقة تُكبت وتُعدّ، ولا يعاد تثبيتها إلا عند حافة — خروج من المنطقة الميتة ثم استقرار داخل نصف قطر الاستقرار مدة الاستقرار أو حدث نقر/مفتاح — ومركز القصّ ولوغاريتم مقياسه يخفّان أسيًّا نحو المرساة ويُحصر داخل الإطار، والمشغّلات وزمن الثبات ومسافة الكاميرا وذروة سرعتها واحتواء المؤشر وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, deadzone_px?, settle_radius_px?, settle_s?, zoom?, smoothing_tau_s?, captions?, rendered? | title+events+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  }
