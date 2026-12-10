@@ -1,0 +1,21 @@
+{
+  "capabilities": [
+    {
+      "id": "film.cue_mark_audit",
+      "inputs": "marks, beats[{start,end}], cues[t|{t}], fps?, allowed_silent?, accepted?",
+      "purpose_ar": "دقّق الإشارات الصوتية مقابل علامات مسماة وحدود beats: إشارة أبعد من إطار عن كل مرساة يتيمة، وبداية beat بلا إشارة قطع صامت إلا بإعلان allowed_silent"
+    },
+    {
+      "id": "film.cinema_shot",
+      "inputs": "brief{name, duration, design, moves[], lighting, finish, labels[], kind} | brief fields directly, accepted?",
+      "purpose_ar": "بريف لقطة سينمائية قبل الرندر وفحص قواعد بيت: كاميرا بطيئة إلزامية، orbit 10-40°، grain ≤0.05، bloom غير مسطح، ضوء رئيسي وhaze، مدة ضمن نطاق النوع"
+    }
+  ],
+  "demo": "examples/gates_cue_cinema_demo.json",
+  "demo_sha256": "73e2c06c6dfab38ccd25b990012ee49255913ad8084974ca3ff0cbffc2da26be",
+  "description": "بوابتا الإشارات الصوتية ولقطة السينما: تدقيق cues مقابل علامات مسماة وحدود beats بتسامح إطار واحد (1/fps شامل للحد) — يتيمة أبعد من إطار عن كل مرساة، وقطع صامت لبداية beat بلا إشارة إلا بإعلان allowed_silent — وبريف لقطة سينمائية مكتوب قبل الرندر (اسم/مدة/تصميم/حركات/إضاءة/تشطيب/عناوين/نوع) مع فحص قواعد بيت: حركة كاميرا إلزامية بطيئة من أنواع معروفة، orbit 10-40°، grain ≤0.05، bloom غير مسطح، ضوء رئيسي وhaze، مدة ضمن نطاق النوع (widget 2.5-3.5، cinematic 4-6، slow_reveal 7-9 تحذيرًا)، عناوين داخل الإطار وبارالاكس وفكرة واحدة. نمط plan/check/report/text/coverage بضمانات وإعفاءات accepted بكود وسبب. stdlib فقط، إعادة تنفيذ مستقلة من دراسة cue_mark_audit وcinema_shot_plan/cinema_house_check في القلم (film_check.py).",
+  "import_line": "from . import gates_cue_cinema",
+  "module": "gates_cue_cinema",
+  "plan_triggers": "إشارة صوتية cue علامات beats يتيمة قطع صامت تدقيق صوت لقطة سينمائية بريف كاميرا orbit grain bloom haze cinema shot",
+  "tests": 21
+}

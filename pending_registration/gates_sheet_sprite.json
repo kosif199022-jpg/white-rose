@@ -1,0 +1,22 @@
+{
+  "capabilities": [
+    {
+      "id": "film.shot_sheet",
+      "inputs": "sheet{logline,total_seconds,palette,dialogue,shots[]}, film?, fps?, measured?, accepted?",
+      "purpose_ar": "جدول لقطات مغلق: وسّعه لإطارات ones/twos عند fps واحكم على المجموع المعروف 8/12/20 والبطل الواحد واللوحة المغلقة وحد الرسومات والحوار الحرفي"
+    },
+    {
+      "id": "film.sprite_manifest",
+      "inputs": "image, width, height, frames[], animations[], film?, accepted? | manifest, measured?, film?, accepted?",
+      "purpose_ar": "جمّع مانيفست سبرايت للمشغّل من صورة وإطارات وحركات بخطوط زمنية fps/holds، واحكم على التداخل والمراجع وانحراف المرتكز وتطابق المقاس"
+    }
+  ],
+  "demo": "examples/gates_sheet_sprite_demo.json",
+  "demo_sha256": "19bcd8a94242f26a70387c39a15859395c9a720971530530de03504dc2eb6d2b",
+  "description": "قدرتان جديدتان من القلم الحي بعد 2817cf1 حتى 0395864، إعادة تنفيذ مستقلة stdlib فقط من دراسة shot_sheet_*/sprite_manifest_* في film_check.py: جدول لقطات مغلق (shot_sheet_schedule يوسّع لقطات ones/twos لإطارات عند fps مع ملخص لكل ثانية؛ بوابة ست ضمانات: إعلان، مجموع معروف 8/12/20 يطابق المعلن بتسامح 0.05ث والتصاق بلا فجوات، بطل واحد وحصة >60% تحذير، لوحة مغلقة، حد 3 رسومات لغير البطل، حوار حرفي ومقاس مطابق واكتمال) ومانيفست سبرايت (sprite_manifest_compile يبني مانيفست مشغّل بخطوط زمنية fps/holds؛ بوابة: rects داخل الصورة وغير متداخلة، مراجع حقيقية، fps ≤60، انحراف pivot تحذير >0.15 وخطأ >0.35، مجاميع صادقة بتسامح 0.01ث، تطابق مقاس/إطارات مقاسة واكتمال). handler الجدول يقبل sheet وحده (mode planning بمقاس مركّب معلن) أو حزمة بمقاس حقيقي، وhandler السبرايت يقبل مدخل تجميع أو manifest كاملًا. إعفاءات accepted بكود دقيق+سبب، والتحذير يسحب verified حتى بعد الإعفاء.",
+  "import_line": "from . import gates_sheet_sprite",
+  "module": "gates_sheet_sprite",
+  "plan_triggers": "جدول لقطات مغلق sakuga بطل لوحة ألوان رسومات ones twos مانيفست سبرايت أطلس pivot مرتكز sprite manifest shot sheet",
+  "test_file": "tests/test_gates_sheet_sprite.py",
+  "tests": 22
+}
