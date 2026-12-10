@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 71)
+        self.assertEqual(delegates, 73)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 77)
+        self.assertEqual(delegates, 79)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 67)
+        self.assertEqual(delegates, 69)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,11 +183,123 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 69)
+        self.assertEqual(delegates, 71)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count('"coverage": coverage()}'), 1)
+
+    def test_gate_waiver_default_shape(self):
+        raw = [{"code": "z-last", "severity": "warning"},
+               {"code": "a-first", "severity": "error"}]
+        final, waived = gate_report.gate_apply_accepted(
+            "demo", raw,
+            [{"code": "z-last", "reason": "ok"},
+             {"code": "a-first", "reason": "ok"},
+             {"code": "z-last", "reason": "again"}])
+        self.assertEqual(final, [])
+        # waived keeps accepted order, de-duplicated.
+        self.assertEqual(waived, ["z-last", "a-first"])
+
+    def test_gate_waiver_default_bad_waivers(self):
+        raw = [{"code": "a-first", "severity": "error"}]
+        final, waived = gate_report.gate_apply_accepted(
+            "demo", raw,
+            [{"code": "a-first"},
+             {"code": "nope", "reason": "x"}, "junk"])
+        self.assertEqual(waived, [])
+        # waiver errors come after remaining findings.
+        self.assertEqual(
+            [f["code"] for f in final],
+            ["a-first", "demo-accept-no-reason",
+             "demo-accept-unknown-code",
+             "demo-accept-no-reason"])
+        self.assertEqual(
+            final[1]["message"],
+            "finding 'a-first' is accepted with no reason")
+        self.assertEqual(
+            final[1]["hint"],
+            "accept only with exact code + reason")
+        self.assertEqual(
+            final[2]["message"],
+            "accepted code 'nope' matches no finding")
+        self.assertEqual(
+            final[2]["hint"],
+            "accept only a finding actually raised")
+        self.assertEqual(final[1]["guarantee"], "accepted")
+        self.assertEqual(final[1]["severity"], "error")
+
+    def test_gate_waiver_errors_first_shape(self):
+        raw = [{"code": "z-last", "severity": "warning"},
+               {"code": "a-first", "severity": "error"}]
+        final, waived = gate_report.gate_apply_accepted(
+            "demo", raw,
+            [{"code": "z-last", "reason": "ok"},
+             {"code": "a-first", "reason": "ok"}],
+            errors_first=True)
+        self.assertEqual(final, [])
+        # waived is sorted in this shape.
+        self.assertEqual(waived, ["a-first", "z-last"])
+
+    def test_gate_waiver_errors_first_bad_waivers(self):
+        raw = [{"code": "a-first", "severity": "error"}]
+        final, waived = gate_report.gate_apply_accepted(
+            "demo", raw,
+            [{"code": "a-first"},
+             {"code": "nope", "reason": "x"}, "junk"],
+            errors_first=True)
+        self.assertEqual(waived, [])
+        # waiver errors come before remaining findings.
+        self.assertEqual(
+            [f["code"] for f in final],
+            ["demo-accept-no-reason",
+             "demo-accept-unknown-code",
+             "demo-accept-no-reason", "a-first"])
+        self.assertEqual(
+            final[0]["message"],
+            "accepted finding without a reason")
+        self.assertEqual(
+            final[0]["hint"],
+            "give a reason for every waiver")
+        self.assertEqual(
+            final[1]["message"],
+            "accepted unknown code 'nope'")
+        self.assertEqual(
+            final[1]["hint"],
+            "waive only findings that exist")
+        self.assertEqual(final[0]["guarantee"], "accepted")
+
+    def test_gate_waiver_delegate_exact(self):
+        # openscreen is an errors_first delegate,
+        # vad_gate a default-shape delegate.
+        raw = [{"code": "openscreen-x",
+                "severity": "error"}]
+        final, waived = openscreen._apply_accepted(
+            raw, [{"code": "openscreen-x"}])
+        self.assertEqual(
+            final[0]["code"],
+            "openscreen-accept-no-reason")
+        self.assertEqual(waived, [])
+        raw = [{"code": "vad-x", "severity": "error"}]
+        final, waived = vad_gate._apply_accepted(
+            raw, [{"code": "vad-x", "reason": "ok"}])
+        self.assertEqual(final, [])
+        self.assertEqual(waived, ["vad-x"])
+
+    def test_gate_waiver_single_implementation(self):
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count(
+                "return _gate_apply_accepted(")
+        self.assertEqual(delegates, 71)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count('"-accept-no-reason"'), 2)
+        self.assertEqual(
+            shared.count('"-accept-unknown-code"'), 2)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
