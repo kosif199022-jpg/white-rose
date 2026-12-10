@@ -381,7 +381,7 @@ class AnimaticGateTests(unittest.TestCase):
 class AnimaticRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.animatic", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 220)
+        self.assertEqual(len(core.HANDLERS), 223)
 
     def test_measure_mode(self):
         payload = bundle()
