@@ -1,0 +1,392 @@
+{
+ "capabilities": 170,
+ "foldkey_failure": {
+  "by_code": {
+   "foldkey-display-mutated": 1,
+   "foldkey-film-undeclared": 1,
+   "foldkey-measured-mismatch": 1,
+   "foldkey-output-failed": 1,
+   "foldkey-sha-mismatch": 1,
+   "foldkey-source-undeclared": 1,
+   "foldkey-threshold-loose": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "keys",
+    "duplicates",
+    "near",
+    "display",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, items",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "folded key per item",
+     "stage": "keys",
+     "status": "covered"
+    },
+    {
+     "note": "exact-key groups, first wins",
+     "stage": "duplicates",
+     "status": "covered"
+    },
+    {
+     "note": "Jaccard pairs surfaced",
+     "stage": "near",
+     "status": "covered"
+    },
+    {
+     "note": "original text byte-identical",
+     "stage": "display",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 7,
+  "facts": {
+   "duplicate_count": 2,
+   "duplicate_share": 0.25,
+   "item_count": 8,
+   "largest_group": 2,
+   "near_pair_count": 0,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "unique_count": 6
+  },
+  "findings": [
+   {
+    "code": "foldkey-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film/corpus name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (collection + date)",
+    "message": "corpus source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-threshold-loose",
+    "guarantee": "near",
+    "hint": "keep near_threshold >= 0.70",
+    "message": "near threshold 0.60 merges unlike texts by accident",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship arabic_dedupe_index(...) verbatim",
+    "message": "shipped index is not the folded-key grouping of the declared items",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-display-mutated",
+    "guarantee": "display",
+    "hint": "carry original text byte-identical",
+    "message": "display text differs from the declared items; folding must never edit display",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin items+groups",
+    "severity": "error"
+   },
+   {
+    "code": "foldkey-output-failed",
+    "guarantee": "output",
+    "hint": "fix the job before shipping",
+    "message": "the dedupe index job failed",
+    "severity": "error"
+   }
+  ],
+  "foldkey_ready": false,
+  "foldkey_verified": false,
+  "ok": false,
+  "text": "foldkey: 7 error(s), 0 warning(s), foldkey_ready=False — BLOCKED\n[foldkey-film-undeclared] film/corpus name not declared\n[foldkey-source-undeclared] corpus source not declared\n[foldkey-threshold-loose] near threshold 0.60 merges unlike texts by accident\n[foldkey-measured-mismatch] shipped index is not the folded-key grouping of the declared items\n[foldkey-display-mutated] display text differs from the declared items; folding must never edit display\n[foldkey-sha-mismatch] sha256 does not pin items+groups\n[foldkey-output-failed] the dedupe index job failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "foldkey_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "keys",
+    "duplicates",
+    "near",
+    "display",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, items",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "folded key per item",
+     "stage": "keys",
+     "status": "covered"
+    },
+    {
+     "note": "exact-key groups, first wins",
+     "stage": "duplicates",
+     "status": "covered"
+    },
+    {
+     "note": "Jaccard pairs surfaced",
+     "stage": "near",
+     "status": "covered"
+    },
+    {
+     "note": "original text byte-identical",
+     "stage": "display",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "duplicate_count": 2,
+   "duplicate_share": 0.25,
+   "item_count": 8,
+   "largest_group": 2,
+   "near_pair_count": 0,
+   "sha256": "545b9b60f7027069bd8fdab00fa96c5f563def20b539a2f289d8565af48ec958",
+   "unique_count": 6
+  },
+  "findings": [],
+  "foldkey_ready": true,
+  "foldkey_verified": true,
+  "ok": true,
+  "text": "foldkey: 0 error(s), 0 warning(s), foldkey_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "foldkey_warnings": {
+  "by_code": {
+   "foldkey-near-pairs": 1,
+   "foldkey-threshold-noticeable": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "keys",
+    "duplicates",
+    "near",
+    "display",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, items",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "folded key per item",
+     "stage": "keys",
+     "status": "covered"
+    },
+    {
+     "note": "exact-key groups, first wins",
+     "stage": "duplicates",
+     "status": "covered"
+    },
+    {
+     "note": "Jaccard pairs surfaced",
+     "stage": "near",
+     "status": "covered"
+    },
+    {
+     "note": "original text byte-identical",
+     "stage": "display",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "duplicate_count": 2,
+   "duplicate_share": 0.285714,
+   "item_count": 7,
+   "largest_group": 2,
+   "near_pair_count": 1,
+   "sha256": "606af92c6717f40ed210de5ab08ed0431cc8aa4d7650e8c8c5e9cc6283b9f831",
+   "unique_count": 5
+  },
+  "findings": [
+   {
+    "code": "foldkey-threshold-noticeable",
+    "guarantee": "near",
+    "hint": "tighten toward 0.90",
+    "message": "near threshold 0.75 is loose",
+    "severity": "warning"
+   },
+   {
+    "code": "foldkey-near-pairs",
+    "guarantee": "near",
+    "hint": "confirm each pair is truly distinct",
+    "message": "1 near-duplicate pair(s) surfaced, not auto-merged",
+    "severity": "warning"
+   }
+  ],
+  "foldkey_ready": false,
+  "foldkey_verified": false,
+  "ok": true,
+  "text": "foldkey: 0 error(s), 2 warning(s), foldkey_ready=False — SHIPS\n[foldkey-threshold-noticeable] near threshold 0.75 is loose\n[foldkey-near-pairs] 1 near-duplicate pair(s) surfaced, not auto-merged",
+  "waived": [],
+  "warnings": 2
+ },
+ "sample_application": {
+  "duplicate_count": 2,
+  "duplicate_share": 0.25,
+  "entries": [
+   {
+    "display": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "id": "dua-001",
+    "is_duplicate": false,
+    "key": "اللهم اشرح لي صدري ويسر لي امري",
+    "representative_id": "dua-001"
+   },
+   {
+    "display": "اللهم اشرح لي صدري ويسر لي امري",
+    "id": "dua-002",
+    "is_duplicate": true,
+    "key": "اللهم اشرح لي صدري ويسر لي امري",
+    "representative_id": "dua-001"
+   },
+   {
+    "display": "يا رب ارزقني راحة البال وطمأنينة القلب",
+    "id": "dua-003",
+    "is_duplicate": false,
+    "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+    "representative_id": "dua-003"
+   },
+   {
+    "display": "يا رب ارزقنى راحه البال وطمأنينه القلب!",
+    "id": "dua-004",
+    "is_duplicate": true,
+    "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+    "representative_id": "dua-003"
+   },
+   {
+    "display": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+    "id": "dua-005",
+    "is_duplicate": false,
+    "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+    "representative_id": "dua-005"
+   },
+   {
+    "display": "سبحان الله وبحمده سبحان الله العظيم",
+    "id": "dua-006",
+    "is_duplicate": false,
+    "key": "سبحان الله وبحمده سبحان الله العظيم",
+    "representative_id": "dua-006"
+   },
+   {
+    "display": "حسبي الله لا إله إلا هو عليه توكلت",
+    "id": "dua-007",
+    "is_duplicate": false,
+    "key": "حسبي الله لا اله الا هو عليه توكلت",
+    "representative_id": "dua-007"
+   },
+   {
+    "display": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+    "id": "dua-008",
+    "is_duplicate": false,
+    "key": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره",
+    "representative_id": "dua-008"
+   }
+  ],
+  "groups": [
+   {
+    "key": "اللهم اشرح لي صدري ويسر لي امري",
+    "member_ids": [
+     "dua-001",
+     "dua-002"
+    ],
+    "representative_id": "dua-001"
+   },
+   {
+    "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+    "member_ids": [
+     "dua-003",
+     "dua-004"
+    ],
+    "representative_id": "dua-003"
+   },
+   {
+    "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+    "member_ids": [
+     "dua-005"
+    ],
+    "representative_id": "dua-005"
+   },
+   {
+    "key": "سبحان الله وبحمده سبحان الله العظيم",
+    "member_ids": [
+     "dua-006"
+    ],
+    "representative_id": "dua-006"
+   },
+   {
+    "key": "حسبي الله لا اله الا هو عليه توكلت",
+    "member_ids": [
+     "dua-007"
+    ],
+    "representative_id": "dua-007"
+   },
+   {
+    "key": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره",
+    "member_ids": [
+     "dua-008"
+    ],
+    "representative_id": "dua-008"
+   }
+  ],
+  "item_count": 8,
+  "largest_group": 2,
+  "multi_group_count": 2,
+  "near_pair_count": 0,
+  "near_pairs": [],
+  "near_threshold": 0.9,
+  "sha256": "545b9b60f7027069bd8fdab00fa96c5f563def20b539a2f289d8565af48ec958",
+  "status": "completed",
+  "unique_count": 6
+ },
+ "sha256": "6c62096c268389458b293f3cd94e4a32109612ad9f8dbbbbeb455337a8ef6946"
+}
