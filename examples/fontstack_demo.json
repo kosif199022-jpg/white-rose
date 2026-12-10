@@ -1,0 +1,404 @@
+{
+ "capabilities": 161,
+ "fontstack_failure": {
+  "by_code": {
+   "fontstack-cluster-split": 1,
+   "fontstack-fallback-heavy": 1,
+   "fontstack-film-unnamed": 1,
+   "fontstack-marks-missing": 1,
+   "fontstack-measured-mismatch": 1,
+   "fontstack-output-failed": 1,
+   "fontstack-sha-mismatch": 1,
+   "fontstack-shaping-missing": 1,
+   "fontstack-tofu": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "clusters",
+    "shaping",
+    "budget",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمكدّس المرتّب مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "كل عنقود مغطى، صفر توفو",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "الأساس+العلامة لا ينفصلان",
+     "stage": "clusters",
+     "status": "covered"
+    },
+    {
+     "note": "المقاطع العربية تحتفظ بالتشكيل",
+     "stage": "shaping",
+     "status": "covered"
+    },
+    {
+     "note": "حصة البدائل محدودة",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "الحل معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشكيل المقاطع وتصييرها للمُصيِّر",
+     "stage": "render",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 9,
+  "facts": {
+   "covered": 9,
+   "fallback_chars": 6,
+   "fallback_ratio": 0.315789,
+   "families": [
+    "Fake Arabic",
+    "Symbols"
+   ],
+   "max_runs": 4,
+   "per_font": [
+    {
+     "chars": 12,
+     "clusters": 7,
+     "family": "Fake Arabic"
+    },
+    {
+     "chars": 6,
+     "clusters": 6,
+     "family": "Symbols"
+    }
+   ],
+   "required": 10,
+   "sha256": "6a1745efc1422d013ece3446266979c13880e9ed00746d26f8adf80304e45c96",
+   "tofu": [
+    "U+1F54C"
+   ],
+   "total_chars": 19,
+   "unused_fonts": []
+  },
+  "findings": [
+   {
+    "code": "fontstack-film-unnamed",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "the film is not named",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-tofu",
+    "guarantee": "coverage",
+    "hint": "add a fallback font covering them, or change the words",
+    "message": "1 codepoint(s) no font covers: U+1F54C",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-cluster-split",
+    "guarantee": "clusters",
+    "hint": "resolve clusters whole, never per character",
+    "message": "1 shipped run(s) start with a mark: a base+mark cluster was split across fonts",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-shaping-missing",
+    "guarantee": "shaping",
+    "hint": "Arabic runs need init/medi/fina",
+    "message": "font 'Fake Arabic' carries 5 Arabic cluster(s) without init, medi, fina: joins will break",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-marks-missing",
+    "guarantee": "shaping",
+    "hint": "tashkeel needs mark/mkmk",
+    "message": "font 'Fake Arabic' carries tashkeel without mark, mkmk",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-fallback-heavy",
+    "guarantee": "budget",
+    "hint": "pick a primary font covering the text",
+    "message": "fallback fonts carry 31.6% of characters (max 25%): the display font is not carrying the words",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship font_stack_resolve output verbatim",
+    "message": "shipped resolution is not the declared stack+texts resolution",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the resolver sha256",
+    "message": "resolution sha256 does not match the re-derived resolution",
+    "severity": "error"
+   },
+   {
+    "code": "fontstack-output-failed",
+    "guarantee": "output",
+    "hint": "fix the resolve before shipping",
+    "message": "the font-stack resolve failed",
+    "severity": "error"
+   }
+  ],
+  "fontstack_ready": false,
+  "fontstack_verified": false,
+  "ok": false,
+  "text": "fontstack: 9 error(s), 0 warning(s), fontstack_ready=False — BLOCKED\n[fontstack-film-unnamed] the film is not named\n[fontstack-tofu] 1 codepoint(s) no font covers: U+1F54C\n[fontstack-cluster-split] 1 shipped run(s) start with a mark: a base+mark cluster was split across fonts\n[fontstack-shaping-missing] font 'Fake Arabic' carries 5 Arabic cluster(s) without init, medi, fina: joins will break\n[fontstack-marks-missing] font 'Fake Arabic' carries tashkeel without mark, mkmk\n[fontstack-fallback-heavy] fallback fonts carry 31.6% of characters (max 25%): the display font is not carrying the words\n[fontstack-measured-mismatch] shipped resolution is not the declared stack+texts resolution\n[fontstack-sha-mismatch] resolution sha256 does not match the re-derived resolution\n[fontstack-output-failed] the font-stack resolve failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "fontstack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "clusters",
+    "shaping",
+    "budget",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمكدّس المرتّب مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "كل عنقود مغطى، صفر توفو",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "الأساس+العلامة لا ينفصلان",
+     "stage": "clusters",
+     "status": "covered"
+    },
+    {
+     "note": "المقاطع العربية تحتفظ بالتشكيل",
+     "stage": "shaping",
+     "status": "covered"
+    },
+    {
+     "note": "حصة البدائل محدودة",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "الحل معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشكيل المقاطع وتصييرها للمُصيِّر",
+     "stage": "render",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "covered": 22,
+   "fallback_chars": 3,
+   "fallback_ratio": 0.052632,
+   "families": [
+    "Amiri",
+    "Symbols"
+   ],
+   "max_runs": 4,
+   "per_font": [
+    {
+     "chars": 54,
+     "clusters": 33,
+     "family": "Amiri"
+    },
+    {
+     "chars": 3,
+     "clusters": 3,
+     "family": "Symbols"
+    }
+   ],
+   "required": 22,
+   "sha256": "e6da681dac98f61db7ca89bdc22c6c82972a373b25353fe074494e62cf0ca437",
+   "tofu": [],
+   "total_chars": 57,
+   "unused_fonts": []
+  },
+  "findings": [],
+  "fontstack_ready": true,
+  "fontstack_verified": true,
+  "ok": true,
+  "text": "fontstack: 0 error(s), 0 warning(s), fontstack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "fontstack_warnings": {
+  "by_code": {
+   "fontstack-unused-font": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "clusters",
+    "shaping",
+    "budget",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمكدّس المرتّب مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "كل عنقود مغطى، صفر توفو",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "الأساس+العلامة لا ينفصلان",
+     "stage": "clusters",
+     "status": "covered"
+    },
+    {
+     "note": "المقاطع العربية تحتفظ بالتشكيل",
+     "stage": "shaping",
+     "status": "covered"
+    },
+    {
+     "note": "حصة البدائل محدودة",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "الحل معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشكيل المقاطع وتصييرها للمُصيِّر",
+     "stage": "render",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "covered": 22,
+   "fallback_chars": 3,
+   "fallback_ratio": 0.052632,
+   "families": [
+    "Amiri",
+    "Symbols",
+    "Latin Display"
+   ],
+   "max_runs": 4,
+   "per_font": [
+    {
+     "chars": 54,
+     "clusters": 33,
+     "family": "Amiri"
+    },
+    {
+     "chars": 3,
+     "clusters": 3,
+     "family": "Symbols"
+    },
+    {
+     "chars": 0,
+     "clusters": 0,
+     "family": "Latin Display"
+    }
+   ],
+   "required": 22,
+   "sha256": "9aa1f704905f0d3d5294c192a6e907b0357ff3fcd2118c33d6a499203ee7fa51",
+   "tofu": [],
+   "total_chars": 57,
+   "unused_fonts": [
+    "Latin Display"
+   ]
+  },
+  "findings": [
+   {
+    "code": "fontstack-unused-font",
+    "guarantee": "budget",
+    "hint": "drop dead fonts from the stack",
+    "message": "font(s) never used: Latin Display",
+    "severity": "warning"
+   }
+  ],
+  "fontstack_ready": false,
+  "fontstack_verified": false,
+  "ok": true,
+  "text": "fontstack: 0 error(s), 1 warning(s), fontstack_ready=False — SHIPS\n[fontstack-unused-font] font(s) never used: Latin Display",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_lines": [
+  {
+   "runs": [
+    {
+     "clusters": 19,
+     "font": 0,
+     "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي "
+    },
+    {
+     "clusters": 1,
+     "font": 1,
+     "text": "★"
+    }
+   ],
+   "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي ★"
+  },
+  {
+   "runs": [
+    {
+     "clusters": 13,
+     "font": 0,
+     "text": "وَيَسِّرْ لِي أَمْرِي "
+    },
+    {
+     "clusters": 1,
+     "font": 1,
+     "text": "☾"
+    },
+    {
+     "clusters": 1,
+     "font": 0,
+     "text": " "
+    },
+    {
+     "clusters": 1,
+     "font": 1,
+     "text": "♥"
+    }
+   ],
+   "text": "وَيَسِّرْ لِي أَمْرِي ☾ ♥"
+  }
+ ],
+ "sha256": "9a5c1f5efcbbf05c20602be70f13734c50497edf733b20d9d1126743d4b82965"
+}
