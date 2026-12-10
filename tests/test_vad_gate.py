@@ -272,7 +272,7 @@ class HandlerTests(unittest.TestCase):
 
     def test_registered_and_planned(self):
         self.assertIn("film.vad_gate", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 211)
+        self.assertEqual(len(core.HANDLERS), 212)
         plan = core.plan("قسّم صوت الدعاء كلام وصمت vad")
         self.assertIn("film.vad_gate",
                       [s["id"] for s in plan["steps"]])
