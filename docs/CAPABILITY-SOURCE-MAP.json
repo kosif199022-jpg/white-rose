@@ -1,606 +1,607 @@
 {
-  "schema": "white-rose.source-map.v1",
-  "warning": "ارتباط الوظيفة بالمصدر لا يثبت تكافؤًا ولا يُحسب نقلًا كاملًا. لا تعتمد نواة التشغيل على هذه المصادر. ذكْر أداة تشغيل مرتبطة لا يعني أن تكافؤ المشروع أو برامجه تحقق.",
-  "sources": [
-    {
-      "repo": "kosif199022-jpg/mafateeh-al-tharwa",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "a182735f5523f0b99a046c96416416e6d7760e41",
-      "evidence_status": "documented_with_code_surface",
-      "evidence_path": "FEATURES-MASTER.md",
-      "related_implemented_primitives": [
-        "reader.seek",
-        "reader.search",
-        "reader.annotations",
-        "audio.ambience_plan",
-        "audio.mix_wav",
-        "audio.waveform",
-        "reader.pdf_text",
-        "audio.wave_align",
-        "audio.wave_exact",
-        "audit.materiality"
-      ],
-      "still_not_transferred": "قارئ PDF ومحاذاة الموجة ±6ث والأهمية النسبية تم؛ أضيفت محاذاة العيّنات للنسخ PCM المطابقة فقط. بقي: TTS والمحاذاة الدقيقة بين تسجيلات تغيرت فيها العيّنات."
-    },
-    {
-      "repo": "kosif199022-jpg/mafateeh-al-tharwa2",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "fc8518662be5511cc7b09d5317875a7677a343b1",
-      "evidence_status": "related_variant",
-      "evidence_path": "project manifest؛ التكافؤ غير مثبت",
-      "related_implemented_primitives": [
-        "reader.seek",
-        "reader.search",
-        "audio.mix_wav"
-      ],
-      "still_not_transferred": "لا فجوة قابلة للنقل — جُردت 2026-12-09 (S28): v2 لقطة نشر أقدم (8 التزامات، HEAD fc851866) أضيق من v1 (204 التزامًا)؛ لا واجهة قارئ زائدة عن v1؛ الباقي: Piper/Gemini TTS وخدمات خارجية فقط."
-    },
-    {
-      "repo": "kosif199022-jpg/-",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "a48db7e95373f72a504ac818a3e361b2f0bdd2e2",
-      "evidence_status": "documented",
-      "evidence_path": "README.md (ALTAREEQ)",
-      "related_implemented_primitives": [
-        "audit.trial_balance",
-        "audit.reconcile",
-        "audit.rollforward",
-        "audit.period_close"
-      ],
-      "still_not_transferred": "قائمة قفل الفترات تم؛ بقي: محاسبة الأعمال الكاملة والشجرة."
-    },
-    {
-      "state": "excluded_security",
-      "count": 1,
-      "related_implemented_primitives": []
-    },
-    {
-      "repo": "kosif199022-jpg/moon",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "52baec7a598ecbfb42db97c2e9e3e6ed852781f5",
-      "evidence_status": "documented",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [
-        "audit.trial_balance",
-        "audit.sample",
-        "audit.journal_flags",
-        "audit.rollforward"
-      ],
-      "still_not_transferred": "ملف مراجعة مهني وأهمية نسبية ومخاطر"
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-audit-studio",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "60352af4dd095b7def57dfa32f5a20f74b7fc003",
-      "evidence_status": "code",
-      "evidence_path": "agent.js; reference-registry.js",
-      "related_implemented_primitives": [
-        "audit.sample",
-        "audit.provenance",
-        "audit.rollforward",
-        "audit.materiality"
-      ],
-      "still_not_transferred": "الأهمية النسبية (نموذج حسابي) تم؛ بقي: المعايير المهنية كاملة."
-    },
-    {
-      "repo": "kosif199022-jpg/smart-trial-balance-review",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "9b646fd704b0f5ccf48c8bce7877e96e3783335b",
-      "evidence_status": "code",
-      "evidence_path": "js/mapping.js",
-      "related_implemented_primitives": [
-        "audit.trial_balance",
-        "audit.reconcile",
-        "audit.rollforward",
-        "audit.coa_map"
-      ],
-      "still_not_transferred": "تعيين دليل الحسابات تم؛ بقي: التحليل المركب."
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-audit-pro",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "1be540e2b397ea2106b931a0fbde1c174e6558a9",
-      "evidence_status": "code",
-      "evidence_path": "lib/reviewer-board.ts",
-      "related_implemented_primitives": [
-        "audit.journal_flags",
-        "audit.provenance",
-        "audit.approval_board"
-      ],
-      "still_not_transferred": "سجل الاعتماد والتفويض (نموذج) تم؛ بقي: تكامل المجلس مع أنظمة خارجية."
-    },
-    {
-      "repo": "kosif199022-jpg/new",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "e0a0cc351f6620416a649f62b05d00c83bed5848",
-      "evidence_status": "needs_review",
-      "evidence_path": "README.md غير موجود في الفحص الأول",
-      "related_implemented_primitives": [],
-      "still_not_transferred": "لا شيء قابل للنقل — مستندات تخطيط فقط، بلا كود (استُكشف 2026-12-09)."
-    },
-    {
-      "repo": "kosif199022-jpg/see",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "43ba3a9ee8333a479639aafba77a164a5a678efb",
-      "evidence_status": "documented_with_code_surface",
-      "evidence_path": "README.md; package.json",
-      "related_implemented_primitives": [
-        "audit.provenance",
-        "audit.evidence_bundle",
-        "audit.permission_log"
-      ],
-      "still_not_transferred": "حزمة الأدلة وسجل الصلاحيات تم؛ بقي: مسارات مجلس التدقيق ورفع الأدلة ضمن الإذن فقط."
-    },
-    {
-      "repo": "kosif199022-jpg/whatsapp-personal-bridge",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "85a7562656364040d1e00ea9c12d11f0e16b2160",
-      "evidence_status": "documented",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [],
-      "still_not_transferred": "مرجع لطابور وتفويض؛ لا تمكين لإرسال أو تحكم عن بُعد دون تكليف ومراجعة"
-    },
-    {
-      "repo": "kosif199022-jpg/think",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "4fb0c8c5e05a71a23e3e838798e31abd06c1f257",
-      "evidence_status": "code",
-      "evidence_path": "src/kosif_think/cli.py; src/kosif_think/lanes/reasoning/strategies.py",
-      "related_implemented_primitives": [
-        "think.retrieve_rules",
-        "think.compare_options",
-        "think.skill_mix",
-        "think.fts_index"
-      ],
-      "still_not_transferred": "بحث FTS المحلي تم؛ بقي: مزودو الاستدلال والبحث الخارجيون وصحة الأدلة."
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-omni",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "a5d3c64dd85c60164c436f3ac6248a9cd411cc86",
-      "evidence_status": "code",
-      "evidence_path": "mcp-server/kosif_mcp/atlas.py; mcp-server/kosif_mcp/__main__.py",
-      "related_implemented_primitives": [
-        "think.retrieve_rules",
-        "think.skill_mix",
-        "think.fts_index"
-      ],
-      "still_not_transferred": "فهرس FTS تم؛ بقي: الخدمات المتخصصة."
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-atlas-private",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "bf923746d42679c1ab3bcf3987dabd952b95415f",
-      "evidence_status": "restricted_reference",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [],
-      "still_not_transferred": "لا نقل لأطلس مقيد؛ يمكن استنتاج مواصفات عامة"
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-atlas",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "99bb108dff169880dd531359f474a01b73c4b233",
-      "evidence_status": "reference_only",
-      "evidence_path": "README.md; NOTICES.md",
-      "related_implemented_primitives": [
-        "think.skill_mix"
-      ],
-      "still_not_transferred": "لم يُنقل الأطلس نفسه؛ الاختيار يعمل على بطاقات صريحة ومجموعة أصلية صغيرة"
-    },
-    {
-      "repo": "kosif199022-jpg/100-superskills",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "af7a5dc3778c0e68ef935349a5c1650d15688277",
-      "evidence_status": "mixed",
-      "evidence_path": "tools/build.py; skills/claude-animation-studio/scripts/qa.py",
-      "related_implemented_primitives": [
-        "prompt.stages",
-        "render.frame_shards",
-        "think.skill_mix",
-        "think.cap_pack"
-      ],
-      "still_not_transferred": "بناء الحزم تم؛ بقي: تكافؤ قدرات المستودع كاملًا."
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-studio",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "c9fce48e666335bf3b290697782db497cf3a9190",
-      "evidence_status": "code",
-      "evidence_path": "edit_pack.py; judge.py",
-      "related_implemented_primitives": [
-        "visual.svg",
-        "render.stroke_png",
-        "look.palette",
-        "look.mask_align",
-        "visual.export_ora",
-        "visual.stroke_reveal",
-        "visual.pressure_png",
-        "visual.bezier",
-        "edit.scene_history"
-      ],
-      "still_not_transferred": "التعديل الجزئي وإلغاء التعديلات (تراجع/إعادة) تم؛ بقي: إعادة الرسم من الصور طبق الأصل كاملًا.",
-      "related_explicit_local_runner": [
-        "white_rose.local_draw"
-      ],
-      "related_standalone_tools": [
-        "visual.regional_recolor"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-render-lab",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "1e0b9d9a692da26aadadfcbc843043459d67e498",
-      "evidence_status": "code",
-      "evidence_path": "scripts/render.py; .github/workflows/kosif-render.yml",
-      "related_implemented_primitives": [
-        "render.frame_shards",
-        "visual.stroke_reveal",
-        "fx.rain_paths",
-        "motion.track",
-        "render.job_retry"
-      ],
-      "still_not_transferred": "إعادة المحاولة تم؛ بقي: العمال الموزعون.",
-      "related_explicit_local_runner": [
-        "white_rose.local_draw",
-        "white_rose.local_edit"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-one",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "2529473ff7770ca33eebc4010dff605d7e4619d4",
-      "evidence_status": "code",
-      "evidence_path": "tools/kosif-one/scripts/plan.py; tools/kosif-mimic/scripts/mm_analyze.py",
-      "related_implemented_primitives": [
-        "edit.edl",
-        "look.color_transfer",
-        "look.rank_masks",
-        "direct.production_brief",
-        "direct.camera_motion",
-        "visual.shot_analysis",
-        "visual.video_analysis",
-        "text.font_match"
-      ],
-      "still_not_transferred": "تحليل الصور الثابتة والفيديو التلقائي ومرجع الخطوط (مطابقة خط مرجعي بالرسم والمقارنة) تم؛ بقي: النشر الاختياري.",
-      "related_explicit_local_runner": [
-        "white_rose.local_edit"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-earth-ci-fork",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "b324b99a6d649da1be3c687b5d9f3e4ca860a83e",
-      "evidence_status": "mixed",
-      "evidence_path": "docs/product/THREE_ENTRY_IMPLEMENTATION_GAPS_AR.md; ui/core/capabilities.json",
-      "related_implemented_primitives": [
-        "audit.trial_balance",
-        "audit.journal_flags",
-        "audit.sample",
-        "audit.rollforward",
-        "audit.period_close"
-      ],
-      "still_not_transferred": "قائمة قفل الفترات تم؛ بقي: الدفاتر والقيود العكس والضرائب والمخزون والرواتب."
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-wow",
-      "state": "empty",
-      "related_implemented_primitives": []
-    },
-    {
-      "repo": "kosif199022-jpg/fastify-motion-bro",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "cb7fbd2502e38f0c536c2be2e119e85663ec5995",
-      "evidence_status": "code",
-      "evidence_path": "scripts/planner.mjs; web/motion.js; scripts/qa.py",
-      "related_implemented_primitives": [
-        "direct.shot_plan",
-        "edit.timeline",
-        "edit.edl",
-        "direct.production_brief",
-        "direct.camera_motion",
-        "direct.shot_board"
-      ],
-      "still_not_transferred": "لوحة اللقطات وطبقة الموجات المرسومة أُعيد تنفيذهما؛ لم يُنقل استوديو الويب أو مسار التوليد الخارجي.",
-      "related_explicit_local_runner": [
-        "white_rose.local_edit",
-        "white_rose.local_draw"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/app",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "4fa8a7c2a6a81a7c901d79465b12b6cd761ec24b",
-      "evidence_status": "code_surface",
-      "evidence_path": "README.md; basma_media.py",
-      "related_implemented_primitives": [
-        "edit.edl",
-        "edit.srt",
-        "direct.word_shots",
-        "direct.production_brief"
-      ],
-      "still_not_transferred": "واجهة الموشن وتوليد فيديو عربي",
-      "related_explicit_local_runner": [
-        "white_rose.local_edit"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/kosif-tool",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "90099c5ec5aa64ca0774a7f0aeea96ff5abeeb98",
-      "evidence_status": "code",
-      "evidence_path": "tools/render_html.cjs; tools/verify_video.py",
-      "related_implemented_primitives": [
-        "render.frame_shards",
-        "render.png_integrity",
-        "edit.frame_clock",
-        "audio.mix_wav",
-        "edit.media_manifest",
-        "edit.html_report",
-        "edit.reencode"
-      ],
-      "still_not_transferred": "تقرير HTML وفحص وسائط نسخ الإنتاج وإعادة الترميز المتقدمة تم؛ بقي: تصيير HTML — غير قابل للنقل (2026-12-09): tools/render_html.cjs يصيّر بلا رأس عبر Chromium مع Playwright (Node 22) + ffmpeg؛ لا Chromium ولا Playwright (بايثون/Node) محليًا، وstdlib/PIL لا تنفذ محرك HTML/CSS حقيقيًا.",
-      "related_explicit_local_runner": [
-        "white_rose.local_edit"
-      ],
-      "related_standalone_tools": [
-        "captions.srt_ingest",
-        "audio.aac_packet_copy"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/ai-style-atlas-prompts",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "e557c99378b731c0c13b6dc3e742897daa38b6c9",
-      "evidence_status": "reference_only",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [
-        "prompt.template_catalog"
-      ],
-      "still_not_transferred": "كتالوج القوالب (بيانات وصفية + أمثلة تركيبية) تم؛ المصدر بلا رخصة معلنة — نصوص القوالب الأصلية لم تُنقل."
-    },
-    {
-      "repo": "kosif199022-jpg/black-dragon-skill",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "74312374fa076f4977e21de832cc0b7096e0ded0",
-      "evidence_status": "code",
-      "evidence_path": "scripts/rd.py; references/APPS_CAPABILITIES.md",
-      "related_implemented_primitives": [
-        "direct.shot_plan",
-        "edit.edl",
-        "prompt.stages",
-        "direct.production_brief"
-      ],
-      "still_not_transferred": "توليد خارجي وتصنيع فيديو من الأوامر والمواد ضمن الإذن"
-    },
-    {
-      "repo": "kosif199022-jpg/golden-dragon-alloy-private",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "cf87f36ff1301763f1b7c57f3103147cba7a0fd2",
-      "evidence_status": "code",
-      "evidence_path": "red-rose/rose.py; red-rose/agent/mimic/README.md",
-      "related_implemented_primitives": [
-        "prompt.stages",
-        "edit.srt",
-        "edit.timeline",
-        "look.palette",
-        "look.color_transfer",
-        "look.mask_align",
-        "look.rank_masks",
-        "direct.production_brief",
-        "direct.word_shots",
-        "visual.pressure_png",
-        "rig.two_bone",
-        "fx.rain_paths",
-        "motion.track",
-        "rig.solve_sequence",
-        "rig.contact_qa",
-        "text.word_track",
-        "direct.bg_rotation",
-        "direct.reel_assemble",
-        "render.reel_render"
-      ],
-      "still_not_transferred": "تجميع الريل وتتبع النص وتدوير الخلفيات والرندر الفعلي للريل والصوت الأصلي تم؛ بقي: توليد فيديو خارجي (محظور إقليميًا).",
-      "related_explicit_local_runner": [
-        "white_rose.local_draw",
-        "white_rose.local_edit"
-      ]
-    },
-    {
-      "repo": "kosif199022-jpg/register",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "050d3d03b4efbe1c4b0e82cf0a969ecf5dfb49c7",
-      "evidence_status": "reference_only",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [],
-      "still_not_transferred": "مرجع DNS وليس اعتمادًا أو قدرة تشغيل"
-    },
-    {
-      "repo": "kosif199022-jpg/red-rose-outputs",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "2bd9b6d0d7090c601418784a46fc3f4101a5df7a",
-      "evidence_status": "outputs_only",
-      "evidence_path": "README.md",
-      "related_implemented_primitives": [],
-      "still_not_transferred": "لا ترحيل للمخرجات والمواد أو بيانات المهام"
-    },
-    {
-      "repo": "kosif199022-jpg/living-pen",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "05ff3e376cbbe07a486e18a478b5ba85ff65b198",
-      "evidence_status": "code",
-      "evidence_path": "engine/film_typography.py (arabic_copy, arabic_shaping_conformance); engine/arabic_shape.py (shape); engine/living_pen; engine/pen_director.py",
-      "related_implemented_primitives": [
-        "audio.beat_map",
-        "audio.health",
-        "audio.loudnorm_job",
-        "audio.wave_align",
-        "direct.camera_motion",
-        "direct.camera_moves",
-        "direct.character_build",
-        "direct.character_camera",
-        "direct.checkin",
-        "direct.critic",
-        "direct.director_rules",
-        "direct.explainer_rubric",
-        "direct.film_plan",
-        "direct.pov_shot",
-        "direct.production_brief",
-        "direct.project_bible",
-        "direct.project_truth",
-        "direct.shot_plan",
-        "direct.six_beat",
-        "direct.storyboard_core",
-        "direct.studio_review",
-        "edit.delivery_check",
-        "edit.determinism",
-        "edit.export_check",
-        "edit.export_hd",
-        "edit.film_publish_gate",
-        "edit.film_qa",
-        "edit.lrc_import",
-        "edit.motif_review",
-        "edit.segment_sync",
-        "edit.ship_gate",
-        "edit.two_gate_approval",
-        "edit.word_timeline",
-        "film.arabic_spell",
-        "film.caption_qa",
-        "film.font_qa",
-        "film.grade_lut",
-        "fx.rain_paths",
-        "look.colour_scheme",
-        "look.grade",
-        "look.palette_gate",
-        "look.palette_lab",
-        "look.style_crosswalk",
-        "look.style_kit_review",
-        "motion.arap_deform",
-        "motion.avatar_package",
-        "motion.cartoon_timing",
-        "motion.craft",
-        "motion.expression_sheet",
-        "motion.lip_sync",
-        "motion.seek_t",
-        "motion.shape_morph",
-        "motion.track",
-        "motion.two_view",
-        "motion.viseme_track",
-        "motion.walk_cycle",
-        "physics.collision",
-        "prompt.mj_prompt",
-        "prompt.promo_post",
-        "prompt.stages",
-        "render.film_render",
-        "render.oracle",
-        "render.panorama_stitch",
-        "render.stroke_png",
-        "render.texture_atlas",
-        "render.tiled_upscale",
-        "rig.contact_qa",
-        "rig.solve_sequence",
-        "rig.two_bone",
-        "text.arabic_copy",
-        "text.arabic_justify",
-        "text.arabic_shaping",
-        "text.font_metrics",
-        "text.kinetic_words",
-        "text.live_lyrics",
-        "text.lyric_align",
-        "text.lyric_layout",
-        "text.lyric_story",
-        "text.word_alignment",
-        "visual.anatomy",
-        "visual.bezier",
-        "visual.evidence_wall",
-        "visual.export_ora",
-        "visual.handwriting",
-        "visual.ink_sim",
-        "visual.interpolate",
-        "visual.painting_reveal",
-        "visual.perspective",
-        "visual.pressure_png",
-        "visual.stroke_reveal",
-        "visual.stroke_schedule",
-        "visual.svg",
-        "visual.svg_export",
-        "visual.whiteboard_doodle",
-        "visual.whiteboard_paint",
-        "visual.wireframe_reveal"
-      ],
-      "still_not_transferred": "رندر الفيلم الفعلي وضبط السطور العربية وقياس عرض الخط واختيار خط النظام والمشي التلقائي مع موازنة الجذع والتصادم ومحاكاة الحبر تم؛ بقي: HarfBuzz الكامل فقط.",
-      "related_explicit_local_runner": [
-        "white_rose.local_draw",
-        "white_rose.local_draw:edge_vignette (Living Pen film_lighting.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L98-L108)",
-        "white_rose.local_draw:camera_roll (Living Pen teach/drawing/cinematic-composition.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L18)",
-        "white_rose.produce:vector (Living Pen engine/toolbox.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L72-L74; native Inkscape 1.4)",
-        "white_rose.produce:vector_stages (Living Pen engine/living_pen/README.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L10; native Inkscape snapshots)",
-        "white_rose.produce:diagram (Living Pen engine/living_pen/story_workflow.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L8-L24; new native Graphviz layout for staged production diagrams)",
-        "white_rose.produce:poster (Living Pen engine/palette_lab.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L1-L11; native ImageMagick color remap at authored frames)",
-        "white_rose.produce:shader (Living Pen engine/living_pen/workforce_b5_shader.py@66e7ca7872ac763009a977b6e198fbaaaed33e44; bundled GLSL on headless EGL/OpenGL ES, raw readback and MP4)",
-        "white_rose.produce:vector_overlay (Living Pen engine/living_pen/README.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L17; native Inkscape alpha raster and timed clip composite)",
-        "white_rose.produce:shader+vector_overlay (bundled GLSL background and native Inkscape foreground in one render timeline)",
-        "white_rose.produce:word_highlight (Living Pen engine/film_typography.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L14-L21)",
-        "white_rose.produce:sound_crossfade (Living Pen engine/audio_v25.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L782-L816)",
-        "white_rose.language_layers:cinematic_finish (reuse of pinned Living Pen drawing/cinematic-composition lesson in native worker production)",
-        "white_rose.repaint",
-        "white_rose.arabic_copy"
-      ],
-      "latest_reviewed_sha": "7ba084c",
-      "new_paths_reviewed": [
-        "engine/living_pen/plan.py",
-        "engine/living_pen/paper.py",
-        "engine/living_pen/paper_surface.py",
-        "engine/living_pen/inverse.py"
-      ],
-      "latest_analysis": "docs/LIVING-PEN-GAP-REPORT-2026-12-10.md",
-      "merge_note": "Full transfer 2026-12-10 (owner order: all 1,638 commits) executed to pin 2817cf1 (1,643 commits; 0d3041d was mid-upload of shape morph). 51 new capabilities (gates_delivery/motion/media/story/morph, drawing_craft, film_scenes) + director 114 + promo 26-31: 91 -> 142 registered. Gap report: docs/LIVING-PEN-GAP-REPORT-2026-12-10.md. Upload manifest prepared for main agent; not uploaded by coordinator. Delta transfer 2026-12-10 (standing sync approval 08:56) to pin 0395864 (1,659 commits): 4 new capabilities film.cue_mark_audit + film.cinema_shot (gates_cue_cinema) and film.shot_sheet + film.sprite_manifest (gates_sheet_sprite): 142 -> 146 registered. font_qa was local-only in Pen at that pin; delta transfer 2026-12-10 to pin b228ccc (1,667 commits): +film.font_qa (font_qa.py, real sfnt/cmap/GSUB-GPOS probe + six-guarantee gate): 146 -> 147 registered. Delta transfer 2026-12-10 to pin 022c294 (1,675 commits; 8x caption QA after b228ccc/1,667): +film.caption_qa (caption_qa.py, real SRT/WebVTT parse + six-guarantee ship gate vs transcript): 147 -> 148 registered. Delta transfer 2026-12-10 to pin 7ba084c (arabic spelling after 022c294/1,675): +film.arabic_spell (arabic_spelling.py, weighted Arabic-aware edit distance + candidate-margin gate, protected dialect/name words, owner-supplied lexicon): 148 -> 149 registered. Delta transfer 2026-12-10 to pin 27a2fcc (8x grade-to-LUT after 7ba084c; 33f165b was mid-upload): +film.grade_lut (grade_lut.py, deterministic .cube bake 17/33/65 + re-parse + trilinear still-pixel fidelity/clipping gate): 149 -> 150 registered."
-    },
-    {
-      "repo": "elkosif0-cmd/cloude",
-      "branch": "main",
-      "state": "pinned",
-      "sha": "bf48dd26acabe1259ea1cabd4bf2931f21feac15",
-      "evidence_status": "code_surface",
-      "evidence_path": "ui/core/capabilities.json; ui/core/perm.js; ui/features/integrated-report.js",
-      "related_implemented_primitives": [
-        "audit.trial_balance",
-        "audit.evidence_bundle",
-        "audit.permission_log"
-      ],
-      "still_not_transferred": "سجل الصلاحيات وتكامل التقارير تم؛ بقي: تكامل المجلس مع أنظمة خارجية."
-    },
-    {
-      "repo": "elkosif0-cmd/moon",
-      "state": "empty",
-      "related_implemented_primitives": []
-    }
-  ]
+ "schema": "white-rose.source-map.v1",
+ "warning": "ارتباط الوظيفة بالمصدر لا يثبت تكافؤًا ولا يُحسب نقلًا كاملًا. لا تعتمد نواة التشغيل على هذه المصادر. ذكْر أداة تشغيل مرتبطة لا يعني أن تكافؤ المشروع أو برامجه تحقق.",
+ "sources": [
+  {
+   "repo": "kosif199022-jpg/mafateeh-al-tharwa",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "a182735f5523f0b99a046c96416416e6d7760e41",
+   "evidence_status": "documented_with_code_surface",
+   "evidence_path": "FEATURES-MASTER.md",
+   "related_implemented_primitives": [
+    "reader.seek",
+    "reader.search",
+    "reader.annotations",
+    "audio.ambience_plan",
+    "audio.mix_wav",
+    "audio.waveform",
+    "reader.pdf_text",
+    "audio.wave_align",
+    "audio.wave_exact",
+    "audit.materiality"
+   ],
+   "still_not_transferred": "قارئ PDF ومحاذاة الموجة ±6ث والأهمية النسبية تم؛ أضيفت محاذاة العيّنات للنسخ PCM المطابقة فقط. بقي: TTS والمحاذاة الدقيقة بين تسجيلات تغيرت فيها العيّنات."
+  },
+  {
+   "repo": "kosif199022-jpg/mafateeh-al-tharwa2",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "fc8518662be5511cc7b09d5317875a7677a343b1",
+   "evidence_status": "related_variant",
+   "evidence_path": "project manifest؛ التكافؤ غير مثبت",
+   "related_implemented_primitives": [
+    "reader.seek",
+    "reader.search",
+    "audio.mix_wav"
+   ],
+   "still_not_transferred": "لا فجوة قابلة للنقل — جُردت 2026-12-09 (S28): v2 لقطة نشر أقدم (8 التزامات، HEAD fc851866) أضيق من v1 (204 التزامًا)؛ لا واجهة قارئ زائدة عن v1؛ الباقي: Piper/Gemini TTS وخدمات خارجية فقط."
+  },
+  {
+   "repo": "kosif199022-jpg/-",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "a48db7e95373f72a504ac818a3e361b2f0bdd2e2",
+   "evidence_status": "documented",
+   "evidence_path": "README.md (ALTAREEQ)",
+   "related_implemented_primitives": [
+    "audit.trial_balance",
+    "audit.reconcile",
+    "audit.rollforward",
+    "audit.period_close"
+   ],
+   "still_not_transferred": "قائمة قفل الفترات تم؛ بقي: محاسبة الأعمال الكاملة والشجرة."
+  },
+  {
+   "state": "excluded_security",
+   "count": 1,
+   "related_implemented_primitives": []
+  },
+  {
+   "repo": "kosif199022-jpg/moon",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "52baec7a598ecbfb42db97c2e9e3e6ed852781f5",
+   "evidence_status": "documented",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [
+    "audit.trial_balance",
+    "audit.sample",
+    "audit.journal_flags",
+    "audit.rollforward"
+   ],
+   "still_not_transferred": "ملف مراجعة مهني وأهمية نسبية ومخاطر"
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-audit-studio",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "60352af4dd095b7def57dfa32f5a20f74b7fc003",
+   "evidence_status": "code",
+   "evidence_path": "agent.js; reference-registry.js",
+   "related_implemented_primitives": [
+    "audit.sample",
+    "audit.provenance",
+    "audit.rollforward",
+    "audit.materiality"
+   ],
+   "still_not_transferred": "الأهمية النسبية (نموذج حسابي) تم؛ بقي: المعايير المهنية كاملة."
+  },
+  {
+   "repo": "kosif199022-jpg/smart-trial-balance-review",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "9b646fd704b0f5ccf48c8bce7877e96e3783335b",
+   "evidence_status": "code",
+   "evidence_path": "js/mapping.js",
+   "related_implemented_primitives": [
+    "audit.trial_balance",
+    "audit.reconcile",
+    "audit.rollforward",
+    "audit.coa_map"
+   ],
+   "still_not_transferred": "تعيين دليل الحسابات تم؛ بقي: التحليل المركب."
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-audit-pro",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "1be540e2b397ea2106b931a0fbde1c174e6558a9",
+   "evidence_status": "code",
+   "evidence_path": "lib/reviewer-board.ts",
+   "related_implemented_primitives": [
+    "audit.journal_flags",
+    "audit.provenance",
+    "audit.approval_board"
+   ],
+   "still_not_transferred": "سجل الاعتماد والتفويض (نموذج) تم؛ بقي: تكامل المجلس مع أنظمة خارجية."
+  },
+  {
+   "repo": "kosif199022-jpg/new",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "e0a0cc351f6620416a649f62b05d00c83bed5848",
+   "evidence_status": "needs_review",
+   "evidence_path": "README.md غير موجود في الفحص الأول",
+   "related_implemented_primitives": [],
+   "still_not_transferred": "لا شيء قابل للنقل — مستندات تخطيط فقط، بلا كود (استُكشف 2026-12-09)."
+  },
+  {
+   "repo": "kosif199022-jpg/see",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "43ba3a9ee8333a479639aafba77a164a5a678efb",
+   "evidence_status": "documented_with_code_surface",
+   "evidence_path": "README.md; package.json",
+   "related_implemented_primitives": [
+    "audit.provenance",
+    "audit.evidence_bundle",
+    "audit.permission_log"
+   ],
+   "still_not_transferred": "حزمة الأدلة وسجل الصلاحيات تم؛ بقي: مسارات مجلس التدقيق ورفع الأدلة ضمن الإذن فقط."
+  },
+  {
+   "repo": "kosif199022-jpg/whatsapp-personal-bridge",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "85a7562656364040d1e00ea9c12d11f0e16b2160",
+   "evidence_status": "documented",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [],
+   "still_not_transferred": "مرجع لطابور وتفويض؛ لا تمكين لإرسال أو تحكم عن بُعد دون تكليف ومراجعة"
+  },
+  {
+   "repo": "kosif199022-jpg/think",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "4fb0c8c5e05a71a23e3e838798e31abd06c1f257",
+   "evidence_status": "code",
+   "evidence_path": "src/kosif_think/cli.py; src/kosif_think/lanes/reasoning/strategies.py",
+   "related_implemented_primitives": [
+    "think.retrieve_rules",
+    "think.compare_options",
+    "think.skill_mix",
+    "think.fts_index"
+   ],
+   "still_not_transferred": "بحث FTS المحلي تم؛ بقي: مزودو الاستدلال والبحث الخارجيون وصحة الأدلة."
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-omni",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "a5d3c64dd85c60164c436f3ac6248a9cd411cc86",
+   "evidence_status": "code",
+   "evidence_path": "mcp-server/kosif_mcp/atlas.py; mcp-server/kosif_mcp/__main__.py",
+   "related_implemented_primitives": [
+    "think.retrieve_rules",
+    "think.skill_mix",
+    "think.fts_index"
+   ],
+   "still_not_transferred": "فهرس FTS تم؛ بقي: الخدمات المتخصصة."
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-atlas-private",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "bf923746d42679c1ab3bcf3987dabd952b95415f",
+   "evidence_status": "restricted_reference",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [],
+   "still_not_transferred": "لا نقل لأطلس مقيد؛ يمكن استنتاج مواصفات عامة"
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-atlas",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "99bb108dff169880dd531359f474a01b73c4b233",
+   "evidence_status": "reference_only",
+   "evidence_path": "README.md; NOTICES.md",
+   "related_implemented_primitives": [
+    "think.skill_mix"
+   ],
+   "still_not_transferred": "لم يُنقل الأطلس نفسه؛ الاختيار يعمل على بطاقات صريحة ومجموعة أصلية صغيرة"
+  },
+  {
+   "repo": "kosif199022-jpg/100-superskills",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "af7a5dc3778c0e68ef935349a5c1650d15688277",
+   "evidence_status": "mixed",
+   "evidence_path": "tools/build.py; skills/claude-animation-studio/scripts/qa.py",
+   "related_implemented_primitives": [
+    "prompt.stages",
+    "render.frame_shards",
+    "think.skill_mix",
+    "think.cap_pack"
+   ],
+   "still_not_transferred": "بناء الحزم تم؛ بقي: تكافؤ قدرات المستودع كاملًا."
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-studio",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "c9fce48e666335bf3b290697782db497cf3a9190",
+   "evidence_status": "code",
+   "evidence_path": "edit_pack.py; judge.py",
+   "related_implemented_primitives": [
+    "visual.svg",
+    "render.stroke_png",
+    "look.palette",
+    "look.mask_align",
+    "visual.export_ora",
+    "visual.stroke_reveal",
+    "visual.pressure_png",
+    "visual.bezier",
+    "edit.scene_history"
+   ],
+   "still_not_transferred": "التعديل الجزئي وإلغاء التعديلات (تراجع/إعادة) تم؛ بقي: إعادة الرسم من الصور طبق الأصل كاملًا.",
+   "related_explicit_local_runner": [
+    "white_rose.local_draw"
+   ],
+   "related_standalone_tools": [
+    "visual.regional_recolor"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-render-lab",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "1e0b9d9a692da26aadadfcbc843043459d67e498",
+   "evidence_status": "code",
+   "evidence_path": "scripts/render.py; .github/workflows/kosif-render.yml",
+   "related_implemented_primitives": [
+    "render.frame_shards",
+    "visual.stroke_reveal",
+    "fx.rain_paths",
+    "motion.track",
+    "render.job_retry"
+   ],
+   "still_not_transferred": "إعادة المحاولة تم؛ بقي: العمال الموزعون.",
+   "related_explicit_local_runner": [
+    "white_rose.local_draw",
+    "white_rose.local_edit"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-one",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "2529473ff7770ca33eebc4010dff605d7e4619d4",
+   "evidence_status": "code",
+   "evidence_path": "tools/kosif-one/scripts/plan.py; tools/kosif-mimic/scripts/mm_analyze.py",
+   "related_implemented_primitives": [
+    "edit.edl",
+    "look.color_transfer",
+    "look.rank_masks",
+    "direct.production_brief",
+    "direct.camera_motion",
+    "visual.shot_analysis",
+    "visual.video_analysis",
+    "text.font_match"
+   ],
+   "still_not_transferred": "تحليل الصور الثابتة والفيديو التلقائي ومرجع الخطوط (مطابقة خط مرجعي بالرسم والمقارنة) تم؛ بقي: النشر الاختياري.",
+   "related_explicit_local_runner": [
+    "white_rose.local_edit"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-earth-ci-fork",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "b324b99a6d649da1be3c687b5d9f3e4ca860a83e",
+   "evidence_status": "mixed",
+   "evidence_path": "docs/product/THREE_ENTRY_IMPLEMENTATION_GAPS_AR.md; ui/core/capabilities.json",
+   "related_implemented_primitives": [
+    "audit.trial_balance",
+    "audit.journal_flags",
+    "audit.sample",
+    "audit.rollforward",
+    "audit.period_close"
+   ],
+   "still_not_transferred": "قائمة قفل الفترات تم؛ بقي: الدفاتر والقيود العكس والضرائب والمخزون والرواتب."
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-wow",
+   "state": "empty",
+   "related_implemented_primitives": []
+  },
+  {
+   "repo": "kosif199022-jpg/fastify-motion-bro",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "cb7fbd2502e38f0c536c2be2e119e85663ec5995",
+   "evidence_status": "code",
+   "evidence_path": "scripts/planner.mjs; web/motion.js; scripts/qa.py",
+   "related_implemented_primitives": [
+    "direct.shot_plan",
+    "edit.timeline",
+    "edit.edl",
+    "direct.production_brief",
+    "direct.camera_motion",
+    "direct.shot_board"
+   ],
+   "still_not_transferred": "لوحة اللقطات وطبقة الموجات المرسومة أُعيد تنفيذهما؛ لم يُنقل استوديو الويب أو مسار التوليد الخارجي.",
+   "related_explicit_local_runner": [
+    "white_rose.local_edit",
+    "white_rose.local_draw"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/app",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "4fa8a7c2a6a81a7c901d79465b12b6cd761ec24b",
+   "evidence_status": "code_surface",
+   "evidence_path": "README.md; basma_media.py",
+   "related_implemented_primitives": [
+    "edit.edl",
+    "edit.srt",
+    "direct.word_shots",
+    "direct.production_brief"
+   ],
+   "still_not_transferred": "واجهة الموشن وتوليد فيديو عربي",
+   "related_explicit_local_runner": [
+    "white_rose.local_edit"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/kosif-tool",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "90099c5ec5aa64ca0774a7f0aeea96ff5abeeb98",
+   "evidence_status": "code",
+   "evidence_path": "tools/render_html.cjs; tools/verify_video.py",
+   "related_implemented_primitives": [
+    "render.frame_shards",
+    "render.png_integrity",
+    "edit.frame_clock",
+    "audio.mix_wav",
+    "edit.media_manifest",
+    "edit.html_report",
+    "edit.reencode"
+   ],
+   "still_not_transferred": "تقرير HTML وفحص وسائط نسخ الإنتاج وإعادة الترميز المتقدمة تم؛ بقي: تصيير HTML — غير قابل للنقل (2026-12-09): tools/render_html.cjs يصيّر بلا رأس عبر Chromium مع Playwright (Node 22) + ffmpeg؛ لا Chromium ولا Playwright (بايثون/Node) محليًا، وstdlib/PIL لا تنفذ محرك HTML/CSS حقيقيًا.",
+   "related_explicit_local_runner": [
+    "white_rose.local_edit"
+   ],
+   "related_standalone_tools": [
+    "captions.srt_ingest",
+    "audio.aac_packet_copy"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/ai-style-atlas-prompts",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "e557c99378b731c0c13b6dc3e742897daa38b6c9",
+   "evidence_status": "reference_only",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [
+    "prompt.template_catalog"
+   ],
+   "still_not_transferred": "كتالوج القوالب (بيانات وصفية + أمثلة تركيبية) تم؛ المصدر بلا رخصة معلنة — نصوص القوالب الأصلية لم تُنقل."
+  },
+  {
+   "repo": "kosif199022-jpg/black-dragon-skill",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "74312374fa076f4977e21de832cc0b7096e0ded0",
+   "evidence_status": "code",
+   "evidence_path": "scripts/rd.py; references/APPS_CAPABILITIES.md",
+   "related_implemented_primitives": [
+    "direct.shot_plan",
+    "edit.edl",
+    "prompt.stages",
+    "direct.production_brief"
+   ],
+   "still_not_transferred": "توليد خارجي وتصنيع فيديو من الأوامر والمواد ضمن الإذن"
+  },
+  {
+   "repo": "kosif199022-jpg/golden-dragon-alloy-private",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "cf87f36ff1301763f1b7c57f3103147cba7a0fd2",
+   "evidence_status": "code",
+   "evidence_path": "red-rose/rose.py; red-rose/agent/mimic/README.md",
+   "related_implemented_primitives": [
+    "prompt.stages",
+    "edit.srt",
+    "edit.timeline",
+    "look.palette",
+    "look.color_transfer",
+    "look.mask_align",
+    "look.rank_masks",
+    "direct.production_brief",
+    "direct.word_shots",
+    "visual.pressure_png",
+    "rig.two_bone",
+    "fx.rain_paths",
+    "motion.track",
+    "rig.solve_sequence",
+    "rig.contact_qa",
+    "text.word_track",
+    "direct.bg_rotation",
+    "direct.reel_assemble",
+    "render.reel_render"
+   ],
+   "still_not_transferred": "تجميع الريل وتتبع النص وتدوير الخلفيات والرندر الفعلي للريل والصوت الأصلي تم؛ بقي: توليد فيديو خارجي (محظور إقليميًا).",
+   "related_explicit_local_runner": [
+    "white_rose.local_draw",
+    "white_rose.local_edit"
+   ]
+  },
+  {
+   "repo": "kosif199022-jpg/register",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "050d3d03b4efbe1c4b0e82cf0a969ecf5dfb49c7",
+   "evidence_status": "reference_only",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [],
+   "still_not_transferred": "مرجع DNS وليس اعتمادًا أو قدرة تشغيل"
+  },
+  {
+   "repo": "kosif199022-jpg/red-rose-outputs",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "2bd9b6d0d7090c601418784a46fc3f4101a5df7a",
+   "evidence_status": "outputs_only",
+   "evidence_path": "README.md",
+   "related_implemented_primitives": [],
+   "still_not_transferred": "لا ترحيل للمخرجات والمواد أو بيانات المهام"
+  },
+  {
+   "repo": "kosif199022-jpg/living-pen",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "05ff3e376cbbe07a486e18a478b5ba85ff65b198",
+   "evidence_status": "code",
+   "evidence_path": "engine/film_typography.py (arabic_copy, arabic_shaping_conformance); engine/arabic_shape.py (shape); engine/living_pen; engine/pen_director.py",
+   "related_implemented_primitives": [
+    "audio.beat_map",
+    "audio.health",
+    "audio.loudnorm_job",
+    "audio.wave_align",
+    "direct.camera_motion",
+    "direct.camera_moves",
+    "direct.character_build",
+    "direct.character_camera",
+    "direct.checkin",
+    "direct.critic",
+    "direct.director_rules",
+    "direct.explainer_rubric",
+    "direct.film_plan",
+    "direct.pov_shot",
+    "direct.production_brief",
+    "direct.project_bible",
+    "direct.project_truth",
+    "direct.shot_plan",
+    "direct.six_beat",
+    "direct.storyboard_core",
+    "direct.studio_review",
+    "edit.delivery_check",
+    "edit.determinism",
+    "edit.export_check",
+    "edit.export_hd",
+    "edit.film_publish_gate",
+    "edit.film_qa",
+    "edit.lrc_import",
+    "edit.motif_review",
+    "edit.segment_sync",
+    "edit.ship_gate",
+    "edit.two_gate_approval",
+    "edit.word_timeline",
+    "film.auto_grade",
+    "film.arabic_spell",
+    "film.caption_qa",
+    "film.font_qa",
+    "film.grade_lut",
+    "fx.rain_paths",
+    "look.colour_scheme",
+    "look.grade",
+    "look.palette_gate",
+    "look.palette_lab",
+    "look.style_crosswalk",
+    "look.style_kit_review",
+    "motion.arap_deform",
+    "motion.avatar_package",
+    "motion.cartoon_timing",
+    "motion.craft",
+    "motion.expression_sheet",
+    "motion.lip_sync",
+    "motion.seek_t",
+    "motion.shape_morph",
+    "motion.track",
+    "motion.two_view",
+    "motion.viseme_track",
+    "motion.walk_cycle",
+    "physics.collision",
+    "prompt.mj_prompt",
+    "prompt.promo_post",
+    "prompt.stages",
+    "render.film_render",
+    "render.oracle",
+    "render.panorama_stitch",
+    "render.stroke_png",
+    "render.texture_atlas",
+    "render.tiled_upscale",
+    "rig.contact_qa",
+    "rig.solve_sequence",
+    "rig.two_bone",
+    "text.arabic_copy",
+    "text.arabic_justify",
+    "text.arabic_shaping",
+    "text.font_metrics",
+    "text.kinetic_words",
+    "text.live_lyrics",
+    "text.lyric_align",
+    "text.lyric_layout",
+    "text.lyric_story",
+    "text.word_alignment",
+    "visual.anatomy",
+    "visual.bezier",
+    "visual.evidence_wall",
+    "visual.export_ora",
+    "visual.handwriting",
+    "visual.ink_sim",
+    "visual.interpolate",
+    "visual.painting_reveal",
+    "visual.perspective",
+    "visual.pressure_png",
+    "visual.stroke_reveal",
+    "visual.stroke_schedule",
+    "visual.svg",
+    "visual.svg_export",
+    "visual.whiteboard_doodle",
+    "visual.whiteboard_paint",
+    "visual.wireframe_reveal"
+   ],
+   "still_not_transferred": "رندر الفيلم الفعلي وضبط السطور العربية وقياس عرض الخط واختيار خط النظام والمشي التلقائي مع موازنة الجذع والتصادم ومحاكاة الحبر تم؛ بقي: HarfBuzz الكامل فقط.",
+   "related_explicit_local_runner": [
+    "white_rose.local_draw",
+    "white_rose.local_draw:edge_vignette (Living Pen film_lighting.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L98-L108)",
+    "white_rose.local_draw:camera_roll (Living Pen teach/drawing/cinematic-composition.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L18)",
+    "white_rose.produce:vector (Living Pen engine/toolbox.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L72-L74; native Inkscape 1.4)",
+    "white_rose.produce:vector_stages (Living Pen engine/living_pen/README.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L10; native Inkscape snapshots)",
+    "white_rose.produce:diagram (Living Pen engine/living_pen/story_workflow.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L8-L24; new native Graphviz layout for staged production diagrams)",
+    "white_rose.produce:poster (Living Pen engine/palette_lab.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L1-L11; native ImageMagick color remap at authored frames)",
+    "white_rose.produce:shader (Living Pen engine/living_pen/workforce_b5_shader.py@66e7ca7872ac763009a977b6e198fbaaaed33e44; bundled GLSL on headless EGL/OpenGL ES, raw readback and MP4)",
+    "white_rose.produce:vector_overlay (Living Pen engine/living_pen/README.md@66e7ca7872ac763009a977b6e198fbaaaed33e44:L17; native Inkscape alpha raster and timed clip composite)",
+    "white_rose.produce:shader+vector_overlay (bundled GLSL background and native Inkscape foreground in one render timeline)",
+    "white_rose.produce:word_highlight (Living Pen engine/film_typography.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L14-L21)",
+    "white_rose.produce:sound_crossfade (Living Pen engine/audio_v25.py@66e7ca7872ac763009a977b6e198fbaaaed33e44:L782-L816)",
+    "white_rose.language_layers:cinematic_finish (reuse of pinned Living Pen drawing/cinematic-composition lesson in native worker production)",
+    "white_rose.repaint",
+    "white_rose.arabic_copy"
+   ],
+   "latest_reviewed_sha": "4665e19",
+   "new_paths_reviewed": [
+    "engine/living_pen/plan.py",
+    "engine/living_pen/paper.py",
+    "engine/living_pen/paper_surface.py",
+    "engine/living_pen/inverse.py"
+   ],
+   "latest_analysis": "docs/LIVING-PEN-GAP-REPORT-2026-12-10.md",
+   "merge_note": "Full transfer 2026-12-10 (owner order: all 1,638 commits) executed to pin 2817cf1 (1,643 commits; 0d3041d was mid-upload of shape morph). 51 new capabilities (gates_delivery/motion/media/story/morph, drawing_craft, film_scenes) + director 114 + promo 26-31: 91 -> 142 registered. Gap report: docs/LIVING-PEN-GAP-REPORT-2026-12-10.md. Upload manifest prepared for main agent; not uploaded by coordinator. Delta transfer 2026-12-10 (standing sync approval 08:56) to pin 0395864 (1,659 commits): 4 new capabilities film.cue_mark_audit + film.cinema_shot (gates_cue_cinema) and film.shot_sheet + film.sprite_manifest (gates_sheet_sprite): 142 -> 146 registered. font_qa was local-only in Pen at that pin; delta transfer 2026-12-10 to pin b228ccc (1,667 commits): +film.font_qa (font_qa.py, real sfnt/cmap/GSUB-GPOS probe + six-guarantee gate): 146 -> 147 registered. Delta transfer 2026-12-10 to pin 022c294 (1,675 commits; 8x caption QA after b228ccc/1,667): +film.caption_qa (caption_qa.py, real SRT/WebVTT parse + six-guarantee ship gate vs transcript): 147 -> 148 registered. Delta transfer 2026-12-10 to pin 7ba084c (arabic spelling after 022c294/1,675): +film.arabic_spell (arabic_spelling.py, weighted Arabic-aware edit distance + candidate-margin gate, protected dialect/name words, owner-supplied lexicon): 148 -> 149 registered. Delta transfer 2026-12-10 to pin 27a2fcc (8x grade-to-LUT after 7ba084c; 33f165b was mid-upload): +film.grade_lut (grade_lut.py, deterministic .cube bake 17/33/65 + re-parse + trilinear still-pixel fidelity/clipping gate): 149 -> 150 registered. Delta transfer 2026-12-10 to pin 4665e19 (8x auto-grade after 27a2fcc/1,691; 3860dd5 was mid-upload): +film.auto_grade (auto_grade.py, shades-of-grey still measure + white-balance/EV/contrast/saturation recipe solved, applied and re-measured, six-guarantee gate): 150 -> 151 registered."
+  },
+  {
+   "repo": "elkosif0-cmd/cloude",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "bf48dd26acabe1259ea1cabd4bf2931f21feac15",
+   "evidence_status": "code_surface",
+   "evidence_path": "ui/core/capabilities.json; ui/core/perm.js; ui/features/integrated-report.js",
+   "related_implemented_primitives": [
+    "audit.trial_balance",
+    "audit.evidence_bundle",
+    "audit.permission_log"
+   ],
+   "still_not_transferred": "سجل الصلاحيات وتكامل التقارير تم؛ بقي: تكامل المجلس مع أنظمة خارجية."
+  },
+  {
+   "repo": "elkosif0-cmd/moon",
+   "state": "empty",
+   "related_implemented_primitives": []
+  }
+ ]
 }
