@@ -7,7 +7,7 @@ collapse 79 reports into _gate_report حتى
 import pathlib
 import unittest
 
-from white_rose import feedback, gate_report, scatter, vad_gate
+from white_rose import feedback, gate_report, openscreen, scatter, vad_gate
 
 
 class GateReportTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 65)
+        self.assertEqual(delegates, 66)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 71)
+        self.assertEqual(delegates, 72)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,11 +124,70 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 61)
+        self.assertEqual(delegates, 62)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count("normalised.update({"), 1)
+
+    def test_gate_check_synthetic(self):
+        def evaluate(plan):
+            return ([{"code": "x", "severity": "warning"}],
+                    [], True, True, {"n": 1})
+        out = gate_report.gate_check(
+            "demo", "a", evaluate,
+            lambda: {"enforced": 6}, {"kind": "demo"})
+        self.assertTrue(out["ok"])
+        self.assertEqual(out["warnings"], 1)
+        self.assertTrue(out["demo_ready"])
+        self.assertTrue(out["demo_verified"])
+        self.assertEqual(out["coverage"], {"enforced": 6})
+        with self.assertRaises(ValueError) as ctx:
+            gate_report.gate_check(
+                "demo", "a", evaluate, lambda: {},
+                {"kind": "other"})
+        self.assertEqual(str(ctx.exception),
+                         "not a demo_plan dict")
+
+    def test_gate_check_delegate_exact(self):
+        plan = openscreen.openscreen_plan(
+            {"board": {"name": "dawn-edit"},
+             "licence": "MIT", "title": "dawn-edit",
+             "clips": [], "accepted": []})
+        result = openscreen.openscreen_check(plan)
+        self.assertIn("openscreen-invalid-input",
+                      [f["code"] for f in result["findings"]])
+        with self.assertRaises(ValueError) as ctx:
+            openscreen.openscreen_check({"kind": "autokast"})
+        self.assertEqual(str(ctx.exception),
+                         "not an openscreen_plan dict")
+
+    def test_gate_check_ready_prefix(self):
+        # vad gate: kind vad_gate, ready key vad_ready,
+        # plan message vad_plan.
+        plan = vad_gate.vad_plan(
+            {"film": {"name": "dawn"},
+             "source": {"audio": "a.wav"},
+             "measured": None, "accepted": []})
+        result = vad_gate.vad_check(plan)
+        self.assertIn("vad_ready", result)
+        self.assertIn("vad_verified", result)
+        with self.assertRaises(ValueError) as ctx:
+            vad_gate.vad_check({"kind": "other"})
+        self.assertEqual(str(ctx.exception),
+                         "not a vad_plan dict")
+
+    def test_gate_check_single_implementation(self):
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count("return _gate_check(")
+        self.assertEqual(delegates, 64)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count('"coverage": coverage()}'), 1)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
