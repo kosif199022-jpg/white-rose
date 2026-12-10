@@ -42,6 +42,8 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
+    gate_evaluate as _gate_evaluate
 
 CAPABILITY = "film.metro"
 
@@ -527,12 +529,8 @@ def _metro_apply_accepted(raw, accepted):
 
 
 def _metro_evaluate(d):
-    raw, complete, verified, facts = \
-        _metro_raw_findings(d)
-    accepted = d.get("accepted")
-    accepted = accepted if isinstance(accepted, list) else []
-    final, waived = _metro_apply_accepted(raw, accepted)
-    return final, waived, complete, verified, facts
+    return _gate_evaluate(
+        _metro_raw_findings, _metro_apply_accepted, d)
 
 
 def _metro_normalise(d):
