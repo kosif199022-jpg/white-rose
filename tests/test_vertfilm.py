@@ -354,7 +354,7 @@ class VertfilmGateTests(unittest.TestCase):
 class VertfilmRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.vertfilm", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 212)
+        self.assertEqual(len(core.HANDLERS), 213)
 
     def test_measure_mode(self):
         payload = bundle()

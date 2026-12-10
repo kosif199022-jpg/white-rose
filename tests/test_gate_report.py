@@ -7,7 +7,7 @@ collapse 79 reports into _gate_report حتى
 import pathlib
 import unittest
 
-from white_rose import feedback, gate_report, scatter
+from white_rose import feedback, gate_report, scatter, vad_gate
 
 
 class GateReportTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 60)
+        self.assertEqual(delegates, 61)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,13 +82,53 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 66)
+        self.assertEqual(delegates, 67)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count('error(s), %d warning(s)'), 1)
         self.assertEqual(
             shared.count('result[kind + "_ready"]'), 1)
+
+    def test_gate_plan_synthetic(self):
+        def normalise(d):
+            return {"kind": "unset", "value": d["value"]}
+        def evaluate(plan):
+            findings = [{"code": "x", "severity": "warning"}]
+            return findings, [], True, True, {"n": 1}
+        out = gate_report.gate_plan(
+            "demo", normalise, evaluate, {"value": 7})
+        self.assertEqual(out["kind"], "demo")
+        self.assertEqual(out["errors"], 0)
+        self.assertEqual(out["warnings"], 1)
+        self.assertTrue(out["ok"])
+        self.assertTrue(out["demo_ready"])
+        self.assertTrue(out["demo_verified"])
+        self.assertEqual(out["facts"], {"n": 1})
+        self.assertEqual(out["value"], 7)
+
+    def test_gate_plan_ready_prefix(self):
+        # vad gate: kind vad_gate, ready key vad_ready.
+        plan = vad_gate.vad_plan(
+            {"film": {"name": "dawn"},
+             "source": {"audio": "a.wav"},
+             "measured": None, "accepted": []})
+        self.assertEqual(plan["kind"], "vad_gate")
+        self.assertIn("vad_ready", plan)
+        self.assertIn("vad_verified", plan)
+        self.assertNotIn("vad_gate_ready", plan)
+
+    def test_gate_plan_single_implementation(self):
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count("return _gate_plan(")
+        self.assertEqual(delegates, 57)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("normalised.update({"), 1)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
