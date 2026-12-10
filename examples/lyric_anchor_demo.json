@@ -1,0 +1,385 @@
+{
+  "capabilities": 154,
+  "lyric_anchor_aligned": {
+    "anchor_ratio": 0.8,
+    "anchored_count": 8,
+    "duration_s": 6.0,
+    "interpolated_count": 2,
+    "max_unanchored_run": 2,
+    "mean_anchor_sim": 0.9792,
+    "sha256": "97da04dd82fe55d1b4922d9ee573cabedb70d638c43b89ff2013f21f6cd92c7b",
+    "status": "completed",
+    "timings": [
+      {
+        "asr_word": "اللهم",
+        "end_s": 0.85,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 0.5,
+        "word": "اللهم"
+      },
+      {
+        "asr_word": "اني",
+        "end_s": 1.3,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 0.95,
+        "word": "اني"
+      },
+      {
+        "asr_word": "اسالك",
+        "end_s": 1.75,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 1.4,
+        "word": "اسالك"
+      },
+      {
+        "asr_word": "العفوو",
+        "end_s": 2.2,
+        "sim": 0.833,
+        "source": "anchor",
+        "start_s": 1.85,
+        "word": "العفو"
+      },
+      {
+        "asr_word": "والعافية",
+        "end_s": 2.65,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 2.3,
+        "word": "والعافية"
+      },
+      {
+        "asr_word": null,
+        "end_s": 2.9,
+        "sim": null,
+        "source": "interpolated",
+        "start_s": 2.65,
+        "word": "في"
+      },
+      {
+        "asr_word": null,
+        "end_s": 3.65,
+        "sim": null,
+        "source": "interpolated",
+        "start_s": 2.9,
+        "word": "الدنيا"
+      },
+      {
+        "asr_word": "والاخرة",
+        "end_s": 4.0,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 3.65,
+        "word": "والاخرة"
+      },
+      {
+        "asr_word": "يا",
+        "end_s": 4.45,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 4.1,
+        "word": "يا"
+      },
+      {
+        "asr_word": "رب",
+        "end_s": 4.9,
+        "sim": 1.0,
+        "source": "anchor",
+        "start_s": 4.55,
+        "word": "رب"
+      }
+    ],
+    "word_count": 10
+  },
+  "lyric_anchor_failure": {
+    "by_code": {
+      "lyric-anchor-anchors-insufficient": 1,
+      "lyric-anchor-audio-undeclared": 1,
+      "lyric-anchor-film-undeclared": 1,
+      "lyric-anchor-output-failed": 1,
+      "lyric-anchor-run-long": 1,
+      "lyric-anchor-sha-mismatch": 1,
+      "lyric-anchor-timing-invalid": 1,
+      "lyric-anchor-verbatim-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والكلمات المعروفة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "محاذاة تسلسلية على توقيتات ASR",
+          "stage": "anchors",
+          "status": "covered"
+        },
+        {
+          "note": "حدود السلسلة غير المرساة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول سليم",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "كلمات المالك لا أخطاء سمع ASR",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش التوقيتات مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "يغذّي film.word_caption",
+          "stage": "caption",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 8,
+    "facts": {
+      "anchor_ratio": 0.1,
+      "anchored_count": 1,
+      "duration_s": 6.0,
+      "interpolated_count": 9,
+      "max_unanchored_run": 6,
+      "mean_anchor_sim": 0.4,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "lyric-anchor-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-audio-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.audio",
+        "message": "audio source not declared",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-anchors-insufficient",
+        "guarantee": "anchors",
+        "hint": "ASR must hear most of the known words",
+        "message": "only 1 anchored (ratio 0.1); need >= 3 and >= 0.50",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-run-long",
+        "guarantee": "coverage",
+        "hint": "a long gap is a guess, not a timing",
+        "message": "6 known words in a row unanchored",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-timing-invalid",
+        "guarantee": "timing",
+        "hint": "timings must tile in order inside the audio",
+        "message": "timing 'شيء' 2.0..1.0 is unordered/outside/sane-length",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-verbatim-mismatch",
+        "guarantee": "verbatim",
+        "hint": "ship the owner's words, never the ASR mishearing",
+        "message": "timed words are not the known words exactly",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-sha-mismatch",
+        "guarantee": "output",
+        "hint": "pin the exact timings shipped",
+        "message": "sha256 does not pin the timing list",
+        "severity": "error"
+      },
+      {
+        "code": "lyric-anchor-output-failed",
+        "guarantee": "output",
+        "hint": "fix the alignment before shipping",
+        "message": "the lyric-anchor alignment failed",
+        "severity": "error"
+      }
+    ],
+    "lyric_anchor_ready": false,
+    "lyric_anchor_verified": false,
+    "ok": false,
+    "text": "lyric_anchor: 8 error(s), 0 warning(s), lyric_anchor_ready=False — BLOCKED\n[lyric-anchor-film-undeclared] film name not declared\n[lyric-anchor-audio-undeclared] audio source not declared\n[lyric-anchor-anchors-insufficient] only 1 anchored (ratio 0.1); need >= 3 and >= 0.50\n[lyric-anchor-run-long] 6 known words in a row unanchored\n[lyric-anchor-timing-invalid] timing 'شيء' 2.0..1.0 is unordered/outside/sane-length\n[lyric-anchor-verbatim-mismatch] timed words are not the known words exactly\n[lyric-anchor-sha-mismatch] sha256 does not pin the timing list\n[lyric-anchor-output-failed] the lyric-anchor alignment failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "lyric_anchor_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والكلمات المعروفة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "محاذاة تسلسلية على توقيتات ASR",
+          "stage": "anchors",
+          "status": "covered"
+        },
+        {
+          "note": "حدود السلسلة غير المرساة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول سليم",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "كلمات المالك لا أخطاء سمع ASR",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش التوقيتات مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "يغذّي film.word_caption",
+          "stage": "caption",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "anchor_ratio": 0.8,
+      "anchored_count": 8,
+      "duration_s": 6.0,
+      "interpolated_count": 2,
+      "max_unanchored_run": 2,
+      "mean_anchor_sim": 0.9792,
+      "sha256": "97da04dd82fe55d1b4922d9ee573cabedb70d638c43b89ff2013f21f6cd92c7b",
+      "word_count": 10
+    },
+    "findings": [],
+    "lyric_anchor_ready": true,
+    "lyric_anchor_verified": true,
+    "ok": true,
+    "text": "lyric_anchor: 0 error(s), 0 warning(s), lyric_anchor_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "lyric_anchor_warnings": {
+    "by_code": {
+      "lyric-anchor-ratio-low": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والكلمات المعروفة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "محاذاة تسلسلية على توقيتات ASR",
+          "stage": "anchors",
+          "status": "covered"
+        },
+        {
+          "note": "حدود السلسلة غير المرساة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول سليم",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "كلمات المالك لا أخطاء سمع ASR",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش التوقيتات مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "يغذّي film.word_caption",
+          "stage": "caption",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "anchor_ratio": 0.7,
+      "anchored_count": 7,
+      "duration_s": 6.0,
+      "interpolated_count": 3,
+      "max_unanchored_run": 1,
+      "mean_anchor_sim": 1.0,
+      "sha256": "b0ff145c4a7081c877d607e69b9d415dc460372fcf8e56ede24e0c1738e36a2a",
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "lyric-anchor-ratio-low",
+        "guarantee": "anchors",
+        "hint": "check the interpolated words by ear",
+        "message": "anchor ratio 0.700 is low",
+        "severity": "warning"
+      }
+    ],
+    "lyric_anchor_ready": false,
+    "lyric_anchor_verified": false,
+    "ok": true,
+    "text": "lyric_anchor: 0 error(s), 1 warning(s), lyric_anchor_ready=False — SHIPS\n[lyric-anchor-ratio-low] anchor ratio 0.700 is low",
+    "waived": [],
+    "warnings": 1
+  }
+}
