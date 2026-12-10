@@ -1363,5 +1363,61 @@
   "inputs": "film{name}, licence, canvas{width,height}, region?, count?, seed?, min_distance?, size_range?, rotation_range?, opacity_range?, shape?, colours?, falloff?, perspective?, exclusions?, margin?, rendered? | canvas, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.feedback",
+  "purpose": "بوابة دورة ملاحظات المعاينة: كل بند نقر/تحديد/ملاحظة مثبّت على هاش الصورة التي رآها الإنسان، وكل إغلاق بدليل (صورة متغيرة لـfixed وسبب لـwontfix وهدف حقيقي لـduplicate)، وmust المفتوح يحجب الشحن وshould/nice يحذّران، والقديم على صورة أقدم وغير المثبّت والتكرار القريب تُقاس، ورسم PNG وSVG بعلامات ملوّنة بالحالة/الأهمية — تحكم على الدورة قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, items?, resolutions?, current_picture_sha?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.stylecard",
+  "purpose": "بوابة بطاقة الأسلوب: بطاقة أصلية عامة (لوحة/حركة/كاميرا/صوت/خط/افعل/لا تفعل) تُجمَّع لموجز وقائمة فحص مع قياس تباين اللوحة ورفض أي نص أسلوب منسوخ؛ مكتبة الأساليب الخارجية اختيارية بإذن فقط",
+  "inputs": "film, licence, source{link_mode}, card{name,category,palette,motion,camera,sound,typography,do,dont} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.manimscene",
+  "purpose": "بوابة مشهد الشرح الرياضي: مواصفة كائنات وتحريكات موقّتة تُتحقق وتُجمَّع لملف مشهد ManimCE أصلي وخط زمني مقيس بهاش؛ Manim الخارجي اختياري بإذن ولا يُدّعى رندر بغيابه",
+  "inputs": "film, licence, source{link_mode}, spec{class_name,objects[],animations[]} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.pixelfx",
+  "purpose": "بوابة مؤثرات البكسل: مؤثر أصلي (شرر/انفجار/أثر/حلقة) على شبكة بكسل ولوحة مقفلة ببذرة حتمية، إطارات مرسومة وورقة سبرايت PNG وحبر مقيس لكل إطار؛ الخط المستثنى من المصدر لا يدخل أبدًا",
+  "inputs": "film, licence, source{link_mode}, spec{effect,width,height,frames,fps,particles,palette,seed} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.audiofeat",
+  "purpose": "بوابة خصائص الصوت: طاقة وعبور صفري ومركز طيفي لكل إطار ومغلّف بدايات وتقدير إيقاع وشبكة ضربات للمونتاج، كلها بمكتبة قياسية من العينات نفسها؛ librosa اختياري خارجي لا يُستورد في النواة",
+  "inputs": "film, licence, source{link_mode}, samples[], sample_rate or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.shotcraft",
+  "purpose": "بوابة وصفات اللقطات: بطاقات برومو أصلية (هدف/كاميرا/إضاءة/نص/انتقال) تُركَّب في ستوري بورد موقّت وتُثبَّت قطعاته على ضربات مقيسة مع ميزانية قراءة للنص؛ الرندر الخارجي اختياري برخصته المنفصلة",
+  "inputs": "film, licence, source{link_mode}, cards[], target_seconds?, beat_times[] or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.blendermcp",
+  "purpose": "بوابة عقد Blender MCP: اتصال محلي فقط بمنفذ معلن وقائمة أدوات مسموحة وخطوات فحص صحة ونسخة احتياطية، مع رفض المضيف البعيد والكود الحر غير المعلن؛ المصدر GPL فلا يُضمَّن أبدًا وBlender غائب يُعلن بصدق",
+  "inputs": "film, licence, source{link_mode:optional-external}, config{host,port,tools[],allow_free_code,scene_backup} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.rapier",
+  "purpose": "بوابة مشهد الفيزياء: أجسام صلبة ثنائية بمحاكاة خطوات ثابتة حتمية (جاذبية/تصادم/ارتداد/مفاصل) وطاقة واستقرار مقيسان ومقتطف JSX أصلي للربط الخارجي الاختياري",
+  "inputs": "film, licence, source{link_mode}, spec{gravity,steps,dt,bodies[],joints[]} or rendered, status, accepted[]",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
