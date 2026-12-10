@@ -371,7 +371,7 @@ class DemostudioGateTests(unittest.TestCase):
 class DemostudioRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.demostudio", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 218)
+        self.assertEqual(len(core.HANDLERS), 220)
 
     def test_measure_mode(self):
         payload = bundle()
