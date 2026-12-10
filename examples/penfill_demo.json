@@ -1,0 +1,505 @@
+{
+  "capabilities": 158,
+  "penfill_failure": {
+    "by_code": {
+      "penfill-containment-bad": 1,
+      "penfill-film-undeclared": 1,
+      "penfill-geometry-bad": 1,
+      "penfill-ink-bad": 1,
+      "penfill-output-failed": 1,
+      "penfill-params-bad": 1,
+      "penfill-segments-bad": 1,
+      "penfill-sha-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمضلع مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مضلع بسيط بمساحة حقيقية",
+          "stage": "geometry",
+          "status": "covered"
+        },
+        {
+          "note": "المسافة والزاوية والسمك في المدى",
+          "stage": "params",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ زوجي-فردي وذهاب وإياب",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "الأطراف والمنتصفات داخل الشكل",
+          "stage": "containment",
+          "status": "covered"
+        },
+        {
+          "note": "حبر معقول وهاش التظليل مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "stage": "crosshatch",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 8,
+    "facts": {
+      "area": 0.0,
+      "ink_coverage": 1.0,
+      "line_count": null,
+      "pen_up_travel": null,
+      "segment_count": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "total_length": 777.8175
+    },
+    "findings": [
+      {
+        "code": "penfill-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-geometry-bad",
+        "guarantee": "geometry",
+        "hint": "declare one simple closed outline",
+        "message": "polygon has <3 points, area <100, or self-intersecting outline",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-params-bad",
+        "guarantee": "params",
+        "hint": "spacing 2..200, stroke 0.5..50",
+        "message": "spacing/angle/stroke out of range",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-segments-bad",
+        "guarantee": "segments",
+        "hint": "ship penfill_hatch(...) verbatim",
+        "message": "segments empty or not the clipped hatch of the declared polygon/params",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-containment-bad",
+        "guarantee": "containment",
+        "hint": "clip every stroke to the outline",
+        "message": "a stroke endpoint/midpoint lies outside the polygon",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-ink-bad",
+        "guarantee": "output",
+        "hint": "widen spacing or thin the stroke",
+        "message": "ink coverage 1.000 is not a hatch (0.01..0.90)",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-sha-mismatch",
+        "guarantee": "output",
+        "hint": "pin the exact hatch shipped",
+        "message": "sha256 does not pin the hatch",
+        "severity": "error"
+      },
+      {
+        "code": "penfill-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the hatch job failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "penfill_ready": false,
+    "penfill_verified": false,
+    "text": "penfill: 8 error(s), 0 warning(s), penfill_ready=False — BLOCKED\n[penfill-film-undeclared] film name not declared\n[penfill-geometry-bad] polygon has <3 points, area <100, or self-intersecting outline\n[penfill-params-bad] spacing/angle/stroke out of range\n[penfill-segments-bad] segments empty or not the clipped hatch of the declared polygon/params\n[penfill-containment-bad] a stroke endpoint/midpoint lies outside the polygon\n[penfill-ink-bad] ink coverage 1.000 is not a hatch (0.01..0.90)\n[penfill-sha-mismatch] sha256 does not pin the hatch\n[penfill-output-failed] the hatch job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "penfill_sample": {
+    "angle_deg": 35.0,
+    "area": 35550.0,
+    "ink_coverage": 0.2144,
+    "line_count": 17,
+    "pen_up_travel": 400.3562,
+    "polygon": [
+      [
+        60.0,
+        40.0
+      ],
+      [
+        180.0,
+        20.0
+      ],
+      [
+        260.0,
+        90.0
+      ],
+      [
+        230.0,
+        220.0
+      ],
+      [
+        120.0,
+        260.0
+      ],
+      [
+        40.0,
+        180.0
+      ],
+      [
+        90.0,
+        120.0
+      ]
+    ],
+    "segment_count": 17,
+    "segments": [
+      [
+        [
+          175.9714,
+          20.6714
+        ],
+        [
+          199.9796,
+          37.4822
+        ]
+      ],
+      [
+        [
+          258.6888,
+          95.6817
+        ],
+        [
+          156.2559,
+          23.9573
+        ]
+      ],
+      [
+        [
+          136.5404,
+          27.2433
+        ],
+        [
+          255.2935,
+          110.395
+        ]
+      ],
+      [
+        [
+          251.8981,
+          125.1084
+        ],
+        [
+          116.8249,
+          30.5292
+        ]
+      ],
+      [
+        [
+          97.1095,
+          33.8151
+        ],
+        [
+          248.5027,
+          139.8218
+        ]
+      ],
+      [
+        [
+          245.1073,
+          154.5351
+        ],
+        [
+          77.394,
+          37.101
+        ]
+      ],
+      [
+        [
+          61.0234,
+          42.729
+        ],
+        [
+          241.7119,
+          169.2485
+        ]
+      ],
+      [
+        [
+          238.3165,
+          183.9619
+        ],
+        [
+          69.7146,
+          65.9055
+        ]
+      ],
+      [
+        [
+          78.4057,
+          89.082
+        ],
+        [
+          234.9211,
+          198.6752
+        ]
+      ],
+      [
+        [
+          231.5257,
+          213.3886
+        ],
+        [
+          87.0969,
+          112.2585
+        ]
+      ],
+      [
+        [
+          84.0101,
+          127.1879
+        ],
+        [
+          221.1537,
+          223.2168
+        ]
+      ],
+      [
+        [
+          205.0885,
+          229.0587
+        ],
+        [
+          75.0159,
+          137.9809
+        ]
+      ],
+      [
+        [
+          66.0217,
+          148.774
+        ],
+        [
+          189.0233,
+          234.9006
+        ]
+      ],
+      [
+        [
+          172.9581,
+          240.7425
+        ],
+        [
+          57.0275,
+          159.567
+        ]
+      ],
+      [
+        [
+          48.0333,
+          170.36
+        ],
+        [
+          156.893,
+          246.5844
+        ]
+      ],
+      [
+        [
+          140.8278,
+          252.4263
+        ],
+        [
+          46.0905,
+          186.0905
+        ]
+      ],
+      [
+        [
+          103.0995,
+          243.0995
+        ],
+        [
+          124.7626,
+          258.2681
+        ]
+      ]
+    ],
+    "sha256": "19d42a57672a458d984d1e31985be03e79114316633ad56280fe11c2ab7d1a94",
+    "spacing": 14.0,
+    "status": "completed",
+    "stroke_width": 3.0,
+    "total_length": 2540.4525
+  },
+  "penfill_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمضلع مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مضلع بسيط بمساحة حقيقية",
+          "stage": "geometry",
+          "status": "covered"
+        },
+        {
+          "note": "المسافة والزاوية والسمك في المدى",
+          "stage": "params",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ زوجي-فردي وذهاب وإياب",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "الأطراف والمنتصفات داخل الشكل",
+          "stage": "containment",
+          "status": "covered"
+        },
+        {
+          "note": "حبر معقول وهاش التظليل مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "stage": "crosshatch",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "area": 35550.0,
+      "ink_coverage": 0.2144,
+      "line_count": 17,
+      "pen_up_travel": 400.3562,
+      "segment_count": 17,
+      "sha256": "19d42a57672a458d984d1e31985be03e79114316633ad56280fe11c2ab7d1a94",
+      "total_length": 2540.4526
+    },
+    "findings": [],
+    "ok": true,
+    "penfill_ready": true,
+    "penfill_verified": true,
+    "text": "penfill: 0 error(s), 0 warning(s), penfill_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "penfill_warnings": {
+    "by_code": {
+      "penfill-ink-dense": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمضلع مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مضلع بسيط بمساحة حقيقية",
+          "stage": "geometry",
+          "status": "covered"
+        },
+        {
+          "note": "المسافة والزاوية والسمك في المدى",
+          "stage": "params",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ زوجي-فردي وذهاب وإياب",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "الأطراف والمنتصفات داخل الشكل",
+          "stage": "containment",
+          "status": "covered"
+        },
+        {
+          "note": "حبر معقول وهاش التظليل مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "stage": "crosshatch",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "area": 35550.0,
+      "ink_coverage": 0.6432,
+      "line_count": 17,
+      "pen_up_travel": 400.3562,
+      "segment_count": 17,
+      "sha256": "ef8fde3d839446ece9c2244a6487e5ae513f2502a6997e67ab650ef0bb03c25f",
+      "total_length": 2540.4526
+    },
+    "findings": [
+      {
+        "code": "penfill-ink-dense",
+        "guarantee": "output",
+        "hint": "check the hatch still reads as strokes",
+        "message": "ink coverage 64.3% reads near-solid",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "penfill_ready": false,
+    "penfill_verified": false,
+    "text": "penfill: 0 error(s), 1 warning(s), penfill_ready=False — SHIPS\n[penfill-ink-dense] ink coverage 64.3% reads near-solid",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "57a7ff9f022cf50677fac1f9d655e62ab3c9a7d14f37cc9f7ed5e9fd4c2ab227"
+}
