@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -66,7 +66,7 @@ def produce(project, output):
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     chapters=production_chapters.titles(d["chapters"],len(shots)) if "chapters" in d else None
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay","reverse_picture","picture_freeze","picture_retime"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","hatch","vector","shader","diagram","poster","photo","cad","cad3d","document"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay","reverse_picture","picture_freeze","picture_retime","picture_pov"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","hatch","vector","shader","diagram","poster","photo","cad","cad3d","document"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
@@ -74,6 +74,7 @@ def produce(project, output):
         if picture_freeze.window(s,s["frames"],hold=hold,backwards=backwards) is not None:
             if s["kind"] != "clip" or "beat_cut_snap" in d:
                 raise ValueError("picture_freeze needs a fixed imported clip")
+        picture_pov.plan(s,width,height)
         if picture_retime.plan(s,s["frames"],width,height):
             if s["kind"] != "clip" or "beat_cut_snap" in d:
                 raise ValueError("picture_retime needs a fixed imported clip")
@@ -270,6 +271,7 @@ def produce(project, output):
             if s.get("reverse_picture"): clip["reverse_picture"]=True
             if "picture_freeze" in s: clip["picture_freeze"]=s["picture_freeze"]
             if "picture_retime" in s: clip["picture_retime"]=s["picture_retime"]
+            if "picture_pov" in s: clip["picture_pov"]=s["picture_pov"]
             if "grade" in s: clip["grade"]=s["grade"]
             if "reframe_9_16" in s: clip["reframe_9_16"]=s["reframe_9_16"]
             clips.append(clip)
