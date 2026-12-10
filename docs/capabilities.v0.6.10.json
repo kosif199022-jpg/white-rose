@@ -1314,5 +1314,19 @@
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.egwhisper",
+  "purpose": "بوابة Whisper المصري بتوقيت كلمات: علم توجيه predict_timestamps شغّال وخلطة توقيت معلنة وشبكة 20ms مقيسة أبدًا لا تُقرَّب وكلمة سقطت محاذاتها تحتفظ بنصها بتقدير معلَّم وإشارات مجمّعة من الكلمات وإملاء إملائي مقيس وعون ملاحة فقط — تحكم على نتيجة ASR المصري نفسه قبل الشحن",
+  "inputs": "film{name}, licence, wer?, words[], predict_timestamps?, timestamp_mix_pct?, group_gap_s?, max_cue_s?, max_cue_chars?, speakers?, register?, purpose?, rendered? | words, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.inklayer",
+  "purpose": "بوابة طبقة حبر مشتركة: كل ضربة موجودة تُقرأ وخطوط الإنسان أولًا مطابقة بايتًا وضربات الوكيل إضافة فقط بمعرّفات جديدة ولقطة بهاش مثبّت واسترجاع وإيصال تراجع Ctrl+Z مسمّى ونسبة حبر مقيسة — تحكم على الرسم المشترك قبل الشحن",
+  "inputs": "film{name}, licence, existing[], agent_strokes[], canvas?, snapshot?, live_bridge?, rendered? | existing + agent_strokes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
