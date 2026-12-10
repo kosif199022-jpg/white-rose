@@ -1,0 +1,384 @@
+{
+ "capabilities": 160,
+ "rawi_failure": {
+  "by_code": {
+   "rawi-copyleft-not-isolated": 1,
+   "rawi-dialect-mismatch": 1,
+   "rawi-disclosure-missing": 1,
+   "rawi-film-undeclared": 1,
+   "rawi-licence-uncleared": 1,
+   "rawi-output-bad": 1,
+   "rawi-output-failed": 1,
+   "rawi-runtime-undeclared": 1,
+   "rawi-sha-mismatch": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pinned",
+    "licence",
+    "dialect",
+    "disclosure",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم وبيئة التشغيل مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "مراجعة+هاش+حجم لكل نموذج",
+     "stage": "pinned",
+     "status": "covered"
+    },
+    {
+     "note": "copyleft معزول والمقيّد مرفوض",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "مهمة+لهجة متطابقتان لكل وظيفة",
+     "stage": "dialect",
+     "status": "covered"
+    },
+    {
+     "note": "الصوت الاصطناعي مُفصَح عنه",
+     "stage": "disclosure",
+     "status": "covered"
+    },
+    {
+     "note": "طلبات معاد اشتقاقها وهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشغيل الأوزان يبقى لبيئة التشغيل",
+     "stage": "runtime",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 9,
+  "facts": {
+   "download_mb": 229.0,
+   "job_count": 2,
+   "model_count": 2,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "unused_models": [],
+   "used_models": [
+    "stt-msa",
+    "tts-eg"
+   ]
+  },
+  "findings": [
+   {
+    "code": "rawi-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-runtime-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source.runtime",
+    "message": "speech runtime not declared",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-output-bad",
+    "guarantee": "output",
+    "hint": "ship speech_runtime_compile(...) verbatim",
+    "message": "shipped manifest/requests are not the declared pins+jobs compiled",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-copyleft-not-isolated",
+    "guarantee": "licence",
+    "hint": "run copyleft routes as a separate process, never embedded",
+    "message": "model tts-eg route is GPL-3.0 and not isolated",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-licence-uncleared",
+    "guarantee": "licence",
+    "hint": "use a permissive-licence model or verify the licence first",
+    "message": "model stt-msa licence 'OpenRAIL-M' is restricted, not cleared",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-dialect-mismatch",
+    "guarantee": "dialect",
+    "hint": "pick a model for the job dialect",
+    "message": "job dua-voice dialect saudi but model tts-eg is egyptian",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-disclosure-missing",
+    "guarantee": "disclosure",
+    "hint": "disclose the synthetic voice in the caption/credits",
+    "message": "tts job dua-voice has no synthetic-voice disclosure",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin manifest+requests",
+    "severity": "error"
+   },
+   {
+    "code": "rawi-output-failed",
+    "guarantee": "output",
+    "hint": "fix the compile before shipping",
+    "message": "the speech runtime compile failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "rawi_ready": false,
+  "rawi_verified": false,
+  "text": "rawi: 9 error(s), 0 warning(s), rawi_ready=False — BLOCKED\n[rawi-film-undeclared] film name not declared\n[rawi-runtime-undeclared] speech runtime not declared\n[rawi-output-bad] shipped manifest/requests are not the declared pins+jobs compiled\n[rawi-copyleft-not-isolated] model tts-eg route is GPL-3.0 and not isolated\n[rawi-licence-uncleared] model stt-msa licence 'OpenRAIL-M' is restricted, not cleared\n[rawi-dialect-mismatch] job dua-voice dialect saudi but model tts-eg is egyptian\n[rawi-disclosure-missing] tts job dua-voice has no synthetic-voice disclosure\n[rawi-sha-mismatch] sha256 does not pin manifest+requests\n[rawi-output-failed] the speech runtime compile failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "rawi_sample": {
+  "download_mb": 229.0,
+  "job_count": 2,
+  "manifest": [
+   {
+    "dialect": "egyptian",
+    "id": "tts-eg",
+    "isolated": false,
+    "licence": "Apache-2.0",
+    "licence_class": "permissive",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "runtime": "onnx",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size_mb": 84.0,
+    "source": "example/tts-eg",
+    "task": "tts",
+    "voice": "eg-f1"
+   },
+   {
+    "dialect": "msa",
+    "id": "stt-msa",
+    "isolated": false,
+    "licence": "MIT",
+    "licence_class": "permissive",
+    "revision": "cccccccccccccccccccccccccccccccccccccccc",
+    "runtime": "ctranslate2",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "size_mb": 145.0,
+    "source": "example/stt-msa",
+    "task": "stt",
+    "voice": ""
+   }
+  ],
+  "model_count": 2,
+  "requests": [
+   {
+    "dialect": "egyptian",
+    "disclosure": "صوت اصطناعي بالذكاء الاصطناعي",
+    "endpoint": "/v1/audio/speech",
+    "estimated_duration_s": 3.256,
+    "id": "dua-voice",
+    "model_id": "tts-eg",
+    "model_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "payload": {
+     "input": "اللهم اشرح لي صدري ويسر لي أمري",
+     "model": "tts-eg",
+     "response_format": "wav",
+     "voice": "eg-f1"
+    },
+    "task": "tts",
+    "word_count": 7
+   },
+   {
+    "dialect": "msa",
+    "disclosure": "",
+    "endpoint": "/v1/audio/transcriptions",
+    "estimated_duration_s": 6.3,
+    "id": "ref-transcribe",
+    "model_id": "stt-msa",
+    "model_revision": "cccccccccccccccccccccccccccccccccccccccc",
+    "payload": {
+     "file": "ref.wav",
+     "language": "ar",
+     "model": "stt-msa",
+     "response_format": "verbose_json"
+    },
+    "task": "stt",
+    "word_count": null
+   }
+  ],
+  "sha256": "f5ceed2693312bfcf102aac7c60370ea90fde1d24937a69e2e4c7914ce16d265",
+  "status": "completed",
+  "unused_models": [],
+  "used_models": [
+   "stt-msa",
+   "tts-eg"
+  ]
+ },
+ "rawi_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pinned",
+    "licence",
+    "dialect",
+    "disclosure",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم وبيئة التشغيل مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "مراجعة+هاش+حجم لكل نموذج",
+     "stage": "pinned",
+     "status": "covered"
+    },
+    {
+     "note": "copyleft معزول والمقيّد مرفوض",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "مهمة+لهجة متطابقتان لكل وظيفة",
+     "stage": "dialect",
+     "status": "covered"
+    },
+    {
+     "note": "الصوت الاصطناعي مُفصَح عنه",
+     "stage": "disclosure",
+     "status": "covered"
+    },
+    {
+     "note": "طلبات معاد اشتقاقها وهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشغيل الأوزان يبقى لبيئة التشغيل",
+     "stage": "runtime",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "download_mb": 229.0,
+   "job_count": 2,
+   "model_count": 2,
+   "sha256": "f5ceed2693312bfcf102aac7c60370ea90fde1d24937a69e2e4c7914ce16d265",
+   "unused_models": [],
+   "used_models": [
+    "stt-msa",
+    "tts-eg"
+   ]
+  },
+  "findings": [],
+  "ok": true,
+  "rawi_ready": true,
+  "rawi_verified": true,
+  "text": "rawi: 0 error(s), 0 warning(s), rawi_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "rawi_warnings": {
+  "by_code": {
+   "rawi-model-unused": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pinned",
+    "licence",
+    "dialect",
+    "disclosure",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم وبيئة التشغيل مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "مراجعة+هاش+حجم لكل نموذج",
+     "stage": "pinned",
+     "status": "covered"
+    },
+    {
+     "note": "copyleft معزول والمقيّد مرفوض",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "مهمة+لهجة متطابقتان لكل وظيفة",
+     "stage": "dialect",
+     "status": "covered"
+    },
+    {
+     "note": "الصوت الاصطناعي مُفصَح عنه",
+     "stage": "disclosure",
+     "status": "covered"
+    },
+    {
+     "note": "طلبات معاد اشتقاقها وهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "تشغيل الأوزان يبقى لبيئة التشغيل",
+     "stage": "runtime",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "download_mb": 229.0,
+   "job_count": 2,
+   "model_count": 3,
+   "sha256": "d82f9ec95b2d7983c25e5e6a22e578ca02b60c79c3a5ab280ee4b607fe8eacb7",
+   "unused_models": [
+    "tts-iq"
+   ],
+   "used_models": [
+    "stt-msa",
+    "tts-eg"
+   ]
+  },
+  "findings": [
+   {
+    "code": "rawi-model-unused",
+    "guarantee": "pinned",
+    "hint": "drop it from the download set or use it",
+    "message": "model tts-iq pinned but no job uses it",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "rawi_ready": false,
+  "rawi_verified": false,
+  "text": "rawi: 0 error(s), 1 warning(s), rawi_ready=False — SHIPS\n[rawi-model-unused] model tts-iq pinned but no job uses it",
+  "waived": [],
+  "warnings": 1
+ },
+ "sha256": "6e786cc4403e0c3114e9efc7d70f4077989f74d0a3a630658361c3ae2efbf3f0"
+}
