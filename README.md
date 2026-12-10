@@ -306,3 +306,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 مسار `vector` يرندر رسمة SVG هندسية محلية باستخدام Inkscape، ويحطّها مباشرة في المونتاج. [الدليل والمتطلبات](docs/MIGRATION-NATIVE-INKSCAPE.md).
 
 يمكن كشف طبقات SVG في الفريمات التي تختارها من غير تحريك أو قص يدوي. [جدول الظهور](docs/MIGRATION-VECTOR-STAGES.md).
+
+للمؤثرات اللي لها مكان داخل الصورة، `sound_stage` يوزّع الأصوات يمين وشمال
+ويحسب التأخير والشدة حسب المسافة. [مثال تشغيل وحدود التصدير](docs/MIGRATION-PRODUCTION-SOUND-STAGE.md).
