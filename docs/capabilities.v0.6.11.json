@@ -119,6 +119,13 @@
   "external_calls": false
  },
  {
+  "id": "film.rawi",
+  "purpose": "بوابة نموذج الكلام المثبّت: ثبّت كل نموذج TTS/STT عربي بمراجعة 40-hex وهاش أوزان وحجم ورخصة ولهجة وبيئة محلية، وجمّع الوظائف إلى طلبات متوافقة مع OpenAI ومجموعة تنزيل المستخدم فعليًا بهاش مثبّت — copyleft غير المعزول والرخصة المقيّدة/المجهولة وعدم تطابق اللهجة والصوت الاصطناعي بلا إفصاح كلها تُرفض قبل تنزيل أي وزن",
+  "inputs": "film{name}, source{runtime, models, jobs}, measured? | models[] + jobs[], accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
