@@ -41,6 +41,7 @@ WORKERS={
     "nadesiko":("node","rosette.nako3",None),
     "metafont":("mf","ribbed_vault.mf",None),
     "metapost":("mpost","tidal_fern.mp",None),
+    "postscript":("gs","guilloche.ps",None),
 }
 
 def _fennel_profile():
@@ -162,7 +163,30 @@ def _metapost_geometry(exe,path,seed,work):
         "worker_sha256":hashlib.sha256(worker.read_bytes()).hexdigest()}
 
 
+def _postscript_geometry(exe,path,seed,work):
+    version=_run([exe,"--version"],work).decode("ascii").strip()
+    if not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version) or int(version.split(".")[0])<10:
+        raise ValueError("PostScript worker requires trusted Ghostscript 10 or newer")
+    # No job-provided EPS files or options. Ghostscript sees only our installed
+    # script and a validated integer.
+    raw=_run([exe,"-q","-dSAFER","-dBATCH","-dNOPAUSE","-dNODISPLAY",
+              f"-dRoseSeed={seed}","-f",str(path)],work)
+    rows=[row.split() for row in raw.decode("ascii").splitlines()]
+    if len(rows)!=14 or any(len(row)!=122 or row[:2]!=row[-2:] for row in rows):
+        raise ValueError("PostScript worker did not return fourteen closed paths")
+    palette=("#e3b46e","#e1bf7e","#d8c590","#bcc89d","#96c5ad","#73c0b7","#4daeb5")
+    lines=[]
+    for i,row in enumerate(rows):
+        t=i*0.044
+        lines.append(f"{palette[i//2]} {1.12-i*.021:.3f} {t:.3f} {t+.38:.3f} "+" ".join(row))
+    return "\n".join(lines).encode("ascii"),{
+        "runtime":f"Ghostscript {version}","geometry_points":14*61,"motif":"guilloche",
+        "worker_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
 def _runtime(language, command):
+    if language == "postscript" and os.name=="nt":
+        return shutil.which("gswin64c") or shutil.which("gswin32c")
     if language == "python":
         return sys.executable
     if language == "lua":
@@ -248,6 +272,8 @@ def make_scene(spec, folder):
                     raise ValueError("unexpected Fennel or Lua version")
                 raw=_run([exe,str(checked),str(path),str(seed)],work)
                 profile_proof={"runtime":version,"compiler_sha256":FENNEL_SHA256}
+            elif lang=="postscript":
+                raw,profile_proof=_postscript_geometry(exe,path,seed,work)
             elif lang=="metapost":
                 raw,profile_proof=_metapost_geometry(exe,path,seed,work)
             elif lang=="metafont":

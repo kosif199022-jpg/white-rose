@@ -1,0 +1,19 @@
+%!PS
+% Original White Rose geometry. The host assigns only a bounded integer seed.
+/buf 32 string def
+/nstr { buf cvs print } bind def
+/phase RoseSeed 17 mod 7 mul def
+/amp RoseSeed 7 mod .45 mul 4 add def
+0 1 13 {
+  /k exch def
+  /shell 12 k 4.45 mul add def
+  /az k 8 mul phase add def
+  0 1 60 {
+    /j exch 60 mod def
+    /a j 6 mul def
+    /r shell a 6 mul az add sin amp mul add a 12 mul az 2 mul add cos .85 mul add def
+    90 r a cos mul add nstr ( ) print
+    153 r a sin mul 1.08 mul add nstr ( ) print
+  } for
+  (\n) print
+} for
