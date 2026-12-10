@@ -1062,5 +1062,12 @@
     "inputs": "film{}, source{}, words[] | measured{}, accepted?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "film.vad_gate",
+    "purpose": "بوابة كشف النشاط الصوتي: قسّم عينات PCM إلى مقاطع كلام وفترات صمت بعتبة تكيّفية من أرضية الضوضاء، مع دمج فجوات قصيرة وإسقاط نقرات وحشو حواف وهاش مثبّت، واحكم على الإعلان والمقاطع والتغطية والحدود والمستويات والمخرج — بخلاف فحص أطول صمت في ملف مُسلَّم، هذه تنتج التقسيم نفسه للقصّ والمزامنة",
+    "inputs": "film{name}, source{audio}, measured? | samples[] + sample_rate? + threshold_db? + min_speech_s? + min_silence_s? + pad_s?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
