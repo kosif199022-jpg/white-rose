@@ -1,0 +1,464 @@
+{
+  "capabilities": 191,
+  "cosprite_failure": {
+    "by_code": {
+      "cosprite-invalid-input": 1,
+      "cosprite-licence": 1
+    },
+    "complete": true,
+    "cosprite_ready": false,
+    "cosprite_verified": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "palette/layers/frames/tags",
+          "stage": "read-project",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "human-locked",
+          "status": "covered"
+        },
+        {
+          "note": "named steps, sha chain",
+          "stage": "journalled",
+          "status": "covered"
+        },
+        {
+          "note": "inverses, rollback hash",
+          "stage": "undoable",
+          "status": "covered"
+        },
+        {
+          "note": "spritesheet, live flag",
+          "stage": "live-export",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 2,
+    "facts": {},
+    "findings": [
+      {
+        "code": "cosprite-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; the editor host stays outside",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "severity": "error"
+      },
+      {
+        "code": "cosprite-invalid-input",
+        "guarantee": "human-locked",
+        "hint": "read the whole project; write only agent layers with named ops",
+        "message": "set_pixels on human layer 'outline' refused; human precise edits are never overwritten",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "cosprite: 2 error(s), 0 warning(s), cosprite_ready=False — BLOCKED\n[cosprite-licence] licence 'GPL-3.0' is not the declared MIT\n[cosprite-invalid-input] set_pixels on human layer 'outline' refused; human precise edits are never overwritten",
+    "waived": [],
+    "warnings": 0
+  },
+  "cosprite_success": {
+    "by_code": {},
+    "complete": true,
+    "cosprite_ready": true,
+    "cosprite_verified": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "palette/layers/frames/tags",
+          "stage": "read-project",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "human-locked",
+          "status": "covered"
+        },
+        {
+          "note": "named steps, sha chain",
+          "stage": "journalled",
+          "status": "covered"
+        },
+        {
+          "note": "inverses, rollback hash",
+          "stage": "undoable",
+          "status": "covered"
+        },
+        {
+          "note": "spritesheet, live flag",
+          "stage": "live-export",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "changed_pixels": 14,
+      "changed_ratio": 0.7778,
+      "ctrl_z_steps": 5,
+      "frame_count": 2,
+      "human_layer_count": 1,
+      "human_preserved": true,
+      "layer_count": 2,
+      "op_count": 5,
+      "sha256": "e0d2507894f913fe2bec517c02e7ffb4bf6cf1deb13d868717c940b380641744",
+      "tag_count": 1
+    },
+    "findings": [],
+    "ok": true,
+    "text": "cosprite: 0 error(s), 0 warning(s), cosprite_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "cosprite_warnings": {
+    "by_code": {
+      "cosprite-no-live-review": 1
+    },
+    "complete": true,
+    "cosprite_ready": true,
+    "cosprite_verified": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "palette/layers/frames/tags",
+          "stage": "read-project",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "human-locked",
+          "status": "covered"
+        },
+        {
+          "note": "named steps, sha chain",
+          "stage": "journalled",
+          "status": "covered"
+        },
+        {
+          "note": "inverses, rollback hash",
+          "stage": "undoable",
+          "status": "covered"
+        },
+        {
+          "note": "spritesheet, live flag",
+          "stage": "live-export",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "changed_pixels": 14,
+      "changed_ratio": 0.7778,
+      "ctrl_z_steps": 5,
+      "frame_count": 2,
+      "human_layer_count": 1,
+      "human_preserved": true,
+      "layer_count": 2,
+      "op_count": 5,
+      "sha256": "599af799e615d9a135b5cc7d62e4b9a1e35c8dd9c65a6912ecae45258e76be4c",
+      "tag_count": 1
+    },
+    "findings": [
+      {
+        "code": "cosprite-no-live-review",
+        "guarantee": "live-export",
+        "hint": "enable live review or review the journal before saving",
+        "message": "live review off; writes will not show in the open editor for undo review",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "cosprite: 0 error(s), 1 warning(s), cosprite_ready=True — SHIPS\n[cosprite-no-live-review] live review off; writes will not show in the open editor for undo review",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "changed_pixels": 14,
+    "changed_ratio": 0.7778,
+    "ctrl_z_steps": 5,
+    "duration_ms_total": 250.0,
+    "frame_count": 2,
+    "height": 8,
+    "host_written": false,
+    "human_frame_count": 1,
+    "human_ink_pixels": 18,
+    "human_layer_count": 1,
+    "human_preserved": true,
+    "human_sha256": "a9dc433bbbbc39277eb078de1829d988eb950a12c6de728712f1a2c7762f59eb",
+    "journal": [
+      {
+        "after_sha256": "e5cf0c5c0f5db9475d166acaac989c86e8a218d8d59c8a7998e65ada3148dd09",
+        "before_sha256": "77764775ac726af35ac700854c3db7138c04db1d602621a0915c82ff5f140657",
+        "changed_pixels": 6,
+        "inverse": {
+          "frame": 0,
+          "layer": "flame",
+          "op": "set_pixels",
+          "pixels": [
+            [
+              3,
+              4,
+              "."
+            ],
+            [
+              4,
+              4,
+              "."
+            ],
+            [
+              3,
+              3,
+              "."
+            ],
+            [
+              4,
+              3,
+              "."
+            ],
+            [
+              3,
+              5,
+              "."
+            ],
+            [
+              4,
+              5,
+              "."
+            ]
+          ]
+        },
+        "name": "agent draws flame",
+        "op": "set_pixels",
+        "step": 1
+      },
+      {
+        "after_sha256": "bf7e7a16772f2ccf81932d0645998b136b83b8f6898ec0bf9c78181381fd8b52",
+        "before_sha256": "e5cf0c5c0f5db9475d166acaac989c86e8a218d8d59c8a7998e65ada3148dd09",
+        "changed_pixels": 6,
+        "inverse": {
+          "frame": 1,
+          "op": "_remove_frame"
+        },
+        "name": "agent adds flicker frame",
+        "op": "add_frame",
+        "step": 2
+      },
+      {
+        "after_sha256": "f1773cfa282e05d843075acbcd399e0ee2bca889b767d447c4a0c6d88bf1497f",
+        "before_sha256": "bf7e7a16772f2ccf81932d0645998b136b83b8f6898ec0bf9c78181381fd8b52",
+        "changed_pixels": 2,
+        "inverse": {
+          "frame": 1,
+          "layer": "flame",
+          "op": "set_pixels",
+          "pixels": [
+            [
+              3,
+              3,
+              "Y"
+            ],
+            [
+              4,
+              2,
+              "."
+            ]
+          ]
+        },
+        "name": "agent shifts flame",
+        "op": "set_pixels",
+        "step": 3
+      },
+      {
+        "after_sha256": "57995b5230f8d7b47db836a5948f1a592ac6aba44cd5d897e99b415506ae488f",
+        "before_sha256": "f1773cfa282e05d843075acbcd399e0ee2bca889b767d447c4a0c6d88bf1497f",
+        "changed_pixels": 0,
+        "inverse": {
+          "from": 0,
+          "op": "set_tag",
+          "tag": "idle",
+          "to": 0
+        },
+        "name": "agent tags flicker",
+        "op": "set_tag",
+        "step": 4
+      },
+      {
+        "after_sha256": "8b9967ebaaa803f18fe03f15700b32c353e530f727bb7cd406fc525ee4eada01",
+        "before_sha256": "57995b5230f8d7b47db836a5948f1a592ac6aba44cd5d897e99b415506ae488f",
+        "changed_pixels": 0,
+        "inverse": {
+          "duration_ms": 120.0,
+          "frame": 0,
+          "op": "set_duration"
+        },
+        "name": "agent holds frame 0",
+        "op": "set_duration",
+        "step": 5
+      }
+    ],
+    "layer_count": 2,
+    "live_review": true,
+    "op_count": 5,
+    "project": {
+      "frames": [
+        {
+          "cels": {
+            "flame": [
+              "........",
+              "........",
+              "........",
+              "...YF...",
+              "...FF...",
+              "...FF...",
+              "........",
+              "........"
+            ],
+            "outline": [
+              "..GGGG..",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              "..GGGG..",
+              "........"
+            ]
+          },
+          "duration_ms": 160.0
+        },
+        {
+          "cels": {
+            "flame": [
+              "........",
+              "........",
+              "....Y...",
+              "....F...",
+              "...FF...",
+              "...FF...",
+              "........",
+              "........"
+            ],
+            "outline": [
+              "..GGGG..",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              ".G....G.",
+              "..GGGG..",
+              "........"
+            ]
+          },
+          "duration_ms": 90.0
+        }
+      ],
+      "height": 8,
+      "layers": [
+        {
+          "author": "human",
+          "locked": false,
+          "name": "outline"
+        },
+        {
+          "author": "agent",
+          "locked": false,
+          "name": "flame"
+        }
+      ],
+      "palette": {
+        "F": "#E4572E",
+        "G": "#C9A227",
+        "Y": "#F2C14E"
+      },
+      "tags": [
+        {
+          "from": 0,
+          "name": "idle",
+          "to": 1
+        }
+      ],
+      "width": 8
+    },
+    "sha256": "e0d2507894f913fe2bec517c02e7ffb4bf6cf1deb13d868717c940b380641744",
+    "snapshot_sha256": "77764775ac726af35ac700854c3db7138c04db1d602621a0915c82ff5f140657",
+    "tag_count": 1,
+    "undo_receipt": [
+      {
+        "action": "undo",
+        "name": "agent holds frame 0",
+        "step": 5
+      },
+      {
+        "action": "undo",
+        "name": "agent tags flicker",
+        "step": 4
+      },
+      {
+        "action": "undo",
+        "name": "agent shifts flame",
+        "step": 3
+      },
+      {
+        "action": "undo",
+        "name": "agent adds flicker frame",
+        "step": 2
+      },
+      {
+        "action": "undo",
+        "name": "agent draws flame",
+        "step": 1
+      }
+    ],
+    "width": 8
+  },
+  "sha256": "8ebf47054b42a55ed118e7019cdfa95b1bfbbb364c8b2588debc90a18289a827"
+}
