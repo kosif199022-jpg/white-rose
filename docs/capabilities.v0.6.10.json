@@ -1447,5 +1447,12 @@
   "inputs": "film{name}, licence, canvas, elements, cell?, major_every?, patches?, rendered? | canvas+elements, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.flowdesc",
+  "purpose": "بوابة وصف منطق سير العمل: عقد لوحة لا نهائية بأدوار منطقية (بدء/خطوة/قرار/إدخال/إخراج/ملاحظة/نهاية) تُرقَّم طوبولوجيًا في تدفق مقروء، وأعضاء الدورة يُسمَّون ولا يُرقَّمون، والفجوات تُقاس — فروع قرار ناقصة ويتامى وغير قابل للوصول ومسدودات وعناوين مكررة ومفقودة — ونص تدفق مرقّم ورسم SVG وPNG يقرأه الوكيل راجعًا قبل الشحن",
+  "inputs": "film{name}, licence, nodes, edges?, rendered? | nodes+edges, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
