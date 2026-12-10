@@ -1328,5 +1328,26 @@
   "inputs": "film{name}, licence, existing[], agent_strokes[], canvas?, snapshot?, live_bridge?, rendered? | existing + agent_strokes, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.cosprite",
+  "purpose": "بوابة سجل كتابة حية تعاونية للسبرايت: مشروع طبقات وإطارات ووسوم يُقرأ كاملًا وطبقات الإنسان والمقفلة لا تُكتب وكل عملية وكيل مسمّاة في سجل بمعكوسها الدقيق وهاش قبل/بعد وتراجع واسترجاع لقطة وورقة سبرايت — تحكم على الكتابة المشتركة قبل الشحن",
+  "inputs": "film{name}, licence, project{width,height,palette,layers,frames,tags}, agent_ops[], live_review?, rendered? | project + agent_ops, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.paintback",
+  "purpose": "بوابة لوحة رسم تُعيد الصورة: كل استدعاء أداة فرشاة بضغط أو ملء أو مرشح أو طبقة أو تراجع يُعيد الصورة المركّبة بهاش وبكسلات متغيرة وتغطية حبر، والخطوة التالية تؤكّد seen_sha وإلا فهي عمياء وطبقات الإنسان والمقفلة لا تُكتب والعرض الحي localhost فقط — تحكم على جلسة الرسم قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height,background,layers}, steps[], live_view?, rendered? | canvas + steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.brushstudio",
+  "purpose": "بوابة استوديو الفرش: مكتبة فرش مُعلنة بحجم وعتامة وصلابة وتباعد وملمس ومنحنى ضغط تتشكّل بها البكسلات المختومة فعلًا، وتناظر يرآة كل ختم حول مركز اللوحة، ومعاينة localhost فقط تُعاد ملاحظات نقرها ومربعاتها إلى بكسلات وتُقاس على الحبر، وإطارات بينية مُصيَّرة ومُهشَّشة، وتصدير مُعلن وSVG مولَّد من الضربات — تحكم على جلسة الرسم قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height,background}, brushes[], strokes[], preview?, tween?, exports?, rendered? | canvas + brushes + strokes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
