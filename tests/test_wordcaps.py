@@ -272,7 +272,7 @@ class GateTests(unittest.TestCase):
 class RegistrationTests(unittest.TestCase):
     def test_registered_159(self):
         self.assertIn("film.wordcaps", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 215)
+        self.assertEqual(len(core.HANDLERS), 217)
 
     def test_plan_trigger(self):
         steps = core.plan(
