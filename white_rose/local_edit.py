@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime, picture_pov
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -53,7 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]; retimes=[]; retime_proofs=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]; retimes=[]; retime_proofs=[]; povs=[]; pov_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -68,6 +68,7 @@ def edit(project_path, output, *, pulse=None):
                  "start_frame":n_frames,"end_frame_exclusive":n_frames+frames,"direction":"reverse"})
         retime=picture_retime.plan(c,frames,width,height)
         retimes.append(retime)
+        povs.append(picture_pov.plan(c,width,height))
         if retime:
             retime_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
                                   "start_frame":n_frames,"segments":list(retime)})
@@ -130,8 +131,9 @@ def edit(project_path, output, *, pulse=None):
             look_filter=""
             reframe=reframes[i]
             crop=clip_reframe.crop_filter(reframe) if reframe else ""
-            input_args=["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
-                        "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn"]
+            source_args=["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
+                        "-threads","2","-i",src]
+            input_args=source_args+["-map","0:v:0","-an","-sn","-dn"]
             if auto_looks[i] is not None:
                 sample=run_tool(ff,common+input_args+["-vf",f"fps={fps}"+crop
                           +production_look.sample_filter(auto_looks[i][0]),
@@ -148,15 +150,26 @@ def edit(project_path, output, *, pulse=None):
             size=(f",scale={width}:{height}" if reframe
                   else f",scale={width}:{height}:force_original_aspect_ratio=decrease")
             pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
-            filt=(f"fps={fps}" + crop + (reading_hold.filter_suffix(frames-hold,hold) if not retimes[i] else "")
-                  +size+look_filter+pad+",setsar=1"
-                  +(reverse_picture.filter_suffix(frames) if reverses[i] else "")
+            base_filter=(f"fps={fps}" + crop
+                         + (reading_hold.filter_suffix(frames-hold,hold) if not retimes[i] else "")
+                         +size+look_filter+pad+",setsar=1")
+            post=((reverse_picture.filter_suffix(frames) if reverses[i] else "")
                   +picture_freeze.filter_suffix(freezes[i])
                   +picture_retime.filter_suffix(retimes[i],fps)
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
-            run_tool(ff,common+input_args+["-vf",filt,
-                        "-frames:v",str(frames)]+(["-r",str(fps)] if retimes[i] else [])+encoding+[str(target)],cwd=temp if look_filter else None)
+            if povs[i] is not None:
+                mask=temp/picture_pov.MASK_NAME
+                digest=picture_pov.render(povs[i],mask)
+                pov_proofs.append({"shot":i+1,"mask_sha256":digest,**povs[i]})
+                graph=f"[0:v]{base_filter}[povbase];[povbase][1:v]{picture_pov.FILTER}{post}[povout]"
+                ff_input=source_args+["-protocol_whitelist","file","-f","png_pipe",
+                             "-i",str(mask),"-filter_complex",graph,"-map","[povout]","-an","-sn","-dn"]
+            else:
+                ff_input=input_args+["-vf",base_filter+post]
+            run_tool(ff,common+ff_input+
+                     ["-frames:v",str(frames)]+(["-r",str(fps)] if retimes[i] else [])
+                     +encoding+[str(target)],cwd=temp if look_filter else None)
             if i in opening_blends:
                 blended=temp/f"blend{i:03}.mp4"
                 input_flags=["-protocol_whitelist","file","-f","mov","-threads","2","-i"]
@@ -202,6 +215,7 @@ def edit(project_path, output, *, pulse=None):
             **({"transitions":transition_receipts} if transition_receipts else {}),
             **({"shot_looks":look_proofs} if look_proofs else {}),
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
+            **({"picture_povs":pov_proofs} if pov_proofs else {}),
             **({"picture_retimes":retime_proofs} if retime_proofs else {}),
             **({"picture_freezes":freeze_proofs} if freeze_proofs else {}),
             **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
