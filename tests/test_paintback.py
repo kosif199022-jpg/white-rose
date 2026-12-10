@@ -267,7 +267,7 @@ class PaintbackGateTests(unittest.TestCase):
 class PaintbackRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.paintback", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 220)
+        self.assertEqual(len(core.HANDLERS), 223)
 
     def test_measure_mode(self):
         payload = bundle()
