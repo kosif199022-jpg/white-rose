@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 51)
+        self.assertEqual(delegates, 53)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
