@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -53,7 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -62,6 +62,7 @@ def edit(project_path, output, *, pulse=None):
         hold=reading_hold.frame_count(c.get("reading_hold_frames",0),frames,fps)
         backwards=reverse_picture.enabled(c,width,height,frames,hold)
         reverses.append(backwards)
+        freezes.append(picture_freeze.window(c,frames,hold=hold,backwards=backwards))
         if backwards:
             reverse_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
                  "start_frame":n_frames,"end_frame_exclusive":n_frames+frames,"direction":"reverse"})
@@ -93,6 +94,14 @@ def edit(project_path, output, *, pulse=None):
         incoming=max(incoming,opening_blends.get(i,{}).get("frames",0))
         if hold and (outgoing or pulse is not None or incoming >= frames - hold):
             raise ValueError("reading hold cannot overlap a picture transition or changing video pulse")
+        if freezes[i] is not None:
+            lo, hi = freezes[i]
+            if pulse is not None or lo < incoming or hi > frames-outgoing:
+                raise ValueError("picture_freeze cannot overlap a picture transition or pulse")
+            base = timeline[i]["start_frame"]
+            freeze_proofs.append({"shot":i+1, "source_start_ms":cuts[i][1],
+                                  "anchor_frame":base+lo, "start_frame":base+lo,
+                                  "end_frame_exclusive":base+hi})
         if hold:
             hold_proofs.append(reading_hold.evidence(i,timeline[i]["start_frame"],frames,hold,fps))
     if n_frames>fps*90: raise ValueError("output duration exceeds 90 seconds")
@@ -137,6 +146,7 @@ def edit(project_path, output, *, pulse=None):
             filt=(f"fps={fps}" + crop + reading_hold.filter_suffix(frames-hold,hold)
                   +size+look_filter+pad+",setsar=1"
                   +(reverse_picture.filter_suffix(frames) if reverses[i] else "")
+                  +picture_freeze.filter_suffix(freezes[i])
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+input_args+["-vf",filt,
@@ -186,6 +196,7 @@ def edit(project_path, output, *, pulse=None):
             **({"transitions":transition_receipts} if transition_receipts else {}),
             **({"shot_looks":look_proofs} if look_proofs else {}),
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
+            **({"picture_freezes":freeze_proofs} if freeze_proofs else {}),
             **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
             **({"clip_reframes":reframe_proofs} if reframe_proofs else {})}
 
