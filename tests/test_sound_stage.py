@@ -89,3 +89,32 @@ class PictureSound(unittest.TestCase):
             path.write_text(json.dumps({**job,"sound":"original.m4a"}))
             with self.assertRaisesRegex(ValueError,"only one"):
                 produce(path,root/"conflict.mp4")
+
+
+class BackgroundDuck(unittest.TestCase):
+    def test_bed_stereo_unchanged_outside_envelope_and_overlap_is_not_double_ducked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_cue(root/"tone.wav")
+            path = root/"bed.wav"
+            with wave.open(str(path), "wb") as wav:
+                wav.setparams((2,2,RATE,0,"NONE","not compressed"))
+                wav.writeframes(struct.pack("<hh",6000,-3000)*RATE)
+            events = [cue(6,2,2), cue(7,2,2)]
+            out = root/"duck.wav"
+            result = mix(dict(cues=events,bed="bed.wav",duck_db=-6),root,24,24,out)
+            with wave.open(str(out)) as wav:
+                frames = list(struct.iter_unpack("<hh",wav.readframes(RATE)))
+            start,end=12280,26280
+            lower=10**(-6/20)
+            self.assertEqual(result["bed"]["overlaps"],"strongest_only")
+            self.assertTrue(all(x==(6000,-3000) for x in frames[:start-960]))
+            self.assertEqual(frames[start-480][0], round(6000*(1+lower)/2))
+            self.assertEqual(frames[start+3000],(round(6000*lower),round(20000-3000*lower)))
+            self.assertEqual(frames[end+1920][0],round(6000*(1+lower)/2))
+            self.assertTrue(all(x==(6000,-3000) for x in frames[end+3840:]))
+            self.assertEqual(frames[start+3000][0],3007)
+            bad=root/"bad.wav"
+            with self.assertRaisesRegex(ValueError,"full-length stereo"):
+                mix(dict(cues=events,bed="tone.wav",duck_db=-6),root,24,24,bad)
+            self.assertFalse(bad.exists())
