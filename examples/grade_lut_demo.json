@@ -1,0 +1,353 @@
+{
+  "capabilities": 150,
+  "grade_lut_failure": {
+    "by_code": {
+      "grade-lut-apply-error-high": 1,
+      "grade-lut-apply-peak-warn": 1,
+      "grade-lut-clipping-high": 1,
+      "grade-lut-film-undeclared": 1,
+      "grade-lut-grey-nonmonotonic": 1,
+      "grade-lut-lattice-rough": 1,
+      "grade-lut-no-still-probe": 1,
+      "grade-lut-output-failed": 1,
+      "grade-lut-parse-errors": 1,
+      "grade-lut-recipe-out-of-range": 1,
+      "grade-lut-sha-missing": 1,
+      "grade-lut-size-invalid": 1,
+      "grade-lut-source-undeclared": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم واللوك واللقطة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "المقابض وCDL في مديات سليمة",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "size³ وcube يُعاد قراءته",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "خطأ التطبيق مقابل التدرج",
+          "stage": "fidelity",
+          "status": "covered"
+        },
+        {
+          "note": "القصّ ورتابة الرمادي",
+          "stage": "safety",
+          "status": "covered"
+        },
+        {
+          "note": "هاش مثبّت وشغل مكتمل",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "grade_lut_compile يكتب .cube",
+          "stage": "bake",
+          "status": "covered"
+        },
+        {
+          "note": "ffmpeg lut3d يطبّقه إطارًا إطارًا",
+          "stage": "apply",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 12,
+    "facts": {
+      "clipped_share": 0.4,
+      "entry_count": 35937,
+      "grey_worst_drop": 0.05,
+      "max_apply_error": 0.037468,
+      "max_step": 0.314082,
+      "mean_apply_error": 0.02,
+      "mean_shift": 0.640698,
+      "samples": 0,
+      "sha256": "",
+      "size": 32
+    },
+    "findings": [
+      {
+        "code": "grade-lut-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-source-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.look and source.still",
+        "message": "look name / test still not declared",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-recipe-out-of-range",
+        "guarantee": "recipe",
+        "hint": "keep grade knobs in the sane range",
+        "message": "exposure_ev 3.000 outside -2.00..2.00",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-size-invalid",
+        "guarantee": "lattice",
+        "hint": "bake at 17, 33 or 65",
+        "message": "LUT size 32 is not one of (17, 33, 65)",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-parse-errors",
+        "guarantee": "lattice",
+        "hint": "ship a .cube ffmpeg can read",
+        "message": ".cube re-parse raised 1 error(s): bad entry line",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-no-still-probe",
+        "guarantee": "fidelity",
+        "hint": "probe the LUT on a real still first",
+        "message": "no still pixels probed",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-apply-error-high",
+        "guarantee": "fidelity",
+        "hint": "bake a finer lattice or soften the grade",
+        "message": "mean apply error 0.02000 (max 0.00800)",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-apply-peak-warn",
+        "guarantee": "fidelity",
+        "hint": "inspect the worst colour on the still",
+        "message": "peak apply error 0.03747",
+        "severity": "warning"
+      },
+      {
+        "code": "grade-lut-clipping-high",
+        "guarantee": "safety",
+        "hint": "pull exposure/contrast back",
+        "message": "40.0% of still pixels clip (max 12%)",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-grey-nonmonotonic",
+        "guarantee": "safety",
+        "hint": "fix slope/power so greys stay ordered",
+        "message": "grey ramp drops 0.0500 (tones would invert)",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-lattice-rough",
+        "guarantee": "safety",
+        "hint": "the grade is too steep for the lattice",
+        "message": "largest lattice step 0.3141 (max 0.16)",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-sha-missing",
+        "guarantee": "output",
+        "hint": "pin the baked file hash",
+        "message": "no sha256 pinned for the .cube",
+        "severity": "error"
+      },
+      {
+        "code": "grade-lut-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the LUT compile job failed",
+        "severity": "error"
+      }
+    ],
+    "grade_lut_ready": false,
+    "grade_lut_verified": false,
+    "ok": false,
+    "text": "grade_lut: 12 error(s), 1 warning(s), grade_lut_ready=False — BLOCKED\n[grade-lut-film-undeclared] film name not declared\n[grade-lut-source-undeclared] look name / test still not declared\n[grade-lut-recipe-out-of-range] exposure_ev 3.000 outside -2.00..2.00\n[grade-lut-size-invalid] LUT size 32 is not one of (17, 33, 65)\n[grade-lut-parse-errors] .cube re-parse raised 1 error(s): bad entry line\n[grade-lut-no-still-probe] no still pixels probed\n[grade-lut-apply-error-high] mean apply error 0.02000 (max 0.00800)\n[grade-lut-apply-peak-warn] peak apply error 0.03747\n[grade-lut-clipping-high] 40.0% of still pixels clip (max 12%)\n[grade-lut-grey-nonmonotonic] grey ramp drops 0.0500 (tones would invert)\n[grade-lut-lattice-rough] largest lattice step 0.3141 (max 0.16)\n[grade-lut-sha-missing] no sha256 pinned for the .cube\n[grade-lut-output-failed] the LUT compile job failed",
+    "waived": [],
+    "warnings": 1
+  },
+  "grade_lut_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم واللوك واللقطة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "المقابض وCDL في مديات سليمة",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "size³ وcube يُعاد قراءته",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "خطأ التطبيق مقابل التدرج",
+          "stage": "fidelity",
+          "status": "covered"
+        },
+        {
+          "note": "القصّ ورتابة الرمادي",
+          "stage": "safety",
+          "status": "covered"
+        },
+        {
+          "note": "هاش مثبّت وشغل مكتمل",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "grade_lut_compile يكتب .cube",
+          "stage": "bake",
+          "status": "covered"
+        },
+        {
+          "note": "ffmpeg lut3d يطبّقه إطارًا إطارًا",
+          "stage": "apply",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "clipped_share": 0.0,
+      "entry_count": 35937,
+      "grey_worst_drop": -0.000169,
+      "max_apply_error": 3.9e-05,
+      "max_step": 0.036631,
+      "mean_apply_error": 2e-05,
+      "mean_shift": 0.046397,
+      "samples": 20,
+      "sha256": "8dbeb4ee5b30ff7056afaace4bf695d44b95d2ed76372b356c92413a00084f97",
+      "size": 33
+    },
+    "findings": [],
+    "grade_lut_ready": true,
+    "grade_lut_verified": true,
+    "ok": true,
+    "text": "grade_lut: 0 error(s), 0 warning(s), grade_lut_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "grade_lut_warnings": {
+    "by_code": {
+      "grade-lut-clipping-warn": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم واللوك واللقطة مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "المقابض وCDL في مديات سليمة",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "size³ وcube يُعاد قراءته",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "خطأ التطبيق مقابل التدرج",
+          "stage": "fidelity",
+          "status": "covered"
+        },
+        {
+          "note": "القصّ ورتابة الرمادي",
+          "stage": "safety",
+          "status": "covered"
+        },
+        {
+          "note": "هاش مثبّت وشغل مكتمل",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "grade_lut_compile يكتب .cube",
+          "stage": "bake",
+          "status": "covered"
+        },
+        {
+          "note": "ffmpeg lut3d يطبّقه إطارًا إطارًا",
+          "stage": "apply",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "clipped_share": 0.05,
+      "entry_count": 35937,
+      "grey_worst_drop": -0.002329,
+      "max_apply_error": 0.004264,
+      "max_step": 0.039139,
+      "mean_apply_error": 0.000232,
+      "mean_shift": 0.037978,
+      "samples": 20,
+      "sha256": "2dbf47374d62d682f3a7310fa93e2d5e204cf839e9f7555b3e128e74bdbd3ee7",
+      "size": 33
+    },
+    "findings": [
+      {
+        "code": "grade-lut-clipping-warn",
+        "guarantee": "safety",
+        "hint": "check highlights/shadows on the still",
+        "message": "5.0% of still pixels clip",
+        "severity": "warning"
+      }
+    ],
+    "grade_lut_ready": false,
+    "grade_lut_verified": false,
+    "ok": true,
+    "text": "grade_lut: 0 error(s), 1 warning(s), grade_lut_ready=False — SHIPS\n[grade-lut-clipping-warn] 5.0% of still pixels clip",
+    "waived": [],
+    "warnings": 1
+  }
+}
