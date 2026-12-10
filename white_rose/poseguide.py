@@ -40,6 +40,7 @@ import io
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -667,21 +668,8 @@ def poseguide_plan(bundle):
 def poseguide_check(plan):
     """Validate a :func:`poseguide_plan` dict; findings
     are re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "poseguide":
-        raise ValueError("not a poseguide_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors, warnings = _counts(findings)
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "poseguide_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "poseguide_verified": verified,
-            "facts": facts,
-            "coverage": poseguide_coverage()}
+    return _gate_check("poseguide", "a", _evaluate,
+                       poseguide_coverage, plan)
 
 
 def poseguide_report(plan):

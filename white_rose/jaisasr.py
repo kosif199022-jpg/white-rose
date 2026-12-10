@@ -44,6 +44,7 @@ import io
 import json
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -664,24 +665,8 @@ def jais_plan(d):
 def jais_check(plan):
     """تحقق من قاموس :func:`jais_plan`؛ النتائج معاد
     اشتقاقها ولا تُؤخذ من الخطة."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "jais":
-        raise ValueError("not a jais_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "jais_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "jais_verified": verified,
-            "facts": facts,
-            "coverage": jais_coverage()}
+    return _gate_check("jais", "a", _evaluate,
+                       jais_coverage, plan)
 
 
 def jais_report(plan):

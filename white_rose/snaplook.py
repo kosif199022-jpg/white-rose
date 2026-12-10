@@ -38,6 +38,7 @@ import io
 import json
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .paintback import (_apply, _composite,
@@ -522,21 +523,8 @@ def snaplook_plan(bundle):
 def snaplook_check(plan):
     """Validate a :func:`snaplook_plan` dict; findings
     are re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "snaplook":
-        raise ValueError("not a snaplook_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors, warnings = _counts(findings)
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "snaplook_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "snaplook_verified": verified,
-            "facts": facts,
-            "coverage": snaplook_coverage()}
+    return _gate_check("snaplook", "a", _evaluate,
+                       snaplook_coverage, plan)
 
 
 def snaplook_report(plan):

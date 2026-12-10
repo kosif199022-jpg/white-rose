@@ -46,6 +46,7 @@ q، وث تُنطق t) لا يخمّنها المحوّل، ولهجة غير ا
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -674,23 +675,8 @@ def phoneme_plan(bundle):
 def phoneme_check(plan):
     """تحقق من قاموس :func:`phoneme_plan`؛ النتائج يعاد
     اشتقاقها ولا تُؤخذ من الخطة أبدًا."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "phoneme":
-        raise ValueError("not a phoneme_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "phoneme_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "phoneme_verified": verified,
-            "facts": facts,
-            "coverage": phoneme_coverage()}
+    return _gate_check("phoneme", "a", _evaluate,
+                       phoneme_coverage, plan)
 
 
 def phoneme_report(plan):

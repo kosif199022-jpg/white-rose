@@ -38,6 +38,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .scatter import (_SplitMix64, _bounded_number,
@@ -592,21 +593,8 @@ def particles_plan(bundle):
 def particles_check(plan):
     """Validate a :func:`particles_plan` dict; findings
     are re-derived, never trusted from the plan."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "particles":
-        raise ValueError("not a particles_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors, warnings = _counts(findings)
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "particles_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "particles_verified": verified,
-            "facts": facts,
-            "coverage": particles_coverage()}
+    return _gate_check("particles", "a", _evaluate,
+                       particles_coverage, plan)
 
 
 def particles_report(plan):

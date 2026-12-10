@@ -35,6 +35,7 @@ import io
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -499,24 +500,8 @@ def pgrid_plan(d):
 def pgrid_check(plan):
     """تحقق من قاموس :func:`pgrid_plan`؛ النتائج معاد
     اشتقاقها ولا تُؤخذ من الخطة."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "pgrid":
-        raise ValueError("not a pgrid_plan dict")
-    findings, waived, complete, verified, facts = \
-        _evaluate(plan)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "pgrid_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "pgrid_verified": verified,
-            "facts": facts,
-            "coverage": pgrid_coverage()}
+    return _gate_check("pgrid", "a", _evaluate,
+                       pgrid_coverage, plan)
 
 
 def pgrid_report(plan):

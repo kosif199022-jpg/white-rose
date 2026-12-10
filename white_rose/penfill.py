@@ -52,6 +52,7 @@ import hashlib
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -597,19 +598,8 @@ def penfill_plan(bundle):
 
 def penfill_check(plan):
     """تحقق من قاموس penfill_plan؛ النتائج تُشتق من جديد."""
-    if not isinstance(plan, dict) or plan.get("kind") != "penfill":
-        raise ValueError("not a penfill_plan dict")
-    findings, waived, complete, verified, facts = _evaluate(plan)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "penfill_ready": errors == 0 and complete and verified,
-            "complete": complete,
-            "penfill_verified": verified, "facts": facts,
-            "coverage": penfill_coverage()}
+    return _gate_check("penfill", "a", _evaluate,
+                       penfill_coverage, plan)
 
 
 def penfill_report(plan):

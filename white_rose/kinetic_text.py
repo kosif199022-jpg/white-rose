@@ -42,6 +42,7 @@ import hashlib
 import json
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
@@ -394,22 +395,8 @@ def kinetic_text_plan(bundle):
 
 def kinetic_text_check(plan):
     """تحقق من قاموس kinetic_text_plan؛ النتائج تُشتق من جديد."""
-    if not isinstance(plan, dict) \
-            or plan.get("kind") != "kinetic_text":
-        raise ValueError("not a kinetic_text_plan dict")
-    findings, waived, complete, verified, facts = _evaluate(plan)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    return {"ok": errors == 0, "errors": errors,
-            "warnings": warnings, "findings": findings,
-            "waived": waived,
-            "kinetic_text_ready": errors == 0 and complete
-            and verified,
-            "complete": complete,
-            "kinetic_text_verified": verified,
-            "facts": facts,
-            "coverage": kinetic_text_coverage()}
+    return _gate_check("kinetic_text", "a", _evaluate,
+                       kinetic_text_coverage, plan)
 
 
 def kinetic_text_report(plan):
