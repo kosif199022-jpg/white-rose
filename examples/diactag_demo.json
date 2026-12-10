@@ -1,0 +1,387 @@
+{
+ "capabilities": 167,
+ "diactag_failure": {
+  "by_code": {
+   "diactag-applied-below-threshold": 1,
+   "diactag-film-undeclared": 1,
+   "diactag-invalid-marks": 1,
+   "diactag-letter-rewrite": 1,
+   "diactag-measured-mismatch": 1,
+   "diactag-output-failed": 1,
+   "diactag-sha-mismatch": 1,
+   "diactag-source-undeclared": 1,
+   "diactag-threshold-low": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gated",
+    "hand",
+    "letters",
+    "abstain",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, text, proposals",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "threshold applied per word",
+     "stage": "gated",
+     "status": "covered"
+    },
+    {
+     "note": "hand words byte-identical",
+     "stage": "hand",
+     "status": "covered"
+    },
+    {
+     "note": "verbatim letters, canonical marks",
+     "stage": "letters",
+     "status": "covered"
+    },
+    {
+     "note": "review list, share capped",
+     "stage": "abstain",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "diactag_ready": false,
+  "diactag_verified": false,
+  "errors": 9,
+  "facts": {
+   "abstain_share": 0.25,
+   "abstained_count": 1,
+   "applied_count": 1,
+   "hand_count": 0,
+   "mean_applied_confidence": 0.96,
+   "rejected_count": 2,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "threshold": 0.5,
+   "word_count": 4
+  },
+  "findings": [
+   {
+    "code": "diactag-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (model + version)",
+    "message": "diacritiser source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-threshold-low",
+    "guarantee": "gated",
+    "hint": "never ship guesses; raise the threshold",
+    "message": "threshold 0.50 under the 0.70 floor",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship tashkeel_gate_apply(...) verbatim",
+    "message": "shipped output is not the gated result of the declared proposals",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-applied-below-threshold",
+    "guarantee": "gated",
+    "hint": "abstain under threshold, never apply",
+    "message": "word 'لي' applied at confidence 0.4 under threshold 0.50",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-letter-rewrite",
+    "guarantee": "letters",
+    "hint": "marks only; letters stay verbatim",
+    "message": "proposal 'قلبي' rewrites the letters of 'صدري'",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-invalid-marks",
+    "guarantee": "letters",
+    "hint": "shadda first, then one vowel per letter",
+    "message": "proposal 'أَمْرِيَْ' has a non-canonical mark stack",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin text+threshold+decisions",
+    "severity": "error"
+   },
+   {
+    "code": "diactag-output-failed",
+    "guarantee": "output",
+    "hint": "fix the job before shipping",
+    "message": "the diacritisation failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "diactag: 9 error(s), 0 warning(s), diactag_ready=False — BLOCKED\n[diactag-film-undeclared] film name not declared\n[diactag-source-undeclared] diacritiser source not declared\n[diactag-threshold-low] threshold 0.50 under the 0.70 floor\n[diactag-measured-mismatch] shipped output is not the gated result of the declared proposals\n[diactag-applied-below-threshold] word 'لي' applied at confidence 0.4 under threshold 0.50\n[diactag-letter-rewrite] proposal 'قلبي' rewrites the letters of 'صدري'\n[diactag-invalid-marks] proposal 'أَمْرِيَْ' has a non-canonical mark stack\n[diactag-sha-mismatch] sha256 does not pin text+threshold+decisions\n[diactag-output-failed] the diacritisation failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "diactag_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gated",
+    "hand",
+    "letters",
+    "abstain",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, text, proposals",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "threshold applied per word",
+     "stage": "gated",
+     "status": "covered"
+    },
+    {
+     "note": "hand words byte-identical",
+     "stage": "hand",
+     "status": "covered"
+    },
+    {
+     "note": "verbatim letters, canonical marks",
+     "stage": "letters",
+     "status": "covered"
+    },
+    {
+     "note": "review list, share capped",
+     "stage": "abstain",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "diactag_ready": true,
+  "diactag_verified": true,
+  "errors": 0,
+  "facts": {
+   "abstain_share": 0.142857,
+   "abstained_count": 1,
+   "applied_count": 5,
+   "hand_count": 1,
+   "mean_applied_confidence": 0.95,
+   "rejected_count": 0,
+   "sha256": "6135cecea4bc036685377c9005ab83f7f49b356ad504b1c09b95f250fe464d97",
+   "threshold": 0.85,
+   "word_count": 7
+  },
+  "findings": [],
+  "ok": true,
+  "text": "diactag: 0 error(s), 0 warning(s), diactag_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "diactag_warnings": {
+  "by_code": {
+   "diactag-many-abstained": 1,
+   "diactag-threshold-loose": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gated",
+    "hand",
+    "letters",
+    "abstain",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, text, proposals",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "threshold applied per word",
+     "stage": "gated",
+     "status": "covered"
+    },
+    {
+     "note": "hand words byte-identical",
+     "stage": "hand",
+     "status": "covered"
+    },
+    {
+     "note": "verbatim letters, canonical marks",
+     "stage": "letters",
+     "status": "covered"
+    },
+    {
+     "note": "review list, share capped",
+     "stage": "abstain",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "diactag_ready": false,
+  "diactag_verified": false,
+  "errors": 0,
+  "facts": {
+   "abstain_share": 0.285714,
+   "abstained_count": 2,
+   "applied_count": 4,
+   "hand_count": 1,
+   "mean_applied_confidence": 0.96,
+   "rejected_count": 0,
+   "sha256": "f67093a87b3f9901995cc4fc51334c2d14a99de063b00c116a39dee2c89f4012",
+   "threshold": 0.8,
+   "word_count": 7
+  },
+  "findings": [
+   {
+    "code": "diactag-threshold-loose",
+    "guarantee": "gated",
+    "hint": "looser than default; check the applied set",
+    "message": "threshold 0.80 under the 0.85 default",
+    "severity": "warning"
+   },
+   {
+    "code": "diactag-many-abstained",
+    "guarantee": "abstain",
+    "hint": "review the abstained words by hand",
+    "message": "29% of words abstained to review",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "diactag: 0 error(s), 2 warning(s), diactag_ready=False — SHIPS\n[diactag-threshold-loose] threshold 0.80 under the 0.85 default\n[diactag-many-abstained] 29% of words abstained to review",
+  "waived": [],
+  "warnings": 2
+ },
+ "sample_application": {
+  "abstain_share": 0.142857,
+  "abstained_count": 1,
+  "applied_count": 5,
+  "decisions": [
+   {
+    "confidence": 0.99,
+    "decision": "hand",
+    "ignored": true,
+    "index": 0,
+    "marks_added": 0,
+    "output": "اللَّهُمَّ",
+    "proposal": "اللَّهُمَ",
+    "word": "اللَّهُمَّ"
+   },
+   {
+    "confidence": 0.96,
+    "decision": "applied",
+    "ignored": false,
+    "index": 1,
+    "marks_added": 4,
+    "output": "اِشْرَحْ",
+    "proposal": "اِشْرَحْ",
+    "word": "اشرح"
+   },
+   {
+    "confidence": 0.98,
+    "decision": "applied",
+    "ignored": false,
+    "index": 2,
+    "marks_added": 1,
+    "output": "لِي",
+    "proposal": "لِي",
+    "word": "لي"
+   },
+   {
+    "confidence": 0.93,
+    "decision": "applied",
+    "ignored": false,
+    "index": 3,
+    "marks_added": 3,
+    "output": "صَدْرِي",
+    "proposal": "صَدْرِي",
+    "word": "صدري"
+   },
+   {
+    "confidence": 0.91,
+    "decision": "applied",
+    "ignored": false,
+    "index": 4,
+    "marks_added": 5,
+    "output": "وَيَسِّرْ",
+    "proposal": "وَيَسِّرْ",
+    "word": "ويسر"
+   },
+   {
+    "confidence": 0.97,
+    "decision": "applied",
+    "ignored": false,
+    "index": 5,
+    "marks_added": 1,
+    "output": "لِي",
+    "proposal": "لِي",
+    "word": "لي"
+   },
+   {
+    "confidence": 0.62,
+    "decision": "abstained",
+    "ignored": false,
+    "index": 6,
+    "marks_added": 0,
+    "output": "أمري",
+    "proposal": "أَمْرِي",
+    "word": "أمري"
+   }
+  ],
+  "hand_count": 1,
+  "input_text": "اللَّهُمَّ اشرح لي صدري ويسر لي أمري",
+  "mean_applied_confidence": 0.95,
+  "min_applied_confidence": 0.91,
+  "output_text": "اللَّهُمَّ اِشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أمري",
+  "rejected_count": 0,
+  "review_words": [
+   "أمري"
+  ],
+  "sha256": "6135cecea4bc036685377c9005ab83f7f49b356ad504b1c09b95f250fe464d97",
+  "status": "completed",
+  "threshold": 0.85,
+  "word_count": 7
+ },
+ "sha256": "79d80cfdf4e63b2b512d8d02926c0287f565690382d53f7cc23d1feb8f4099ac"
+}
