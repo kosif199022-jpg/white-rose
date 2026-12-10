@@ -88,8 +88,9 @@ def render(spec,dest,*,width,height,frames,fps,ff):
         hashes={hashlib.sha256(f.read_bytes()).digest() for f in expected}
         if len(hashes)<max(3,frames//2):
             raise ValueError("CAD orbit output does not show a changing viewpoint")
-        run_tool(ff,["-v","error","-nostdin","-framerate",str(fps),"-start_number","1",
-                     "-i",str(work/"cad%04d.png"),"-frames:v",str(frames),"-c:v","libx264","-threads","2",
+        run_tool(ff,["-v","error","-nostdin","-filter_threads","2","-framerate",str(fps),"-start_number","1",
+                     "-i",str(work/"cad%04d.png"),"-frames:v",str(frames),
+                     "-vf","nlmeans=s=2.2:p=5:r=9","-c:v","libx264","-threads","2",
                      "-pix_fmt","yuv420p","-crf","17","-an",str(dest)],timeout=45)
     return {"geometry":"OpenSCAD binary STL","renderer":version,"mesh":mesh,"finish":finish,
             "arc_degrees":arc,"frames":frames,"distinct_rendered_frames":len(hashes)}
