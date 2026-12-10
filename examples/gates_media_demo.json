@@ -1,0 +1,479 @@
+{
+  "all_ok": true,
+  "pen_anchor": "living-pen HEAD 3a9a48c, film_check.py families studied, reimplemented stdlib-only",
+  "reports": {
+    "audio.health": {
+      "capability": "audio.health",
+      "duration_s": 1.0,
+      "errors": 0,
+      "findings": [
+        {
+          "code": "audio-loudness-proxy",
+          "message": "الجهارة تقريب RMS من العيّنات لا LUFS مقاس ببوابات EBU — قِسها قبل التسليم النهائي",
+          "severity": "warning"
+        }
+      ],
+      "loudness_is_rms_proxy": true,
+      "loudness_lufs": -15.0,
+      "measured": {
+        "channel_balance_db": null,
+        "channels": 1,
+        "clipped_samples": 0,
+        "dc_offset": 0.0,
+        "duration_s": 1.0,
+        "longest_silence_s": 0.0,
+        "peak_dbfs": -11.99,
+        "rms_dbfs": -15.0
+      },
+      "ok": true,
+      "text": "صحة الصوت: جهارة -15.0، ذروة -11.99 — تُسلَّم\n[audio-loudness-proxy] الجهارة تقريب RMS من العيّنات لا LUFS مقاس ببوابات EBU — قِسها قبل التسليم النهائي",
+      "true_peak_db": -11.99,
+      "warnings": 1
+    },
+    "audio.loudnorm_job": {
+      "capability": "audio.loudnorm_job",
+      "errors": 0,
+      "ffmpeg_filter": "loudnorm=I=-14.00:TP=-1.50:LRA=11.00:measured_I=-20.00:measured_TP=-9.00:measured_LRA=8.00:measured_thresh=-30.00:offset=0.00:linear=true",
+      "findings": [],
+      "gain_db": 6.0,
+      "mode": "linear",
+      "ok": true,
+      "predicted_true_peak_db": -3.0,
+      "target": {
+        "lra": 11.0,
+        "lufs": -14.0,
+        "true_peak_db": -1.5
+      },
+      "text": "مهمة loudnorm: وضع linear، كسب 6.0 dB — تُسلَّم",
+      "warnings": 0
+    },
+    "look.palette_gate": {
+      "capability": "look.palette_gate",
+      "closest_pair_oklab": 0.2704,
+      "colors": [
+        {
+          "hex": "#faf5eb",
+          "name": "c1",
+          "rgb": [
+            250,
+            245,
+            235
+          ],
+          "role": "background",
+          "share": 0.6
+        },
+        {
+          "hex": "#1e1e28",
+          "name": "c2",
+          "rgb": [
+            30,
+            30,
+            40
+          ],
+          "role": "text",
+          "share": 0.25
+        },
+        {
+          "hex": "#b41e32",
+          "name": "c3",
+          "rgb": [
+            180,
+            30,
+            50
+          ],
+          "role": "accent",
+          "share": 0.1
+        },
+        {
+          "hex": "#4678b4",
+          "name": "c4",
+          "rgb": [
+            70,
+            120,
+            180
+          ],
+          "role": "secondary",
+          "share": 0.05
+        }
+      ],
+      "contrasts": {
+        "accent_on_background": 6.092,
+        "text_on_background": 15.198
+      },
+      "errors": 0,
+      "extracted_from_pixels": true,
+      "findings": [],
+      "lightness_spread": 0.7317,
+      "ok": true,
+      "text": "لوحة الألوان: 4 لونًا مستخرجة من البكسلات — تُسلَّم",
+      "warnings": 0
+    },
+    "motion.arap_deform": {
+      "area_ratio_max": 1.2301,
+      "area_ratio_min": 0.9765,
+      "capability": "motion.arap_deform",
+      "converged": true,
+      "deformed": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          47.1141,
+          4.4853
+        ],
+        [
+          91.0638,
+          9.6195
+        ],
+        [
+          133.2904,
+          14.8897
+        ],
+        [
+          174.4419,
+          19.8439
+        ],
+        [
+          215.0,
+          25.0
+        ],
+        [
+          4.304,
+          42.1852
+        ],
+        [
+          45.9986,
+          45.0444
+        ],
+        [
+          88.0336,
+          49.7445
+        ],
+        [
+          129.7439,
+          54.9211
+        ],
+        [
+          170.9083,
+          59.6215
+        ],
+        [
+          211.3232,
+          63.3223
+        ],
+        [
+          3.6768,
+          81.6777
+        ],
+        [
+          44.0917,
+          85.3785
+        ],
+        [
+          85.2561,
+          90.0789
+        ],
+        [
+          126.9664,
+          95.2555
+        ],
+        [
+          169.0014,
+          99.9556
+        ],
+        [
+          210.696,
+          102.8148
+        ],
+        [
+          0.0,
+          120.0
+        ],
+        [
+          40.5581,
+          125.1561
+        ],
+        [
+          81.7096,
+          130.1103
+        ],
+        [
+          123.9362,
+          135.3805
+        ],
+        [
+          167.8859,
+          140.5147
+        ],
+        [
+          215.0,
+          145.0
+        ]
+      ],
+      "errors": 0,
+      "findings": [],
+      "flipped_triangles": 0,
+      "handle_error": 0.0,
+      "handles": {
+        "0": [
+          0.0,
+          0.0
+        ],
+        "18": [
+          0.0,
+          120.0
+        ],
+        "23": [
+          215.0,
+          145.0
+        ],
+        "5": [
+          215.0,
+          25.0
+        ]
+      },
+      "iterations_run": 21,
+      "max_strain": 0.1832,
+      "mean_strain": 0.0313,
+      "ok": true,
+      "text": "ARAP: 24 رأسًا، 4 مقبضًا، أقصى strain 18.3%، انقلابات 0 — تُسلَّم",
+      "triangles": 30,
+      "vertices": 24,
+      "warnings": 0
+    },
+    "render.panorama_stitch": {
+      "capability": "render.panorama_stitch",
+      "coverage": 1.0,
+      "errors": 0,
+      "findings": [],
+      "ok": true,
+      "overlaps": [
+        0.3,
+        0.3
+      ],
+      "placements": [
+        {
+          "height": 800.0,
+          "name": "a",
+          "width": 1000.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 800.0,
+          "name": "b",
+          "width": 1000.0,
+          "x": 700.0,
+          "y": 0.0
+        },
+        {
+          "height": 800.0,
+          "name": "c",
+          "width": 1000.0,
+          "x": 1400.0,
+          "y": 0.0
+        }
+      ],
+      "plate": {
+        "height": 800.0,
+        "width": 2400.0
+      },
+      "text": "بانوراما: 3 مصدرًا على لوحة 2400×800، تغطية 100.00% — تُسلَّم",
+      "warnings": 0
+    },
+    "render.texture_atlas": {
+      "atlas": {
+        "height": 512,
+        "width": 512
+      },
+      "capability": "render.texture_atlas",
+      "errors": 0,
+      "findings": [
+        {
+          "code": "atlas-occupancy",
+          "message": "إشغال 45% تحت 60%",
+          "severity": "warning"
+        }
+      ],
+      "occupancy": 0.449,
+      "ok": true,
+      "padding": 2,
+      "placements": [
+        {
+          "height": 150,
+          "name": "s0",
+          "rotated": false,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 120,
+          "name": "s1",
+          "rotated": false,
+          "width": 120,
+          "x": 182,
+          "y": 152
+        },
+        {
+          "height": 200,
+          "name": "s2",
+          "rotated": false,
+          "width": 90,
+          "x": 354,
+          "y": 0
+        },
+        {
+          "height": 64,
+          "name": "s3",
+          "rotated": false,
+          "width": 64,
+          "x": 102,
+          "y": 244
+        },
+        {
+          "height": 90,
+          "name": "s4",
+          "rotated": false,
+          "width": 180,
+          "x": 0,
+          "y": 152
+        },
+        {
+          "height": 100,
+          "name": "s5",
+          "rotated": false,
+          "width": 100,
+          "x": 0,
+          "y": 244
+        },
+        {
+          "height": 50,
+          "name": "s6",
+          "rotated": false,
+          "width": 50,
+          "x": 446,
+          "y": 0
+        },
+        {
+          "height": 150,
+          "name": "s7",
+          "rotated": false,
+          "width": 150,
+          "x": 202,
+          "y": 0
+        }
+      ],
+      "power_of_two": true,
+      "text": "أطلس 512x512: رُصّ 8/8، إشغال 45% — تُسلَّم\n[atlas-occupancy] إشغال 45% تحت 60%",
+      "unplaced": [],
+      "warnings": 1
+    },
+    "render.tiled_upscale": {
+      "capability": "render.tiled_upscale",
+      "coverage": 1.0,
+      "errors": 0,
+      "findings": [],
+      "ok": true,
+      "output": {
+        "height": 768,
+        "width": 1024
+      },
+      "text": "تكبير مبلَّط: 512x384 ← 1024x768 في 4 بلاطة — تُسلَّم",
+      "tile_count": 4,
+      "tiles": [
+        {
+          "core": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "input": [
+            0,
+            0,
+            272,
+            272
+          ]
+        },
+        {
+          "core": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "input": [
+            240,
+            0,
+            272,
+            272
+          ]
+        },
+        {
+          "core": [
+            0,
+            256,
+            256,
+            128
+          ],
+          "input": [
+            0,
+            240,
+            272,
+            144
+          ]
+        },
+        {
+          "core": [
+            256,
+            256,
+            256,
+            128
+          ],
+          "input": [
+            240,
+            240,
+            272,
+            144
+          ]
+        }
+      ],
+      "uncovered_pixels": 0,
+      "warnings": 0
+    },
+    "text.word_alignment": {
+      "capability": "text.word_alignment",
+      "duration_s": 4.5,
+      "errors": 0,
+      "findings": [],
+      "max_gap_s": 0.6,
+      "mean_confidence": 0.95,
+      "ok": true,
+      "speech_span": 0.7556,
+      "text": "محاذاة الكلمات: 4 كلمة، متوسط ثقة 0.95 — تُسلَّم",
+      "tokens": 4,
+      "warnings": 0,
+      "words": 4
+    },
+    "visual.svg_export": {
+      "after_bytes": 275,
+      "before_bytes": 486,
+      "capability": "visual.svg_export",
+      "elements_after": 4,
+      "elements_before": 5,
+      "errors": 0,
+      "findings": [],
+      "ids_preserved": true,
+      "ok": true,
+      "optimized_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect id=\"bg\" x=\"0\" y=\"0\" width=\"100\" height=\"100\" fill=\"#fff\"/><path id=\"rose\" d=\"M 10.12 20.65 L 80.11 91\" stroke=\"#a00\" fill=\"none\"/><text id=\"title\">سلام يا وردة</text></svg>",
+      "savings_fraction": 0.4342,
+      "text": "تصدير SVG: 486 ← 275 بايت (توفير 43.4%) — تُسلَّم",
+      "texts_preserved": true,
+      "view_box": "0 0 100 100",
+      "warnings": 0
+    }
+  },
+  "source": "synthetic ground truth only (sine RMS -15 dBFS, known pixel shares, known SVG, grid mesh); no book/media text"
+}

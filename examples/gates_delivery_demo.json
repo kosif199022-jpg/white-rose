@@ -1,0 +1,1086 @@
+{
+  "gates": {
+    "edit.determinism": {
+      "blocked": {
+        "by_code": {
+          "determinism-hash-mismatch": 1
+        },
+        "capability": "edit.determinism",
+        "closure_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "closure",
+            "seed",
+            "clock",
+            "repeat",
+            "env",
+            "stale"
+          ],
+          "pipeline": [
+            {
+              "note": "كل مدخل يغيّر بكسلًا داخل إغلاق مهشّش المحتوى",
+              "stage": "closure",
+              "status": "covered"
+            },
+            {
+              "note": "كل سحب عشوائي مبذور من البذرة المعلنة",
+              "stage": "seed",
+              "status": "covered"
+            },
+            {
+              "note": "الزمن من ساعة إطارات كسرية لا ساعة حائط",
+              "stage": "clock",
+              "status": "covered"
+            },
+            {
+              "note": "رندران لنفس الإغلاق بهاشات إطارات متطابقة SHA-256",
+              "stage": "repeat",
+              "status": "covered"
+            },
+            {
+              "note": "بيئة الرندر مثبّتة وإصدارات أدواتها مسجلة",
+              "stage": "env",
+              "status": "covered"
+            },
+            {
+              "note": "هاش إغلاق الرندر يطابق المدخلات الحالية",
+              "stage": "stale",
+              "status": "covered"
+            },
+            {
+              "note": "هاشات الإطارات مُعلنة لا تُعاد بالرندر",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "هاشات الإغلاق مُعلنة لا تُحسب من الملفات",
+              "stage": "hash",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "determinism_ready": false,
+        "errors": 1,
+        "findings": [
+          {
+            "code": "determinism-hash-mismatch",
+            "guarantee": "repeat",
+            "hint": "ابحث عمّا تسرّب خارج الإغلاق",
+            "message": "الرندران يختلفان عند الإطار 1",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "render_closure_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "repeat_verified": false,
+        "text": "الحتمية: 1 خطأ و0 تحذير، determinism_ready=False — BLOCKED\n[determinism-hash-mismatch] الرندران يختلفان عند الإطار 1",
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 0
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.determinism",
+        "closure_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "closure",
+            "seed",
+            "clock",
+            "repeat",
+            "env",
+            "stale"
+          ],
+          "pipeline": [
+            {
+              "note": "كل مدخل يغيّر بكسلًا داخل إغلاق مهشّش المحتوى",
+              "stage": "closure",
+              "status": "covered"
+            },
+            {
+              "note": "كل سحب عشوائي مبذور من البذرة المعلنة",
+              "stage": "seed",
+              "status": "covered"
+            },
+            {
+              "note": "الزمن من ساعة إطارات كسرية لا ساعة حائط",
+              "stage": "clock",
+              "status": "covered"
+            },
+            {
+              "note": "رندران لنفس الإغلاق بهاشات إطارات متطابقة SHA-256",
+              "stage": "repeat",
+              "status": "covered"
+            },
+            {
+              "note": "بيئة الرندر مثبّتة وإصدارات أدواتها مسجلة",
+              "stage": "env",
+              "status": "covered"
+            },
+            {
+              "note": "هاش إغلاق الرندر يطابق المدخلات الحالية",
+              "stage": "stale",
+              "status": "covered"
+            },
+            {
+              "note": "هاشات الإطارات مُعلنة لا تُعاد بالرندر",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "هاشات الإغلاق مُعلنة لا تُحسب من الملفات",
+              "stage": "hash",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "determinism_ready": true,
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "render_closure_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "repeat_verified": true,
+        "text": "الحتمية: 0 خطأ و0 تحذير، determinism_ready=True — SHIPS",
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "edit.export_check": {
+      "blocked": {
+        "by_code": {
+          "export-black-frames": 1,
+          "export-taste-opening-hold": 1
+        },
+        "capability": "edit.export_check",
+        "coverage": {
+          "enforced": 8,
+          "guarantees": [
+            "lengths",
+            "frames",
+            "loudness",
+            "sfx",
+            "fresh",
+            "checksum",
+            "beats",
+            "taste"
+          ],
+          "pipeline": [
+            {
+              "note": "مدتا الصوت والفيديو تتفقان ضمن 0.10 ث",
+              "stage": "lengths",
+              "status": "covered"
+            },
+            {
+              "note": "لا إطارات سوداء داخل الفيلم (مقاسة)",
+              "stage": "frames",
+              "status": "covered"
+            },
+            {
+              "note": "العلوّ ‎-16..-14 LUFS والقمة الحقيقية ≤ ‎-1 dBTP",
+              "stage": "loudness",
+              "status": "covered"
+            },
+            {
+              "note": "كل مؤثر مُعلن موجود فعلًا في المزيج المقاس",
+              "stage": "sfx",
+              "status": "covered"
+            },
+            {
+              "note": "ملف الفيلم أحدث من كل مدخلاته",
+              "stage": "fresh",
+              "status": "covered"
+            },
+            {
+              "note": "SHA-256 المسجل يطابق الفعلي",
+              "stage": "checksum",
+              "status": "covered"
+            },
+            {
+              "note": "ورقة فحص بأول وآخر إطار لكل نبضة قُرئت واعتُمدت",
+              "stage": "beats",
+              "status": "covered"
+            },
+            {
+              "note": "ملاحظات الذوق تُسرد تحذيرًا ولا تُفشل الفيلم أبدًا",
+              "stage": "taste",
+              "status": "covered"
+            },
+            {
+              "note": "لا ffprobe ولا مسح إطارات هنا",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "إطارات الورقة مُعلنة الحضور",
+              "stage": "frame_extract",
+              "status": "new"
+            }
+          ],
+          "total": 8
+        },
+        "errors": 1,
+        "export_ready": false,
+        "findings": [
+          {
+            "code": "export-black-frames",
+            "guarantee": "frames",
+            "hint": "أصلح الفجوات السوداء",
+            "message": "12 إطار أسود داخل الفيلم",
+            "severity": "error"
+          },
+          {
+            "code": "export-taste-opening-hold",
+            "guarantee": "taste",
+            "hint": "قصّر الافتتاح (ذوق فقط، لا يمنع)",
+            "message": "الافتتاح يمسك صورة 8.0 ث فوق 5",
+            "severity": "warning"
+          }
+        ],
+        "ok": false,
+        "text": "فحص التصدير: 1 خطأ و1 تحذير، export_ready=False — BLOCKED\n[export-black-frames] 12 إطار أسود داخل الفيلم\n[export-taste-opening-hold] الافتتاح يمسك صورة 8.0 ث فوق 5",
+        "unconfirmed": [],
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 1
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.export_check",
+        "coverage": {
+          "enforced": 8,
+          "guarantees": [
+            "lengths",
+            "frames",
+            "loudness",
+            "sfx",
+            "fresh",
+            "checksum",
+            "beats",
+            "taste"
+          ],
+          "pipeline": [
+            {
+              "note": "مدتا الصوت والفيديو تتفقان ضمن 0.10 ث",
+              "stage": "lengths",
+              "status": "covered"
+            },
+            {
+              "note": "لا إطارات سوداء داخل الفيلم (مقاسة)",
+              "stage": "frames",
+              "status": "covered"
+            },
+            {
+              "note": "العلوّ ‎-16..-14 LUFS والقمة الحقيقية ≤ ‎-1 dBTP",
+              "stage": "loudness",
+              "status": "covered"
+            },
+            {
+              "note": "كل مؤثر مُعلن موجود فعلًا في المزيج المقاس",
+              "stage": "sfx",
+              "status": "covered"
+            },
+            {
+              "note": "ملف الفيلم أحدث من كل مدخلاته",
+              "stage": "fresh",
+              "status": "covered"
+            },
+            {
+              "note": "SHA-256 المسجل يطابق الفعلي",
+              "stage": "checksum",
+              "status": "covered"
+            },
+            {
+              "note": "ورقة فحص بأول وآخر إطار لكل نبضة قُرئت واعتُمدت",
+              "stage": "beats",
+              "status": "covered"
+            },
+            {
+              "note": "ملاحظات الذوق تُسرد تحذيرًا ولا تُفشل الفيلم أبدًا",
+              "stage": "taste",
+              "status": "covered"
+            },
+            {
+              "note": "لا ffprobe ولا مسح إطارات هنا",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "إطارات الورقة مُعلنة الحضور",
+              "stage": "frame_extract",
+              "status": "new"
+            }
+          ],
+          "total": 8
+        },
+        "errors": 0,
+        "export_ready": true,
+        "findings": [],
+        "ok": true,
+        "text": "فحص التصدير: 0 خطأ و0 تحذير، export_ready=True — SHIPS",
+        "unconfirmed": [],
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "edit.film_publish_gate": {
+      "blocked": {
+        "by_code": {
+          "publish-asset-blocked-licence": 1,
+          "publish-visual-missing": 1
+        },
+        "capability": "edit.film_publish_gate",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "format",
+            "audio",
+            "licence",
+            "captions",
+            "visual",
+            "review"
+          ],
+          "pipeline": [
+            {
+              "note": "الحاوية والأبعاد وfps والمدة مُعلنة داخل حدود المنصة",
+              "stage": "format",
+              "status": "covered"
+            },
+            {
+              "note": "مسارات صوت مسماة وعلوّها داخل ‎-16..-14 LUFS",
+              "stage": "audio",
+              "status": "covered"
+            },
+            {
+              "note": "كل أصل له رخصة/مصدر؛ لا غير مرخّص ولا copyleft",
+              "stage": "licence",
+              "status": "covered"
+            },
+            {
+              "note": "الكلام المنطوق له ترجمة موقّتة داخل الفيلم",
+              "stage": "captions",
+              "status": "covered"
+            },
+            {
+              "note": "إنسان رأى الرندر النهائي واعتمده",
+              "stage": "visual",
+              "status": "covered"
+            },
+            {
+              "note": "أخطاء البوابات الأخرى محلولة أو متنازل عنها بسبب",
+              "stage": "review",
+              "status": "covered"
+            },
+            {
+              "note": "لا فكّ ترميز ولا ffprobe؛ يُوثق بالإعلان",
+              "stage": "decode",
+              "status": "new"
+            },
+            {
+              "note": "حدود المنصة مُعلنة لا تُجلب حية",
+              "stage": "platform_limits",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 2,
+        "findings": [
+          {
+            "code": "publish-asset-blocked-licence",
+            "guarantee": "licence",
+            "hint": "استخدم أصلًا مرخّصًا أو صوت المرجع بمصدره",
+            "message": "الأصل 'x' رخصته 'gpl-3.0' — ممنوع الشحن",
+            "severity": "error"
+          },
+          {
+            "code": "publish-visual-missing",
+            "guarantee": "visual",
+            "hint": "إنسان يرى الرندر النهائي ويعتمده",
+            "message": "نشر مطلوب بلا مراجعة بصرية بشرية",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "publish_ready": false,
+        "text": "بوابة النشر: 2 خطأ و0 تحذير، publish_ready=False — BLOCKED\n[publish-asset-blocked-licence] الأصل 'x' رخصته 'gpl-3.0' — ممنوع الشحن\n[publish-visual-missing] نشر مطلوب بلا مراجعة بصرية بشرية",
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 0
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.film_publish_gate",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "format",
+            "audio",
+            "licence",
+            "captions",
+            "visual",
+            "review"
+          ],
+          "pipeline": [
+            {
+              "note": "الحاوية والأبعاد وfps والمدة مُعلنة داخل حدود المنصة",
+              "stage": "format",
+              "status": "covered"
+            },
+            {
+              "note": "مسارات صوت مسماة وعلوّها داخل ‎-16..-14 LUFS",
+              "stage": "audio",
+              "status": "covered"
+            },
+            {
+              "note": "كل أصل له رخصة/مصدر؛ لا غير مرخّص ولا copyleft",
+              "stage": "licence",
+              "status": "covered"
+            },
+            {
+              "note": "الكلام المنطوق له ترجمة موقّتة داخل الفيلم",
+              "stage": "captions",
+              "status": "covered"
+            },
+            {
+              "note": "إنسان رأى الرندر النهائي واعتمده",
+              "stage": "visual",
+              "status": "covered"
+            },
+            {
+              "note": "أخطاء البوابات الأخرى محلولة أو متنازل عنها بسبب",
+              "stage": "review",
+              "status": "covered"
+            },
+            {
+              "note": "لا فكّ ترميز ولا ffprobe؛ يُوثق بالإعلان",
+              "stage": "decode",
+              "status": "new"
+            },
+            {
+              "note": "حدود المنصة مُعلنة لا تُجلب حية",
+              "stage": "platform_limits",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "publish_ready": true,
+        "text": "بوابة النشر: 0 خطأ و0 تحذير، publish_ready=True — SHIPS",
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "edit.motif_review": {
+      "blocked": {
+        "by_code": {
+          "motif-tack-open": 1
+        },
+        "capability": "edit.motif_review",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "motifs",
+            "custom",
+            "diff",
+            "decision",
+            "tacks",
+            "review"
+          ],
+          "pipeline": [
+            {
+              "note": "كل تراكب موتيف معلن بنوع معروف ومدى داخل الفيلم وحتمي",
+              "stage": "motifs",
+              "status": "covered"
+            },
+            {
+              "note": "الموتيف المخصص لا يُشحن بلا وصفة مكتوبة",
+              "stage": "custom",
+              "status": "covered"
+            },
+            {
+              "note": "تعديلات الوكيل من نقطة استعادة وكل تغيير مسرد",
+              "stage": "diff",
+              "status": "covered"
+            },
+            {
+              "note": "فرق الخط الزمني معتمد أو مُلغى قبل الشحن",
+              "stage": "decision",
+              "status": "covered"
+            },
+            {
+              "note": "لا سؤال مثبّت زمنيًا مفتوح أو قديم يُشحن",
+              "stage": "tacks",
+              "status": "covered"
+            },
+            {
+              "note": "إنسان اعتمد رندر الموتيف والفرق",
+              "stage": "review",
+              "status": "covered"
+            },
+            {
+              "note": "لا إعادة رندر لإثبات تطابق البكسل",
+              "stage": "render",
+              "status": "new"
+            },
+            {
+              "note": "نقطة الاستعادة مُعلنة لا تُمارَس",
+              "stage": "checkpoint_restore",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 1,
+        "findings": [
+          {
+            "code": "motif-tack-open",
+            "guarantee": "tacks",
+            "hint": "احسمه قبل الشحن",
+            "message": "سؤال مثبّت 'لون؟' مفتوح",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "ship_ready": false,
+        "text": "مراجعة الموتيف: 1 خطأ و0 تحذير، ship_ready=False — BLOCKED\n[motif-tack-open] سؤال مثبّت 'لون؟' مفتوح",
+        "verdict": "blocked",
+        "warnings": 0
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.motif_review",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "motifs",
+            "custom",
+            "diff",
+            "decision",
+            "tacks",
+            "review"
+          ],
+          "pipeline": [
+            {
+              "note": "كل تراكب موتيف معلن بنوع معروف ومدى داخل الفيلم وحتمي",
+              "stage": "motifs",
+              "status": "covered"
+            },
+            {
+              "note": "الموتيف المخصص لا يُشحن بلا وصفة مكتوبة",
+              "stage": "custom",
+              "status": "covered"
+            },
+            {
+              "note": "تعديلات الوكيل من نقطة استعادة وكل تغيير مسرد",
+              "stage": "diff",
+              "status": "covered"
+            },
+            {
+              "note": "فرق الخط الزمني معتمد أو مُلغى قبل الشحن",
+              "stage": "decision",
+              "status": "covered"
+            },
+            {
+              "note": "لا سؤال مثبّت زمنيًا مفتوح أو قديم يُشحن",
+              "stage": "tacks",
+              "status": "covered"
+            },
+            {
+              "note": "إنسان اعتمد رندر الموتيف والفرق",
+              "stage": "review",
+              "status": "covered"
+            },
+            {
+              "note": "لا إعادة رندر لإثبات تطابق البكسل",
+              "stage": "render",
+              "status": "new"
+            },
+            {
+              "note": "نقطة الاستعادة مُعلنة لا تُمارَس",
+              "stage": "checkpoint_restore",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "ship_ready": true,
+        "text": "مراجعة الموتيف: 0 خطأ و0 تحذير، ship_ready=True — SHIPS",
+        "verdict": "ships",
+        "warnings": 0
+      }
+    },
+    "edit.segment_sync": {
+      "blocked": {
+        "audio_s": 10.0,
+        "by_code": {
+          "segment_sync-gap": 1,
+          "segment_sync-not-done": 1,
+          "segment_sync-uncovered-tail": 1
+        },
+        "capability": "edit.segment_sync",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "segments",
+            "total",
+            "measured",
+            "coverage",
+            "done",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "كل مقطع تعليق معلن باسم ومدة موجبة",
+              "stage": "segments",
+              "status": "covered"
+            },
+            {
+              "note": "مجموع المدد يطابق مدة الصوت ضمن 0.10 ث",
+              "stage": "total",
+              "status": "covered"
+            },
+            {
+              "note": "مدة كل مقطع المقاسة تطابق المعلنة ضمن 0.05 ث",
+              "stage": "measured",
+              "status": "covered"
+            },
+            {
+              "note": "المقاطع تغطي الصوت كله بلا فجوات ولا تداخل",
+              "stage": "coverage",
+              "status": "covered"
+            },
+            {
+              "note": "المشهد أعلن الانتهاء وآخر إطار يبلغ نهاية الصوت",
+              "stage": "done",
+              "status": "covered"
+            },
+            {
+              "note": "التنازل بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "المدد مُعلنة لا تُقاس من الصوت",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "إشارة الانتهاء مُعلنة لا تُرصد",
+              "stage": "observe",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "done": false,
+        "errors": 3,
+        "findings": [
+          {
+            "code": "segment_sync-gap",
+            "guarantee": "coverage",
+            "hint": "ألصق المقاطع بلا فجوات",
+            "message": "فجوة قبل المقطع 's2'",
+            "severity": "error"
+          },
+          {
+            "code": "segment_sync-uncovered-tail",
+            "guarantee": "coverage",
+            "hint": "غطِّ الصوت حتى نهايته",
+            "message": "آخر مقطع ينتهي 11.00 والصوت 10.00",
+            "severity": "error"
+          },
+          {
+            "code": "segment_sync-not-done",
+            "guarantee": "done",
+            "hint": "لا تقبل فيلمًا لم ينتهِ",
+            "message": "المشهد لم يعلن الانتهاء",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "segment_sync_ready": false,
+        "text": "مزامنة المقاطع: 3 خطأ و0 تحذير، segment_sync_ready=False — BLOCKED\n[segment_sync-gap] فجوة قبل المقطع 's2'\n[segment_sync-uncovered-tail] آخر مقطع ينتهي 11.00 والصوت 10.00\n[segment_sync-not-done] المشهد لم يعلن الانتهاء",
+        "total_declared_s": 10.0,
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 0
+      },
+      "clean": {
+        "audio_s": 10.0,
+        "by_code": {},
+        "capability": "edit.segment_sync",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "segments",
+            "total",
+            "measured",
+            "coverage",
+            "done",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "كل مقطع تعليق معلن باسم ومدة موجبة",
+              "stage": "segments",
+              "status": "covered"
+            },
+            {
+              "note": "مجموع المدد يطابق مدة الصوت ضمن 0.10 ث",
+              "stage": "total",
+              "status": "covered"
+            },
+            {
+              "note": "مدة كل مقطع المقاسة تطابق المعلنة ضمن 0.05 ث",
+              "stage": "measured",
+              "status": "covered"
+            },
+            {
+              "note": "المقاطع تغطي الصوت كله بلا فجوات ولا تداخل",
+              "stage": "coverage",
+              "status": "covered"
+            },
+            {
+              "note": "المشهد أعلن الانتهاء وآخر إطار يبلغ نهاية الصوت",
+              "stage": "done",
+              "status": "covered"
+            },
+            {
+              "note": "التنازل بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "المدد مُعلنة لا تُقاس من الصوت",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "إشارة الانتهاء مُعلنة لا تُرصد",
+              "stage": "observe",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "done": true,
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "segment_sync_ready": true,
+        "text": "مزامنة المقاطع: 0 خطأ و0 تحذير، segment_sync_ready=True — SHIPS",
+        "total_declared_s": 10.0,
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "edit.ship_gate": {
+      "blocked": {
+        "by_code": {
+          "ship-stale-render": 1
+        },
+        "capability": "edit.ship_gate",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "measured",
+            "loudness",
+            "narration",
+            "frames",
+            "versions",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "الملف المُسلّم مقاس من MP4 فعلي ويطابق الإعلان",
+              "stage": "measured",
+              "status": "covered"
+            },
+            {
+              "note": "العلوّ المقاس داخل ‎-16..-14 LUFS",
+              "stage": "loudness",
+              "status": "covered"
+            },
+            {
+              "note": "كل إشارة تعليق مغطاة والتغطية ≥ 0.95",
+              "stage": "narration",
+              "status": "covered"
+            },
+            {
+              "note": "إطارات من الملف الفعلي رآها إنسان قبل الشحن",
+              "stage": "frames",
+              "status": "covered"
+            },
+            {
+              "note": "نسخة جديدة ثابتة بعد آخر تغيير بلا كتابة فوق سابق",
+              "stage": "versions",
+              "status": "covered"
+            },
+            {
+              "note": "القبول بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "لا ffprobe هنا؛ القياسات مُعلنة",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "الإطارات مُعلنة مُعادة لا تُستخرج هنا",
+              "stage": "frame_extract",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 1,
+        "findings": [
+          {
+            "code": "ship-stale-render",
+            "guarantee": "versions",
+            "hint": "أعد الرندر بعد آخر تغيير",
+            "message": "رندر 3 أقدم من آخر تغيير 5 — ملف قديم",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "ship_ready": false,
+        "text": "بوابة الشحن: 1 خطأ و0 تحذير، ship_ready=False — BLOCKED\n[ship-stale-render] رندر 3 أقدم من آخر تغيير 5 — ملف قديم",
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 0
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.ship_gate",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "measured",
+            "loudness",
+            "narration",
+            "frames",
+            "versions",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "الملف المُسلّم مقاس من MP4 فعلي ويطابق الإعلان",
+              "stage": "measured",
+              "status": "covered"
+            },
+            {
+              "note": "العلوّ المقاس داخل ‎-16..-14 LUFS",
+              "stage": "loudness",
+              "status": "covered"
+            },
+            {
+              "note": "كل إشارة تعليق مغطاة والتغطية ≥ 0.95",
+              "stage": "narration",
+              "status": "covered"
+            },
+            {
+              "note": "إطارات من الملف الفعلي رآها إنسان قبل الشحن",
+              "stage": "frames",
+              "status": "covered"
+            },
+            {
+              "note": "نسخة جديدة ثابتة بعد آخر تغيير بلا كتابة فوق سابق",
+              "stage": "versions",
+              "status": "covered"
+            },
+            {
+              "note": "القبول بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "لا ffprobe هنا؛ القياسات مُعلنة",
+              "stage": "measure",
+              "status": "new"
+            },
+            {
+              "note": "الإطارات مُعلنة مُعادة لا تُستخرج هنا",
+              "stage": "frame_extract",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "ship_ready": true,
+        "text": "بوابة الشحن: 0 خطأ و0 تحذير، ship_ready=True — SHIPS",
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "edit.two_gate_approval": {
+      "blocked": {
+        "by_code": {
+          "two_gate-rejected-proceeds": 1
+        },
+        "capability": "edit.two_gate_approval",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "intent",
+            "preview",
+            "resolution",
+            "verdict",
+            "order",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "سجل نية معتمد من إنسان مسمى قبل أي رندر",
+              "stage": "intent",
+              "status": "covered"
+            },
+            {
+              "note": "معاينة 720p تحمل حكمًا بشريًا مسجلًا",
+              "stage": "preview",
+              "status": "covered"
+            },
+            {
+              "note": "النهائي 720p إلا إن بُرّر 1080p كتابة",
+              "stage": "resolution",
+              "status": "covered"
+            },
+            {
+              "note": "المرفوض لا يتقدم، والمطلوب تغييره يُعالج كله",
+              "stage": "verdict",
+              "status": "covered"
+            },
+            {
+              "note": "الاعتمادات بالترتيب: نية ثم معاينة ثم نهائي",
+              "stage": "order",
+              "status": "covered"
+            },
+            {
+              "note": "التنازل بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "لا تحقق أن إنسانًا شاهد فعلًا",
+              "stage": "watch",
+              "status": "new"
+            },
+            {
+              "note": "الأطوال مُعلنة لا تُقاس هنا",
+              "stage": "measure",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 1,
+        "findings": [
+          {
+            "code": "two_gate-rejected-proceeds",
+            "guarantee": "verdict",
+            "hint": "لا نهائي من معاينة مرفوضة",
+            "message": "معاينة مرفوضة ومع ذلك يوجد نهائي",
+            "severity": "error"
+          }
+        ],
+        "intent_approved": true,
+        "ok": false,
+        "preview_verdict": "rejected",
+        "text": "اعتماد البوابتين: 1 خطأ و0 تحذير، two_gate_ready=False — BLOCKED\n[two_gate-rejected-proceeds] معاينة مرفوضة ومع ذلك يوجد نهائي",
+        "two_gate_ready": false,
+        "verdict": "blocked",
+        "waived": [],
+        "warnings": 0
+      },
+      "clean": {
+        "by_code": {},
+        "capability": "edit.two_gate_approval",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "intent",
+            "preview",
+            "resolution",
+            "verdict",
+            "order",
+            "accepted"
+          ],
+          "pipeline": [
+            {
+              "note": "سجل نية معتمد من إنسان مسمى قبل أي رندر",
+              "stage": "intent",
+              "status": "covered"
+            },
+            {
+              "note": "معاينة 720p تحمل حكمًا بشريًا مسجلًا",
+              "stage": "preview",
+              "status": "covered"
+            },
+            {
+              "note": "النهائي 720p إلا إن بُرّر 1080p كتابة",
+              "stage": "resolution",
+              "status": "covered"
+            },
+            {
+              "note": "المرفوض لا يتقدم، والمطلوب تغييره يُعالج كله",
+              "stage": "verdict",
+              "status": "covered"
+            },
+            {
+              "note": "الاعتمادات بالترتيب: نية ثم معاينة ثم نهائي",
+              "stage": "order",
+              "status": "covered"
+            },
+            {
+              "note": "التنازل بكود دقيق وسبب فقط",
+              "stage": "accepted",
+              "status": "covered"
+            },
+            {
+              "note": "لا تحقق أن إنسانًا شاهد فعلًا",
+              "stage": "watch",
+              "status": "new"
+            },
+            {
+              "note": "الأطوال مُعلنة لا تُقاس هنا",
+              "stage": "measure",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "intent_approved": true,
+        "ok": true,
+        "preview_verdict": "approved",
+        "text": "اعتماد البوابتين: 0 خطأ و0 تحذير، two_gate_ready=True — SHIPS",
+        "two_gate_ready": true,
+        "verdict": "ships",
+        "waived": [],
+        "warnings": 0
+      }
+    }
+  },
+  "note": "بوابات التسليم السبع: حالة سليمة ships وحالة ممنوعة blocked لكل بوابة، من تشغيل الكود فعليًا على بيانات تركيبية مُعلنة",
+  "source_pin": "living-pen film_check.py @ 3a9a48c (دراسة فقط)"
+}

@@ -1,0 +1,1517 @@
+{
+  "capabilities": [
+    "motion.seek_t",
+    "motion.cartoon_timing",
+    "motion.lip_sync",
+    "motion.expression_sheet",
+    "motion.viseme_track",
+    "motion.avatar_package",
+    "motion.two_view",
+    "look.style_kit_review"
+  ],
+  "cases": {
+    "look.style_kit_review": {
+      "blocked": {
+        "capability": "look.style_kit_review",
+        "critique_approved": true,
+        "errors": 1,
+        "findings": [
+          {
+            "code": "style-kit-unknown-colour",
+            "guarantee": "palette",
+            "hint": "أعد العرض بلوحة الطقم أو أضف اللون إليه",
+            "message": "لون مقاس (0, 200, 0) على بعد 177.2 وحدة RGB من أقرب لون طقم (الحد 12.0)",
+            "severity": "error"
+          }
+        ],
+        "measured_colours": 3,
+        "ok": false,
+        "ready": false,
+        "style": "حبر دافئ",
+        "text": "look.style_kit_review: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "unknown_colours": 1,
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "critique": {
+          "notes": [
+            {
+              "change": "تفتيح",
+              "fixed": true,
+              "rule": "palette"
+            }
+          ],
+          "reviewer": "المالك",
+          "status": "approved"
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "kit": {
+          "line_weight": 3,
+          "line_weight_range": [
+            1,
+            5
+          ],
+          "motion": {
+            "easing": "ease-out",
+            "max_speed": 1.0
+          },
+          "palette": [
+            [
+              250,
+              245,
+              230
+            ],
+            [
+              30,
+              30,
+              40
+            ],
+            [
+              200,
+              40,
+              50
+            ]
+          ],
+          "style": "حبر دافئ",
+          "typography": {
+            "body": "Amiri",
+            "title": "Amiri"
+          }
+        },
+        "learning": {
+          "changed": [
+            "palette"
+          ],
+          "first": false,
+          "retried": []
+        },
+        "measured": {
+          "colours": [
+            {
+              "rgb": [
+                248,
+                243,
+                228
+              ],
+              "share": 0.7
+            },
+            {
+              "rgb": [
+                205,
+                45,
+                52
+              ],
+              "share": 0.3
+            },
+            {
+              "rgb": [
+                0,
+                200,
+                0
+              ],
+              "share": 0.1
+            }
+          ],
+          "fonts": {
+            "body": "Amiri",
+            "title": "Amiri"
+          },
+          "line_weight": 3,
+          "motion": {
+            "easing": "ease-out",
+            "max_speed": 0.5
+          }
+        },
+        "previous": {
+          "decision": "pass",
+          "regenerated": false
+        }
+      },
+      "ships": {
+        "capability": "look.style_kit_review",
+        "critique_approved": true,
+        "errors": 0,
+        "findings": [],
+        "measured_colours": 2,
+        "ok": true,
+        "ready": true,
+        "style": "حبر دافئ",
+        "text": "look.style_kit_review: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "unknown_colours": 0,
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "critique": {
+          "notes": [
+            {
+              "change": "تفتيح",
+              "fixed": true,
+              "rule": "palette"
+            }
+          ],
+          "reviewer": "المالك",
+          "status": "approved"
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "kit": {
+          "line_weight": 3,
+          "line_weight_range": [
+            1,
+            5
+          ],
+          "motion": {
+            "easing": "ease-out",
+            "max_speed": 1.0
+          },
+          "palette": [
+            [
+              250,
+              245,
+              230
+            ],
+            [
+              30,
+              30,
+              40
+            ],
+            [
+              200,
+              40,
+              50
+            ]
+          ],
+          "style": "حبر دافئ",
+          "typography": {
+            "body": "Amiri",
+            "title": "Amiri"
+          }
+        },
+        "learning": {
+          "changed": [
+            "palette"
+          ],
+          "first": false,
+          "retried": []
+        },
+        "measured": {
+          "colours": [
+            {
+              "rgb": [
+                248,
+                243,
+                228
+              ],
+              "share": 0.7
+            },
+            {
+              "rgb": [
+                205,
+                45,
+                52
+              ],
+              "share": 0.3
+            }
+          ],
+          "fonts": {
+            "body": "Amiri",
+            "title": "Amiri"
+          },
+          "line_weight": 3,
+          "motion": {
+            "easing": "ease-out",
+            "max_speed": 0.5
+          }
+        },
+        "previous": {
+          "decision": "pass",
+          "regenerated": false
+        }
+      }
+    },
+    "motion.avatar_package": {
+      "blocked": {
+        "capability": "motion.avatar_package",
+        "complete": true,
+        "errors": 1,
+        "expressions": 6,
+        "findings": [
+          {
+            "code": "avatar-package-external",
+            "guarantee": "coverage",
+            "hint": "كل ما تحتاجه الحزمة داخلها",
+            "message": "الحزمة تشير إلى '../shared.png' خارجها",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "ready": false,
+        "text": "motion.avatar_package: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "canvas": {
+          "height": 512,
+          "width": 512
+        },
+        "character": {
+          "name": "بطلة"
+        },
+        "expressions": [
+          {
+            "file": "eyes-open-mouth-closed.png",
+            "height": 512,
+            "name": "eyes-open-mouth-closed",
+            "width": 512
+          },
+          {
+            "file": "eyes-open-mouth-half.png",
+            "height": 512,
+            "name": "eyes-open-mouth-half",
+            "width": 512
+          },
+          {
+            "file": "eyes-open-mouth-open.png",
+            "height": 512,
+            "name": "eyes-open-mouth-open",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-closed.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-closed",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-half.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-half",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-open.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-open",
+            "width": 512
+          }
+        ],
+        "external": [
+          "../shared.png"
+        ],
+        "film": {
+          "name": "مشهد"
+        },
+        "hair": {
+          "back": {
+            "file": "back.png",
+            "height": 512,
+            "width": 512
+          },
+          "front": {
+            "file": "front.png",
+            "height": 512,
+            "width": 512
+          }
+        },
+        "items": [
+          {
+            "file": "ribbon.png",
+            "name": "شريط"
+          }
+        ],
+        "package": {
+          "format": "purupuru",
+          "name": "بطلة",
+          "version": "1"
+        },
+        "settings": {
+          "chin": [
+            0.5,
+            0.78
+          ],
+          "eye_left": [
+            0.4,
+            0.4
+          ],
+          "eye_right": [
+            0.6,
+            0.4
+          ],
+          "face_centre": [
+            0.5,
+            0.45
+          ],
+          "mouth": [
+            0.5,
+            0.65
+          ],
+          "neck_pivot": [
+            0.5,
+            0.85
+          ],
+          "nose": [
+            0.5,
+            0.55
+          ]
+        },
+        "used": [
+          "eyes-open-mouth-closed",
+          "eyes-open-mouth-half",
+          "eyes-open-mouth-open",
+          "eyes-closed-mouth-closed",
+          "eyes-closed-mouth-half",
+          "eyes-closed-mouth-open"
+        ]
+      },
+      "ships": {
+        "capability": "motion.avatar_package",
+        "complete": true,
+        "errors": 0,
+        "expressions": 6,
+        "findings": [],
+        "ok": true,
+        "ready": true,
+        "text": "motion.avatar_package: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "canvas": {
+          "height": 512,
+          "width": 512
+        },
+        "character": {
+          "name": "بطلة"
+        },
+        "expressions": [
+          {
+            "file": "eyes-open-mouth-closed.png",
+            "height": 512,
+            "name": "eyes-open-mouth-closed",
+            "width": 512
+          },
+          {
+            "file": "eyes-open-mouth-half.png",
+            "height": 512,
+            "name": "eyes-open-mouth-half",
+            "width": 512
+          },
+          {
+            "file": "eyes-open-mouth-open.png",
+            "height": 512,
+            "name": "eyes-open-mouth-open",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-closed.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-closed",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-half.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-half",
+            "width": 512
+          },
+          {
+            "file": "eyes-closed-mouth-open.png",
+            "height": 512,
+            "name": "eyes-closed-mouth-open",
+            "width": 512
+          }
+        ],
+        "external": [],
+        "film": {
+          "name": "مشهد"
+        },
+        "hair": {
+          "back": {
+            "file": "back.png",
+            "height": 512,
+            "width": 512
+          },
+          "front": {
+            "file": "front.png",
+            "height": 512,
+            "width": 512
+          }
+        },
+        "items": [
+          {
+            "file": "ribbon.png",
+            "name": "شريط"
+          }
+        ],
+        "package": {
+          "format": "purupuru",
+          "name": "بطلة",
+          "version": "1"
+        },
+        "settings": {
+          "chin": [
+            0.5,
+            0.78
+          ],
+          "eye_left": [
+            0.4,
+            0.4
+          ],
+          "eye_right": [
+            0.6,
+            0.4
+          ],
+          "face_centre": [
+            0.5,
+            0.45
+          ],
+          "mouth": [
+            0.5,
+            0.65
+          ],
+          "neck_pivot": [
+            0.5,
+            0.85
+          ],
+          "nose": [
+            0.5,
+            0.55
+          ]
+        },
+        "used": [
+          "eyes-open-mouth-closed",
+          "eyes-open-mouth-half",
+          "eyes-open-mouth-open",
+          "eyes-closed-mouth-closed",
+          "eyes-closed-mouth-half",
+          "eyes-closed-mouth-open"
+        ]
+      }
+    },
+    "motion.cartoon_timing": {
+      "blocked": {
+        "capability": "motion.cartoon_timing",
+        "errors": 1,
+        "findings": [
+          {
+            "code": "cartoon-timing-no-anticipation",
+            "guarantee": "anticipation",
+            "hint": "أعلن ترقبًا قبل حركة بهذا الحجم أو قصّرها",
+            "message": "حركة 0.50→1.00 ث تسافر 0.50 من الإطار بلا نبضة ترقب",
+            "severity": "error"
+          }
+        ],
+        "grid": "twos",
+        "keys": 3,
+        "ok": false,
+        "ready": false,
+        "step_s": 0.0833,
+        "text": "motion.cartoon_timing: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "film": {
+          "name": "مشهد"
+        },
+        "holds": [
+          {
+            "duration": 0.5,
+            "moving": true,
+            "start": 0.0
+          }
+        ],
+        "keys": [
+          {
+            "pose": "a",
+            "t": 0.0
+          },
+          {
+            "pose": "b",
+            "t": 0.5
+          },
+          {
+            "pose": "c",
+            "t": 1.0
+          }
+        ],
+        "moves": [
+          {
+            "anticipation": false,
+            "anticipation_t": 0.4,
+            "distance": 0.5,
+            "from": 0.5,
+            "to": 1.0
+          }
+        ],
+        "scene": {
+          "duration": 2.0,
+          "fps": 24,
+          "frame_count": 48,
+          "grid": "twos"
+        },
+        "smears": [
+          {
+            "duration": 0.08333333333333333,
+            "t": 0.25
+          }
+        ],
+        "spacings": [
+          {
+            "ease": "ease-out",
+            "from": 0.0,
+            "to": 0.5
+          },
+          {
+            "ease": "ease-in",
+            "from": 0.5,
+            "to": 1.0
+          }
+        ]
+      },
+      "ships": {
+        "capability": "motion.cartoon_timing",
+        "errors": 0,
+        "findings": [],
+        "grid": "twos",
+        "keys": 3,
+        "ok": true,
+        "ready": true,
+        "step_s": 0.0833,
+        "text": "motion.cartoon_timing: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "film": {
+          "name": "مشهد"
+        },
+        "holds": [
+          {
+            "duration": 0.5,
+            "moving": true,
+            "start": 0.0
+          }
+        ],
+        "keys": [
+          {
+            "pose": "a",
+            "t": 0.0
+          },
+          {
+            "pose": "b",
+            "t": 0.5
+          },
+          {
+            "pose": "c",
+            "t": 1.0
+          }
+        ],
+        "moves": [
+          {
+            "anticipation": true,
+            "anticipation_t": 0.4,
+            "distance": 0.5,
+            "from": 0.5,
+            "to": 1.0
+          }
+        ],
+        "scene": {
+          "duration": 2.0,
+          "fps": 24,
+          "frame_count": 48,
+          "grid": "twos"
+        },
+        "smears": [
+          {
+            "duration": 0.08333333333333333,
+            "t": 0.25
+          }
+        ],
+        "spacings": [
+          {
+            "ease": "ease-out",
+            "from": 0.0,
+            "to": 0.5
+          },
+          {
+            "ease": "ease-in",
+            "from": 0.5,
+            "to": 1.0
+          }
+        ]
+      }
+    },
+    "motion.expression_sheet": {
+      "blocked": {
+        "capability": "motion.expression_sheet",
+        "complete": false,
+        "errors": 1,
+        "findings": [
+          {
+            "code": "expression-sheet-missing",
+            "guarantee": "complete",
+            "hint": "ارسم السبع: عينان مغلقتان وفم مغلق وفم لكل متحرك",
+            "message": "ورقة mouth_o مفقودة",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "ready": false,
+        "sheets": 6,
+        "text": "motion.expression_sheet: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "character": {
+          "name": "بطلة"
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "sheets": [
+          {
+            "eye_open": 0.05,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.05,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "eyes_closed"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.05,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_closed"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.85,
+            "mouth_width": 0.7,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_a"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.35,
+            "mouth_width": 0.85,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_i"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.2,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_u"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.55,
+            "mouth_width": 0.8,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_e"
+          }
+        ],
+        "used": [
+          "eyes_closed",
+          "mouth_closed",
+          "mouth_a",
+          "mouth_i",
+          "mouth_u",
+          "mouth_e",
+          "mouth_o"
+        ],
+        "vowels": [
+          {
+            "vowel": "a"
+          },
+          {
+            "vowel": "ي"
+          }
+        ]
+      },
+      "ships": {
+        "capability": "motion.expression_sheet",
+        "complete": true,
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "ready": true,
+        "sheets": 7,
+        "text": "motion.expression_sheet: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "character": {
+          "name": "بطلة"
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "sheets": [
+          {
+            "eye_open": 0.05,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.05,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "eyes_closed"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.05,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_closed"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.85,
+            "mouth_width": 0.7,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_a"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.35,
+            "mouth_width": 0.85,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_i"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.2,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_u"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.55,
+            "mouth_width": 0.8,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_e"
+          },
+          {
+            "eye_open": 0.9,
+            "eye_x": 0.5,
+            "eye_y": 0.4,
+            "mouth_open": 0.6,
+            "mouth_width": 0.45,
+            "mouth_x": 0.5,
+            "mouth_y": 0.65,
+            "name": "mouth_o"
+          }
+        ],
+        "used": [
+          "eyes_closed",
+          "mouth_closed",
+          "mouth_a",
+          "mouth_i",
+          "mouth_u",
+          "mouth_e",
+          "mouth_o"
+        ],
+        "vowels": [
+          {
+            "vowel": "a"
+          },
+          {
+            "vowel": "ي"
+          }
+        ]
+      }
+    },
+    "motion.lip_sync": {
+      "blocked": {
+        "capability": "motion.lip_sync",
+        "errors": 1,
+        "findings": [
+          {
+            "code": "lip-sync-vowel-mismatch",
+            "guarantee": "vowel_match",
+            "hint": "a مفتوح، e/i واسع، o/u مستدير",
+            "message": "المتحرك 'a' عند 0.30 ث يُنطق فمه 'wide' لا 'open'",
+            "severity": "error"
+          }
+        ],
+        "mouth_segments": 7,
+        "ok": false,
+        "ready": false,
+        "text": "motion.lip_sync: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "vowels": 3,
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "blinks": [
+          {
+            "end": 1.05,
+            "start": 0.9
+          },
+          {
+            "end": 1.75,
+            "start": 1.6
+          }
+        ],
+        "character": {
+          "name": "بطلة",
+          "visemes": [
+            "closed",
+            "open",
+            "wide",
+            "round",
+            "teeth"
+          ]
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "mouth": [
+          {
+            "end": 0.2,
+            "start": 0.0,
+            "viseme": "closed"
+          },
+          {
+            "end": 0.4,
+            "start": 0.2,
+            "viseme": "wide"
+          },
+          {
+            "end": 0.6,
+            "start": 0.4,
+            "viseme": "wide"
+          },
+          {
+            "end": 1.0,
+            "start": 0.6,
+            "viseme": "closed"
+          },
+          {
+            "end": 1.2,
+            "start": 1.0,
+            "viseme": "round"
+          },
+          {
+            "end": 1.4,
+            "start": 1.2,
+            "viseme": "teeth"
+          },
+          {
+            "end": 1.99,
+            "start": 1.4,
+            "viseme": "closed"
+          }
+        ],
+        "scene": {
+          "duration": 1.99,
+          "fps": 24,
+          "frame_count": 48
+        },
+        "silence": [
+          {
+            "end": 1.0,
+            "start": 0.6
+          }
+        ],
+        "vowels": [
+          {
+            "end": 0.4,
+            "start": 0.2,
+            "vowel": "ا"
+          },
+          {
+            "end": 0.6,
+            "start": 0.4,
+            "vowel": "i"
+          },
+          {
+            "end": 1.2,
+            "start": 1.0,
+            "vowel": "u"
+          }
+        ],
+        "words": [
+          {
+            "end": 0.6,
+            "start": 0.2,
+            "word": "سلام"
+          },
+          {
+            "end": 1.4,
+            "start": 1.0,
+            "word": "نور"
+          }
+        ]
+      },
+      "ships": {
+        "capability": "motion.lip_sync",
+        "errors": 0,
+        "findings": [],
+        "mouth_segments": 7,
+        "ok": true,
+        "ready": true,
+        "text": "motion.lip_sync: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "vowels": 3,
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "blinks": [
+          {
+            "end": 1.05,
+            "start": 0.9
+          },
+          {
+            "end": 1.75,
+            "start": 1.6
+          }
+        ],
+        "character": {
+          "name": "بطلة",
+          "visemes": [
+            "closed",
+            "open",
+            "wide",
+            "round",
+            "teeth"
+          ]
+        },
+        "film": {
+          "name": "مشهد"
+        },
+        "mouth": [
+          {
+            "end": 0.2,
+            "start": 0.0,
+            "viseme": "closed"
+          },
+          {
+            "end": 0.4,
+            "start": 0.2,
+            "viseme": "open"
+          },
+          {
+            "end": 0.6,
+            "start": 0.4,
+            "viseme": "wide"
+          },
+          {
+            "end": 1.0,
+            "start": 0.6,
+            "viseme": "closed"
+          },
+          {
+            "end": 1.2,
+            "start": 1.0,
+            "viseme": "round"
+          },
+          {
+            "end": 1.4,
+            "start": 1.2,
+            "viseme": "teeth"
+          },
+          {
+            "end": 1.99,
+            "start": 1.4,
+            "viseme": "closed"
+          }
+        ],
+        "scene": {
+          "duration": 1.99,
+          "fps": 24,
+          "frame_count": 48
+        },
+        "silence": [
+          {
+            "end": 1.0,
+            "start": 0.6
+          }
+        ],
+        "vowels": [
+          {
+            "end": 0.4,
+            "start": 0.2,
+            "vowel": "ا"
+          },
+          {
+            "end": 0.6,
+            "start": 0.4,
+            "vowel": "i"
+          },
+          {
+            "end": 1.2,
+            "start": 1.0,
+            "vowel": "u"
+          }
+        ],
+        "words": [
+          {
+            "end": 0.6,
+            "start": 0.2,
+            "word": "سلام"
+          },
+          {
+            "end": 1.4,
+            "start": 1.0,
+            "word": "نور"
+          }
+        ]
+      }
+    },
+    "motion.seek_t": {
+      "blocked": {
+        "capability": "motion.seek_t",
+        "errors": 2,
+        "findings": [
+          {
+            "code": "seek-t-pop",
+            "guarantee": "pops",
+            "hint": "نعّم الحركة هناك أو أعلن قطعًا",
+            "message": "قفزة فرق إطار 0.45 عند 0.50 ث (خارج الإيقاع)",
+            "severity": "error"
+          },
+          {
+            "code": "seek-t-flash",
+            "guarantee": "pops",
+            "hint": "ابحث عما يومض إطارًا واحدًا وثبّته",
+            "message": "وميض إطار واحد عند 1.50 ث",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "pure_verified": true,
+        "ready": false,
+        "scene_ready": true,
+        "text": "motion.seek_t: 2 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "film": {
+          "name": "مشهد"
+        },
+        "flashes": [
+          {
+            "t": 1.5
+          }
+        ],
+        "loop_seam": {
+          "pos_diff": 0.05,
+          "vel_in": 1.0,
+          "vel_out": 1.05
+        },
+        "pops": [
+          {
+            "diff": 0.45,
+            "t": 0.5
+          }
+        ],
+        "pure": {
+          "a": 0.5,
+          "b": 1.5,
+          "identical": true
+        },
+        "scene": {
+          "cuts": [
+            1.0
+          ],
+          "duration": 2.0,
+          "fonts_loaded": true,
+          "forbidden_sources": [],
+          "fps": 24,
+          "frame_count": 48,
+          "loop": true,
+          "ready": true,
+          "seed": 7
+        }
+      },
+      "ships": {
+        "capability": "motion.seek_t",
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "pure_verified": true,
+        "ready": true,
+        "scene_ready": true,
+        "text": "motion.seek_t: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "film": {
+          "name": "مشهد"
+        },
+        "flashes": [],
+        "loop_seam": {
+          "pos_diff": 0.05,
+          "vel_in": 1.0,
+          "vel_out": 1.05
+        },
+        "pops": [
+          {
+            "diff": 0.1,
+            "on_beat": true,
+            "t": 0.5
+          },
+          {
+            "diff": 0.9,
+            "on_beat": false,
+            "t": 1.0
+          }
+        ],
+        "pure": {
+          "a": 0.5,
+          "b": 1.5,
+          "identical": true
+        },
+        "scene": {
+          "cuts": [
+            1.0
+          ],
+          "duration": 2.0,
+          "fonts_loaded": true,
+          "forbidden_sources": [],
+          "fps": 24,
+          "frame_count": 48,
+          "loop": true,
+          "ready": true,
+          "seed": 7
+        }
+      }
+    },
+    "motion.two_view": {
+      "blocked": {
+        "capability": "motion.two_view",
+        "errors": 2,
+        "findings": [
+          {
+            "code": "two-view-bone-disagreement",
+            "guarantee": "agreement",
+            "hint": "أعد رسم الحركة بزوايا واحدة في النظرتين",
+            "message": "عظمة 'arm' تختلف 15.0 درجة بين النظرتين (الحد 10.0)",
+            "severity": "error"
+          },
+          {
+            "code": "two-view-rms-high",
+            "guarantee": "fit",
+            "hint": "أعد رسم الحركة — النظرتان لا تناسبان هيكلًا واحدًا",
+            "message": "اختلاف RMS للقطة كلها 6.2 درجة (الحد 3.0)",
+            "severity": "error"
+          }
+        ],
+        "frames": 3.0,
+        "ok": false,
+        "ready": false,
+        "review_approved": true,
+        "rms_deg": 6.164,
+        "text": "motion.two_view: 2 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0,
+        "worst_bone": "arm",
+        "worst_deg": 15.0
+      },
+      "blocked_input": {
+        "motion": {
+          "name": "تلويح",
+          "views": {
+            "front": {
+              "bones": {
+                "arm": [
+                  0,
+                  10,
+                  20
+                ],
+                "leg": [
+                  5,
+                  5,
+                  5
+                ]
+              },
+              "frames": 3
+            },
+            "side": {
+              "bones": {
+                "arm": [
+                  0,
+                  25,
+                  20
+                ],
+                "leg": [
+                  6,
+                  4,
+                  6
+                ]
+              },
+              "frames": 3
+            }
+          }
+        },
+        "previous": {
+          "decision": "pass",
+          "regenerated": false
+        },
+        "review": {
+          "film": "review.mp4",
+          "reviewer": "المالك",
+          "status": "approved"
+        }
+      },
+      "ships": {
+        "capability": "motion.two_view",
+        "errors": 0,
+        "findings": [],
+        "frames": 3.0,
+        "ok": true,
+        "ready": true,
+        "review_approved": true,
+        "rms_deg": 1.0,
+        "text": "motion.two_view: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0,
+        "worst_bone": "arm",
+        "worst_deg": 1.0
+      },
+      "ships_input": {
+        "motion": {
+          "name": "تلويح",
+          "views": {
+            "front": {
+              "bones": {
+                "arm": [
+                  0,
+                  10,
+                  20
+                ],
+                "leg": [
+                  5,
+                  5,
+                  5
+                ]
+              },
+              "frames": 3
+            },
+            "side": {
+              "bones": {
+                "arm": [
+                  1,
+                  11,
+                  19
+                ],
+                "leg": [
+                  6,
+                  4,
+                  6
+                ]
+              },
+              "frames": 3
+            }
+          }
+        },
+        "previous": {
+          "decision": "pass",
+          "regenerated": false
+        },
+        "review": {
+          "film": "review.mp4",
+          "reviewer": "المالك",
+          "status": "approved"
+        }
+      }
+    },
+    "motion.viseme_track": {
+      "blocked": {
+        "capability": "motion.viseme_track",
+        "channels": 2,
+        "complete": true,
+        "errors": 1,
+        "findings": [
+          {
+            "code": "viseme-track-hard-cut",
+            "guarantee": "coarticulation",
+            "hint": "دع الأشكال تتدفق: منحدر 4 إطارات على الأقل",
+            "message": "قناة aa تقفز 1.00 في 0.05 ث (20.0/ث) — فوق حد التماسك 15.0/ث",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "ready": false,
+        "text": "motion.viseme_track: 1 خطأ، 0 تحذير — ممنوعة التسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "blocked_input": {
+        "channels": [
+          {
+            "keyframes": [
+              [
+                0,
+                0
+              ],
+              [
+                0.05,
+                1
+              ],
+              [
+                2.0,
+                0
+              ]
+            ],
+            "viseme": "aa"
+          },
+          {
+            "keyframes": [
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                1.0,
+                0.9
+              ],
+              [
+                1.5,
+                0.3
+              ],
+              [
+                2.0,
+                1
+              ]
+            ],
+            "viseme": "sil"
+          }
+        ],
+        "character": {
+          "name": "بطلة"
+        },
+        "duration": 2.0,
+        "film": {
+          "name": "مشهد"
+        }
+      },
+      "ships": {
+        "capability": "motion.viseme_track",
+        "channels": 2,
+        "complete": true,
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "ready": true,
+        "text": "motion.viseme_track: 0 خطأ، 0 تحذير — جاهزة للتسليم",
+        "waived": [],
+        "warnings": 0
+      },
+      "ships_input": {
+        "channels": [
+          {
+            "keyframes": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                0.8
+              ],
+              [
+                1.0,
+                0.1
+              ],
+              [
+                1.5,
+                0.7
+              ],
+              [
+                2.0,
+                0
+              ]
+            ],
+            "viseme": "aa"
+          },
+          {
+            "keyframes": [
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                1.0,
+                0.9
+              ],
+              [
+                1.5,
+                0.3
+              ],
+              [
+                2.0,
+                1
+              ]
+            ],
+            "viseme": "sil"
+          }
+        ],
+        "character": {
+          "name": "بطلة"
+        },
+        "duration": 2.0,
+        "film": {
+          "name": "مشهد"
+        }
+      }
+    }
+  },
+  "source": "synthetic gate evidence, no book/media text; living-pen film_check families studied at HEAD 3a9a48c, reimplemented independently"
+}

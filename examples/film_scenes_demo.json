@@ -1,0 +1,1044 @@
+{
+  "capabilities": {
+    "direct.pov_shot": {
+      "frame": {
+        "capability": "direct.pov_shot",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "h": 960.0,
+            "id": "backdrop",
+            "kind": "backdrop",
+            "opacity": 1.0,
+            "w": 540.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "expression": "shock",
+            "h": 230.328,
+            "id": "face",
+            "kind": "face",
+            "opacity": 1.0,
+            "w": 230.328,
+            "x": 154.836,
+            "y": 211.236
+          },
+          {
+            "h": 16.0,
+            "id": "eye-left",
+            "kind": "eye",
+            "opacity": 1.0,
+            "tear": false,
+            "w": 24.0,
+            "x": 214.8,
+            "y": 270.4
+          },
+          {
+            "h": 16.0,
+            "id": "eye-right",
+            "kind": "eye",
+            "opacity": 1.0,
+            "tear": false,
+            "w": 24.0,
+            "x": 301.2,
+            "y": 270.4
+          },
+          {
+            "curve": 1.0,
+            "h": 22.0,
+            "id": "mouth",
+            "kind": "mouth",
+            "opacity": 1.0,
+            "shape": "open-o",
+            "w": 68.0,
+            "x": 236.0,
+            "y": 403.2
+          },
+          {
+            "h": 90.0,
+            "id": "prop",
+            "kind": "prop",
+            "opacity": 1.0,
+            "prop": "lantern",
+            "w": 140.0,
+            "x": 200.0,
+            "y": 768.0
+          },
+          {
+            "gripping": "prop",
+            "h": 52.0,
+            "id": "hand-left",
+            "kind": "hand",
+            "opacity": 1.0,
+            "w": 68.0,
+            "x": 160.4,
+            "y": 818.8
+          },
+          {
+            "gripping": "prop",
+            "h": 52.0,
+            "id": "hand-right",
+            "kind": "hand",
+            "opacity": 1.0,
+            "w": 68.0,
+            "x": 311.6,
+            "y": 818.8
+          },
+          {
+            "h": 34.0,
+            "id": "cap-0",
+            "kind": "word",
+            "opacity": 0.9,
+            "state": "spoken",
+            "text": "ما",
+            "w": 40.0,
+            "x": 176.0,
+            "y": 595.2
+          },
+          {
+            "h": 34.0,
+            "id": "cap-1",
+            "kind": "word",
+            "opacity": 1.0,
+            "state": "active",
+            "text": "هذا",
+            "w": 53.0,
+            "x": 224.0,
+            "y": 595.2
+          },
+          {
+            "h": 34.0,
+            "id": "cap-2",
+            "kind": "word",
+            "opacity": 0.35,
+            "state": "upcoming",
+            "text": "الصوت",
+            "w": 79.0,
+            "x": 285.0,
+            "y": 595.2
+          }
+        ],
+        "expression": "shock",
+        "height": 960,
+        "prop": "lantern",
+        "push_in": 1.0156,
+        "t": 4.0,
+        "width": 540
+      },
+      "plan": {
+        "capability": "direct.pov_shot",
+        "duration_s": 6.0,
+        "fps": 24,
+        "geometry": [
+          {
+            "id": "head",
+            "kind": "head",
+            "x": 0.5,
+            "y": 0.34
+          },
+          {
+            "id": "hand-left",
+            "kind": "hand",
+            "x": 0.36,
+            "y": 0.88
+          },
+          {
+            "id": "hand-right",
+            "kind": "hand",
+            "x": 0.64,
+            "y": 0.88
+          },
+          {
+            "id": "prop",
+            "kind": "prop",
+            "x": 0.5,
+            "y": 0.86
+          },
+          {
+            "id": "caption",
+            "kind": "caption",
+            "x": 0.5,
+            "y": 0.62
+          }
+        ],
+        "height": 960,
+        "lines": [
+          {
+            "end": 3.0,
+            "expression": "smile",
+            "prop": "mug",
+            "start": 0.0,
+            "text": "أهلًا بك هنا",
+            "words": [
+              {
+                "end": 1.0,
+                "start": 0.0,
+                "w": "أهلًا"
+              },
+              {
+                "end": 2.0,
+                "start": 1.0,
+                "w": "بك"
+              },
+              {
+                "end": 3.0,
+                "start": 2.0,
+                "w": "هنا"
+              }
+            ]
+          },
+          {
+            "end": 6.0,
+            "expression": "shock",
+            "prop": "lantern",
+            "start": 3.0,
+            "text": "ما هذا الصوت",
+            "words": [
+              {
+                "end": 4.0,
+                "start": 3.0,
+                "w": "ما"
+              },
+              {
+                "end": 5.0,
+                "start": 4.0,
+                "w": "هذا"
+              },
+              {
+                "end": 6.0,
+                "start": 5.0,
+                "w": "الصوت"
+              }
+            ]
+          }
+        ],
+        "margin": 0.05,
+        "safe_area": {
+          "elements": 5,
+          "grips": [
+            {
+              "distance": 0.1414,
+              "hand": "hand-left",
+              "prop": "prop"
+            },
+            {
+              "distance": 0.1414,
+              "hand": "hand-right",
+              "prop": "prop"
+            }
+          ],
+          "margin": 0.05,
+          "ok": true
+        },
+        "width": 540
+      }
+    },
+    "direct.storyboard_core": {
+      "frame": {
+        "capability": "direct.storyboard_core",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "camera": "push-in",
+            "h": 1920.0,
+            "id": "shot:open",
+            "kind": "shot-card",
+            "opacity": 1.0,
+            "poster": true,
+            "progress": 0.9,
+            "text": "باب يفتح",
+            "w": 1080.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "h": 1920.0,
+            "id": "next:mid",
+            "kind": "shot-card",
+            "opacity": 0.648,
+            "text": "وجه قريب",
+            "w": 1080.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "h": 8.0,
+            "id": "progress-bar",
+            "kind": "progress",
+            "opacity": 0.9,
+            "w": 321.7637,
+            "x": 0.0,
+            "y": 1912.0
+          }
+        ],
+        "frame": 43,
+        "height": 1920,
+        "shot_id": "open",
+        "shot_index": 0,
+        "t": 1.8,
+        "width": 1080
+      },
+      "plan": {
+        "capability": "direct.storyboard_core",
+        "duration_s": 6.0417,
+        "fps": 24,
+        "height": 1920,
+        "shots": [
+          {
+            "camera": {
+              "kind": "push-in"
+            },
+            "description": "باب يفتح",
+            "duration": 2.0,
+            "end_frame": 48,
+            "end_s": 2.0,
+            "frames": 48,
+            "notes": "",
+            "poster": true,
+            "shot_id": "open",
+            "start_frame": 0,
+            "start_s": 0.0,
+            "transition": "crossfade"
+          },
+          {
+            "camera": {},
+            "description": "وجه قريب",
+            "duration": 1.04,
+            "end_frame": 73,
+            "end_s": 3.0417,
+            "frames": 25,
+            "notes": "",
+            "poster": false,
+            "shot_id": "mid",
+            "start_frame": 48,
+            "start_s": 2.0,
+            "transition": "wipe-left"
+          },
+          {
+            "camera": {},
+            "description": "غروب",
+            "duration": 3.0,
+            "end_frame": 145,
+            "end_s": 6.0417,
+            "frames": 72,
+            "notes": "",
+            "poster": false,
+            "shot_id": "end",
+            "start_frame": 73,
+            "start_s": 3.0417,
+            "transition": "cut"
+          }
+        ],
+        "title": "demo",
+        "total_frames": 145,
+        "width": 1080
+      }
+    },
+    "edit.word_timeline": {
+      "frame": {
+        "active_word": 1,
+        "capability": "edit.word_timeline",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "h": 960.0,
+            "id": "backdrop",
+            "kind": "backdrop",
+            "opacity": 1.0,
+            "w": 540.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "h": 36.0,
+            "id": "scene-chip",
+            "kind": "chip",
+            "opacity": 0.95,
+            "text": "s2",
+            "w": 180.0,
+            "x": 24.0,
+            "y": 40.0
+          },
+          {
+            "h": 34.0,
+            "id": "cap-0",
+            "kind": "word",
+            "opacity": 0.9,
+            "state": "spoken",
+            "text": "يا",
+            "w": 40.0,
+            "x": 213.0,
+            "y": 595.2
+          },
+          {
+            "h": 34.0,
+            "id": "cap-1",
+            "kind": "word",
+            "opacity": 1.0,
+            "state": "active",
+            "text": "وردة",
+            "w": 66.0,
+            "x": 261.0,
+            "y": 595.2
+          },
+          {
+            "h": 4.0,
+            "id": "active-underline",
+            "kind": "underline",
+            "opacity": 1.0,
+            "w": 66.0,
+            "x": 261.0,
+            "y": 635.2
+          },
+          {
+            "h": 40.0,
+            "id": "cue",
+            "kind": "cue-chip",
+            "opacity": 1.0,
+            "text": "sparkle",
+            "w": 140.0,
+            "x": 200.0,
+            "y": 288.0
+          },
+          {
+            "h": 24.0,
+            "id": "mouth",
+            "kind": "mouth",
+            "opacity": 1.0,
+            "shape": "open",
+            "w": 60.0,
+            "x": 240.0,
+            "y": 432.0
+          }
+        ],
+        "height": 960,
+        "scene": "s2",
+        "t": 3.5,
+        "width": 540
+      },
+      "plan": {
+        "capability": "edit.word_timeline",
+        "cues": [
+          {
+            "at": 3.0,
+            "label": "sparkle",
+            "scene": "s2",
+            "word_index": 1
+          }
+        ],
+        "drives": [
+          "captions",
+          "animation_cues",
+          "sfx",
+          "mouth_shapes"
+        ],
+        "duration_s": 4.0,
+        "fps": 24,
+        "height": 960,
+        "scenes": [
+          {
+            "end": 2.0,
+            "mouth": "open",
+            "say": "سلام عليكم",
+            "scene": "s1",
+            "start": 0.0,
+            "words": [
+              {
+                "end": 1.0,
+                "start": 0.0,
+                "w": "سلام"
+              },
+              {
+                "end": 2.0,
+                "start": 1.0,
+                "w": "عليكم"
+              }
+            ]
+          },
+          {
+            "end": 4.0,
+            "mouth": "open",
+            "say": "يا وردة",
+            "scene": "s2",
+            "start": 2.0,
+            "words": [
+              {
+                "end": 3.0,
+                "start": 2.0,
+                "w": "يا"
+              },
+              {
+                "end": 4.0,
+                "start": 3.0,
+                "w": "وردة"
+              }
+            ]
+          }
+        ],
+        "width": 540
+      }
+    },
+    "visual.evidence_wall": {
+      "frame": {
+        "camera": {
+          "cx": 0.75,
+          "cy": 0.675
+        },
+        "capability": "visual.evidence_wall",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "h": 960.0,
+            "id": "wall",
+            "kind": "backdrop",
+            "opacity": 1.0,
+            "w": 540.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "h": 480.0,
+            "id": "string:photo1-count",
+            "kind": "string",
+            "opacity": 0.9,
+            "w": 270.0,
+            "x": 0.0,
+            "x2": 270.0,
+            "y": 0.0,
+            "y2": 480.0
+          },
+          {
+            "clipped": true,
+            "counter_value": 1200.0,
+            "h": 270.0169,
+            "hero": true,
+            "id": "count",
+            "kind": "counter",
+            "opacity": 1.0,
+            "text": "",
+            "w": 360.0,
+            "x": 90.0,
+            "y": 344.9916
+          },
+          {
+            "h": 380.0,
+            "hero": "count",
+            "id": "spotlight",
+            "kind": "spotlight",
+            "opacity": 0.35,
+            "w": 380.0,
+            "x": 80.0,
+            "y": 290.0
+          },
+          {
+            "h": 34.0,
+            "id": "cap-0",
+            "kind": "word",
+            "opacity": 0.9,
+            "state": "spoken",
+            "text": "ثم",
+            "w": 40.0,
+            "x": 176.0,
+            "y": 870.0
+          },
+          {
+            "h": 34.0,
+            "id": "cap-1",
+            "kind": "word",
+            "opacity": 1.0,
+            "state": "active",
+            "text": "ظهر",
+            "w": 53.0,
+            "x": 224.0,
+            "y": 870.0
+          },
+          {
+            "h": 34.0,
+            "id": "cap-2",
+            "kind": "word",
+            "opacity": 0.35,
+            "state": "upcoming",
+            "text": "العدد",
+            "w": 79.0,
+            "x": 285.0,
+            "y": 870.0
+          }
+        ],
+        "height": 960,
+        "hero": "count",
+        "line": 1,
+        "t": 4.5,
+        "width": 540
+      },
+      "plan": {
+        "capability": "visual.evidence_wall",
+        "duration_s": 6.0,
+        "fps": 24,
+        "height": 960,
+        "items": [
+          {
+            "h": 0.2,
+            "id": "photo1",
+            "kind": "photo",
+            "label": "old",
+            "w": 0.3,
+            "x": 0.05,
+            "y": 0.05,
+            "year": 1990
+          },
+          {
+            "h": 0.15,
+            "id": "count",
+            "kind": "counter",
+            "label": "",
+            "value": 1200.0,
+            "w": 0.3,
+            "x": 0.6,
+            "y": 0.6,
+            "year": 2020
+          }
+        ],
+        "lines": [
+          {
+            "end": 3.0,
+            "hero": "photo1",
+            "start": 0.0,
+            "text": "بدأت الحكاية هنا",
+            "words": [
+              {
+                "end": 1.0,
+                "start": 0.0,
+                "w": "بدأت"
+              },
+              {
+                "end": 2.0,
+                "start": 1.0,
+                "w": "الحكاية"
+              },
+              {
+                "end": 3.0,
+                "start": 2.0,
+                "w": "هنا"
+              }
+            ]
+          },
+          {
+            "end": 6.0,
+            "hero": "count",
+            "start": 3.0,
+            "text": "ثم ظهر العدد",
+            "words": [
+              {
+                "end": 4.0,
+                "start": 3.0,
+                "w": "ثم"
+              },
+              {
+                "end": 5.0,
+                "start": 4.0,
+                "w": "ظهر"
+              },
+              {
+                "end": 6.0,
+                "start": 5.0,
+                "w": "العدد"
+              }
+            ]
+          }
+        ],
+        "strings": [
+          [
+            "photo1",
+            "count"
+          ]
+        ],
+        "width": 540
+      }
+    },
+    "visual.painting_reveal": {
+      "frame": {
+        "capability": "visual.painting_reveal",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "h": 960.0,
+            "id": "paper",
+            "kind": "backdrop",
+            "opacity": 1.0,
+            "w": 540.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "color": "blue",
+            "h": 48.1408,
+            "id": "sky",
+            "kind": "wash-rect",
+            "opacity": 0.6601,
+            "w": 540.0,
+            "waterline": 0.4532,
+            "x": 0.0,
+            "y": 431.8592
+          },
+          {
+            "color": "green",
+            "h": 377.1656,
+            "id": "grass",
+            "kind": "wash-rect",
+            "opacity": 0.6601,
+            "w": 540.0,
+            "waterline": 0.4532,
+            "x": 0.0,
+            "y": 582.8344
+          },
+          {
+            "h": 57.8443,
+            "id": "bird",
+            "kind": "living-sway",
+            "opacity": 0.55,
+            "w": 57.8443,
+            "x": 125.3892,
+            "y": 193.9919
+          },
+          {
+            "draw_frac": 1.0,
+            "h": 102.8344,
+            "id": "sun",
+            "kind": "pencil-stroke",
+            "opacity": 0.5352,
+            "points": [
+              [
+                385.6887,
+                120.0797
+              ],
+              [
+                443.533,
+                68.6625
+              ],
+              [
+                472.4552,
+                171.4969
+              ]
+            ],
+            "w": 86.7665,
+            "x": 385.6887,
+            "y": 68.6625
+          },
+          {
+            "draw_frac": 1.0,
+            "h": 257.0859,
+            "id": "hill",
+            "kind": "pencil-stroke",
+            "opacity": 0.5352,
+            "points": [
+              [
+                38.6227,
+                685.6688
+              ],
+              [
+                270.0,
+                428.5828
+              ],
+              [
+                501.3773,
+                685.6688
+              ]
+            ],
+            "w": 462.7547,
+            "x": 38.6227,
+            "y": 428.5828
+          }
+        ],
+        "height": 960,
+        "phase": "colour",
+        "t": 4.5,
+        "waterline": 0.4532,
+        "width": 540,
+        "zoom": 1.0712
+      },
+      "plan": {
+        "capability": "visual.painting_reveal",
+        "duration_s": 8.0,
+        "fps": 24,
+        "height": 960,
+        "lines": [
+          {
+            "end": 4.0,
+            "start": 0.0,
+            "text": "صباح جديد",
+            "words": [
+              {
+                "end": 2.0,
+                "start": 0.0,
+                "w": "صباح"
+              },
+              {
+                "end": 4.0,
+                "start": 2.0,
+                "w": "جديد"
+              }
+            ]
+          }
+        ],
+        "living": [
+          {
+            "id": "bird",
+            "kind": "sway",
+            "r": 0.05,
+            "x": 0.3,
+            "y": 0.25
+          }
+        ],
+        "phases": {
+          "colour_end": 6.0,
+          "pencil_end": 2.8
+        },
+        "strokes": [
+          {
+            "draw_end": 1.4,
+            "draw_start": 0.0,
+            "id": "sun",
+            "points": [
+              [
+                0.7,
+                0.15
+              ],
+              [
+                0.8,
+                0.1
+              ],
+              [
+                0.85,
+                0.2
+              ]
+            ]
+          },
+          {
+            "draw_end": 2.8,
+            "draw_start": 1.4,
+            "id": "hill",
+            "points": [
+              [
+                0.1,
+                0.7
+              ],
+              [
+                0.5,
+                0.45
+              ],
+              [
+                0.9,
+                0.7
+              ]
+            ]
+          }
+        ],
+        "washes": [
+          {
+            "color": "blue",
+            "h": 0.5,
+            "id": "sky",
+            "kind": "rect",
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "color": "green",
+            "h": 0.4,
+            "id": "grass",
+            "kind": "rect",
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.6
+          }
+        ],
+        "width": 540
+      }
+    },
+    "visual.wireframe_reveal": {
+      "frame": {
+        "capability": "visual.wireframe_reveal",
+        "check": {
+          "findings": [],
+          "ok": true
+        },
+        "elements": [
+          {
+            "h": 1080.0,
+            "id": "ground",
+            "kind": "backdrop",
+            "opacity": 1.0,
+            "w": 1920.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "draw_frac": 1.0,
+            "drawn_length": 3620.0,
+            "h": 90.0,
+            "id": "nav:outline",
+            "kind": "outline",
+            "opacity": 1.0,
+            "perimeter": 3620.0,
+            "w": 1720.0,
+            "x": 100.0,
+            "y": 60.0
+          },
+          {
+            "h": 90.0,
+            "id": "nav:glass",
+            "kind": "panel",
+            "landed": true,
+            "opacity": 1.0,
+            "text": "Nav",
+            "w": 1720.0,
+            "x": 100.0,
+            "y": 60.0
+          },
+          {
+            "draw_frac": 1.0,
+            "drawn_length": 800.0,
+            "h": 80.0,
+            "id": "cta:outline",
+            "kind": "outline",
+            "opacity": 1.0,
+            "perimeter": 800.0,
+            "w": 320.0,
+            "x": 100.0,
+            "y": 300.0
+          },
+          {
+            "h": 80.0,
+            "id": "cta:glass",
+            "kind": "button",
+            "landed": true,
+            "opacity": 1.0,
+            "text": "Go",
+            "w": 320.0,
+            "x": 100.0,
+            "y": 300.0
+          },
+          {
+            "h": 80.0,
+            "id": "cta:sweep",
+            "kind": "light-sweep",
+            "opacity": 0.25,
+            "w": 40.0,
+            "x": 146.6667,
+            "y": 300.0
+          },
+          {
+            "draw_frac": 1.0,
+            "drawn_length": 1660.0,
+            "h": 30.0,
+            "id": "bar:outline",
+            "kind": "outline",
+            "opacity": 1.0,
+            "perimeter": 1660.0,
+            "w": 800.0,
+            "x": 100.0,
+            "y": 500.0
+          },
+          {
+            "h": 30.0,
+            "id": "bar:glass",
+            "kind": "progress",
+            "landed": true,
+            "opacity": 1.0,
+            "text": "",
+            "w": 800.0,
+            "x": 100.0,
+            "y": 500.0
+          },
+          {
+            "fill_frac": 0.1667,
+            "h": 30.0,
+            "id": "bar:fill",
+            "kind": "progress-fill",
+            "opacity": 0.9,
+            "w": 133.3333,
+            "x": 100.0,
+            "y": 500.0
+          }
+        ],
+        "height": 1080,
+        "phase": "hold",
+        "t": 5.5,
+        "width": 1920
+      },
+      "plan": {
+        "capability": "visual.wireframe_reveal",
+        "duration_s": 8.0,
+        "elements": [
+          {
+            "draw_end": 1.0,
+            "draw_start": 0.0,
+            "h": 90.0,
+            "id": "nav",
+            "kind": "panel",
+            "label": "Nav",
+            "land_end": 1.6667,
+            "land_start": 1.0,
+            "w": 1720.0,
+            "x": 100.0,
+            "y": 60.0
+          },
+          {
+            "draw_end": 2.0,
+            "draw_start": 1.0,
+            "h": 80.0,
+            "id": "cta",
+            "kind": "button",
+            "label": "Go",
+            "land_end": 2.6667,
+            "land_start": 2.0,
+            "w": 320.0,
+            "x": 100.0,
+            "y": 300.0
+          },
+          {
+            "draw_end": 3.0,
+            "draw_start": 2.0,
+            "h": 30.0,
+            "id": "bar",
+            "kind": "progress",
+            "label": "",
+            "land_end": 3.6667,
+            "land_start": 3.0,
+            "w": 800.0,
+            "x": 100.0,
+            "y": 500.0
+          }
+        ],
+        "fps": 60,
+        "height": 1080,
+        "phases": {
+          "draw_end": 3.0,
+          "hold_end": 8.0,
+          "land_end": 5.0
+        },
+        "total_frames": 480,
+        "width": 1920
+      }
+    }
+  },
+  "pin": "living-pen HEAD 3a9a48c (studied, reimplemented independently, stdlib only)",
+  "source": "synthetic inputs only; deterministic frame descriptions, no media/book text"
+}

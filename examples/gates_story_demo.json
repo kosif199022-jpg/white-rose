@@ -1,0 +1,1393 @@
+{
+  "capabilities": [
+    "direct.camera_moves",
+    "direct.checkin",
+    "direct.critic",
+    "direct.explainer_rubric",
+    "direct.project_bible",
+    "direct.project_truth",
+    "direct.six_beat",
+    "direct.studio_review",
+    "look.style_crosswalk",
+    "render.oracle",
+    "text.live_lyrics",
+    "text.lyric_align",
+    "text.lyric_story"
+  ],
+  "catalogues": {
+    "camera": {
+      "partial": 2,
+      "recipe": 3,
+      "rendered": 12,
+      "total": 17,
+      "transitions": 10
+    },
+    "styles_39": {
+      "by_family": {
+        "3D look": {
+          "covered": 0,
+          "new": 4,
+          "partial": 1,
+          "styles": [
+            "low-poly-island",
+            "brick-toy",
+            "glass-product",
+            "claymation",
+            "lidar-survey"
+          ]
+        },
+        "abstract": {
+          "covered": 0,
+          "new": 2,
+          "partial": 0,
+          "styles": [
+            "liquid-motion",
+            "generative-abstract"
+          ]
+        },
+        "cartoon": {
+          "covered": 1,
+          "new": 1,
+          "partial": 1,
+          "styles": [
+            "flat-vector",
+            "80s-cel-anime",
+            "stick-figure"
+          ]
+        },
+        "cinema eras": {
+          "covered": 1,
+          "new": 0,
+          "partial": 1,
+          "styles": [
+            "silent-film",
+            "newsreel"
+          ]
+        },
+        "drawn on a board": {
+          "covered": 2,
+          "new": 0,
+          "partial": 2,
+          "styles": [
+            "whiteboard",
+            "chalkboard",
+            "notepad-doodle",
+            "blueprint"
+          ]
+        },
+        "graphic and explainer": {
+          "covered": 1,
+          "new": 2,
+          "partial": 0,
+          "styles": [
+            "memphis-diorama",
+            "sticker-explainer",
+            "math-diagram"
+          ]
+        },
+        "hand-drawn and painted": {
+          "covered": 3,
+          "new": 1,
+          "partial": 2,
+          "styles": [
+            "pencil-sketch",
+            "urban-sketch",
+            "crayon-book",
+            "watercolour",
+            "one-line",
+            "cel-line-boil"
+          ]
+        },
+        "paper and puppets": {
+          "covered": 0,
+          "new": 3,
+          "partial": 1,
+          "styles": [
+            "cut-out-collage",
+            "red-papercut",
+            "paper-pop-up",
+            "shadow-puppet"
+          ]
+        },
+        "print and craft": {
+          "covered": 1,
+          "new": 3,
+          "partial": 2,
+          "styles": [
+            "woodcut",
+            "engraving",
+            "silkscreen-poster",
+            "ukiyo-e",
+            "art-deco",
+            "stained-glass"
+          ]
+        },
+        "screens and science": {
+          "covered": 0,
+          "new": 3,
+          "partial": 1,
+          "styles": [
+            "pixel-art-rpg",
+            "microscope",
+            "hologram-hud",
+            "circuit-board"
+          ]
+        }
+      },
+      "covered": 9,
+      "new": 19,
+      "partial": 11,
+      "total": 39
+    }
+  },
+  "results": {
+    "direct.camera_moves": {
+      "input": {
+        "shots": [
+          {
+            "duration_s": 3.0,
+            "id": "S01",
+            "moves": [
+              {
+                "kind": "camera-push",
+                "params": {
+                  "zoom": 0.3
+                }
+              }
+            ],
+            "transition_out": {
+              "duration_s": 0.4,
+              "kind": "whip"
+            }
+          },
+          {
+            "duration_s": 2.0,
+            "id": "S02",
+            "moves": [
+              {
+                "kind": "handheld"
+              }
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "by_code": {
+          "camera-transition-recipe-only": 1
+        },
+        "capability": "direct.camera_moves",
+        "coverage": {
+          "partial": 2,
+          "recipe": 3,
+          "rendered": 12,
+          "total": 17,
+          "transitions": 10
+        },
+        "errors": 0,
+        "findings": [
+          {
+            "code": "camera-transition-recipe-only",
+            "hint": "وصفة فقط: ضبابية بان سريع تمسح للمشهد التالي",
+            "message": "انتقال اللقطة 'S01' نوع 'whip' بلا مُصيِّر بعد",
+            "severity": "warning"
+          }
+        ],
+        "moves_used": [
+          "camera-push",
+          "handheld"
+        ],
+        "ok": true,
+        "shots": [
+          {
+            "duration_s": 3.0,
+            "id": "S01",
+            "moves": [
+              {
+                "end_s": 3.0,
+                "kind": "camera-push",
+                "params": {
+                  "zoom": 0.3
+                },
+                "start_s": 0.0
+              }
+            ],
+            "transition_out": {
+              "duration_s": 0.4,
+              "kind": "whip"
+            }
+          },
+          {
+            "duration_s": 2.0,
+            "id": "S02",
+            "moves": [
+              {
+                "end_s": 2.0,
+                "kind": "handheld",
+                "params": {
+                  "amplitude_px": 25.0,
+                  "frequency_hz": 15.05
+                },
+                "start_s": 0.0
+              }
+            ],
+            "transition_out": null
+          }
+        ],
+        "text": "حركات الكاميرا: 2 لقطة، 2 حركة، 1 انتقال — يُسلَّم (0 خطأ، 1 تحذير)؛ الكتالوج 12 مُصيَّرة / 2 جزئية / 3 وصفة من 17\n[camera-transition-recipe-only] انتقال اللقطة 'S01' نوع 'whip' بلا مُصيِّر بعد",
+        "transitions_used": [
+          "whip"
+        ],
+        "warnings": 1
+      }
+    },
+    "direct.checkin": {
+      "input": {
+        "approved_facts": [
+          "وردة"
+        ],
+        "beats": [
+          {
+            "beat": 1,
+            "facts": [
+              "وردة"
+            ],
+            "title": "الدخول"
+          },
+          {
+            "beat": 2,
+            "facts": [],
+            "title": "اللقاء"
+          }
+        ],
+        "decisions": {
+          "look": "approved",
+          "story": "approved",
+          "storyboard": "approved"
+        },
+        "keyframes": [
+          {
+            "beat": 1,
+            "sound": "بيانو",
+            "transition": "تلاشٍ"
+          },
+          {
+            "beat": 2,
+            "sound": "وتريات",
+            "transition": "قطع"
+          }
+        ],
+        "look_frames": [
+          {
+            "approved": true,
+            "frame": "f1"
+          },
+          {
+            "approved": true,
+            "frame": "f2"
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "approved_gates": 3,
+        "beats": 2,
+        "by_code": {},
+        "capability": "direct.checkin",
+        "errors": 0,
+        "findings": [],
+        "frames": 2,
+        "gates": 3,
+        "keyframes": 2,
+        "ok": true,
+        "text": "تسجيل الوصول: 3/3 بوابات معتمدة، 2 ضربة، 2 إطار، 2 إطار مفتاحي — يُسلَّم",
+        "warnings": 0
+      }
+    },
+    "direct.critic": {
+      "input": {
+        "evidence": {
+          "readability": "ورقة اتصال + إطار هاتف"
+        },
+        "scores": {
+          "collision": 9,
+          "edge_cuts": 9,
+          "label_alignment": 9,
+          "motion_alive": 9,
+          "readability": 9,
+          "safe_zones": 9,
+          "seam_continuity": 9,
+          "text_contrast": 9
+        }
+      },
+      "ok": true,
+      "result": {
+        "capability": "direct.critic",
+        "errors": 0,
+        "findings": [],
+        "min_score": 9.0,
+        "ok": true,
+        "round_no": 1,
+        "scores": {
+          "collision": 9.0,
+          "edge_cuts": 9.0,
+          "label_alignment": 9.0,
+          "motion_alive": 9.0,
+          "readability": 9.0,
+          "safe_zones": 9.0,
+          "seam_continuity": 9.0,
+          "text_contrast": 9.0
+        },
+        "ship": true,
+        "text": "الناقد، جولة 1: 8 معايير، أسوأ 3: readability 9.0/10، collision 9.0/10، label_alignment 9.0/10؛ الأدنى 9.0/10 — يُسلَّم",
+        "warnings": 0,
+        "worst3": [
+          "readability",
+          "collision",
+          "label_alignment"
+        ]
+      }
+    },
+    "direct.explainer_rubric": {
+      "input": {
+        "loudness_lufs": -14.5,
+        "scores": {
+          "accents": 3,
+          "character": 3,
+          "cueing": 3,
+          "facts": 3,
+          "layout": 3,
+          "metaphor": 3,
+          "motion": 3,
+          "sound": 3,
+          "subtitles": 3
+        },
+        "true_peak_db": -2.0
+      },
+      "ok": true,
+      "result": {
+        "blockers": [],
+        "capability": "direct.explainer_rubric",
+        "errors": 0,
+        "levels": {
+          "accents": "reference",
+          "character": "reference",
+          "cueing": "reference",
+          "facts": "reference",
+          "layout": "reference",
+          "metaphor": "reference",
+          "motion": "reference",
+          "sound": "reference",
+          "subtitles": "reference"
+        },
+        "loudness_ok": true,
+        "ok": true,
+        "scores": {
+          "accents": 3,
+          "character": 3,
+          "cueing": 3,
+          "facts": 3,
+          "layout": 3,
+          "metaphor": 3,
+          "motion": 3,
+          "sound": 3,
+          "subtitles": 3
+        },
+        "ships": true,
+        "text": "سلّم الشرح (9 أبعاد، النجاح ≥2/5، المرجعي 3/5):\n  الحقائق: 3/5 reference\n  الاستعارة/المادة: 3/5 reference\n  الإشارة: 3/5 reference\n  حركة مستمرة: 3/5 reference\n  الشخصية: 3/5 reference\n  اللمسات: 3/5 reference\n  التخطيط: 3/5 reference\n  الترجمة: 3/5 reference\n  الصوت: 3/5 reference\n  المكس: -14.5 LUFS (داخل النطاق)\n  الذروة الحقيقية: -2.0 dB (سليمة)\nيُسلَّم",
+        "true_peak_ok": true,
+        "warnings": 0
+      }
+    },
+    "direct.project_bible": {
+      "input": {
+        "project": {
+          "accepted": [],
+          "approvals": [
+            {
+              "approved": true,
+              "revision": 1,
+              "stage": "screenplay"
+            },
+            {
+              "approved": true,
+              "revision": 1,
+              "stage": "visual_bible"
+            },
+            {
+              "approved": true,
+              "revision": 1,
+              "stage": "storyboard"
+            }
+          ],
+          "bible": {
+            "characters": [
+              {
+                "anchor": "ضفيرة بنية طويلة ومعطف عنابي",
+                "name": "البنت"
+              }
+            ],
+            "continuity": [
+              {
+                "decision": "الضفيرة على الكتف الأيسر",
+                "shot": "S01"
+              }
+            ],
+            "issues": [],
+            "locations": [
+              {
+                "anchor": "بوابة حجرية وورد أحمر",
+                "name": "الحديقة"
+              }
+            ],
+            "next_step": "راجع لقطة S01 مع المالك",
+            "shots": [
+              {
+                "character": "البنت",
+                "id": "S01",
+                "location": "الحديقة"
+              }
+            ]
+          },
+          "checkpoint": {
+            "copies": true,
+            "text": "استأنف من مراجعة S01"
+          },
+          "film": {
+            "name": "وردة الصباح"
+          },
+          "stages": [
+            {
+              "stage": "discovery",
+              "status": "done"
+            },
+            {
+              "stage": "screenplay",
+              "status": "done"
+            },
+            {
+              "stage": "visual_bible",
+              "status": "done"
+            },
+            {
+              "stage": "storyboard",
+              "status": "done"
+            },
+            {
+              "stage": "sound",
+              "status": "pending"
+            },
+            {
+              "stage": "setup",
+              "status": "pending"
+            },
+            {
+              "stage": "generate",
+              "status": "pending"
+            },
+            {
+              "stage": "review",
+              "status": "pending"
+            },
+            {
+              "stage": "deliver",
+              "status": "pending"
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "direct.project_bible",
+        "complete": true,
+        "errors": 0,
+        "findings": [],
+        "guarantees": [
+          "journey",
+          "approvals",
+          "anchors",
+          "shots",
+          "continuity",
+          "checkpoint"
+        ],
+        "ok": true,
+        "resumable": true,
+        "shots": 1,
+        "stages": 9,
+        "text": "دليل المشروع: 9 مرحلة، 1 لقطة، مكتمل=True، قابل للاستئناف=True — يُسلَّم",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    "direct.project_truth": {
+      "input": {
+        "project": {
+          "current_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "export": {
+            "format": "mp4",
+            "loudness_lufs": -14.0
+          },
+          "name": "وردة",
+          "shots": [
+            {
+              "duration_s": 2.0,
+              "id": "S01",
+              "kind": "video",
+              "source": "a.mp4",
+              "start_s": 0.0
+            },
+            {
+              "duration_s": 2.0,
+              "edited_by": "agent",
+              "edited_version": 2,
+              "id": "S02",
+              "kind": "generated",
+              "layers": [
+                "bg",
+                "text"
+              ],
+              "source": "gen",
+              "start_s": 2.0,
+              "template": "rose"
+            }
+          ],
+          "snapshots": [
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "timestamp": "2026-12-10T08:00:00",
+              "version": 1
+            },
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timestamp": "2026-12-10T09:00:00",
+              "version": 2
+            }
+          ],
+          "text_clips": [
+            {
+              "id": "T01",
+              "shot_id": "S01",
+              "words": [
+                {
+                  "end_s": 0.6,
+                  "start_s": 0.1,
+                  "text": "سلام"
+                },
+                {
+                  "end_s": 1.4,
+                  "start_s": 0.7,
+                  "text": "عليكم"
+                }
+              ]
+            }
+          ],
+          "version": 2
+        }
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "direct.project_truth",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "single-source",
+            "atomic-snapshots",
+            "undoable-agent-edits",
+            "split-generated-layers",
+            "word-times",
+            "export-loudness"
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "project": {
+          "current_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "export": {
+            "format": "mp4",
+            "loudness_lufs": -14.0
+          },
+          "name": "وردة",
+          "shots": [
+            {
+              "duration_s": 2.0,
+              "edited_by": "human",
+              "edited_version": null,
+              "id": "S01",
+              "kind": "video",
+              "layers": [],
+              "source": "a.mp4",
+              "start_s": 0.0,
+              "template": ""
+            },
+            {
+              "duration_s": 2.0,
+              "edited_by": "agent",
+              "edited_version": 2,
+              "id": "S02",
+              "kind": "generated",
+              "layers": [
+                "bg",
+                "text"
+              ],
+              "source": "gen",
+              "start_s": 2.0,
+              "template": "rose"
+            }
+          ],
+          "snapshots": [
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "timestamp": "2026-12-10T08:00:00",
+              "version": 1
+            },
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timestamp": "2026-12-10T09:00:00",
+              "version": 2
+            }
+          ],
+          "text_clips": [
+            {
+              "id": "T01",
+              "no_word_times": false,
+              "shot_id": "S01",
+              "words": [
+                {
+                  "end_s": 0.6,
+                  "start_s": 0.1,
+                  "text": "سلام"
+                },
+                {
+                  "end_s": 1.4,
+                  "start_s": 0.7,
+                  "text": "عليكم"
+                }
+              ]
+            }
+          ],
+          "version": 2
+        },
+        "shots": 2,
+        "snapshots": 2,
+        "text": "حقيقة المشروع: 'وردة' إصدار 2، 2 لقطة، 2 لقطة ذرّية، 2 كلمة — يُسلَّم (0 خطأ، 0 تحذير)؛ ضمانات 6/6 منفّذة",
+        "warnings": 0,
+        "words": 2
+      }
+    },
+    "direct.six_beat": {
+      "input": {
+        "beats": [
+          {
+            "action": "تدخل",
+            "end_s": 1.0,
+            "id": "come-in",
+            "start_s": 0.0
+          },
+          {
+            "action": "تستعد",
+            "end_s": 2.0,
+            "id": "get-ready",
+            "start_s": 1.0
+          },
+          {
+            "action": "تفتح البوابة",
+            "end_s": 5.0,
+            "id": "main-action",
+            "start_s": 2.0
+          },
+          {
+            "action": "الورد ينمو",
+            "end_s": 5.5,
+            "id": "result-grows",
+            "start_s": 3.0
+          },
+          {
+            "action": "تغادر",
+            "end_s": 6.0,
+            "id": "finish-leave",
+            "start_s": 5.0
+          },
+          {
+            "action": "الأثر يبقى",
+            "end_s": 7.0,
+            "id": "aftermath",
+            "start_s": 5.5
+          }
+        ],
+        "duration": 7.0
+      },
+      "ok": true,
+      "result": {
+        "beats": 6,
+        "by_code": {},
+        "capability": "direct.six_beat",
+        "duration": 7.0,
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "text": "قصة الست ضربات: 6 ضربة على 7.0 ث، 0 خطأ، 0 تحذير — يُسلَّم",
+        "warnings": 0
+      }
+    },
+    "direct.studio_review": {
+      "input": {
+        "checklist": {
+          "character_consistent": "pass",
+          "ending_lands": "pass",
+          "hook_first_3s": "pass",
+          "hook_text_visible": "pass",
+          "light_consistent": "pass",
+          "message_clear": "pass",
+          "mix_in_band": "pass",
+          "motion_continuous": "pass",
+          "no_cropped_text": "pass",
+          "no_flash": "pass",
+          "no_text_clash": "pass",
+          "nothing_frozen": "pass",
+          "one_idea_per_shot": "pass",
+          "palette_consistent": "pass",
+          "safe_margins": "pass",
+          "subject_big_enough": "pass",
+          "subject_in_frame": "pass",
+          "subtitle_long_enough": "pass",
+          "text_readable": "pass",
+          "words_audible": "pass"
+        },
+        "colour_tags": [
+          {
+            "colour": "#112233",
+            "tag": "bg"
+          }
+        ],
+        "duration_s": 10.0,
+        "fresh_scores": {
+          "ending_memorable": 4,
+          "first_impression": 4,
+          "message_clear": 4,
+          "motion_alive": 4,
+          "pacing": 4,
+          "sound_clean": 4,
+          "text_readable": 4,
+          "would_share": 4
+        },
+        "loudness_lufs": -14.5,
+        "notes": [],
+        "palette": [
+          "#112233"
+        ],
+        "subtitles": [
+          {
+            "end_s": 1.0,
+            "start_s": 0.0,
+            "text": "سلام"
+          }
+        ],
+        "true_peak_db": -2.0
+      },
+      "ok": true,
+      "result": {
+        "blockers": [],
+        "capability": "direct.studio_review",
+        "checklist": {
+          "character_consistent": "pass",
+          "ending_lands": "pass",
+          "hook_first_3s": "pass",
+          "hook_text_visible": "pass",
+          "light_consistent": "pass",
+          "message_clear": "pass",
+          "mix_in_band": "pass",
+          "motion_continuous": "pass",
+          "no_cropped_text": "pass",
+          "no_flash": "pass",
+          "no_text_clash": "pass",
+          "nothing_frozen": "pass",
+          "one_idea_per_shot": "pass",
+          "palette_consistent": "pass",
+          "safe_margins": "pass",
+          "subject_big_enough": "pass",
+          "subject_in_frame": "pass",
+          "subtitle_long_enough": "pass",
+          "text_readable": "pass",
+          "words_audible": "pass"
+        },
+        "decisions": {
+          "approve": 0,
+          "fix": 0,
+          "re-render": 0
+        },
+        "duration_s": 10.0,
+        "errors": 0,
+        "fresh": {
+          "ending_memorable": {
+            "level": "reference",
+            "score": 4
+          },
+          "first_impression": {
+            "level": "reference",
+            "score": 4
+          },
+          "message_clear": {
+            "level": "reference",
+            "score": 4
+          },
+          "motion_alive": {
+            "level": "reference",
+            "score": 4
+          },
+          "pacing": {
+            "level": "reference",
+            "score": 4
+          },
+          "sound_clean": {
+            "level": "reference",
+            "score": 4
+          },
+          "text_readable": {
+            "level": "reference",
+            "score": 4
+          },
+          "would_share": {
+            "level": "reference",
+            "score": 4
+          }
+        },
+        "loudness_ok": true,
+        "notes": [],
+        "ok": true,
+        "review_md": "# REVIEW\n\nالحكم: **SHIP**\n\n## ورقة الاتصال (20 نقطة)\n\n| الفحص | النتيجة | الإصلاح |\n| --- | --- | --- |\n| الموضوع داخل الإطار | pass |  |\n| هوامش آمنة 5% | pass |  |\n| الموضوع ≥60% من عرض الإطار | pass |  |\n| لا نص مقصوص عند الحافة | pass |  |\n| النص مقروء بنظرة | pass |  |\n| الترجمة تبقى للقراءة (15 حرف/ث، ≥0.5ث) | pass |  |\n| نص الافتتاح في أول ثانية | pass |  |\n| لا تصادم طبقات نص | pass |  |\n|…",
+        "ships": true,
+        "text": "مراجعة الاستوديو: الحكم SHIP\n  ورقة الاتصال: 20/20 ناجح، 0 فاشل\n  سياق جديد: 4.0/5 متوسط (النجاح ≥3)\n  ملاحظات: 0 إصلاح، 0 موافقة، 0 إعادة تصيير\n  فحص آلي: 0 فشل\nيُسلَّم",
+        "true_peak_ok": true,
+        "verdict": "ship",
+        "vh_failures": [],
+        "warnings": 0
+      }
+    },
+    "look.style_crosswalk": {
+      "input": {
+        "primary": "watercolour",
+        "recipes": {
+          "one-line": "خط واحد متصل بلا رفع القلم"
+        },
+        "styles": [
+          "watercolour",
+          "ukiyo-e",
+          "one-line"
+        ]
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "look.style_crosswalk",
+        "chosen": {
+          "covered": [
+            "watercolour",
+            "ukiyo-e"
+          ],
+          "new": [
+            "one-line"
+          ],
+          "partial": []
+        },
+        "coverage": {
+          "by_family": {
+            "3D look": {
+              "covered": 0,
+              "new": 4,
+              "partial": 1,
+              "styles": [
+                "low-poly-island",
+                "brick-toy",
+                "glass-product",
+                "claymation",
+                "lidar-survey"
+              ]
+            },
+            "abstract": {
+              "covered": 0,
+              "new": 2,
+              "partial": 0,
+              "styles": [
+                "liquid-motion",
+                "generative-abstract"
+              ]
+            },
+            "cartoon": {
+              "covered": 1,
+              "new": 1,
+              "partial": 1,
+              "styles": [
+                "flat-vector",
+                "80s-cel-anime",
+                "stick-figure"
+              ]
+            },
+            "cinema eras": {
+              "covered": 1,
+              "new": 0,
+              "partial": 1,
+              "styles": [
+                "silent-film",
+                "newsreel"
+              ]
+            },
+            "drawn on a board": {
+              "covered": 2,
+              "new": 0,
+              "partial": 2,
+              "styles": [
+                "whiteboard",
+                "chalkboard",
+                "notepad-doodle",
+                "blueprint"
+              ]
+            },
+            "graphic and explainer": {
+              "covered": 1,
+              "new": 2,
+              "partial": 0,
+              "styles": [
+                "memphis-diorama",
+                "sticker-explainer",
+                "math-diagram"
+              ]
+            },
+            "hand-drawn and painted": {
+              "covered": 3,
+              "new": 1,
+              "partial": 2,
+              "styles": [
+                "pencil-sketch",
+                "urban-sketch",
+                "crayon-book",
+                "watercolour",
+                "one-line",
+                "cel-line-boil"
+              ]
+            },
+            "paper and puppets": {
+              "covered": 0,
+              "new": 3,
+              "partial": 1,
+              "styles": [
+                "cut-out-collage",
+                "red-papercut",
+                "paper-pop-up",
+                "shadow-puppet"
+              ]
+            },
+            "print and craft": {
+              "covered": 1,
+              "new": 3,
+              "partial": 2,
+              "styles": [
+                "woodcut",
+                "engraving",
+                "silkscreen-poster",
+                "ukiyo-e",
+                "art-deco",
+                "stained-glass"
+              ]
+            },
+            "screens and science": {
+              "covered": 0,
+              "new": 3,
+              "partial": 1,
+              "styles": [
+                "pixel-art-rpg",
+                "microscope",
+                "hologram-hud",
+                "circuit-board"
+              ]
+            }
+          },
+          "covered": 9,
+          "new": 19,
+          "partial": 11,
+          "total": 39
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "primary": "watercolour",
+        "styles": [
+          "watercolour",
+          "ukiyo-e",
+          "one-line"
+        ],
+        "text": "جدول عبور الأساليب: 3 أسلوب — 2 مغطى، 0 جزئي، 1 جديد (الكتالوج 9/11/19 من 39)، 0 خطأ، 0 تحذير — يُسلَّم",
+        "warnings": 0
+      }
+    },
+    "render.oracle": {
+      "input": {
+        "frame": "f001",
+        "measurements": {
+          "black_pct": 1.0,
+          "blown_pct": 0.5,
+          "clipped_faces": 0,
+          "hero_in_frame": 1.0,
+          "hero_visible": 0.99,
+          "inf_pixels": 0,
+          "min_clearance_m": 0.5,
+          "nan_pixels": 0,
+          "sample_variance": 0.001,
+          "y_p50": 0.45
+        }
+      },
+      "ok": true,
+      "result": {
+        "capability": "render.oracle",
+        "errors": 0,
+        "failed": [],
+        "findings": [],
+        "frame": "f001",
+        "measurements": {
+          "black_pct": 1.0,
+          "blown_pct": 0.5,
+          "clipped_faces": 0,
+          "hero_in_frame": 1.0,
+          "hero_visible": 0.99,
+          "inf_pixels": 0,
+          "min_clearance_m": 0.5,
+          "nan_pixels": 0,
+          "sample_variance": 0.001,
+          "y_p50": 0.45
+        },
+        "ok": true,
+        "ship": true,
+        "telemetry": "oracle f001: frame=1.00 clear=0.50m clip=0 occl=0.99 Y50=0.45 blk=1.0% blow=0.5% nan=0 inf=0 var=0.0010 — PASS",
+        "text": "وحي التصيير f001: 9/9 ثوابت ناجحة، الثوابت التسعة كلها ناجحة — يُسلَّم",
+        "warnings": 0
+      }
+    },
+    "text.live_lyrics": {
+      "input": {
+        "lines": [
+          "سلام عليكم",
+          "يا وردة الصباح",
+          "نورك يملأ الدار",
+          "ويبقى الأثر"
+        ],
+        "t": 2.3
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "text.live_lyrics",
+        "duration_s": 5.2,
+        "errors": 0,
+        "findings": [],
+        "frame": {
+          "active_index": 1,
+          "beat_phase": 0.5833,
+          "hearts": [],
+          "hearts_visible": false,
+          "rows": [
+            {
+              "blur_px": 1.6,
+              "index": 0,
+              "opacity": 0.35,
+              "scale": 0.88,
+              "text": "سلام عليكم",
+              "words": [
+                {
+                  "opacity": 0.35,
+                  "word": "سلام"
+                },
+                {
+                  "opacity": 0.35,
+                  "word": "عليكم"
+                }
+              ],
+              "y": 390.0
+            },
+            {
+              "blur_px": 0.0,
+              "index": 1,
+              "opacity": 1.0,
+              "scale": 1.0,
+              "text": "يا وردة الصباح",
+              "words": [
+                {
+                  "opacity": 1.0,
+                  "word": "يا"
+                },
+                {
+                  "opacity": 1.0,
+                  "word": "وردة"
+                },
+                {
+                  "opacity": 1.0,
+                  "word": "الصباح"
+                }
+              ],
+              "y": 540.0
+            },
+            {
+              "blur_px": 1.6,
+              "index": 2,
+              "opacity": 0.35,
+              "scale": 0.88,
+              "text": "نورك يملأ الدار",
+              "words": [
+                {
+                  "opacity": 0.1575,
+                  "word": "نورك"
+                },
+                {
+                  "opacity": 0.1575,
+                  "word": "يملأ"
+                },
+                {
+                  "opacity": 0.1575,
+                  "word": "الدار"
+                }
+              ],
+              "y": 690.0
+            },
+            {
+              "blur_px": 2.7,
+              "index": 3,
+              "opacity": 0.22,
+              "scale": 0.88,
+              "text": "ويبقى الأثر",
+              "words": [
+                {
+                  "opacity": 0.099,
+                  "word": "ويبقى"
+                },
+                {
+                  "opacity": 0.099,
+                  "word": "الأثر"
+                }
+              ],
+              "y": 840.0
+            }
+          ],
+          "t": 2.3
+        },
+        "lines": 4,
+        "ok": true,
+        "plan": {
+          "active_y_px": 540.0,
+          "duration_s": 5.2,
+          "hearts": {
+            "accent": "#ff5b79",
+            "at_s": 5.05,
+            "burst_s": 1.2,
+            "count": 18,
+            "sizes_px": [
+              36.0,
+              54.5,
+              43.1,
+              61.6,
+              50.2,
+              38.7,
+              57.2,
+              45.8,
+              64.3,
+              52.9,
+              41.4,
+              60.0,
+              48.5,
+              37.0,
+              55.6,
+              44.1,
+              62.7,
+              51.2
+            ]
+          },
+          "lines": [
+            "سلام عليكم",
+            "يا وردة الصباح",
+            "نورك يملأ الدار",
+            "ويبقى الأثر"
+          ],
+          "step_times": [
+            1.6,
+            2.8,
+            4.0
+          ],
+          "travel_px": 150.0
+        },
+        "steps": 3,
+        "text": "الكلمات الحية: 4 سطر، 3 خطوة، مدة 5.20 ث، 0 خطأ، 0 تحذير — يُسلَّم",
+        "warnings": 0
+      }
+    },
+    "text.lyric_align": {
+      "input": {
+        "frame_line": 0,
+        "frame_t": 2.6,
+        "lines": [
+          {
+            "text": "سلام عليكم يا وردة",
+            "words": [
+              {
+                "end_s": 0.5,
+                "source": "aligned",
+                "start_s": 0.0,
+                "word": "سلام"
+              },
+              {
+                "end_s": 1.3,
+                "source": "aligned",
+                "start_s": 0.6,
+                "word": "عليكم"
+              },
+              {
+                "end_s": 1.7,
+                "source": "placed",
+                "start_s": 1.4,
+                "word": "يا"
+              },
+              {
+                "end_s": 2.6,
+                "source": "aligned",
+                "start_s": 1.8,
+                "word": "وردة"
+              }
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "text.lyric_align",
+        "errors": 0,
+        "findings": [],
+        "frame": {
+          "line": 0,
+          "t": 2.6,
+          "words": [
+            {
+              "fill": 1.0,
+              "lift_px": 12.0,
+              "state": "lifted",
+              "word": "سلام"
+            },
+            {
+              "fill": 1.0,
+              "lift_px": 12.0,
+              "state": "lifted",
+              "word": "عليكم"
+            },
+            {
+              "fill": 1.0,
+              "lift_px": 0.0,
+              "state": "steady",
+              "word": "يا"
+            },
+            {
+              "fill": 1.0,
+              "lift_px": 12.0,
+              "state": "lifted",
+              "word": "وردة"
+            }
+          ]
+        },
+        "lines": 1,
+        "ok": true,
+        "placed": 1,
+        "text": "محاذاة الكلمات: 4 كلمة، 1 مُوضعة، 0 خطأ، 0 تحذير — يُسلَّم",
+        "warnings": 0,
+        "words": 4
+      }
+    },
+    "text.lyric_story": {
+      "input": {
+        "story": {
+          "chunks": [
+            {
+              "end_s": 4.0,
+              "events": [
+                {
+                  "at_s": 1.0,
+                  "kind": "glitch"
+                }
+              ],
+              "highlights": [
+                "w1"
+              ],
+              "id": "c1",
+              "squiggles": [],
+              "start_s": 0.0,
+              "typing": "per-word",
+              "words": [
+                {
+                  "end_s": 0.7,
+                  "id": "w1",
+                  "start_s": 0.1,
+                  "text": "سلام"
+                },
+                {
+                  "end_s": 1.6,
+                  "id": "w2",
+                  "start_s": 0.8,
+                  "text": "عليكم"
+                }
+              ],
+              "zoom_outs": [
+                {
+                  "end_s": 3.0,
+                  "start_s": 2.0
+                }
+              ]
+            }
+          ],
+          "duration_s": 10.0,
+          "final_render": true,
+          "look": {
+            "approved": true,
+            "preview_s": 8.0,
+            "stills": [
+              0.5,
+              2.0,
+              4.0,
+              6.0,
+              8.0,
+              9.5
+            ]
+          },
+          "preset": "dracula",
+          "style": {
+            "font": "Amiri"
+          },
+          "title": "أغنية الوردة"
+        }
+      },
+      "ok": true,
+      "result": {
+        "by_code": {},
+        "capability": "text.lyric_story",
+        "chunks": 1,
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "words",
+            "marks",
+            "events",
+            "typing",
+            "style",
+            "look"
+          ],
+          "presets": 15,
+          "total": 6
+        },
+        "errors": 0,
+        "findings": [],
+        "ok": true,
+        "text": "قصة الكلمات: 1 مقطع، 2 كلمة، 0 خطأ، 0 تحذير — يُسلَّم",
+        "warnings": 0,
+        "words": 2
+      }
+    }
+  },
+  "source": "synthetic fixtures only (no book/media text); Living Pen gates studied at HEAD 3a9a48c, reimplemented stdlib-only"
+}
