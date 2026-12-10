@@ -1,0 +1,348 @@
+{
+  "arabic_spell_failure": {
+    "arabic_spell_ready": false,
+    "arabic_spell_verified": false,
+    "by_code": {
+      "arabic-spell-budget-blown": 1,
+      "arabic-spell-cost-over-budget": 1,
+      "arabic-spell-film-undeclared": 1,
+      "arabic-spell-margin-too-thin": 1,
+      "arabic-spell-output-failed": 1,
+      "arabic-spell-protected-changed": 1,
+      "arabic-spell-source-undeclared": 1,
+      "arabic-spell-unlisted-change": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والقاموس مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "لا تبديل إلا بعد هامش معاير",
+          "stage": "margin",
+          "status": "covered"
+        },
+        {
+          "note": "العامية/الأسماء لا تُمس",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة التغيير محدودة",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "لا تغيير غير مدرج في المخرجات",
+          "stage": "faithful",
+          "status": "covered"
+        },
+        {
+          "note": "المشكوك فيه يُبلَّغ حرفيًا",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "arabic_spell_fix بتحرير موزون واعٍ بالعربية",
+          "stage": "correct",
+          "status": "covered"
+        },
+        {
+          "note": "قاموس فصحى كامل بيانات يعلنها المالك",
+          "stage": "lexicon",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 8,
+    "facts": {
+      "changed": 2,
+      "changed_share": 0.5,
+      "lexicon_size": 20,
+      "max_cost_used": 2.0,
+      "min_margin": 0.1,
+      "protected_kept": 0,
+      "uncertain": 0,
+      "words": 4
+    },
+    "findings": [
+      {
+        "code": "arabic-spell-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-source-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.text and source.lexicon_size",
+        "message": "source text/lexicon size not declared",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-cost-over-budget",
+        "guarantee": "margin",
+        "hint": "only swap inside the cost budget",
+        "message": "كده -> هكذا costs 2.00 (max 1.20)",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-margin-too-thin",
+        "guarantee": "margin",
+        "hint": "uncertain words stay verbatim",
+        "message": "كده -> هكذا margin 0.10 < 0.25",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-protected-changed",
+        "guarantee": "protected",
+        "hint": "dialect/name words are never touched",
+        "message": "protected word 'كده' was changed",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-budget-blown",
+        "guarantee": "budget",
+        "hint": "a rewrite is not a spelling fix",
+        "message": "50% of words changed (max 25%)",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-unlisted-change",
+        "guarantee": "faithful",
+        "hint": "every change must be listed",
+        "message": "corrected text differs beyond listed swaps",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-spell-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the spelling fix job failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "arabic_spell: 8 error(s), 0 warning(s), arabic_spell_ready=False — BLOCKED\n[arabic-spell-film-undeclared] film name not declared\n[arabic-spell-source-undeclared] source text/lexicon size not declared\n[arabic-spell-cost-over-budget] كده -> هكذا costs 2.00 (max 1.20)\n[arabic-spell-margin-too-thin] كده -> هكذا margin 0.10 < 0.25\n[arabic-spell-protected-changed] protected word 'كده' was changed\n[arabic-spell-budget-blown] 50% of words changed (max 25%)\n[arabic-spell-unlisted-change] corrected text differs beyond listed swaps\n[arabic-spell-output-failed] the spelling fix job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "arabic_spell_success": {
+    "arabic_spell_ready": true,
+    "arabic_spell_verified": true,
+    "by_code": {},
+    "capability": "film.arabic_spell",
+    "changes": [
+      {
+        "candidates": [
+          {
+            "cost": 0.3,
+            "score": 0.7692,
+            "word": "صدري"
+          }
+        ],
+        "cost": 0.3,
+        "from": "صدرى",
+        "index": 9,
+        "margin": null,
+        "to": "صدري"
+      },
+      {
+        "candidates": [
+          {
+            "cost": 0.6,
+            "score": 0.625,
+            "word": "أمري"
+          },
+          {
+            "cost": 2.0,
+            "score": 0.3333,
+            "word": "اشرح"
+          }
+        ],
+        "cost": 0.6,
+        "from": "امرى",
+        "index": 11,
+        "margin": 1.4,
+        "to": "أمري"
+      }
+    ],
+    "complete": true,
+    "corrected": "اللهم ارزقنا نورا في القلوب يا رب اشرح لي صدري ويسر أمري واجعل يومنا نورا وبركة ورحمة وسلاما على أهلنا جميعا كده",
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والقاموس مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "لا تبديل إلا بعد هامش معاير",
+          "stage": "margin",
+          "status": "covered"
+        },
+        {
+          "note": "العامية/الأسماء لا تُمس",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة التغيير محدودة",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "لا تغيير غير مدرج في المخرجات",
+          "stage": "faithful",
+          "status": "covered"
+        },
+        {
+          "note": "المشكوك فيه يُبلَّغ حرفيًا",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "arabic_spell_fix بتحرير موزون واعٍ بالعربية",
+          "stage": "correct",
+          "status": "covered"
+        },
+        {
+          "note": "قاموس فصحى كامل بيانات يعلنها المالك",
+          "stage": "lexicon",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "changed": 2,
+      "changed_share": 0.0909,
+      "lexicon_size": 20,
+      "max_cost_used": 0.6,
+      "min_margin": 1.4,
+      "protected_kept": 1,
+      "uncertain": 0,
+      "words": 22
+    },
+    "findings": [],
+    "mode": "fix",
+    "ok": true,
+    "text": "arabic_spell: 0 error(s), 0 warning(s), arabic_spell_ready=True — SHIPS",
+    "uncertain": [],
+    "waived": [],
+    "warnings": 0
+  },
+  "arabic_spell_warnings": {
+    "arabic_spell_ready": false,
+    "arabic_spell_verified": false,
+    "by_code": {
+      "arabic-spell-uncertain-words": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والقاموس مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "لا تبديل إلا بعد هامش معاير",
+          "stage": "margin",
+          "status": "covered"
+        },
+        {
+          "note": "العامية/الأسماء لا تُمس",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة التغيير محدودة",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "لا تغيير غير مدرج في المخرجات",
+          "stage": "faithful",
+          "status": "covered"
+        },
+        {
+          "note": "المشكوك فيه يُبلَّغ حرفيًا",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "arabic_spell_fix بتحرير موزون واعٍ بالعربية",
+          "stage": "correct",
+          "status": "covered"
+        },
+        {
+          "note": "قاموس فصحى كامل بيانات يعلنها المالك",
+          "stage": "lexicon",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "changed": 2,
+      "changed_share": 0.087,
+      "lexicon_size": 20,
+      "max_cost_used": 0.6,
+      "min_margin": 1.4,
+      "protected_kept": 1,
+      "uncertain": 1,
+      "words": 23
+    },
+    "findings": [
+      {
+        "code": "arabic-spell-uncertain-words",
+        "guarantee": "output",
+        "hint": "owner decides uncertain words",
+        "message": "1 uncertain word(s) kept verbatim: زقزقة",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "arabic_spell: 0 error(s), 1 warning(s), arabic_spell_ready=False — SHIPS\n[arabic-spell-uncertain-words] 1 uncertain word(s) kept verbatim: زقزقة",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": [
+    "film.arabic_spell"
+  ]
+}
