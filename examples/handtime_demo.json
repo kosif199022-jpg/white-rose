@@ -1,0 +1,504 @@
+{
+ "capabilities": 163,
+ "handtime_failure": {
+  "by_code": {
+   "handtime-conflicts": 1,
+   "handtime-film-undeclared": 1,
+   "handtime-hand-changed": 1,
+   "handtime-measured-mismatch": 1,
+   "handtime-output-failed": 1,
+   "handtime-overlap": 1,
+   "handtime-sha-mismatch": 1,
+   "handtime-source-undeclared": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "hand_kept",
+    "retimed",
+    "edges",
+    "conflicts",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر الآلي واليدوي معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "نص اليدوي وبدايته ونهايته حرفية",
+     "stage": "hand_kept",
+     "status": "covered"
+    },
+    {
+     "note": "الآلي لغير اليدوي فقط",
+     "stage": "retimed",
+     "status": "covered"
+    },
+    {
+     "note": "قصّ حواف آلية وترتيب نظيف",
+     "stage": "edges",
+     "status": "covered"
+    },
+    {
+     "note": "المعصور مُبلَّغ لا مشوَّه",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "الدمج معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "حلّ التعارض يبقى إنسانيًا",
+     "stage": "resolve",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 8,
+  "facts": {
+   "conflict_count": 1,
+   "hand_count": 2,
+   "hand_ids": [
+    "w0004",
+    "w0007"
+   ],
+   "hand_share": 0.285714,
+   "retimed_count": 2,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "trimmed_count": 2,
+   "word_count": 7
+  },
+  "findings": [
+   {
+    "code": "handtime-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source.timings",
+    "message": "auto timing source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-hand-changed",
+    "guarantee": "hand_kept",
+    "hint": "hand timing is never overwritten",
+    "message": "hand word(s) w0004 changed text/start/end",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-overlap",
+    "guarantee": "edges",
+    "hint": "trim auto edges, never hand blocks",
+    "message": "1 shipped word(s) overlap or run zero-length",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-conflicts",
+    "guarantee": "conflicts",
+    "hint": "resolve by hand, then retime again",
+    "message": "1 auto word(s) squeezed/swallowed by hand blocks: w0006",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship caption_doc_retime(...) verbatim",
+    "message": "shipped merged document is not the re-derived merge",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin doc+audit+conflicts",
+    "severity": "error"
+   },
+   {
+    "code": "handtime-output-failed",
+    "guarantee": "output",
+    "hint": "fix the merge before shipping",
+    "message": "the retime merge failed",
+    "severity": "error"
+   }
+  ],
+  "handtime_ready": false,
+  "handtime_verified": false,
+  "ok": false,
+  "text": "handtime: 8 error(s), 0 warning(s), handtime_ready=False — BLOCKED\n[handtime-film-undeclared] film name not declared\n[handtime-source-undeclared] auto timing source not declared\n[handtime-hand-changed] hand word(s) w0004 changed text/start/end\n[handtime-overlap] 1 shipped word(s) overlap or run zero-length\n[handtime-conflicts] 1 auto word(s) squeezed/swallowed by hand blocks: w0006\n[handtime-measured-mismatch] shipped merged document is not the re-derived merge\n[handtime-sha-mismatch] sha256 does not pin doc+audit+conflicts\n[handtime-output-failed] the retime merge failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "handtime_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "hand_kept",
+    "retimed",
+    "edges",
+    "conflicts",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر الآلي واليدوي معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "نص اليدوي وبدايته ونهايته حرفية",
+     "stage": "hand_kept",
+     "status": "covered"
+    },
+    {
+     "note": "الآلي لغير اليدوي فقط",
+     "stage": "retimed",
+     "status": "covered"
+    },
+    {
+     "note": "قصّ حواف آلية وترتيب نظيف",
+     "stage": "edges",
+     "status": "covered"
+    },
+    {
+     "note": "المعصور مُبلَّغ لا مشوَّه",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "الدمج معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "حلّ التعارض يبقى إنسانيًا",
+     "stage": "resolve",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "conflict_count": 0,
+   "hand_count": 2,
+   "hand_ids": [
+    "w0004",
+    "w0007"
+   ],
+   "hand_share": 0.285714,
+   "retimed_count": 2,
+   "sha256": "f6d6e49e19ed0fcc1a0f65c2462b0717f70aa022dd4a2826dd17eb3efcf216db",
+   "trimmed_count": 3,
+   "word_count": 7
+  },
+  "findings": [],
+  "handtime_ready": true,
+  "handtime_verified": true,
+  "ok": true,
+  "text": "handtime: 0 error(s), 0 warning(s), handtime_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "handtime_warnings": {
+  "by_code": {
+   "handtime-many-hand": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "hand_kept",
+    "retimed",
+    "edges",
+    "conflicts",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر الآلي واليدوي معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "نص اليدوي وبدايته ونهايته حرفية",
+     "stage": "hand_kept",
+     "status": "covered"
+    },
+    {
+     "note": "الآلي لغير اليدوي فقط",
+     "stage": "retimed",
+     "status": "covered"
+    },
+    {
+     "note": "قصّ حواف آلية وترتيب نظيف",
+     "stage": "edges",
+     "status": "covered"
+    },
+    {
+     "note": "المعصور مُبلَّغ لا مشوَّه",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "الدمج معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "حلّ التعارض يبقى إنسانيًا",
+     "stage": "resolve",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "conflict_count": 0,
+   "hand_count": 4,
+   "hand_ids": [
+    "w0001",
+    "w0004",
+    "w0005",
+    "w0007"
+   ],
+   "hand_share": 0.571429,
+   "retimed_count": 1,
+   "sha256": "8202d04b590c9f0797b143aacefda85e03a85ed6d0e246b73d137bc52b48463a",
+   "trimmed_count": 2,
+   "word_count": 7
+  },
+  "findings": [
+   {
+    "code": "handtime-many-hand",
+    "guarantee": "hand_kept",
+    "hint": "mostly hand timing means fix the aligner",
+    "message": "4 of 7 words hand-timed (57%)",
+    "severity": "warning"
+   }
+  ],
+  "handtime_ready": false,
+  "handtime_verified": false,
+  "ok": true,
+  "text": "handtime: 0 error(s), 1 warning(s), handtime_ready=False — SHIPS\n[handtime-many-hand] 4 of 7 words hand-timed (57%)",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_merge": {
+  "audit": [
+   {
+    "action": "retimed",
+    "after": {
+     "end_s": 0.47,
+     "start_s": 0.02
+    },
+    "auto": {
+     "end_s": 0.47,
+     "start_s": 0.02
+    },
+    "before": {
+     "end_s": 0.45,
+     "start_s": 0.0
+    },
+    "hand": false,
+    "id": "w0001",
+    "trimmed_s": 0.0
+   },
+   {
+    "action": "retimed",
+    "after": {
+     "end_s": 0.97,
+     "start_s": 0.52
+    },
+    "auto": {
+     "end_s": 0.97,
+     "start_s": 0.52
+    },
+    "before": {
+     "end_s": 0.95,
+     "start_s": 0.5
+    },
+    "hand": false,
+    "id": "w0002",
+    "trimmed_s": 0.0
+   },
+   {
+    "action": "trimmed-edge",
+    "after": {
+     "end_s": 1.5,
+     "start_s": 0.97
+    },
+    "auto": {
+     "end_s": 1.62,
+     "start_s": 0.95
+    },
+    "before": {
+     "end_s": 1.45,
+     "start_s": 1.0
+    },
+    "hand": false,
+    "id": "w0003",
+    "trimmed_s": 0.14
+   },
+   {
+    "action": "kept-hand",
+    "after": {
+     "end_s": 1.95,
+     "start_s": 1.5
+    },
+    "auto": {
+     "end_s": 2.1,
+     "start_s": 1.35
+    },
+    "auto_ignored": true,
+    "before": {
+     "end_s": 1.95,
+     "start_s": 1.5
+    },
+    "hand": true,
+    "id": "w0004",
+    "trimmed_s": 0.0
+   },
+   {
+    "action": "trimmed-edge",
+    "after": {
+     "end_s": 2.42,
+     "start_s": 1.95
+    },
+    "auto": {
+     "end_s": 2.42,
+     "start_s": 1.85
+    },
+    "before": {
+     "end_s": 2.45,
+     "start_s": 2.0
+    },
+    "hand": false,
+    "id": "w0005",
+    "trimmed_s": 0.1
+   },
+   {
+    "action": "trimmed-edge",
+    "after": {
+     "end_s": 3.0,
+     "start_s": 2.45
+    },
+    "auto": {
+     "end_s": 3.12,
+     "start_s": 2.45
+    },
+    "before": {
+     "end_s": 2.95,
+     "start_s": 2.5
+    },
+    "hand": false,
+    "id": "w0006",
+    "trimmed_s": 0.12
+   },
+   {
+    "action": "kept-hand",
+    "after": {
+     "end_s": 3.45,
+     "start_s": 3.0
+    },
+    "auto": {
+     "end_s": 3.6,
+     "start_s": 2.85
+    },
+    "auto_ignored": true,
+    "before": {
+     "end_s": 3.45,
+     "start_s": 3.0
+    },
+    "hand": true,
+    "id": "w0007",
+    "trimmed_s": 0.0
+   }
+  ],
+  "conflict_count": 0,
+  "conflicts": [],
+  "doc": {
+   "kind": "caption_doc",
+   "speech_segments": [],
+   "version": 1,
+   "words": [
+    {
+     "end_s": 0.47,
+     "id": "w0001",
+     "start_s": 0.02,
+     "word": "اللهم"
+    },
+    {
+     "end_s": 0.97,
+     "id": "w0002",
+     "start_s": 0.52,
+     "word": "اشرح"
+    },
+    {
+     "end_s": 1.5,
+     "id": "w0003",
+     "start_s": 0.97,
+     "word": "لي"
+    },
+    {
+     "end_s": 1.95,
+     "hand": true,
+     "id": "w0004",
+     "start_s": 1.5,
+     "word": "صدري"
+    },
+    {
+     "end_s": 2.42,
+     "id": "w0005",
+     "start_s": 1.95,
+     "word": "ويسر"
+    },
+    {
+     "end_s": 3.0,
+     "id": "w0006",
+     "start_s": 2.45,
+     "word": "لي"
+    },
+    {
+     "end_s": 3.45,
+     "hand": true,
+     "id": "w0007",
+     "start_s": 3.0,
+     "word": "أمري"
+    }
+   ]
+  },
+  "hand_count": 2,
+  "hand_ids": [
+   "w0004",
+   "w0007"
+  ],
+  "hand_sha256": "f4e1c107fa9b05abddc86d0420a757aec68b9778ac6fcf8be3c5a183faf8336d",
+  "hand_share": 0.285714,
+  "kept_hand_count": 2,
+  "min_duration_s": 0.1,
+  "retimed_count": 2,
+  "sha256": "f6d6e49e19ed0fcc1a0f65c2462b0717f70aa022dd4a2826dd17eb3efcf216db",
+  "status": "completed",
+  "trimmed_count": 3,
+  "unchanged_count": 0,
+  "word_count": 7
+ },
+ "sha256": "ce1cdc6991e9d9d4e5efca77728c05c07abf5c3e3a77d0f63aa1528476d0fe10"
+}
