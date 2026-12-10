@@ -1041,5 +1041,12 @@
     "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "film.grade_lut",
+    "purpose": "بوابة تحويل التدرج اللوني إلى LUT: اخبز وصفة تعريض/توازن أبيض/تباين/تشبع/CDL في .cube حتمي 33³، وأعد قراءته وابرِهنه على بكسلات لقطة حقيقية، واحكم على الإعلان والوصفة والشبكة والوفاء والأمان والهاش",
+    "inputs": "film{name}, source{look,still}, measured? | recipe{} + pixels[] + size?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
