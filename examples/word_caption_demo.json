@@ -1,0 +1,313 @@
+{
+  "capabilities": 152,
+  "word_caption_compiled": {
+    "cue_count": 2,
+    "max_cps": 16.129032,
+    "max_drift_s": 0.0,
+    "sha256": "1b86abadcf12747318db65df963adb8a148fb6eb974f302ea4de42754be27f75",
+    "srt": "1\n00:00:00,000 --> 00:00:02,350\nاللهم ارحمنا برحمتك الواسعة يا أرحم\n\n2\n00:00:02,950 --> 00:00:04,500\nالراحمين واغفر لنا ذنوبنا\n",
+    "srt_sha256": "4569a0e6b53efddb3fbf3679fa6171e5f938f1dcabfa46d45b4d215f41cf0377",
+    "status": "completed",
+    "verbatim": true,
+    "vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.350\nاللهم <00:00:00.400> ارحمنا <00:00:00.800> برحمتك <00:00:01.200> الواسعة <00:00:01.600> يا <00:00:02.000> أرحم\n\n00:00:02.950 --> 00:00:04.500\nالراحمين <00:00:03.350> واغفر <00:00:03.750> لنا <00:00:04.150> ذنوبنا\n",
+    "word_count": 10
+  },
+  "word_caption_failure": {
+    "by_code": {
+      "word-caption-drift-high": 1,
+      "word-caption-film-undeclared": 1,
+      "word-caption-no-cues": 1,
+      "word-caption-not-verbatim": 1,
+      "word-caption-output-failed": 1,
+      "word-caption-reading-too-fast": 1,
+      "word-caption-source-undeclared": 1,
+      "word-caption-too-few-words": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر التوقيتات مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تجميع توقيتات كلمات حقيقية",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "حجم الإشارة ومدتها وسرعة قراءتها",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "حدود مدد الكلمات",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "إعادة تحليل VTT: انحراف وحرفية",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "هاش VTT مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "تمييز الكلمة النشطة في المشغّل لاحقًا",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 8,
+    "facts": {
+      "cue_count": 0,
+      "max_cps": 40.0,
+      "max_cue_s": 1.0,
+      "max_drift_s": 0.2,
+      "max_word_s": 0.4,
+      "max_words_per_cue": 2,
+      "min_word_s": 0.3,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "srt_sha256": null,
+      "verbatim": false,
+      "word_count": 2
+    },
+    "findings": [
+      {
+        "code": "word-caption-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-source-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.timings",
+        "message": "word-timing source not declared",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-too-few-words",
+        "guarantee": "words",
+        "hint": "compile real word timings",
+        "message": "only 2 words compiled (min 3)",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-no-cues",
+        "guarantee": "cues",
+        "hint": "group words into cues",
+        "message": "no caption cues compiled",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-reading-too-fast",
+        "guarantee": "cues",
+        "hint": "slow the cue or shorten the line",
+        "message": "40.0 chars/s (max 25)",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-drift-high",
+        "guarantee": "roundtrip",
+        "hint": "export must not move word times",
+        "message": "round-trip drift 0.2 s (max 0.005)",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-not-verbatim",
+        "guarantee": "roundtrip",
+        "hint": "captions must carry the exact words",
+        "message": "re-parsed text differs from the source words",
+        "severity": "error"
+      },
+      {
+        "code": "word-caption-output-failed",
+        "guarantee": "output",
+        "hint": "fix the compile before shipping",
+        "message": "the word-caption compile failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "word_caption: 8 error(s), 0 warning(s), word_caption_ready=False — BLOCKED\n[word-caption-film-undeclared] film name not declared\n[word-caption-source-undeclared] word-timing source not declared\n[word-caption-too-few-words] only 2 words compiled (min 3)\n[word-caption-no-cues] no caption cues compiled\n[word-caption-reading-too-fast] 40.0 chars/s (max 25)\n[word-caption-drift-high] round-trip drift 0.2 s (max 0.005)\n[word-caption-not-verbatim] re-parsed text differs from the source words\n[word-caption-output-failed] the word-caption compile failed",
+    "waived": [],
+    "warnings": 0,
+    "word_caption_ready": false,
+    "word_caption_verified": false
+  },
+  "word_caption_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر التوقيتات مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تجميع توقيتات كلمات حقيقية",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "حجم الإشارة ومدتها وسرعة قراءتها",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "حدود مدد الكلمات",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "إعادة تحليل VTT: انحراف وحرفية",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "هاش VTT مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "تمييز الكلمة النشطة في المشغّل لاحقًا",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "max_cps": 16.129032,
+      "max_cue_s": 2.35,
+      "max_drift_s": 0.0,
+      "max_word_s": 0.35,
+      "max_words_per_cue": 6,
+      "min_word_s": 0.35,
+      "sha256": "1b86abadcf12747318db65df963adb8a148fb6eb974f302ea4de42754be27f75",
+      "srt_sha256": "4569a0e6b53efddb3fbf3679fa6171e5f938f1dcabfa46d45b4d215f41cf0377",
+      "verbatim": true,
+      "word_count": 10
+    },
+    "findings": [],
+    "ok": true,
+    "text": "word_caption: 0 error(s), 0 warning(s), word_caption_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0,
+    "word_caption_ready": true,
+    "word_caption_verified": true
+  },
+  "word_caption_warnings": {
+    "by_code": {
+      "word-caption-reading-fast": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر التوقيتات مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تجميع توقيتات كلمات حقيقية",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "حجم الإشارة ومدتها وسرعة قراءتها",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "حدود مدد الكلمات",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "إعادة تحليل VTT: انحراف وحرفية",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "هاش VTT مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "تمييز الكلمة النشطة في المشغّل لاحقًا",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "max_cps": 23.584906,
+      "max_cue_s": 1.6,
+      "max_drift_s": 0.0,
+      "max_word_s": 0.25,
+      "max_words_per_cue": 6,
+      "min_word_s": 0.25,
+      "sha256": "318ac6d4d19c84c5e1802a7b277a3cb0829e4892e6657f6f3c9e25e8c1c5dc43",
+      "srt_sha256": "296d9b8527b9cf4897db4e3e5a8c2ccbdd72b594cd68ca9d07565567b6720fbe",
+      "verbatim": true,
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "word-caption-reading-fast",
+        "guarantee": "cues",
+        "hint": "check the line on a phone",
+        "message": "23.6 chars/s is fast to read",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "word_caption: 0 error(s), 1 warning(s), word_caption_ready=False — SHIPS\n[word-caption-reading-fast] 23.6 chars/s is fast to read",
+    "waived": [],
+    "warnings": 1,
+    "word_caption_ready": false,
+    "word_caption_verified": false
+  }
+}
