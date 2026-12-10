@@ -1419,5 +1419,19 @@
   "inputs": "film, licence, source{link_mode}, spec{gravity,steps,dt,bodies[],joints[]} or rendered, status, accepted[]",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.particles",
+  "purpose": "بوابة محاكاة الجسيمات الحتمية: باعث ببذرة splitmix64 داخل الكود (معدل/دفعة/سرعة/زاوية/انتشار/عمر/حجم/منحدرا لون وعتامة) يُحاكى بخطوة ثابتة تحت جاذبية وريح ومقاومة وحدود kill/bounce/wrap/none تُعدّ، وذروة الأحياء مقابل ميزانية والإطارات الفارغة والمتميزة تُقاس، ورسم PNG وSVG لآخر إطار — تحكم على المؤثر قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, emitter?, duration?, fps?, seed?, max_alive?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.snaplook",
+  "purpose": "بوابة النظرة الملتقطة: كل نظرة قصّ فعلي من الصورة بعد خطوة مسمّاة يُهشَّم من بكسلات حقيقية، وتُقاس تغطيته لصندوق تغيير خطوته وتكبيره وحبره ولونه المهيمن وكثافة حوافه، والنظرات الفارغة والتغييرات غير المنظورة تُعدّ، ورسم PNG وSVG بإطارات القصّ — تحكم على أن الوكيل رأى ما يشحنه قبل الشحن",
+  "inputs": "film{name}, licence, canvas, steps, looks, min_zoom?, rendered? | canvas+steps+looks, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
