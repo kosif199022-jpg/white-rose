@@ -29,7 +29,7 @@
           "status": "covered"
         },
         {
-          "note": "مضلع بسيط بمساحة حقيقية",
+          "note": "مضلع بسيط وثقوب داخلية بلا تداخل",
           "stage": "geometry",
           "status": "covered"
         },
@@ -44,7 +44,7 @@
           "status": "covered"
         },
         {
-          "note": "الأطراف والمنتصفات داخل الشكل",
+          "note": "الأطراف والمنتصفات داخل الشكل وخارج الثقوب",
           "stage": "containment",
           "status": "covered"
         },
@@ -54,9 +54,9 @@
           "status": "covered"
         },
         {
-          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "note": "ثقوب مستبعدة وتمريرة تقاطع عند +90°",
           "stage": "crosshatch",
-          "status": "new"
+          "status": "covered"
         }
       ],
       "total": 6
@@ -89,8 +89,8 @@
       {
         "code": "penfill-params-bad",
         "guarantee": "params",
-        "hint": "spacing 2..200, stroke 0.5..50",
-        "message": "spacing/angle/stroke out of range",
+        "hint": "spacing 2..200, stroke 0.5..50, passes 1 or 2",
+        "message": "spacing/angle/stroke/passes out of range",
         "severity": "error"
       },
       {
@@ -103,8 +103,8 @@
       {
         "code": "penfill-containment-bad",
         "guarantee": "containment",
-        "hint": "clip every stroke to the outline",
-        "message": "a stroke endpoint/midpoint lies outside the polygon",
+        "hint": "clip every stroke to the outline and holes",
+        "message": "a stroke endpoint/midpoint lies outside the polygon or inside a hole",
         "severity": "error"
       },
       {
@@ -132,9 +132,635 @@
     "ok": false,
     "penfill_ready": false,
     "penfill_verified": false,
-    "text": "penfill: 8 error(s), 0 warning(s), penfill_ready=False — BLOCKED\n[penfill-film-undeclared] film name not declared\n[penfill-geometry-bad] polygon has <3 points, area <100, or self-intersecting outline\n[penfill-params-bad] spacing/angle/stroke out of range\n[penfill-segments-bad] segments empty or not the clipped hatch of the declared polygon/params\n[penfill-containment-bad] a stroke endpoint/midpoint lies outside the polygon\n[penfill-ink-bad] ink coverage 1.000 is not a hatch (0.01..0.90)\n[penfill-sha-mismatch] sha256 does not pin the hatch\n[penfill-output-failed] the hatch job failed",
+    "text": "penfill: 8 error(s), 0 warning(s), penfill_ready=False — BLOCKED\n[penfill-film-undeclared] film name not declared\n[penfill-geometry-bad] polygon has <3 points, area <100, or self-intersecting outline\n[penfill-params-bad] spacing/angle/stroke/passes out of range\n[penfill-segments-bad] segments empty or not the clipped hatch of the declared polygon/params\n[penfill-containment-bad] a stroke endpoint/midpoint lies outside the polygon or inside a hole\n[penfill-ink-bad] ink coverage 1.000 is not a hatch (0.01..0.90)\n[penfill-sha-mismatch] sha256 does not pin the hatch\n[penfill-output-failed] the hatch job failed",
     "waived": [],
     "warnings": 0
+  },
+  "penfill_holes_crosshatch": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والمضلع مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مضلع بسيط وثقوب داخلية بلا تداخل",
+          "stage": "geometry",
+          "status": "covered"
+        },
+        {
+          "note": "المسافة والزاوية والسمك في المدى",
+          "stage": "params",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ زوجي-فردي وذهاب وإياب",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "الأطراف والمنتصفات داخل الشكل وخارج الثقوب",
+          "stage": "containment",
+          "status": "covered"
+        },
+        {
+          "note": "حبر معقول وهاش التظليل مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "ثقوب مستبعدة وتمريرة تقاطع عند +90°",
+          "stage": "crosshatch",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "area": 31350.0,
+      "hole_count": 1,
+      "ink_coverage": 0.429,
+      "line_count": 34,
+      "pass_segment_counts": [
+        24,
+        24
+      ],
+      "passes": 2,
+      "pen_up_travel": 1525.9511,
+      "segment_count": 48,
+      "sha256": "efddb92d81e4c4af1e0146abedc45dd8ffe1f0a5ad88321ae26b13447840a458",
+      "total_length": 4482.8625
+    },
+    "findings": [],
+    "ok": true,
+    "penfill_ready": true,
+    "penfill_verified": true,
+    "text": "penfill: 0 error(s), 0 warning(s), penfill_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "penfill_holes_crosshatch_sample": {
+    "angle_deg": 35.0,
+    "area": 31350.0,
+    "holes": [
+      [
+        [
+          140.0,
+          100.0
+        ],
+        [
+          200.0,
+          100.0
+        ],
+        [
+          200.0,
+          170.0
+        ],
+        [
+          140.0,
+          170.0
+        ]
+      ]
+    ],
+    "ink_coverage": 0.429,
+    "line_count": 34,
+    "pass_segment_counts": [
+      24,
+      24
+    ],
+    "passes": 2,
+    "pen_up_travel": 1525.9511,
+    "polygon": [
+      [
+        60.0,
+        40.0
+      ],
+      [
+        180.0,
+        20.0
+      ],
+      [
+        260.0,
+        90.0
+      ],
+      [
+        230.0,
+        220.0
+      ],
+      [
+        120.0,
+        260.0
+      ],
+      [
+        40.0,
+        180.0
+      ],
+      [
+        90.0,
+        120.0
+      ]
+    ],
+    "segment_count": 48,
+    "segments": [
+      [
+        [
+          175.9714,
+          20.6714
+        ],
+        [
+          199.9796,
+          37.4822
+        ]
+      ],
+      [
+        [
+          258.6888,
+          95.6817
+        ],
+        [
+          156.2559,
+          23.9573
+        ]
+      ],
+      [
+        [
+          136.5404,
+          27.2433
+        ],
+        [
+          255.2935,
+          110.395
+        ]
+      ],
+      [
+        [
+          251.8981,
+          125.1084
+        ],
+        [
+          116.8249,
+          30.5292
+        ]
+      ],
+      [
+        [
+          97.1095,
+          33.8151
+        ],
+        [
+          191.6313,
+          100.0
+        ]
+      ],
+      [
+        [
+          200.0,
+          105.8598
+        ],
+        [
+          248.5027,
+          139.8218
+        ]
+      ],
+      [
+        [
+          245.1073,
+          154.5351
+        ],
+        [
+          200.0,
+          122.9507
+        ]
+      ],
+      [
+        [
+          167.2231,
+          100.0
+        ],
+        [
+          77.394,
+          37.101
+        ]
+      ],
+      [
+        [
+          61.0234,
+          42.729
+        ],
+        [
+          142.8148,
+          100.0
+        ]
+      ],
+      [
+        [
+          200.0,
+          140.0415
+        ],
+        [
+          241.7119,
+          169.2485
+        ]
+      ],
+      [
+        [
+          238.3165,
+          183.9619
+        ],
+        [
+          200.0,
+          157.1324
+        ]
+      ],
+      [
+        [
+          140.0,
+          115.1199
+        ],
+        [
+          69.7146,
+          65.9055
+        ]
+      ],
+      [
+        [
+          78.4057,
+          89.082
+        ],
+        [
+          140.0,
+          132.2107
+        ]
+      ],
+      [
+        [
+          193.9687,
+          170.0
+        ],
+        [
+          234.9211,
+          198.6752
+        ]
+      ],
+      [
+        [
+          231.5257,
+          213.3886
+        ],
+        [
+          169.5604,
+          170.0
+        ]
+      ],
+      [
+        [
+          140.0,
+          149.3016
+        ],
+        [
+          87.0969,
+          112.2585
+        ]
+      ],
+      [
+        [
+          84.0101,
+          127.1879
+        ],
+        [
+          140.0,
+          166.3924
+        ]
+      ],
+      [
+        [
+          145.1521,
+          170.0
+        ],
+        [
+          221.1537,
+          223.2168
+        ]
+      ],
+      [
+        [
+          205.0885,
+          229.0587
+        ],
+        [
+          75.0159,
+          137.9809
+        ]
+      ],
+      [
+        [
+          66.0217,
+          148.774
+        ],
+        [
+          189.0233,
+          234.9006
+        ]
+      ],
+      [
+        [
+          172.9581,
+          240.7425
+        ],
+        [
+          57.0275,
+          159.567
+        ]
+      ],
+      [
+        [
+          48.0333,
+          170.36
+        ],
+        [
+          156.893,
+          246.5844
+        ]
+      ],
+      [
+        [
+          140.8278,
+          252.4263
+        ],
+        [
+          46.0905,
+          186.0905
+        ]
+      ],
+      [
+        [
+          103.0995,
+          243.0995
+        ],
+        [
+          124.7626,
+          258.2681
+        ]
+      ],
+      [
+        [
+          233.9558,
+          202.8581
+        ],
+        [
+          219.204,
+          223.9258
+        ]
+      ],
+      [
+        [
+          196.275,
+          232.2636
+        ],
+        [
+          242.3575,
+          166.451
+        ]
+      ],
+      [
+        [
+          250.7591,
+          130.044
+        ],
+        [
+          173.3459,
+          240.6015
+        ]
+      ],
+      [
+        [
+          150.4168,
+          248.9393
+        ],
+        [
+          259.1607,
+          93.637
+        ]
+      ],
+      [
+        [
+          250.4609,
+          81.6533
+        ],
+        [
+          200.0,
+          153.719
+        ]
+      ],
+      [
+        [
+          188.5999,
+          170.0
+        ],
+        [
+          127.4878,
+          257.2772
+        ]
+      ],
+      [
+        [
+          113.2305,
+          253.2305
+        ],
+        [
+          171.5091,
+          170.0
+        ]
+      ],
+      [
+        [
+          200.0,
+          129.3107
+        ],
+        [
+          239.8632,
+          72.3803
+        ]
+      ],
+      [
+        [
+          229.2654,
+          63.1072
+        ],
+        [
+          200.0,
+          104.9025
+        ]
+      ],
+      [
+        [
+          154.4182,
+          170.0
+        ],
+        [
+          103.1783,
+          243.1783
+        ]
+      ],
+      [
+        [
+          93.126,
+          233.126
+        ],
+        [
+          140.0,
+          166.1831
+        ]
+      ],
+      [
+        [
+          186.3419,
+          100.0
+        ],
+        [
+          218.6676,
+          53.8341
+        ]
+      ],
+      [
+        [
+          208.0698,
+          44.5611
+        ],
+        [
+          169.2511,
+          100.0
+        ]
+      ],
+      [
+        [
+          140.0,
+          141.7749
+        ],
+        [
+          83.0738,
+          223.0738
+        ]
+      ],
+      [
+        [
+          73.0216,
+          213.0216
+        ],
+        [
+          140.0,
+          117.3666
+        ]
+      ],
+      [
+        [
+          152.1602,
+          100.0
+        ],
+        [
+          197.472,
+          35.288
+        ]
+      ],
+      [
+        [
+          186.8743,
+          26.015
+        ],
+        [
+          62.9694,
+          202.9694
+        ]
+      ],
+      [
+        [
+          52.9172,
+          192.9172
+        ],
+        [
+          173.2018,
+          21.133
+        ]
+      ],
+      [
+        [
+          153.8529,
+          24.3579
+        ],
+        [
+          88.9131,
+          117.1015
+        ]
+      ],
+      [
+        [
+          70.4917,
+          143.4099
+        ],
+        [
+          42.865,
+          182.865
+        ]
+      ],
+      [
+        [
+          82.9523,
+          101.2061
+        ],
+        [
+          134.504,
+          27.5827
+        ]
+      ],
+      [
+        [
+          115.1551,
+          30.8075
+        ],
+        [
+          76.9915,
+          85.3107
+        ]
+      ],
+      [
+        [
+          71.0308,
+          69.4154
+        ],
+        [
+          95.8062,
+          34.0323
+        ]
+      ],
+      [
+        [
+          76.4574,
+          37.2571
+        ],
+        [
+          65.07,
+          53.52
+        ]
+      ]
+    ],
+    "sha256": "efddb92d81e4c4af1e0146abedc45dd8ffe1f0a5ad88321ae26b13447840a458",
+    "spacing": 14.0,
+    "status": "completed",
+    "stroke_width": 3.0,
+    "total_length": 4482.8625
   },
   "penfill_sample": {
     "angle_deg": 35.0,
@@ -371,7 +997,7 @@
           "status": "covered"
         },
         {
-          "note": "مضلع بسيط بمساحة حقيقية",
+          "note": "مضلع بسيط وثقوب داخلية بلا تداخل",
           "stage": "geometry",
           "status": "covered"
         },
@@ -386,7 +1012,7 @@
           "status": "covered"
         },
         {
-          "note": "الأطراف والمنتصفات داخل الشكل",
+          "note": "الأطراف والمنتصفات داخل الشكل وخارج الثقوب",
           "stage": "containment",
           "status": "covered"
         },
@@ -396,9 +1022,9 @@
           "status": "covered"
         },
         {
-          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "note": "ثقوب مستبعدة وتمريرة تقاطع عند +90°",
           "stage": "crosshatch",
-          "status": "new"
+          "status": "covered"
         }
       ],
       "total": 6
@@ -443,7 +1069,7 @@
           "status": "covered"
         },
         {
-          "note": "مضلع بسيط بمساحة حقيقية",
+          "note": "مضلع بسيط وثقوب داخلية بلا تداخل",
           "stage": "geometry",
           "status": "covered"
         },
@@ -458,7 +1084,7 @@
           "status": "covered"
         },
         {
-          "note": "الأطراف والمنتصفات داخل الشكل",
+          "note": "الأطراف والمنتصفات داخل الشكل وخارج الثقوب",
           "stage": "containment",
           "status": "covered"
         },
@@ -468,9 +1094,9 @@
           "status": "covered"
         },
         {
-          "note": "طبقة تظليل ثانية متقاطعة لاحقًا",
+          "note": "ثقوب مستبعدة وتمريرة تقاطع عند +90°",
           "stage": "crosshatch",
-          "status": "new"
+          "status": "covered"
         }
       ],
       "total": 6
@@ -501,5 +1127,5 @@
     "waived": [],
     "warnings": 1
   },
-  "sha256": "57a7ff9f022cf50677fac1f9d655e62ab3c9a7d14f37cc9f7ed5e9fd4c2ab227"
+  "sha256": "ac9d148eb5cc33e321bd71fbafc72dd11e491da9f9c518cdcaa675b7483144b7"
 }
