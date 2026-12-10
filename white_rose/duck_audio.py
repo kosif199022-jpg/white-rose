@@ -1,11 +1,11 @@
-"""Authored narration windows automate gain on a separate PCM music stem."""
+"""Authored or detected narration windows control a separate PCM music stem."""
 from array import array
 import hashlib
 from pathlib import Path
 import sys
 import wave
 
-from . import local_edit
+from . import local_edit, vad_gate
 
 RATE = 48_000
 MAX_SAMPLES = 20 * RATE
@@ -32,10 +32,22 @@ def _header(w):
 
 
 def prepare(spec, root, frames, fps):
-    required={"voice","music","speech_ms"}
-    optional={"attack_ms","release_ms","duck_db","voice_gain","music_gain"}
-    if not isinstance(spec,dict) or not required <= spec.keys() <= required|optional:
-        raise ValueError("sound_mix requires voice, music, speech_ms and only documented mix settings")
+    required={"voice","music"}
+    optional={"attack_ms","release_ms","duck_db","voice_gain","music_gain",
+              "speech_ms","detect_speech"}
+    if (not isinstance(spec,dict) or not required <= spec.keys() <= required|optional
+            or len({"speech_ms","detect_speech"} & spec.keys()) != 1):
+        raise ValueError("sound_mix requires voice, music and exactly one of speech_ms or detect_speech")
+    detection=None
+    if "detect_speech" in spec:
+        options=spec["detect_speech"]
+        if not isinstance(options,dict) or set(options)-{"threshold_dbfs"}:
+            raise ValueError("detect_speech accepts only threshold_dbfs")
+        threshold=options.get("threshold_dbfs")
+        if "threshold_dbfs" in options and (
+                type(threshold) not in (int,float) or not -75 <= threshold <= -10):
+            raise ValueError("detect_speech threshold_dbfs must be in [-75, -10]")
+        detection={"threshold_dbfs":threshold}
     voice=local_edit.input_file(spec["voice"],root,{".wav"})
     music=local_edit.input_file(spec["music"],root,{".wav"})
     if voice == music:
@@ -57,7 +69,14 @@ def prepare(spec, root, frames, fps):
         raise ValueError("invalid PCM WAV for sound_mix") from exc
     if vc != mc or not vn <= count == mn:
         raise ValueError("sound_mix needs matching channels, music length equal to video and voice no longer than video")
-    authored=spec["speech_ms"]
+    authored=spec.get("speech_ms")
+    windows=_windows(authored,vn,attack,release) if detection is None else None
+    return dict(voice=voice,music=music,channels=vc,samples=count,voice_samples=vn,
+                windows=windows,authored=authored,detection=detection,attack=attack,release=release,
+                duck=duck,voice_gain=vg,music_gain=mg)
+
+
+def _windows(authored,vn,attack,release):
     if not isinstance(authored,list) or not 1<=len(authored)<=120:
         raise ValueError("sound_mix needs 1–120 authored speech windows")
     windows=[]
@@ -73,9 +92,29 @@ def prepare(spec, root, frames, fps):
         else:
             windows.append((a,b))
         previous=b
-    return dict(voice=voice,music=music,channels=vc,samples=count,voice_samples=vn,
-                windows=windows,authored=authored,attack=attack,release=release,duck=duck,
-                voice_gain=vg,music_gain=mg)
+    return windows
+
+
+def _detect(voice,ch,vn,options):
+    # VAD only needs energy. Keep the stronger sample of a stereo pair
+    # rather than averaging opposite-phase channels into false silence.
+    if ch == 1:
+        pcm=(s/32768.0 for s in voice)
+    else:
+        pcm=(max(abs(voice[i]),abs(voice[i+1]))/32768.0 for i in range(0,len(voice),2))
+    facts=vad_gate.vad_segment(pcm,sample_rate=RATE,threshold_db=options["threshold_dbfs"])
+    limit=vn//48
+    detected=[]
+    for segment in facts["segments"]:
+        a=round(segment["start_s"]*1000)
+        b=min(limit,round(segment["end_s"]*1000))
+        if a<b:
+            detected.append([a,b])
+    if not detected:
+        raise ValueError("detect_speech found no sustained activity on the narration stem")
+    return detected,{"method":"voice_stem_energy_20ms",
+        "threshold_dbfs":facts["threshold_dbfs"],"noise_floor_dbfs":facts["noise_floor_dbfs"],
+        "speech_ratio":facts["speech_ratio"],"segments_sha256":facts["sha256"]}
 
 
 def _read(path, expected):
@@ -98,7 +137,13 @@ def mix(plan,target):
     voice,vsha=_read(plan["voice"],(ch,vn))
     music,msha=_read(plan["music"],(ch,n))
     windows=plan["windows"]
+    authored=plan["authored"]
+    detection=plan.get("detection")
+    evidence=None
     attack,release=plan["attack"],plan["release"]
+    if detection is not None:
+        authored,evidence=_detect(voice,ch,vn,detection)
+        windows=_windows(authored,vn,attack,release)
     depth=1-10**(plan["duck"]/20)
     vg,mg=plan["voice_gain"],plan["music_gain"]
     idx=0
@@ -123,7 +168,8 @@ def mix(plan,target):
         w.setparams((ch,2,RATE,0,"NONE","not compressed"))
         w.writeframes(raw)
     return {"type":"voice_over_music_duck","sample_rate":RATE,"sample_count":n,"channels":ch,
-            "speech_windows_ms":plan["authored"],
+            "speech_windows_ms":authored,
+            **({"speech_detection":evidence} if evidence else {}),
             "merged_duck_sample_ranges":[list(p) for p in windows],
             "attack_ms":attack//48,"release_ms":release//48,"duck_db":plan["duck"],
             "voice_gain":vg,"music_gain":mg,"input_voice_pcm_sha256":vsha,
