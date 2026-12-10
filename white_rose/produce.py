@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage","chapters"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage","chapters","audio_master"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -150,6 +150,9 @@ def produce(project, output):
         approved_lyrics=lyric_review.reference(approved_path,captions)
     burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
     uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
+    master=loudness_master.options(d["audio_master"]) if "audio_master" in d else None
+    if master is not None and (uses_aac or (sound is None and not (spatial or cross_plan or mix_plan))):
+        raise ValueError("audio_master needs WAV, synthetic or mixed sound; preserved AAC is not changed")
     source_types = {"clip": {".mp4", ".mov", ".m4v"}, "reveal": {".png"}, "vector": {".svg"}}
     prepared = [local_edit.input_file(s["source"], project.parent,
                                       source_types.get(s["kind"], {".json"})) for s in shots]
@@ -283,6 +286,7 @@ def produce(project, output):
             raise ValueError("unused drawing_palette swatches: " + ", ".join(unseen))
         edit={"width":width,"height":height,"fps":fps,"clips":clips,"transitions":dips}
         if captions is not None:edit["words"]=captions
+        if master is not None:edit["audio_master"]=master
         if spatial_result:
             audio=spatial_result
             edit["music"]="stage.wav"
