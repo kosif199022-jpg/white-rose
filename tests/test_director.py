@@ -28,8 +28,8 @@ def clean_observations():
 
 
 class RulesCatalogTests(unittest.TestCase):
-    def test_rules_count_102(self):
-        self.assertEqual(len(d.RULES), 102)
+    def test_rules_count_114(self):
+        self.assertEqual(len(d.RULES), 114)
 
     def test_rules_have_title_group_kinds_note(self):
         for rid, rule in d.RULES.items():
@@ -43,7 +43,7 @@ class RulesCatalogTests(unittest.TestCase):
     def test_kind_rules_subset(self):
         figure = d.director_rules("figure")
         self.assertTrue(all("figure" in r["kinds"] for r in figure))
-        self.assertLess(len(figure), 102)
+        self.assertLess(len(figure), 114)
         self.assertGreater(len(figure), 50)
 
     def test_bad_kind_rejected(self):
@@ -62,7 +62,7 @@ class DirectTests(unittest.TestCase):
         self.assertIn("no on-screen text", prompt)
         self.assertIn("9:16", prompt)
         self.assertEqual(direction["kind"], "figure")
-        self.assertEqual(direction["rules_total"], 102)
+        self.assertEqual(direction["rules_total"], 114)
         self.assertTrue(direction["rules_applied"])
 
     def test_prompt_has_anatomy_slots(self):
@@ -180,7 +180,7 @@ class ReportHandlerTests(unittest.TestCase):
             "observations": clean_observations()})
         self.assertEqual(result["capability"], "direct.director_rules")
         self.assertEqual(result["verdict"], "pass")
-        self.assertEqual(result["rules_total"], 102)
+        self.assertEqual(result["rules_total"], 114)
 
     def test_handler_needs_brief(self):
         with self.assertRaises(ValueError):
