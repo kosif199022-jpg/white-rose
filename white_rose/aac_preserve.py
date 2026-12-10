@@ -21,7 +21,7 @@ def _packet_values(doc):
         raise ValueError("AAC packet proof unavailable")
     return [(x["data_hash"],x.get("pts_time"),x.get("duration_time")) for x in rows]
 
-def copy_into(video, audio, out):
+def copy_into(video, audio, out, *, assembly=False):
     ff,fp=shutil.which("ffmpeg"),shutil.which("ffprobe")
     if not ff or not fp:raise ValueError("FFmpeg and ffprobe required")
     video,audio=[Path(x).resolve(strict=True) for x in (video,audio)]
@@ -36,7 +36,8 @@ def copy_into(video, audio, out):
     if len(ats)!=1 or ats[0].get("codec_type")!="audio" or ats[0].get("codec_name")!="aac":
         raise ValueError("expected one AAC audio stream only")
     a,v=[float(s.get("duration",0)) for s in (ats[0],vs[0])]
-    if not 0<a<=22 or not 0<v<=22 or abs(a-v)>.055:
+    max_duration=82 if assembly else 22
+    if not 0<a<=max_duration or not 0<v<=max_duration or abs(a-v)>.055:
         raise ValueError("source audio must match the video duration within 55 ms; will not trim it")
     before=_packet_values(_probe(fp,audio,packets=True))
     with tempfile.TemporaryDirectory(dir=out.parent,prefix=".white-rose-aac-") as d:
