@@ -1,0 +1,12 @@
+{
+  "capabilities": [
+    {
+      "id": "film.audiofeat",
+      "inputs": "film, licence, source{link_mode}, samples[], sample_rate or rendered, status, accepted[]",
+      "purpose_ar": "بوابة خصائص الصوت: طاقة وعبور صفري ومركز طيفي لكل إطار ومغلّف بدايات وتقدير إيقاع وشبكة ضربات للمونتاج، كلها بمكتبة قياسية من العينات نفسها؛ librosa اختياري خارجي لا يُستورد في النواة"
+    }
+  ],
+  "demo": "examples/audiofeat_demo.json",
+  "demo_sha256": "c43381682f968a1f558b771f391feb79dac0c0fe9a033dd2c30dd2b0542ebf31",
+  "description": "قدرة خارجية جديدة 2026-12-10 من librosa/librosa (192fd4c، ISC): خصائص صوت بمكتبة قياسية RMS/عبور صفري/مركز طيفي/بدايات/سرعة/شبكة ضربات؛ librosa اختياري في venv منفصلة."
+}

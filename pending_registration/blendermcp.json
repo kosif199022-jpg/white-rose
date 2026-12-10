@@ -1,0 +1,12 @@
+{
+  "capabilities": [
+    {
+      "id": "film.blendermcp",
+      "inputs": "film, licence, source{link_mode:optional-external}, config{host,port,tools[],allow_free_code,scene_backup} or rendered, status, accepted[]",
+      "purpose_ar": "بوابة عقد Blender MCP: اتصال محلي فقط بمنفذ معلن وقائمة أدوات مسموحة وخطوات فحص صحة ونسخة احتياطية، مع رفض المضيف البعيد والكود الحر غير المعلن؛ المصدر GPL فلا يُضمَّن أبدًا وBlender غائب يُعلن بصدق"
+    }
+  ],
+  "demo": "examples/blendermcp_demo.json",
+  "demo_sha256": "f9ac3f94a97eeac95e464aa270ce83f588d0745b22d8020bbd48f6419a17aace",
+  "description": "قدرة خارجية جديدة 2026-12-10 من ahujasid/mcp-for-blender (7bb4106، GPL-3.0-or-later DO-NOT-EMBED): عقد اتصال محلي فقط وأدوات مسموحة وفحص صحة؛ Blender غير مثبّت هنا."
+}
