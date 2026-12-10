@@ -126,6 +126,13 @@
   "external_calls": false
  },
  {
+  "id": "film.fontstack",
+  "purpose": "بوابة مكدّس الخطوط البديلة: حلّ مكدّسًا مرتّبًا ضد نصوص الفيلم الدقيقة عنقودًا عنقودًا (الأساس+تشكيله لا ينفصلان أبدًا) واحكم على التوفو وميزات تشكيل كل خط يحمل عربية وحصة البدائل والخطوط الميتة بهاش مثبّت قبل الشحن",
+  "inputs": "film{name}, source{fonts[], texts[]}, measured? | fonts[] + texts[], accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
