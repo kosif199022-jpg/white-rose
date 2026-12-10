@@ -62,3 +62,32 @@ class ExportTest(unittest.TestCase):
                 self.assertGreater(areas[1][1],areas[0][1]+1500)
                 with self.assertRaisesRegex(ValueError,"new MP4"):
                     render(root/"board.png",p,o)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),"FFmpeg required")
+    def test_approved_aac_copies_and_compressed_picture_stays_intact(self):
+        from white_rose.dua_delivery import _frame_proof, _sound
+        from white_rose.screen_camera_export import _pcm_hash
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            board, audio, silent, voiced = [root/x for x in (
+                "board.png","approved.m4a","silent.mp4","voiced.mp4")]
+            Image.new("RGB",(W,H),"#276485").save(board)
+            def tone(d,out):
+                subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",
+                                f"sine=f=731:r=48000:d={d}","-c:a","aac",str(out)],
+                               check=True)
+            tone(2,audio)
+            p=plan("click")
+            render(board,p,silent)
+            proof=render(board,p,voiced,audio=audio)
+            self.assertIs(proof["audio_unchanged"],True)
+            self.assertEqual(_sound(str(audio)),_sound(str(voiced)))
+            self.assertEqual(_pcm_hash(str(audio)),_pcm_hash(str(voiced)))
+            self.assertEqual(_frame_proof(str(silent),detect_black=False),
+                             _frame_proof(str(voiced),detect_black=False))
+            wrong=root/"wrong.m4a"
+            tone(1.95,wrong)
+            rejected=root/"rejected.mp4"
+            with self.assertRaisesRegex(ValueError,"duration"):
+                render(board,p,rejected,audio=wrong)
+            self.assertFalse(rejected.exists())

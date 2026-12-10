@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import hashlib
 import io
 import json
@@ -13,6 +14,8 @@ import subprocess
 import tempfile
 
 from PIL import Image
+
+from .dua_delivery import _input, _sound, _tool
 
 
 def _integer(value, label, low, high):
@@ -60,7 +63,29 @@ def camera_crops(plan):
     return W,H,fps,crops[:frames]
 
 
-def render(still, plan, output):
+def _audio_duration(path):
+    out, _ = _tool("ffprobe", ["-v","error","-protocol_whitelist","file","-f","mov",
+                             "-select_streams","a","-show_entries",
+                             "stream=time_base,start_pts,duration_ts","-of","json",path],
+                   timeout=45)
+    tracks = json.loads(out).get("streams", [])
+    if len(tracks) != 1 or str(tracks[0].get("start_pts")) != "0":
+        raise ValueError("audio must have one track starting exactly at zero")
+    try:
+        return Fraction(tracks[0]["time_base"])*int(tracks[0]["duration_ts"])
+    except (KeyError, ValueError, ZeroDivisionError) as exc:
+        raise ValueError("could not verify the AAC timeline") from exc
+
+
+def _pcm_hash(path):
+    out, _ = _tool("ffmpeg", ["-v","error","-nostdin","-xerror","-protocol_whitelist","file",
+                             "-f","mov","-i",path,"-map","0:a:0","-vn",
+                             "-c:a","pcm_s32le","-f","hash","-hash","sha256","-"],
+                   timeout=60)
+    return out.strip()
+
+
+def render(still, plan, output, *, audio=None):
     W,H,fps,crops = camera_crops(plan)
     still,output = Path(still),Path(output)
     if output.suffix.lower() != ".mp4" or output.exists() or output.is_symlink():
@@ -74,6 +99,10 @@ def render(still, plan, output):
             if image.convert("RGBA").getchannel("A").getextrema()[0] != 255:
                 raise ValueError("flatten transparent artwork before camera export")
         source = image.convert("RGB")
+    approved = _input(audio) if audio is not None else None
+    if approved and _audio_duration(approved) != Fraction(len(crops),fps):
+        raise ValueError("audio duration must equal the camera plan exactly")
+    original = (_sound(approved), _pcm_hash(approved)) if approved else None
     ffmpeg=shutil.which("ffmpeg")
     if not ffmpeg:
         raise ValueError("FFmpeg is required")
@@ -91,9 +120,23 @@ def render(still, plan, output):
                         "-i",str(frames),"-an","-c:v","libx264","-threads","2",
                         "-pix_fmt","yuv420p","-movflags","+faststart",str(tmp)],
                        env=env,stdin=subprocess.DEVNULL,capture_output=True,check=True,timeout=90)
+        if approved:
+            voiced=Path(folder)/"with-audio.mp4"
+            _tool("ffmpeg", ["-nostdin","-v","error","-xerror",
+                             "-protocol_whitelist","file","-f","mov","-i",str(tmp),
+                             "-protocol_whitelist","file","-f","mov","-i",approved,
+                             "-map","0:v:0","-map","1:a:0","-map_metadata","-1",
+                             "-map_chapters","-1","-c","copy","-movflags","+faststart",str(voiced)],
+                  timeout=90)
+            if (_sound(str(voiced)),_pcm_hash(str(voiced))) != original or (
+                _audio_duration(str(voiced)) != Fraction(len(crops),fps)
+            ):
+                raise ValueError("the export changed the original AAC or its timeline")
+            tmp=voiced
         # The staged MP4 and output have the same filesystem; do not overwrite.
         os.link(tmp,output)
-    return {"frames":len(crops),"width":W,"height":H,"fps":fps,"plan_sha256":plan["sha256"]}
+    return {"frames":len(crops),"width":W,"height":H,"fps":fps,"plan_sha256":plan["sha256"],
+            "audio_unchanged":True if approved else None}
 
 
 def main():
@@ -101,10 +144,11 @@ def main():
     p.add_argument("still",type=Path)
     p.add_argument("plan",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--audio",type=Path,help="approved AAC in MP4/M4A with the exact video duration")
     args=p.parse_args()
     if not 2 <= args.plan.stat().st_size <= 8*1024*1024:
         p.error("camera plan must be 2 bytes to 8 MiB")
-    print(json.dumps(render(args.still,json.loads(args.plan.read_text(encoding="utf-8")),args.output)))
+    print(json.dumps(render(args.still,json.loads(args.plan.read_text(encoding="utf-8")),args.output,audio=args.audio)))
 
 
 if __name__ == "__main__":
