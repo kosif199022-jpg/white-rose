@@ -1,5 +1,6 @@
 """اختبارات بوابة توقيت الفونيمات film.phoneme_timing
-(دلتا القلم بعد 183f14a حتى 2bae718)."""
+(دلتا القلم بعد 183f14a حتى 2bae718، ثم المصرية القاهرية
+بعد 2bae718 حتى b180079)."""
 
 import copy
 import hashlib
@@ -15,6 +16,11 @@ SAID = "allahumma ʃraħ liː sˤadriː wajassir liː ʔamriː"
 # مدخلات الـproof المنشورة تعيد إنتاجه حرفيًا في الوردة.
 PEN_GOOD_SHA = ("729a30040028a3c560aba9f7660dbace3cb68467"
                 "3de915898228d62ca759e393")
+EG_TEXT = "قَلْبِي مِشْتَاقْ لِلْجَنَّةْ يَوْمْ الْقِيَامَةْ"
+EG_SAID = "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma"
+# هاش إثبات القلم المصري film_phoneme_egyptian_track.json.
+PEN_EG_SHA = ("ec6df8bb64e8ec9a23abcbca935930c0c3a17e5233"
+              "f86a97f0bfe9d9ffdd79aa")
 
 
 def bundle(text=TEXT, dialect="msa", target_s=3.228,
@@ -36,7 +42,7 @@ def bad_bundle():
         measured["phonemes"][0]["start"]
     measured["sha256"] = "0" * 64
     measured["status"] = "failed"
-    return bundle(text=text, dialect="egyptian",
+    return bundle(text=text, dialect="levantine",
                   target_s=0.5, measured=measured,
                   film={"name": ""})
 
@@ -135,6 +141,76 @@ class ConvertTests(unittest.TestCase):
                 arabic_phoneme_timing(TEXT, rate=rate)
 
 
+class EgyptianConvertTests(unittest.TestCase):
+    def eg(self, text):
+        return arabic_phoneme_timing(
+            text, dialect="egyptian")["said"]
+
+    def test_pen_egyptian_reference_reproduced_exactly(self):
+        m = arabic_phoneme_timing(EG_TEXT,
+                                  dialect="egyptian")
+        self.assertEqual(m["said"], EG_SAID)
+        self.assertEqual(
+            (m["word_count"], m["phoneme_count"]), (5, 29))
+        self.assertEqual(m["total_s"], 2.806)
+        self.assertEqual(m["words_per_s"], 1.781896)
+        self.assertEqual(m["vocal_ratio"], 1.0)
+        self.assertEqual(m["dialect"], "egyptian")
+        self.assertEqual(m["sha256"], PEN_EG_SHA)
+
+    def test_egyptian_consonants(self):
+        self.assertEqual(self.eg("قَالَ"), "ʔaːl")
+        self.assertEqual(self.eg("جَمَلٌ"), "gamal")
+        self.assertEqual(self.eg("ثَعْلَبٌ"), "saʕlab")
+        self.assertEqual(self.eg("ذَهَبَ"), "zahab")
+        self.assertEqual(self.eg("ظَهَرَ"), "zˤahar")
+        self.assertEqual(
+            arabic_phoneme_timing("قَالَ")["said"], "qaːla")
+
+    def test_egyptian_article_wasl_diphthongs(self):
+        self.assertEqual(self.eg("الشَّمْسُ"), "iʃʃams")
+        self.assertEqual(self.eg("الْقَمَرُ"), "ilʔamar")
+        self.assertEqual(self.eg("يَوْمَ"), "joːm")
+        self.assertEqual(self.eg("بَيْتَ"), "beːt")
+        self.assertEqual(
+            arabic_phoneme_timing("يَوْمَ")["said"], "jawma")
+        kinds = {p["kind"] for p in arabic_phoneme_timing(
+            "يَوْمَ", dialect="egyptian")["phonemes"]}
+        self.assertIn("long", kinds)
+        self.assertNotIn("diphthong", kinds)
+
+    def test_egyptian_endings(self):
+        self.assertEqual(self.eg("مَدْرَسَةٌ"), "madrasa")
+        self.assertEqual(self.eg("كِتَابٌ"), "kitaːb")
+        self.assertEqual(self.eg("عَلَى"), "ʕala")
+        self.assertEqual(
+            arabic_phoneme_timing("عَلَى")["said"], "ʕalaː")
+        self.assertEqual(self.eg("الْجَنَّةْ"), "ilganna")
+
+    def test_aliases_and_unsupported_dialect(self):
+        for alias in ("egyptian", "egypt", "arz", "مصري",
+                      "عامية مصرية", " Egyptian "):
+            m = arabic_phoneme_timing("قَالَ", dialect=alias)
+            self.assertEqual(m["dialect"], "egyptian", alias)
+            self.assertEqual(m["said"], "ʔaːl", alias)
+        for alias in ("msa", "fusha", "فصحى"):
+            m = arabic_phoneme_timing("قَالَ", dialect=alias)
+            self.assertEqual(m["dialect"], "msa", alias)
+        for bad in ("levantine", "saudi", "", None):
+            with self.assertRaises(ValueError):
+                arabic_phoneme_timing("قَالَ", dialect=bad)
+        self.assertEqual(
+            phoneme_timing.PHONEME_DIALECTS["arz"],
+            "egyptian")
+        self.assertEqual(
+            phoneme_timing.PHONEME_DIALECTS["فصحى"], "msa")
+
+    def test_msa_default_unchanged(self):
+        m = arabic_phoneme_timing(TEXT)
+        self.assertEqual(m["dialect"], "msa")
+        self.assertEqual(m["sha256"], PEN_GOOD_SHA)
+
+
 class GateTests(unittest.TestCase):
     def test_good_plan_ready(self):
         plan = phoneme_timing.phoneme_plan(bundle())
@@ -172,6 +248,51 @@ class GateTests(unittest.TestCase):
         self.assertEqual(facts["vocal_ratio"], 0.076923)
         self.assertEqual(facts["total_s"], 0.81)
         self.assertEqual(facts["target_drift"], 0.62)
+
+    def test_egyptian_good_plan_ready(self):
+        measured = arabic_phoneme_timing(
+            EG_TEXT, dialect="egyptian")
+        plan = phoneme_timing.phoneme_plan(bundle(
+            text=EG_TEXT, dialect="egyptian",
+            target_s=2.806, measured=measured))
+        result = phoneme_timing.phoneme_check(plan)
+        self.assertTrue(result["ok"])
+        self.assertEqual((result["errors"],
+                          result["warnings"]), (0, 0))
+        self.assertTrue(result["phoneme_ready"])
+        self.assertEqual(result["facts"]["said"], EG_SAID)
+        self.assertEqual(result["facts"]["dialect"],
+                         "egyptian")
+        self.assertEqual(result["facts"]["sha256"],
+                         PEN_EG_SHA)
+        # اسم اللهجة العربي مقبول في البوابة أيضًا.
+        alias = phoneme_timing.phoneme_check(
+            phoneme_timing.phoneme_plan(bundle(
+                text=EG_TEXT, dialect="مصري",
+                target_s=2.806, measured=measured)))
+        self.assertTrue(alias["phoneme_ready"])
+
+    def test_egyptian_msa_track_blocks(self):
+        plan = phoneme_timing.phoneme_plan(bundle(
+            text=EG_TEXT, dialect="egyptian",
+            target_s=2.806,
+            measured=arabic_phoneme_timing(EG_TEXT)))
+        result = phoneme_timing.phoneme_check(plan)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["errors"], 3)
+        self.assertEqual(set(codes(result)), {
+            "phoneme-measured-dialect-mismatch",
+            "phoneme-measured-mismatch",
+            "phoneme-sha-mismatch"})
+
+    def test_unsupported_dialect_blocks(self):
+        result = phoneme_timing.phoneme_check(
+            phoneme_timing.phoneme_plan(
+                bundle(dialect="levantine")))
+        self.assertFalse(result["ok"])
+        self.assertIn("phoneme-dialect-mismatch",
+                      codes(result))
+        self.assertIsNone(result["facts"]["dialect"])
 
     def test_warn_near_target_matches_pen(self):
         result = phoneme_timing.phoneme_check(
@@ -298,6 +419,19 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(out["facts"]["sha256"], PEN_GOOD_SHA)
         self.assertEqual(len(out["phonemes"]), 32)
 
+    def test_handler_convert_egyptian(self):
+        out = core.execute("film.phoneme_timing", {
+            "film": {"name": "dua-reel-eg"}, "text": EG_TEXT,
+            "dialect": "egyptian",
+            "target_s": 2.806})["result"]
+        self.assertEqual(out["mode"], "convert")
+        self.assertTrue(out["phoneme_ready"])
+        self.assertEqual(out["said"], EG_SAID)
+        self.assertEqual(out["facts"]["dialect"],
+                         "egyptian")
+        self.assertEqual(out["facts"]["sha256"], PEN_EG_SHA)
+        self.assertEqual(len(out["phonemes"]), 29)
+
     def test_handler_declared_mode_and_bad_payload(self):
         out = core.execute("film.phoneme_timing",
                            bundle())["result"]
@@ -317,6 +451,20 @@ class RegistrationTests(unittest.TestCase):
             PEN_GOOD_SHA)
         self.assertEqual(demo["phoneme_warnings"]["warnings"], 1)
         self.assertEqual(demo["phoneme_failure"]["errors"], 10)
+        self.assertTrue(
+            demo["phoneme_egyptian_success"]
+            ["phoneme_ready"])
+        self.assertEqual(
+            demo["phoneme_egyptian_success"]["facts"]
+            ["sha256"], PEN_EG_SHA)
+        self.assertEqual(
+            demo["phoneme_egyptian_success"]["facts"]
+            ["dialect"], "egyptian")
+        self.assertEqual(
+            demo["phoneme_egyptian_failure"]["errors"], 3)
+        self.assertEqual(
+            demo["sample_track_egyptian"]["sha256"],
+            PEN_EG_SHA)
         body = {k: v for k, v in demo.items() if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
             body, sort_keys=True, separators=(",", ":"),
