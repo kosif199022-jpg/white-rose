@@ -63,8 +63,8 @@ def _verify_frame_clock(source,start,end,fps):
 
 def track(reference,plate,start,end,*,x=0,y=0,radius=24):
     if any(type(v) is not int for v in (start,end,x,y,radius)) or not (
-        0<=start<end and end-start<=24 and 1<=radius<=64 and abs(x)<=1080 and abs(y)<=1920):
-        raise GateError("expected 1–24 frames and a search radius of 1–64 pixels")
+        0<=start<end and end-start<=72 and 1<=radius<=64 and abs(x)<=1080 and abs(y)<=1920):
+        raise GateError("expected 1–72 frames and a search radius of 1–64 pixels")
     source=_input(reference)
     probe=_probe(source)
     vids=[s for s in probe.get("streams",[]) if s.get("codec_type")=="video"]
@@ -88,6 +88,8 @@ def track(reference,plate,start,end,*,x=0,y=0,radius=24):
     width,height=xmax-xmin+1,ymax-ymin+1
     if width*height>620000:
         raise GateError("searched artwork footprint is too large")
+    if (end-start)*width*height*3 > 48*1024*1024:
+        raise GateError("reference window exceeds the 48 MiB decoded crop budget; shorten the window or radius")
     _verify_frame_clock(source,start,end,fps)
     frames=_frames(source,start,end,(xmin,ymin,width,height))
     tx=np.arange(left,right+1,dtype=np.intp)[None,:]
