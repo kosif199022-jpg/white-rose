@@ -1,0 +1,260 @@
+{
+  "capabilities": 187,
+  "sample_application": {
+    "chunk_count": 1,
+    "dialect": "msa",
+    "draft_only": true,
+    "duration_s": 5.848,
+    "model": "tiny-voca-arabic",
+    "phoneme_count": 55,
+    "sample_rate": 24000,
+    "samples": 140352,
+    "sha256": "f21ee07c95e728b86b7b16e9833ca2a522047736c264e4bd70a501acbc46c08b",
+    "vocal_ratio": 1.0,
+    "voice": "a000",
+    "word_count": 11
+  },
+  "sha256": "c2e317cc4185d889a6409e8b256a76ea595902d8f276f48ca55b01f21f095218",
+  "tinyvoca_failure": {
+    "by_code": {
+      "tinyvoca-licence": 1,
+      "tinyvoca-replaces-reference": 1,
+      "tinyvoca-thin-diacritics": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frontend",
+        "diacritics",
+        "msa",
+        "chunks",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, voice, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "numbers expanded, listed",
+          "stage": "frontend",
+          "status": "covered"
+        },
+        {
+          "note": "coverage measured, thin blocks",
+          "stage": "diacritics",
+          "status": "covered"
+        },
+        {
+          "note": "dialect refused, routed away",
+          "stage": "msa",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, sample budget",
+          "stage": "chunks",
+          "status": "covered"
+        },
+        {
+          "note": "re-derived, sha pinned, draft-only",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 3,
+    "facts": {
+      "chunk_count": 1,
+      "duration_s": 2.776,
+      "phoneme_count": 33,
+      "samples": 66624,
+      "sha256": "21e2192d5f9dbb9aabb3015e34fe51926b11e48412bc1b1ddb095fca153b54ba",
+      "vocal_ratio": 0.147059,
+      "voice": "a000",
+      "word_count": 9
+    },
+    "findings": [
+      {
+        "code": "tinyvoca-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; weights stay outside the Pen",
+        "message": "licence 'GPL-3.0' is not the declared Apache-2.0",
+        "severity": "error"
+      },
+      {
+        "code": "tinyvoca-replaces-reference",
+        "guarantee": "output",
+        "hint": "draft only; reference dua audio stays",
+        "message": "draft voice claimed to replace reference audio",
+        "severity": "error"
+      },
+      {
+        "code": "tinyvoca-thin-diacritics",
+        "guarantee": "diacritics",
+        "hint": "declare a diacritizer or vocalise the text",
+        "message": "vocalisation 0.15 under 0.50 with no diacritizer declared",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "tinyvoca: 3 error(s), 0 warning(s), tinyvoca_ready=False — BLOCKED\n[tinyvoca-licence] licence 'GPL-3.0' is not the declared Apache-2.0\n[tinyvoca-replaces-reference] draft voice claimed to replace reference audio\n[tinyvoca-thin-diacritics] vocalisation 0.15 under 0.50 with no diacritizer declared",
+    "tinyvoca_ready": false,
+    "tinyvoca_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tinyvoca_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frontend",
+        "diacritics",
+        "msa",
+        "chunks",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, voice, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "numbers expanded, listed",
+          "stage": "frontend",
+          "status": "covered"
+        },
+        {
+          "note": "coverage measured, thin blocks",
+          "stage": "diacritics",
+          "status": "covered"
+        },
+        {
+          "note": "dialect refused, routed away",
+          "stage": "msa",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, sample budget",
+          "stage": "chunks",
+          "status": "covered"
+        },
+        {
+          "note": "re-derived, sha pinned, draft-only",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "chunk_count": 1,
+      "duration_s": 5.848,
+      "phoneme_count": 55,
+      "samples": 140352,
+      "sha256": "f21ee07c95e728b86b7b16e9833ca2a522047736c264e4bd70a501acbc46c08b",
+      "vocal_ratio": 1.0,
+      "voice": "a000",
+      "word_count": 11
+    },
+    "findings": [],
+    "ok": true,
+    "text": "tinyvoca: 0 error(s), 0 warning(s), tinyvoca_ready=True — SHIPS",
+    "tinyvoca_ready": true,
+    "tinyvoca_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tinyvoca_warnings": {
+    "by_code": {
+      "tinyvoca-numbers-expanded": 1,
+      "tinyvoca-wer-undeclared": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frontend",
+        "diacritics",
+        "msa",
+        "chunks",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, voice, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "numbers expanded, listed",
+          "stage": "frontend",
+          "status": "covered"
+        },
+        {
+          "note": "coverage measured, thin blocks",
+          "stage": "diacritics",
+          "status": "covered"
+        },
+        {
+          "note": "dialect refused, routed away",
+          "stage": "msa",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, sample budget",
+          "stage": "chunks",
+          "status": "covered"
+        },
+        {
+          "note": "re-derived, sha pinned, draft-only",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "chunk_count": 1,
+      "duration_s": 4.05,
+      "phoneme_count": 45,
+      "samples": 97200,
+      "sha256": "f4f6ae26d1a4ef1eb978cc23e0581549e52baec05b4fa051a89f99cd095154dd",
+      "vocal_ratio": 0.896552,
+      "voice": "a000",
+      "word_count": 7
+    },
+    "findings": [
+      {
+        "code": "tinyvoca-wer-undeclared",
+        "guarantee": "declared",
+        "hint": "declare the leaderboard WER",
+        "message": "backend WER not declared",
+        "severity": "warning"
+      },
+      {
+        "code": "tinyvoca-numbers-expanded",
+        "guarantee": "frontend",
+        "hint": "confirm the spoken form",
+        "message": "2 number(s) expanded: ٢٥->خَمْسَة وَعِشْرُون, 3->ثَلَاثَة",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "tinyvoca: 0 error(s), 2 warning(s), tinyvoca_ready=True — SHIPS\n[tinyvoca-wer-undeclared] backend WER not declared\n[tinyvoca-numbers-expanded] 2 number(s) expanded: ٢٥->خَمْسَة وَعِشْرُون, 3->ثَلَاثَة",
+    "tinyvoca_ready": true,
+    "tinyvoca_verified": true,
+    "waived": [],
+    "warnings": 2
+  }
+}

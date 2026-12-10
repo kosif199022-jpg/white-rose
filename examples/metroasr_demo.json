@@ -1,0 +1,247 @@
+{
+  "capabilities": 188,
+  "metro_failure": {
+    "by_code": {
+      "metro-invalid-input": 1,
+      "metro-licence": 1,
+      "metro-wer-high": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "decode",
+        "head",
+        "swap",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, mode, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "40ms log-probs validated",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "prefix beam + greedy beside",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "head identity, beam needs it",
+          "stage": "head",
+          "status": "covered"
+        },
+        {
+          "note": "receipt on acoustic hash",
+          "stage": "swap",
+          "status": "covered"
+        },
+        {
+          "note": "spans, code-switch, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 3,
+    "facts": {},
+    "findings": [
+      {
+        "code": "metro-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; weights stay outside the Pen",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "severity": "error"
+      },
+      {
+        "code": "metro-wer-high",
+        "guarantee": "declared",
+        "hint": "pick a stronger backend",
+        "message": "WER 40.00 over 30.0",
+        "severity": "error"
+      },
+      {
+        "code": "metro-invalid-input",
+        "guarantee": "decode",
+        "hint": "supply 40ms frame log-probs and a declared head for beam mode",
+        "message": "beam mode needs a declared language_head; use greedy or declare the detachable head",
+        "severity": "error"
+      }
+    ],
+    "metro_ready": false,
+    "metro_verified": false,
+    "ok": false,
+    "text": "metro: 3 error(s), 0 warning(s), metro_ready=False — BLOCKED\n[metro-licence] licence 'GPL-3.0' is not the declared MIT\n[metro-wer-high] WER 40.00 over 30.0\n[metro-invalid-input] beam mode needs a declared language_head; use greedy or declare the detachable head",
+    "waived": [],
+    "warnings": 0
+  },
+  "metro_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "decode",
+        "head",
+        "swap",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, mode, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "40ms log-probs validated",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "prefix beam + greedy beside",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "head identity, beam needs it",
+          "stage": "head",
+          "status": "covered"
+        },
+        {
+          "note": "receipt on acoustic hash",
+          "stage": "swap",
+          "status": "covered"
+        },
+        {
+          "note": "spans, code-switch, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "code_switches": 1,
+      "duration_s": 0.6,
+      "latin_share": 0.2,
+      "lm_changed": false,
+      "mode": "beam",
+      "sha256": "b963084648ef20c9d74751582801717f482a797e88134c49b90e6845c49f48b0",
+      "token_count": 5
+    },
+    "findings": [],
+    "metro_ready": true,
+    "metro_verified": true,
+    "ok": true,
+    "text": "metro: 0 error(s), 0 warning(s), metro_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "metro_warnings": {
+    "by_code": {
+      "metro-lm-changed": 1,
+      "metro-wer-undeclared": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "decode",
+        "head",
+        "swap",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, mode, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "40ms log-probs validated",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "prefix beam + greedy beside",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "head identity, beam needs it",
+          "stage": "head",
+          "status": "covered"
+        },
+        {
+          "note": "receipt on acoustic hash",
+          "stage": "swap",
+          "status": "covered"
+        },
+        {
+          "note": "spans, code-switch, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "code_switches": 1,
+      "duration_s": 0.6,
+      "latin_share": 0.2,
+      "lm_changed": true,
+      "mode": "beam",
+      "sha256": "fd605fe92909dee9e12e8602c4e980ddbc485783f0cbd343abf1be140d181861",
+      "token_count": 5
+    },
+    "findings": [
+      {
+        "code": "metro-wer-undeclared",
+        "guarantee": "declared",
+        "hint": "declare the Egyptian test WER",
+        "message": "backend WER not declared",
+        "severity": "warning"
+      },
+      {
+        "code": "metro-lm-changed",
+        "guarantee": "head",
+        "hint": "confirm the head's domain fits this audio",
+        "message": "language head changed the transcript: greedy 'اللهم اسرح لي صدري ok' -> beam 'اللهم اشرح لي صدري ok'",
+        "severity": "warning"
+      }
+    ],
+    "metro_ready": true,
+    "metro_verified": true,
+    "ok": true,
+    "text": "metro: 0 error(s), 2 warning(s), metro_ready=True — SHIPS\n[metro-wer-undeclared] backend WER not declared\n[metro-lm-changed] language head changed the transcript: greedy 'اللهم اسرح لي صدري ok' -> beam 'اللهم اشرح لي صدري ok'",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "beam_width": 8,
+    "code_switches": 1,
+    "duration_s": 0.6,
+    "latin_share": 0.2,
+    "lm_changed": false,
+    "mode": "beam",
+    "model": "Metro-ASR-Small",
+    "sha256": "b963084648ef20c9d74751582801717f482a797e88134c49b90e6845c49f48b0",
+    "text": "اللهم اشرح لي صدري ok",
+    "token_count": 5
+  },
+  "sha256": "55ea528e2d8cd3742972076cf48600c5ad6afd9d448d11cab763d09e1f0c1ddf"
+}
