@@ -277,7 +277,7 @@ class CospriteGateTests(unittest.TestCase):
 class CospriteRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.cosprite", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 208)
+        self.assertEqual(len(core.HANDLERS), 211)
 
     def test_measure_mode(self):
         payload = bundle()
