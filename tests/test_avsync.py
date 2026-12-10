@@ -350,7 +350,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.avsync", core.HANDLERS)
         self.assertIn("film.avsync", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 174)
+        self.assertEqual(len(core.HANDLERS), 182)
 
     def test_handler_measure_mode(self):
         r = core.HANDLERS["film.avsync"]({
