@@ -1,0 +1,382 @@
+{
+  "capabilities": [
+    "film.font_qa"
+  ],
+  "font_qa_failure": {
+    "by_code": {
+      "font-qa-film-unnamed": 1,
+      "font-qa-font-undeclared": 1,
+      "font-qa-mark-features-missing": 1,
+      "font-qa-missing-glyphs": 1,
+      "font-qa-output-failed": 1,
+      "font-qa-presentation-forms": 1,
+      "font-qa-shaping-features-missing": 1
+    },
+    "capability": "film.font_qa",
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والخط مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "نقاط الترميز المطلوبة مقاسة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "init/medi/fina وliga محكوم عليها",
+          "stage": "shaping",
+          "status": "covered"
+        },
+        {
+          "note": "mark/mkmk مقابل تشكيل النص",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "سلامة upem والرسوم وcmap",
+          "stage": "metrics",
+          "status": "covered"
+        },
+        {
+          "note": "تطابق العائلة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "font_qa_probe يقرأ sfnt/cmap",
+          "stage": "probe",
+          "status": "covered"
+        },
+        {
+          "note": "ضبط الحروف شغل العارض المشكَّل",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 7,
+    "facts": {
+      "cmap_count": 40,
+      "coverage": 0.375,
+      "family": "Fake Arabic",
+      "features": [
+        "liga"
+      ],
+      "marks_in_text": 3,
+      "missing": [
+        "U+0645",
+        "U+064E",
+        "U+064F",
+        "U+0651",
+        "U+FDF2"
+      ],
+      "num_glyphs": 120,
+      "present": 3,
+      "presentation_forms": [
+        "U+FDF2"
+      ],
+      "required": 8,
+      "units_per_em": 1000
+    },
+    "findings": [
+      {
+        "code": "font-qa-film-unnamed",
+        "guarantee": "declared",
+        "hint": "أعلن film.name",
+        "message": "الفيلم غير مُسمّى",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-font-undeclared",
+        "guarantee": "declared",
+        "hint": "أعلن font.family وfont.path",
+        "message": "عائلة الخط أو مساره غير مُعلنين",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-missing-glyphs",
+        "guarantee": "coverage",
+        "hint": "اختر خطًا يغطي الكلمات أو صحّح الكلمات",
+        "message": "5 نقطة ترميز مطلوبة بلا رسم: U+0645، U+064E، U+064F، U+0651، U+FDF2",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-presentation-forms",
+        "guarantee": "shaping",
+        "hint": "احفظ العربية بترتيب منطقي ودع التشكيل يشكّلها",
+        "message": "نص المصدر يستعمل نقاط أشكال عرض: U+FDF2",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-shaping-features-missing",
+        "guarantee": "shaping",
+        "hint": "استعمل خطًا عربيًا مشكَّلًا كما يجب",
+        "message": "ميزات تشكيل مفقودة: init، medi، fina — ستنكسر الوصلات",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-mark-features-missing",
+        "guarantee": "marks",
+        "hint": "التشكيل يحتاج موضعة mark/mkmk",
+        "message": "النص يحمل 3 علامة تشكيل لكن الميزات مفقودة: mark، mkmk",
+        "severity": "error"
+      },
+      {
+        "code": "font-qa-output-failed",
+        "guarantee": "output",
+        "hint": "أصلح القياس قبل الشحن",
+        "message": "مهمة جودة الخط فشلت",
+        "severity": "error"
+      }
+    ],
+    "font_qa_ready": false,
+    "font_qa_verified": false,
+    "mode": "declared",
+    "ok": false,
+    "text": "font_qa: 7 error(s), 0 warning(s), font_qa_ready=False — BLOCKED\n[font-qa-film-unnamed] الفيلم غير مُسمّى\n[font-qa-font-undeclared] عائلة الخط أو مساره غير مُعلنين\n[font-qa-missing-glyphs] 5 نقطة ترميز مطلوبة بلا رسم: U+0645، U+064E، U+064F، U+0651، U+FDF2\n[font-qa-presentation-forms] نص المصدر يستعمل نقاط أشكال عرض: U+FDF2\n[font-qa-shaping-features-missing] ميزات تشكيل مفقودة: init، medi، fina — ستنكسر الوصلات\n[font-qa-mark-features-missing] النص يحمل 3 علامة تشكيل لكن الميزات مفقودة: mark، mkmk\n[font-qa-output-failed] مهمة جودة الخط فشلت",
+    "waived": [],
+    "warnings": 0
+  },
+  "font_qa_success": {
+    "by_code": {},
+    "capability": "film.font_qa",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والخط مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "نقاط الترميز المطلوبة مقاسة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "init/medi/fina وliga محكوم عليها",
+          "stage": "shaping",
+          "status": "covered"
+        },
+        {
+          "note": "mark/mkmk مقابل تشكيل النص",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "سلامة upem والرسوم وcmap",
+          "stage": "metrics",
+          "status": "covered"
+        },
+        {
+          "note": "تطابق العائلة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "font_qa_probe يقرأ sfnt/cmap",
+          "stage": "probe",
+          "status": "covered"
+        },
+        {
+          "note": "ضبط الحروف شغل العارض المشكَّل",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cmap_count": 1548,
+      "coverage": 1.0,
+      "family": "Amiri",
+      "features": [
+        "ccmp",
+        "curs",
+        "dnom",
+        "fina",
+        "init",
+        "kern",
+        "liga",
+        "locl",
+        "mark",
+        "medi",
+        "mkmk",
+        "numr",
+        "pnum",
+        "rlig",
+        "rtlm",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ],
+      "marks_in_text": 6,
+      "missing": [],
+      "num_glyphs": 6551,
+      "present": 20,
+      "presentation_forms": [],
+      "required": 20,
+      "units_per_em": 1000
+    },
+    "findings": [],
+    "font_qa_ready": true,
+    "font_qa_verified": true,
+    "mode": "declared",
+    "ok": true,
+    "text": "font_qa: 0 error(s), 0 warning(s), font_qa_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "font_qa_warning": {
+    "by_code": {
+      "font-qa-family-mismatch": 1,
+      "font-qa-no-ligatures": 1
+    },
+    "capability": "film.font_qa",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والخط مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "نقاط الترميز المطلوبة مقاسة",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "init/medi/fina وliga محكوم عليها",
+          "stage": "shaping",
+          "status": "covered"
+        },
+        {
+          "note": "mark/mkmk مقابل تشكيل النص",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "سلامة upem والرسوم وcmap",
+          "stage": "metrics",
+          "status": "covered"
+        },
+        {
+          "note": "تطابق العائلة واكتمال المهمة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "font_qa_probe يقرأ sfnt/cmap",
+          "stage": "probe",
+          "status": "covered"
+        },
+        {
+          "note": "ضبط الحروف شغل العارض المشكَّل",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cmap_count": 1548,
+      "coverage": 1.0,
+      "family": "Amiri",
+      "features": [
+        "ccmp",
+        "curs",
+        "dnom",
+        "fina",
+        "init",
+        "kern",
+        "locl",
+        "mark",
+        "medi",
+        "mkmk",
+        "numr",
+        "pnum",
+        "rlig",
+        "rtlm",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ],
+      "marks_in_text": 6,
+      "missing": [],
+      "num_glyphs": 6551,
+      "present": 20,
+      "presentation_forms": [],
+      "required": 20,
+      "units_per_em": 1000
+    },
+    "findings": [
+      {
+        "code": "font-qa-no-ligatures",
+        "guarantee": "shaping",
+        "hint": "فضّل خطًا فيه liga لخط الدعاء",
+        "message": "لا ميزة liga: لام-ألف لن تترابط",
+        "severity": "warning"
+      },
+      {
+        "code": "font-qa-family-mismatch",
+        "guarantee": "output",
+        "hint": "أعلن الخط الذي قِيس فعلًا",
+        "message": "العائلة المعلنة 'Amiri Bold' والمقاسة 'Amiri'",
+        "severity": "warning"
+      }
+    ],
+    "font_qa_ready": false,
+    "font_qa_verified": false,
+    "mode": "declared",
+    "ok": true,
+    "text": "font_qa: 0 error(s), 2 warning(s), font_qa_ready=False — SHIPS\n[font-qa-no-ligatures] لا ميزة liga: لام-ألف لن تترابط\n[font-qa-family-mismatch] العائلة المعلنة 'Amiri Bold' والمقاسة 'Amiri'",
+    "waived": [],
+    "warnings": 2
+  },
+  "source": "real probe of locally installed Amiri-Bold.ttf against two dua lines; failure/warning cases synthetic"
+}
