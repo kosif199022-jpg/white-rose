@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.font_qa",
+    "purpose": "بوابة جودة الخط العربي: قِس ملف الخط الحقيقي (cmap وميزات GSUB/GPOS) واحكم على تغطية نصوص الفيلم والتشكيل init/medi/fina وmark/mkmk والمقاييس وتطابق العائلة قبل الشحن",
+    "inputs": "texts[], font{family,path} | font_path, film?, measured?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.cue_mark_audit",
     "purpose": "دقّق الإشارات الصوتية مقابل علامات مسماة وحدود beats: إشارة أبعد من إطار عن كل مرساة يتيمة، وبداية beat بلا إشارة قطع صامت إلا بإعلان allowed_silent",
     "inputs": "marks, beats[{start,end}], cues[t|{t}], fps?, allowed_silent?, accepted?",
