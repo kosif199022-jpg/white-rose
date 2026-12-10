@@ -45,6 +45,7 @@ import hashlib
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.rawi"
@@ -449,20 +450,8 @@ def rawi_plan(bundle):
     <مخرج speech_runtime_compile>, "accepted": [...]}``.
     الجاهزية تحتاج صفر أخطاء واكتمالًا وتحققًا (بيان/
     طلبات/هاش معاد اشتقاقها)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "rawi", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "rawi_ready": errors == 0 and complete and verified,
-        "complete": complete, "rawi_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("rawi", _normalise,
+                      _evaluate, bundle)
 
 
 def rawi_check(plan):

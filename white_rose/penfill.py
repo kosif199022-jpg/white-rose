@@ -52,6 +52,7 @@ import hashlib
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.penfill"
@@ -590,21 +591,8 @@ def penfill_plan(bundle):
     صفر أخطاء واكتمالًا وتحققًا (إعلان وهندسة ومعاملات
     ومقاطع مقصوصة محتواة وحبر معقول وهاش مثبّت).
     """
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "penfill", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "penfill_ready": errors == 0 and complete and verified,
-        "complete": complete,
-        "penfill_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("penfill", _normalise,
+                      _evaluate, bundle)
 
 
 def penfill_check(plan):

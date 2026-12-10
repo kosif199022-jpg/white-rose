@@ -55,6 +55,7 @@ import unicodedata
 
 from . import font_qa
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.shapeoracle"
@@ -586,23 +587,8 @@ def shapeoracle_plan(d):
     "status", "accepted": [...]}. الجاهزية تحتاج صفر
     أخطاء واكتمالًا وتحققًا (بنية وتغطية وقياس وفروق
     وهاش كلها معاد اشتقاقها)."""
-    normalised = _normalise(d)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "shapeoracle", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "shapeoracle_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "shapeoracle_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("shapeoracle", _normalise,
+                      _evaluate, d)
 
 
 def shapeoracle_check(plan):

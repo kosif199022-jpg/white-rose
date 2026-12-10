@@ -49,6 +49,7 @@ import math
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.g2p"
@@ -523,22 +524,8 @@ def g2p_plan(d):
     "accepted": [...]}. الجاهزية تحتاج صفر أخطاء
     واكتمالًا وتحققًا (الشبكة والغموض والهاش معاد
     اشتقاقها)."""
-    normalised = _normalise(d)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "g2p", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "g2p_ready": errors == 0 and complete and verified,
-        "complete": complete,
-        "g2p_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("g2p", _normalise,
+                      _evaluate, d)
 
 
 def g2p_check(plan):

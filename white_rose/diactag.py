@@ -47,6 +47,7 @@ import hashlib
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.diactag"
@@ -483,22 +484,8 @@ def diactag_plan(bundle):
     <مخرج tashkeel_gate_apply>, "status", "accepted":
     [...]}``. الجاهزية تحتاج صفر أخطاء واكتمالًا وتحققًا
     (تبويب وكلمات يد وحروف وامتناع وهاش معاد اشتقاقها)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "diactag", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "diactag_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "diactag_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("diactag", _normalise,
+                      _evaluate, bundle)
 
 
 def diactag_check(plan):

@@ -38,6 +38,7 @@ import io
 import json
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .paintback import (_apply, _composite,
                         _normalise_canvas,
@@ -514,20 +515,8 @@ def snaplook_plan(bundle):
     "rendered": <snaplook_compile output>, "status",
     "accepted": [...]}. Ready needs zero errors AND
     completeness AND verification."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors, warnings = _counts(findings)
-    normalised.update({
-        "kind": "snaplook", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "snaplook_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "snaplook_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("snaplook", _normalise,
+                      _evaluate, bundle)
 
 
 def snaplook_check(plan):

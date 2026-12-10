@@ -21,6 +21,18 @@ _gate_report`` حتى ``57d5f77``): أجسام
 واحدة بالضبط، والنصوص ذات الشكل المختلف تبقى
 منفصلة في وحداتها كما في القلم. لا قدرة جديدة —
 إعادة تنظيم داخلية بمخرجات مطابقة حرفيًا.
+
+تدقيق gate-plan (2026-12-10، مقابل شريحة القلم
+``gate-plan audit collapse`` حتى ``845b76e``):
+أجسام ``*_plan`` المُقَولبة (تطبيع ثم تقييم ثم
+عدّ أخطاء/تحذيرات وختم kind/findings/ok/waived
+و``<kind>_ready``/complete/``<kind>_verified``/
+facts) طُويت في :func:`gate_plan` أدناه؛ كل خطة
+عامة تحتفظ باسمها وتوثيقها وتفوّض هنا، فأسلاك
+الخطة توجد مرة واحدة بالضبط، والخطط ذات الشكل
+المختلف تبقى منفصلة في وحداتها كما في القلم.
+لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
+مطابقة حرفيًا.
 """
 
 
@@ -53,3 +65,33 @@ def gate_text(kind, check, plan):
         lines.append("[%s] %s" % (finding["code"],
                                   finding["message"]))
     return "\n".join(lines)
+
+
+def gate_plan(kind, normalise, evaluate, d,
+              ready_prefix=None):
+    """Shared body of the templated gate ``*_plan``
+    builders: normalise the declaration, evaluate it,
+    count error/warning findings, and stamp
+    kind/findings/ok/waived/``<kind>_ready``/complete/
+    ``<kind>_verified``/facts onto the normalised
+    dict. ``ready_prefix`` defaults to ``kind`` (the
+    vad gate's kind is ``vad_gate`` but its ready key
+    is ``vad_ready``)."""
+    prefix = ready_prefix or kind
+    normalised = normalise(d)
+    findings, waived, complete, verified, facts = \
+        evaluate(normalised)
+    errors = sum(1 for f in findings
+                 if f["severity"] == "error")
+    warnings = sum(1 for f in findings
+                   if f["severity"] == "warning")
+    normalised.update({
+        "kind": kind, "findings": findings,
+        "errors": errors, "warnings": warnings,
+        "ok": errors == 0, "waived": waived,
+        prefix + "_ready": errors == 0 and complete
+        and verified,
+        "complete": complete,
+        prefix + "_verified": verified,
+        "facts": facts})
+    return normalised

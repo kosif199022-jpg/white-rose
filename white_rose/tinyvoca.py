@@ -42,6 +42,7 @@ import re
 
 from .phoneme_timing import arabic_phoneme_timing
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.tinyvoca"
@@ -464,23 +465,8 @@ def tinyvoca_plan(d):
     <tinyvoca_compile output>, "status", "accepted": [...]}.
     Ready needs zero errors AND completeness AND
     verification (request + sha re-derived)."""
-    normalised = _tinyvoca_normalise(d)
-    findings, waived, complete, verified, facts = \
-        _tinyvoca_evaluate(normalised)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "tinyvoca", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "tinyvoca_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "tinyvoca_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("tinyvoca", _tinyvoca_normalise,
+                      _tinyvoca_evaluate, d)
 
 
 def tinyvoca_check(plan):

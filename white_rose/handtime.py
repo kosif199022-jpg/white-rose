@@ -54,6 +54,7 @@ import json
 
 from .wordcaps import caption_doc_build
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.handtime"
@@ -585,21 +586,8 @@ def handtime_plan(bundle):
     "accepted": [...]}``. الجاهزية تحتاج صفر أخطاء واكتمالًا
     وتحققًا (يد محفوظة وتدقيق وحواف وتعارضات وهاش معاد
     اشتقاقها)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "handtime", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "handtime_ready": errors == 0 and complete and verified,
-        "complete": complete,
-        "handtime_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("handtime", _normalise,
+                      _evaluate, bundle)
 
 
 def handtime_check(plan):

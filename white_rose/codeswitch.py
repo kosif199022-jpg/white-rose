@@ -52,6 +52,7 @@ from .phoneme_timing import (PHONEME_DIALECTS,
                              PHONEME_VOCAL_MIN,
                              arabic_phoneme_timing)
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.codeswitch"
@@ -597,22 +598,8 @@ def codeswitch_plan(bundle):
     قد تركب في قاموس source). الجاهزية تحتاج صفر أخطاء
     واكتمالًا وتحققًا (تبليط حرفي وتوقيت وكثافة وتوازن
     وهاش معاد اشتقاقها)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "codeswitch", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "codeswitch_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "codeswitch_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("codeswitch", _normalise,
+                      _evaluate, bundle)
 
 
 def codeswitch_check(plan):

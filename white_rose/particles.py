@@ -38,6 +38,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .scatter import (_SplitMix64, _bounded_number,
                       _canvas_size, _range_pair)
@@ -584,20 +585,8 @@ def particles_plan(bundle):
     "rendered": <particles_compile output>, "status",
     "accepted": [...]}. Ready needs zero errors AND
     completeness AND verification."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors, warnings = _counts(findings)
-    normalised.update({
-        "kind": "particles", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "particles_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "particles_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("particles", _normalise,
+                      _evaluate, bundle)
 
 
 def particles_check(plan):

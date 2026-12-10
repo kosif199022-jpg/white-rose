@@ -46,6 +46,7 @@ q، وث تُنطق t) لا يخمّنها المحوّل، ولهجة غير ا
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.phoneme_timing"
@@ -666,21 +667,8 @@ def phoneme_plan(bundle):
     "target_s"}, "measured": <مخرج arabic_phoneme_timing>,
     "accepted": [...]}``. الجاهزية تحتاج صفر أخطاء واكتمالًا
     وتحققًا (مشكول، محوّل، موقّت، معاد اشتقاقه)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "phoneme", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "phoneme_ready": errors == 0 and complete and verified,
-        "complete": complete,
-        "phoneme_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("phoneme", _normalise,
+                      _evaluate, bundle)
 
 
 def phoneme_check(plan):

@@ -35,6 +35,7 @@ import json
 import math
 
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.flowdesc"
@@ -561,20 +562,8 @@ def flowdesc_plan(bundle):
     "edges", "rendered": <flowdesc_compile output>,
     "status", "accepted": [...]}. Ready needs zero
     errors AND completeness AND verification."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors, warnings = _counts(findings)
-    normalised.update({
-        "kind": "flowdesc", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "flowdesc_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "flowdesc_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("flowdesc", _normalise,
+                      _evaluate, bundle)
 
 
 def flowdesc_check(plan):

@@ -45,6 +45,7 @@ import json
 import math
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.text_on_path"
@@ -387,22 +388,8 @@ def text_on_path_plan(bundle):
     ``text_on_path_ready`` يحتاج صفر أخطاء واكتمالًا وتحققًا
     (إعلان وملاءمة وكلمات حرفية وهاش مثبّت).
     """
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "text_on_path", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "text_on_path_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "text_on_path_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("text_on_path", _normalise,
+                      _evaluate, bundle)
 
 
 def text_on_path_check(plan):

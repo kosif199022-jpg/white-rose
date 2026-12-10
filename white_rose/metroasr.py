@@ -37,6 +37,7 @@ import io
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.metro"
@@ -588,23 +589,8 @@ def metro_plan(d):
     "accepted": [...]}. Ready needs zero errors AND
     completeness AND verification (decode + sha
     re-derived)."""
-    normalised = _metro_normalise(d)
-    findings, waived, complete, verified, facts = \
-        _metro_evaluate(normalised)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "metro", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "metro_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "metro_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("metro", _metro_normalise,
+                      _metro_evaluate, d)
 
 
 def metro_check(plan):

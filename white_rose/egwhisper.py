@@ -49,6 +49,7 @@ import math
 
 from .word_caption import word_caption_parse_vtt
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.egwhisper"
@@ -680,23 +681,8 @@ def egwhisper_plan(d):
     "accepted": [...]}. Ready needs zero errors AND
     completeness AND verification (compile + sha
     re-derived)."""
-    normalised = _normalise(d)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings
-                 if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "egwhisper", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "egwhisper_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "egwhisper_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("egwhisper", _normalise,
+                      _evaluate, d)
 
 
 def egwhisper_check(plan):

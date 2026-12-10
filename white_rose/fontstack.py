@@ -45,6 +45,7 @@ import json
 from .font_qa import MARK_FEATURES, SHAPING_FEATURES
 from .font_qa import font_qa_probe, font_qa_required
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.fontstack"
@@ -456,22 +457,8 @@ def fontstack_plan(bundle):
     [...]}``. الجاهزية تحتاج صفر أخطاء واكتمالًا وتحققًا
     (صفر توفو، عناقيد كاملة، تشكيل محفوظ، بدائل محدودة،
     حل معاد اشتقاقه)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "fontstack", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "fontstack_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "fontstack_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("fontstack", _normalise,
+                      _evaluate, bundle)
 
 
 def fontstack_check(plan):

@@ -45,6 +45,7 @@
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.cueseg"
@@ -565,22 +566,8 @@ def cueseg_plan(bundle):
     "status", "accepted": [...]}``. الجاهزية تحتاج صفر
     أخطاء واكتمالًا وتحققًا (قطع وقراءة وتوقيت وتبليط
     حرفي وهاش معاد اشتقاقها)."""
-    normalised = _normalise(bundle)
-    findings, waived, complete, verified, facts = \
-        _evaluate(normalised)
-    errors = sum(1 for f in findings if f["severity"] == "error")
-    warnings = sum(1 for f in findings
-                   if f["severity"] == "warning")
-    normalised.update({
-        "kind": "cueseg", "findings": findings,
-        "errors": errors, "warnings": warnings,
-        "ok": errors == 0, "waived": waived,
-        "cueseg_ready": errors == 0 and complete
-        and verified,
-        "complete": complete,
-        "cueseg_verified": verified,
-        "facts": facts})
-    return normalised
+    return _gate_plan("cueseg", _normalise,
+                      _evaluate, bundle)
 
 
 def cueseg_check(plan):
