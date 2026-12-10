@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master, lyric_timing_review
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage","chapters","audio_master"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage","chapters","audio_master","lyric_timing_review"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -148,6 +148,12 @@ def produce(project, output):
             raise ValueError("lyric_reference requires burned vertical_safe captions")
         approved_path=local_edit.input_file(d["lyric_reference"],project.parent,{".json"})
         approved_lyrics=lyric_review.reference(approved_path,captions)
+    timing_audit=None
+    if "lyric_timing_review" in d:
+        if approved_lyrics is None:
+            raise ValueError("lyric_timing_review requires approved lyric_reference captions")
+        path=local_edit.input_file(d["lyric_timing_review"],project.parent,{".json"})
+        timing_audit=lyric_timing_review.review(path,approved_lyrics[0],total*1000//fps)
     burn=burn_captions.compile_ass(d["burn_captions"],captions,width,height,fps,total) if "burn_captions" in d else None
     uses_aac=bool(src_audio and Path(src_audio).suffix.lower()==".m4a")
     master=loudness_master.options(d["audio_master"]) if "audio_master" in d else None
@@ -360,6 +366,8 @@ def produce(project, output):
             result["subtitle_sha256"]=hashlib.sha256(srt_path.read_bytes()).hexdigest()
         if approved_lyrics:
             result["lyric_review"]=lyric_review.report(ff,unburned,test,srt_path,approved_lyrics,result["burn_captions"])
+        if timing_audit is not None:
+            result["lyric_timing_review"]=timing_audit
         r=work/"receipt.json";r.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         outputs=[(test,output),(r,evidence)]
         if captions is not None: outputs.append((srt_path,side))
