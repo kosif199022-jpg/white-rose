@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -46,7 +46,7 @@ def read_obj(path, cap):
 def produce(project, output):
     project=Path(project).resolve(strict=True)
     d=read_obj(project,500000)
-    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage"} or d.get("mode")!="pro":
+    if d.keys()-{"mode","fps","width","height","shots","sound","sound_mix","words","srt_file","lrc_file","lrc_unit","transitions","audio_pulse","burn_captions","storyboard_file","scene_sources","beat_cut_review","beat_cut_snap","drawing_palette","lyric_reference","sound_align_reference","sound_crossfade","sound_stage","chapters"} or d.get("mode")!="pro":
         raise ValueError("production needs a pro project with explicit timeline")
     fps=integer(d.get("fps",24),12,30)
     width=integer(d.get("width",216),64,1080)
@@ -64,6 +64,7 @@ def produce(project, output):
             raise ValueError("scene_sources requires storyboard_file")
         shots=d["shots"]
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
+    chapters=production_chapters.titles(d["chapters"],len(shots)) if "chapters" in d else None
     for s in shots:
         if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","vector","shader","diagram","poster","photo","cad","cad3d","document"):
             raise ValueError("each shot needs kind, source and frames")
@@ -311,6 +312,14 @@ def produce(project, output):
             audio=aac_preserve.copy_into(test,src_audio,aac_out)
             test=aac_out
             result.update(audio="aac_packet_copy",source_audio_preserved=True,sha256=hashlib.sha256(test.read_bytes()).hexdigest())
+        if chapters is not None:
+            chapter_out=work/"chaptered.mp4"
+            fp=shutil.which("ffprobe")
+            if not fp:raise ValueError("ffprobe required for chapters")
+            result["chapters"]=production_chapters.remux(
+                local_edit.run_tool,ff,fp,test,chapter_out,chapters,result["cut_ranges"],fps)
+            test=chapter_out
+            result["sha256"]=hashlib.sha256(test.read_bytes()).hexdigest()
         local_edit.run_tool(ff,["-v","error","-xerror","-nostdin","-protocol_whitelist","file","-f","mov","-i",str(test),"-f","null","-"],timeout=90)
         if cut_review is not None:
             result["beat_cut_review"]=beat_cut_review.report(
