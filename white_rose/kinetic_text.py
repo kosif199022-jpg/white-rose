@@ -40,7 +40,7 @@
 
 import hashlib
 import json
-import math
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.kinetic_text"
 
@@ -62,10 +62,7 @@ SCALE_MAX = 1.25
 SETTLE_S = 0.18
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(value)
+_num = gate_is_finite_num
 
 
 def _frames_hash(frames):

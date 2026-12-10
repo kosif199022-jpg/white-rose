@@ -38,7 +38,7 @@
 import hashlib
 import io
 import json
-import math
+from .numeric import gate_num_finite
 
 CAPABILITY = "film.snapwords"
 
@@ -74,14 +74,7 @@ _CUE_MAX_DURATION_S = 3.0
 _CUE_MAX_GAP_S = 0.8
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError("%s must be a number" % what)
-    out = float(value)
-    if not math.isfinite(out):
-        raise ValueError("%s must be finite" % what)
-    return out
+_num = gate_num_finite
 
 
 def _licence_ok(value):

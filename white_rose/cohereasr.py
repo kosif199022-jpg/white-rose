@@ -53,10 +53,10 @@ import difflib
 import hashlib
 import io
 import json
-import math
 
 from .foldkey import arabic_fold_key
 from .word_caption import word_caption_compile
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.cohere"
 
@@ -104,10 +104,7 @@ def _licence_ok(value):
         for ok in _OK_LICENCES)
 
 
-def _number(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(float(value))
+_number = gate_is_finite_num
 
 
 def cohere_asr_compile(words, mode="verbatim", language="ar",

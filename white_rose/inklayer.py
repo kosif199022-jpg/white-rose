@@ -42,6 +42,7 @@ import hashlib
 import io
 import json
 import math
+from .numeric import gate_is_num
 
 CAPABILITY = "film.inklayer"
 
@@ -68,9 +69,7 @@ INKLAYER_AGENT_ARC_MAX = 3.0
 _AUTHORS = ("human", "agent")
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool)
+_num = gate_is_num
 
 
 def _stroke(raw, canvas, where):

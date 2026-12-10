@@ -40,7 +40,7 @@ MIT في القلم)؛ الكود هنا من الصفر بمكتبة قياسي
 
 import hashlib
 import json
-import math
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.lyric_anchor"
 
@@ -66,10 +66,7 @@ _FOLD = {"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه",
          "ى": "ي", "ؤ": "و", "ئ": "ي", "ـ": ""}
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(value)
+_num = gate_is_finite_num
 
 
 def _normalise_word(word):

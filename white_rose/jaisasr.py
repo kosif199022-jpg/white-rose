@@ -42,7 +42,7 @@ CC BY-NC مستبعَدة.
 import hashlib
 import io
 import json
-import math
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.jais"
 
@@ -94,10 +94,7 @@ def _licence_ok(value):
         for ok in _OK_LICENCES)
 
 
-def _number(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(float(value))
+_number = gate_is_finite_num
 
 
 def _diacritic_stats(text):

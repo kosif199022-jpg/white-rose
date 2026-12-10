@@ -35,6 +35,7 @@ import json
 import math
 
 from . import grade_lut
+from .numeric import gate_is_num
 
 CAPABILITY = "film.auto_grade"
 
@@ -60,9 +61,7 @@ GAIN_RANGE = (0.5, 1.5)
 _LUMA = (0.2126, 0.7152, 0.0722)  # Rec.709
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool)
+_num = gate_is_num
 
 
 def _clean_pixels(pixels):

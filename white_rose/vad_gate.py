@@ -37,6 +37,7 @@
 import hashlib
 import json
 import math
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.vad_gate"
 
@@ -60,10 +61,7 @@ FLOOR_MAX_DBFS = -25.0
 SILENCE_DBFS = -120.0
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(value)
+_num = gate_is_finite_num
 
 
 def _dbfs(level):

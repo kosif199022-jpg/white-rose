@@ -36,6 +36,7 @@
 
 import hashlib
 import re
+from .numeric import gate_is_num
 
 CAPABILITY = "film.word_caption"
 
@@ -62,9 +63,7 @@ _STAMP_RE = re.compile(
     r"^(?:(\d+):)?([0-5]?\d):([0-5]?\d)[.,](\d{1,3})$")
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool)
+_num = gate_is_num
 
 
 def _stamp(seconds, comma=False):

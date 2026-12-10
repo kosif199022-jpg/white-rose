@@ -32,6 +32,7 @@ ffmpeg (lut3d) إطارًا بعد إطار. الفكرة والعتبات مد�
 """
 
 import hashlib
+from .numeric import gate_is_num
 
 CAPABILITY = "film.grade_lut"
 
@@ -68,9 +69,7 @@ GREY_DROP_MAX = 0.01
 _LUMA = (0.2126, 0.7152, 0.0722)  # Rec.709
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool)
+_num = gate_is_num
 
 
 def normalise_recipe(recipe):

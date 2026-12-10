@@ -43,6 +43,7 @@
 import hashlib
 import json
 import math
+from .numeric import gate_is_finite_num
 
 CAPABILITY = "film.text_on_path"
 
@@ -64,10 +65,7 @@ DIRECTIONS = ("rtl", "ltr")
 ALIGNS = ("center", "start")
 
 
-def _num(value):
-    return isinstance(value, (int, float)) \
-        and not isinstance(value, bool) \
-        and math.isfinite(value)
+_num = gate_is_finite_num
 
 
 def _placements_hash(placements):

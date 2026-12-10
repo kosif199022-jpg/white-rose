@@ -46,6 +46,7 @@ import hashlib
 import io
 import json
 import math
+from .numeric import gate_num_finite
 
 CAPABILITY = "film.phonepost"
 
@@ -79,14 +80,7 @@ _OK_LICENCES = (
     "none-used", "no-weights")
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError("%s must be a number" % what)
-    out = float(value)
-    if not math.isfinite(out):
-        raise ValueError("%s must be finite" % what)
-    return out
+_num = gate_num_finite
 
 
 def _licence_ok(value):
