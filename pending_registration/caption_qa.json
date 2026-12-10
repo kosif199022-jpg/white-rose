@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    {
+      "id": "film.caption_qa",
+      "inputs": "transcript, film{name,duration_s}, source{format,path}?, measured? | caption_text? | caption_path?, accepted?",
+      "purpose_ar": "بوابة جودة ملف الترجمة قبل الشحن: اقرأ SRT/WebVTT الحقيقي واحكم على الإعلان والتوقيت وسرعة القراءة والتخطيط والحرفية مقابل النص المنطوق واكتمال القراءة"
+    }
+  ],
+  "demo": "examples/caption_qa_demo.json",
+  "demo_sha256": "8c8628ba5ae8a25d3e40a82271ab37ca98c37a3ce12ff14e5a457bde5d34f3de",
+  "description": "قدرة جديدة من القلم الحي بعد b228ccc حتى 022c294 (1,675 كوميت)، إعادة تنفيذ مستقلة stdlib فقط من دراسة caption_qa_* في film_check.py: caption_qa_parse يقرأ SRT/WebVTT الحقيقي (ترويسة WEBVTT وكتل NOTE/STYLE/REGION وإعدادات إشارة) إلى إشارات مقاسة وأخطاء قراءة مسجلة لا مسقَطة؛ بوابة ست ضمانات (إعلان فيلم/مصدر، توقيت مرتب غير متداخل داخل الفيلم، قراءة إنسانية cps 17/20 ومدد 0.6-10ث، تخطيط سطران/42 حرفًا ورفض أشكال العرض، حرفية مقابل المنطوق، اكتمال قراءة) بأكواد caption-qa-* وإعفاءات accepted بكود دقيق+سبب، والتحذير يسحب verified حتى بعد الإعفاء. handler يقرأ caption_text/caption_path حقيقيًا (mode parse) أو يحكم على measured مُعلن. demo: نجاح SRT عربي جاهز (max_cps 8.4)، فشل اصطناعي 10 أخطاء، تحذيران قراءة/فجوة يسحبان الجاهزية.",
+  "import_line": "from . import caption_qa",
+  "module": "caption_qa",
+  "plan_triggers": "ترجمة كلمات شاشة srt vtt caption subtitles جودة ترجمة",
+  "test_file": "tests/test_caption_qa.py",
+  "tests": 24
+}
