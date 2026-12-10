@@ -3,7 +3,7 @@ from math import ceil
 import shutil
 import unicodedata
 
-from . import aac_preserve, arabic_copy, caption_vertical_safe, local_edit, media
+from . import aac_preserve, arabic_copy, caption_vertical_safe, kinetic_text, local_edit, media
 
 FONT="Noto Naskh Arabic"
 COLORS={"warm":"&H00B6DEFF","white":"&H00FFFFFF"}
@@ -34,12 +34,38 @@ def _highlight(cues, sizes):
     return decorated
 
 
+def _rise_events(text,start,stop,width,height,bottom,fps):
+    if stop-start < 6:
+        raise ValueError("kinetic captions need at least six displayed frames per cue")
+    # Use the whole authored string as one shaped unit. There are no tags
+    # inside it, and no repeated entrance with a new time origin mid-line.
+    rise=max(2,round(height*.018))
+    ramp=min(8,max(3,round(fps*.28)),stop-start-1)
+    plan=kinetic_text.kinetic_text_sample(
+        [{"word":text,"start_s":0,"end_s":(ramp+1)/fps}],fps=fps,
+        enter_s=ramp/fps,exit_s=0,rise_px=rise,highlight_scale=1)
+    out=[]
+    for step in range(ramp):
+        state=plan["frames"][step]["words"][0]
+        opacity=.25+.75*state["opacity"]
+        alpha=round(255*(1-opacity))
+        y=height-bottom+round(state["dy_px"])
+        overrides=rf"{{\pos({width//2},{y})\alpha&H{alpha:02X}&}}"
+        out.append((start+step,start+step+1,overrides+text))
+    out.append((start+ramp,stop,rf"{{\pos({width//2},{height-bottom})}}"+text))
+    return out,plan["sha256"]
+
+
 def compile_ass(spec, cues, width, height, fps, frames):
-    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout","backplate","word_highlight"}:
-        raise ValueError("burn_captions accepts style, copy_check, layout, backplate and word_highlight")
+    if not isinstance(spec,dict) or set(spec)-{"style","copy_check","layout","backplate","word_highlight","motion"}:
+        raise ValueError("burn_captions accepts style, copy_check, layout, backplate, word_highlight and motion")
     style=spec.get("style","warm")
     if not isinstance(style,str) or style not in COLORS:
         raise ValueError("burn_captions style must be warm or white")
+    motion="motion" in spec
+    if motion and (spec["motion"]!="soft_rise" or spec.get("layout")!="vertical_safe"
+                   or "backplate" in spec or "word_highlight" in spec):
+        raise ValueError("soft_rise motion needs vertical_safe and does not combine with backplate or word_highlight")
     media.captions({"words":cues})
     size=max(14,round(min(width,height)*.085))
     margin=max(4,round(width*.085))
@@ -54,7 +80,7 @@ def compile_ass(spec, cues, width, height, fps, frames):
     if "backplate" in spec and (spec["backplate"]!="dark" or layout is None):
         raise ValueError("dark caption backplate requires vertical_safe layout")
     # Infer the base direction for the whole highlighted line, not each span.
-    encoding=-1 if "word_highlight" in spec else 1
+    encoding=-1 if "word_highlight" in spec or motion else 1
     head=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -85,6 +111,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         pages=_highlight(cues,spec["word_highlight"])
     events=[]
     covered=[]
+    pose_counts=[]
+    pose_hashes=[]
     for i,cue in enumerate(cues):
         text=cue["text"]
         if any(c in "{}\\<>" or unicodedata.category(c)[0]=="C" for c in text):
@@ -99,9 +127,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             centiseconds=frame*100//fps
             return f"{centiseconds//360000}:{centiseconds//6000%60:02}:{centiseconds//100%60:02}.{centiseconds%100:02}"
         display=pages[i] if pages is not None else text
-        events.append(f"Dialogue: 0,{stamp(start)},{stamp(stop)},Caption,,0,0,0,,{display}")
+        if motion:
+            poses,pose_hash=_rise_events(display,start,stop,width,height,bottom,fps)
+            pose_counts.append(len(poses))
+            pose_hashes.append(pose_hash)
+        else:
+            poses=[(start,stop,display)]
+        events.extend(f"Dialogue: 0,{stamp(a)},{stamp(b)},Caption,,0,0,0,,{line}"
+                      for a,b,line in poses)
         covered.append([start,stop])
     details={"style":style,"font":FONT,"cue_frame_ranges":covered}
+    if motion:
+        caption_vertical_safe.prepare(width,height,len(events))
+        details["motion"]={"preset":"soft_rise","event_counts":pose_counts,
+                           "plan_sha256":pose_hashes}
     if pages is not None:
         details["word_highlight"]={"page_sizes":spec["word_highlight"],"active_hex":"#FFE45E",
                                    "timing":"exact_authored_word_intervals","layout":"fixed_full_line"}
@@ -171,7 +210,19 @@ def render(ff, source, target, ass, expected, *, contrast_reference=None):
         raise ValueError(f"burn_captions requires the {FONT} font")
     if "layout" in expected:
         layout=expected["layout"]
-        layout["cue_boxes_px"]=caption_vertical_safe.verify(ff,ass,layout,len(expected["cue_frame_ranges"]))
+        motion=expected.get("motion")
+        if motion:
+            bounds=caption_vertical_safe.verify(ff,ass,layout,sum(motion["event_counts"]),opaque=True)
+            i=0
+            layout["cue_boxes_px"]=[]
+            for n in motion["event_counts"]:
+                b=bounds[i:i+n]
+                layout["cue_boxes_px"].append([min(x[0] for x in b),min(x[1] for x in b),
+                                               max(x[2] for x in b),max(x[3] for x in b)])
+                i+=n
+            motion["verified_raster_poses"]=i
+        else:
+            layout["cue_boxes_px"]=caption_vertical_safe.verify(ff,ass,layout,len(expected["cue_frame_ranges"]))
         if "word_highlight" in expected:
             # Fix the plate to the union of measured boxes on the same page.
             # Accent-colored edge pixels can cross the luma threshold by 1 px.
