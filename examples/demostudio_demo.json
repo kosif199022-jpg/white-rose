@@ -1,0 +1,396 @@
+{
+ "capabilities": 213,
+ "demostudio_failure": {
+  "by_code": {
+   "demostudio-licence": 1,
+   "demostudio-unknown-ref": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "voice-led",
+    "diagram",
+    "screenshot",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "demo, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "words drive/validate duration",
+     "stage": "voice-led",
+     "status": "covered"
+    },
+    {
+     "note": "grid layout, edges measured",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "focus + letterbox measured",
+     "stage": "screenshot",
+     "status": "covered"
+    },
+    {
+     "note": "SRT cues + coverage/speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "demostudio_ready": false,
+  "demostudio_verified": true,
+  "errors": 2,
+  "facts": {
+   "duration_s": 16.9,
+   "frames": 507,
+   "sha256": "d2a125b0ff53b35b41f9fa3af71965a98bee457b16675ff0970c5796dc2b896d",
+   "steps": 4,
+   "words": 27
+  },
+  "findings": [
+   {
+    "code": "demostudio-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; the demo host stays outside",
+    "message": "licence 'GPL-3.0' is not contract-only",
+    "severity": "error"
+   },
+   {
+    "code": "demostudio-unknown-ref",
+    "guarantee": "diagram",
+    "hint": "point every edge/highlight at a node",
+    "message": "diagram reference(s) unresolved: ['output->ghost']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "demostudio: 2 error(s), 0 warning(s), demostudio_ready=False — BLOCKED\n[demostudio-licence] licence 'GPL-3.0' is not contract-only\n[demostudio-unknown-ref] diagram reference(s) unresolved: ['output->ghost']",
+  "waived": [],
+  "warnings": 0
+ },
+ "demostudio_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "voice-led",
+    "diagram",
+    "screenshot",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "demo, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "words drive/validate duration",
+     "stage": "voice-led",
+     "status": "covered"
+    },
+    {
+     "note": "grid layout, edges measured",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "focus + letterbox measured",
+     "stage": "screenshot",
+     "status": "covered"
+    },
+    {
+     "note": "SRT cues + coverage/speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "demostudio_ready": true,
+  "demostudio_verified": true,
+  "errors": 0,
+  "facts": {
+   "duration_s": 16.9,
+   "frames": 507,
+   "sha256": "4363cec86dc23e9d4421e7d14c3a48f7f4f8c01b5a88984287d517b576da4daf",
+   "steps": 4,
+   "words": 27
+  },
+  "findings": [],
+  "ok": true,
+  "text": "demostudio: 0 error(s), 0 warning(s), demostudio_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "demostudio_warnings": {
+  "by_code": {
+   "demostudio-silent-step": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "voice-led",
+    "diagram",
+    "screenshot",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "demo, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "words drive/validate duration",
+     "stage": "voice-led",
+     "status": "covered"
+    },
+    {
+     "note": "grid layout, edges measured",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "focus + letterbox measured",
+     "stage": "screenshot",
+     "status": "covered"
+    },
+    {
+     "note": "SRT cues + coverage/speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "demostudio_ready": true,
+  "demostudio_verified": true,
+  "errors": 0,
+  "facts": {
+   "duration_s": 16.9,
+   "frames": 507,
+   "sha256": "5bb8c5c6a365edf8217dbc2ec38994e6da6c3f35d3e11da4ff3cd2505965199a",
+   "steps": 4,
+   "words": 21
+  },
+  "findings": [
+   {
+    "code": "demostudio-silent-step",
+    "guarantee": "voice-led",
+    "hint": "narrate every step or accept silence",
+    "message": "step(s) with no narration: ['code']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "demostudio: 0 error(s), 1 warning(s), demostudio_ready=True — SHIPS\n[demostudio-silent-step] step(s) with no narration: ['code']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "fps": 30.0,
+  "height": 720.0,
+  "sha256": "4363cec86dc23e9d4421e7d14c3a48f7f4f8c01b5a88984287d517b576da4daf",
+  "stats": {
+   "caption_coverage": 1.0,
+   "duration_s": 16.9,
+   "edges": 2,
+   "fast_captions": [],
+   "focus_outside": [],
+   "frames": 507,
+   "heavy_letterbox": [],
+   "long_code_lines": [],
+   "long_steps": [],
+   "narration_overflow": [],
+   "nodes": 3,
+   "silent_steps": [],
+   "steps": 4,
+   "unknown_refs": [],
+   "words": 27
+  },
+  "steps": [
+   {
+    "caption": "welcome to the dawn demo",
+    "caption_cps": 8.0,
+    "duration_derived": false,
+    "duration_s": 3.0,
+    "edges": [],
+    "end_s": 3.0,
+    "frames": 90,
+    "heading": "Dawn Demo",
+    "highlight": "",
+    "id": "intro",
+    "kind": "title",
+    "lines": [],
+    "longest_line": 0,
+    "narration": "welcome to the dawn demo",
+    "nodes": [],
+    "shot": null,
+    "start_s": 0.0,
+    "unknown_refs": [],
+    "words": 5,
+    "words_per_s": 1.667
+   },
+   {
+    "caption": "storyboard drives the demo",
+    "caption_cps": 4.333,
+    "duration_derived": false,
+    "duration_s": 6.0,
+    "edges": [
+     {
+      "from": "input",
+      "label": "",
+      "length": 373.334,
+      "to": "process"
+     },
+     {
+      "from": "process",
+      "label": "",
+      "length": 373.333,
+      "to": "output"
+     }
+    ],
+    "end_s": 9.0,
+    "frames": 180,
+    "heading": "",
+    "highlight": "process",
+    "id": "flow",
+    "kind": "diagram",
+    "lines": [],
+    "longest_line": 0,
+    "narration": "the storyboard drives timing layout captions and the render",
+    "nodes": [
+     {
+      "cx": 266.666,
+      "cy": 255.0,
+      "h": 90.0,
+      "id": "input",
+      "label": "Input",
+      "w": 298.667,
+      "x": 117.333,
+      "y": 210.0
+     },
+     {
+      "cx": 640.0,
+      "cy": 255.0,
+      "h": 90.0,
+      "id": "process",
+      "label": "Process",
+      "w": 298.667,
+      "x": 490.667,
+      "y": 210.0
+     },
+     {
+      "cx": 1013.333,
+      "cy": 255.0,
+      "h": 90.0,
+      "id": "output",
+      "label": "Output",
+      "w": 298.667,
+      "x": 864.0,
+      "y": 210.0
+     }
+    ],
+    "shot": null,
+    "start_s": 3.0,
+    "unknown_refs": [],
+    "words": 9,
+    "words_per_s": 1.5
+   },
+   {
+    "caption": "focus stays inside",
+    "caption_cps": 3.6,
+    "duration_derived": false,
+    "duration_s": 5.0,
+    "edges": [],
+    "end_s": 14.0,
+    "frames": 150,
+    "heading": "",
+    "highlight": "",
+    "id": "screen",
+    "kind": "screenshot",
+    "lines": [],
+    "longest_line": 0,
+    "narration": "the focus rectangle stays inside the shot",
+    "nodes": [],
+    "shot": {
+     "focus": {
+      "h": 450.0,
+      "w": 800.0,
+      "x": 400.0,
+      "y": 200.0
+     },
+     "focus_inside": true,
+     "height": 900.0,
+     "letterbox_fraction": 0.0,
+     "pad_x": 0.0,
+     "pad_y": 0.0,
+     "scale": 0.8,
+     "width": 1600.0
+    },
+    "start_s": 9.0,
+    "unknown_refs": [],
+    "words": 7,
+    "words_per_s": 1.4
+   },
+   {
+    "caption": "one command renders it",
+    "caption_cps": 7.586,
+    "duration_derived": true,
+    "duration_s": 2.9,
+    "edges": [],
+    "end_s": 16.9,
+    "frames": 87,
+    "heading": "",
+    "highlight": "",
+    "id": "code",
+    "kind": "code",
+    "lines": [
+     "pen demo storyboard.json",
+     "ffmpeg -f concat -i manifest.txt"
+    ],
+    "longest_line": 32,
+    "narration": "one command renders the whole demo",
+    "nodes": [],
+    "shot": null,
+    "start_s": 14.0,
+    "unknown_refs": [],
+    "words": 6,
+    "words_per_s": 2.069
+   }
+  ],
+  "title": "dawn-demo",
+  "width": 1280.0
+ },
+ "sha256": "60040873ff492f00b10457d98423b6cb45f18a93c265eaa88da4e92a556b119f"
+}
