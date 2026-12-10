@@ -303,7 +303,7 @@ class GateTests(unittest.TestCase):
 class RegistrationTests(unittest.TestCase):
     def test_registered_164(self):
         self.assertIn("film.fontstack", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 170)
+        self.assertEqual(len(core.HANDLERS), 171)
 
     def test_plan_trigger(self):
         steps = core.plan("fontstack مكدس خطوط توفو")["steps"]
