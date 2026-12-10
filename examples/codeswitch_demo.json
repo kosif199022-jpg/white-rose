@@ -1,0 +1,433 @@
+{
+ "capabilities": 164,
+ "codeswitch_failure": {
+  "by_code": {
+   "codeswitch-digits-present": 1,
+   "codeswitch-film-undeclared": 1,
+   "codeswitch-latin-heavy": 1,
+   "codeswitch-measured-mismatch": 1,
+   "codeswitch-output-failed": 1,
+   "codeswitch-sha-mismatch": 1,
+   "codeswitch-source-undeclared": 1,
+   "codeswitch-span-offsets": 1,
+   "codeswitch-switch-density": 1,
+   "codeswitch-unvocalised-arabic": 1,
+   "codeswitch-verbatim-broken": 1
+  },
+  "codeswitch_ready": false,
+  "codeswitch_verified": false,
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "verbatim",
+    "timing",
+    "density",
+    "balance",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر والنص واللهجة معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات تبلّط المدخل تمامًا",
+     "stage": "verbatim",
+     "status": "covered"
+    },
+    {
+     "note": "نموذج فونيم + مقاطع + أرقام",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "عدد التبديلات وكثافتها محدودان",
+     "stage": "density",
+     "status": "covered"
+    },
+    {
+     "note": "عربية أولًا والتشكيل مرئي",
+     "stage": "balance",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات معاد اشتقاقها والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "غناء التبديل يبقى عند محرك الصوت",
+     "stage": "sing",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 9,
+  "facts": {
+   "arabic_share": 0.285714,
+   "dialect": "egyptian",
+   "digit_count": 3,
+   "duration_s": 5.75,
+   "langs": [
+    "en",
+    "ar-EG",
+    "en",
+    "ar-EG",
+    "en",
+    "ar-EG",
+    "en",
+    "ar-EG",
+    "num",
+    "en"
+   ],
+   "latin_share": 0.642857,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "span_count": 10,
+   "switch_count": 9,
+   "vocal_ratio": 0.133333,
+   "word_count": 14
+  },
+  "findings": [
+   {
+    "code": "codeswitch-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (lyric/dua sheet)",
+    "message": "text source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-verbatim-broken",
+    "guarantee": "verbatim",
+    "hint": "ship codeswitch_spans(...) verbatim",
+    "message": "shipped span texts do not reproduce the declared text verbatim",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-span-offsets",
+    "guarantee": "verbatim",
+    "hint": "offsets tile [0, len(text)) in order",
+    "message": "1 shipped span(s) break the offset tiling of the text",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-measured-mismatch",
+    "guarantee": "timing",
+    "hint": "ship codeswitch_spans(...) verbatim",
+    "message": "shipped spans are not the declared text's segmentation/timing",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-switch-density",
+    "guarantee": "density",
+    "hint": "keep one language per phrase",
+    "message": "9 language switches over 14 words is too dense to sing/read",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-latin-heavy",
+    "guarantee": "balance",
+    "hint": "translate or trim the English",
+    "message": "Latin is 64% of words (max 60%): this production is Arabic-first",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-unvocalised-arabic",
+    "guarantee": "balance",
+    "hint": "vocalise the Arabic (tashkeel)",
+    "message": "only 13% of Arabic letters vocalised: span timing is approximate",
+    "severity": "warning"
+   },
+   {
+    "code": "codeswitch-digits-present",
+    "guarantee": "balance",
+    "hint": "spell digits as they are sung",
+    "message": "3 digit(s) present: spoken form must be confirmed",
+    "severity": "warning"
+   },
+   {
+    "code": "codeswitch-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin text+spans+switches",
+    "severity": "error"
+   },
+   {
+    "code": "codeswitch-output-failed",
+    "guarantee": "output",
+    "hint": "fix the segmentation before shipping",
+    "message": "the codeswitch segmentation failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "codeswitch: 9 error(s), 2 warning(s), codeswitch_ready=False — BLOCKED\n[codeswitch-film-undeclared] film name not declared\n[codeswitch-source-undeclared] text source not declared\n[codeswitch-verbatim-broken] shipped span texts do not reproduce the declared text verbatim\n[codeswitch-span-offsets] 1 shipped span(s) break the offset tiling of the text\n[codeswitch-measured-mismatch] shipped spans are not the declared text's segmentation/timing\n[codeswitch-switch-density] 9 language switches over 14 words is too dense to sing/read\n[codeswitch-latin-heavy] Latin is 64% of words (max 60%): this production is Arabic-first\n[codeswitch-unvocalised-arabic] only 13% of Arabic letters vocalised: span timing is approximate\n[codeswitch-digits-present] 3 digit(s) present: spoken form must be confirmed\n[codeswitch-sha-mismatch] sha256 does not pin text+spans+switches\n[codeswitch-output-failed] the codeswitch segmentation failed",
+  "waived": [],
+  "warnings": 2
+ },
+ "codeswitch_success": {
+  "by_code": {},
+  "codeswitch_ready": true,
+  "codeswitch_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "verbatim",
+    "timing",
+    "density",
+    "balance",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر والنص واللهجة معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات تبلّط المدخل تمامًا",
+     "stage": "verbatim",
+     "status": "covered"
+    },
+    {
+     "note": "نموذج فونيم + مقاطع + أرقام",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "عدد التبديلات وكثافتها محدودان",
+     "stage": "density",
+     "status": "covered"
+    },
+    {
+     "note": "عربية أولًا والتشكيل مرئي",
+     "stage": "balance",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات معاد اشتقاقها والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "غناء التبديل يبقى عند محرك الصوت",
+     "stage": "sing",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "arabic_share": 0.875,
+   "dialect": "egyptian",
+   "digit_count": 0,
+   "duration_s": 3.786,
+   "langs": [
+    "ar-EG",
+    "en",
+    "ar-EG"
+   ],
+   "latin_share": 0.125,
+   "sha256": "e926adc4a764eca4aa6bde0f4a1b8b1671c55b325ab22bf3013dbd5ebba03e59",
+   "span_count": 3,
+   "switch_count": 2,
+   "vocal_ratio": 1.0,
+   "word_count": 8
+  },
+  "findings": [],
+  "ok": true,
+  "text": "codeswitch: 0 error(s), 0 warning(s), codeswitch_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "codeswitch_warnings": {
+  "by_code": {
+   "codeswitch-latin-share": 1,
+   "codeswitch-many-switches": 1
+  },
+  "codeswitch_ready": false,
+  "codeswitch_verified": false,
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "verbatim",
+    "timing",
+    "density",
+    "balance",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والمصدر والنص واللهجة معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات تبلّط المدخل تمامًا",
+     "stage": "verbatim",
+     "status": "covered"
+    },
+    {
+     "note": "نموذج فونيم + مقاطع + أرقام",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "عدد التبديلات وكثافتها محدودان",
+     "stage": "density",
+     "status": "covered"
+    },
+    {
+     "note": "عربية أولًا والتشكيل مرئي",
+     "stage": "balance",
+     "status": "covered"
+    },
+    {
+     "note": "النطاقات معاد اشتقاقها والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "غناء التبديل يبقى عند محرك الصوت",
+     "stage": "sing",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "arabic_share": 0.6,
+   "dialect": "egyptian",
+   "digit_count": 0,
+   "duration_s": 4.476,
+   "langs": [
+    "ar-EG",
+    "en",
+    "ar-EG",
+    "en",
+    "ar-EG",
+    "en"
+   ],
+   "latin_share": 0.4,
+   "sha256": "ef75905d47c63f246200d7b912440a508449f9cb9baff2feff2d2810583592db",
+   "span_count": 6,
+   "switch_count": 5,
+   "vocal_ratio": 1.0,
+   "word_count": 10
+  },
+  "findings": [
+   {
+    "code": "codeswitch-many-switches",
+    "guarantee": "density",
+    "hint": "check each switch is intentional",
+    "message": "5 language switches in one line",
+    "severity": "warning"
+   },
+   {
+    "code": "codeswitch-latin-share",
+    "guarantee": "balance",
+    "hint": "check the Arabic-first balance",
+    "message": "Latin is 40% of words",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "codeswitch: 0 error(s), 2 warning(s), codeswitch_ready=False — SHIPS\n[codeswitch-many-switches] 5 language switches in one line\n[codeswitch-latin-share] Latin is 40% of words",
+  "waived": [],
+  "warnings": 2
+ },
+ "sample_spans": {
+  "arabic_share": 0.875,
+  "arabic_words": 7,
+  "dialect": "egyptian",
+  "digit_count": 0,
+  "duration_s": 3.786,
+  "has_digits": false,
+  "latin_share": 0.125,
+  "latin_words": 1,
+  "rate": 1.0,
+  "sha256": "e926adc4a764eca4aa6bde0f4a1b8b1671c55b325ab22bf3013dbd5ebba03e59",
+  "span_count": 3,
+  "spans": [
+   {
+    "duration_s": 2.186,
+    "end": 35,
+    "kind": "arabic",
+    "lang": "ar-EG",
+    "letters": 17,
+    "said": "jaː rabb ʔalbiː maʕaːk daːjmaː",
+    "start": 0,
+    "text": "يَا رَبِّ قَلْبِي مَعَاكْ دَايْمًا ",
+    "unvocalised": false,
+    "vocal_ratio": 1.0,
+    "vocalised": true,
+    "vocalised_letters": 17,
+    "word_count": 5
+   },
+   {
+    "duration_s": 0.66,
+    "end": 43,
+    "kind": "latin",
+    "lang": "en",
+    "start": 35,
+    "syllable_count": 3,
+    "text": "forever ",
+    "word_count": 1
+   },
+   {
+    "duration_s": 0.94,
+    "end": 55,
+    "kind": "arabic",
+    "lang": "ar-EG",
+    "letters": 7,
+    "said": "jaː ħabiːbiː",
+    "start": 43,
+    "text": "يَا حَبِيبِي",
+    "unvocalised": false,
+    "vocal_ratio": 1.0,
+    "vocalised": true,
+    "vocalised_letters": 7,
+    "word_count": 2
+   }
+  ],
+  "status": "completed",
+  "switch_count": 2,
+  "switch_points": [
+   {
+    "from_kind": "arabic",
+    "from_lang": "ar-EG",
+    "offset": 35,
+    "to_kind": "latin",
+    "to_lang": "en"
+   },
+   {
+    "from_kind": "latin",
+    "from_lang": "en",
+    "offset": 43,
+    "to_kind": "arabic",
+    "to_lang": "ar-EG"
+   }
+  ],
+  "text": "يَا رَبِّ قَلْبِي مَعَاكْ دَايْمًا forever يَا حَبِيبِي",
+  "unvocalised_arabic_share": 0.0,
+  "vocal_ratio": 1.0,
+  "word_count": 8
+ },
+ "sha256": "5ce392be8d1adab88aab0f6ccdec43cccf9809ebf4cb3b247150e19389b975be"
+}
