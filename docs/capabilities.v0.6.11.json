@@ -1433,5 +1433,19 @@
   "inputs": "film{name}, licence, canvas, steps, looks, min_zoom?, rendered? | canvas+steps+looks, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.readback",
+  "purpose": "بوابة قراءة المخطط الراجعة: آخر نسخة تُقرأ وتُهشَّم عقدة عقدة وحافة حافة وتُقارن بآخر نسخة للوكيل — المضاف والمحذوف والمنقول والمعاد تسميته والمغيَّر حجمه وحوافه — والتغييرات مؤطَّرة بثوانٍ معلنة وصندوق تغيير، ونسخة الوكيل مثبّتة بالهاش للاسترجاع وخطوات التراجع تُعدّ، ورسم PNG وSVG بالتغييرات مؤطَّرة — تحكم على أن الوكيل رأى تعديلات الإنسان قبل أن يكمل",
+  "inputs": "film{name}, licence, versions, read_back_version?, outline_s?, rendered? | versions, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.gridinspect",
+  "purpose": "بوابة فحص اللوحة بشبكة مغطاة: اللوحة تُقسم خلايا مسمّاة (حروف أعمدة وأرقام صفوف وخطوط رئيسة) وكل عنصر يُقاس — خلاياه الممتدة وانحرافه عن الشبكة وهدف التصاقه والتراكبات والهوامش وخارج اللوحة والخلايا المزدحمة والفارغة — ورقع #id تُطبق على عناصر مسمّاة فقط والمجهول يُرفض، ورسم PNG وSVG بتراكب الشبكة ومعرّفات العناصر ليقرأه الوكيل قبل الشحن",
+  "inputs": "film{name}, licence, canvas, elements, cell?, major_every?, patches?, rendered? | canvas+elements, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
