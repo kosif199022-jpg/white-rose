@@ -1524,5 +1524,19 @@
   "inputs": "board{name}, licence, title, clips, width?, height?, fps?, padding?, corner_radius?, background?, cursor_smoothing?, rendered? | title+clips, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.recordly",
+  "purpose": "بوابة إطار مشروع التسجيل: مشاهد تُبلَّط بدقة الإطار داخل لوحة بحشوة خلفية ونصف قطر زوايا ومستطيل محتوى مقيس، وكاميرا ويب صورة-داخل-صورة بزاوية وحجم وشكل تُجمَّع إلى مستطيلات بكسل وسفرها بين المشاهد يُقاس وحركتها تُخفَّف عبر انتقال، وحجبها لمستطيل التركيز ومنطقة أمان التعليق يُحسب، وتغطية التعليقات وسرعة قراءتها وتشوه نسبة التصدير تُقاس، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان إطارات قبل الشحن",
+  "inputs": "board{name}, licence, title, scenes, width?, height?, fps?, padding?, corner_radius?, background?, webcam_margin?, transition_s?, rendered? | title+scenes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.focuszone",
+  "purpose": "بوابة مناطق تركيز العرض الصامت: نصّ ضربات تركيز/واسعة يُبلّط خط المخرجات بدقة الإطار، وكاميرا قصّ متمركزة على مستطيل التركيز عند تكبير الضربة ومحصورة داخل المصدر مع قياس الاحتواء والهوامش، وانتقال كاميرا مخفف smoothstep سفره وسرعته يُسمّيان، ومعدل التقاط يُقاس ضد المطلوب ونقصه فشل صلب، وتغطية تعليقات وسرعة قراءتها تُقاسان والضربات الصامتة تُسمّى، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
+  "inputs": "board{name}, licence, title, beats, width?, height?, source_width?, source_height?, fps?, capture_fps?, required_fps?, transition_s?, rendered? | title+beats, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
