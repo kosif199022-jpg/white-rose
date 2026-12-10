@@ -39,6 +39,7 @@ WORKERS={
     "lua":("lua","river_lanterns.lua",None),
     "fennel":("lua5.4","copper_fern.fnl",None),
     "nadesiko":("node","rosette.nako3",None),
+    "metafont":("mf","ribbed_vault.mf",None),
 }
 
 def _fennel_profile():
@@ -104,6 +105,32 @@ def _nadesiko_geometry(exe, path, seed, work):
         lines.append(f"{colors[i%len(colors)]} 1.5 {i*.047:.3f} {.31+i*.047:.3f} "+
                      " ".join(f"{x:.9f}" for x in geometry))
     return "\n".join(lines).encode("ascii"), version
+
+
+def _metafont_geometry(exe,path,seed,work):
+    version=_run([exe,"--version"],work).decode("ascii",errors="replace").splitlines()
+    if not version or not re.fullmatch(r"Metafont [0-9.]+(?: \([^\r\n]{1,110}\))?",version[0]):
+        raise ValueError("unexpected METAFONT compiler")
+    source=path.read_text(encoding="ascii")
+    if source.count("__LIFT__")!=1 or source.count("__SKEW__")!=1:
+        raise ValueError("invalid bundled METAFONT template")
+    source=source.replace("__LIFT__",str(seed%19)).replace("__SKEW__",str(seed%13))
+    worker=Path(work)/"vault.mf"
+    worker.write_text(source,encoding="ascii")
+    output=_run([exe,"-ini","-interaction=nonstopmode","-halt-on-error","-no-mktex=mf",
+                 "-no-parse-first-line",worker.name],work).decode("ascii",errors="strict")
+    points=re.findall(r"^>> +\((\d+(?:\.\d+)?),(\d+(?:\.\d+)?)\)(?: +\))?[ \t]*$",output,re.M)
+    if len(points)!=9*41 or sum(row.startswith(">>") for row in output.splitlines())!=len(points):
+        raise ValueError("expected 369 METAFONT sample pairs")
+    colors=("#e8c59a","#ecbd95","#edab85","#d18f87","#c47f8d","#b777a6","#9c73ad","#89649f","#795b95")
+    strokes=[]
+    for i,color in enumerate(colors):
+        start=.045*i
+        geom=" ".join(x+" "+y for x,y in points[41*i:41*(i+1)])
+        strokes.append(f"{color} {2.15-.12*i:.2f} {start:.3f} {start+.40:.3f} "+geom)
+    return "\n".join(strokes).encode("ascii"),{
+        "runtime":version[0],"geometry_points":len(points),
+        "worker_sha256":hashlib.sha256(worker.read_bytes()).hexdigest()}
 
 
 def _runtime(language, command):
@@ -192,6 +219,8 @@ def make_scene(spec, folder):
                     raise ValueError("unexpected Fennel or Lua version")
                 raw=_run([exe,str(checked),str(path),str(seed)],work)
                 profile_proof={"runtime":version,"compiler_sha256":FENNEL_SHA256}
+            elif lang=="metafont":
+                raw,profile_proof=_metafont_geometry(exe,path,seed,work)
             elif lang=="nadesiko":
                 raw,version=_nadesiko_geometry(exe,path,seed,work)
                 profile_proof={"runtime":f"Nadesiko {version} on Node.js"}
