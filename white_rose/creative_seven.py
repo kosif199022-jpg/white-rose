@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import wave
 
-from . import local_edit, produce, spark_burst
+from . import creative_rapier, local_edit, produce, spark_burst
 
 WIDTH, HEIGHT, FPS = 216, 384, 24
 ACTIVE, HOLD, CINEMA = 48, 24, 24
@@ -138,12 +138,12 @@ def _art(seed):
     return paper,motifs
 
 
-def painted_frames(seed, onset):
+def painted_frames(seed, onset, *, motion=None):
     from PIL import Image, ImageDraw
     from PIL.ImageChops import multiply
 
     paper,motifs=_art(seed)
-    y,hits=seal_positions(onset)
+    y,hits=seal_positions(onset) if motion is None else motion
     if not hits or hits[0]!=onset:
         raise ValueError("contact and audio onset do not match")
     fx=spark_burst.prepare({"x":150,"y":278,"frame":hits[0],"duration":12,"count":28,
@@ -169,7 +169,7 @@ def painted_frames(seed, onset):
         yield Image.frombytes("RGB",im.size,spark_burst.apply(im.tobytes(),WIDTH,HEIGHT,f,fx))
 
 
-def render(audio, output, *, seed=2026):
+def render(audio, output, *, seed=2026, rapier_runtime=None):
     if type(seed) is not int or not 0<=seed<=2**32-1:
         raise ValueError("seed must be an unsigned 32-bit integer")
     ff=shutil.which("ffmpeg")
@@ -180,8 +180,12 @@ def render(audio, output, *, seed=2026):
     if not marks:
         raise ValueError("no reliable audio onset in the first shot's impact window")
     onset=max(marks,key=lambda f:(-abs(f-24),-f))
-    tracks,hits=seal_positions(onset)
-    if max(tracks)>279 or hits[0]!=onset:
+    if rapier_runtime is None:
+        tracks,hits=seal_positions(onset)
+        physics={"engine":"white_rose_plane","max_penetration_px":0.}
+    else:
+        tracks,hits,physics=creative_rapier.simulate(rapier_runtime,onset)
+    if hits[0]!=onset:
         raise ValueError("contact proof failed")
     output=Path(output).absolute()
     if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():
@@ -189,7 +193,7 @@ def render(audio, output, *, seed=2026):
     with tempfile.TemporaryDirectory(prefix=".seven-creative-",dir=output.parent) as d:
         work=Path(d)
         hashes=[]
-        for i,im in enumerate(painted_frames(seed,onset)):
+        for i,im in enumerate(painted_frames(seed,onset,motion=(tracks,hits))):
             hashes.append(hashlib.sha256(im.tobytes()).hexdigest())
             im.save(work/f"ink{i:03}.png",compress_level=1)
         local_edit.run_tool(ff,["-v","error","-nostdin","-protocol_whitelist","file",
@@ -207,7 +211,7 @@ def render(audio, output, *, seed=2026):
               "first_contact_frame":hits[0],"contact_frames":hits,"spark_start_frame":onset,
               "spark_end_frame_exclusive":onset+12,"drawn_source_frames":len(set(hashes)),
               "max_seal_center_y":max(tracks),"reading_hold_frames":HOLD,"native_blender_frames":CINEMA,
-              "uses_external_mcp":False}}
+              "physics":physics,"uses_external_mcp":False}}
 
 
 def main():
@@ -215,9 +219,10 @@ def main():
     parser.add_argument("audio",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--seed",type=int,default=2026)
+    parser.add_argument("--rapier-runtime",type=Path,help="explicit pinned Rapier CJS file")
     a=parser.parse_args()
     try:
-        print(json.dumps(render(a.audio,a.output,seed=a.seed),indent=2))
+        print(json.dumps(render(a.audio,a.output,seed=a.seed,rapier_runtime=a.rapier_runtime),indent=2))
     except (OSError,ValueError,wave.Error) as exc:
         parser.exit(2,f"{exc}\n")
 
