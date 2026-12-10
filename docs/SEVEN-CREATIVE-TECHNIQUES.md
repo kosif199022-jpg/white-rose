@@ -28,3 +28,27 @@ These are independently implemented uses of the seven lessons and existing
 White Rose helpers. They do not imply complete migration of seven external
 products. The receipt distinguishes the native Blender render and the other
 techniques and records contact, spark interval, hold, and frame counts.
+
+## Optional native Rapier physics
+
+The default pure-Python collider still works with no Node install. To actually
+run the original Rapier WASM engine, explicitly supply its reviewed
+`rapier.cjs`. The [official Apache-2.0 npm package](https://www.npmjs.com/package/@dimforge/rapier3d-compat/v/0.19.2)
+is pinned to 0.19.2. Obtain the package from npm, check its package integrity
+against the [official release metadata](https://registry.npmjs.org/@dimforge%2frapier3d-compat/0.19.2),
+then extract `package/rapier.cjs`. The production process accepts only SHA256
+`84b8a4425c8930a627451178c1bb01586ba6c47d93f6f25c80f7af0ca7f1760f`
+and verifies it again before execution. It will not auto-install or silently
+fall back if you request native mode and provide a bad runtime.
+
+```bash
+python -m white_rose.creative_seven score.wav native-rapier.mp4 \
+  --rapier-runtime /path/to/rapier.cjs > native-receipt.json
+```
+
+The native worker varies only the initial launch velocity so the engine's
+first actual collider event aligns with the measured onset; it does not move
+any recorded event or drawn frame afterwards. It passes sampled WASM positions
+to the ink renderer and records engine, version, first native contact and
+maximum floor penetration. This is the native Rapier engine, **not** the React
+Three Fiber/React wrapper. The module is not bundled in this repository.
