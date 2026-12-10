@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import camera_2d, camera_roll, drawing_exposure, drifting_petals, edge_vignette, focus_light, focus_rack, highlight_glow, iris_aperture, motion_wave, spark_burst
+from . import camera_2d, camera_roll, drawing_exposure, drifting_petals, edge_vignette, foil_sweep, focus_light, focus_rack, highlight_glow, iris_aperture, motion_wave, spark_burst
 from .drawing import ink_schema, paint, paper, rain
 from .production import integer
 from .rig_motion import rig
@@ -59,6 +59,8 @@ def render(src,dest, *, palette_overrides=None):
              if "motion_wave" in data else None)
     rack = (focus_rack.prepare(data["focus_rack"], w, h, frames)
             if "focus_rack" in data else None)
+    foil = (foil_sweep.prepare(data["foil_sweep"], w, h, frames)
+            if "foil_sweep" in data else None)
     glow = highlight_glow.prepare(data["highlight_glow"]) if "highlight_glow" in data else None
     aperture=(iris_aperture.prepare(data["iris_aperture"],w,h,frames)
               if "iris_aperture" in data else None)
@@ -120,6 +122,8 @@ def render(src,dest, *, palette_overrides=None):
                     pixels = focus_rack.apply(pixels, w, h, i, rack)
                 if mask is not None:
                     pixels=focus_light.apply(pixels,w,h,mask)
+                if foil is not None:
+                    pixels=foil_sweep.apply(pixels,w,h,i,foil)
                 if glow is not None:
                     pixels=highlight_glow.apply(pixels,w,h,glow)
                 if petals is not None:
@@ -145,6 +149,7 @@ def render(src,dest, *, palette_overrides=None):
             **({"spark_burst":sparks[0]} if sparks is not None else {}),
             **({"motion_wave":waves[0]} if waves is not None else {}),
             **({"focus_rack":rack[0]} if rack is not None else {}),
+            **({"foil_sweep":foil[1]} if foil is not None else {}),
             **({"highlight_glow":glow[1]} if glow is not None else {}),
             **({"iris_aperture":aperture[1]} if aperture is not None else {}),
             **({"drifting_petals":petals[1]} if petals is not None else {}),
