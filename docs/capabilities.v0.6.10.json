@@ -64,8 +64,8 @@
  },
  {
   "id": "film.penfill",
-  "purpose": "بوابة تعبئة القلم بالتظليل: املأ شكلًا مرسومًا (معطف، وشاح، سماء) بخطوط تظليل متوازية مقصوصة على مضلعه باقتران زوجي-فردي فلا يعبر خط ثلمة، مرتبة ذهابًا وإيابًا فلا يكاد القلم يُرفع، بقياس الطول وتنقّل القلم المرفوع وتغطية الحبر وهاش مثبّت — بخلاف تعبئة visual.svg المسطحة وطبقة fill في whiteboard_paint، هذه خطوط قلم حقيقية محكومة الاحتواء والكثافة قبل الرسم",
-  "inputs": "film{name}, source{polygon, spacing, angle_deg, stroke_width}, measured? | polygon + spacing? + angle_deg? + stroke_width?, accepted?",
+  "purpose": "بوابة تعبئة القلم بالتظليل: املأ شكلًا مرسومًا (معطف، وشاح، سماء) بخطوط تظليل متوازية مقصوصة على مضلعه باقتران زوجي-فردي فلا يعبر خط ثلمة، مرتبة ذهابًا وإيابًا فلا يكاد القلم يُرفع، بقياس الطول وتنقّل القلم المرفوع وتغطية الحبر وهاش مثبّت؛ ثقوب اختيارية داخل الشكل تُستبعد من التظليل بمساحة صافية، وتمريرة ثانية متقاطعة عند +90° لظل أعمق — بخلاف تعبئة visual.svg المسطحة وطبقة fill في whiteboard_paint، هذه خطوط قلم حقيقية محكومة الاحتواء والكثافة قبل الرسم",
+  "inputs": "film{name}, source{polygon, spacing, angle_deg, stroke_width, holes?, passes?}, measured? | polygon + spacing? + angle_deg? + stroke_width? + holes? + passes?, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
