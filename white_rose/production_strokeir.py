@@ -39,6 +39,11 @@ def prepare(spec, width, height, last_time):
 
 
 def masks(ir, width, height, fps, frames):
+    return sampled_masks(ir,width,height,(frame/fps for frame in range(frames)))
+
+
+def sampled_masks(ir, width, height, instants):
+    """Sample precompiled strokes on a non-decreasing, shot-local clock."""
     from PIL import Image, ImageDraw
 
     # One persistent mask for completed segments; only moving tips are redrawn.
@@ -66,8 +71,7 @@ def masks(ir, width, height, fps, frames):
                                                (a["x"],a["y"],a["width"],-1))], fill=255)
         disc(draw, x, y, w)
 
-    for frame in range(frames):
-        instant = frame/fps
+    for instant in instants:
         tips=[]
         for i, path in enumerate(paths):
             ready=bisect_right(times[i], instant)
