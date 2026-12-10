@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime, picture_pov, picture_handheld
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -116,6 +116,10 @@ def edit(project_path, output, *, pulse=None):
             hold_proofs.append(reading_hold.evidence(i,timeline[i]["start_frame"],frames,hold,fps))
     if n_frames>fps*90: raise ValueError("output duration exceeds 90 seconds")
     audio=input_file(opts["music"],root,{".wav"}) if opts.get("music") else None
+    master=loudness_master.options(opts["audio_master"]) if "audio_master" in opts else None
+    if master is not None and not audio:
+        raise ValueError("audio_master needs a WAV soundtrack")
+    master_proof=None
     subtitles=None
     if "words" in opts:
         word_data=opts["words"]
@@ -190,10 +194,17 @@ def edit(project_path, output, *, pulse=None):
         merged=temp/"output.mp4"
         cmd=common+["-protocol_whitelist","file","-f","concat","-safe","1","-i",str(lst)]
         if audio:
+            af="apad"
+            if master is not None:
+                before=loudness_master.measure(ff,audio,duration=n_frames/fps)
+                action=loudness_master.decision(master,before)
+                af+=f",volume={action['applied_gain_db']:.3f}dB"
             cmd+=["-protocol_whitelist","file","-f","wav","-i",audio,"-map","0:v:0","-map","1:a:0",
-                  "-c:a","aac","-b:a","192k","-af","apad","-t",f"{n_frames/fps:.9f}"]
+                  "-c:a","aac","-b:a","192k","-af",af,"-t",f"{n_frames/fps:.9f}"]
         else: cmd+=["-map","0:v:0","-an"]
         run_tool(ff,cmd+["-c:v","copy","-movflags","+faststart",str(merged)])
+        if master is not None:
+            master_proof=loudness_master.finish(master,before,action,loudness_master.measure(ff,merged))
         verified=receipt(fp,merged)
         v=next(s for s in verified["streams"] if s["codec_type"]=="video")
         if (v["width"],v["height"],int(v["nb_frames"]))!=(width,height,n_frames):
@@ -221,6 +232,7 @@ def edit(project_path, output, *, pulse=None):
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
             **({"picture_povs":pov_proofs} if pov_proofs else {}),
             **({"picture_handheld":handheld_proofs} if handheld_proofs else {}),
+            **({"audio_master":master_proof} if master_proof is not None else {}),
             **({"picture_retimes":retime_proofs} if retime_proofs else {}),
             **({"picture_freezes":freeze_proofs} if freeze_proofs else {}),
             **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
