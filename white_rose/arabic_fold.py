@@ -46,6 +46,8 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
+    gate_evaluate as _gate_evaluate
 
 CAPABILITY = "text.arabic_fold"
 
@@ -377,12 +379,9 @@ def _apply_accepted(raw, accepted):
 
 
 def _evaluate(bundle):
-    raw, complete, verified, facts = _findings(bundle)
-    accepted = bundle.get("accepted") \
-        if isinstance(bundle, dict) else []
-    accepted = accepted if isinstance(accepted, list) else []
-    final, waived = _apply_accepted(raw, accepted)
-    return final, waived, complete, verified, facts
+    return _gate_evaluate(
+        _findings, _apply_accepted, bundle,
+        guard_dict=True)
 
 
 def _normalise(bundle):

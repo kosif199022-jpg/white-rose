@@ -64,6 +64,22 @@ facts) طُويت في :func:`gate_plan` أدناه؛ كل خطة
 نتائج خاصة) تبقى منفصلة في وحداتها كما في
 القلم. لا قدرة جديدة — إعادة تنظيم داخلية
 بمخرجات مطابقة حرفيًا.
+تدقيق gate-evaluate (2026-12-11، مقابل شريحة
+القلم run 102 ``gate evaluate audit collapse``
+حتى ``dccd40f``): أجسام ``*_evaluate`` المُقَولبة
+(نتائج خام ثم إكراه قائمة ``accepted`` ثم فصل
+النهائي عن المعفى) طُويت في :func:`gate_evaluate`
+أدناه بشكليها التاريخيين: المباشر (35 جسمًا؛
+``d.get("accepted")`` مباشرة) والمحروس بالقاموس
+(38 جسمًا؛ غير القاموس يعني بلا إعفاءات). كل
+مقيّم يحتفظ باسمه ويفوّض هنا، فأسلاك التقييم
+توجد مرة واحدة بالضبط. الأجسام ذات التوبل
+المختلف أو الصياغة العربية (``font_qa`` و
+``gates_cue_cinema`` و``gates_delivery`` و
+``gates_morph`` و``gates_sheet_sprite`` و
+``gates_story``) تبقى منفصلة في وحداتها كما في
+القلم. لا قدرة جديدة — إعادة تنظيم داخلية
+بمخرجات مطابقة حرفيًا.
 """
 
 
@@ -238,3 +254,32 @@ def gate_apply_accepted(prefix, raw, accepted,
     if errors_first:
         return extra + remaining, sorted(waived)
     return remaining + extra, waived
+
+
+def gate_evaluate(raw_findings, apply_accepted, d,
+                  guard_dict=False):
+    """Shared body of the templated gate
+    ``*_evaluate`` functions: raw findings,
+    complete/verified flags and facts come from
+    the gate's own raw-findings function, the
+    ``accepted`` waiver list is coerced to a list
+    (anything else becomes no waivers), and the
+    gate's own apply-accepted splits final from
+    waived. Two historical shapes survive exactly:
+    the default reads ``d.get("accepted")``
+    directly, while ``guard_dict=True`` first
+    coerces a non-dict ``d`` to no waivers. Each
+    gate keeps its own name and delegates here, so
+    callers passing the evaluate function object
+    keep working; gates whose evaluate returns a
+    different tuple keep their own bodies."""
+    raw, complete, verified, facts = raw_findings(d)
+    if guard_dict:
+        accepted = d.get("accepted") \
+            if isinstance(d, dict) else []
+    else:
+        accepted = d.get("accepted")
+    accepted = accepted if isinstance(accepted, list) \
+        else []
+    final, waived = apply_accepted(raw, accepted)
+    return final, waived, complete, verified, facts

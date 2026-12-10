@@ -39,6 +39,8 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
+    gate_evaluate as _gate_evaluate
 
 CAPABILITY = "film.deadcode"
 
@@ -288,12 +290,8 @@ def _deadcode_apply_accepted(raw, accepted):
 
 
 def _deadcode_evaluate(d):
-    raw, complete, verified, facts = \
-        _deadcode_raw_findings(d)
-    accepted = d.get("accepted")
-    accepted = accepted if isinstance(accepted, list) else []
-    final, waived = _deadcode_apply_accepted(raw, accepted)
-    return final, waived, complete, verified, facts
+    return _gate_evaluate(
+        _deadcode_raw_findings, _deadcode_apply_accepted, d)
 
 
 def _deadcode_normalise(d):

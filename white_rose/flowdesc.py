@@ -40,6 +40,8 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
+    gate_evaluate as _gate_evaluate
 
 CAPABILITY = "film.flowdesc"
 
@@ -503,12 +505,8 @@ def _apply_accepted(raw, accepted):
 
 
 def _evaluate(bundle):
-    raw, complete, verified, facts = _raw_findings(bundle)
-    accepted = bundle.get("accepted")
-    accepted = accepted if isinstance(accepted, list) \
-        else []
-    final, waived = _apply_accepted(raw, accepted)
-    return final, waived, complete, verified, facts
+    return _gate_evaluate(
+        _raw_findings, _apply_accepted, bundle)
 
 
 def _normalise(bundle):
