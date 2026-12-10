@@ -83,7 +83,7 @@ def produce(project, output):
             clip_reframe.prepare(s["reframe_9_16"],width,height,s["frames"]-hold)
     palette = drawing_palette.read_palette(d.get("drawing_palette", {}))
     dips=d.get("transitions",[])
-    dip_windows,_ = transitions.compile_dips(dips,[s["frames"] for s in shots])
+    dip_windows,wipes,_ = transitions.compile_picture(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
     if total>fps*20:raise ValueError("maximum production length: 20s")
     spatial = "sound_stage" in d
@@ -105,7 +105,8 @@ def produce(project, output):
         raise ValueError("audio_pulse is not supported with sound_mix")
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
-    for shot, ((incoming, _), (outgoing, _)) in zip(shots, dip_windows):
+    for i, (shot, ((incoming, _), (outgoing, _))) in enumerate(zip(shots, dip_windows)):
+        incoming=max(incoming,wipes.get(i,{}).get("frames",0))
         hold = shot.get("reading_hold_frames",0)
         if hold and (outgoing or pulse_options is not None or incoming >= shot["frames"]-hold):
             raise ValueError("reading hold cannot overlap a dip or changing video pulse")

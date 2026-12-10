@@ -315,3 +315,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 [لقطة PDF متحركة](docs/MIGRATION-DOCUMENT-CAMERA.md): اعرض الصفحة كما هي،
 ثم قرّب إلى التفاصيل من غير ما تعيد تنسيقها.
+
+[انتقال مسح بدون تغيير التوقيت](docs/MIGRATION-PICTURE-WIPE.md): اكشف اللقطة
+التالية من أي جانب مع ثبات توقيت الصوت والترجمة.
