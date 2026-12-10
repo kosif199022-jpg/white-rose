@@ -1,0 +1,266 @@
+{
+  "capabilities": 184,
+  "jais_failure": {
+    "by_code": {
+      "jais-film-undeclared": 1,
+      "jais-licence-unknown": 1,
+      "jais-rendered-mismatch": 1,
+      "jais-wer-high": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "dialect",
+        "diacritize",
+        "nospeech",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "requested code + labels, mismatch measured",
+          "stage": "dialect",
+          "status": "covered"
+        },
+        {
+          "note": "coverage from real marks",
+          "stage": "diacritize",
+          "status": "covered"
+        },
+        {
+          "note": "dropped listed, conflicts surfaced",
+          "stage": "nospeech",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, in-audio, word-timing share",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "transcript re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "diacritic_coverage": 0.829268,
+      "dialect_code": "EG",
+      "dialect_mismatch_share": 0.0,
+      "dropped_count": 1,
+      "kept_count": 2,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "word_count": 11
+    },
+    "findings": [
+      {
+        "code": "jais-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "jais-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the ASR model",
+        "message": "ASR licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "jais-wer-high",
+        "guarantee": "declared",
+        "hint": "this model mishears too much to caption from",
+        "message": "declared WER 38.0% over the 30% ceiling",
+        "severity": "error"
+      },
+      {
+        "code": "jais-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship jais_asr_compile(...) verbatim",
+        "message": "shipped transcript is not the re-derived jais_asr_compile output",
+        "severity": "error"
+      }
+    ],
+    "jais_ready": false,
+    "jais_verified": false,
+    "ok": false,
+    "text": "jais: 4 error(s), 0 warning(s), jais_ready=False — BLOCKED\n[jais-film-undeclared] film not declared\n[jais-licence-unknown] ASR licence 'unknown' unknown/unlicensed\n[jais-wer-high] declared WER 38.0% over the 30% ceiling\n[jais-rendered-mismatch] shipped transcript is not the re-derived jais_asr_compile output",
+    "waived": [],
+    "warnings": 0
+  },
+  "jais_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "dialect",
+        "diacritize",
+        "nospeech",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "requested code + labels, mismatch measured",
+          "stage": "dialect",
+          "status": "covered"
+        },
+        {
+          "note": "coverage from real marks",
+          "stage": "diacritize",
+          "status": "covered"
+        },
+        {
+          "note": "dropped listed, conflicts surfaced",
+          "stage": "nospeech",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, in-audio, word-timing share",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "transcript re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "diacritic_coverage": 0.829268,
+      "dialect_code": "EG",
+      "dialect_mismatch_share": 0.0,
+      "dropped_count": 1,
+      "kept_count": 2,
+      "sha256": "f5520b470df9143955fad5b31c6f99058ccb0cb5eb93d299dd07a98b510a8c24",
+      "word_count": 11
+    },
+    "findings": [],
+    "jais_ready": true,
+    "jais_verified": true,
+    "ok": true,
+    "text": "jais: 0 error(s), 0 warning(s), jais_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "jais_warnings": {
+    "by_code": {
+      "jais-dialect-mismatch-many": 1,
+      "jais-wer-elevated": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "dialect",
+        "diacritize",
+        "nospeech",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "requested code + labels, mismatch measured",
+          "stage": "dialect",
+          "status": "covered"
+        },
+        {
+          "note": "coverage from real marks",
+          "stage": "diacritize",
+          "status": "covered"
+        },
+        {
+          "note": "dropped listed, conflicts surfaced",
+          "stage": "nospeech",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, in-audio, word-timing share",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "transcript re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "diacritic_coverage": 0.829268,
+      "dialect_code": "EG",
+      "dialect_mismatch_share": 0.5,
+      "dropped_count": 1,
+      "kept_count": 2,
+      "sha256": "367ab740f550cb06861ce29cb12d539d207413e635c26ad01542ceaa036f331a",
+      "word_count": 11
+    },
+    "findings": [
+      {
+        "code": "jais-wer-elevated",
+        "guarantee": "declared",
+        "hint": "check the transcript against the audio",
+        "message": "declared WER 24.0% is elevated",
+        "severity": "warning"
+      },
+      {
+        "code": "jais-dialect-mismatch-many",
+        "guarantee": "dialect",
+        "hint": "check the odd-dialect segments",
+        "message": "50% of labelled segments are not EG/MSA",
+        "severity": "warning"
+      }
+    ],
+    "jais_ready": false,
+    "jais_verified": false,
+    "ok": true,
+    "text": "jais: 0 error(s), 2 warning(s), jais_ready=False — SHIPS\n[jais-wer-elevated] declared WER 24.0% is elevated\n[jais-dialect-mismatch-many] 50% of labelled segments are not EG/MSA",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "diacritic_coverage": 0.829268,
+    "diacritize": true,
+    "dialect_code": "EG",
+    "dialect_mismatch_share": 0.0,
+    "dropped_count": 1,
+    "duration_s": 7.0,
+    "kept_count": 2,
+    "mean_word_prob": 0.941818,
+    "no_speech_share": 0.090909,
+    "sha256": "f5520b470df9143955fad5b31c6f99058ccb0cb5eb93d299dd07a98b510a8c24",
+    "status": "completed",
+    "transcript": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+    "word_count": 11
+  },
+  "sha256": "59bbbafe75c32fbf75725d51cb6591f50e6731da075e8e5101e40147125bc9b4"
+}

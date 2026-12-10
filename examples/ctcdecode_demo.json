@@ -1,0 +1,265 @@
+{
+  "capabilities": 184,
+  "ctc_failure": {
+    "by_code": {
+      "ctc-film-undeclared": 1,
+      "ctc-licence-unknown": 1,
+      "ctc-rendered-mismatch": 1,
+      "ctc-wer-high": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "decode",
+        "timing",
+        "confidence",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "greedy CTC, repeats collapse, blanks separate, budgets refuse",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "word spans from real frames",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "CTC score + decoder prob apart, low share measured",
+          "stage": "confidence",
+          "status": "covered"
+        },
+        {
+          "note": "disagreement + fallback surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "decode re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "ctc_ready": false,
+    "ctc_verified": false,
+    "errors": 4,
+    "facts": {
+      "blank_share": 0.25,
+      "decoder_agreement": 1.0,
+      "frame_count": 28,
+      "low_confidence_share": 0.0,
+      "mean_ctc_score": 0.9,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "word_count": 7
+    },
+    "findings": [
+      {
+        "code": "ctc-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "ctc-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the CTC head",
+        "message": "CTC licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "ctc-wer-high",
+        "guarantee": "declared",
+        "hint": "this head mishears too much to time captions",
+        "message": "declared WER 38.0% over the 30% ceiling",
+        "severity": "error"
+      },
+      {
+        "code": "ctc-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship ctc_decode_compile(...) verbatim",
+        "message": "shipped decode is not the re-derived ctc_decode_compile output",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "ctc: 4 error(s), 0 warning(s), ctc_ready=False — BLOCKED\n[ctc-film-undeclared] film not declared\n[ctc-licence-unknown] CTC licence 'unknown' unknown/unlicensed\n[ctc-wer-high] declared WER 38.0% over the 30% ceiling\n[ctc-rendered-mismatch] shipped decode is not the re-derived ctc_decode_compile output",
+    "waived": [],
+    "warnings": 0
+  },
+  "ctc_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "decode",
+        "timing",
+        "confidence",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "greedy CTC, repeats collapse, blanks separate, budgets refuse",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "word spans from real frames",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "CTC score + decoder prob apart, low share measured",
+          "stage": "confidence",
+          "status": "covered"
+        },
+        {
+          "note": "disagreement + fallback surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "decode re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "ctc_ready": true,
+    "ctc_verified": true,
+    "errors": 0,
+    "facts": {
+      "blank_share": 0.25,
+      "decoder_agreement": 1.0,
+      "frame_count": 28,
+      "low_confidence_share": 0.0,
+      "mean_ctc_score": 0.9,
+      "sha256": "1c037cdcde789f194fbfd0a52bac5f0634ff70b85da088c68170877bcc7f6ee0",
+      "word_count": 7
+    },
+    "findings": [],
+    "ok": true,
+    "text": "ctc: 0 error(s), 0 warning(s), ctc_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "ctc_warnings": {
+    "by_code": {
+      "ctc-fallback-used": 1,
+      "ctc-wer-elevated": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "decode",
+        "timing",
+        "confidence",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, WER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "greedy CTC, repeats collapse, blanks separate, budgets refuse",
+          "stage": "decode",
+          "status": "covered"
+        },
+        {
+          "note": "word spans from real frames",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "CTC score + decoder prob apart, low share measured",
+          "stage": "confidence",
+          "status": "covered"
+        },
+        {
+          "note": "disagreement + fallback surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "decode re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "ctc_ready": false,
+    "ctc_verified": false,
+    "errors": 0,
+    "facts": {
+      "blank_share": 0.25,
+      "decoder_agreement": 1.0,
+      "frame_count": 28,
+      "low_confidence_share": 0.0,
+      "mean_ctc_score": 0.9,
+      "sha256": "7d96ae799d983616c27dd77fa2c49c358d2e56629a91ffd291fdea22a92be2cc",
+      "word_count": 7
+    },
+    "findings": [
+      {
+        "code": "ctc-wer-elevated",
+        "guarantee": "declared",
+        "hint": "check the words against the audio",
+        "message": "declared WER 24.0% is elevated",
+        "severity": "warning"
+      },
+      {
+        "code": "ctc-fallback-used",
+        "guarantee": "honesty",
+        "hint": "mark estimated words before shipping",
+        "message": "10% of chunks used proportional-time fallback; those timings are estimates",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "ctc: 0 error(s), 2 warning(s), ctc_ready=False — SHIPS\n[ctc-wer-elevated] declared WER 24.0% is elevated\n[ctc-fallback-used] 10% of chunks used proportional-time fallback; those timings are estimates",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "blank_share": 0.25,
+    "decoder_agreement": 1.0,
+    "duration_s": 2.24,
+    "frame_count": 28,
+    "frame_seconds": 0.08,
+    "low_confidence_share": 0.0,
+    "mean_ctc_score": 0.9,
+    "mean_entropy": 0.285652,
+    "sha256": "1c037cdcde789f194fbfd0a52bac5f0634ff70b85da088c68170877bcc7f6ee0",
+    "status": "completed",
+    "text": "اللهم اشرح لي صدري ويسر لي أمري",
+    "word_count": 7
+  },
+  "sha256": "11d49b321480cdbd13e3021bf3dfccf0b81bd35c0f1b77eb9f472ef8a5ed5a83"
+}
