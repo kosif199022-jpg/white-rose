@@ -1,0 +1,634 @@
+{
+  "capabilities": [
+    "film.shot_sheet",
+    "film.sprite_manifest"
+  ],
+  "shot_sheet_failure": {
+    "by_code": {
+      "shot-sheet-drawings-budget": 1,
+      "shot-sheet-palette-outside": 1
+    },
+    "capability": "film.shot_sheet",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "runtime",
+        "hero",
+        "palette",
+        "drawings",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم وسطر القصة مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مجموع معروف والتصاق بلا فجوات",
+          "stage": "runtime",
+          "status": "covered"
+        },
+        {
+          "note": "بطل واحد وحصة محذّرة فوق 60%",
+          "stage": "hero",
+          "status": "covered"
+        },
+        {
+          "note": "ألوان التصيير داخل اللوحة المغلقة",
+          "stage": "palette",
+          "status": "covered"
+        },
+        {
+          "note": "حد رسومات غير البطل مقاس",
+          "stage": "drawings",
+          "status": "covered"
+        },
+        {
+          "note": "حوار حرفي ومقاس مطابق وحالة مكتملة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "shot_sheet_schedule يوسّع الإطارات",
+          "stage": "schedule",
+          "status": "covered"
+        },
+        {
+          "note": "رسم الإطارات مهمة العارض",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 2,
+    "facts": {
+      "declared_total": 12.0,
+      "hero_share": 0.416667,
+      "hero_shots": 1,
+      "max_nonhero_drawings": 9,
+      "measured_total": 12.0,
+      "outside_hexes": [
+        "#00ff00"
+      ],
+      "palette_size": 3,
+      "shots": 3,
+      "total_drawings": 51,
+      "total_seconds": 12.0
+    },
+    "findings": [
+      {
+        "code": "shot-sheet-drawings-budget",
+        "guarantee": "drawings",
+        "hint": "البطل وحده يتجاوز الحد",
+        "message": "لقطة غير البطل 'افتتاح' استعملت 9 رسومات والحد 3",
+        "severity": "error"
+      },
+      {
+        "code": "shot-sheet-palette-outside",
+        "guarantee": "palette",
+        "hint": "سكربت ألوان مغلق: لا ألوان مخترعة",
+        "message": "التصيير استعمل ألوانًا خارج الجدول: #00ff00",
+        "severity": "error"
+      }
+    ],
+    "mode": "measured",
+    "ok": false,
+    "shot_sheet_ready": false,
+    "shot_sheet_verified": false,
+    "text": "جدول اللقطات: 2 خطأ، 0 تحذير، shot_sheet_ready=False — ممنوع التسليم\n[shot-sheet-drawings-budget] لقطة غير البطل 'افتتاح' استعملت 9 رسومات والحد 3\n[shot-sheet-palette-outside] التصيير استعمل ألوانًا خارج الجدول: #00ff00",
+    "waived": [],
+    "warnings": 0
+  },
+  "shot_sheet_success": {
+    "by_code": {},
+    "capability": "film.shot_sheet",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "runtime",
+        "hero",
+        "palette",
+        "drawings",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم وسطر القصة مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مجموع معروف والتصاق بلا فجوات",
+          "stage": "runtime",
+          "status": "covered"
+        },
+        {
+          "note": "بطل واحد وحصة محذّرة فوق 60%",
+          "stage": "hero",
+          "status": "covered"
+        },
+        {
+          "note": "ألوان التصيير داخل اللوحة المغلقة",
+          "stage": "palette",
+          "status": "covered"
+        },
+        {
+          "note": "حد رسومات غير البطل مقاس",
+          "stage": "drawings",
+          "status": "covered"
+        },
+        {
+          "note": "حوار حرفي ومقاس مطابق وحالة مكتملة",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "shot_sheet_schedule يوسّع الإطارات",
+          "stage": "schedule",
+          "status": "covered"
+        },
+        {
+          "note": "رسم الإطارات مهمة العارض",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "declared_total": 12.0,
+      "hero_share": 0.416667,
+      "hero_shots": 1,
+      "max_nonhero_drawings": 3,
+      "measured_total": 12.0,
+      "outside_hexes": [],
+      "palette_size": 3,
+      "shots": 3,
+      "total_drawings": 45,
+      "total_seconds": 12.0
+    },
+    "findings": [],
+    "mode": "measured",
+    "ok": true,
+    "schedule_summary": {
+      "fps": 12,
+      "frame_count": 144,
+      "frames_first3": [
+        {
+          "drawing": 0,
+          "exposure": 2,
+          "fast_on_ones": [],
+          "frame": 0,
+          "hero": false,
+          "new_drawing": true,
+          "shot": "افتتاح",
+          "t": 0.0
+        },
+        {
+          "drawing": 0,
+          "exposure": 2,
+          "fast_on_ones": [],
+          "frame": 1,
+          "hero": false,
+          "new_drawing": false,
+          "shot": "افتتاح",
+          "t": 0.083333
+        },
+        {
+          "drawing": 0,
+          "exposure": 2,
+          "fast_on_ones": [],
+          "frame": 2,
+          "hero": false,
+          "new_drawing": true,
+          "shot": "افتتاح",
+          "t": 0.166667
+        }
+      ],
+      "frames_hero_first": {
+        "drawing": 0,
+        "exposure": 1,
+        "fast_on_ones": [
+          "بتلات"
+        ],
+        "frame": 48,
+        "hero": true,
+        "new_drawing": true,
+        "shot": "تفتّح",
+        "t": 4.0
+      },
+      "frames_last": {
+        "drawing": 1,
+        "exposure": 2,
+        "fast_on_ones": [],
+        "frame": 143,
+        "hero": false,
+        "new_drawing": false,
+        "shot": "خاتمة",
+        "t": 11.916667
+      },
+      "per_second": [
+        {
+          "drawings_shown": 1,
+          "frames": 12,
+          "second": 0,
+          "shots": [
+            "افتتاح"
+          ]
+        },
+        {
+          "drawings_shown": 2,
+          "frames": 12,
+          "second": 1,
+          "shots": [
+            "افتتاح"
+          ]
+        },
+        {
+          "drawings_shown": 2,
+          "frames": 12,
+          "second": 2,
+          "shots": [
+            "افتتاح"
+          ]
+        },
+        {
+          "drawings_shown": 1,
+          "frames": 12,
+          "second": 3,
+          "shots": [
+            "افتتاح"
+          ]
+        },
+        {
+          "drawings_shown": 8,
+          "frames": 12,
+          "second": 4,
+          "shots": [
+            "تفتّح"
+          ]
+        },
+        {
+          "drawings_shown": 8,
+          "frames": 12,
+          "second": 5,
+          "shots": [
+            "تفتّح"
+          ]
+        },
+        {
+          "drawings_shown": 8,
+          "frames": 12,
+          "second": 6,
+          "shots": [
+            "تفتّح"
+          ]
+        },
+        {
+          "drawings_shown": 8,
+          "frames": 12,
+          "second": 7,
+          "shots": [
+            "تفتّح"
+          ]
+        },
+        {
+          "drawings_shown": 8,
+          "frames": 12,
+          "second": 8,
+          "shots": [
+            "تفتّح"
+          ]
+        },
+        {
+          "drawings_shown": 1,
+          "frames": 12,
+          "second": 9,
+          "shots": [
+            "خاتمة"
+          ]
+        },
+        {
+          "drawings_shown": 2,
+          "frames": 12,
+          "second": 10,
+          "shots": [
+            "خاتمة"
+          ]
+        },
+        {
+          "drawings_shown": 1,
+          "frames": 12,
+          "second": 11,
+          "shots": [
+            "خاتمة"
+          ]
+        }
+      ],
+      "total_seconds": 12.0
+    },
+    "shot_sheet_ready": true,
+    "shot_sheet_verified": true,
+    "text": "جدول اللقطات: 0 خطأ، 0 تحذير، shot_sheet_ready=True — يُسلَّم",
+    "waived": [],
+    "warnings": 0
+  },
+  "source": "synthetic 12s rose-bloom shot sheet + 256x128 sprite atlas generated in tests/test_gates_sheet_sprite.py; no book/media text",
+  "sprite_manifest_failure": {
+    "by_code": {
+      "sprite-manifest-pivot-drift": 1,
+      "sprite-manifest-rect-overlap": 1
+    },
+    "capability": "film.sprite_manifest",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "animations",
+        "timing",
+        "pivot",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم وصورة الأطلس مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مستطيلات داخل الصورة وغير متداخلة",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "مراجع حقيقية وكل إطار مستعمل",
+          "stage": "animations",
+          "status": "covered"
+        },
+        {
+          "note": "fps والمجاميع صادقة",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "انحراف المرتكز مقاس لكل حركة",
+          "stage": "pivot",
+          "status": "covered"
+        },
+        {
+          "note": "المقاس المقاس يطابق المانيفست",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "sprite_manifest_compile يبني الخطوط الزمنية",
+          "stage": "compile",
+          "status": "covered"
+        },
+        {
+          "note": "تشغيل الأطلس مهمة المشغّل",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 2,
+    "facts": {
+      "animations": 2,
+      "atlas_size": [
+        256.0,
+        128.0
+      ],
+      "frames": 4,
+      "max_pivot_drift": 0.5,
+      "overlap_pairs": [
+        [
+          "برعم",
+          "نصف"
+        ]
+      ],
+      "totals": {
+        "bloom": 1.375,
+        "idle": 0.5
+      },
+      "unused_frames": []
+    },
+    "findings": [
+      {
+        "code": "sprite-manifest-rect-overlap",
+        "guarantee": "frames",
+        "hint": "أعد الرصّ مع حشو",
+        "message": "إطارا 'برعم' و'نصف' متداخلان في الأطلس",
+        "severity": "error"
+      },
+      {
+        "code": "sprite-manifest-pivot-drift",
+        "guarantee": "pivot",
+        "hint": "ثبّت كل إطار على المرتكز نفسه",
+        "message": "مرتكز حركة 'bloom' يهيم 0.50: اهتزاز مرئي",
+        "severity": "error"
+      }
+    ],
+    "mode": "measured",
+    "ok": false,
+    "sprite_manifest_ready": false,
+    "sprite_manifest_verified": false,
+    "text": "مانيفست السبرايت: 2 خطأ، 0 تحذير، sprite_manifest_ready=False — ممنوع التسليم\n[sprite-manifest-rect-overlap] إطارا 'برعم' و'نصف' متداخلان في الأطلس\n[sprite-manifest-pivot-drift] مرتكز حركة 'bloom' يهيم 0.50: اهتزاز مرئي",
+    "waived": [],
+    "warnings": 0
+  },
+  "sprite_manifest_success": {
+    "by_code": {},
+    "capability": "film.sprite_manifest",
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "animations",
+        "timing",
+        "pivot",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم وصورة الأطلس مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "مستطيلات داخل الصورة وغير متداخلة",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "مراجع حقيقية وكل إطار مستعمل",
+          "stage": "animations",
+          "status": "covered"
+        },
+        {
+          "note": "fps والمجاميع صادقة",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "انحراف المرتكز مقاس لكل حركة",
+          "stage": "pivot",
+          "status": "covered"
+        },
+        {
+          "note": "المقاس المقاس يطابق المانيفست",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "sprite_manifest_compile يبني الخطوط الزمنية",
+          "stage": "compile",
+          "status": "covered"
+        },
+        {
+          "note": "تشغيل الأطلس مهمة المشغّل",
+          "stage": "render",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "animations": 2,
+      "atlas_size": [
+        256.0,
+        128.0
+      ],
+      "frames": 4,
+      "max_pivot_drift": 0.04,
+      "overlap_pairs": [],
+      "totals": {
+        "bloom": 1.375,
+        "idle": 0.5
+      },
+      "unused_frames": []
+    },
+    "findings": [],
+    "manifest": {
+      "animations": {
+        "bloom": {
+          "fps": 8.0,
+          "loop": false,
+          "timeline": [
+            {
+              "duration": 0.5,
+              "frame": "برعم",
+              "start": 0.0
+            },
+            {
+              "duration": 0.125,
+              "frame": "نصف",
+              "start": 0.5
+            },
+            {
+              "duration": 0.75,
+              "frame": "تفتّح",
+              "start": 0.625
+            }
+          ],
+          "total_seconds": 1.375
+        },
+        "idle": {
+          "fps": 4.0,
+          "loop": true,
+          "timeline": [
+            {
+              "duration": 0.25,
+              "frame": "سكون",
+              "start": 0.0
+            },
+            {
+              "duration": 0.25,
+              "frame": "برعم",
+              "start": 0.25
+            }
+          ],
+          "total_seconds": 0.5
+        }
+      },
+      "frames": {
+        "برعم": {
+          "pivot": [
+            0.5,
+            0.9
+          ],
+          "rect": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "تفتّح": {
+          "pivot": [
+            0.5,
+            0.86
+          ],
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ]
+        },
+        "سكون": {
+          "pivot": [
+            0.5,
+            0.9
+          ],
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ]
+        },
+        "نصف": {
+          "pivot": [
+            0.5,
+            0.88
+          ],
+          "rect": [
+            64,
+            0,
+            64,
+            64
+          ]
+        }
+      },
+      "meta": {
+        "image": "rose.png",
+        "size": [
+          256,
+          128
+        ]
+      },
+      "version": 1
+    },
+    "mode": "compile",
+    "ok": true,
+    "sprite_manifest_ready": true,
+    "sprite_manifest_verified": true,
+    "text": "مانيفست السبرايت: 0 خطأ، 0 تحذير، sprite_manifest_ready=True — يُسلَّم",
+    "waived": [],
+    "warnings": 0
+  }
+}

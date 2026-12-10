@@ -1,0 +1,397 @@
+{
+  "module": "gates_cue_cinema",
+  "runs": [
+    {
+      "capability": "film.cue_mark_audit",
+      "input": {
+        "allowed_silent": [
+          4.0
+        ],
+        "beats": [
+          {
+            "end": 2.0,
+            "start": 0.0
+          },
+          {
+            "end": 4.0,
+            "start": 2.0
+          },
+          {
+            "end": 5.0,
+            "start": 4.0
+          }
+        ],
+        "cues": [
+          {
+            "t": 0.0
+          },
+          {
+            "t": 1.0
+          },
+          {
+            "t": 2.0
+          },
+          {
+            "t": 3.0
+          },
+          {
+            "t": 4.6
+          }
+        ],
+        "fps": 30,
+        "marks": {
+          "العنوان": 3.0,
+          "فتح-الوردة": 1.0
+        }
+      },
+      "output": {
+        "by_code": {
+          "cue-orphan": 1
+        },
+        "capability": "film.cue_mark_audit",
+        "counts": {
+          "allowed_silent": 1,
+          "anchors": 8,
+          "bad_inputs": 0,
+          "beats": 3,
+          "cues": 5,
+          "marks": 2,
+          "orphans": 1,
+          "silent": 0
+        },
+        "coverage": {
+          "enforced": 4,
+          "guarantees": [
+            "anchors",
+            "orphans",
+            "silent",
+            "tolerance"
+          ],
+          "pipeline": [
+            {
+              "note": "العلامات وحدود الـbeats تُفكّ وتُحكم",
+              "stage": "anchors",
+              "status": "covered"
+            },
+            {
+              "note": "كل إشارة تُقاس لأقرب مرساة",
+              "stage": "orphans",
+              "status": "covered"
+            },
+            {
+              "note": "كل بداية beat تُفحص مقابل الإشارات",
+              "stage": "silent",
+              "status": "covered"
+            },
+            {
+              "note": "إطار واحد 1/fps شامل للحد",
+              "stage": "tolerance",
+              "status": "covered"
+            },
+            {
+              "note": "تشغيل الصوت/مزامنته مهمة العارض",
+              "stage": "audio",
+              "status": "new"
+            }
+          ],
+          "total": 4
+        },
+        "cue_verified": false,
+        "errors": 1,
+        "facts": {
+          "counts": {
+            "allowed_silent": 1,
+            "anchors": 8,
+            "bad_inputs": 0,
+            "beats": 3,
+            "cues": 5,
+            "marks": 2,
+            "orphans": 1,
+            "silent": 0
+          },
+          "fps": 30.0,
+          "tolerance_s": 0.033333
+        },
+        "findings": [
+          {
+            "code": "cue-orphan",
+            "guarantee": "orphans",
+            "hint": "حرّك الإشارة إلى علامة/حدّ beat أو ازرع لها علامة مسماة",
+            "message": "إشارة عند 4.600s يتيمة: أبعد من إطار (0.0333s) عن كل مرساة (الأقرب 0.400s)",
+            "severity": "error"
+          }
+        ],
+        "ok": false,
+        "orphan_cues": [
+          4.6
+        ],
+        "orphans": [
+          4.6
+        ],
+        "plan": {
+          "accepted": [],
+          "allowed_silent": [
+            4.0
+          ],
+          "beats": [
+            {
+              "end": 2.0,
+              "start": 0.0
+            },
+            {
+              "end": 4.0,
+              "start": 2.0
+            },
+            {
+              "end": 5.0,
+              "start": 4.0
+            }
+          ],
+          "cues": [
+            {
+              "t": 0.0
+            },
+            {
+              "t": 1.0
+            },
+            {
+              "t": 2.0
+            },
+            {
+              "t": 3.0
+            },
+            {
+              "t": 4.6
+            }
+          ],
+          "fps": 30,
+          "kind": "cue_mark_audit",
+          "marks": {
+            "العنوان": 3.0,
+            "فتح-الوردة": 1.0
+          }
+        },
+        "silent": [],
+        "silent_cuts": [],
+        "text": "تدقيق الإشارات: 5 إشارة، 1 يتيمة، 0 قطع صامت، 1 خطأ — يحتاج إصلاحًا\n[cue-orphan] إشارة عند 4.600s يتيمة: أبعد من إطار (0.0333s) عن كل مرساة (الأقرب 0.400s)",
+        "waived": [],
+        "warnings": 0
+      }
+    },
+    {
+      "capability": "film.cinema_shot",
+      "input": {
+        "brief": {
+          "assets": [
+            "rose.png"
+          ],
+          "design": "وردة بيضاء وسط الإطار على خلفية داكنة، عنوان أسفل اليمين",
+          "duration": 5.0,
+          "finish": {
+            "bloom": "edge",
+            "grade": "دافئ",
+            "grain": 0.03,
+            "vignette": 0.35
+          },
+          "kind": "cinematic",
+          "labels": [
+            {
+              "face_camera": true,
+              "h": 80,
+              "role": "callout",
+              "text": "الوردة البيضاء",
+              "w": 300,
+              "x": 700,
+              "x_end": 680,
+              "y": 1600,
+              "y_end": 1600
+            }
+          ],
+          "lighting": {
+            "haze": 0.2,
+            "key": "نافذة يسار",
+            "rim": "خلف يمين"
+          },
+          "moves": [
+            {
+              "action": "orbit",
+              "angle_deg": 25.0,
+              "element": "camera",
+              "end_s": 5.0,
+              "parallax_depths": [
+                0.3,
+                1.0
+              ],
+              "start_s": 0.0
+            },
+            {
+              "action": "unfold",
+              "element": "rose",
+              "end_s": 4.0,
+              "start_s": 1.0
+            }
+          ],
+          "name": "وردة-تفتح",
+          "output": "rose.mp4"
+        }
+      },
+      "output": {
+        "by_code": {},
+        "capability": "film.cinema_shot",
+        "coverage": {
+          "enforced": 6,
+          "guarantees": [
+            "brief",
+            "camera",
+            "duration",
+            "lighting",
+            "finish",
+            "labels"
+          ],
+          "pipeline": [
+            {
+              "note": "البريف يُكتب ويُحكم قبل الرندر",
+              "stage": "brief",
+              "status": "covered"
+            },
+            {
+              "note": "حركة كاميرا معروفة بطيئة وorbit مقاس",
+              "stage": "camera",
+              "status": "covered"
+            },
+            {
+              "note": "مدة النوع تُحكم بتحذير",
+              "stage": "duration",
+              "status": "covered"
+            },
+            {
+              "note": "ضوء رئيسي وhaze يُحكمان",
+              "stage": "lighting",
+              "status": "covered"
+            },
+            {
+              "note": "grain وbloom يُحكمان",
+              "stage": "finish",
+              "status": "covered"
+            },
+            {
+              "note": "العناوين تُفحص بداية/وسط/نهاية",
+              "stage": "labels",
+              "status": "covered"
+            },
+            {
+              "note": "رندر اللقطة مهمة العارض لا البوابة",
+              "stage": "render",
+              "status": "new"
+            }
+          ],
+          "total": 6
+        },
+        "errors": 0,
+        "facts": {
+          "camera_moves": 1,
+          "duration_range": [
+            4.0,
+            6.0
+          ],
+          "duration_s": 5.0,
+          "frames": 150,
+          "kind": "cinematic",
+          "labels": 1,
+          "moves": 2,
+          "parallax_depths": [
+            0.3,
+            1.0
+          ]
+        },
+        "findings": [],
+        "ok": true,
+        "plan": {
+          "accepted": [],
+          "assets": [
+            "rose.png"
+          ],
+          "design": "وردة بيضاء وسط الإطار على خلفية داكنة، عنوان أسفل اليمين",
+          "duration_s": 5.0,
+          "errors": 0,
+          "facts": {
+            "camera_moves": 1,
+            "duration_range": [
+              4.0,
+              6.0
+            ],
+            "duration_s": 5.0,
+            "frames": 150,
+            "kind": "cinematic",
+            "labels": 1,
+            "moves": 2,
+            "parallax_depths": [
+              0.3,
+              1.0
+            ]
+          },
+          "findings": [],
+          "finish": {
+            "bloom": "edge",
+            "grade": "دافئ",
+            "grain": 0.03,
+            "vignette": 0.35
+          },
+          "fps": 30,
+          "frames": 150,
+          "height": 1920,
+          "kind": "cinematic",
+          "labels": [
+            {
+              "face_camera": true,
+              "h": 80,
+              "layer_id": "label-0",
+              "role": "callout",
+              "text": "الوردة البيضاء",
+              "w": 300,
+              "x": 700,
+              "x_end": 680,
+              "y": 1600,
+              "y_end": 1600
+            }
+          ],
+          "lighting": {
+            "haze": 0.2,
+            "key": "نافذة يسار",
+            "rim": "خلف يمين"
+          },
+          "moves": [
+            {
+              "action": "orbit",
+              "angle_deg": 25.0,
+              "element": "camera",
+              "end_s": 5.0,
+              "parallax_depths": [
+                0.3,
+                1.0
+              ],
+              "start_s": 0.0
+            },
+            {
+              "action": "unfold",
+              "element": "rose",
+              "end_s": 4.0,
+              "start_s": 1.0
+            }
+          ],
+          "name": "وردة-تفتح",
+          "ok": true,
+          "output": "rose.mp4",
+          "plan_kind": "cinema_shot",
+          "waived": [],
+          "warnings": 0,
+          "width": 1080
+        },
+        "text": "اللقطة: وردة-تفتح (cinematic) 5.0s، 150 إطار، 1080x1920 @30 fps\nالتصميم: وردة بيضاء وسط الإطار على خلفية داكنة، عنوان أسفل اليمين\nالحركات:\n- camera: orbit (0.0-5.0s)\n- rose: unfold (1.0-4.0s)\nالإضاءة: key نافذة يسار، rim خلف يمين، haze 0.2\nالتشطيب: grade دافئ، bloom edge، grain 0.03، vignette 0.35\nالأصول: rose.png\nالمخرج: rose.mp4\nقواعد البيت: 0 خطأ، 0 تحذير — جاهزة لإطار اختبار",
+        "waived": [],
+        "warnings": 0
+      }
+    }
+  ],
+  "synthetic": true
+}
