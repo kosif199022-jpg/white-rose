@@ -1,0 +1,468 @@
+{
+ "capabilities": 159,
+ "sha256": "4887bcd20deade3e28007e1b8344663b3c278453eedc6590a4a02d7c0c1edee0",
+ "wordcaps_failure": {
+  "by_code": {
+   "wordcaps-document-bad": 1,
+   "wordcaps-edits-bad": 1,
+   "wordcaps-film-undeclared": 1,
+   "wordcaps-output-failed": 1,
+   "wordcaps-render-bad": 1,
+   "wordcaps-sha-mismatch": 1,
+   "wordcaps-source-undeclared": 1,
+   "wordcaps-speech-uncovered": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "document",
+    "edits",
+    "coverage",
+    "render",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم ومصدر التوقيتات مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "وسيط قابل للتحرير بمعرّفات ثابتة",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "تدقيق على مستوى الحقل، لا صمت",
+     "stage": "edits",
+     "status": "covered"
+    },
+    {
+     "note": "كلام غير مغطّى مقاس مقابل VAD",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "VTT معاد تجميعه حرفيًا، انحراف ضئيل",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "هاش المستند+التدقيق+VTT مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "الحرق المتحرك يبقى خطوة لاحقة",
+     "stage": "burn-in",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 8,
+  "facts": {
+   "changed_ids": [],
+   "max_drift_s": 0.0,
+   "max_uncovered_span_s": 2.0,
+   "outside_speech_s": 0.0,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "unchanged_count": 9,
+   "uncovered_ratio": 0.315457,
+   "uncovered_s": 2.0,
+   "verbatim": true,
+   "word_count": 10
+  },
+  "findings": [
+   {
+    "code": "wordcaps-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source.timings",
+    "message": "caption timing source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-document-bad",
+    "guarantee": "document",
+    "hint": "ship caption_doc_render(...) verbatim",
+    "message": "shipped document is not the declared timings with the declared edits applied",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-edits-bad",
+    "guarantee": "edits",
+    "hint": "every edit audited, nothing silent",
+    "message": "audit does not list exactly the declared edits",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-speech-uncovered",
+    "guarantee": "coverage",
+    "hint": "caption the missing speech or cut it",
+    "message": "31.5% of speech has no caption (max 10%)",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-render-bad",
+    "guarantee": "render",
+    "hint": "ship the recompiled VTT verbatim",
+    "message": "recompiled VTT is not verbatim/drift-free",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin document+audit+VTT",
+    "severity": "error"
+   },
+   {
+    "code": "wordcaps-output-failed",
+    "guarantee": "output",
+    "hint": "fix the render before shipping",
+    "message": "the caption render failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "wordcaps: 8 error(s), 0 warning(s), wordcaps_ready=False — BLOCKED\n[wordcaps-film-undeclared] film name not declared\n[wordcaps-source-undeclared] caption timing source not declared\n[wordcaps-document-bad] shipped document is not the declared timings with the declared edits applied\n[wordcaps-edits-bad] audit does not list exactly the declared edits\n[wordcaps-speech-uncovered] 31.5% of speech has no caption (max 10%)\n[wordcaps-render-bad] recompiled VTT is not verbatim/drift-free\n[wordcaps-sha-mismatch] sha256 does not pin document+audit+VTT\n[wordcaps-output-failed] the caption render failed",
+  "waived": [],
+  "warnings": 0,
+  "wordcaps_ready": false,
+  "wordcaps_verified": false
+ },
+ "wordcaps_sample": {
+  "audit": [
+   {
+    "after": "صدري",
+    "before": "صدرى",
+    "field": "word",
+    "id": "w0003"
+   }
+  ],
+  "changed_ids": [
+   "w0003"
+  ],
+  "coverage": {
+   "covered_s": 3.85,
+   "gap_tolerance_s": 0.15,
+   "max_uncovered_span_s": 0.05,
+   "outside_speech_s": 0.0,
+   "speech_total_s": 4.34,
+   "uncovered_ratio": 0.0,
+   "uncovered_s": 0,
+   "uncovered_spans": [
+    [
+     0.38,
+     0.4
+    ],
+    [
+     0.85,
+     0.9
+    ],
+    [
+     1.3,
+     1.35
+    ],
+    [
+     1.75,
+     1.78
+    ],
+    [
+     2.38,
+     2.4
+    ],
+    [
+     2.8,
+     2.85
+    ],
+    [
+     3.05,
+     3.1
+    ],
+    [
+     3.55,
+     3.58
+    ],
+    [
+     4.58,
+     4.6
+    ],
+    [
+     5.05,
+     5.1
+    ],
+    [
+     5.5,
+     5.55
+    ],
+    [
+     5.75,
+     5.8
+    ],
+    [
+     6.3,
+     6.32
+    ]
+   ]
+  },
+  "cue_count": 3,
+  "doc": {
+   "kind": "caption_doc",
+   "speech_segments": [
+    {
+     "end_s": 1.78,
+     "start_s": 0.38
+    },
+    {
+     "end_s": 3.58,
+     "start_s": 2.38
+    },
+    {
+     "end_s": 6.32,
+     "start_s": 4.58
+    }
+   ],
+   "version": 1,
+   "words": [
+    {
+     "end_s": 0.85,
+     "id": "w0001",
+     "start_s": 0.4,
+     "word": "اللهم"
+    },
+    {
+     "end_s": 1.3,
+     "id": "w0002",
+     "start_s": 0.9,
+     "word": "اشرح"
+    },
+    {
+     "end_s": 1.75,
+     "id": "w0003",
+     "start_s": 1.35,
+     "word": "صدري"
+    },
+    {
+     "end_s": 2.8,
+     "id": "w0004",
+     "start_s": 2.4,
+     "word": "ويسر"
+    },
+    {
+     "end_s": 3.05,
+     "id": "w0005",
+     "start_s": 2.85,
+     "word": "لي"
+    },
+    {
+     "end_s": 3.55,
+     "id": "w0006",
+     "start_s": 3.1,
+     "word": "أمري"
+    },
+    {
+     "end_s": 5.05,
+     "id": "w0007",
+     "start_s": 4.6,
+     "word": "واحلل"
+    },
+    {
+     "end_s": 5.5,
+     "id": "w0008",
+     "start_s": 5.1,
+     "word": "عقدة"
+    },
+    {
+     "end_s": 5.75,
+     "id": "w0009",
+     "start_s": 5.55,
+     "word": "من"
+    },
+    {
+     "end_s": 6.3,
+     "id": "w0010",
+     "start_s": 5.8,
+     "word": "لساني"
+    }
+   ]
+  },
+  "max_drift_s": 0.0,
+  "sha256": "5cebd32a5f11d07d1c588030ae4fe0688d36053a56e18ea3e05de43a026ada1b",
+  "srt": "1\n00:00:00,400 --> 00:00:03,050\nاللهم اشرح صدري ويسر لي\n\n2\n00:00:03,100 --> 00:00:03,550\nأمري\n\n3\n00:00:04,600 --> 00:00:06,300\nواحلل عقدة من لساني\n",
+  "status": "completed",
+  "unchanged_count": 9,
+  "verbatim": true,
+  "vtt": "WEBVTT\n\n00:00:00.400 --> 00:00:03.050\nاللهم <00:00:00.900> اشرح <00:00:01.350> صدري <00:00:02.400> ويسر <00:00:02.850> لي\n\n00:00:03.100 --> 00:00:03.550\nأمري\n\n00:00:04.600 --> 00:00:06.300\nواحلل <00:00:05.100> عقدة <00:00:05.550> من <00:00:05.800> لساني\n",
+  "word_count": 10
+ },
+ "wordcaps_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "document",
+    "edits",
+    "coverage",
+    "render",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم ومصدر التوقيتات مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "وسيط قابل للتحرير بمعرّفات ثابتة",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "تدقيق على مستوى الحقل، لا صمت",
+     "stage": "edits",
+     "status": "covered"
+    },
+    {
+     "note": "كلام غير مغطّى مقاس مقابل VAD",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "VTT معاد تجميعه حرفيًا، انحراف ضئيل",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "هاش المستند+التدقيق+VTT مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "الحرق المتحرك يبقى خطوة لاحقة",
+     "stage": "burn-in",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "changed_ids": [
+    "w0003"
+   ],
+   "max_drift_s": 0.0,
+   "max_uncovered_span_s": 0.05,
+   "outside_speech_s": 0.0,
+   "sha256": "5cebd32a5f11d07d1c588030ae4fe0688d36053a56e18ea3e05de43a026ada1b",
+   "unchanged_count": 9,
+   "uncovered_ratio": 0.0,
+   "uncovered_s": 0,
+   "verbatim": true,
+   "word_count": 10
+  },
+  "findings": [],
+  "ok": true,
+  "text": "wordcaps: 0 error(s), 0 warning(s), wordcaps_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0,
+  "wordcaps_ready": true,
+  "wordcaps_verified": true
+ },
+ "wordcaps_warnings": {
+  "by_code": {
+   "wordcaps-speech-gap": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "document",
+    "edits",
+    "coverage",
+    "render",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم ومصدر التوقيتات مُعلنان",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "وسيط قابل للتحرير بمعرّفات ثابتة",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "تدقيق على مستوى الحقل، لا صمت",
+     "stage": "edits",
+     "status": "covered"
+    },
+    {
+     "note": "كلام غير مغطّى مقاس مقابل VAD",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "VTT معاد تجميعه حرفيًا، انحراف ضئيل",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "هاش المستند+التدقيق+VTT مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "الحرق المتحرك يبقى خطوة لاحقة",
+     "stage": "burn-in",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "changed_ids": [
+    "w0003"
+   ],
+   "max_drift_s": 0.0,
+   "max_uncovered_span_s": 0.35,
+   "outside_speech_s": 0.0,
+   "sha256": "dc0deafe06acc3c0ff72b813e7a7c67223bd034db51d89a3b9f269c6548a6315",
+   "unchanged_count": 9,
+   "uncovered_ratio": 0.074627,
+   "uncovered_s": 0.35,
+   "verbatim": true,
+   "word_count": 10
+  },
+  "findings": [
+   {
+    "code": "wordcaps-speech-gap",
+    "guarantee": "coverage",
+    "hint": "check the uncovered spans",
+    "message": "7.5% of speech has no caption",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "wordcaps: 0 error(s), 1 warning(s), wordcaps_ready=False — SHIPS\n[wordcaps-speech-gap] 7.5% of speech has no caption",
+  "waived": [],
+  "warnings": 1,
+  "wordcaps_ready": false,
+  "wordcaps_verified": false
+ }
+}
