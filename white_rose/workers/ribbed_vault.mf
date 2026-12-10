@@ -1,0 +1,18 @@
+% Fixed White Rose geometry worker: sample nine cubic vault ribs.
+delimiters ();
+path rib;
+numeric leftEdge, floorY, crownY, drift;
+for ribIndex=0 step 1 until 8:
+    leftEdge := 12 + (9/2)*ribIndex;
+    floorY := 256 - 9*ribIndex;
+    crownY := floorY - 130 + 6*ribIndex - __LIFT__;
+    drift := __SKEW__ - 6 + ribIndex/5;
+    rib := (leftEdge,floorY)
+        .. controls (leftEdge+16+drift,crownY)
+           and (164-leftEdge+drift,crownY)
+        .. (180-leftEdge,floorY);
+    for sampleIndex=0 step 1 until 40:
+        show point (sampleIndex/40) of rib;
+    endfor;
+endfor;
+end
