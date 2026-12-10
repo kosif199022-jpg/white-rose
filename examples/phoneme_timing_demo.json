@@ -1,5 +1,179 @@
 {
  "capabilities": 162,
+ "phoneme_egyptian_failure": {
+  "by_code": {
+   "phoneme-measured-dialect-mismatch": 1,
+   "phoneme-measured-mismatch": 1,
+   "phoneme-sha-mismatch": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "vocalised",
+    "converted",
+    "timing",
+    "dialect",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والنص واللهجة معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "التشكيل يُقاس لا يُخمَّن",
+     "stage": "vocalised",
+     "status": "covered"
+    },
+    {
+     "note": "قواعد الشمسية/الوصل/الشدة/التنوين/المد",
+     "stage": "converted",
+     "status": "covered"
+    },
+    {
+     "note": "مسار فونيم+كلمة بمعدل محدود",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان",
+     "stage": "dialect",
+     "status": "covered"
+    },
+    {
+     "note": "المسار معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "توليد الصوت لخلفية الصوت، لا بديل عن المرجع",
+     "stage": "synthesis",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 3,
+  "facts": {
+   "dialect": "egyptian",
+   "phoneme_count": 29,
+   "said": "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma",
+   "sha256": "ec6df8bb64e8ec9a23abcbca935930c0c3a17e5233f86a97f0bfe9d9ffdd79aa",
+   "target_drift": 0.0,
+   "target_s": 2.806,
+   "total_s": 2.806,
+   "unknown": [],
+   "vocal_ratio": 1.0,
+   "word_count": 5,
+   "words_per_s": 1.781896
+  },
+  "findings": [
+   {
+    "code": "phoneme-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship arabic_phoneme_timing output verbatim",
+    "message": "shipped track is not the declared text's conversion",
+    "severity": "error"
+   },
+   {
+    "code": "phoneme-measured-dialect-mismatch",
+    "guarantee": "dialect",
+    "hint": "convert in the declared dialect",
+    "message": "shipped track is msa but the job declares egyptian",
+    "severity": "error"
+   },
+   {
+    "code": "phoneme-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the converter sha256",
+    "message": "track sha256 does not match the re-derived track",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "phoneme_ready": false,
+  "phoneme_verified": false,
+  "text": "phoneme: 3 error(s), 0 warning(s), phoneme_ready=False — BLOCKED\n[phoneme-measured-mismatch] shipped track is not the declared text's conversion\n[phoneme-measured-dialect-mismatch] shipped track is msa but the job declares egyptian\n[phoneme-sha-mismatch] track sha256 does not match the re-derived track",
+  "waived": [],
+  "warnings": 0
+ },
+ "phoneme_egyptian_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "vocalised",
+    "converted",
+    "timing",
+    "dialect",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "الفيلم والنص واللهجة معلنة",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "التشكيل يُقاس لا يُخمَّن",
+     "stage": "vocalised",
+     "status": "covered"
+    },
+    {
+     "note": "قواعد الشمسية/الوصل/الشدة/التنوين/المد",
+     "stage": "converted",
+     "status": "covered"
+    },
+    {
+     "note": "مسار فونيم+كلمة بمعدل محدود",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان",
+     "stage": "dialect",
+     "status": "covered"
+    },
+    {
+     "note": "المسار معاد اشتقاقه والهاش مثبّت",
+     "stage": "output",
+     "status": "covered"
+    },
+    {
+     "note": "توليد الصوت لخلفية الصوت، لا بديل عن المرجع",
+     "stage": "synthesis",
+     "status": "new"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "dialect": "egyptian",
+   "phoneme_count": 29,
+   "said": "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma",
+   "sha256": "ec6df8bb64e8ec9a23abcbca935930c0c3a17e5233f86a97f0bfe9d9ffdd79aa",
+   "target_drift": 0.0,
+   "target_s": 2.806,
+   "total_s": 2.806,
+   "unknown": [],
+   "vocal_ratio": 1.0,
+   "word_count": 5,
+   "words_per_s": 1.781896
+  },
+  "findings": [],
+  "ok": true,
+  "phoneme_ready": true,
+  "phoneme_verified": true,
+  "text": "phoneme: 0 error(s), 0 warning(s), phoneme_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
  "phoneme_failure": {
   "by_code": {
    "phoneme-dialect-mismatch": 1,
@@ -46,7 +220,7 @@
      "status": "covered"
     },
     {
-     "note": "حد الفصحى معلن والمخالفة ترفض",
+     "note": "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان",
      "stage": "dialect",
      "status": "covered"
     },
@@ -65,6 +239,7 @@
   },
   "errors": 10,
   "facts": {
+   "dialect": null,
    "phoneme_count": 10,
    "said": "aʃrħ lj sˤdrj ",
    "sha256": "7aa54b74284b5731e4f42210bdde08e0e190107d76887374030ab40a6a6b3e44",
@@ -91,8 +266,8 @@
    {
     "code": "phoneme-dialect-mismatch",
     "guarantee": "dialect",
-    "hint": "use an MSA text, or a dialect front end",
-    "message": "dialect 'egyptian' declared but the converter speaks MSA: its timing would be wrong for dialect delivery",
+    "hint": "declare msa/egyptian, or use another front end",
+    "message": "dialect 'levantine' declared but the converter speaks only MSA and Egyptian: its timing would be wrong for that delivery",
     "severity": "error"
    },
    {
@@ -155,7 +330,7 @@
   "ok": false,
   "phoneme_ready": false,
   "phoneme_verified": false,
-  "text": "phoneme: 10 error(s), 0 warning(s), phoneme_ready=False — BLOCKED\n[phoneme-film-unnamed] the film is not named\n[phoneme-dialect-mismatch] dialect 'egyptian' declared but the converter speaks MSA: its timing would be wrong for dialect delivery\n[phoneme-unvocalised] only 8% of letters vocalised (min 75%): timing would be guessed\n[phoneme-unknown-chars] 3 character(s) not converted: 1 2 3\n[phoneme-rate-implausible] 4.94 words/s is outside 1.2..3.2\n[phoneme-duration-off-target] spoken 0.81s vs target 0.50s (62% off, max 15%)\n[phoneme-track-broken] 1 shipped phoneme(s) overlap or run zero-length\n[phoneme-measured-mismatch] shipped track is not the declared text's conversion\n[phoneme-sha-mismatch] track sha256 does not match the re-derived track\n[phoneme-output-failed] the phoneme conversion failed",
+  "text": "phoneme: 10 error(s), 0 warning(s), phoneme_ready=False — BLOCKED\n[phoneme-film-unnamed] the film is not named\n[phoneme-dialect-mismatch] dialect 'levantine' declared but the converter speaks only MSA and Egyptian: its timing would be wrong for that delivery\n[phoneme-unvocalised] only 8% of letters vocalised (min 75%): timing would be guessed\n[phoneme-unknown-chars] 3 character(s) not converted: 1 2 3\n[phoneme-rate-implausible] 4.94 words/s is outside 1.2..3.2\n[phoneme-duration-off-target] spoken 0.81s vs target 0.50s (62% off, max 15%)\n[phoneme-track-broken] 1 shipped phoneme(s) overlap or run zero-length\n[phoneme-measured-mismatch] shipped track is not the declared text's conversion\n[phoneme-sha-mismatch] track sha256 does not match the re-derived track\n[phoneme-output-failed] the phoneme conversion failed",
   "waived": [],
   "warnings": 0
  },
@@ -194,7 +369,7 @@
      "status": "covered"
     },
     {
-     "note": "حد الفصحى معلن والمخالفة ترفض",
+     "note": "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان",
      "stage": "dialect",
      "status": "covered"
     },
@@ -213,6 +388,7 @@
   },
   "errors": 0,
   "facts": {
+   "dialect": "msa",
    "phoneme_count": 32,
    "said": "allahumma ʃraħ liː sˤadriː wajassir liː ʔamriː",
    "sha256": "729a30040028a3c560aba9f7660dbace3cb684673de915898228d62ca759e393",
@@ -269,7 +445,7 @@
      "status": "covered"
     },
     {
-     "note": "حد الفصحى معلن والمخالفة ترفض",
+     "note": "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان",
      "stage": "dialect",
      "status": "covered"
     },
@@ -288,6 +464,7 @@
   },
   "errors": 0,
   "facts": {
+   "dialect": "msa",
    "phoneme_count": 32,
    "said": "allahumma ʃraħ liː sˤadriː wajassir liː ʔamriː",
    "sha256": "729a30040028a3c560aba9f7660dbace3cb684673de915898228d62ca759e393",
@@ -316,6 +493,7 @@
   "warnings": 1
  },
  "sample_track": {
+  "dialect": "msa",
   "letters": 25,
   "pausal": false,
   "phoneme_count": 32,
@@ -600,5 +778,258 @@
   ],
   "words_per_s": 2.168525
  },
- "sha256": "9196c246cbad451226219d018fff999098d72a3ccbd28e918ad26b8233e46b03"
+ "sample_track_egyptian": {
+  "dialect": "egyptian",
+  "letters": 25,
+  "pausal": false,
+  "phoneme_count": 29,
+  "phonemes": [
+   {
+    "end": 0.07,
+    "kind": "consonant",
+    "p": "ʔ",
+    "start": 0.0,
+    "word": 0
+   },
+   {
+    "end": 0.16,
+    "kind": "short",
+    "p": "a",
+    "start": 0.07,
+    "word": 0
+   },
+   {
+    "end": 0.23,
+    "kind": "consonant",
+    "p": "l",
+    "start": 0.16,
+    "word": 0
+   },
+   {
+    "end": 0.3,
+    "kind": "consonant",
+    "p": "b",
+    "start": 0.23,
+    "word": 0
+   },
+   {
+    "end": 0.48,
+    "kind": "long",
+    "p": "iː",
+    "start": 0.3,
+    "word": 0
+   },
+   {
+    "end": 0.58,
+    "kind": "consonant",
+    "p": "m",
+    "start": 0.51,
+    "word": 1
+   },
+   {
+    "end": 0.67,
+    "kind": "short",
+    "p": "i",
+    "start": 0.58,
+    "word": 1
+   },
+   {
+    "end": 0.74,
+    "kind": "consonant",
+    "p": "ʃ",
+    "start": 0.67,
+    "word": 1
+   },
+   {
+    "end": 0.81,
+    "kind": "consonant",
+    "p": "t",
+    "start": 0.74,
+    "word": 1
+   },
+   {
+    "end": 0.99,
+    "kind": "long",
+    "p": "aː",
+    "start": 0.81,
+    "word": 1
+   },
+   {
+    "end": 1.06,
+    "kind": "consonant",
+    "p": "ʔ",
+    "start": 0.99,
+    "word": 1
+   },
+   {
+    "end": 1.16,
+    "kind": "consonant",
+    "p": "l",
+    "start": 1.09,
+    "word": 2
+   },
+   {
+    "end": 1.25,
+    "kind": "short",
+    "p": "i",
+    "start": 1.16,
+    "word": 2
+   },
+   {
+    "end": 1.32,
+    "kind": "consonant",
+    "p": "l",
+    "start": 1.25,
+    "word": 2
+   },
+   {
+    "end": 1.39,
+    "kind": "consonant",
+    "p": "g",
+    "start": 1.32,
+    "word": 2
+   },
+   {
+    "end": 1.48,
+    "kind": "short",
+    "p": "a",
+    "start": 1.39,
+    "word": 2
+   },
+   {
+    "end": 1.606,
+    "kind": "geminate",
+    "p": "nn",
+    "start": 1.48,
+    "word": 2
+   },
+   {
+    "end": 1.696,
+    "kind": "short",
+    "p": "a",
+    "start": 1.606,
+    "word": 2
+   },
+   {
+    "end": 1.796,
+    "kind": "consonant",
+    "p": "j",
+    "start": 1.726,
+    "word": 3
+   },
+   {
+    "end": 1.976,
+    "kind": "long",
+    "p": "oː",
+    "start": 1.796,
+    "word": 3
+   },
+   {
+    "end": 2.046,
+    "kind": "consonant",
+    "p": "m",
+    "start": 1.976,
+    "word": 3
+   },
+   {
+    "end": 2.166,
+    "kind": "short",
+    "p": "i",
+    "start": 2.076,
+    "word": 4
+   },
+   {
+    "end": 2.236,
+    "kind": "consonant",
+    "p": "l",
+    "start": 2.166,
+    "word": 4
+   },
+   {
+    "end": 2.306,
+    "kind": "consonant",
+    "p": "ʔ",
+    "start": 2.236,
+    "word": 4
+   },
+   {
+    "end": 2.396,
+    "kind": "short",
+    "p": "i",
+    "start": 2.306,
+    "word": 4
+   },
+   {
+    "end": 2.466,
+    "kind": "consonant",
+    "p": "j",
+    "start": 2.396,
+    "word": 4
+   },
+   {
+    "end": 2.646,
+    "kind": "long",
+    "p": "aː",
+    "start": 2.466,
+    "word": 4
+   },
+   {
+    "end": 2.716,
+    "kind": "consonant",
+    "p": "m",
+    "start": 2.646,
+    "word": 4
+   },
+   {
+    "end": 2.806,
+    "kind": "short",
+    "p": "a",
+    "start": 2.716,
+    "word": 4
+   }
+  ],
+  "rate": 1.0,
+  "said": "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma",
+  "sha256": "ec6df8bb64e8ec9a23abcbca935930c0c3a17e5233f86a97f0bfe9d9ffdd79aa",
+  "status": "completed",
+  "total_s": 2.806,
+  "unknown": [],
+  "vocal_ratio": 1.0,
+  "vocalised": 25,
+  "word_count": 5,
+  "words": [
+   {
+    "end": 0.48,
+    "said": "ʔalbiː",
+    "start": 0.0,
+    "text": "قَلْبِي"
+   },
+   {
+    "end": 1.06,
+    "said": "miʃtaːʔ",
+    "start": 0.51,
+    "text": "مِشْتَاقْ"
+   },
+   {
+    "end": 1.696,
+    "said": "lilganna",
+    "start": 1.09,
+    "text": "لِلْجَنَّةْ"
+   },
+   {
+    "end": 2.046,
+    "said": "joːm",
+    "start": 1.726,
+    "text": "يَوْمْ"
+   },
+   {
+    "end": 2.806,
+    "said": "ilʔijaːma",
+    "start": 2.076,
+    "text": "الْقِيَامَةْ"
+   }
+  ],
+  "words_per_s": 1.781896
+ },
+ "sha256": "3d90ad0585b34f4367055c9a9b468912213422a0ed09db069b1f1399e0c7b8be"
 }
