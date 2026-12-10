@@ -44,6 +44,26 @@ facts) طُويت في :func:`gate_plan` أدناه؛ كل خطة
 المختلف تبقى منفصلة في وحداتها كما في القلم.
 لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
 مطابقة حرفيًا.
+
+تدقيق gate-waiver (2026-12-11، مقابل شريحة
+القلم ``gate waiver-filter audit collapse`` حتى
+``893b022``): أجسام ``*_apply_accepted``
+المُقَولبة (قبول بكود دقيق + سبب، والتنازل
+الباطل خطأ ``<prefix>-accept-*`` بذاته) طُويت
+في :func:`gate_apply_accepted` أدناه بشكليها
+التاريخيين: الافتراضي (38 جسمًا؛ المعفاة
+بترتيب القبول وأخطاء التنازل بعد النتائج
+الباقية) و``errors_first`` (31 جسمًا؛ المعفاة
+مرتّبة وأخطاء التنازل قبل النتائج، بصياغتها
+الخاصة). كل مرشّح يحتفظ باسمه ويفوّض هنا،
+فأسلاك التنازل توجد مرة واحدة بالضبط. الأجسام
+الأربعة ذات الصياغة العربية المختلفة
+(``font_qa`` و``gates_cue_cinema`` و
+``gates_delivery`` و``gates_sheet_sprite``؛
+رسائل/تلميحات عربية وقبول قائمة فقط وبناة
+نتائج خاصة) تبقى منفصلة في وحداتها كما في
+القلم. لا قدرة جديدة — إعادة تنظيم داخلية
+بمخرجات مطابقة حرفيًا.
 """
 
 
@@ -141,3 +161,80 @@ def gate_check(kind, article, evaluate, coverage, plan,
             prefix + "_verified": verified,
             "facts": facts,
             "coverage": coverage()}
+
+
+def gate_apply_accepted(prefix, raw, accepted,
+                        errors_first=False):
+    """Shared body of the templated gate
+    ``*_apply_accepted`` waiver filters: a finding
+    is waived only by its exact code plus a written
+    reason, waived findings leave the final list,
+    and a bad waiver is itself a
+    ``<prefix>-accept-*`` error. The two historical
+    shapes are kept exactly: the default keeps
+    waived codes in accepted order and appends
+    waiver errors after the remaining findings,
+    while ``errors_first=True`` sorts the waived
+    codes and puts waiver errors before the
+    remaining findings, each with its own
+    message/hint wording."""
+    known = {f["code"] for f in raw}
+    waived, extra = [], []
+    for entry in accepted or []:
+        if errors_first:
+            if not isinstance(entry, dict) \
+                    or not str(entry.get("reason")
+                               or "").strip():
+                extra.append({
+                    "code": prefix + "-accept-no-reason",
+                    "severity": "error",
+                    "message": "accepted finding "
+                               "without a reason",
+                    "hint": "give a reason for every "
+                            "waiver",
+                    "guarantee": "accepted"})
+                continue
+            code = entry.get("code")
+            if code not in known:
+                extra.append({
+                    "code": prefix
+                    + "-accept-unknown-code",
+                    "severity": "error",
+                    "message": "accepted unknown "
+                               "code %r" % (code,),
+                    "hint": "waive only findings "
+                            "that exist",
+                    "guarantee": "accepted"})
+                continue
+            if code not in waived:
+                waived.append(code)
+            continue
+        entry = entry if isinstance(entry, dict) else {}
+        code = entry.get("code")
+        reason = str(entry.get("reason", "")
+                     or "").strip()
+        if not reason:
+            extra.append({
+                "code": prefix + "-accept-no-reason",
+                "severity": "error",
+                "message": "finding %r is accepted "
+                           "with no reason" % (code,),
+                "hint": "accept only with exact "
+                        "code + reason",
+                "guarantee": "accepted"})
+        elif code not in known:
+            extra.append({
+                "code": prefix + "-accept-unknown-code",
+                "severity": "error",
+                "message": "accepted code %r matches "
+                           "no finding" % (code,),
+                "hint": "accept only a finding "
+                        "actually raised",
+                "guarantee": "accepted"})
+        elif code not in waived:
+            waived.append(code)
+    remaining = [f for f in raw
+                 if f["code"] not in waived]
+    if errors_first:
+        return extra + remaining, sorted(waived)
+    return remaining + extra, waived
