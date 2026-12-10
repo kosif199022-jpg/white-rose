@@ -1349,5 +1349,19 @@
   "inputs": "film{name}, licence, canvas{width,height,background}, brushes[], strokes[], preview?, tween?, exports?, rendered? | canvas + brushes + strokes, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.poseguide",
+  "purpose": "بوابة دليل الوضعية: هيكل مفاصل مسمّاة بإحداثيات مطبَّعة وعظام تُقاس تناسباته بوحدات الرأس مقابل أسلوب مُعلن (تشيبي/طفل/واقعي/بطولي)، وتناظر أطراف يسار/يمين وتوازن حوض فوق الكاحلين وزوايا مفاصل وعلامات تقصير وطيّ، وتراكب دليل بشبكة وحدات رأس وخطوط أرض وأفق PNG وSVG — تحكم على الوضعية قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, joints{}, style?, bones?, ground_y?, horizon_y?, rendered? | canvas + joints, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.scatter",
+  "purpose": "بوابة التوزيع الحتمي: مواضع ببذرة splitmix64 داخل الكود قابلة لإعادة الإنتاج بايتًا، ومسافة دنيا مفروضة برفض شبكة ومقيسة، وتدرّج كثافة uniform/linear-y/radial يُتحقق منه بكثافات نطاقات، ومستطيلات استبعاد تبقي الشخصيات خالية، وحجم ودوران وعتامة من نطاقات مُعلنة ونمو منظور مع y، ورسم PNG وSVG لكل نقطة — تحكم على التوزيع قبل الشحن",
+  "inputs": "film{name}, licence, canvas{width,height}, region?, count?, seed?, min_distance?, size_range?, rotation_range?, opacity_range?, shape?, colours?, falloff?, perspective?, exclusions?, margin?, rendered? | canvas, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
