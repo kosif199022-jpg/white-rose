@@ -161,6 +161,13 @@
   "external_calls": false
  },
  {
+  "id": "film.cueseg",
+  "purpose": "بوابة تقطيع إشارات الترجمة: اقطع الكلمات المحاذاة لأرخص إشارات مقروءة ببرمجة ديناميكية دقيقة — كسر الجملة والعبارة مكافأ، سطور متوازنة تحت سقف حروف، مدة تكفي سرعة القراءة ولا تتجاوز التالية، فجوات النَّفَس كسور قسرية، والكلمة فوق السطر تُعلَّم ولا تُقسم صامتًا، بهاش مثبّت — بخلاف caption_qa التي تحكم على ملف قائم، هذه تقرر أين يُقطع أصلًا",
+  "inputs": "film{name}, source, words[], params?, measured? | words[] + params?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
