@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -53,13 +53,18 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
         start=p.integer(c.get("start_ms",0),0,300000)
         frames=p.integer(c["frames"],1,30*30)
         hold=reading_hold.frame_count(c.get("reading_hold_frames",0),frames,fps)
+        backwards=reverse_picture.enabled(c,width,height,frames,hold)
+        reverses.append(backwards)
+        if backwards:
+            reverse_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
+                 "start_frame":n_frames,"end_frame_exclusive":n_frames+frames,"direction":"reverse"})
         active=frames-hold
         src_meta=receipt(fp,f)
         video=next((s for s in src_meta.get("streams",[]) if s.get("codec_type")=="video"),None)
@@ -120,6 +125,7 @@ def edit(project_path, output, *, pulse=None):
             pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
             filt=(f"fps={fps}" + crop + reading_hold.filter_suffix(frames-hold,hold)
                   +size+look_filter+pad+",setsar=1"
+                  +(reverse_picture.filter_suffix(frames) if reverses[i] else "")
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
@@ -170,6 +176,7 @@ def edit(project_path, output, *, pulse=None):
             **({"transitions":transition_receipts} if transition_receipts else {}),
             **({"shot_looks":look_proofs} if look_proofs else {}),
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
+            **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
             **({"clip_reframes":reframe_proofs} if reframe_proofs else {})}
 
 def main():
