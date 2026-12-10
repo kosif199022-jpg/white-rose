@@ -1,0 +1,432 @@
+{
+  "capabilities": 189,
+  "egwhisper_failure": {
+    "by_code": {
+      "egwhisper-invalid-input": 1,
+      "egwhisper-licence": 1,
+      "egwhisper-wer-high": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "flag on, mix declared",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "20ms grid measured",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "text kept, estimate marked",
+          "stage": "dropped",
+          "status": "covered"
+        },
+        {
+          "note": "cues from words, segments ignored",
+          "stage": "grouping",
+          "status": "covered"
+        },
+        {
+          "note": "Imla'i measured, VTT, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "egwhisper_ready": false,
+    "egwhisper_verified": false,
+    "errors": 3,
+    "facts": {},
+    "findings": [
+      {
+        "code": "egwhisper-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; weights stay outside the Pen",
+        "message": "licence 'GPL-3.0' is not the declared Apache-2.0",
+        "severity": "error"
+      },
+      {
+        "code": "egwhisper-wer-high",
+        "guarantee": "declared",
+        "hint": "pick a stronger backend",
+        "message": "WER 40.00 over 30.0",
+        "severity": "error"
+      },
+      {
+        "code": "egwhisper-invalid-input",
+        "guarantee": "words",
+        "hint": "supply word timestamps with the routing flag on, one speaker, navigation purpose",
+        "message": "predict_timestamps routing flag must be True; off erases word timestamps",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "egwhisper: 3 error(s), 0 warning(s), egwhisper_ready=False — BLOCKED\n[egwhisper-licence] licence 'GPL-3.0' is not the declared Apache-2.0\n[egwhisper-wer-high] WER 40.00 over 30.0\n[egwhisper-invalid-input] predict_timestamps routing flag must be True; off erases word timestamps",
+    "waived": [],
+    "warnings": 0
+  },
+  "egwhisper_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "flag on, mix declared",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "20ms grid measured",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "text kept, estimate marked",
+          "stage": "dropped",
+          "status": "covered"
+        },
+        {
+          "note": "cues from words, segments ignored",
+          "stage": "grouping",
+          "status": "covered"
+        },
+        {
+          "note": "Imla'i measured, VTT, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "egwhisper_ready": true,
+    "egwhisper_verified": true,
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "digit_tokens": [],
+      "dropped_count": 1,
+      "dropped_share": 0.0833,
+      "off_grid_share": 0.0,
+      "sha256": "4523d9a2f58c8183de6ba6b495c4bff63ee3540a3b98614910d2b77029ee5749",
+      "tashkeel_marks": 0,
+      "timed_count": 11,
+      "word_count": 12
+    },
+    "findings": [],
+    "ok": true,
+    "text": "egwhisper: 0 error(s), 0 warning(s), egwhisper_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "egwhisper_warnings": {
+    "by_code": {
+      "egwhisper-digits": 1,
+      "egwhisper-tashkeel": 1,
+      "egwhisper-wer-undeclared": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence, WER",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "flag on, mix declared",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "20ms grid measured",
+          "stage": "words",
+          "status": "covered"
+        },
+        {
+          "note": "text kept, estimate marked",
+          "stage": "dropped",
+          "status": "covered"
+        },
+        {
+          "note": "cues from words, segments ignored",
+          "stage": "grouping",
+          "status": "covered"
+        },
+        {
+          "note": "Imla'i measured, VTT, sha",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "egwhisper_ready": true,
+    "egwhisper_verified": true,
+    "errors": 0,
+    "facts": {
+      "cue_count": 2,
+      "digit_tokens": [
+        "3مرات"
+      ],
+      "dropped_count": 1,
+      "dropped_share": 0.0833,
+      "off_grid_share": 0.0,
+      "sha256": "d98209b0377ed363343e46c058fe1ce241633f91a9f2166809c2528c9ea4b8d6",
+      "tashkeel_marks": 5,
+      "timed_count": 11,
+      "word_count": 12
+    },
+    "findings": [
+      {
+        "code": "egwhisper-wer-undeclared",
+        "guarantee": "declared",
+        "hint": "declare the Egyptian test WER",
+        "message": "backend WER not declared",
+        "severity": "warning"
+      },
+      {
+        "code": "egwhisper-tashkeel",
+        "guarantee": "output",
+        "hint": "strip tashkeel or check the source",
+        "message": "5 tashkeel mark(s) in 1 word(s); Imla'i without tashkeel expected",
+        "severity": "warning"
+      },
+      {
+        "code": "egwhisper-digits",
+        "guarantee": "output",
+        "hint": "expand numerals to Arabic words",
+        "message": "digit token(s) ['3مرات']; numerals as Arabic words expected",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "egwhisper: 0 error(s), 3 warning(s), egwhisper_ready=True — SHIPS\n[egwhisper-wer-undeclared] backend WER not declared\n[egwhisper-tashkeel] 5 tashkeel mark(s) in 1 word(s); Imla'i without tashkeel expected\n[egwhisper-digits] digit token(s) ['3مرات']; numerals as Arabic words expected",
+    "waived": [],
+    "warnings": 3
+  },
+  "sample_application": {
+    "cue_count": 2,
+    "cues": [
+      {
+        "chars": 34,
+        "cps": 14.1667,
+        "dropped_count": 1,
+        "duration_s": 2.4,
+        "end_s": 2.4,
+        "index": 0,
+        "start_s": 0.0,
+        "text": "اللهم اشرح لي صدري ويسر أمري واحلل",
+        "timed_count": 6,
+        "timed_text": "اللهم اشرح لي صدري ويسر أمري",
+        "word_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "chars": 23,
+        "cps": 14.0244,
+        "dropped_count": 0,
+        "duration_s": 1.64,
+        "end_s": 5.24,
+        "index": 1,
+        "start_s": 3.6,
+        "text": "وارزقني من حيث لا أحتسب",
+        "timed_count": 5,
+        "timed_text": "وارزقني من حيث لا أحتسب",
+        "word_indices": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "digit_tokens": [],
+    "dropped": [
+      {
+        "estimated": true,
+        "estimated_end_s": 3.6,
+        "estimated_start_s": 2.4,
+        "index": 6,
+        "word": "واحلل"
+      }
+    ],
+    "dropped_count": 1,
+    "dropped_share": 0.0833,
+    "duration_s": 5.24,
+    "grid_s": 0.02,
+    "group_gap_s": 0.8,
+    "is_forced_alignment": false,
+    "latin_share": 0.0,
+    "max_cue_chars": 42,
+    "max_cue_s": 7.0,
+    "max_grid_deviation_s": 0.0,
+    "model": "whisper-large-v3-ar-eg-timestamps",
+    "navigation_aid_only": true,
+    "off_grid_count": 0,
+    "off_grid_share": 0.0,
+    "predict_timestamps": true,
+    "purpose": "navigation",
+    "register": "formal",
+    "segments_ignored": true,
+    "sha256": "4523d9a2f58c8183de6ba6b495c4bff63ee3540a3b98614910d2b77029ee5749",
+    "speakers": 1,
+    "tashkeel_marks": 0,
+    "tashkeel_share": 0.0,
+    "tashkeel_words": [],
+    "text": "اللهم اشرح لي صدري ويسر أمري واحلل وارزقني من حيث لا أحتسب",
+    "timed_count": 11,
+    "timestamp_mix_pct": 23.4,
+    "vtt": "WEBVTT\n\nNOTE dropped-alignment words kept in transcript, excluded from timed cues: 6:واحلل\n\n00:00:00.000 --> 00:00:02.400\nاللهم اشرح لي صدري ويسر أمري\n\n00:00:03.600 --> 00:00:05.240\nوارزقني من حيث لا أحتسب\n",
+    "vtt_cue_count": 2,
+    "vtt_parse_errors": [],
+    "weights_embedded": false,
+    "word_count": 12,
+    "words": [
+      {
+        "dropped": false,
+        "end_s": 0.4,
+        "grid_deviation_s": 0.0,
+        "index": 0,
+        "start_s": 0.0,
+        "word": "اللهم"
+      },
+      {
+        "dropped": false,
+        "end_s": 0.84,
+        "grid_deviation_s": 0.0,
+        "index": 1,
+        "start_s": 0.44,
+        "word": "اشرح"
+      },
+      {
+        "dropped": false,
+        "end_s": 1.08,
+        "grid_deviation_s": 0.0,
+        "index": 2,
+        "start_s": 0.88,
+        "word": "لي"
+      },
+      {
+        "dropped": false,
+        "end_s": 1.52,
+        "grid_deviation_s": 0.0,
+        "index": 3,
+        "start_s": 1.12,
+        "word": "صدري"
+      },
+      {
+        "dropped": false,
+        "end_s": 1.96,
+        "grid_deviation_s": 0.0,
+        "index": 4,
+        "start_s": 1.56,
+        "word": "ويسر"
+      },
+      {
+        "dropped": false,
+        "end_s": 2.4,
+        "grid_deviation_s": 0.0,
+        "index": 5,
+        "start_s": 2.0,
+        "word": "أمري"
+      },
+      {
+        "dropped": true,
+        "end_s": null,
+        "index": 6,
+        "start_s": null,
+        "word": "واحلل"
+      },
+      {
+        "dropped": false,
+        "end_s": 4.0,
+        "grid_deviation_s": 0.0,
+        "index": 7,
+        "start_s": 3.6,
+        "word": "وارزقني"
+      },
+      {
+        "dropped": false,
+        "end_s": 4.24,
+        "grid_deviation_s": 0.0,
+        "index": 8,
+        "start_s": 4.04,
+        "word": "من"
+      },
+      {
+        "dropped": false,
+        "end_s": 4.56,
+        "grid_deviation_s": 0.0,
+        "index": 9,
+        "start_s": 4.28,
+        "word": "حيث"
+      },
+      {
+        "dropped": false,
+        "end_s": 4.8,
+        "grid_deviation_s": 0.0,
+        "index": 10,
+        "start_s": 4.6,
+        "word": "لا"
+      },
+      {
+        "dropped": false,
+        "end_s": 5.24,
+        "grid_deviation_s": 0.0,
+        "index": 11,
+        "start_s": 4.84,
+        "word": "أحتسب"
+      }
+    ]
+  },
+  "sha256": "57340f297f9a1adcd460da8fb176d9baeb38b353618852ae671eef8a21fc9199"
+}

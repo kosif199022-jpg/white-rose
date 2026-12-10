@@ -1,0 +1,444 @@
+{
+  "capabilities": 190,
+  "inklayer_failure": {
+    "by_code": {
+      "inklayer-invalid-input": 1,
+      "inklayer-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "all strokes, unique ids",
+          "stage": "read-all",
+          "status": "covered"
+        },
+        {
+          "note": "fresh ids, append only",
+          "stage": "add-only",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "preserved",
+          "status": "covered"
+        },
+        {
+          "note": "hash pinned, rollback",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "named receipt, Ctrl+Z",
+          "stage": "undo",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 2,
+    "facts": {},
+    "findings": [
+      {
+        "code": "inklayer-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; the host application stays outside",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "severity": "error"
+      },
+      {
+        "code": "inklayer-invalid-input",
+        "guarantee": "add-only",
+        "hint": "read all existing strokes, append agent strokes with fresh ids, snapshot on",
+        "message": "snapshot-before-edit is required; refusing to draw on a shared layer without rollback",
+        "severity": "error"
+      }
+    ],
+    "inklayer_ready": false,
+    "inklayer_verified": false,
+    "ok": false,
+    "text": "inklayer: 2 error(s), 0 warning(s), inklayer_ready=False — BLOCKED\n[inklayer-licence] licence 'GPL-3.0' is not the declared MIT\n[inklayer-invalid-input] snapshot-before-edit is required; refusing to draw on a shared layer without rollback",
+    "waived": [],
+    "warnings": 0
+  },
+  "inklayer_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "all strokes, unique ids",
+          "stage": "read-all",
+          "status": "covered"
+        },
+        {
+          "note": "fresh ids, append only",
+          "stage": "add-only",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "preserved",
+          "status": "covered"
+        },
+        {
+          "note": "hash pinned, rollback",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "named receipt, Ctrl+Z",
+          "stage": "undo",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "agent_arc": 683.795,
+      "agent_arc_ratio": 0.3539,
+      "agent_count": 3,
+      "ctrl_z_steps": 3,
+      "existing_count": 3,
+      "human_arc": 1931.905,
+      "human_count": 3,
+      "human_preserved": true,
+      "merged_count": 6,
+      "sha256": "0ff25065d73c10ddc7dbc122ff6d1fc2eb54d0126bb7e0144af94adac172f70e"
+    },
+    "findings": [],
+    "inklayer_ready": true,
+    "inklayer_verified": true,
+    "ok": true,
+    "text": "inklayer: 0 error(s), 0 warning(s), inklayer_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "inklayer_warnings": {
+    "by_code": {
+      "inklayer-no-live-bridge": 1,
+      "inklayer-pressure-missing": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "all strokes, unique ids",
+          "stage": "read-all",
+          "status": "covered"
+        },
+        {
+          "note": "fresh ids, append only",
+          "stage": "add-only",
+          "status": "covered"
+        },
+        {
+          "note": "human sha before/after",
+          "stage": "preserved",
+          "status": "covered"
+        },
+        {
+          "note": "hash pinned, rollback",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "named receipt, Ctrl+Z",
+          "stage": "undo",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "agent_arc": 683.795,
+      "agent_arc_ratio": 0.3539,
+      "agent_count": 3,
+      "ctrl_z_steps": 3,
+      "existing_count": 3,
+      "human_arc": 1931.905,
+      "human_count": 3,
+      "human_preserved": true,
+      "merged_count": 6,
+      "sha256": "ff55b04fa7bb83d70e8ca63ea2060bd647b0a9c2702bd69a7e52879b60964b4f"
+    },
+    "findings": [
+      {
+        "code": "inklayer-pressure-missing",
+        "guarantee": "add-only",
+        "hint": "send [x, y, pressure] brush points",
+        "message": "2 agent point(s) without pressure; 0.5 assumed",
+        "severity": "warning"
+      },
+      {
+        "code": "inklayer-no-live-bridge",
+        "guarantee": "undo",
+        "hint": "enable the live bridge or review the merged layer before saving",
+        "message": "live bridge off; strokes will not show in the open window for Ctrl+Z review",
+        "severity": "warning"
+      }
+    ],
+    "inklayer_ready": true,
+    "inklayer_verified": true,
+    "ok": true,
+    "text": "inklayer: 0 error(s), 2 warning(s), inklayer_ready=True — SHIPS\n[inklayer-pressure-missing] 2 agent point(s) without pressure; 0.5 assumed\n[inklayer-no-live-bridge] live bridge off; strokes will not show in the open window for Ctrl+Z review",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "agent_arc": 683.795,
+    "agent_arc_ratio": 0.3539,
+    "agent_count": 3,
+    "bbox": [
+      200.0,
+      220.0,
+      760.0,
+      840.0
+    ],
+    "canvas": [
+      960.0,
+      1080.0
+    ],
+    "ctrl_z_steps": 3,
+    "existing_count": 3,
+    "host_embedded": false,
+    "human_arc": 1931.905,
+    "human_count": 3,
+    "human_preserved": true,
+    "human_sha256": "d5f5009226f6f3a2d5264191644520b3f6842edc16049dec109d6daacf118db3",
+    "live_bridge": true,
+    "merged_count": 6,
+    "missing_pressure": 0,
+    "point_count": 20,
+    "pressure_mean": 0.6,
+    "sha256": "0ff25065d73c10ddc7dbc122ff6d1fc2eb54d0126bb7e0144af94adac172f70e",
+    "snapshot_sha256": "d5f5009226f6f3a2d5264191644520b3f6842edc16049dec109d6daacf118db3",
+    "strokes": [
+      {
+        "arc": 289.443,
+        "author": "human",
+        "color": "#222222",
+        "id": "human-top",
+        "missing_pressure": 0,
+        "points": [
+          [
+            380.0,
+            220.0,
+            0.8
+          ],
+          [
+            580.0,
+            220.0,
+            0.85
+          ],
+          [
+            620.0,
+            300.0,
+            0.8
+          ]
+        ],
+        "width": 4.0
+      },
+      {
+        "arc": 1200.0,
+        "author": "human",
+        "color": "#222222",
+        "id": "human-body",
+        "missing_pressure": 0,
+        "points": [
+          [
+            340.0,
+            300.0,
+            0.8
+          ],
+          [
+            340.0,
+            760.0,
+            0.75
+          ],
+          [
+            620.0,
+            760.0,
+            0.8
+          ],
+          [
+            620.0,
+            300.0,
+            0.8
+          ]
+        ],
+        "width": 4.0
+      },
+      {
+        "arc": 442.462,
+        "author": "human",
+        "color": "#222222",
+        "id": "human-base",
+        "missing_pressure": 0,
+        "points": [
+          [
+            380.0,
+            760.0,
+            0.7
+          ],
+          [
+            580.0,
+            760.0,
+            0.7
+          ],
+          [
+            560.0,
+            840.0,
+            0.7
+          ],
+          [
+            400.0,
+            840.0,
+            0.7
+          ]
+        ],
+        "width": 4.0
+      },
+      {
+        "arc": 468.389,
+        "author": "agent",
+        "color": "#222222",
+        "id": "agent-flame",
+        "missing_pressure": 0,
+        "points": [
+          [
+            480.0,
+            640.0,
+            0.6
+          ],
+          [
+            440.0,
+            520.0,
+            0.75
+          ],
+          [
+            480.0,
+            420.0,
+            0.9
+          ],
+          [
+            520.0,
+            520.0,
+            0.75
+          ],
+          [
+            480.0,
+            640.0,
+            0.6
+          ]
+        ],
+        "width": 3.0
+      },
+      {
+        "arc": 107.703,
+        "author": "agent",
+        "color": "#222222",
+        "id": "agent-ray-l",
+        "missing_pressure": 0,
+        "points": [
+          [
+            300.0,
+            480.0,
+            0.5
+          ],
+          [
+            200.0,
+            440.0,
+            0.4
+          ]
+        ],
+        "width": 3.0
+      },
+      {
+        "arc": 107.703,
+        "author": "agent",
+        "color": "#222222",
+        "id": "agent-ray-r",
+        "missing_pressure": 0,
+        "points": [
+          [
+            660.0,
+            480.0,
+            0.5
+          ],
+          [
+            760.0,
+            440.0,
+            0.4
+          ]
+        ],
+        "width": 3.0
+      }
+    ],
+    "undo_receipt": [
+      {
+        "action": "undo",
+        "name": "agent stroke agent-ray-r",
+        "step": 1,
+        "stroke_id": "agent-ray-r"
+      },
+      {
+        "action": "undo",
+        "name": "agent stroke agent-ray-l",
+        "step": 2,
+        "stroke_id": "agent-ray-l"
+      },
+      {
+        "action": "undo",
+        "name": "agent stroke agent-flame",
+        "step": 3,
+        "stroke_id": "agent-flame"
+      }
+    ]
+  },
+  "sha256": "43bfe86a1d18cd48682cac95994026bc59721f91a090f1e04233e1d66be1c6f6"
+}
