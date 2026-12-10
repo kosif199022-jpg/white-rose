@@ -140,6 +140,13 @@
   "external_calls": false
  },
  {
+  "id": "film.handtime",
+  "purpose": "بوابة عدم الكتابة فوق التوقيت اليدوي: ادمج توقيتات آلية جديدة حول كلمات وقّتها إنسان بيده فتبقى حرفية، وقصّ الحواف الآلية فقط، وبلّغ المعصور تعارضًا لا تشويهًا صامتًا، بهاش على الدمج وهاش على الكتل اليدوية — بخلاف wordcaps التي تعدّل المستند، هذه تحمي اليدوي من إعادة المحاذاة",
+  "inputs": "film{name}, source{timings, doc, auto_timings, hand_ids, min_duration_s?}, measured? | doc|words[] + auto_timings + hand_ids?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",

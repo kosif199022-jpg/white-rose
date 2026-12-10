@@ -400,9 +400,9 @@ class GateTests(unittest.TestCase):
 
 
 class RegistrationTests(unittest.TestCase):
-    def test_registered_162(self):
+    def test_registered_163(self):
         self.assertIn("film.phoneme_timing", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 162)
+        self.assertEqual(len(core.HANDLERS), 163)
 
     def test_plan_trigger(self):
         steps = core.plan("فونيمات منطوق phoneme")["steps"]
@@ -443,7 +443,7 @@ class RegistrationTests(unittest.TestCase):
         with open("examples/phoneme_timing_demo.json",
                   encoding="utf-8") as fh:
             demo = json.load(fh)
-        self.assertEqual(demo["capabilities"], 162)
+        self.assertEqual(demo["capabilities"], 163)
         self.assertTrue(
             demo["phoneme_success"]["phoneme_ready"])
         self.assertEqual(
