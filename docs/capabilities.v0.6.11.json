@@ -133,6 +133,13 @@
   "external_calls": false
  },
  {
+  "id": "film.phoneme_timing",
+  "purpose": "بوابة توقيت الفونيمات: حوّل نصًا عربيًا مشكولًا إلى مسار فونيمات موقّت (إدغام شمسية وهمزة وصل وشدة وتنوين ومد وثنائيات) واحكم على التشكيل والمجهول ومعدل الكلمات والانحراف عن الهدف ولهجة الفصحى بهاش مثبّت قبل الشحن",
+  "inputs": "film{name}, source{text, dialect, rate?, pausal?, target_s?}, measured? | text + dialect?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
