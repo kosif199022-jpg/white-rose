@@ -78,7 +78,7 @@ def produce(project, output):
         if "vector_overlay" in s and (
                 s["kind"] not in ("clip", "shader") or hold or "reframe_9_16" in s or "beat_cut_snap" in d):
             raise ValueError("vector_overlay needs a shader or canvas-ready clip without reframing, holds or beat cut snap")
-        if "grade" in s: production_look.read_grade(s["grade"])
+        if "grade" in s: production_look.read_grade(s["grade"],frames=s["frames"]-hold)
         if "reframe_9_16" in s:
             if s["kind"] != "clip":
                 raise ValueError("reframe_9_16 is for imported clips only")
