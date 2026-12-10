@@ -2,7 +2,7 @@
 import hashlib
 from math import isfinite
 
-from . import look_grade
+from . import grade_lut, look_grade
 
 
 SIZE = 17
@@ -10,7 +10,32 @@ LUT_NAME = "white-rose-look.cube"
 FILTER = ",format=gbrp,lut3d=file=white-rose-look.cube:interp=tetrahedral"
 
 
+def read_recipe(spec):
+    """Validate before normalization; never accept arbitrary LUT paths."""
+    if set(spec) - {"recipe", "cube_size"}:
+        raise ValueError("grade recipe cannot combine with mood, knobs, or external paths")
+    recipe = spec["recipe"]
+    allowed = grade_lut.GRADE_LUT_RANGES
+    channels = grade_lut.CDL_RANGES
+    if not isinstance(recipe, dict) or not recipe or set(recipe) - (allowed.keys() | channels.keys()):
+        raise ValueError("grade recipe must contain only known color controls")
+    def bounded(value, bounds):
+        return type(value) in (float, int) and bounds[0] <= value <= bounds[1]
+    for name, value in recipe.items():
+        valid = (bounded(value, allowed[name]) if name in allowed else
+                 isinstance(value, list) and len(value) == 3
+                 and all(bounded(x, channels[name]) for x in value))
+        if not valid:
+            raise ValueError(f"grade recipe control out of range: {name}")
+    size = spec.get("cube_size", grade_lut.GRADE_LUT_DEFAULT_SIZE)
+    if type(size) is not int or size not in (17, 33):
+        raise ValueError("production cube_size must be 17 or 33")
+    return size, grade_lut.normalise_recipe(recipe)
+
+
 def read_grade(spec):
+    if isinstance(spec, dict) and "recipe" in spec:
+        return read_recipe(spec)
     if not isinstance(spec, dict) or set(spec)-{"mood", "knobs"}:
         raise ValueError("grade accepts only an embedded mood and numeric knobs")
     mood = spec.get("mood")
@@ -26,6 +51,13 @@ def read_grade(spec):
 
 
 def compile_grade(spec):
+    if isinstance(spec, dict) and "recipe" in spec:
+        size, recipe = read_recipe(spec)
+        if recipe == grade_lut.normalise_recipe({}):
+            return None
+        baked = grade_lut.grade_lut_compile(recipe, size)
+        return baked["cube"], {"method": "baked_rgb_recipe",
+            "recipe": recipe, "cube_size": size, "cube_sha256": baked["sha256"]}
     mood, validated = read_grade(spec)
     if not validated["changed"]:
         return None
