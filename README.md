@@ -312,3 +312,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 [نقش PostScript متحرك](docs/MIGRATION-POSTSCRIPT-ENGRAVING.md): مسارات دقيقة ملوّنة
 ينتجها Ghostscript، وتتحرك داخل لقطة الرسم العادية.
+
+[لقطة PDF متحركة](docs/MIGRATION-DOCUMENT-CAMERA.md): اعرض الصفحة كما هي،
+ثم قرّب إلى التفاصيل من غير ما تعيد تنسيقها.
