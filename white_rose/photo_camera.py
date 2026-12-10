@@ -6,7 +6,7 @@ import struct
 import tempfile
 
 from PIL import Image, ImageOps
-from . import camera_2d
+from . import camera_2d, photo_risograph
 from .local_edit import input_file, run_tool
 
 
@@ -65,7 +65,7 @@ def _boxes(track,image,cover,depth):
 
 def render(spec, dest, *, root, width, height, frames, fps, ff):
     if (not isinstance(spec,dict) or not {"image","camera"}<=set(spec) or
-            set(spec)-{"image","camera","layers"}):
+            set(spec)-{"image","camera","layers","risograph"}):
         raise ValueError("photo needs image and camera")
     source=_file(spec["image"],root)
     layers=spec.get("layers",[])
@@ -76,6 +76,11 @@ def render(spec, dest, *, root, width, height, frames, fps, ff):
         raise ValueError("photo exceeds shot raster budget")
     track,proof=camera_2d.track(spec["camera"],frames,1,1)
     image,source_sha256=_decode(source)
+    print_proof=None
+    if "risograph" in spec:
+        if layers:
+            raise ValueError("risograph requires a single photo plate")
+        image,print_proof=photo_risograph.render(image,spec["risograph"])
     cover=_cover(image,width,height)
     x,y,w,h=cover
     boxes,base_evidence=_boxes(track,image,cover,1.)
@@ -116,6 +121,8 @@ def render(spec, dest, *, root, width, height, frames, fps, ff):
     result={"renderer":"Pillow Lanczos / FFmpeg","source_size":list(image.size),
             "source_sha256":source_sha256,"cover_window":[x,y,min(float(image.width),x+w),min(float(image.height),y+h)],
             **base_evidence,"camera":proof}
+    if print_proof is not None:
+        result["risograph"]=print_proof
     if plans:
         result["layers"]=[evidence for _,_,evidence in plans]
     return result
