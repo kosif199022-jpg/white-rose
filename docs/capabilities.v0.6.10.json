@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.caption_qa",
+    "purpose": "بوابة جودة ملف الترجمة قبل الشحن: اقرأ SRT/WebVTT الحقيقي واحكم على الإعلان والتوقيت وسرعة القراءة والتخطيط والحرفية مقابل النص المنطوق واكتمال القراءة",
+    "inputs": "transcript, film{name,duration_s}, source{format,path}?, measured? | caption_text? | caption_path?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.font_qa",
     "purpose": "بوابة جودة الخط العربي: قِس ملف الخط الحقيقي (cmap وميزات GSUB/GPOS) واحكم على تغطية نصوص الفيلم والتشكيل init/medi/fina وmark/mkmk والمقاييس وتطابق العائلة قبل الشحن",
     "inputs": "texts[], font{family,path} | font_path, film?, measured?, accepted?",
