@@ -1538,5 +1538,26 @@
   "inputs": "board{name}, licence, title, beats, width?, height?, source_width?, source_height?, fps?, capture_fps?, required_fps?, transition_s?, rendered? | title+beats, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.springcam",
+  "purpose": "بوابة كاميرا النابض وتسريع الخمول: سجل أحداث خام يُعاد توقيته بتسريع فائض الخمول، والنقرات تُجمَّع بالزمن والمسافة أهداف كاميرا يطاردها مركزها ومقياسها بنابض درجة ثانية يُكامَل لكل إطار فيُقاس التجاوز والاستقرار والسفر وذروة السرعة، ورقائق مفاتيح وتغطية تعليقات على المخرجات، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان كاميرا قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, width?, height?, source_width?, source_height?, fps?, idle_threshold_s?, idle_speed?, stiffness?, damping_ratio?, zoom?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.tracklay",
+  "purpose": "بوابة تخطيط المسارات المتعددة: خط زمني بمسارات فيديو/تكبير/قناع/تعليق/صوت/مفاتيح كل مسار ممر وكل مقطع مستطيل بكسل بدقة الإطار، وتداخلات المسار الواحد والفجوات وتغطية الاتحاد للفيديو والتعليقات وتجاوزات المصدر وذروة الصوت المجموعة خطيًا وقصّها وسرعة قراءة التعليقات تُقاس، وورقة PNG وخط SVG زمني وقائمة EDL وبيان تخطيط قبل الشحن",
+  "inputs": "board{name}, licence, title, tracks, fps?, px_per_s?, lane_height?, rendered? | title+tracks, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.caretzoom",
+  "purpose": "بوابة التكبير التلقائي بتتبع مؤشر النص: النقرات ودفعات الكتابة تتحول تلقائيًا إلى مناطق تكبير متداخلها يندمج وفجواتها تبقى واسعة، ومركز الكاميرا يتبع المؤشر بتنعيم أسي فيُقاس احتواؤه داخل القصّ لكل إطار، والمقياس يُخفَّف دخولًا وخروجًا والقصّ محصور داخل المصدر، والمؤشر يُخفى أثناء الكتابة، وورقة PNG ومسار SVG وفصول وبيان مناطق قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, hold_s?, ease_s?, captions?, hide_cursor_typing?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
