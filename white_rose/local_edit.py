@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -53,7 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]; retimes=[]; retime_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -66,7 +66,12 @@ def edit(project_path, output, *, pulse=None):
         if backwards:
             reverse_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
                  "start_frame":n_frames,"end_frame_exclusive":n_frames+frames,"direction":"reverse"})
-        active=frames-hold
+        retime=picture_retime.plan(c,frames,width,height)
+        retimes.append(retime)
+        if retime:
+            retime_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
+                                  "start_frame":n_frames,"segments":list(retime)})
+        active=retime[-1]["source_end_frame_exclusive"] if retime else frames-hold
         src_meta=receipt(fp,f)
         video=next((s for s in src_meta.get("streams",[]) if s.get("codec_type")=="video"),None)
         if not video or not 1<=video.get("width",0)<=3840 or not 1<=video.get("height",0)<=2160:
@@ -143,14 +148,15 @@ def edit(project_path, output, *, pulse=None):
             size=(f",scale={width}:{height}" if reframe
                   else f",scale={width}:{height}:force_original_aspect_ratio=decrease")
             pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
-            filt=(f"fps={fps}" + crop + reading_hold.filter_suffix(frames-hold,hold)
+            filt=(f"fps={fps}" + crop + (reading_hold.filter_suffix(frames-hold,hold) if not retimes[i] else "")
                   +size+look_filter+pad+",setsar=1"
                   +(reverse_picture.filter_suffix(frames) if reverses[i] else "")
                   +picture_freeze.filter_suffix(freezes[i])
+                  +picture_retime.filter_suffix(retimes[i],fps)
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
             run_tool(ff,common+input_args+["-vf",filt,
-                        "-frames:v",str(frames)]+encoding+[str(target)],cwd=temp if look_filter else None)
+                        "-frames:v",str(frames)]+(["-r",str(fps)] if retimes[i] else [])+encoding+[str(target)],cwd=temp if look_filter else None)
             if i in opening_blends:
                 blended=temp/f"blend{i:03}.mp4"
                 input_flags=["-protocol_whitelist","file","-f","mov","-threads","2","-i"]
@@ -196,6 +202,7 @@ def edit(project_path, output, *, pulse=None):
             **({"transitions":transition_receipts} if transition_receipts else {}),
             **({"shot_looks":look_proofs} if look_proofs else {}),
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
+            **({"picture_retimes":retime_proofs} if retime_proofs else {}),
             **({"picture_freezes":freeze_proofs} if freeze_proofs else {}),
             **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
             **({"clip_reframes":reframe_proofs} if reframe_proofs else {})}
