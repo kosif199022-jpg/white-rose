@@ -154,6 +154,13 @@
   "external_calls": false
  },
  {
+  "id": "film.notation",
+  "purpose": "بوابة أمانة التدوين الصوتي: حوّل مسارًا بين العربي المشكول وBuckwalter وIPA وX-SAMPA على رسم معلن بأعلى أمانة، والمجهول مدرج لا مخترع ويسحب الأمانة، والمسارات العكسية تعود حرفيًا، ولا مسار من IPA إلى العربي لأن الأصوات لا تخترع إملاءً، بهاش مثبّت — بخلاف phoneme_timing التي تنتج الصورة المنطوقة، هذه تحكم على مغادرة المسار بتدوين آخر",
+  "inputs": "film{name}, source, text, source_notation, target_notation, dialect?, measured? | text + source_notation + target_notation + dialect?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
