@@ -1,0 +1,624 @@
+{
+ "capabilities": 222,
+ "sample_application": {
+  "duration_s": 14.0,
+  "fps": 30.0,
+  "frames": 420,
+  "gaps": [
+   {
+    "end_s": 5.5,
+    "gap_s": 5.5,
+    "kind": "zoom",
+    "start_s": 0.0,
+    "track": "Z1"
+   },
+   {
+    "end_s": 14.0,
+    "gap_s": 6.0,
+    "kind": "zoom",
+    "start_s": 8.0,
+    "track": "Z1"
+   },
+   {
+    "end_s": 6.0,
+    "gap_s": 6.0,
+    "kind": "keys",
+    "start_s": 0.0,
+    "track": "K1"
+   },
+   {
+    "end_s": 14.0,
+    "gap_s": 7.0,
+    "kind": "keys",
+    "start_s": 7.0,
+    "track": "K1"
+   }
+  ],
+  "height_px": 264.0,
+  "lane_height": 44.0,
+  "overlaps": [],
+  "px_per_s": 60.0,
+  "sha256": "5cc921f590836279bddf1503fe5c1add6495546a899fc49117b9a22811be913b",
+  "snap_points_s": [
+   0.0,
+   4.5,
+   5.5,
+   6.0,
+   7.0,
+   8.0,
+   9.0,
+   14.0
+  ],
+  "stats": {
+   "audio_clipping": false,
+   "audio_peak_at_s": 0.0,
+   "audio_peak_linear": 0.62708,
+   "audio_tracks": 2,
+   "caption_coverage": 1.0,
+   "caption_tracks": 1,
+   "clips": 9,
+   "duplicate_ids": [],
+   "duration_s": 14.0,
+   "empty_tracks": [],
+   "fast_captions": [],
+   "frames": 420,
+   "gaps": 4,
+   "hidden_tracks": [],
+   "kinds": [
+    "audio",
+    "caption",
+    "keys",
+    "video",
+    "zoom"
+   ],
+   "muted_tracks": [],
+   "no_audio": false,
+   "no_video": false,
+   "overlap_total_s": 0,
+   "overlaps": [],
+   "snap_points": 8,
+   "source_overruns": [],
+   "tracks": 6,
+   "unlabelled_clips": [],
+   "video_coverage": 1.0,
+   "video_gaps": [],
+   "video_tracks": 1
+  },
+  "title": "dawn-demo",
+  "tracks": [
+   {
+    "clip_count": 2,
+    "clips": [
+     {
+      "caption": "",
+      "duration_s": 6.0,
+      "end_frame": 180,
+      "end_s": 6.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "intro",
+      "kind": "video",
+      "label": "intro",
+      "rect": {
+       "h": 44.0,
+       "w": 360.0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "source_duration_s": 20.0,
+      "source_in_s": 0.0,
+      "source_out_s": 6.0,
+      "source_overrun": false,
+      "start_frame": 0,
+      "start_s": 0.0,
+      "track": "V1"
+     },
+     {
+      "caption": "",
+      "duration_s": 8.0,
+      "end_frame": 420,
+      "end_s": 14.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "build",
+      "kind": "video",
+      "label": "build",
+      "rect": {
+       "h": 44.0,
+       "w": 480.0,
+       "x": 360.0,
+       "y": 0.0
+      },
+      "source_duration_s": 20.0,
+      "source_in_s": 2.0,
+      "source_out_s": 10.0,
+      "source_overrun": false,
+      "start_frame": 180,
+      "start_s": 6.0,
+      "track": "V1"
+     }
+    ],
+    "coverage": 1.0,
+    "coverage_s": 14.0,
+    "hidden": false,
+    "id": "V1",
+    "index": 0,
+    "kind": "video",
+    "lane_height": 44.0,
+    "lane_y": 0.0,
+    "muted": false,
+    "z": 0
+   },
+   {
+    "clip_count": 1,
+    "clips": [
+     {
+      "caption": "",
+      "duration_s": 2.5,
+      "end_frame": 240,
+      "end_s": 8.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "zoom-search",
+      "kind": "zoom",
+      "label": "zoom search",
+      "rect": {
+       "h": 44.0,
+       "w": 150.0,
+       "x": 330.0,
+       "y": 44.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 2.5,
+      "source_overrun": false,
+      "start_frame": 165,
+      "start_s": 5.5,
+      "track": "Z1"
+     }
+    ],
+    "coverage": 0.178571,
+    "coverage_s": 2.5,
+    "hidden": false,
+    "id": "Z1",
+    "index": 1,
+    "kind": "zoom",
+    "lane_height": 44.0,
+    "lane_y": 44.0,
+    "muted": false,
+    "z": 1
+   },
+   {
+    "clip_count": 1,
+    "clips": [
+     {
+      "caption": "",
+      "duration_s": 14.0,
+      "end_frame": 420,
+      "end_s": 14.0,
+      "gain_db": -6.0,
+      "gain_linear": 0.501187,
+      "id": "voice",
+      "kind": "audio",
+      "label": "voice",
+      "rect": {
+       "h": 44.0,
+       "w": 840.0,
+       "x": 0.0,
+       "y": 88.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 14.0,
+      "source_overrun": false,
+      "start_frame": 0,
+      "start_s": 0.0,
+      "track": "A1"
+     }
+    ],
+    "coverage": 1.0,
+    "coverage_s": 14.0,
+    "hidden": false,
+    "id": "A1",
+    "index": 2,
+    "kind": "audio",
+    "lane_height": 44.0,
+    "lane_y": 88.0,
+    "muted": false,
+    "z": -1
+   },
+   {
+    "clip_count": 1,
+    "clips": [
+     {
+      "caption": "",
+      "duration_s": 14.0,
+      "end_frame": 420,
+      "end_s": 14.0,
+      "gain_db": -18.0,
+      "gain_linear": 0.125893,
+      "id": "music",
+      "kind": "audio",
+      "label": "music",
+      "rect": {
+       "h": 44.0,
+       "w": 840.0,
+       "x": 0.0,
+       "y": 132.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 14.0,
+      "source_overrun": false,
+      "start_frame": 0,
+      "start_s": 0.0,
+      "track": "A2"
+     }
+    ],
+    "coverage": 1.0,
+    "coverage_s": 14.0,
+    "hidden": false,
+    "id": "A2",
+    "index": 3,
+    "kind": "audio",
+    "lane_height": 44.0,
+    "lane_y": 132.0,
+    "muted": false,
+    "z": -1
+   },
+   {
+    "clip_count": 3,
+    "clips": [
+     {
+      "caption": "open the dawn panel",
+      "duration_s": 4.5,
+      "end_frame": 135,
+      "end_s": 4.5,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "cap1",
+      "kind": "caption",
+      "label": "cap 1",
+      "rect": {
+       "h": 44.0,
+       "w": 270.0,
+       "x": 0.0,
+       "y": 176.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 4.5,
+      "source_overrun": false,
+      "start_frame": 0,
+      "start_s": 0.0,
+      "track": "C1"
+     },
+     {
+      "caption": "search the export command",
+      "duration_s": 4.5,
+      "end_frame": 270,
+      "end_s": 9.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "cap2",
+      "kind": "caption",
+      "label": "cap 2",
+      "rect": {
+       "h": 44.0,
+       "w": 270.0,
+       "x": 270.0,
+       "y": 176.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 4.5,
+      "source_overrun": false,
+      "start_frame": 135,
+      "start_s": 4.5,
+      "track": "C1"
+     },
+     {
+      "caption": "publish the reel now",
+      "duration_s": 5.0,
+      "end_frame": 420,
+      "end_s": 14.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "cap3",
+      "kind": "caption",
+      "label": "cap 3",
+      "rect": {
+       "h": 44.0,
+       "w": 300.0,
+       "x": 540.0,
+       "y": 176.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 5.0,
+      "source_overrun": false,
+      "start_frame": 270,
+      "start_s": 9.0,
+      "track": "C1"
+     }
+    ],
+    "coverage": 1.0,
+    "coverage_s": 14.0,
+    "hidden": false,
+    "id": "C1",
+    "index": 4,
+    "kind": "caption",
+    "lane_height": 44.0,
+    "lane_y": 176.0,
+    "muted": false,
+    "z": 5
+   },
+   {
+    "clip_count": 1,
+    "clips": [
+     {
+      "caption": "",
+      "duration_s": 1.0,
+      "end_frame": 210,
+      "end_s": 7.0,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "id": "cmd-k",
+      "kind": "keys",
+      "label": "Cmd+K",
+      "rect": {
+       "h": 44.0,
+       "w": 60.0,
+       "x": 360.0,
+       "y": 220.0
+      },
+      "source_duration_s": null,
+      "source_in_s": 0.0,
+      "source_out_s": 1.0,
+      "source_overrun": false,
+      "start_frame": 180,
+      "start_s": 6.0,
+      "track": "K1"
+     }
+    ],
+    "coverage": 0.071429,
+    "coverage_s": 1.0,
+    "hidden": false,
+    "id": "K1",
+    "index": 5,
+    "kind": "keys",
+    "lane_height": 44.0,
+    "lane_y": 220.0,
+    "muted": false,
+    "z": 6
+   }
+  ],
+  "width_px": 840.0
+ },
+ "sha256": "739cd8091661cab5c12f22550e52e4d7bcb5bde6a477dd1794bb7b634f8516cd",
+ "tracklay_failure": {
+  "by_code": {
+   "tracklay-licence": 1,
+   "tracklay-overlap": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "laid-out",
+    "covered",
+    "sourced",
+    "mixed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, clip rects, overlaps",
+     "stage": "laid-out",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, gaps",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "source in/out overruns",
+     "stage": "sourced",
+     "status": "covered"
+    },
+    {
+     "note": "audio peak, caption speed",
+     "stage": "mixed",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "clips": 9,
+   "duration_s": 14.0,
+   "frames": 420,
+   "sha256": "1d00b833818074d3295a5b7625f191818c047ac131d458cfff1f9edf8364e3c6",
+   "tracks": 6
+  },
+  "findings": [
+   {
+    "code": "tracklay-licence",
+    "guarantee": "declared",
+    "hint": "declare MIT; the NativeScreen host stays outside, no code copied",
+    "message": "licence 'GPL-3.0' is not MIT",
+    "severity": "error"
+   },
+   {
+    "code": "tracklay-overlap",
+    "guarantee": "laid-out",
+    "hint": "move clips apart or split the track",
+    "message": "same-track overlap(s): [{'track': 'V1', 'a': 'intro', 'b': 'build', 'overlap_s': 1.0}]",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "tracklay: 2 error(s), 0 warning(s), tracklay_ready=False — BLOCKED\n[tracklay-licence] licence 'GPL-3.0' is not MIT\n[tracklay-overlap] same-track overlap(s): [{'track': 'V1', 'a': 'intro', 'b': 'build', 'overlap_s': 1.0}]",
+  "tracklay_ready": false,
+  "tracklay_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "tracklay_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "laid-out",
+    "covered",
+    "sourced",
+    "mixed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, clip rects, overlaps",
+     "stage": "laid-out",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, gaps",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "source in/out overruns",
+     "stage": "sourced",
+     "status": "covered"
+    },
+    {
+     "note": "audio peak, caption speed",
+     "stage": "mixed",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 9,
+   "duration_s": 14.0,
+   "frames": 420,
+   "sha256": "5cc921f590836279bddf1503fe5c1add6495546a899fc49117b9a22811be913b",
+   "tracks": 6
+  },
+  "findings": [],
+  "ok": true,
+  "text": "tracklay: 0 error(s), 0 warning(s), tracklay_ready=True — SHIPS",
+  "tracklay_ready": true,
+  "tracklay_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "tracklay_warnings": {
+  "by_code": {
+   "tracklay-empty-track": 1,
+   "tracklay-unlabelled-clip": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "laid-out",
+    "covered",
+    "sourced",
+    "mixed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, clip rects, overlaps",
+     "stage": "laid-out",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, gaps",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "source in/out overruns",
+     "stage": "sourced",
+     "status": "covered"
+    },
+    {
+     "note": "audio peak, caption speed",
+     "stage": "mixed",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 9,
+   "duration_s": 14.0,
+   "frames": 420,
+   "sha256": "b626dbec821db49c6059f40826432d8aeaf7f150a4fb3e81225b71c1865b64d2",
+   "tracks": 7
+  },
+  "findings": [
+   {
+    "code": "tracklay-unlabelled-clip",
+    "guarantee": "laid-out",
+    "hint": "label clips for the EDL",
+    "message": "clip(s) with no label: ['intro']",
+    "severity": "warning"
+   },
+   {
+    "code": "tracklay-empty-track",
+    "guarantee": "covered",
+    "hint": "fill or drop empty tracks",
+    "message": "empty track(s): ['N1']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "tracklay: 0 error(s), 2 warning(s), tracklay_ready=True — SHIPS\n[tracklay-unlabelled-clip] clip(s) with no label: ['intro']\n[tracklay-empty-track] empty track(s): ['N1']",
+  "tracklay_ready": true,
+  "tracklay_verified": true,
+  "waived": [],
+  "warnings": 2
+ }
+}
