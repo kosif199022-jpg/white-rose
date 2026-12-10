@@ -79,9 +79,10 @@ def edit(project_path, output, *, pulse=None):
         looks.append(production_look.compile_grade(c["grade"]) if "grade" in c else None)
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
-    dips, transition_receipts=transitions.compile_dips(opts.get("transitions",[]), [cut[2] for cut in cuts])
+    dips, wipes, transition_receipts=transitions.compile_picture(opts.get("transitions",[]), [cut[2] for cut in cuts])
     for i, (_, _, frames, hold) in enumerate(cuts):
         (incoming, _), (outgoing, _) = dips[i]
+        incoming=max(incoming,wipes.get(i,{}).get("frames",0))
         if hold and (outgoing or pulse is not None or incoming >= frames - hold):
             raise ValueError("reading hold cannot overlap a dip or changing video pulse")
         if hold:
@@ -124,6 +125,14 @@ def edit(project_path, output, *, pulse=None):
             run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
                         "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn","-vf",filt,
                         "-frames:v",str(frames)]+encoding+[str(target)],cwd=temp if look_filter else None)
+            if i in wipes:
+                wiped=temp/f"wipe{i:03}.mp4"
+                input_flags=["-protocol_whitelist","file","-f","mov","-threads","2","-i"]
+                run_tool(ff,common+input_flags+[str(target)]+input_flags+[str(temp/f"piece{i-1:03}.mp4")]
+                         +["-filter_complex",transitions.wipe_filter(cuts[i-1][2],fps,wipes[i]),
+                           "-map","[video]","-frames:v",str(frames),"-an"]+encoding+[str(wiped)],
+                         timeout=70)
+                os.replace(wiped,target)
             streams=receipt(fp,target)["streams"]
             if int(streams[0].get("nb_frames",0))!=frames:
                 raise ValueError("decoded clip timing did not yield requested frame count")
