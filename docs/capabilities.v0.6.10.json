@@ -63,6 +63,34 @@
     "external_calls": false
   },
   {
+    "id": "film.cue_mark_audit",
+    "purpose": "دقّق الإشارات الصوتية مقابل علامات مسماة وحدود beats: إشارة أبعد من إطار عن كل مرساة يتيمة، وبداية beat بلا إشارة قطع صامت إلا بإعلان allowed_silent",
+    "inputs": "marks, beats[{start,end}], cues[t|{t}], fps?, allowed_silent?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "film.cinema_shot",
+    "purpose": "بريف لقطة سينمائية قبل الرندر وفحص قواعد بيت: كاميرا بطيئة إلزامية، orbit 10-40°، grain ≤0.05، bloom غير مسطح، ضوء رئيسي وhaze، مدة ضمن نطاق النوع",
+    "inputs": "brief{name, duration, design, moves[], lighting, finish, labels[], kind} | brief fields directly, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "film.shot_sheet",
+    "purpose": "جدول لقطات مغلق: وسّعه لإطارات ones/twos عند fps واحكم على المجموع المعروف 8/12/20 والبطل الواحد واللوحة المغلقة وحد الرسومات والحوار الحرفي",
+    "inputs": "sheet{logline,total_seconds,palette,dialogue,shots[]}, film?, fps?, measured?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "film.sprite_manifest",
+    "purpose": "جمّع مانيفست سبرايت للمشغّل من صورة وإطارات وحركات بخطوط زمنية fps/holds، واحكم على التداخل والمراجع وانحراف المرتكز وتطابق المقاس",
+    "inputs": "image, width, height, frames[], animations[], film?, accepted? | manifest, measured?, film?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "visual.anatomy",
     "purpose": "نسب رأس بثلاثيات وخمس عيون وجسم بثمانية رؤوس ومثلث وجه",
     "inputs": "head_height?, head_width?, body_height?, origin?, face?",

@@ -213,3 +213,11 @@
 ## ملاحظات أمانة على التدقيق المرافق
 
 `docs/LIVING-PEN-COMPONENT-AUDIT.json` أُعيد توليده 2026-12-10 من المرآة المحلية `~/workspace/living-pen-build/` بنفس بنية الملف السابق، مع تحديث HEAD إلى 3a9a48c (البصمة الكاملة غير موجودة في المرآة؛ السابق c25b0f1 محفوظ في `previous_audit_commit`). النطاق: مجلدات بنية المستودع فقط (deep/docs/engine/examples/film_demo/scripts/teach/.github + الجذر)؛ استُبعدت المجلدات المحلية stage/attachments/teach-archive/.git-mirror و__pycache__/venvs. لذلك الأعداد أعداد **شجرة عمل المرآة** لا `git ls-tree` للمسارات المتتبعة (المرآة جزئية: لا program/skill/references، وteach المحلية أكبر من المتتبع)، ودوال morph ما بعد التثبيت ظاهرة في قائمة film_check. الأعداد: انظر حقلي tracked_paths/python_modules في الملف نفسه.
+
+
+## دلتا ما بعد 2817cf1 حتى 0395864 (2026-12-10، موافقة مزامنة دائمة 08:56)
+
+- نقطة التثبيت: Pen HEAD `0395864` (1,659 كوميت). أساس ريموت الوردة قبل النقل: `d9b9a27` (زامنت المحلي معه، 9 ملفات نصية بتحقق blob SHA؛ 3 ثنائيات ريموت فقط موثقة غير منزلة).
+- منقولة الآن (142 ← 146 قدرة): `film.cue_mark_audit` و`film.cinema_shot` في `gates_cue_cinema.py` (21 اختبارًا)، و`film.shot_sheet` و`film.sprite_manifest` في `gates_sheet_sprite.py` (22 اختبارًا) — إعادة تنفيذ مستقلة stdlib، أمثلة demo بهاشات متحقق منها، تسجيل في core وملفي capabilities.
+- ملاحظة: cue_mark/cinema_shot كانتا موجودتين في القلم عند 2817cf1 لكن بلا تغطية في الوردة؛ أُغلقت فجوتهما مع هذه الدلتا. الجديد فعليًا بعد 2817cf1 هو shot_sheet وsprite_manifest.
+- `font_qa` كانت محلية في القلم وقت التثبيت ولم تهبط على main، فلم تُنقل؛ تدخل الدلتا التالية إن هبطت.
