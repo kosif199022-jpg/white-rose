@@ -112,6 +112,13 @@
   "external_calls": false
  },
  {
+  "id": "film.wordcaps",
+  "purpose": "بوابة مستند الترجمة القابل للتحرير: جمّد توقيتات كلمات ASR في مستند بمعرّفات ثابتة، وطبّق تعديلات الخطأ/التوقيت المُعلنة بتدقيق على مستوى الحقل، وأعد التجميع إلى VTT/SRT وقس غطاء الكلام مقابل مقاطع VAD بهاش مثبّت — بخلاف word_caption التي تجمّع فقط، هذه تجعل الإصلاح سطرًا واحدًا مبرهنًا لا إعادة تفريغ",
+  "inputs": "film{name}, source{timings, word_timings, speech_segments, edits}, measured? | words[] + speech_segments? + edits?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
