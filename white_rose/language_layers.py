@@ -40,6 +40,7 @@ WORKERS={
     "fennel":("lua5.4","copper_fern.fnl",None),
     "nadesiko":("node","rosette.nako3",None),
     "metafont":("mf","ribbed_vault.mf",None),
+    "metapost":("mpost","tidal_fern.mp",None),
 }
 
 def _fennel_profile():
@@ -133,6 +134,34 @@ def _metafont_geometry(exe,path,seed,work):
         "worker_sha256":hashlib.sha256(worker.read_bytes()).hexdigest()}
 
 
+def _metapost_geometry(exe,path,seed,work):
+    version=_run([exe,"--version"],work).decode("ascii",errors="replace").splitlines()
+    if not version or not re.fullmatch(r"MetaPost [0-9.]+(?: \([^\r\n]{1,110}\)){1,2}",version[0]):
+        raise ValueError("unexpected MetaPost runtime")
+    source=path.read_text(encoding="ascii")
+    if source.count("__DRIFT__")!=1 or source.count("__REACH__")!=1:
+        raise ValueError("invalid bundled MetaPost template")
+    source=source.replace("__DRIFT__",str(seed%9)).replace("__REACH__",str(seed%11))
+    worker=Path(work)/"fern.mp"
+    worker.write_text(source,encoding="ascii")
+    output=_run([exe,"-ini","-restricted","-interaction=nonstopmode","-halt-on-error",
+                 worker.name],work).decode("ascii",errors="strict")
+    points=re.findall(r"^>> +\((\d+(?:\.\d+)?),(\d+(?:\.\d+)?)\)(?: +\))?[ \t]*$",output,re.M)
+    if len(points)!=13*41 or sum(row.startswith(">>") for row in output.splitlines())!=len(points):
+        raise ValueError("expected 533 MetaPost sample pairs")
+    colors=("#90e8cd","#4ac2ca","#5db9d7","#58d8bd","#8edcde","#78c8bb","#98dfb3")
+    strokes=[]
+    for i in range(13):
+        start=0 if i==0 else .14+((i-1)//2)*.09
+        color=colors[0 if i==0 else 1+((i-1)//2)]
+        radius=1.75 if i==0 else 1.28-i*.046
+        geom=" ".join(x+" "+y for x,y in points[41*i:41*(i+1)])
+        strokes.append(f"{color} {radius:.3f} {start:.3f} {start+(0.73 if i==0 else 0.29):.3f} "+geom)
+    return "\n".join(strokes).encode("ascii"),{
+        "runtime":version[0],"geometry_points":len(points),"sampling":"arc_length",
+        "worker_sha256":hashlib.sha256(worker.read_bytes()).hexdigest()}
+
+
 def _runtime(language, command):
     if language == "python":
         return sys.executable
@@ -219,6 +248,8 @@ def make_scene(spec, folder):
                     raise ValueError("unexpected Fennel or Lua version")
                 raw=_run([exe,str(checked),str(path),str(seed)],work)
                 profile_proof={"runtime":version,"compiler_sha256":FENNEL_SHA256}
+            elif lang=="metapost":
+                raw,profile_proof=_metapost_geometry(exe,path,seed,work)
             elif lang=="metafont":
                 raw,profile_proof=_metafont_geometry(exe,path,seed,work)
             elif lang=="nadesiko":
