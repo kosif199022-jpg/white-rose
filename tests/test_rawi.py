@@ -289,9 +289,9 @@ class GateTests(unittest.TestCase):
 
 
 class RegistrationTests(unittest.TestCase):
-    def test_registered_160(self):
+    def test_registered_161(self):
         self.assertIn("film.rawi", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 160)
+        self.assertEqual(len(core.HANDLERS), 161)
 
     def test_plan_trigger(self):
         steps = core.plan("rawi نموذج كلام مثبّت tts")["steps"]

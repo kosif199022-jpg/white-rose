@@ -250,7 +250,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_once(self):
         ids = [c["id"] for c in core.capabilities()]
         self.assertEqual(ids.count("film.caption_qa"), 1)
-        self.assertEqual(len(core.HANDLERS), 160)
+        self.assertEqual(len(core.HANDLERS), 161)
 
 
 if __name__ == "__main__":
