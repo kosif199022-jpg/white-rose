@@ -1083,5 +1083,19 @@
     "inputs": "film{name}, source{words[], path}, measured? | words + path_points[] + widths_px? + font_px? + gap_px? + direction? + align?, accepted?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "text.arabic_fold",
+    "purpose": "بحث عربي اختياري بصيغة مطوية مع إبقاء النص المعروض كما هو",
+    "inputs": "film{}, source?, text+query+rules? | measured{}, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
+    "id": "film.kinetic_text",
+    "purpose": "توليد وفحص حركة الكلمات الموقّتة إطارًا بإطار بلا تقطيع للحروف",
+    "inputs": "film{}, source{}, words[]+fps? | measured{}, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
