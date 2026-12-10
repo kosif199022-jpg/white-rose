@@ -1,0 +1,76 @@
+{
+  "module": "gates_story",
+  "import_line": "from . import gates_story",
+  "plan_triggers": "بوابة قصة إخراج دليل مشروع تسجيل وصول مراجعة استوديو ناقد سلّم شرح وحي تصيير ست ضربات حقيقة مشروع أساليب كاميرا كلمات محاذاة تمرير",
+  "capabilities": [
+    {
+      "id": "direct.project_bible",
+      "purpose_ar": "بوابة دليل المشروع: تسع مراحل وموافقات منفصلة ومراسٍ ونقطة حفظ قابلة للنسخ",
+      "inputs": "project"
+    },
+    {
+      "id": "direct.checkin",
+      "purpose_ar": "تسجيل الوصول الثلاثي: قصة ثم مظهر ثم ستوري بورد بالترتيب قبل التحريك",
+      "inputs": "beats, approved_facts?, look_frames?, keyframes?, decisions?"
+    },
+    {
+      "id": "direct.studio_review",
+      "purpose_ar": "مراجعة الاستوديو: ورقة اتصال 20 وسياق جديد 8 وفحص آلي وحكم ship/fix/re-render",
+      "inputs": "duration_s, notes?, checklist, checklist_notes?, fresh_scores, fresh_notes?, frozen_spans?, flashes?, subtitles?, colour_tags?, palette?, loudness_lufs?, true_peak_db?"
+    },
+    {
+      "id": "direct.critic",
+      "purpose_ar": "ناقد مستقل: 8 معايير، التسليم عند ≥8/10 وأسوأ 3 تُصلَح",
+      "inputs": "scores, evidence?, round_no?"
+    },
+    {
+      "id": "direct.explainer_rubric",
+      "purpose_ar": "سلّم شرح 9 أبعاد 0..5: دون 2 لا يُسلَّم ومكس -16..-14 LUFS",
+      "inputs": "scores, notes?, loudness_lufs?, true_peak_db?"
+    },
+    {
+      "id": "render.oracle",
+      "purpose_ar": "وحي التصيير: 9 ثوابت على الإطار وسطر قياس مضغوط",
+      "inputs": "measurements, frame?"
+    },
+    {
+      "id": "direct.six_beat",
+      "purpose_ar": "قالب قصة ست ضربات: تلامس متسلسل وتداخل نتيجة/أثر",
+      "inputs": "beats, duration"
+    },
+    {
+      "id": "direct.project_truth",
+      "purpose_ar": "مصدر حقيقة المشروع: بيان ولقطات ذرّية بهاش وتعديلات وكيل قابلة للتراجع",
+      "inputs": "project"
+    },
+    {
+      "id": "look.style_crosswalk",
+      "purpose_ar": "جدول عبور 39 أسلوبًا بحالاتها؛ الجديد بوصفة والرئيسي واحد معلن",
+      "inputs": "styles, primary?, recipes?"
+    },
+    {
+      "id": "direct.camera_moves",
+      "purpose_ar": "17 حركة كاميرا + 10 انتقالات بمعاملاتها وحالات تصييرها وتعارضاتها",
+      "inputs": "shots"
+    },
+    {
+      "id": "text.lyric_story",
+      "purpose_ar": "عقد قصة كلمات وبوابة مظهر: 15 إعدادًا و6 ثابتات ومعاينة 8 ثوانٍ",
+      "inputs": "story, final_render?"
+    },
+    {
+      "id": "text.lyric_align",
+      "purpose_ar": "محاذاة كلمات بصدق المُوضَع وامتلاء وارتفاع، مع فحصي rtl/tashkeel الفرعيين",
+      "inputs": "lines, lift_px?, lift_s?, frame_line?, frame_t?"
+    },
+    {
+      "id": "text.live_lyrics",
+      "purpose_ar": "تمرير كلمات حي مثبّت النشط مع شفافية وضبابية وقلوب، مع فحصي rtl/tashkeel الفرعيين",
+      "inputs": "lines, step_times?, frame_width?, frame_height?, t?"
+    }
+  ],
+  "demo": "examples/gates_story_demo.json",
+  "demo_sha256": "fa34500a9ea9fcc59599292b32689bd112568c2120f452e62d490642556b2c8e",
+  "tests": "tests/test_gates_story.py (51 tests)",
+  "description": "13 بوابة قصة وإخراج معاد تنفيذها stdlib فقط من دراسة بوابات القلم الحي عند HEAD 3a9a48c؛ rtl/tashkeel فحصان فرعيان داخل text.lyric_align وtext.live_lyrics"
+}

@@ -1,0 +1,22 @@
+{
+  "capabilities": [
+    {
+      "id": "direct.director_rules",
+      "update": "114 قاعدة: أُضيفت مبادئ الحركة الاثنا عشر PRINCIPLE-01..12 لنوع figure كبيانات ونقد (motion_*) وسطر Motion في البرومبت"
+    },
+    {
+      "id": "prompt.promo_post",
+      "update": "قواعد 26-31 قابلة للقياس: رتبة بوابة dm وذكر الرسالة، اسم سلسلة بطيّ إملائي، كلمة واحدة بلا صورة، سؤال هوية بلا كلمة منافسة، keyword_matches متسامح، خطاف بتحمّل خطأ حرف"
+    }
+  ],
+  "demo": "examples/director_disney_demo.json",
+  "demo_sha256": "1510dbdc11bd81a931438036e2554883ef878296cf745c36f33de2157d92ba32",
+  "note_ar": "لا قدرات جديدة — تحديث قدرتين موجودتين فقط: direct.director_rules وprompt.promo_post. لا تعديل على core.py.",
+  "source_pin": "living-pen HEAD 3a9a48c",
+  "tests": [
+    "tests/test_director_disney.py",
+    "tests/test_promo_rules26.py",
+    "tests/test_promo_mj.py (يمر كاملًا)",
+    "tests/test_director.py (3 تأكيدات قديمة على العدد 102 تحتاج تحديثًا إلى 114 من مالك الملف)"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    {
+      "id": "audio.health",
+      "inputs": "film, sample_rate, loudness_lufs?, true_peak_db?, samples?, bounce?",
+      "purpose_ar": "افحص صحة المكس: جهارة وذروة وقصّ وصمت وتوازن"
+    },
+    {
+      "id": "text.word_alignment",
+      "inputs": "transcript, tokens[], duration_s, sample_rate?",
+      "purpose_ar": "احكم على محاذاة كلمات ضد نصها وثقتها"
+    },
+    {
+      "id": "audio.loudnorm_job",
+      "inputs": "measured{input_i,input_tp,input_lra,input_thresh}, target?, declared?, output?",
+      "purpose_ar": "قرّر تطبيع جهارة EBU R128 وتحقق من ناتجه"
+    },
+    {
+      "id": "render.tiled_upscale",
+      "inputs": "source{width,height}, scale, tile, tile_pad, measured?, output?",
+      "purpose_ar": "احسب شبكة تكبير مبلَّط واحكم على خياطتها"
+    },
+    {
+      "id": "look.palette_gate",
+      "inputs": "pixels[]+count? أو colors[], measured?",
+      "purpose_ar": "استخرج لوحة من بكسلات أو احكم على مُعلنة بـ OKLab وتباين WCAG"
+    },
+    {
+      "id": "render.panorama_stitch",
+      "inputs": "sources[], overlap_fraction?, plate?, seams[]?",
+      "purpose_ar": "ضَع مصادر بانوراما واحكم على تداخلها وخياطتها وتغطيتها"
+    },
+    {
+      "id": "visual.svg_export",
+      "inputs": "svg, precision?, plugins[]?, render_diff?",
+      "purpose_ar": "حسّن SVG فعليًا وأثبت بقاء viewBox والنصوص"
+    },
+    {
+      "id": "render.texture_atlas",
+      "inputs": "sprites[], width, height, padding?, allow_rotation?",
+      "purpose_ar": "ارصّ sprites بـ MaxRects واحكم على الأطلس"
+    },
+    {
+      "id": "motion.arap_deform",
+      "inputs": "grid{cols,rows} أو vertices+triangles, handles, iterations?",
+      "purpose_ar": "شوّه شبكة مثلثات بحلّال ARAP ومقابض مثبتة"
+    }
+  ],
+  "demo": "examples/gates_media_demo.json",
+  "demo_result": {
+    "all_ok": true,
+    "arap_converged": true,
+    "arap_flips": 0,
+    "arap_max_strain": 0.1832,
+    "atlas_occupancy": 0.449,
+    "audio_rms_dbfs": -15.0,
+    "loudnorm_gain_db": 6.0,
+    "loudnorm_mode": "linear",
+    "palette_top": "#faf5eb",
+    "stitch_coverage": 1.0,
+    "svg_savings_fraction": 0.4342,
+    "tile_count": 4
+  },
+  "demo_sha256": "cc351624d3937d3d86fa6f5ab37da26d44908e810ac9ccbc46286b3031e20e4d",
+  "import_line": "from . import gates_media",
+  "module": "gates_media",
+  "plan_triggers": "صحة صوت محاذاة كلمات loudnorm تكبير مبلط لوحة ألوان بانوراما svg أطلس arap تشويه",
+  "tests": 50
+}

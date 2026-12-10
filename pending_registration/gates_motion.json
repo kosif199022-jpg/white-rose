@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    {
+      "id": "motion.seek_t",
+      "inputs": "film{name}, scene{seed,fps,duration,frame_count,ready,fonts_loaded,forbidden_sources[],loop,cuts[]}, pure{a,b,identical}, pops[{t,diff,on_beat}], flashes[{t}], loop_seam{pos_diff,vel_in,vel_out}, accepted[{code,reason}]?",
+      "purpose_ar": "عقد seek(t): نقاء وبذرة وقفزات ووميض ودرزة حلقة"
+    },
+    {
+      "id": "motion.cartoon_timing",
+      "inputs": "film{name}, scene{grid,fps,duration,frame_count}, keys[{t,pose,step_frames?}], holds[{start,duration,moving}], smears[{t,duration}], spacings[{from,to,ease}], moves[{from,to,distance,anticipation,anticipation_t}], accepted?",
+      "purpose_ar": "توقيت كرتوني: شبكة ones/twos/threes ومفاتيح وثباتات وسمير وتباعد وترقب"
+    },
+    {
+      "id": "motion.lip_sync",
+      "inputs": "film{name}, character{name,visemes[]}, scene{fps,duration,frame_count}, words[{word,start,end}], vowels[{start,end,vowel}], mouth[{start,end,viseme}], silence[{start,end}], blinks[{start,end}], accepted?",
+      "purpose_ar": "مزامنة شفاه بالمتحرك: تغطية وحدود صوتية وصمت ورفات"
+    },
+    {
+      "id": "motion.expression_sheet",
+      "inputs": "film{name}, character{name}, sheets[{name,eye_open,mouth_open,mouth_width,eye_x,eye_y,mouth_x,mouth_y}], vowels[{vowel}], used[], accepted?",
+      "purpose_ar": "ورقة تعبيرات سباعية: اكتمال ومراسٍ وتميّز وصناديق متحرك"
+    },
+    {
+      "id": "motion.viseme_track",
+      "inputs": "film{name}, character{name}, duration, channels[{viseme,keyframes[[t,w]]}], accepted?",
+      "purpose_ar": "مسار فيزيمات 15: قنوات [زمن،وزن] وميل تماسك وتخفيف RDP"
+    },
+    {
+      "id": "motion.avatar_package",
+      "inputs": "film{name}, package{name,version,format}, character{name}, canvas{width,height}, expressions[{name,file,width,height}], hair{front,back}, items[{name,file}], settings{face_centre,eye_left,eye_right,nose,mouth,chin,neck_pivot}, used[], external[], accepted?",
+      "purpose_ar": "حزمة أفاتار: ستة تعبيرات وشعر ولوحة ومعالم وجه مكتفية"
+    },
+    {
+      "id": "motion.two_view",
+      "inputs": "motion{name,views{front{frames,bones{bone:[deg]}},side{...}}}, review{film,status,reviewer}, previous{decision,regenerated}, accepted?",
+      "purpose_ar": "اتفاق نظرتين: زوايا عظام أمامية/جانبية وRMS ومراجعة معتمدة"
+    },
+    {
+      "id": "look.style_kit_review",
+      "inputs": "film{name}, kit{style,line_weight,line_weight_range?,palette[[r,g,b]]|paper/inks/accent,typography{role:font},motion{easing,max_speed}}, measured{colours[{rgb,share}],fonts{role:font},motion{easing,max_speed},line_weight}, critique{notes[{rule,change,fixed}],status,reviewer}, learning{changed[],retried[],first}, previous{decision,regenerated}, accepted?",
+      "purpose_ar": "مراجعة طقم أسلوب: لوحة معلنة ضد ألوان/خط/حركة مقاسة ونقد معتمد وحلقة تعلم"
+    }
+  ],
+  "demo": "examples/gates_motion_demo.json",
+  "demo_sha256": "454652eba5e21b6a36b48aa19ac10b79011794f78b0f5c63ac90b01bdd819fc9",
+  "description": "ثماني بوابات حركة وأداء (seek_t، توقيت كرتوني، مزامنة شفاه، ورقة تعبيرات، مسار فيزيمات 15، حزمة أفاتار، اتفاق نظرتين، مراجعة طقم أسلوب) بعتبات مدروسة من film_check عند 3a9a48c، تنفيذ مستقل stdlib، تنازل بكود دقيق+سبب لا يلغي شرط الجاهزية. انحراف: لوحة style_kit معلنة مباشرة بدل كتالوج film_pipeline غير الموجود في الوردة.",
+  "import_line": "from . import gates_motion",
+  "module": "gates_motion",
+  "plan_triggers": "بوابة حركة seek توقيت كرتوني مزامنة شفاه تعبيرات فيزيم أفاتار نظرتين طقم أسلوب",
+  "tests": 43
+}

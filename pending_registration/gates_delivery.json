@@ -1,0 +1,47 @@
+{
+  "module": "gates_delivery",
+  "capabilities": [
+    {
+      "id": "edit.film_publish_gate",
+      "purpose_ar": "بوابة نشر الفيلم: صيغة وصوت ورخص وترجمة ومراجعة بصرية",
+      "inputs": "film{title,duration_s,width,height,fps,container,audio_tracks[],assets[],captions[],visual_review}"
+    },
+    {
+      "id": "edit.motif_review",
+      "purpose_ar": "مراجعة الموتيف: تراكبات حتمية وفرق خط زمني وأسئلة مثبّتة",
+      "inputs": "film{duration_s,motifs[],diff,tacks[],review,ship?}"
+    },
+    {
+      "id": "edit.ship_gate",
+      "purpose_ar": "بوابة شحن التسليم: قياس وعلوّ وتعليق وإطارات ونسخ ثابتة",
+      "inputs": "delivery{file,narration,frames,version,accepted[],ship?}"
+    },
+    {
+      "id": "edit.export_check",
+      "purpose_ar": "فحص التصدير قبل الرفع: مدد وسواد وعلوّ ومؤثرات وهاش وذوق",
+      "inputs": "export{file,beats[],sheet,taste,accepted[],upload?}"
+    },
+    {
+      "id": "edit.two_gate_approval",
+      "purpose_ar": "اعتماد البوابتين: نية معتمدة ثم معاينة 720p بحكم قبل النهائي",
+      "inputs": "film,intent,preview,final,accepted[]"
+    },
+    {
+      "id": "edit.determinism",
+      "purpose_ar": "عقد الحتمية: إغلاق مهشّش وبذرة وساعة كسرية ورندران متطابقان",
+      "inputs": "film,closure,seed,random,clock,renders[],env,accepted[]"
+    },
+    {
+      "id": "edit.segment_sync",
+      "purpose_ar": "مزامنة مدد المقاطع مع الصوت: مجموع وتغطية وانحراف وانتهاء",
+      "inputs": "film{name,duration_s},fps?,segments[],done,last_frame_s,accepted[]"
+    }
+  ],
+  "plan_triggers": "بوابة نشر موتيف شحن تصدير اعتماد بوابتين حتمية مزامنة مقاطع تسليم",
+  "import_line": "from . import gates_delivery",
+  "demo": "examples/gates_delivery_demo.json",
+  "demo_sha256": "cc2ca303f658676e53854d2f3e21fedccba3a35061858e4a3523b6019f8e092f",
+  "test_file": "tests/test_gates_delivery.py",
+  "tests": 32,
+  "description": "بوابات التسليم السبع من دراسة film_check.py @ 3a9a48c: نشر (صيغة/صوت ‎-16..-14 LUFS/رخص/ترجمة/مراجعة بشرية)، موتيف (حتمية/فرق/أسئلة مثبّتة)، شحن (قياس/تغطية تعليق ≥0.95/نسخ ثابتة)، تصدير (انحراف AV ≤0.10ث/سواد/قمة ≤‎-1/هاش/ذوق تحذير فقط)، اعتماد بوابتين (نية ثم معاينة 720p)، حتمية (إغلاق مهشّش/بذرة/ساعة كسرية/رندران)، مزامنة مقاطع (مجموع ±0.10/مقطع ±0.05). خطأ يمنع وتحذير لا يمنع، والجاهزية فوق ok بشرط بشري/إثباتي، والتنازل بكود دقيق وسبب. قياسات مُعلنة لا تُعاد هنا. stdlib خالص."
+}
