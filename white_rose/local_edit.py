@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime, picture_pov
+from . import media, production as p, transitions, audio_pulse, production_look, reading_hold, clip_reframe, reverse_picture, picture_freeze, picture_retime, picture_pov, picture_handheld
 
 def input_file(path, root, suffix):
     if not isinstance(path,str) or not path or len(path)>240 or Path(path).is_absolute():
@@ -53,7 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]; retimes=[]; retime_proofs=[]; povs=[]; pov_proofs=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]; freezes=[]; freeze_proofs=[]; retimes=[]; retime_proofs=[]; povs=[]; pov_proofs=[]; handheld=[]; handheld_proofs=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -69,6 +69,10 @@ def edit(project_path, output, *, pulse=None):
         retime=picture_retime.plan(c,frames,width,height)
         retimes.append(retime)
         povs.append(picture_pov.plan(c,width,height))
+        handheld.append(picture_handheld.plan(c,width,height,fps))
+        if handheld[-1] is not None:
+            handheld_proofs.append({"shot":len(cuts)+1,"start_frame":n_frames,
+                                    "end_frame_exclusive":n_frames+frames,**handheld[-1]})
         if retime:
             retime_proofs.append({"shot":len(cuts)+1,"source_start_ms":start,
                                   "start_frame":n_frames,"segments":list(retime)})
@@ -152,7 +156,7 @@ def edit(project_path, output, *, pulse=None):
             pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
             base_filter=(f"fps={fps}" + crop
                          + (reading_hold.filter_suffix(frames-hold,hold) if not retimes[i] else "")
-                         +size+look_filter+pad+",setsar=1")
+                         +size+look_filter+pad+",setsar=1"+picture_handheld.filter_suffix(handheld[i]))
             post=((reverse_picture.filter_suffix(frames) if reverses[i] else "")
                   +picture_freeze.filter_suffix(freezes[i])
                   +picture_retime.filter_suffix(retimes[i],fps)
@@ -216,6 +220,7 @@ def edit(project_path, output, *, pulse=None):
             **({"shot_looks":look_proofs} if look_proofs else {}),
             **({"reading_holds":hold_proofs} if hold_proofs else {}),
             **({"picture_povs":pov_proofs} if pov_proofs else {}),
+            **({"picture_handheld":handheld_proofs} if handheld_proofs else {}),
             **({"picture_retimes":retime_proofs} if retime_proofs else {}),
             **({"picture_freezes":freeze_proofs} if freeze_proofs else {}),
             **({"picture_reversals":reverse_proofs} if reverse_proofs else {}),
