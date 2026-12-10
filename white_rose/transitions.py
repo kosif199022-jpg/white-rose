@@ -1,4 +1,4 @@
-"""Sequence-local color dips that do not overlap, remove, or retime frames."""
+"""Picture-only transitions that never remove or retime the edit."""
 import re
 
 from .production import integer
@@ -60,3 +60,50 @@ def filter_suffix(frame_count,incoming,outgoing):
     if length:
         filters.append(f"fade=t=out:s={frame_count-length}:n={length-1}:color={color}")
     return "".join(","+f for f in filters)
+
+_DIRECTIONS = {"from_left":"X/(W-1)", "from_right":"1-X/(W-1)",
+               "from_top":"Y/(H-1)", "from_bottom":"1-Y/(H-1)"}
+
+
+def compile_picture(spec, clip_frames):
+    """Split dips and wipes; the wipe occupies only the incoming shot."""
+    if not isinstance(spec,list) or len(spec)>len(clip_frames)-1:
+        raise ValueError("transitions must be a list with at most one transition per cut")
+    ordinary=[]
+    wipes={}
+    seen=set()
+    for item in spec:
+        if not isinstance(item,dict) or not {"after_shot","type","frames"} <= item.keys():
+            raise ValueError("transition needs after_shot, type and frames")
+        cut=integer(item["after_shot"],1,len(clip_frames)-1)
+        if cut in seen:
+            raise ValueError("expected unique transitions")
+        seen.add(cut)
+        if item["type"]!="wipe":
+            ordinary.append(item)
+            continue
+        if (set(item)!={"type","after_shot","frames","direction"}
+                or not isinstance(item["direction"],str) or item["direction"] not in _DIRECTIONS):
+            raise ValueError("wipe direction must be from_left, from_right, from_top or from_bottom")
+        wipes[cut]=dict(direction=item["direction"],frames=integer(item["frames"],3,30))
+    dips, proofs=compile_dips(ordinary,clip_frames)
+    for cut,wipe in wipes.items():
+        n=wipe["frames"]
+        if n+dips[cut][1][0]>=clip_frames[cut]:
+            raise ValueError("wipe and outgoing transition would consume the entire shot")
+        start=sum(clip_frames[:cut])
+        proofs.append({"type":"wipe","after_shot":cut,"direction":wipe["direction"],
+                       "cut_frame":start,"start_frame":start,"end_frame_exclusive":start+n,
+                       "outgoing_plate_frame":start-1,"duration_preserved":True})
+    return dips,wipes,sorted(proofs,key=lambda r:r["cut_frame"])
+
+
+def wipe_filter(prior_count, fps, wipe):
+    x=_DIRECTIONS[wipe["direction"]]
+    last=(wipe["frames"]-1)/fps
+    # A 2.5%-wide feather travels from offscreen to offscreen. The endpoints
+    # explicitly choose a single source, avoiding residual lines at the edges.
+    q=f"clip((T/{last:.12f}*1.025-({x}))/0.025,0,1)"
+    mix=f"if(lte(T,0.000000001),B,if(gte(T,{last-1e-8:.12f}),A,A*{q}+B*(1-{q})))"
+    return (f"[1:v]trim=start_frame={prior_count-1}:end_frame={prior_count},setpts=PTS-STARTPTS[plate];"
+            f"[0:v][plate]blend=all_expr='{mix}':eof_action=repeat:repeatlast=1[video]")
