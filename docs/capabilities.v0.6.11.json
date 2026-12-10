@@ -147,6 +147,13 @@
   "external_calls": false
  },
  {
+  "id": "film.codeswitch",
+  "purpose": "بوابة نطاقات تبديل اللغة: قطّع سطرًا مختلطًا عربيًا/إنجليزيًا لنطاقات موسومة اللغة تبلّط النص حرفيًا بإزاحات تامة، ووقّت العربية بالفونيمات واللاتينية بالمقاطع والأرقام بتقدير معلن، واحكم على كثافة التبديل وحصة اللاتينية والتشكيل والأرقام بهاش مثبّت — بخلاف phoneme_timing التي توقّت العربية وحدها، هذه تحكم على مواضع التبديل نفسها",
+  "inputs": "film{name}, source, text, dialect, rate?, measured? | text + dialect? + rate?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
