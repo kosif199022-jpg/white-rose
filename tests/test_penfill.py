@@ -1,5 +1,6 @@
 """اختبارات بوابة تعبئة القلم film.penfill
-(دلتا القلم بعد b5c5292 حتى 192b57c)."""
+(دلتا القلم بعد b5c5292 حتى 192b57c، ثم الثقوب
+والتقاطع بعد dd94dfe حتى fb2fbb1)."""
 
 import hashlib
 import json
@@ -264,6 +265,219 @@ class GateTests(unittest.TestCase):
         self.assertEqual(penfill.PENFILL_INK_MIN, 0.01)
 
 
+HOLE = [(30, 30), (70, 30), (70, 70), (30, 70)]
+POLY_HOLE = [(140, 100), (200, 100), (200, 170), (140, 170)]
+
+
+def bundle_hc(stroke=3.0, meas=None, **over):
+    base = {"film": {"name": "dua-reel-v3"},
+            "source": {"polygon": POLY, "spacing": 14.0,
+                       "angle_deg": 35.0,
+                       "stroke_width": stroke,
+                       "holes": [POLY_HOLE], "passes": 2},
+            "measured": meas if meas is not None
+            else penfill.penfill_hatch(
+                POLY, 14.0, 35.0, stroke,
+                holes=[POLY_HOLE], passes=2)}
+    base.update(over)
+    return base
+
+
+class HolesCrosshatchTests(unittest.TestCase):
+    def test_square_hole_exact(self):
+        # صفوف y=30..60 تنقسم حول الثقب 40x40:
+        # 10 خطوط، 14 مقطعًا، طول 1000-4*40، صافي 8400.
+        m = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                  holes=[HOLE])
+        self.assertEqual(m["segment_count"], 14)
+        self.assertEqual(m["line_count"], 10)
+        self.assertEqual(m["total_length"], 840.0)
+        self.assertEqual(m["pen_up_travel"], 250.0)
+        self.assertEqual(m["area"], 8400.0)
+        self.assertEqual(m["ink_coverage"], 0.2)
+        self.assertEqual(m["pass_segment_counts"], [14])
+        self.assertEqual(m["passes"], 1)
+        row = [s for s in m["segments"] if s[0][1] == 40.0]
+        self.assertEqual(row, [[[0.0, 40.0], [30.0, 40.0]],
+                               [[70.0, 40.0], [100.0, 40.0]]])
+        for seg in m["segments"]:
+            mid = ((seg[0][0] + seg[1][0]) / 2,
+                   (seg[0][1] + seg[1][1]) / 2)
+            self.assertFalse(30 < mid[0] < 70
+                             and 30 < mid[1] < 70)
+
+    def test_square_crosshatch_exact(self):
+        # تمريرة 0°: 10 مقاطع/1000؛ تمريرة 90°: 11/1100
+        # (خط على الحافة كما في مرجع القلم).
+        m = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                  passes=2)
+        self.assertEqual(m["segment_count"], 21)
+        self.assertEqual(m["line_count"], 21)
+        self.assertEqual(m["total_length"], 2100.0)
+        self.assertEqual(m["pen_up_travel"], 324.5362)
+        self.assertEqual(m["area"], 10000.0)
+        self.assertEqual(m["ink_coverage"], 0.42)
+        self.assertEqual(m["pass_segment_counts"], [10, 11])
+        self.assertEqual(m["holes"], [])
+        # أول 10 أفقية، وباقيها رأسية عند +90°.
+        self.assertTrue(all(s[0][1] == s[1][1]
+                            for s in m["segments"][:10]))
+        self.assertTrue(all(s[0][0] == s[1][0]
+                            for s in m["segments"][10:]))
+
+    def test_square_hole_and_crosshatch_exact(self):
+        m = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                  holes=[HOLE], passes=2)
+        self.assertEqual(m["segment_count"], 30)
+        self.assertEqual(m["line_count"], 21)
+        self.assertEqual(m["total_length"], 1740.0)
+        self.assertEqual(m["pen_up_travel"], 684.5362)
+        self.assertEqual(m["area"], 8400.0)
+        self.assertEqual(m["ink_coverage"], 0.4143)
+        self.assertEqual(m["pass_segment_counts"], [14, 16])
+
+    def test_default_shape_unchanged(self):
+        # بلا ثقوب وبتمريرة واحدة: لا حقول جديدة، والهاش
+        # هو هاش ما قبل دلتا الثقوب حرفيًا.
+        m = penfill.penfill_hatch(POLY, 14.0, 35.0, 3.0)
+        self.assertNotIn("holes", m)
+        self.assertNotIn("passes", m)
+        self.assertNotIn("pass_segment_counts", m)
+        self.assertEqual(
+            m["sha256"],
+            "19d42a57672a458d984d1e31985be03e79114316633ad"
+            "56280fe11c2ab7d1a94")
+        plan = penfill.penfill_plan(bundle())
+        self.assertNotIn("holes", plan["source"])
+        self.assertNotIn("passes", plan["source"])
+        self.assertNotIn("hole_count", plan["facts"])
+
+    def test_poly_holes_crosshatch_facts(self):
+        m = penfill.penfill_hatch(POLY, 14.0, 35.0, 3.0,
+                                  holes=[POLY_HOLE], passes=2)
+        self.assertEqual(m["segment_count"], 48)
+        self.assertEqual(m["line_count"], 34)
+        self.assertEqual(m["total_length"], 4482.8625)
+        self.assertEqual(m["area"], 31350.0)
+        self.assertEqual(m["ink_coverage"], 0.429)
+        self.assertEqual(m["pass_segment_counts"], [24, 24])
+
+    def test_gate_holes_crosshatch_ready(self):
+        r = penfill.penfill_check(
+            penfill.penfill_plan(bundle_hc()))
+        self.assertTrue(r["ok"])
+        self.assertTrue(r["penfill_ready"])
+        self.assertEqual(r["facts"]["hole_count"], 1)
+        self.assertEqual(r["facts"]["passes"], 2)
+        self.assertEqual(r["facts"]["pass_segment_counts"],
+                         [24, 24])
+        self.assertEqual(r["facts"]["area"], 31350.0)
+
+    def test_gate_warn_dense_crosshatch(self):
+        r = penfill.penfill_check(
+            penfill.penfill_plan(bundle_hc(stroke=5.0)))
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["warnings"], 1)
+        self.assertEqual(r["findings"][0]["code"],
+                         "penfill-ink-dense")
+        self.assertFalse(r["penfill_ready"])
+
+    def test_hole_validation_raises(self):
+        bad_holes = [
+            [[(30, 30), (70, 70)]],                    # <3 نقاط
+            [[(30, 30), (70, 70), (70, 30), (30, 70)]],  # ذاتي
+            [[(30, 30), (50, 30), (70, 30)]],          # مساحة 0
+            [[(90, 90), (120, 90), (120, 120),
+              (90, 120)]],                             # خارج
+            [[(0, 30), (40, 30), (40, 70),
+              (0, 70)]],                               # على الحد
+            [HOLE, [(50, 50), (90, 50), (90, 90),
+                    (50, 90)]],                        # تداخل
+            "nope",                                    # ليست قائمة
+            [[(30, 30), "x", (70, 70)]],               # نقطة فاسدة
+        ]
+        for holes in bad_holes:
+            with self.assertRaises(ValueError, msg=repr(holes)):
+                penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                      holes=holes)
+        self.assertEqual(
+            penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                  holes=None)["segment_count"],
+            10)
+
+    def test_passes_validation_raises(self):
+        for passes in (0, 3, True, "2"):
+            with self.assertRaises(ValueError, msg=repr(passes)):
+                penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                      passes=passes)
+
+    def test_gate_holes_bad(self):
+        d = bundle_hc()
+        d["source"]["holes"] = [[(90, 90), (400, 90),
+                                 (400, 400), (90, 400)]]
+        found = codes(penfill.penfill_plan(d))
+        self.assertIn("penfill-holes-bad", found)
+        self.assertIn("penfill-segments-bad", found)
+
+    def test_gate_passes_bad(self):
+        d = bundle_hc()
+        d["source"]["passes"] = 3
+        self.assertIn("penfill-params-bad",
+                      codes(penfill.penfill_plan(d)))
+
+    def test_gate_segment_through_hole_blocked(self):
+        # مقطع يعبر داخل الثقب: احتواء مكسور ولو طابق الهاش.
+        meas = penfill.penfill_hatch(
+            SQUARE, 10.0, 0.0, 2.0, holes=[HOLE], passes=2)
+        meas["segments"] = [list(s) for s in meas["segments"]]
+        meas["segments"][0] = [[0.0, 50.0], [100.0, 50.0]]
+        d = {"film": {"name": "x"},
+             "source": {"polygon": SQUARE, "spacing": 10.0,
+                        "angle_deg": 0.0, "stroke_width": 2.0,
+                        "holes": [HOLE], "passes": 2},
+             "measured": meas}
+        found = codes(penfill.penfill_plan(d))
+        self.assertIn("penfill-containment-bad", found)
+        self.assertIn("penfill-segments-bad", found)
+
+    def test_sha_sensitive_to_holes_and_passes(self):
+        base = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0)
+        hole = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                     holes=[HOLE])
+        cross = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                      passes=2)
+        again = penfill.penfill_hatch(SQUARE, 10.0, 0.0, 2.0,
+                                      holes=[HOLE], passes=2)
+        self.assertEqual(
+            len({base["sha256"], hole["sha256"],
+                 cross["sha256"], again["sha256"]}), 4)
+        self.assertEqual(again["sha256"],
+                         penfill.penfill_hatch(
+                             SQUARE, 10.0, 0.0, 2.0,
+                             holes=[HOLE], passes=2)["sha256"])
+
+    def test_handler_holes_crosshatch(self):
+        out = core.execute("film.penfill", {
+            "film": {"name": "x"}, "polygon": SQUARE,
+            "spacing": 10.0, "angle_deg": 0.0,
+            "stroke_width": 2.0, "holes": [HOLE],
+            "passes": 2})["result"]
+        self.assertEqual(out["mode"], "hatch")
+        self.assertTrue(out["penfill_ready"])
+        self.assertEqual(len(out["segments"]), 30)
+        self.assertEqual(out["facts"]["hole_count"], 1)
+        self.assertEqual(out["hatch"]["pass_segment_counts"],
+                         [14, 16])
+
+    def test_coverage_crosshatch_covered(self):
+        cov = penfill.penfill_coverage()
+        stages = {p["stage"]: p["status"]
+                  for p in cov["pipeline"]}
+        self.assertEqual(stages["crosshatch"], "covered")
+        self.assertEqual(cov["total"], 6)
+        self.assertEqual(cov["enforced"], 6)
+
+
 class RegistryTests(unittest.TestCase):
     def test_registered_158(self):
         ids = {c["id"] for c in core.capabilities()}
@@ -300,6 +514,16 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(demo["penfill_success"]["penfill_ready"])
         self.assertEqual(demo["penfill_warnings"]["warnings"], 1)
         self.assertEqual(demo["penfill_failure"]["errors"], 8)
+        hc = demo["penfill_holes_crosshatch"]
+        self.assertTrue(hc["penfill_ready"])
+        self.assertEqual(hc["facts"]["segment_count"], 48)
+        self.assertEqual(hc["facts"]["hole_count"], 1)
+        self.assertEqual(hc["facts"]["passes"], 2)
+        self.assertEqual(hc["facts"]["pass_segment_counts"],
+                         [24, 24])
+        self.assertEqual(
+            demo["penfill_holes_crosshatch_sample"]
+            ["segment_count"], 48)
         body = {k: v for k, v in demo.items() if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
             body, sort_keys=True, separators=(",", ":"),
