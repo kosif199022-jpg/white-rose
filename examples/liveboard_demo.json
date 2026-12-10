@@ -1,0 +1,344 @@
+{
+ "capabilities": 211,
+ "liveboard_failure": {
+  "by_code": {
+   "liveboard-empty-board": 1,
+   "liveboard-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "converged",
+    "idempotent",
+    "conflicts",
+    "presence",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lamport-ordered replay",
+     "stage": "converged",
+     "status": "covered"
+    },
+    {
+     "note": "duplicate op ids applied once",
+     "stage": "idempotent",
+     "status": "covered"
+    },
+    {
+     "note": "stale/post-delete measured",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "activity + cursors measured",
+     "stage": "presence",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "elements": 0,
+   "ops_applied": 8,
+   "sha256": "e7b5697dbf8e728035e99474c6c65bf6333450cf044b9ea8b7281e8578224ee2"
+  },
+  "findings": [
+   {
+    "code": "liveboard-licence",
+    "guarantee": "declared",
+    "hint": "declare MIT; the board host stays outside",
+    "message": "licence 'GPL-3.0' is not MIT",
+    "severity": "error"
+   },
+   {
+    "code": "liveboard-empty-board",
+    "guarantee": "converged",
+    "hint": "keep at least one element on the board",
+    "message": "board converges to no elements",
+    "severity": "error"
+   }
+  ],
+  "liveboard_ready": false,
+  "liveboard_verified": true,
+  "ok": false,
+  "text": "liveboard: 2 error(s), 0 warning(s), liveboard_ready=False — BLOCKED\n[liveboard-licence] licence 'GPL-3.0' is not MIT\n[liveboard-empty-board] board converges to no elements",
+  "waived": [],
+  "warnings": 0
+ },
+ "liveboard_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "converged",
+    "idempotent",
+    "conflicts",
+    "presence",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lamport-ordered replay",
+     "stage": "converged",
+     "status": "covered"
+    },
+    {
+     "note": "duplicate op ids applied once",
+     "stage": "idempotent",
+     "status": "covered"
+    },
+    {
+     "note": "stale/post-delete measured",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "activity + cursors measured",
+     "stage": "presence",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "elements": 3,
+   "ops_applied": 5,
+   "sha256": "3680cb919e44fee3637ad4e22c30b37b352ec4c44cc42a184b5c8934d3c1b254"
+  },
+  "findings": [],
+  "liveboard_ready": true,
+  "liveboard_verified": true,
+  "ok": true,
+  "text": "liveboard: 0 error(s), 0 warning(s), liveboard_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "liveboard_warnings": {
+  "by_code": {
+   "liveboard-idle": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "converged",
+    "idempotent",
+    "conflicts",
+    "presence",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lamport-ordered replay",
+     "stage": "converged",
+     "status": "covered"
+    },
+    {
+     "note": "duplicate op ids applied once",
+     "stage": "idempotent",
+     "status": "covered"
+    },
+    {
+     "note": "stale/post-delete measured",
+     "stage": "conflicts",
+     "status": "covered"
+    },
+    {
+     "note": "activity + cursors measured",
+     "stage": "presence",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "elements": 3,
+   "ops_applied": 5,
+   "sha256": "5c2d2e0cbbc6cccf78247c064207881aa22f46cb081811fe09e05da0099724af"
+  },
+  "findings": [
+   {
+    "code": "liveboard-idle",
+    "guarantee": "presence",
+    "hint": "drop idle seats or give them a task",
+    "message": "participant(s) made no ops: ['guest']",
+    "severity": "warning"
+   }
+  ],
+  "liveboard_ready": true,
+  "liveboard_verified": true,
+  "ok": true,
+  "text": "liveboard: 0 error(s), 1 warning(s), liveboard_ready=True — SHIPS\n[liveboard-idle] participant(s) made no ops: ['guest']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "applied": [
+   {
+    "actor": "pen",
+    "element": "title",
+    "id": "o1",
+    "lamport": 1,
+    "op": "add",
+    "seq": 1,
+    "version": 1
+   },
+   {
+    "actor": "pen",
+    "element": "sun",
+    "id": "o2",
+    "lamport": 2,
+    "op": "add",
+    "seq": 2,
+    "version": 1
+   },
+   {
+    "actor": "rose",
+    "element": "note",
+    "id": "o3",
+    "lamport": 3,
+    "op": "add",
+    "seq": 1,
+    "version": 1
+   },
+   {
+    "actor": "rose",
+    "element": "sun",
+    "id": "o4",
+    "lamport": 4,
+    "op": "move",
+    "seq": 2,
+    "version": 2
+   },
+   {
+    "actor": "pen",
+    "element": "title",
+    "id": "o5",
+    "lamport": 5,
+    "op": "update",
+    "seq": 3,
+    "version": 2
+   }
+  ],
+  "elements": [
+   {
+    "color": "",
+    "h": 120.0,
+    "id": "note",
+    "kind": "note",
+    "text": "dawn note",
+    "version": 1,
+    "w": 260.0,
+    "x": 700.0,
+    "y": 380.0
+   },
+   {
+    "color": "",
+    "h": 220.0,
+    "id": "sun",
+    "kind": "rect",
+    "text": "sun",
+    "version": 2,
+    "w": 220.0,
+    "x": 260.0,
+    "y": 200.0
+   },
+   {
+    "color": "",
+    "h": 80.0,
+    "id": "title",
+    "kind": "text",
+    "text": "Dawn board v2",
+    "version": 2,
+    "w": 520.0,
+    "x": 80.0,
+    "y": 60.0
+   }
+  ],
+  "height": 720.0,
+  "participants": [
+   {
+    "cursor": {
+     "x": 300.0,
+     "y": 200.0
+    },
+    "id": "pen",
+    "name": "Pen",
+    "ops": 3
+   },
+   {
+    "cursor": {
+     "x": 800.0,
+     "y": 420.0
+    },
+    "id": "rose",
+    "name": "Rose",
+    "ops": 2
+   }
+  ],
+  "sha256": "3680cb919e44fee3637ad4e22c30b37b352ec4c44cc42a184b5c8934d3c1b254",
+  "stats": {
+   "conflicts": [],
+   "counts": {
+    "add": 3,
+    "delete": 0,
+    "move": 1,
+    "update": 1
+   },
+   "cursorless": [],
+   "duplicate_ops": [],
+   "elements": 3,
+   "idle_participants": [],
+   "max_lamport": 5,
+   "ops_applied": 5,
+   "ops_declared": 5,
+   "out_of_bounds": [],
+   "participants": 2,
+   "post_delete_writes": [],
+   "unlabelled": []
+  },
+  "title": "dawn-board",
+  "tombstones": [],
+  "width": 1280.0
+ },
+ "sha256": "b19e4893d8b47957a3540f409eb44f9cdd47f4c5dc4120e95fe789f89a8fa967"
+}

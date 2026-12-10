@@ -1,0 +1,384 @@
+{
+ "capabilities": 209,
+ "coordgrid_failure": {
+  "by_code": {
+   "coordgrid-licence": 1,
+   "coordgrid-miss": 1
+  },
+  "complete": true,
+  "coordgrid_ready": false,
+  "coordgrid_verified": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "grounded",
+    "unambiguous",
+    "covered",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled coordinate grid",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "hit, margin, centre distance",
+     "stage": "grounded",
+     "status": "covered"
+    },
+    {
+     "note": "overlap + claimed cell",
+     "stage": "unambiguous",
+     "status": "covered"
+    },
+    {
+     "note": "every target picked once",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "accuracy": 0.666667,
+   "hits": 2,
+   "picks": 3,
+   "sha256": "b47e2a3921b533c025eb08d860b3bce930805fedaaf68c1335d86e7208f803ac",
+   "targets": 3
+  },
+  "findings": [
+   {
+    "code": "coordgrid-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; the browser host stays outside",
+    "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+    "severity": "error"
+   },
+   {
+    "code": "coordgrid-miss",
+    "guarantee": "grounded",
+    "hint": "re-read the grid cell and pick inside the target bbox",
+    "message": "pick(s) outside their target: ['publish']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "coordgrid: 2 error(s), 0 warning(s), coordgrid_ready=False — BLOCKED\n[coordgrid-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[coordgrid-miss] pick(s) outside their target: ['publish']",
+  "waived": [],
+  "warnings": 0
+ },
+ "coordgrid_success": {
+  "by_code": {},
+  "complete": true,
+  "coordgrid_ready": true,
+  "coordgrid_verified": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "grounded",
+    "unambiguous",
+    "covered",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled coordinate grid",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "hit, margin, centre distance",
+     "stage": "grounded",
+     "status": "covered"
+    },
+    {
+     "note": "overlap + claimed cell",
+     "stage": "unambiguous",
+     "status": "covered"
+    },
+    {
+     "note": "every target picked once",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "accuracy": 1.0,
+   "hits": 3,
+   "picks": 3,
+   "sha256": "de981347312c86baf6a4a37d9db4551788ed79be650d19487d3c322a5d50fb09",
+   "targets": 3
+  },
+  "findings": [],
+  "ok": true,
+  "text": "coordgrid: 0 error(s), 0 warning(s), coordgrid_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "coordgrid_warnings": {
+  "by_code": {
+   "coordgrid-low-confidence": 1
+  },
+  "complete": true,
+  "coordgrid_ready": true,
+  "coordgrid_verified": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "grounded",
+    "unambiguous",
+    "covered",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled coordinate grid",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "hit, margin, centre distance",
+     "stage": "grounded",
+     "status": "covered"
+    },
+    {
+     "note": "overlap + claimed cell",
+     "stage": "unambiguous",
+     "status": "covered"
+    },
+    {
+     "note": "every target picked once",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "accuracy": 1.0,
+   "hits": 3,
+   "picks": 3,
+   "sha256": "a09016ad42ed527c746467d3376d1c3f51fc5d005c3c7f4426c2bc8a953d8832",
+   "targets": 3
+  },
+  "findings": [
+   {
+    "code": "coordgrid-low-confidence",
+    "guarantee": "covered",
+    "hint": "zoom the cell and re-pick",
+    "message": "pick(s) below 0.6 confidence: ['title']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "coordgrid: 0 error(s), 1 warning(s), coordgrid_ready=True — SHIPS\n[coordgrid-low-confidence] pick(s) below 0.6 confidence: ['title']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "cell": {
+   "h": 100.0,
+   "w": 100.0
+  },
+  "cols": 10,
+  "picks": [
+   {
+    "also_inside": [],
+    "ambiguous": false,
+    "cell": "D1",
+    "cell_mismatch": false,
+    "centre_distance_px": 0.0,
+    "centre_distance_ratio": 0.0,
+    "claimed_cell": "D1",
+    "confidence": 0.95,
+    "hit": true,
+    "inside_viewport": true,
+    "low_confidence": false,
+    "margin_px": 30.0,
+    "near_edge": false,
+    "off_centre": false,
+    "target": "title",
+    "x": 300.0,
+    "y": 90.0
+   },
+   {
+    "also_inside": [],
+    "ambiguous": false,
+    "cell": "C4",
+    "cell_mismatch": false,
+    "centre_distance_px": 0.0,
+    "centre_distance_ratio": 0.0,
+    "claimed_cell": "C4",
+    "confidence": 0.9,
+    "hit": true,
+    "inside_viewport": true,
+    "low_confidence": false,
+    "margin_px": 90.0,
+    "near_edge": false,
+    "off_centre": false,
+    "target": "thumb",
+    "x": 240.0,
+    "y": 330.0
+   },
+   {
+    "also_inside": [],
+    "ambiguous": false,
+    "cell": "I7",
+    "cell_mismatch": false,
+    "centre_distance_px": 0.0,
+    "centre_distance_ratio": 0.0,
+    "claimed_cell": "I7",
+    "confidence": 0.92,
+    "hit": true,
+    "inside_viewport": true,
+    "low_confidence": false,
+    "margin_px": 40.0,
+    "near_edge": false,
+    "off_centre": false,
+    "target": "publish",
+    "x": 820.0,
+    "y": 680.0
+   }
+  ],
+  "rows": 8,
+  "sha256": "de981347312c86baf6a4a37d9db4551788ed79be650d19487d3c322a5d50fb09",
+  "stats": {
+   "accuracy": 1.0,
+   "ambiguous": [],
+   "cell_mismatches": [],
+   "duplicate_picks": [],
+   "hits": 3,
+   "low_confidence": [],
+   "mean_centre_ratio": 0.0,
+   "min_margin_px": 30.0,
+   "misses": [],
+   "near_edge": [],
+   "off_centre": [],
+   "out_of_viewport": [],
+   "picks": 3,
+   "targets": 3,
+   "tiny_targets": [],
+   "unpicked": []
+  },
+  "targets": [
+   {
+    "cells_spanned": [
+     "B1",
+     "C1",
+     "D1",
+     "E1",
+     "B2",
+     "C2",
+     "D2",
+     "E2"
+    ],
+    "centre": [
+     300.0,
+     90.0
+    ],
+    "centre_cell": "D1",
+    "h": 60.0,
+    "id": "title",
+    "label": "Title",
+    "tiny": false,
+    "w": 400.0,
+    "x": 100.0,
+    "y": 60.0
+   },
+   {
+    "cells_spanned": [
+     "B3",
+     "C3",
+     "D3",
+     "B4",
+     "C4",
+     "D4",
+     "B5",
+     "C5",
+     "D5"
+    ],
+    "centre": [
+     240.0,
+     330.0
+    ],
+    "centre_cell": "C4",
+    "h": 180.0,
+    "id": "thumb",
+    "label": "Thumbnail",
+    "tiny": false,
+    "w": 240.0,
+    "x": 120.0,
+    "y": 240.0
+   },
+   {
+    "cells_spanned": [
+     "H7",
+     "I7",
+     "J7",
+     "H8",
+     "I8",
+     "J8"
+    ],
+    "centre": [
+     820.0,
+     680.0
+    ],
+    "centre_cell": "I7",
+    "h": 80.0,
+    "id": "publish",
+    "label": "Publish",
+    "tiny": false,
+    "w": 200.0,
+    "x": 720.0,
+    "y": 640.0
+   }
+  ],
+  "viewport": {
+   "height": 800.0,
+   "width": 1000.0
+  }
+ },
+ "sha256": "e57d9b94d75c46013bd2f5b64acc293a306f38fac610439b68571a2e3b71501f"
+}
