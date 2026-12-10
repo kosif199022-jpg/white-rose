@@ -1,0 +1,78 @@
+{
+  "capabilities": 203,
+  "sample_application": {
+    "beat_times": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cards": [
+      {
+        "camera": "push-in",
+        "duration": 2.1,
+        "goal": "show product",
+        "name": "open",
+        "on_screen_text": "جديد"
+      },
+      {
+        "duration": 1.0,
+        "goal": "logo",
+        "name": "close"
+      }
+    ]
+  },
+  "sha256": "84deac5bc33ab98d9e6dde778158d40fdeb5904fd6d551a9668ef1a625363e01",
+  "shotcraft_success": {
+    "beat_times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "external": {
+      "available": false,
+      "licence": "separate; free for individuals/teams<=3/non-profits, company licence may apply above that",
+      "note": "not embedded, not run here",
+      "renderer": "remotion (optional)"
+    },
+    "sha256": "b10733df912e67294c7e284d587345db9efa7a5e7ef0b1f74a1ea5dfbec87eef",
+    "shots": [
+      {
+        "camera": "push-in",
+        "duration": 2.0,
+        "end": 2.0,
+        "goal": "show product",
+        "light": "soft",
+        "name": "open",
+        "on_screen_text": "جديد",
+        "start": 0.0,
+        "transition": "cut"
+      },
+      {
+        "camera": "static",
+        "duration": 1.1,
+        "end": 3.1,
+        "goal": "logo",
+        "light": "soft",
+        "name": "close",
+        "on_screen_text": "",
+        "start": 2.0,
+        "transition": "cut"
+      }
+    ],
+    "snapped_cuts": [
+      {
+        "after": "open",
+        "delta": -0.1,
+        "from": 2.1,
+        "to": 2.0
+      }
+    ],
+    "target_delta": 0.0,
+    "target_seconds": 3.1,
+    "text_overloaded": [],
+    "total_seconds": 3.1,
+    "unsnapped_cuts": []
+  }
+}

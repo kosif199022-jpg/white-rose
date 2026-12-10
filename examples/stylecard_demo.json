@@ -1,0 +1,67 @@
+{
+  "capabilities": 203,
+  "sample_application": {
+    "camera": "push-in",
+    "category": "painting",
+    "do": [
+      "warm light"
+    ],
+    "dont": [
+      "neon"
+    ],
+    "motion": "slow drift",
+    "name": "dawn-paint",
+    "palette": [
+      "#102030",
+      "#f2c14e",
+      "#ffffff"
+    ],
+    "sound": "soft piano",
+    "typography": "amiri bold"
+  },
+  "sha256": "d39daf084e63e24085dc8ff6e40fc663e31aa0dac4ad6db3f3b3b565f88b5819",
+  "stylecard_success": {
+    "brief": [
+      "style: dawn-paint (painting)",
+      "palette: #102030 #f2c14e #ffffff",
+      "motion: slow drift",
+      "camera: push-in",
+      "sound: soft piano",
+      "typography: amiri bold"
+    ],
+    "category": "painting",
+    "checklist": [
+      "do: warm light",
+      "dont: neon",
+      "palette-only colours",
+      "one style for the whole film"
+    ],
+    "contrast_pairs": [
+      {
+        "a": "#102030",
+        "b": "#f2c14e",
+        "contrast": 9.8429
+      },
+      {
+        "a": "#102030",
+        "b": "#ffffff",
+        "contrast": 16.5183
+      },
+      {
+        "a": "#f2c14e",
+        "b": "#ffffff",
+        "contrast": 1.6782
+      }
+    ],
+    "do_dont_overlap": [],
+    "max_contrast": 16.5183,
+    "min_contrast": 1.6782,
+    "name": "dawn-paint",
+    "palette": [
+      "#102030",
+      "#f2c14e",
+      "#ffffff"
+    ],
+    "sha256": "a274acac8cdcd8c149f4f7b4bcb7b4c145d50cc32e19b23054553b7755ab0304"
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "capabilities": 196,
+  "sample_application": {
+    "current_picture_sha": "pic-v3",
+    "height": 1280,
+    "items": [
+      {
+        "age": 3,
+        "author": "human",
+        "evidence_ok": true,
+        "id": "f1",
+        "kind": "click",
+        "picture_sha": "pic-v1",
+        "rect": null,
+        "resolution": {
+          "action": "fixed",
+          "after_picture_sha": "pic-v2",
+          "by": "agent",
+          "duplicate_of": null,
+          "note": "raised sun 60px"
+        },
+        "seq": 1,
+        "severity": "must",
+        "stale": true,
+        "status": "resolved",
+        "text": "sun disc too low behind hill",
+        "x": 0.5,
+        "x_px": 360.0,
+        "y": 0.62,
+        "y_px": 793.6
+      },
+      {
+        "age": 2,
+        "author": "human",
+        "evidence_ok": true,
+        "id": "f2",
+        "kind": "box",
+        "picture_sha": "pic-v1",
+        "rect": {
+          "h": 0.12,
+          "w": 0.3,
+          "x": 0.1,
+          "y": 0.08
+        },
+        "resolution": {
+          "action": "fixed",
+          "after_picture_sha": "pic-v2",
+          "by": "agent",
+          "duplicate_of": null,
+          "note": "letter spacing widened"
+        },
+        "seq": 2,
+        "severity": "should",
+        "stale": true,
+        "status": "resolved",
+        "text": "title letters crowded here",
+        "x": 0.25,
+        "x_px": 180.0,
+        "y": 0.14,
+        "y_px": 179.2
+      },
+      {
+        "age": 1,
+        "author": "human",
+        "evidence_ok": true,
+        "id": "f3",
+        "kind": "click",
+        "picture_sha": "pic-v2",
+        "rect": null,
+        "resolution": {
+          "action": "wontfix",
+          "after_picture_sha": null,
+          "by": "agent",
+          "duplicate_of": null,
+          "note": "one bird keeps the dawn quiet"
+        },
+        "seq": 3,
+        "severity": "nice",
+        "stale": true,
+        "status": "resolved",
+        "text": "add one more bird",
+        "x": 0.78,
+        "x_px": 561.6,
+        "y": 0.3,
+        "y_px": 384.0
+      },
+      {
+        "age": 0,
+        "author": "human",
+        "evidence_ok": true,
+        "id": "f4",
+        "kind": "note",
+        "picture_sha": "pic-v2",
+        "rect": null,
+        "resolution": {
+          "action": "fixed",
+          "after_picture_sha": "pic-v3",
+          "by": "agent",
+          "duplicate_of": null,
+          "note": "caption lifted into safe area"
+        },
+        "seq": 4,
+        "severity": "must",
+        "stale": true,
+        "status": "resolved",
+        "text": "caption sits too close to edge",
+        "x": 0.5,
+        "x_px": 360.0,
+        "y": 0.9,
+        "y_px": 1152.0
+      }
+    ],
+    "sha256": "6fc7c666fde0395f774078ffe86d3c6feaef72bce3ce4a5dde06b9f378a71417",
+    "stats": {
+      "agent": 0,
+      "by_kind": {
+        "box": 1,
+        "click": 2,
+        "note": 1
+      },
+      "duplicate": 0,
+      "evidence_missing": 0,
+      "fixed": 3,
+      "human": 4,
+      "near_duplicate_pairs": [],
+      "oldest_open_age": 0,
+      "open": 0,
+      "open_must": 0,
+      "open_nice": 0,
+      "open_should": 0,
+      "resolution_rate": 1.0,
+      "resolved": 4,
+      "stale_open": 0,
+      "total": 4,
+      "unpinned": 0,
+      "wontfix": 1
+    },
+    "width": 720
+  },
+  "feedback_failure": {
+    "by_code": {
+      "feedback-evidence": 1,
+      "feedback-licence": 1,
+      "feedback-open-items": 1,
+      "feedback-open-must": 1,
+      "feedback-stale-open": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "picture sha per item, stale counted",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "changed picture / reason / duplicate target",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "open must blocks, rest warns",
+          "stage": "open-blocks",
+          "status": "covered"
+        },
+        {
+          "note": "rates, ages, near-duplicates",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG markers",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 3,
+    "facts": {
+      "evidence_missing": 1,
+      "open": 3,
+      "open_must": 1,
+      "resolution_rate": 0.25,
+      "resolved": 1,
+      "sha256": "5ab83088742d485e9476ca5b3ac29ec2f16a08a65a00465f207f0259f184b07a",
+      "stale_open": 3,
+      "total": 4
+    },
+    "feedback_ready": false,
+    "feedback_verified": true,
+    "findings": [
+      {
+        "code": "feedback-licence",
+        "guarantee": "declared",
+        "hint": "declare the model licence; the preview host stays outside",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "severity": "error"
+      },
+      {
+        "code": "feedback-open-must",
+        "guarantee": "open-blocks",
+        "hint": "fix them or resolve with evidence",
+        "message": "1 open must-fix item(s) block shipping",
+        "severity": "error"
+      },
+      {
+        "code": "feedback-open-items",
+        "guarantee": "open-blocks",
+        "hint": "resolve or consciously carry them",
+        "message": "2 open should/nice item(s) remain",
+        "severity": "warning"
+      },
+      {
+        "code": "feedback-evidence",
+        "guarantee": "evidence",
+        "hint": "attach after_picture_sha / reason / duplicate_of",
+        "message": "1 resolution(s) lack evidence (fixed without a changed picture, wontfix without a reason, or duplicate of nothing)",
+        "severity": "error"
+      },
+      {
+        "code": "feedback-stale-open",
+        "guarantee": "pinned",
+        "hint": "re-check them against the current picture",
+        "message": "3 open item(s) were left on an older picture",
+        "severity": "warning"
+      }
+    ],
+    "ok": false,
+    "text": "feedback: 3 error(s), 2 warning(s), feedback_ready=False — BLOCKED\n[feedback-licence] licence 'GPL-3.0' is not the declared MIT\n[feedback-open-must] 1 open must-fix item(s) block shipping\n[feedback-open-items] 2 open should/nice item(s) remain\n[feedback-evidence] 1 resolution(s) lack evidence (fixed without a changed picture, wontfix without a reason, or duplicate of nothing)\n[feedback-stale-open] 3 open item(s) were left on an older picture",
+    "waived": [],
+    "warnings": 2
+  },
+  "feedback_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "picture sha per item, stale counted",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "changed picture / reason / duplicate target",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "open must blocks, rest warns",
+          "stage": "open-blocks",
+          "status": "covered"
+        },
+        {
+          "note": "rates, ages, near-duplicates",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG markers",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "evidence_missing": 0,
+      "open": 0,
+      "open_must": 0,
+      "resolution_rate": 1.0,
+      "resolved": 4,
+      "sha256": "6fc7c666fde0395f774078ffe86d3c6feaef72bce3ce4a5dde06b9f378a71417",
+      "stale_open": 0,
+      "total": 4
+    },
+    "feedback_ready": true,
+    "feedback_verified": true,
+    "findings": [],
+    "ok": true,
+    "text": "feedback: 0 error(s), 0 warning(s), feedback_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "feedback_warnings": {
+    "by_code": {
+      "feedback-open-items": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "note": "film, licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "picture sha per item, stale counted",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "changed picture / reason / duplicate target",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "open must blocks, rest warns",
+          "stage": "open-blocks",
+          "status": "covered"
+        },
+        {
+          "note": "rates, ages, near-duplicates",
+          "stage": "measured",
+          "status": "covered"
+        },
+        {
+          "note": "PNG sheet + SVG markers",
+          "stage": "rendered",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "evidence_missing": 0,
+      "open": 1,
+      "open_must": 0,
+      "resolution_rate": 0.75,
+      "resolved": 3,
+      "sha256": "2f7569d6194a8fceb975e99185f3becbe452bdddf4fcc03ccb77a713118f9980",
+      "stale_open": 0,
+      "total": 4
+    },
+    "feedback_ready": true,
+    "feedback_verified": true,
+    "findings": [
+      {
+        "code": "feedback-open-items",
+        "guarantee": "open-blocks",
+        "hint": "resolve or consciously carry them",
+        "message": "1 open should/nice item(s) remain",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "feedback: 0 error(s), 1 warning(s), feedback_ready=True — SHIPS\n[feedback-open-items] 1 open should/nice item(s) remain",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "c060fe531e1f85ac57489958586efd87f8dda782a3c7025c8c37c5b90b1f8ca1"
+}

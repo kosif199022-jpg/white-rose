@@ -1,0 +1,72 @@
+{
+  "audiofeat_success": {
+    "beat_times": [
+      0.0,
+      0.512,
+      1.024,
+      1.536,
+      2.048,
+      2.56,
+      3.072,
+      3.584
+    ],
+    "bpm": 117.1875,
+    "duration_seconds": 4.0,
+    "external": {
+      "available": false,
+      "install": "optional, permission-gated, separate venv; core never imports it",
+      "licence": "ISC",
+      "python_module": false,
+      "tool": "librosa"
+    },
+    "frame_size": 512,
+    "hop": 256,
+    "onset_peaks": [
+      {
+        "strength": 0.169747,
+        "t": 0.0
+      },
+      {
+        "strength": 0.13445,
+        "t": 0.448
+      },
+      {
+        "strength": 0.134388,
+        "t": 0.96
+      },
+      {
+        "strength": 0.079397,
+        "t": 1.44
+      },
+      {
+        "strength": 0.136424,
+        "t": 1.952
+      },
+      {
+        "strength": 0.136467,
+        "t": 2.464
+      },
+      {
+        "strength": 0.116488,
+        "t": 2.944
+      },
+      {
+        "strength": 0.136486,
+        "t": 3.456
+      }
+    ],
+    "peak_rms": 0.171832,
+    "sample_rate": 8000,
+    "samples": 32000,
+    "sha256": "6ed67771699d12faa227f882855b3bb769354b5d40a342e74a2ef5907ed043ce",
+    "tempo_confidence": 0.510308
+  },
+  "capabilities": 203,
+  "sample_application": {
+    "frame_size": 512,
+    "hop": 256,
+    "sample_rate": 8000,
+    "synthetic": "click track 120bpm"
+  },
+  "sha256": "c43381682f968a1f558b771f391feb79dac0c0fe9a033dd2c30dd2b0542ebf31"
+}

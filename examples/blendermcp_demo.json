@@ -1,0 +1,39 @@
+{
+  "blendermcp_success": {
+    "allow_free_code": false,
+    "external": {
+      "available": false,
+      "blender_cli": null,
+      "install": "optional, permission-gated; Blender 3.0+ plus addon and local MCP server; never embedded",
+      "licence": "GPL-3.0-or-later (from v2.4.0; <=2.3.4 MIT); Blender GPL",
+      "tool": "blender + mcp-for-blender"
+    },
+    "health_steps": [
+      "blender installed and open",
+      "addon enabled in Blender",
+      "socket answering on 127.0.0.1:9876",
+      "scene backup taken before edits",
+      "tools allowlist enforced client-side"
+    ],
+    "host": "127.0.0.1",
+    "port": 9876,
+    "scene_backup": true,
+    "sha256": "f2a9a126fa72da0aa97e8b9269f338f316dce867b169017e29eee60f9011ba62",
+    "tools": [
+      "get_scene_info",
+      "get_viewport_screenshot"
+    ],
+    "transport": "stdio MCP server + Blender addon socket"
+  },
+  "capabilities": 203,
+  "sample_application": {
+    "host": "127.0.0.1",
+    "port": 9876,
+    "scene_backup": true,
+    "tools": [
+      "get_scene_info",
+      "get_viewport_screenshot"
+    ]
+  },
+  "sha256": "f9ac3f94a97eeac95e464aa270ce83f588d0745b22d8020bbd48f6419a17aace"
+}
