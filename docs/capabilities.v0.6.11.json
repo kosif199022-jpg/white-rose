@@ -217,6 +217,13 @@
   "external_calls": false
  },
  {
+  "id": "film.strokeir",
+  "purpose": "بوابة التمثيل الوسيط لضربات القلم المؤقّتة: تُجمَّع ضربات {x,y,t,pressure?} بتنعيم سافيتزكي-غولاي وتسوية خط قاعدة وعرض من ضغط حقيقي أو مشتق من السرعة (الوضع معلن) وشريط مملوء لكل ضربة وSVG متحرك بالتوقيت وهاش مثبّت، ومصدر ترخيص المحرك والأوزان جزء من الحزمة — الأوزان المجهولة تُحجب؛ بخلاف ترتيب ظهور الضربات، هذه تجمّع إدخال القلم نفسه وتحكم عليه",
+  "inputs": "film{name}, source{engine,licence,weights_licence}, strokes[], params?, rendered? | strokes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
