@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    {
+      "id": "film.arabic_spell",
+      "inputs": "film{name}, source{text,lexicon_size}?, protected?, measured? | text + lexicon[]?, accepted?",
+      "purpose_ar": "بوابة الإملاء العربي بهامش المرشحين: صحّح النص مقابل قاموس مُعلن بتحرير موزون واعٍ بالعربية، ولا تبدّل إلا بهامش معاير، واحمِ العامية والأسماء، واحكم على الإعلان والهامش والحماية والميزانية والأمانة والاكتمال"
+    }
+  ],
+  "demo": "examples/arabic_spelling_demo.json",
+  "demo_sha256": "0c0b2bb05d1fdaa7071b3b37571f79916916df36d4a4c9a015fff2a72a1f1089",
+  "description": "قدرة جديدة من القلم الحي بعد 022c294 حتى 7ba084c، إعادة تنفيذ مستقلة stdlib فقط من دراسة arabic_spell_* في film_check.py: arabic_spell_fix يصحح النص فعلًا مقابل قاموس مُعلن بمسافة تحرير موزونة واعية بالعربية (متشابهات رسم 0.3، قلب 0.6، غيره 1)، ولا يبدّل إلا داخل ميزانية تكلفة 1.2 وبهامش مرشحين 0.25، والمحمي (عامية/أسماء) لا يُمس والمشكوك فيه يبقى حرفيًا ويُبلَّغ؛ بوابة ست ضمانات (إعلان، هامش، حماية، ميزانية تغيير تحذير 10%/حد 25%، أمانة لا تغيير غير مدرج، اكتمال) بأكواد arabic-spell-* وإعفاءات accepted بكود دقيق+سبب، والتحذير يسحب verified حتى بعد الإعفاء. handler يصحح text+lexicon حقيقيًا (mode fix) أو يحكم على measured مُعلن. حد صريح: لا قاموس فصحى كامل مضمّن، القاموس بيانات يعلنها المالك. demo: نجاح دعاء عربي جاهز (22 كلمة، تبديلان صدرى/امرى، كده محمية، min_margin 1.4)، فشل اصطناعي 8 أخطاء، تحذير كلمة مشكوك فيها يسحب الجاهزية.",
+  "import_line": "from . import arabic_spelling",
+  "module": "arabic_spelling",
+  "plan_triggers": "إملاء تصحيح إملائي همزة تاء مربوطة spelling spellcheck",
+  "test_file": "tests/test_arabic_spelling.py",
+  "tests": 26
+}
