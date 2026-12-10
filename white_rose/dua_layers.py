@@ -26,8 +26,8 @@ def _png(path):
 
 
 def _motion(values,start,end,fps):
-    if not isinstance(values,list) or not 1 <= len(values) <= 24:
-        raise GateError("motion requires 1 to 24 measured keyframes")
+    if not isinstance(values,list) or not 1 <= len(values) <= 72:
+        raise GateError("motion requires 1 to 72 measured keyframes")
     result=[]
     previous=start-1
     for row in values:

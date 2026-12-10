@@ -77,6 +77,43 @@ class TrackTest(unittest.TestCase):
             self.assertAlmostEqual(min(j%100 for j in points),x+30,delta=2)
             self.assertAlmostEqual(min(j//100 for j in points),y+30,delta=2)
 
+    def test_continuous_header_beyond_old_24_frame_limit(self):
+        shifts=[(i-14,((i//4)%4)*2) for i in range(30)]
+        ref=self.source("continuous",[(p,) for p in shifts])
+        r=track(ref,self.key,0,30,radius=21)
+        self.assertEqual(r["measured_frames"],30)
+        for m,(x,y) in zip(r["layer"]["motion"],shifts):
+            self.assertAlmostEqual(m["x"],x,delta=1)
+            self.assertAlmostEqual(m["y"],y,delta=1)
+        # Reject a wide crop before decoding it, even with individually valid
+        # duration, radius and footprint bounds.
+        wide=self.root/"wide.png"
+        plate=Image.new("RGBA",(1080,1920))
+        d=ImageDraw.Draw(plate)
+        d.rectangle((80,250,95,265),fill=(255,120,0,255))
+        d.rectangle((954,784,969,799),fill=(190,235,240,255))
+        plate.save(wide)
+        with self.assertRaisesRegex(GateError,"48 MiB"):
+            track(ref,wide,0,30,radius=42)
+        audio=self.root/"continued.m4a"
+        scene=self.root/"continued-bg.mp4"
+        bg=self.root/"continued-audio.mp4"
+        out=self.root/"continued-repaint.mp4"
+        ff("-f","lavfi","-i","sine=f=440:r=32000:d=1.2","-c:a","aac",audio)
+        ff("-f","lavfi","-i","color=c=blue:s=144x256:r=25:d=1.2","-c:v","libx264",scene)
+        background(audio,[scene],[30],bg)
+        proof=overlay(bg,[{**r["layer"],"path":self.key}],out)
+        self.assertTrue(proof["audio_unchanged"])
+        data=ff("-i",out,"-vf","crop=100:80:320:220","-pix_fmt","rgb24","-f","rawvideo","-")
+        unit=100*80*3
+        self.assertEqual(len(data),unit*30)
+        for i,(x,y) in enumerate(shifts):
+            a=data[i*unit:(i+1)*unit]
+            points=[j for j in range(100*80) if a[j*3]>130 and a[j*3+1]>70]
+            self.assertGreater(len(points),500)
+            self.assertAlmostEqual(min(j%100 for j in points),x+30,delta=2)
+            self.assertAlmostEqual(min(j//100 for j in points),y+30,delta=2)
+
     def test_identical_candidates_rejected_instead_of_guessing(self):
         with self.assertRaisesRegex(GateError,"ambiguous"):
             track(self.duplicate,self.key,0,2,radius=32)
@@ -86,7 +123,7 @@ class TrackTest(unittest.TestCase):
             track(self.missing,self.key,0,2,radius=24)
 
     def test_excess_window_and_visible_boundary_are_rejected(self):
-        for kwargs in (dict(start=0,end=25,radius=24),
+        for kwargs in (dict(start=0,end=73,radius=24),
                        dict(start=0,end=2,x=-360,radius=24)):
             with self.assertRaises(GateError):
                 track(self.ref,self.key,**kwargs)
