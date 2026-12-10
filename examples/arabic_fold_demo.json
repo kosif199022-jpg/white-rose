@@ -1,0 +1,441 @@
+{
+  "arabic_fold_failure": {
+    "arabic_fold_ready": false,
+    "arabic_fold_verified": false,
+    "by_code": {
+      "arabic-fold-display-folded": 1,
+      "arabic-fold-film-undeclared": 1,
+      "arabic-fold-folded-bad": 1,
+      "arabic-fold-offsets-bad": 1,
+      "arabic-fold-output-failed": 1,
+      "arabic-fold-search-bad": 1,
+      "arabic-fold-sha-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والاستعلام مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "قواعد قابلة للإيقاف وأشكال عرض محظورة",
+          "stage": "fold",
+          "status": "covered"
+        },
+        {
+          "note": "خريطة الإزاحات تبلّط وتدور",
+          "stage": "offsets",
+          "status": "covered"
+        },
+        {
+          "note": "النطاقات تطوي عائدة إلى الاستعلام",
+          "stage": "search",
+          "status": "covered"
+        },
+        {
+          "note": "العرض هو الأصل فقط",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش الطيّ مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "إبراز النطاق في جودة الترجمة لاحقًا",
+          "stage": "highlight",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 7,
+    "facts": {
+      "counts": {
+        "alef": 4,
+        "alef_maqsura": 0,
+        "digits": 4,
+        "harakat": 33,
+        "invisibles": 0,
+        "persian": 0,
+        "taa_marbuta": 2,
+        "tatweel": 0
+      },
+      "dropped_count": 0,
+      "folded_len": 6,
+      "match_count": 0,
+      "match_ratio": 0.0,
+      "original_len": 86,
+      "presentation_count": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "findings": [
+      {
+        "code": "arabic-fold-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-folded-bad",
+        "guarantee": "fold",
+        "hint": "ship arabic_fold(source.text) verbatim",
+        "message": "folded text empty, longer than the original, or not the fold of source.text",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-offsets-bad",
+        "guarantee": "offsets",
+        "hint": "ship the offset_map/dropped from arabic_fold",
+        "message": "offset map not strictly increasing/in range, does not tile with dropped, or does not round-trip to the folded text",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-search-bad",
+        "guarantee": "search",
+        "hint": "ship arabic_fold_search(text, query) verbatim",
+        "message": "no matches, a span does not fold to the query, or matches differ from arabic_fold_search",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-display-folded",
+        "guarantee": "verbatim",
+        "hint": "display the original; folded is matching-only",
+        "message": "display text is not the verbatim original",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-sha-mismatch",
+        "guarantee": "output",
+        "hint": "pin the exact fold shipped",
+        "message": "sha256 does not pin the fold",
+        "severity": "error"
+      },
+      {
+        "code": "arabic-fold-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the fold/search job failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "arabic_fold: 7 error(s), 0 warning(s), arabic_fold_ready=False — BLOCKED\n[arabic-fold-film-undeclared] film name not declared\n[arabic-fold-folded-bad] folded text empty, longer than the original, or not the fold of source.text\n[arabic-fold-offsets-bad] offset map not strictly increasing/in range, does not tile with dropped, or does not round-trip to the folded text\n[arabic-fold-search-bad] no matches, a span does not fold to the query, or matches differ from arabic_fold_search\n[arabic-fold-display-folded] display text is not the verbatim original\n[arabic-fold-sha-mismatch] sha256 does not pin the fold\n[arabic-fold-output-failed] the fold/search job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "arabic_fold_sample": {
+    "counts": {
+      "alef": 4,
+      "alef_maqsura": 0,
+      "digits": 4,
+      "harakat": 33,
+      "invisibles": 0,
+      "persian": 0,
+      "taa_marbuta": 2,
+      "tatweel": 0
+    },
+    "display": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ ١٤٤٨",
+    "dropped": [
+      3,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14,
+      15,
+      19,
+      21,
+      23,
+      25,
+      27,
+      31,
+      33,
+      35,
+      37,
+      40,
+      43,
+      45,
+      48,
+      50,
+      52,
+      55,
+      61,
+      62,
+      64,
+      66,
+      70,
+      73,
+      76,
+      78,
+      80
+    ],
+    "folded": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره 1448",
+    "folded_len": 53,
+    "matches": [
+      {
+        "end": 53,
+        "folded_end": 30,
+        "folded_match": "العفو والعافيه",
+        "folded_start": 16,
+        "original": "الْعَفْوَ وَالْعَافِيَةَ",
+        "start": 29
+      }
+    ],
+    "offset_map": [
+      0,
+      1,
+      2,
+      5,
+      7,
+      10,
+      11,
+      13,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      29,
+      30,
+      32,
+      34,
+      36,
+      38,
+      39,
+      41,
+      42,
+      44,
+      46,
+      47,
+      49,
+      51,
+      53,
+      54,
+      56,
+      57,
+      58,
+      59,
+      60,
+      63,
+      65,
+      67,
+      68,
+      69,
+      71,
+      72,
+      74,
+      75,
+      77,
+      79,
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "original": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ ١٤٤٨",
+    "original_len": 86,
+    "presentation_forms": [],
+    "rules": {
+      "alef": true,
+      "alef_maqsura": true,
+      "digits": true,
+      "harakat": true,
+      "invisibles": true,
+      "persian": true,
+      "taa_marbuta": true,
+      "tatweel": true
+    },
+    "sha256": "1a1919bac55d2464f5a496322505b4c20d6ee0b9d1e7e21951e485241f2452ca",
+    "status": "completed"
+  },
+  "arabic_fold_success": {
+    "arabic_fold_ready": true,
+    "arabic_fold_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والاستعلام مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "قواعد قابلة للإيقاف وأشكال عرض محظورة",
+          "stage": "fold",
+          "status": "covered"
+        },
+        {
+          "note": "خريطة الإزاحات تبلّط وتدور",
+          "stage": "offsets",
+          "status": "covered"
+        },
+        {
+          "note": "النطاقات تطوي عائدة إلى الاستعلام",
+          "stage": "search",
+          "status": "covered"
+        },
+        {
+          "note": "العرض هو الأصل فقط",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش الطيّ مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "إبراز النطاق في جودة الترجمة لاحقًا",
+          "stage": "highlight",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "counts": {
+        "alef": 4,
+        "alef_maqsura": 0,
+        "digits": 4,
+        "harakat": 33,
+        "invisibles": 0,
+        "persian": 0,
+        "taa_marbuta": 2,
+        "tatweel": 0
+      },
+      "dropped_count": 33,
+      "folded_len": 53,
+      "match_count": 1,
+      "match_ratio": 0.2642,
+      "original_len": 86,
+      "presentation_count": 0,
+      "sha256": "1a1919bac55d2464f5a496322505b4c20d6ee0b9d1e7e21951e485241f2452ca"
+    },
+    "findings": [],
+    "ok": true,
+    "text": "arabic_fold: 0 error(s), 0 warning(s), arabic_fold_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "arabic_fold_warnings": {
+    "arabic_fold_ready": false,
+    "arabic_fold_verified": false,
+    "by_code": {
+      "arabic-fold-match-thin": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم والنص والاستعلام مُعلنة",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "قواعد قابلة للإيقاف وأشكال عرض محظورة",
+          "stage": "fold",
+          "status": "covered"
+        },
+        {
+          "note": "خريطة الإزاحات تبلّط وتدور",
+          "stage": "offsets",
+          "status": "covered"
+        },
+        {
+          "note": "النطاقات تطوي عائدة إلى الاستعلام",
+          "stage": "search",
+          "status": "covered"
+        },
+        {
+          "note": "العرض هو الأصل فقط",
+          "stage": "verbatim",
+          "status": "covered"
+        },
+        {
+          "note": "هاش الطيّ مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "إبراز النطاق في جودة الترجمة لاحقًا",
+          "stage": "highlight",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "counts": {
+        "alef": 8,
+        "alef_maqsura": 0,
+        "digits": 8,
+        "harakat": 66,
+        "invisibles": 0,
+        "persian": 0,
+        "taa_marbuta": 4,
+        "tatweel": 0
+      },
+      "dropped_count": 66,
+      "folded_len": 107,
+      "match_count": 2,
+      "match_ratio": 0.0748,
+      "original_len": 173,
+      "presentation_count": 0,
+      "sha256": "f75e7b48b3e954a7cb9424d260dc2040cfeb06e36974f1c9dc0f8450004489fb"
+    },
+    "findings": [
+      {
+        "code": "arabic-fold-match-thin",
+        "guarantee": "search",
+        "hint": "check the query is not a stray fragment",
+        "message": "matches cover 7.5% of the folded text",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "arabic_fold: 0 error(s), 1 warning(s), arabic_fold_ready=False — SHIPS\n[arabic-fold-match-thin] matches cover 7.5% of the folded text",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 157
+}
