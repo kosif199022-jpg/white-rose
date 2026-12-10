@@ -1,0 +1,267 @@
+{
+  "capabilities": 182,
+  "fusealign_failure": {
+    "by_code": {
+      "fusealign-film-undeclared": 1,
+      "fusealign-licence-unknown": 1,
+      "fusealign-output-failed": 1,
+      "fusealign-rendered-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "presence",
+        "placed",
+        "unplaced",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "presence 0..1, sane threshold",
+          "stage": "presence",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, non-overlapping, in audio",
+          "stage": "placed",
+          "status": "covered"
+        },
+        {
+          "note": "flagged, estimated window only",
+          "stage": "unplaced",
+          "status": "covered"
+        },
+        {
+          "note": "placed words only, verbatim VTT",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "alignment re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "longest_unplaced_run": 1,
+      "placed_count": 9,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "unplaced_count": 1,
+      "unplaced_share": 0.1,
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "fusealign-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "fusealign-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the aligner",
+        "message": "aligner licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "fusealign-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship presence_align_compile(...) verbatim",
+        "message": "shipped alignment is not the re-derived presence alignment",
+        "severity": "error"
+      },
+      {
+        "code": "fusealign-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the presence-alignment job failed",
+        "severity": "error"
+      }
+    ],
+    "fusealign_ready": false,
+    "fusealign_verified": false,
+    "ok": false,
+    "text": "fusealign: 4 error(s), 0 warning(s), fusealign_ready=False — BLOCKED\n[fusealign-film-undeclared] film not declared\n[fusealign-licence-unknown] aligner licence 'unknown' unknown/unlicensed\n[fusealign-rendered-mismatch] shipped alignment is not the re-derived presence alignment\n[fusealign-output-failed] the presence-alignment job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "fusealign_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "presence",
+        "placed",
+        "unplaced",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "presence 0..1, sane threshold",
+          "stage": "presence",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, non-overlapping, in audio",
+          "stage": "placed",
+          "status": "covered"
+        },
+        {
+          "note": "flagged, estimated window only",
+          "stage": "unplaced",
+          "status": "covered"
+        },
+        {
+          "note": "placed words only, verbatim VTT",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "alignment re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "longest_unplaced_run": 1,
+      "placed_count": 9,
+      "sha256": "cf0957419fcf0cd58b074a18d04240f3b8c6164d12265f66a99e103a7844a801",
+      "unplaced_count": 1,
+      "unplaced_share": 0.1,
+      "word_count": 10
+    },
+    "findings": [],
+    "fusealign_ready": true,
+    "fusealign_verified": true,
+    "ok": true,
+    "text": "fusealign: 0 error(s), 0 warning(s), fusealign_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "fusealign_warnings": {
+    "by_code": {
+      "fusealign-unplaced-run": 1,
+      "fusealign-unplaced-share": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "presence",
+        "placed",
+        "unplaced",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "presence 0..1, sane threshold",
+          "stage": "presence",
+          "status": "covered"
+        },
+        {
+          "note": "ordered, non-overlapping, in audio",
+          "stage": "placed",
+          "status": "covered"
+        },
+        {
+          "note": "flagged, estimated window only",
+          "stage": "unplaced",
+          "status": "covered"
+        },
+        {
+          "note": "placed words only, verbatim VTT",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "alignment re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "longest_unplaced_run": 2,
+      "placed_count": 8,
+      "sha256": "3975bfa5b99a8aa4ac047b3ac5330d55dcc85b07368aeadef2cb026cfc949ed2",
+      "unplaced_count": 2,
+      "unplaced_share": 0.2,
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "fusealign-unplaced-share",
+        "guarantee": "unplaced",
+        "hint": "check the script against the audio",
+        "message": "20% of script words were not heard",
+        "severity": "warning"
+      },
+      {
+        "code": "fusealign-unplaced-run",
+        "guarantee": "unplaced",
+        "hint": "check that phrase against the audio",
+        "message": "2 consecutive words not heard",
+        "severity": "warning"
+      }
+    ],
+    "fusealign_ready": false,
+    "fusealign_verified": false,
+    "ok": true,
+    "text": "fusealign: 0 error(s), 2 warning(s), fusealign_ready=False — SHIPS\n[fusealign-unplaced-share] 20% of script words were not heard\n[fusealign-unplaced-run] 2 consecutive words not heard",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "borderline_words": [],
+    "caption_word_count": 9,
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> ويسر <00:00:02.000> لي\n\n00:00:02.400 --> 00:00:03.920\nأمري <00:00:03.200> عقدة <00:00:03.600> لساني\n",
+    "duration_s": 4.2,
+    "longest_unplaced_run": 1,
+    "mean_presence_placed": 0.9178,
+    "mean_presence_unplaced": 0.04,
+    "placed_count": 9,
+    "sha256": "cf0957419fcf0cd58b074a18d04240f3b8c6164d12265f66a99e103a7844a801",
+    "status": "completed",
+    "threshold": 0.1,
+    "unplaced_count": 1,
+    "unplaced_share": 0.1,
+    "unplaced_words": [
+      "واحلل"
+    ],
+    "word_count": 10
+  },
+  "sha256": "ca43f3831bb0c5df7bfe23d55353001b8eb15c4e2138ed6c6c1a590246536fd6"
+}

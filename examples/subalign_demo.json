@@ -1,0 +1,270 @@
+{
+  "capabilities": 182,
+  "sample_application": {
+    "cue_count": 3,
+    "drift_s": -0.62,
+    "estimated_words": 0,
+    "global_offset_s": -0.17,
+    "heard_count": 13,
+    "match_share": 1.0,
+    "matched_words": 13,
+    "max_abs_shift_s": 0.35,
+    "sha256": "2a298c04b56d0396ad0e6391c3dc1c6cda1e0e66cc62ef7fced21d71c5e57cd4",
+    "status": "completed",
+    "word_count": 13
+  },
+  "sha256": "982bf9e7c10f28d488e81eef8ff68c1a55dd0656a8705907f723067ab94b376e",
+  "subalign_failure": {
+    "by_code": {
+      "subalign-film-undeclared": 1,
+      "subalign-licence-unknown": 1,
+      "subalign-output-failed": 1,
+      "subalign-rendered-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "cues",
+        "match",
+        "refine",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "approved text byte-identical",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "folded-key DP match in order, share enforced",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "per-cue shift/offset/drift measured",
+          "stage": "refine",
+          "status": "covered"
+        },
+        {
+          "note": "estimated marked, extra heard listed, trims measured",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "VTT re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "cue_count": 3,
+      "drift_s": -0.62,
+      "estimated_words": 0,
+      "global_offset_s": -0.17,
+      "match_share": 1.0,
+      "matched_words": 13,
+      "max_abs_shift_s": 0.35,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "word_count": 13
+    },
+    "findings": [
+      {
+        "code": "subalign-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "subalign-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the aligner",
+        "message": "aligner licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "subalign-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship subalign_compile(...) verbatim",
+        "message": "shipped alignment is not the re-derived per-cue re-alignment",
+        "severity": "error"
+      },
+      {
+        "code": "subalign-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the per-cue re-alignment job failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "subalign_ready": false,
+    "subalign_verified": false,
+    "text": "subalign: 4 error(s), 0 warning(s), subalign_ready=False — BLOCKED\n[subalign-film-undeclared] film not declared\n[subalign-licence-unknown] aligner licence 'unknown' unknown/unlicensed\n[subalign-rendered-mismatch] shipped alignment is not the re-derived per-cue re-alignment\n[subalign-output-failed] the per-cue re-alignment job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "subalign_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "cues",
+        "match",
+        "refine",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "approved text byte-identical",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "folded-key DP match in order, share enforced",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "per-cue shift/offset/drift measured",
+          "stage": "refine",
+          "status": "covered"
+        },
+        {
+          "note": "estimated marked, extra heard listed, trims measured",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "VTT re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 3,
+      "drift_s": -0.62,
+      "estimated_words": 0,
+      "global_offset_s": -0.17,
+      "match_share": 1.0,
+      "matched_words": 13,
+      "max_abs_shift_s": 0.35,
+      "sha256": "2a298c04b56d0396ad0e6391c3dc1c6cda1e0e66cc62ef7fced21d71c5e57cd4",
+      "word_count": 13
+    },
+    "findings": [],
+    "ok": true,
+    "subalign_ready": true,
+    "subalign_verified": true,
+    "text": "subalign: 0 error(s), 0 warning(s), subalign_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "subalign_warnings": {
+    "by_code": {
+      "subalign-estimated-words": 1,
+      "subalign-extra-heard": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "cues",
+        "match",
+        "refine",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and aligner declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "approved text byte-identical",
+          "stage": "cues",
+          "status": "covered"
+        },
+        {
+          "note": "folded-key DP match in order, share enforced",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "per-cue shift/offset/drift measured",
+          "stage": "refine",
+          "status": "covered"
+        },
+        {
+          "note": "estimated marked, extra heard listed, trims measured",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "VTT re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "cue_count": 3,
+      "drift_s": -0.62,
+      "estimated_words": 1,
+      "global_offset_s": -0.17,
+      "match_share": 0.9231,
+      "matched_words": 12,
+      "max_abs_shift_s": 0.35,
+      "sha256": "28f481a9190e05793303c7f9666e53ae198ec92cf337cdcf528fe4ded40a9d16",
+      "word_count": 13
+    },
+    "findings": [
+      {
+        "code": "subalign-estimated-words",
+        "guarantee": "honesty",
+        "hint": "listen to those words before shipping",
+        "message": "1 cue word(s) were not heard and are interpolated (marked estimated): ['عقدة']",
+        "severity": "warning"
+      },
+      {
+        "code": "subalign-extra-heard",
+        "guarantee": "honesty",
+        "hint": "speech the captions never show; add a cue or confirm it is filler",
+        "message": "1 heard word(s) are in no cue: ['آمين']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "subalign_ready": false,
+    "subalign_verified": false,
+    "text": "subalign: 0 error(s), 2 warning(s), subalign_ready=False — SHIPS\n[subalign-estimated-words] 1 cue word(s) were not heard and are interpolated (marked estimated): ['عقدة']\n[subalign-extra-heard] 1 heard word(s) are in no cue: ['آمين']",
+    "waived": [],
+    "warnings": 2
+  }
+}

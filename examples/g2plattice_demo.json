@@ -1,0 +1,266 @@
+{
+  "capabilities": 182,
+  "g2p_failure": {
+    "by_code": {
+      "g2p-film-undeclared": 1,
+      "g2p-licence-unknown": 1,
+      "g2p-production-below-tier": 1,
+      "g2p-rendered-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "lattice",
+        "ambiguity",
+        "tier",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, tier, use declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ranked IPA candidates, costs, rule labels, budgets refuse",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "entropy/margin/ambiguous share measured",
+          "stage": "ambiguity",
+          "status": "covered"
+        },
+        {
+          "note": "tier + PER recorded, production refused below beta",
+          "stage": "tier",
+          "status": "covered"
+        },
+        {
+          "note": "unknown chars + weak vocalisation surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "lattice re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "ambiguous_share": 0.0,
+      "mean_entropy": 0.216112,
+      "production_allowed": false,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tier": "skeleton",
+      "vocal_ratio": 1.0,
+      "word_count": 7
+    },
+    "findings": [
+      {
+        "code": "g2p-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "g2p-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the G2P spec",
+        "message": "G2P licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "g2p-production-below-tier",
+        "guarantee": "tier",
+        "hint": "raise the spec to beta/production or keep this lattice as a draft",
+        "message": "production use of a skeleton-tier spec is refused",
+        "severity": "error"
+      },
+      {
+        "code": "g2p-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship g2p_lattice_compile(...) verbatim",
+        "message": "shipped lattice is not the re-derived g2p_lattice_compile output",
+        "severity": "error"
+      }
+    ],
+    "g2p_ready": false,
+    "g2p_verified": false,
+    "ok": false,
+    "text": "g2p: 4 error(s), 0 warning(s), g2p_ready=False — BLOCKED\n[g2p-film-undeclared] film not declared\n[g2p-licence-unknown] G2P licence 'unknown' unknown/unlicensed\n[g2p-production-below-tier] production use of a skeleton-tier spec is refused\n[g2p-rendered-mismatch] shipped lattice is not the re-derived g2p_lattice_compile output",
+    "waived": [],
+    "warnings": 0
+  },
+  "g2p_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "lattice",
+        "ambiguity",
+        "tier",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, tier, use declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ranked IPA candidates, costs, rule labels, budgets refuse",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "entropy/margin/ambiguous share measured",
+          "stage": "ambiguity",
+          "status": "covered"
+        },
+        {
+          "note": "tier + PER recorded, production refused below beta",
+          "stage": "tier",
+          "status": "covered"
+        },
+        {
+          "note": "unknown chars + weak vocalisation surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "lattice re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "ambiguous_share": 0.0,
+      "mean_entropy": 0.216112,
+      "production_allowed": true,
+      "sha256": "ba48209e7a0c77c5ec2c1119d6b276e75b0a5778f363748235def1cd58f519e9",
+      "tier": "production",
+      "vocal_ratio": 1.0,
+      "word_count": 7
+    },
+    "findings": [],
+    "g2p_ready": true,
+    "g2p_verified": true,
+    "ok": true,
+    "text": "g2p: 0 error(s), 0 warning(s), g2p_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "g2p_warnings": {
+    "by_code": {
+      "g2p-beta-production": 1,
+      "g2p-per-elevated": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "lattice",
+        "ambiguity",
+        "tier",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, engine, licence, tier, use declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ranked IPA candidates, costs, rule labels, budgets refuse",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "entropy/margin/ambiguous share measured",
+          "stage": "ambiguity",
+          "status": "covered"
+        },
+        {
+          "note": "tier + PER recorded, production refused below beta",
+          "stage": "tier",
+          "status": "covered"
+        },
+        {
+          "note": "unknown chars + weak vocalisation surfaced",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "lattice re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "ambiguous_share": 0.0,
+      "mean_entropy": 0.216112,
+      "production_allowed": true,
+      "sha256": "d16e8021fb8bfe2785eb18e0895cc165aa745d9152018d3eea50c17725d1d4c3",
+      "tier": "beta",
+      "vocal_ratio": 1.0,
+      "word_count": 7
+    },
+    "findings": [
+      {
+        "code": "g2p-beta-production",
+        "guarantee": "tier",
+        "hint": "listen to every word before shipping",
+        "message": "beta-tier spec used for production",
+        "severity": "warning"
+      },
+      {
+        "code": "g2p-per-elevated",
+        "guarantee": "tier",
+        "hint": "check the lattice against the audio",
+        "message": "declared phone error 18.0% is elevated",
+        "severity": "warning"
+      }
+    ],
+    "g2p_ready": false,
+    "g2p_verified": false,
+    "ok": true,
+    "text": "g2p: 0 error(s), 2 warning(s), g2p_ready=False — SHIPS\n[g2p-beta-production] beta-tier spec used for production\n[g2p-per-elevated] declared phone error 18.0% is elevated",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "ambiguous_share": 0.0,
+    "ambiguous_words": 0,
+    "best_ipa": "allahumma aʃraħ liː sˤadriː wajassir liː ʔamriː",
+    "dialect": "msa",
+    "mean_entropy": 0.216112,
+    "per_percent": 4.2,
+    "production_allowed": true,
+    "sha256": "ba48209e7a0c77c5ec2c1119d6b276e75b0a5778f363748235def1cd58f519e9",
+    "status": "completed",
+    "tier": "production",
+    "unknown": [],
+    "vocal_ratio": 1.0,
+    "word_count": 7
+  },
+  "sha256": "127de088944c819b8faaf17fba63bc3a9e91503cd3fe32380ee7415c10b02370"
+}

@@ -1,0 +1,282 @@
+{
+  "capabilities": 182,
+  "keylib_failure": {
+    "by_code": {
+      "keylib-film-undeclared": 1,
+      "keylib-licence-unknown": 1,
+      "keylib-output-failed": 1,
+      "keylib-rendered-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "template",
+        "topology",
+        "inbetween",
+        "sequence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and source declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "first key fixes the topology",
+          "stage": "template",
+          "status": "covered"
+        },
+        {
+          "note": "same part + joint names, swaps with provenance",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "arc lift, travel measured",
+          "stage": "inbetween",
+          "status": "covered"
+        },
+        {
+          "note": "exposure sheet expanded frame by frame",
+          "stage": "sequence",
+          "status": "covered"
+        },
+        {
+          "note": "library re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "duration_s": 1.25,
+      "joint_count": 5,
+      "key_count": 3,
+      "max_travel": 183.565,
+      "part_count": 6,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "swap_count": 1,
+      "total_frames": 30
+    },
+    "findings": [
+      {
+        "code": "keylib-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "keylib-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the engine",
+        "message": "engine licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "keylib-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship key_library_build(...) verbatim",
+        "message": "shipped library is not the re-derived key library",
+        "severity": "error"
+      },
+      {
+        "code": "keylib-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the key-library job failed",
+        "severity": "error"
+      }
+    ],
+    "keylib_ready": false,
+    "keylib_verified": false,
+    "ok": false,
+    "text": "keylib: 4 error(s), 0 warning(s), keylib_ready=False — BLOCKED\n[keylib-film-undeclared] film not declared\n[keylib-licence-unknown] engine licence 'unknown' unknown/unlicensed\n[keylib-rendered-mismatch] shipped library is not the re-derived key library\n[keylib-output-failed] the key-library job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "keylib_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "template",
+        "topology",
+        "inbetween",
+        "sequence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and source declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "first key fixes the topology",
+          "stage": "template",
+          "status": "covered"
+        },
+        {
+          "note": "same part + joint names, swaps with provenance",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "arc lift, travel measured",
+          "stage": "inbetween",
+          "status": "covered"
+        },
+        {
+          "note": "exposure sheet expanded frame by frame",
+          "stage": "sequence",
+          "status": "covered"
+        },
+        {
+          "note": "library re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "duration_s": 1.25,
+      "joint_count": 5,
+      "key_count": 3,
+      "max_travel": 183.565,
+      "part_count": 6,
+      "sha256": "bc8f516756c80d470d93b8db1f19bfaf1b8187c9057f27a467ab772c59dd8166",
+      "swap_count": 1,
+      "total_frames": 30
+    },
+    "findings": [],
+    "keylib_ready": true,
+    "keylib_verified": true,
+    "ok": true,
+    "text": "keylib: 0 error(s), 0 warning(s), keylib_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "keylib_warning": {
+    "by_code": {
+      "keylib-no-sheet": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "template",
+        "topology",
+        "inbetween",
+        "sequence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and source declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "first key fixes the topology",
+          "stage": "template",
+          "status": "covered"
+        },
+        {
+          "note": "same part + joint names, swaps with provenance",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "arc lift, travel measured",
+          "stage": "inbetween",
+          "status": "covered"
+        },
+        {
+          "note": "exposure sheet expanded frame by frame",
+          "stage": "sequence",
+          "status": "covered"
+        },
+        {
+          "note": "library re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "duration_s": null,
+      "joint_count": 5,
+      "key_count": 3,
+      "max_travel": 183.565,
+      "part_count": 6,
+      "sha256": "10ac138f20c3c87eaeeff0b03a91dfecff67630271ba0698ab0300945a43860b",
+      "swap_count": 1,
+      "total_frames": null
+    },
+    "findings": [
+      {
+        "code": "keylib-no-sheet",
+        "guarantee": "sequence",
+        "hint": "declare sheet=[{key, hold}, ...]",
+        "message": "no exposure sheet: library ships without a sequence",
+        "severity": "warning"
+      }
+    ],
+    "keylib_ready": false,
+    "keylib_verified": false,
+    "ok": true,
+    "text": "keylib: 0 error(s), 1 warning(s), keylib_ready=False — SHIPS\n[keylib-no-sheet] no exposure sheet: library ships without a sequence",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "duration_s": 1.25,
+    "joint_count": 5,
+    "key_count": 3,
+    "licence_flags": [],
+    "max_travel": 183.565,
+    "part_count": 6,
+    "sha256": "bc8f516756c80d470d93b8db1f19bfaf1b8187c9057f27a467ab772c59dd8166",
+    "status": "completed",
+    "swaps": [
+      {
+        "from_key": "wave",
+        "key": "step",
+        "part": "right_arm"
+      }
+    ],
+    "template": {
+      "joints": [
+        "neck",
+        "shoulder_left",
+        "shoulder_right",
+        "hip_left",
+        "hip_right"
+      ],
+      "key": "stand",
+      "parts": [
+        "head",
+        "torso",
+        "left_arm",
+        "right_arm",
+        "left_leg",
+        "right_leg"
+      ]
+    },
+    "total_frames": 30
+  },
+  "sha256": "413f59b5e9095df17b614d10ba292c0ba725f90c4ce1744fa7fa0175317bac65"
+}

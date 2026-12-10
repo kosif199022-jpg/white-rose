@@ -1,0 +1,273 @@
+{
+  "capabilities": 182,
+  "darija_failure": {
+    "by_code": {
+      "darija-film-undeclared": 1,
+      "darija-licence-unknown": 1,
+      "darija-output-failed": 1,
+      "darija-rendered-mismatch": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "language",
+        "routing",
+        "script",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and router declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "declared or script-inferred, Latin never guessed",
+          "stage": "language",
+          "status": "covered"
+        },
+        {
+          "note": "per-language aligner, misroutes refused",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "script preserved per word",
+          "stage": "script",
+          "status": "covered"
+        },
+        {
+          "note": "every word verbatim, in order",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "routing re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "darija_ready": false,
+    "darija_verified": false,
+    "errors": 4,
+    "facts": {
+      "languages": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "latin_share": 0.3,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "switch_count": 3,
+      "word_count": 10
+    },
+    "findings": [
+      {
+        "code": "darija-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "darija-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the router",
+        "message": "router licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "darija-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship codeswitch_caption_route(...) verbatim",
+        "message": "shipped routing is not the re-derived code-switch routing",
+        "severity": "error"
+      },
+      {
+        "code": "darija-output-failed",
+        "guarantee": "output",
+        "hint": "fix the job before shipping",
+        "message": "the code-switch routing job failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "darija: 4 error(s), 0 warning(s), darija_ready=False — BLOCKED\n[darija-film-undeclared] film not declared\n[darija-licence-unknown] router licence 'unknown' unknown/unlicensed\n[darija-rendered-mismatch] shipped routing is not the re-derived code-switch routing\n[darija-output-failed] the code-switch routing job failed",
+    "waived": [],
+    "warnings": 0
+  },
+  "darija_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "language",
+        "routing",
+        "script",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and router declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "declared or script-inferred, Latin never guessed",
+          "stage": "language",
+          "status": "covered"
+        },
+        {
+          "note": "per-language aligner, misroutes refused",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "script preserved per word",
+          "stage": "script",
+          "status": "covered"
+        },
+        {
+          "note": "every word verbatim, in order",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "routing re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "darija_ready": true,
+    "darija_verified": true,
+    "errors": 0,
+    "facts": {
+      "languages": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "latin_share": 0.3,
+      "sha256": "ef3f50312d9ef31dfd44fc9b71e4d789c2cddb94c6fe7112f31e4b4a46700e13",
+      "switch_count": 3,
+      "word_count": 10
+    },
+    "findings": [],
+    "ok": true,
+    "text": "darija: 0 error(s), 0 warning(s), darija_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "darija_warnings": {
+    "by_code": {
+      "darija-latin-heavy": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "language",
+        "routing",
+        "script",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film and router declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "declared or script-inferred, Latin never guessed",
+          "stage": "language",
+          "status": "covered"
+        },
+        {
+          "note": "per-language aligner, misroutes refused",
+          "stage": "routing",
+          "status": "covered"
+        },
+        {
+          "note": "script preserved per word",
+          "stage": "script",
+          "status": "covered"
+        },
+        {
+          "note": "every word verbatim, in order",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "routing re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "darija_ready": false,
+    "darija_verified": false,
+    "errors": 0,
+    "facts": {
+      "languages": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "latin_share": 0.75,
+      "sha256": "3daa26c587d7820e371bf03558792337ec2af325943a569f7f46162d89d6925c",
+      "switch_count": 2,
+      "word_count": 8
+    },
+    "findings": [
+      {
+        "code": "darija-latin-heavy",
+        "guarantee": "script",
+        "hint": "an Arabic caption that is mostly Latin may be transliteration in disguise",
+        "message": "75% of words are Latin script",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "darija: 0 error(s), 1 warning(s), darija_ready=False — SHIPS\n[darija-latin-heavy] 75% of words are Latin script",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "caption_word_count": 10,
+    "duration_s": 4.2,
+    "language_counts": {
+      "ar": 7,
+      "en": 1,
+      "fr": 2
+    },
+    "language_shares": {
+      "ar": 0.7,
+      "en": 0.1,
+      "fr": 0.2
+    },
+    "languages": [
+      "ar",
+      "en",
+      "fr"
+    ],
+    "latin_share": 0.3,
+    "sha256": "ef3f50312d9ef31dfd44fc9b71e4d789c2cddb94c6fe7112f31e4b4a46700e13",
+    "status": "completed",
+    "switch_count": 3,
+    "word_count": 10
+  },
+  "sha256": "fd404caff679e2d8d79512919f5d7b9d2ab01b427ae1cb975e848be70c5464d2"
+}

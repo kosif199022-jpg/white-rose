@@ -1,0 +1,357 @@
+{
+  "capabilities": 182,
+  "phonepost_failure": {
+    "by_code": {
+      "phonepost-film-undeclared": 1,
+      "phonepost-licence-unknown": 1,
+      "phonepost-rendered-mismatch": 1,
+      "phonepost-transcript-claim": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "segments",
+        "phones",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, featurizer, licence, lag/PER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "posterior mass <= 1, budgets refuse",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "VAD hysteresis, lag corrected",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "argmax runs in speech, weak frames uncertain",
+          "stage": "phones",
+          "status": "covered"
+        },
+        {
+          "note": "uncertainty/PER measured, transcript claim refused",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "segments/runs re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 4,
+    "facts": {
+      "frame_count": 105,
+      "lag_ms": 100.0,
+      "mean_top_prob": 0.7571,
+      "segment_count": 2,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "speech_share": 0.6667,
+      "uncertain_share": 0.0714
+    },
+    "findings": [
+      {
+        "code": "phonepost-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film not declared",
+        "severity": "error"
+      },
+      {
+        "code": "phonepost-licence-unknown",
+        "guarantee": "declared",
+        "hint": "declare a known licence for the featurizer",
+        "message": "featurizer licence 'unknown' unknown/unlicensed",
+        "severity": "error"
+      },
+      {
+        "code": "phonepost-transcript-claim",
+        "guarantee": "honesty",
+        "hint": "transcribe with a real ASR/aligner gate",
+        "message": "phone posteriors are claimed as a transcript; this featurizer is a timing pre-aligner only",
+        "severity": "error"
+      },
+      {
+        "code": "phonepost-rendered-mismatch",
+        "guarantee": "output",
+        "hint": "ship phonepost_compile(...) verbatim",
+        "message": "shipped timing track is not the re-derived phone-posterior compile",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "phonepost_ready": false,
+    "phonepost_verified": false,
+    "text": "phonepost: 4 error(s), 0 warning(s), phonepost_ready=False — BLOCKED\n[phonepost-film-undeclared] film not declared\n[phonepost-licence-unknown] featurizer licence 'unknown' unknown/unlicensed\n[phonepost-transcript-claim] phone posteriors are claimed as a transcript; this featurizer is a timing pre-aligner only\n[phonepost-rendered-mismatch] shipped timing track is not the re-derived phone-posterior compile",
+    "waived": [],
+    "warnings": 0
+  },
+  "phonepost_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "segments",
+        "phones",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, featurizer, licence, lag/PER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "posterior mass <= 1, budgets refuse",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "VAD hysteresis, lag corrected",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "argmax runs in speech, weak frames uncertain",
+          "stage": "phones",
+          "status": "covered"
+        },
+        {
+          "note": "uncertainty/PER measured, transcript claim refused",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "segments/runs re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "frame_count": 105,
+      "lag_ms": 100.0,
+      "mean_top_prob": 0.7571,
+      "segment_count": 2,
+      "sha256": "2e0ec274e372a92b4f378d32c68beed88ceba216ad57a06e2d560f9b2ebdd17f",
+      "speech_share": 0.6667,
+      "uncertain_share": 0.0714
+    },
+    "findings": [],
+    "ok": true,
+    "phonepost_ready": true,
+    "phonepost_verified": true,
+    "text": "phonepost: 0 error(s), 0 warning(s), phonepost_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "phonepost_warnings": {
+    "by_code": {
+      "phonepost-lag-large": 1,
+      "phonepost-per-high": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "segments",
+        "phones",
+        "honesty",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "film, featurizer, licence, lag/PER declared",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "posterior mass <= 1, budgets refuse",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "VAD hysteresis, lag corrected",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "argmax runs in speech, weak frames uncertain",
+          "stage": "phones",
+          "status": "covered"
+        },
+        {
+          "note": "uncertainty/PER measured, transcript claim refused",
+          "stage": "honesty",
+          "status": "covered"
+        },
+        {
+          "note": "segments/runs re-derived, sha pinned",
+          "stage": "output",
+          "status": "covered"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "frame_count": 105,
+      "lag_ms": 200.0,
+      "mean_top_prob": 0.7571,
+      "segment_count": 2,
+      "sha256": "bc2cf87ad3146a5f4404fb62b5f411cbabdf6db96ad8056a1ede0a1ea8eaf5e4",
+      "speech_share": 0.6667,
+      "uncertain_share": 0.0714
+    },
+    "findings": [
+      {
+        "code": "phonepost-lag-large",
+        "guarantee": "segments",
+        "hint": "confirm the lag figure for this engine",
+        "message": "declared output lag 200 ms is large; boundaries were shifted back by it",
+        "severity": "warning"
+      },
+      {
+        "code": "phonepost-per-high",
+        "guarantee": "honesty",
+        "hint": "keep captions from the approved script",
+        "message": "declared phone error 78.7% is high; timing aid only, never text",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "phonepost_ready": false,
+    "phonepost_verified": false,
+    "text": "phonepost: 0 error(s), 2 warning(s), phonepost_ready=False — SHIPS\n[phonepost-lag-large] declared output lag 200 ms is large; boundaries were shifted back by it\n[phonepost-per-high] declared phone error 78.7% is high; timing aid only, never text",
+    "waived": [],
+    "warnings": 2
+  },
+  "sample_application": {
+    "dropped_short_runs": 0,
+    "duration_s": 2.1,
+    "frame_count": 105,
+    "frame_ms": 20.0,
+    "is_transcript": false,
+    "lag_ms": 100.0,
+    "mean_entropy": 0.419,
+    "mean_top_prob": 0.7571,
+    "mean_vad_speech": 0.9,
+    "merged_gaps": 0,
+    "phone_inventory": {
+      "a": 35,
+      "l": 10,
+      "s": 15,
+      "u": 5
+    },
+    "phone_runs": [
+      {
+        "end_frame": 20,
+        "end_s": 0.3,
+        "frames": 10,
+        "mean_prob": 0.8,
+        "phone": "a",
+        "start_frame": 10,
+        "start_s": 0.1
+      },
+      {
+        "end_frame": 30,
+        "end_s": 0.5,
+        "frames": 10,
+        "mean_prob": 0.8,
+        "phone": "l",
+        "start_frame": 20,
+        "start_s": 0.3
+      },
+      {
+        "end_frame": 40,
+        "end_s": 0.7,
+        "frames": 10,
+        "mean_prob": 0.8,
+        "phone": "a",
+        "start_frame": 30,
+        "start_s": 0.5
+      },
+      {
+        "end_frame": 45,
+        "end_s": 0.8,
+        "frames": 5,
+        "mean_prob": 0.2,
+        "phone": "?",
+        "start_frame": 40,
+        "start_s": 0.7
+      },
+      {
+        "end_frame": 50,
+        "end_s": 0.9,
+        "frames": 5,
+        "mean_prob": 0.8,
+        "phone": "u",
+        "start_frame": 45,
+        "start_s": 0.8
+      },
+      {
+        "end_frame": 80,
+        "end_s": 1.5,
+        "frames": 15,
+        "mean_prob": 0.8,
+        "phone": "s",
+        "start_frame": 65,
+        "start_s": 1.2
+      },
+      {
+        "end_frame": 95,
+        "end_s": 1.8,
+        "frames": 15,
+        "mean_prob": 0.8,
+        "phone": "a",
+        "start_frame": 80,
+        "start_s": 1.5
+      }
+    ],
+    "segment_count": 2,
+    "segments": [
+      {
+        "end_frame": 50,
+        "end_s": 0.9,
+        "frames": 40,
+        "start_frame": 10,
+        "start_s": 0.1
+      },
+      {
+        "end_frame": 95,
+        "end_s": 1.8,
+        "frames": 30,
+        "start_frame": 65,
+        "start_s": 1.2
+      }
+    ],
+    "sha256": "2e0ec274e372a92b4f378d32c68beed88ceba216ad57a06e2d560f9b2ebdd17f",
+    "speech_frames": 70,
+    "speech_share": 0.6667,
+    "status": "completed",
+    "uncertain_frames": 5,
+    "uncertain_share": 0.0714
+  },
+  "sha256": "b521f16c65eacdcac38dec7bc125d4803c2a5cc94330ca529be20369f8effcdf"
+}
