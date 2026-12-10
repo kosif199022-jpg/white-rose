@@ -2,12 +2,56 @@
 import hashlib
 from math import isfinite
 
-from . import grade_lut, look_grade
+from . import auto_grade, grade_lut, look_grade
 
 
 SIZE = 17
 LUT_NAME = "white-rose-look.cube"
 FILTER = ",format=gbrp,lut3d=file=white-rose-look.cube:interp=tetrahedral"
+
+
+SAMPLE_SIDE = 24
+
+
+def read_auto(spec, *, frames=None):
+    if set(spec) != {"auto"} or not isinstance(spec["auto"], dict):
+        raise ValueError("auto grade cannot combine with an authored recipe, mood or knobs")
+    settings = spec["auto"]
+    if set(settings) - {"sample_frame", "strength", "target_mid"}:
+        raise ValueError("unknown auto grade setting")
+    frame = settings.get("sample_frame", 0)
+    if type(frame) is not int or not 0 <= frame < (900 if frames is None else frames):
+        raise ValueError("auto grade sample_frame must be within the active shot")
+    strength = settings.get("strength", 0.8)
+    target = settings.get("target_mid", auto_grade.TARGET_MID)
+    if type(strength) not in (int, float) or not 0 < strength <= 1:
+        raise ValueError("auto grade strength must be in (0, 1]")
+    if type(target) not in (int, float) or not 0.25 <= target <= 0.6:
+        raise ValueError("auto grade target_mid must be in [0.25, 0.6]")
+    return frame, strength, target
+
+
+def sample_filter(frame):
+    return (f",trim=start_frame={frame},scale={SAMPLE_SIDE}:{SAMPLE_SIDE}:flags=area"
+            ",format=rgb24")
+
+
+def compile_auto(rgb, plan):
+    frame, strength, target = plan
+    if len(rgb) != 3 * SAMPLE_SIDE**2:
+        raise ValueError("auto grade could not decode the requested frame")
+    pixels = [[v/255.0 for v in rgb[i:i+3]] for i in range(0, len(rgb), 3)]
+    solved = auto_grade.auto_grade_correct(pixels, target_mid=target, strength=strength)
+    if (min(solved["before"]["illuminant"]) <= 0 or solved["median_before"] <= 0.025
+            or solved["clipped_share"] > auto_grade.CLIP_MAX):
+        raise ValueError("auto grade sample is too dark, missing a channel, or would clip; choose a different frame or strength")
+    # A neutral result still reports the sample and applies the deterministic cube.
+    baked = grade_lut.grade_lut_compile(solved["recipe"])
+    return baked["cube"], {"method": "sampled_auto_grade", "sample_frame": frame,
+        "samples": solved["samples"], "strength": strength, "target_mid": target,
+        "sample_before": solved["before"], "sample_after_estimate": solved["after"],
+        "sample_clipped_share": solved["clipped_share"],
+        "recipe": solved["recipe"], "cube_size": baked["size"], "cube_sha256": baked["sha256"]}
 
 
 def read_recipe(spec):
@@ -33,7 +77,9 @@ def read_recipe(spec):
     return size, grade_lut.normalise_recipe(recipe)
 
 
-def read_grade(spec):
+def read_grade(spec, *, frames=None):
+    if isinstance(spec, dict) and "auto" in spec:
+        return read_auto(spec, frames=frames)
     if isinstance(spec, dict) and "recipe" in spec:
         return read_recipe(spec)
     if not isinstance(spec, dict) or set(spec)-{"mood", "knobs"}:
@@ -51,6 +97,8 @@ def read_grade(spec):
 
 
 def compile_grade(spec):
+    if isinstance(spec, dict) and "auto" in spec:
+        raise ValueError("auto grade requires a decoded frame")
     if isinstance(spec, dict) and "recipe" in spec:
         size, recipe = read_recipe(spec)
         if recipe == grade_lut.normalise_recipe({}):
