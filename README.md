@@ -247,6 +247,7 @@ python -m white_rose.produce examples/japan-night-production.json japan-night.mp
 أو استخدم `dip_color` لاختيار لون من المشهد نفسه. [المثال والتحقق](docs/MIGRATION-COLORED-DIP.md).
 أو استخدم `dissolve` لذوبان الصورة في أول اللقطة التالية من غير تغيير الصوت أو الترجمة. [الدليل](docs/MIGRATION-PICTURE-DISSOLVE.md).
 أضف `chapters` لو عايز تتنقل بين فصول مسمّاة بالعربي جوّه ملف MP4 من غير إعادة ترميز. [الدليل](docs/MIGRATION-MP4-CHAPTERS.md).
+لتحريك الكاميرا في قوس فوق صورة أو رسمة بدل الخط المستقيم، استخدم `path_controls`. [الدليل](docs/MIGRATION-CAMERA-BEZIER-PATH.md).
 
 ## 0.6.14: الإضاءة تستجيب للصوت
 اختياريًا، يحلّل المشروع صوتًا محليًا ويضيف تغيرًا قصيرًا في الإضاءة على بدايات
