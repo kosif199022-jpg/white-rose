@@ -38,6 +38,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 from .scatter import (_SplitMix64, _bounded_number,
                       _canvas_size, _range_pair)
 
@@ -627,15 +628,8 @@ def particles_report(plan):
 
 def particles_text(plan):
     """One-line summary + one line per finding."""
-    result = particles_check(plan)
-    lines = ["particles: %d error(s), %d warning(s), "
-             "particles_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["particles_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("particles", particles_check, plan)
+
 
 
 def particles_coverage():

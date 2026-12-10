@@ -48,6 +48,7 @@ import json
 import math
 from .numeric import gate_num_finite
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.phonepost"
 
@@ -670,15 +671,8 @@ def phonepost_report(plan):
 
 def phonepost_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = phonepost_check(plan)
-    lines = ["phonepost: %d error(s), %d warning(s), "
-             "phonepost_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["phonepost_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("phonepost", phonepost_check, plan)
+
 
 
 def phonepost_coverage():

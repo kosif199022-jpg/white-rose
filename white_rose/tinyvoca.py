@@ -42,6 +42,7 @@ import re
 
 from .phoneme_timing import arabic_phoneme_timing
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.tinyvoca"
 
@@ -512,15 +513,8 @@ def tinyvoca_report(plan):
 
 def tinyvoca_text(plan):
     """One-line summary + one line per finding."""
-    result = tinyvoca_check(plan)
-    lines = ["tinyvoca: %d error(s), %d warning(s), "
-             "tinyvoca_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["tinyvoca_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("tinyvoca", tinyvoca_check, plan)
+
 
 
 def tinyvoca_coverage():

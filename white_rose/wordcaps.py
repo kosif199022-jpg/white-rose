@@ -48,6 +48,7 @@ import json
 
 from .word_caption import DRIFT_MAX_S, word_caption_compile
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.wordcaps"
 
@@ -489,15 +490,8 @@ def wordcaps_report(plan):
 
 def wordcaps_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = wordcaps_check(plan)
-    lines = ["wordcaps: %d error(s), %d warning(s), "
-             "wordcaps_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["wordcaps_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("wordcaps", wordcaps_check, plan)
+
 
 
 def wordcaps_coverage():

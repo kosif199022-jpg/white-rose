@@ -41,6 +41,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.scatter"
 
@@ -823,15 +824,8 @@ def scatter_report(plan):
 
 def scatter_text(plan):
     """One-line summary + one line per finding."""
-    result = scatter_check(plan)
-    lines = ["scatter: %d error(s), %d warning(s), "
-             "scatter_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["scatter_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("scatter", scatter_check, plan)
+
 
 
 def scatter_coverage():

@@ -48,6 +48,7 @@ import json
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.notation"
 
@@ -585,15 +586,8 @@ def notation_report(plan):
 
 def notation_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = notation_check(plan)
-    lines = ["notation: %d error(s), %d warning(s), "
-             "notation_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["notation_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("notation", notation_check, plan)
+
 
 
 def notation_coverage():

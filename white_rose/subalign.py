@@ -47,6 +47,7 @@ from functools import lru_cache
 from .arabic_fold import arabic_fold
 from .numeric import gate_num_finite
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.subalign"
 
@@ -693,15 +694,8 @@ def subalign_report(plan):
 
 def subalign_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = subalign_check(plan)
-    lines = ["subalign: %d error(s), %d warning(s), "
-             "subalign_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["subalign_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("subalign", subalign_check, plan)
+
 
 
 def subalign_coverage():

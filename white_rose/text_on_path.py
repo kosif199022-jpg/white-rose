@@ -45,6 +45,7 @@ import json
 import math
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.text_on_path"
 
@@ -431,16 +432,8 @@ def text_on_path_report(plan):
 
 def text_on_path_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = text_on_path_check(plan)
-    lines = ["text_on_path: %d error(s), %d warning(s), "
-             "text_on_path_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["text_on_path_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("text_on_path", text_on_path_check, plan)
+
 
 
 def text_on_path_coverage():

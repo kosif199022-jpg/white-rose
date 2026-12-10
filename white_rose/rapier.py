@@ -29,6 +29,7 @@ Rapier WASM داخل React Three Fiber؛ MIT للغلاف
 import hashlib
 import json
 import math
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.rapier"
 
@@ -388,16 +389,8 @@ def rapier_report(plan):
 
 
 def rapier_text(plan):
-    result = rapier_check(plan)
-    lines = ["rapier: %d error(s), %d warning(s), "
-             "rapier_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["rapier_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("rapier", rapier_check, plan)
+
 
 
 def rapier_coverage():

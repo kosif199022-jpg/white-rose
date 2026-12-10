@@ -38,6 +38,7 @@ import io
 import json
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 from .paintback import (_apply, _composite,
                         _normalise_canvas,
                         paintback_compile)
@@ -557,15 +558,8 @@ def snaplook_report(plan):
 
 def snaplook_text(plan):
     """One-line summary + one line per finding."""
-    result = snaplook_check(plan)
-    lines = ["snaplook: %d error(s), %d warning(s), "
-             "snaplook_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["snaplook_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("snaplook", snaplook_check, plan)
+
 
 
 def snaplook_coverage():

@@ -55,6 +55,7 @@ import unicodedata
 
 from . import font_qa
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.shapeoracle"
 
@@ -634,15 +635,8 @@ def shapeoracle_report(plan):
 
 def shapeoracle_text(plan):
     """ملخص سطر واحد + سطر لكل نتيجة."""
-    result = shapeoracle_check(plan)
-    lines = ["shapeoracle: %d error(s), %d warning(s), "
-             "shapeoracle_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["shapeoracle_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("shapeoracle", shapeoracle_check, plan)
+
 
 
 def shapeoracle_coverage():

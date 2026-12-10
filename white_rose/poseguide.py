@@ -40,6 +40,7 @@ import io
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.poseguide"
 
@@ -701,15 +702,8 @@ def poseguide_report(plan):
 
 def poseguide_text(plan):
     """One-line summary + one line per finding."""
-    result = poseguide_check(plan)
-    lines = ["poseguide: %d error(s), %d warning(s), "
-             "poseguide_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["poseguide_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("poseguide", poseguide_check, plan)
+
 
 
 def poseguide_coverage():

@@ -52,6 +52,7 @@ import hashlib
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.penfill"
 
@@ -630,16 +631,8 @@ def penfill_report(plan):
 
 def penfill_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = penfill_check(plan)
-    lines = ["penfill: %d error(s), %d warning(s), "
-             "penfill_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["penfill_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("penfill", penfill_check, plan)
+
 
 
 def penfill_coverage():

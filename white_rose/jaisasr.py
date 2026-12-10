@@ -44,6 +44,7 @@ import io
 import json
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.jais"
 
@@ -703,15 +704,8 @@ def jais_report(plan):
 
 def jais_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = jais_check(plan)
-    lines = ["jais: %d error(s), %d warning(s), "
-             "jais_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["jais_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("jais", jais_check, plan)
+
 
 
 def jais_coverage():

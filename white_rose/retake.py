@@ -45,6 +45,7 @@ import math
 import struct
 import wave
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.retake"
 
@@ -594,16 +595,8 @@ def retake_report(plan):
 
 def retake_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = retake_check(plan)
-    lines = ["retake: %d error(s), %d warning(s), "
-             "retake_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["retake_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("retake", retake_check, plan)
+
 
 
 def retake_coverage():

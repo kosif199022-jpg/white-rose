@@ -35,6 +35,7 @@ import io
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.pgrid"
 
@@ -539,15 +540,8 @@ def pgrid_report(plan):
 
 def pgrid_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = pgrid_check(plan)
-    lines = ["pgrid: %d error(s), %d warning(s), "
-             "pgrid_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["pgrid_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("pgrid", pgrid_check, plan)
+
 
 
 def pgrid_coverage():

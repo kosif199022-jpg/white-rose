@@ -42,6 +42,7 @@ import io
 import json
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.strokeir"
 
@@ -677,15 +678,8 @@ def strokeir_report(plan):
 
 def strokeir_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = strokeir_check(plan)
-    lines = ["strokeir: %d error(s), %d warning(s), "
-             "strokeir_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["strokeir_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("strokeir", strokeir_check, plan)
+
 
 
 def strokeir_coverage():

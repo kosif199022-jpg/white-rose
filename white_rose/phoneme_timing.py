@@ -46,6 +46,7 @@ q، وث تُنطق t) لا يخمّنها المحوّل، ولهجة غير ا
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.phoneme_timing"
 
@@ -711,15 +712,8 @@ def phoneme_report(plan):
 
 def phoneme_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = phoneme_check(plan)
-    lines = ["phoneme: %d error(s), %d warning(s), "
-             "phoneme_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["phoneme_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("phoneme", phoneme_check, plan)
+
 
 
 def phoneme_coverage():

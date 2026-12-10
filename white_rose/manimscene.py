@@ -32,6 +32,7 @@ import importlib.util
 import json
 import re
 import shutil
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.manimscene"
 
@@ -316,16 +317,8 @@ def manimscene_report(plan):
 
 
 def manimscene_text(plan):
-    result = manimscene_check(plan)
-    lines = ["manimscene: %d error(s), %d warning(s), "
-             "manimscene_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["manimscene_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("manimscene", manimscene_check, plan)
+
 
 
 def manimscene_coverage():

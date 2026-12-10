@@ -36,6 +36,7 @@ import json
 import math
 
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.readback"
 
@@ -687,17 +688,8 @@ def readback_report(plan):
 
 def readback_text(plan):
     """One-line summary + one line per finding."""
-    result = readback_check(plan)
-    lines = ["readback: %d error(s), %d warning(s), "
-             "readback_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["readback_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"],
-                        finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("readback", readback_check, plan)
+
 
 
 def readback_coverage():

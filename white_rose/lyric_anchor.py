@@ -42,6 +42,7 @@ import hashlib
 import json
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.lyric_anchor"
 
@@ -487,16 +488,8 @@ def lyric_anchor_report(plan):
 
 def lyric_anchor_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = lyric_anchor_check(plan)
-    lines = ["lyric_anchor: %d error(s), %d warning(s), "
-             "lyric_anchor_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["lyric_anchor_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("lyric_anchor", lyric_anchor_check, plan)
+
 
 
 def lyric_anchor_coverage():

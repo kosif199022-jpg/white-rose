@@ -39,6 +39,7 @@ import json
 import math
 from .numeric import gate_is_finite_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.vad_gate"
 
@@ -432,16 +433,8 @@ def vad_report(plan):
 
 def vad_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = vad_check(plan)
-    lines = ["vad_gate: %d error(s), %d warning(s), "
-             "vad_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["vad_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("vad", vad_check, plan)
+
 
 
 def vad_coverage():

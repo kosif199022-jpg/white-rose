@@ -39,6 +39,7 @@ import io
 import json
 import re
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.paintback"
 
@@ -676,15 +677,8 @@ def paintback_report(plan):
 
 def paintback_text(plan):
     """One-line summary + one line per finding."""
-    result = paintback_check(plan)
-    lines = ["paintback: %d error(s), %d warning(s), "
-             "paintback_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["paintback_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("paintback", paintback_check, plan)
+
 
 
 def paintback_coverage():

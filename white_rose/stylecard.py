@@ -37,6 +37,7 @@ lemomo-ai/lemo-opuscar (99 أسلوب فيلم بالكود):
 import hashlib
 import json
 import math
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.stylecard"
 
@@ -266,16 +267,8 @@ def stylecard_report(plan):
 
 
 def stylecard_text(plan):
-    result = stylecard_check(plan)
-    lines = ["stylecard: %d error(s), %d warning(s), "
-             "stylecard_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["stylecard_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("stylecard", stylecard_check, plan)
+
 
 
 def stylecard_coverage():

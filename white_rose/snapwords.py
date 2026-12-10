@@ -40,6 +40,7 @@ import io
 import json
 from .numeric import gate_num_finite
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.snapwords"
 
@@ -603,15 +604,8 @@ def snapwords_report(plan):
 
 def snapwords_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = snapwords_check(plan)
-    lines = ["snapwords: %d error(s), %d warning(s), "
-             "snapwords_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["snapwords_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"], f["message"]))
-    return "\n".join(lines)
+    return _gate_text("snapwords", snapwords_check, plan)
+
 
 
 def snapwords_coverage():

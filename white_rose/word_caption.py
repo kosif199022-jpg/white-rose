@@ -38,6 +38,7 @@ import hashlib
 import re
 from .numeric import gate_is_num
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.word_caption"
 
@@ -474,16 +475,8 @@ def word_caption_report(plan):
 
 def word_caption_text(plan):
     """سطر ملخص + سطر لكل نتيجة."""
-    result = word_caption_check(plan)
-    lines = ["word_caption: %d error(s), %d warning(s), "
-             "word_caption_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["word_caption_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for finding in result["findings"]:
-        lines.append("[%s] %s"
-                     % (finding["code"], finding["message"]))
-    return "\n".join(lines)
+    return _gate_text("word_caption", word_caption_check, plan)
+
 
 
 def word_caption_coverage():

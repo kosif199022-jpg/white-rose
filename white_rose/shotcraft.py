@@ -29,6 +29,7 @@ Apache-2.0، وRemotion نفسه برخصة منفصلة: مجاني
 
 import hashlib
 import json
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.shotcraft"
 
@@ -272,16 +273,8 @@ def shotcraft_report(plan):
 
 
 def shotcraft_text(plan):
-    result = shotcraft_check(plan)
-    lines = ["shotcraft: %d error(s), %d warning(s), "
-             "shotcraft_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["shotcraft_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("shotcraft", shotcraft_check, plan)
+
 
 
 def shotcraft_coverage():

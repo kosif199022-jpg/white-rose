@@ -30,6 +30,7 @@ import hashlib
 import io
 import json
 import math
+from .gate_report import gate_text as _gate_text
 
 CAPABILITY = "film.pixelfx"
 
@@ -295,16 +296,8 @@ def pixelfx_report(plan):
 
 
 def pixelfx_text(plan):
-    result = pixelfx_check(plan)
-    lines = ["pixelfx: %d error(s), %d warning(s), "
-             "pixelfx_ready=%s — %s"
-             % (result["errors"], result["warnings"],
-                result["pixelfx_ready"],
-                "SHIPS" if result["ok"] else "BLOCKED")]
-    for f in result["findings"]:
-        lines.append("[%s] %s" % (f["code"],
-                                  f["message"]))
-    return "\n".join(lines)
+    return _gate_text("pixelfx", pixelfx_check, plan)
+
 
 
 def pixelfx_coverage():
