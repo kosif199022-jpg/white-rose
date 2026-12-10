@@ -38,7 +38,7 @@ def prepare(spec, width, height, last_time):
     return ir, colors
 
 
-def canvases(ir, colors, width, height, fps, frames):
+def masks(ir, width, height, fps, frames):
     from PIL import Image, ImageDraw
 
     # One persistent mask for completed segments; only moving tips are redrawn.
@@ -46,7 +46,6 @@ def canvases(ir, colors, width, height, fps, frames):
     size = (width*scale, height*scale)
     base = Image.new("L", size)
     brush = ImageDraw.Draw(base)
-    paper, ink = [Image.new("RGB", (width, height), x) for x in colors]
     paths = [s["points"] for s in ir["strokes"]]
     times = [[p["t"] for p in s] for s in paths]
     committed = [0]*len(paths)
@@ -88,7 +87,15 @@ def canvases(ir, colors, width, height, fps, frames):
             tip_brush=ImageDraw.Draw(mask)
             for a,b,fraction in tips:
                 segment(tip_brush,a,b,fraction)
-        yield Image.composite(ink,paper,mask.resize((width,height),Image.Resampling.BOX))
+        yield mask.resize((width,height),Image.Resampling.BOX)
+
+
+def canvases(ir, colors, width, height, fps, frames):
+    from PIL import Image
+
+    paper, ink = [Image.new("RGB", (width, height), x) for x in colors]
+    for mask in masks(ir, width, height, fps, frames):
+        yield Image.composite(ink,paper,mask)
 
 
 def render(spec, output, *, width, height, fps, frames, ff):

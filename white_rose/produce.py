@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 import wave
-from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master, lyric_timing_review, production_strokeir
+from . import cinema, local_draw, local_edit, rig_motion, japan_pixel, caption_import, aac_preserve, transitions, audio_pulse, burn_captions, language_layers, production_captions, production_look, reference_reveal, production_storyboard, production_ink, reading_hold, beat_cut_review, beat_cut_snap, duck_audio, clip_reframe, drawing_palette, lyric_review, wave_exact, audio_crossfade, native_vector, native_shader, native_graph, native_poster, photo_camera, native_cad, native_cad_orbit, sound_stage, document_shot, production_chapters, reverse_picture, production_hatch, picture_freeze, picture_retime, picture_pov, picture_handheld, loudness_master, lyric_timing_review, production_strokeir, stroke_overlay
 from .production import integer
 
 def _score(path, frames, fps, accents):
@@ -66,7 +66,7 @@ def produce(project, output):
     if not isinstance(shots,list) or not 1<=len(shots)<=6:raise ValueError("1–6 shots required")
     chapters=production_chapters.titles(d["chapters"],len(shots)) if "chapters" in d else None
     for s in shots:
-        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay","reverse_picture","picture_freeze","picture_retime","picture_pov","picture_handheld"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","hatch","vector","shader","diagram","poster","photo","cad","cad3d","document","stroke_ir"):
+        if not isinstance(s,dict) or set(s)-{"grade","reading_hold_frames","reframe_9_16","vector_stages","vector_overlay","stroke_overlay","reverse_picture","picture_freeze","picture_retime","picture_pov","picture_handheld"}!={"kind","source","frames"} or s["kind"] not in ("draw","language","cinema","pixel","clip","reveal","ink","hatch","vector","shader","diagram","poster","photo","cad","cad3d","document","stroke_ir"):
             raise ValueError("each shot needs kind, source and frames")
         integer(s["frames"],12,fps*10 if s["kind"]=="clip" else 96)
         hold = reading_hold.frame_count(s.get("reading_hold_frames",0),s["frames"],fps)
@@ -86,6 +86,11 @@ def produce(project, output):
         if "vector_overlay" in s and (
                 s["kind"] not in ("clip", "shader") or hold or "reframe_9_16" in s or "beat_cut_snap" in d):
             raise ValueError("vector_overlay needs a shader or canvas-ready clip without reframing, holds or beat cut snap")
+        if "stroke_overlay" in s and (
+                s["kind"]!="clip" or hold or backwards or s["frames"]>96
+                or {"vector_overlay","reframe_9_16","picture_freeze","picture_retime",
+                    "picture_pov","picture_handheld"} & s.keys() or "beat_cut_snap" in d):
+            raise ValueError("stroke_overlay needs a fixed canvas-ready clip up to 96 frames")
         if "grade" in s: production_look.read_grade(s["grade"],frames=s["frames"]-hold)
         if "reframe_9_16" in s:
             if s["kind"] != "clip":
@@ -164,6 +169,9 @@ def produce(project, output):
                                       source_types.get(s["kind"], {".json"})) for s in shots]
     overlay_plans = [native_vector.overlay_plan(s["vector_overlay"], project.parent, s["frames"])
                      if "vector_overlay" in s else None for s in shots]
+    stroke_plans = [stroke_overlay.prepare(
+        read_obj(local_edit.input_file(s["stroke_overlay"], project.parent, {".json"}),250000),
+        width,height,fps,s["frames"]) if "stroke_overlay" in s else None for s in shots]
     output=Path(output).absolute()
     if output.suffix.lower()!=".mp4" or output.exists() or output.is_symlink():raise ValueError("choose new MP4 output")
     side=output.with_suffix(".srt")
@@ -272,6 +280,9 @@ def produce(project, output):
                 scene=read_obj(source,50000)
                 c={**scene["cinema"],"fps":fps,"frames":frames}
                 item["camera"]=cinema.proof(c,work/name)
+            elif stroke_plans[i] is not None:
+                item["stroke_overlay"]=stroke_overlay.composite(source,work/name,stroke_plans[i],
+                                    width=width,height=height,fps=fps,frames=frames,ff=ff)
             elif overlay_plans[i] is not None:
                 item["vector_overlay"] = native_vector.composite(
                     source, work/name, overlay_plans[i], width=width, height=height,
