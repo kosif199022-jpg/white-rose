@@ -1,0 +1,407 @@
+{
+ "capabilities": 206,
+ "readback_failure": {
+  "by_code": {
+   "readback-licence": 1,
+   "readback-no-human-edit": 1,
+   "readback-stale": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "readback",
+    "diffed",
+    "outlined",
+    "restorable",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "latest version, hashed chain",
+     "stage": "readback",
+     "status": "covered"
+    },
+    {
+     "note": "human edits vs agent version",
+     "stage": "diffed",
+     "status": "covered"
+    },
+    {
+     "note": "changed ids + bbox + seconds",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "agent version pinned, undo steps",
+     "stage": "restorable",
+     "status": "covered"
+    },
+    {
+     "note": "PNG sheet + SVG outlined",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "agent_version": "v1",
+   "change_count": 0,
+   "edges": 3,
+   "nodes": 4,
+   "read_back_version": "v1",
+   "sha256": "c94bbc08d8f1fb889162f1a1c207b6a9532cdc56c6010620e30abeaa4008944b"
+  },
+  "findings": [
+   {
+    "code": "readback-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; the diagram host stays outside",
+    "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+    "severity": "error"
+   },
+   {
+    "code": "readback-stale",
+    "guarantee": "readback",
+    "hint": "read back the latest version first",
+    "message": "read back v1 but the canvas has moved on; the agent is editing blind",
+    "severity": "error"
+   },
+   {
+    "code": "readback-no-human-edit",
+    "guarantee": "diffed",
+    "hint": "confirm the human finished editing",
+    "message": "no human version since the agent's; nothing was hand-edited",
+    "severity": "warning"
+   }
+  ],
+  "ok": false,
+  "readback_ready": false,
+  "readback_verified": true,
+  "text": "readback: 2 error(s), 1 warning(s), readback_ready=False — BLOCKED\n[readback-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[readback-stale] read back v1 but the canvas has moved on; the agent is editing blind\n[readback-no-human-edit] no human version since the agent's; nothing was hand-edited",
+  "waived": [],
+  "warnings": 1
+ },
+ "readback_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "readback",
+    "diffed",
+    "outlined",
+    "restorable",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "latest version, hashed chain",
+     "stage": "readback",
+     "status": "covered"
+    },
+    {
+     "note": "human edits vs agent version",
+     "stage": "diffed",
+     "status": "covered"
+    },
+    {
+     "note": "changed ids + bbox + seconds",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "agent version pinned, undo steps",
+     "stage": "restorable",
+     "status": "covered"
+    },
+    {
+     "note": "PNG sheet + SVG outlined",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "agent_version": "v1",
+   "change_count": 3,
+   "edges": 4,
+   "nodes": 5,
+   "read_back_version": "v2",
+   "sha256": "f7c243e826fc2befa860621b2f6c5a8990436725bc26e68e8415b299c47b1511"
+  },
+  "findings": [],
+  "ok": true,
+  "readback_ready": true,
+  "readback_verified": true,
+  "text": "readback: 0 error(s), 0 warning(s), readback_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "readback_warnings": {
+  "by_code": {
+   "readback-disconnected": 1,
+   "readback-orphans": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "readback",
+    "diffed",
+    "outlined",
+    "restorable",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "latest version, hashed chain",
+     "stage": "readback",
+     "status": "covered"
+    },
+    {
+     "note": "human edits vs agent version",
+     "stage": "diffed",
+     "status": "covered"
+    },
+    {
+     "note": "changed ids + bbox + seconds",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "agent version pinned, undo steps",
+     "stage": "restorable",
+     "status": "covered"
+    },
+    {
+     "note": "PNG sheet + SVG outlined",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "agent_version": "v1",
+   "change_count": 4,
+   "edges": 4,
+   "nodes": 6,
+   "read_back_version": "v2",
+   "sha256": "32ca5d978aee7114e14fc3c8a48108d7c7343ff65fb4a4e6fe70919bd62803b2"
+  },
+  "findings": [
+   {
+    "code": "readback-orphans",
+    "guarantee": "diffed",
+    "hint": "connect or remove orphans",
+    "message": "orphan node(s) with no edges: ['idea']",
+    "severity": "warning"
+   },
+   {
+    "code": "readback-disconnected",
+    "guarantee": "diffed",
+    "hint": "connect the components",
+    "message": "diagram has 2 disconnected components",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "readback_ready": true,
+  "readback_verified": true,
+  "text": "readback: 0 error(s), 2 warning(s), readback_ready=True — SHIPS\n[readback-orphans] orphan node(s) with no edges: ['idea']\n[readback-disconnected] diagram has 2 disconnected components",
+  "waived": [],
+  "warnings": 2
+ },
+ "sample_application": {
+  "diff": {
+   "change_count": 3,
+   "changed_edges": [
+    "e4"
+   ],
+   "changed_nodes": [
+    "publish",
+    "shots"
+   ],
+   "edges_added": [
+    "e4"
+   ],
+   "edges_relabelled": [],
+   "edges_removed": [],
+   "edges_retargeted": [],
+   "nodes_added": [
+    "publish"
+   ],
+   "nodes_moved": [
+    {
+     "distance": 36.06,
+     "from": [
+      260.0,
+      40.0
+     ],
+     "id": "shots",
+     "to": [
+      280.0,
+      70.0
+     ]
+    }
+   ],
+   "nodes_relabelled": [
+    {
+     "from": "Shots",
+     "id": "shots",
+     "to": "Shot list"
+    }
+   ],
+   "nodes_removed": [],
+   "nodes_resized": []
+  },
+  "read_back": {
+   "author": "human",
+   "edges": [
+    {
+     "id": "e1",
+     "label": "plan",
+     "source": "brief",
+     "target": "shots"
+    },
+    {
+     "id": "e2",
+     "label": "",
+     "source": "shots",
+     "target": "render"
+    },
+    {
+     "id": "e3",
+     "label": "",
+     "source": "render",
+     "target": "qa"
+    },
+    {
+     "id": "e4",
+     "label": "",
+     "source": "qa",
+     "target": "publish"
+    }
+   ],
+   "id": "v2",
+   "nodes": [
+    {
+     "h": 52.0,
+     "id": "brief",
+     "label": "Brief",
+     "shape": "rect",
+     "w": 140.0,
+     "x": 40.0,
+     "y": 40.0
+    },
+    {
+     "h": 52.0,
+     "id": "publish",
+     "label": "Publish",
+     "shape": "rect",
+     "w": 140.0,
+     "x": 700.0,
+     "y": 180.0
+    },
+    {
+     "h": 52.0,
+     "id": "qa",
+     "label": "QA",
+     "shape": "rect",
+     "w": 140.0,
+     "x": 480.0,
+     "y": 180.0
+    },
+    {
+     "h": 52.0,
+     "id": "render",
+     "label": "Render",
+     "shape": "rect",
+     "w": 140.0,
+     "x": 480.0,
+     "y": 40.0
+    },
+    {
+     "h": 52.0,
+     "id": "shots",
+     "label": "Shot list",
+     "shape": "rect",
+     "w": 140.0,
+     "x": 280.0,
+     "y": 70.0
+    }
+   ],
+   "sha256": "665ac2c86f818ff1ef00c6689fb5ebaa98d738bd07caee97a2eaa1a97f55f545"
+  },
+  "sha256": "f7c243e826fc2befa860621b2f6c5a8990436725bc26e68e8415b299c47b1511",
+  "stats": {
+   "agent_version": "v1",
+   "change_bbox": [
+    280.0,
+    70.0,
+    840.0,
+    232.0
+   ],
+   "change_count": 3,
+   "changed_share": 0.3333,
+   "components": 1,
+   "cycle_rank": 0,
+   "edges": 4,
+   "human_versions_since_agent": 1,
+   "is_latest": true,
+   "max_degree": 2,
+   "nodes": 5,
+   "orphans": [],
+   "outline_s": 3.0,
+   "outlined": 3,
+   "read_back_author": "human",
+   "read_back_version": "v2",
+   "restore_sha256": "876e11b6285b5df6a44db029d167ecf58d6c168b971db8f970e1ad4c90731800",
+   "restore_to": "v1",
+   "undo_steps": 1,
+   "unlabelled": [],
+   "versions": 2
+  },
+  "versions": [
+   {
+    "author": "agent",
+    "edges": 3,
+    "id": "v1",
+    "nodes": 4,
+    "sha256": "876e11b6285b5df6a44db029d167ecf58d6c168b971db8f970e1ad4c90731800"
+   },
+   {
+    "author": "human",
+    "edges": 4,
+    "id": "v2",
+    "nodes": 5,
+    "sha256": "665ac2c86f818ff1ef00c6689fb5ebaa98d738bd07caee97a2eaa1a97f55f545"
+   }
+  ]
+ },
+ "sha256": "311d0003e4c88f6b9aff90e39d0158e2271a822b5b5f79eea1f3a388b51fbf91"
+}

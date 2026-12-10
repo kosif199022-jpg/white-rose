@@ -1,0 +1,606 @@
+{
+ "capabilities": 207,
+ "gridinspect_failure": {
+  "by_code": {
+   "gridinspect-licence": 1,
+   "gridinspect-out-of-canvas": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "measured",
+    "patched",
+    "inspected",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled cells, major lines",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "deviation/overlap/occupancy",
+     "stage": "measured",
+     "status": "covered"
+    },
+    {
+     "note": "#id patches, unknown refused",
+     "stage": "patched",
+     "status": "covered"
+    },
+    {
+     "note": "overlay PNG + SVG with ids",
+     "stage": "inspected",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "cols": 20,
+   "elements": 5,
+   "off_grid": [],
+   "patches_applied": 1,
+   "rows": 12,
+   "sha256": "b37c36f9dc200072a8da34fb158664e172442e677e04fd14cccbc620467626c0"
+  },
+  "findings": [
+   {
+    "code": "gridinspect-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; the canvas host stays outside",
+    "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+    "severity": "error"
+   },
+   {
+    "code": "gridinspect-out-of-canvas",
+    "guarantee": "measured",
+    "hint": "patch them back inside by #id",
+    "message": "element(s) outside the canvas: ['sun']",
+    "severity": "error"
+   }
+  ],
+  "gridinspect_ready": false,
+  "gridinspect_verified": true,
+  "ok": false,
+  "text": "gridinspect: 2 error(s), 0 warning(s), gridinspect_ready=False — BLOCKED\n[gridinspect-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[gridinspect-out-of-canvas] element(s) outside the canvas: ['sun']",
+  "waived": [],
+  "warnings": 0
+ },
+ "gridinspect_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "measured",
+    "patched",
+    "inspected",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled cells, major lines",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "deviation/overlap/occupancy",
+     "stage": "measured",
+     "status": "covered"
+    },
+    {
+     "note": "#id patches, unknown refused",
+     "stage": "patched",
+     "status": "covered"
+    },
+    {
+     "note": "overlay PNG + SVG with ids",
+     "stage": "inspected",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "cols": 20,
+   "elements": 5,
+   "off_grid": [],
+   "patches_applied": 1,
+   "rows": 12,
+   "sha256": "2f044f1a1ab8024db32913b1368053da245550a77c02ab38fc828dbd6950a67b"
+  },
+  "findings": [],
+  "gridinspect_ready": true,
+  "gridinspect_verified": true,
+  "ok": true,
+  "text": "gridinspect: 0 error(s), 0 warning(s), gridinspect_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "gridinspect_warnings": {
+  "by_code": {
+   "gridinspect-off-grid": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "gridded",
+    "measured",
+    "patched",
+    "inspected",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "labelled cells, major lines",
+     "stage": "gridded",
+     "status": "covered"
+    },
+    {
+     "note": "deviation/overlap/occupancy",
+     "stage": "measured",
+     "status": "covered"
+    },
+    {
+     "note": "#id patches, unknown refused",
+     "stage": "patched",
+     "status": "covered"
+    },
+    {
+     "note": "overlay PNG + SVG with ids",
+     "stage": "inspected",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "cols": 20,
+   "elements": 5,
+   "off_grid": [
+    "tree"
+   ],
+   "patches_applied": 1,
+   "rows": 12,
+   "sha256": "6fa5fd2abe2c3f98e2d1f92ed219bba5d38b0db0c4278c9dbbe61756895b3ed2"
+  },
+  "findings": [
+   {
+    "code": "gridinspect-off-grid",
+    "guarantee": "measured",
+    "hint": "snap to the grid or accept the offset",
+    "message": "off-grid element(s): ['tree'] (snap targets in the compile output)",
+    "severity": "warning"
+   }
+  ],
+  "gridinspect_ready": true,
+  "gridinspect_verified": true,
+  "ok": true,
+  "text": "gridinspect: 0 error(s), 1 warning(s), gridinspect_ready=True — SHIPS\n[gridinspect-off-grid] off-grid element(s): ['tree'] (snap targets in the compile output)",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "canvas": {
+   "h": 480.0,
+   "w": 800.0
+  },
+  "cell": 40.0,
+  "elements": [
+   {
+    "cell_from": "D2",
+    "cell_to": "F4",
+    "cells_spanned": 9,
+    "fill": "#F2C14E",
+    "grid_deviation": 0.0,
+    "h": 120.0,
+    "id": "sun",
+    "inside": true,
+    "kind": "circle",
+    "label": "Sun",
+    "snap_to": [
+     120.0,
+     40.0
+    ],
+    "w": 120.0,
+    "x": 120.0,
+    "y": 40.0
+   },
+   {
+    "cell_from": "G2",
+    "cell_to": "N2",
+    "cells_spanned": 8,
+    "fill": "#EDEDF2",
+    "grid_deviation": 0.0,
+    "h": 40.0,
+    "id": "title",
+    "inside": true,
+    "kind": "text",
+    "label": "Dawn",
+    "snap_to": [
+     240.0,
+     40.0
+    ],
+    "w": 320.0,
+    "x": 240.0,
+    "y": 40.0
+   },
+   {
+    "cell_from": "B9",
+    "cell_to": "I11",
+    "cells_spanned": 24,
+    "fill": "#4E9B47",
+    "grid_deviation": 0.0,
+    "h": 120.0,
+    "id": "hill",
+    "inside": true,
+    "kind": "rect",
+    "label": "Hill",
+    "snap_to": [
+     40.0,
+     320.0
+    ],
+    "w": 320.0,
+    "x": 40.0,
+    "y": 320.0
+   },
+   {
+    "cell_from": "L7",
+    "cell_to": "O10",
+    "cells_spanned": 16,
+    "fill": "#C96F4A",
+    "grid_deviation": 0.0,
+    "h": 160.0,
+    "id": "house",
+    "inside": true,
+    "kind": "rect",
+    "label": "House",
+    "snap_to": [
+     440.0,
+     240.0
+    ],
+    "w": 160.0,
+    "x": 440.0,
+    "y": 240.0
+   },
+   {
+    "cell_from": "Q6",
+    "cell_to": "R10",
+    "cells_spanned": 10,
+    "fill": "#2E7D5B",
+    "grid_deviation": 0.0,
+    "h": 200.0,
+    "id": "tree",
+    "inside": true,
+    "kind": "rect",
+    "label": "Tree",
+    "snap_to": [
+     640.0,
+     200.0
+    ],
+    "w": 80.0,
+    "x": 640.0,
+    "y": 200.0
+   }
+  ],
+  "major_every": 4,
+  "occupancy": {
+   "B10": [
+    "hill"
+   ],
+   "B11": [
+    "hill"
+   ],
+   "B9": [
+    "hill"
+   ],
+   "C10": [
+    "hill"
+   ],
+   "C11": [
+    "hill"
+   ],
+   "C9": [
+    "hill"
+   ],
+   "D10": [
+    "hill"
+   ],
+   "D11": [
+    "hill"
+   ],
+   "D2": [
+    "sun"
+   ],
+   "D3": [
+    "sun"
+   ],
+   "D4": [
+    "sun"
+   ],
+   "D9": [
+    "hill"
+   ],
+   "E10": [
+    "hill"
+   ],
+   "E11": [
+    "hill"
+   ],
+   "E2": [
+    "sun"
+   ],
+   "E3": [
+    "sun"
+   ],
+   "E4": [
+    "sun"
+   ],
+   "E9": [
+    "hill"
+   ],
+   "F10": [
+    "hill"
+   ],
+   "F11": [
+    "hill"
+   ],
+   "F2": [
+    "sun"
+   ],
+   "F3": [
+    "sun"
+   ],
+   "F4": [
+    "sun"
+   ],
+   "F9": [
+    "hill"
+   ],
+   "G10": [
+    "hill"
+   ],
+   "G11": [
+    "hill"
+   ],
+   "G2": [
+    "title"
+   ],
+   "G9": [
+    "hill"
+   ],
+   "H10": [
+    "hill"
+   ],
+   "H11": [
+    "hill"
+   ],
+   "H2": [
+    "title"
+   ],
+   "H9": [
+    "hill"
+   ],
+   "I10": [
+    "hill"
+   ],
+   "I11": [
+    "hill"
+   ],
+   "I2": [
+    "title"
+   ],
+   "I9": [
+    "hill"
+   ],
+   "J2": [
+    "title"
+   ],
+   "K2": [
+    "title"
+   ],
+   "L10": [
+    "house"
+   ],
+   "L2": [
+    "title"
+   ],
+   "L7": [
+    "house"
+   ],
+   "L8": [
+    "house"
+   ],
+   "L9": [
+    "house"
+   ],
+   "M10": [
+    "house"
+   ],
+   "M2": [
+    "title"
+   ],
+   "M7": [
+    "house"
+   ],
+   "M8": [
+    "house"
+   ],
+   "M9": [
+    "house"
+   ],
+   "N10": [
+    "house"
+   ],
+   "N2": [
+    "title"
+   ],
+   "N7": [
+    "house"
+   ],
+   "N8": [
+    "house"
+   ],
+   "N9": [
+    "house"
+   ],
+   "O10": [
+    "house"
+   ],
+   "O7": [
+    "house"
+   ],
+   "O8": [
+    "house"
+   ],
+   "O9": [
+    "house"
+   ],
+   "Q10": [
+    "tree"
+   ],
+   "Q6": [
+    "tree"
+   ],
+   "Q7": [
+    "tree"
+   ],
+   "Q8": [
+    "tree"
+   ],
+   "Q9": [
+    "tree"
+   ],
+   "R10": [
+    "tree"
+   ],
+   "R6": [
+    "tree"
+   ],
+   "R7": [
+    "tree"
+   ],
+   "R8": [
+    "tree"
+   ],
+   "R9": [
+    "tree"
+   ]
+  },
+  "patches": [
+   {
+    "fields": [
+     "x"
+    ],
+    "id": "sun"
+   }
+  ],
+  "sha256": "2f044f1a1ab8024db32913b1368053da245550a77c02ab38fc828dbd6950a67b",
+  "stats": {
+   "aligned_x": {},
+   "aligned_y": {
+    "40.0": [
+     "sun",
+     "title"
+    ]
+   },
+   "canvas": [
+    800.0,
+    480.0
+   ],
+   "cell": 40.0,
+   "col_labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+   ],
+   "cols": 20,
+   "coverage_share": 0.2792,
+   "crowded_cells": [],
+   "elements": 5,
+   "empty_share": 0.7208,
+   "major_every": 4,
+   "margins": {
+    "bottom": 40.0,
+    "left": 40.0,
+    "right": 80.0,
+    "top": 40.0
+   },
+   "max_overlap_share": 0.0,
+   "occupied_cells": 67,
+   "off_grid": [],
+   "out_of_canvas": [],
+   "overlaps": [],
+   "patches_applied": 1,
+   "reading_order": [
+    "sun",
+    "title",
+    "tree",
+    "house",
+    "hill"
+   ],
+   "rows": 12,
+   "unlabelled": []
+  }
+ },
+ "sha256": "cf133632cd2a6d5a11cbdc0d3335fcdfb617bb10ffb8a56b8b6f11fad1e5e44c"
+}
