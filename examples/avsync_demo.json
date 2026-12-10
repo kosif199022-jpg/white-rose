@@ -1,0 +1,346 @@
+{
+ "avsync_failure": {
+  "avsync_ready": false,
+  "avsync_verified": false,
+  "by_code": {
+   "avsync-duration-undeclared": 1,
+   "avsync-film-undeclared": 1,
+   "avsync-many-unmatched": 1,
+   "avsync-measured-mismatch": 1,
+   "avsync-offset-large": 1,
+   "avsync-output-failed": 1,
+   "avsync-sha-mismatch": 1,
+   "avsync-source-undeclared": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pairs",
+    "offset",
+    "drift",
+    "unmatched",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, duration, events",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one-to-one nearest pairing",
+     "stage": "pairs",
+     "status": "covered"
+    },
+    {
+     "note": "median + residual capped",
+     "stage": "offset",
+     "status": "covered"
+    },
+    {
+     "note": "least-squares ms/s capped",
+     "stage": "drift",
+     "status": "covered"
+    },
+    {
+     "note": "both sides counted, capped",
+     "stage": "unmatched",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 7,
+  "facts": {
+   "correction_shift_s": -0.15,
+   "drift_ms_per_s": 0.0,
+   "median_offset_ms": 150.0,
+   "pair_count": 3,
+   "residual_max_ms": 0.0,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "unmatched_share": 0.333333
+  },
+  "findings": [
+   {
+    "code": "avsync-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film name not declared",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (detector + version)",
+    "message": "event source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-duration-undeclared",
+    "guarantee": "declared",
+    "hint": "declare duration_s",
+    "message": "clip duration not declared",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-measured-mismatch",
+    "guarantee": "output",
+    "hint": "ship av_sync_measure(...) verbatim",
+    "message": "shipped measurement is not the pairing of the declared events",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-offset-large",
+    "guarantee": "offset",
+    "hint": "apply correction_shift_s and re-measure",
+    "message": "median offset 150.0ms (sound late); shift audio by -0.150s",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-many-unmatched",
+    "guarantee": "unmatched",
+    "hint": "check the unmatched hits",
+    "message": "33% of events unmatched",
+    "severity": "warning"
+   },
+   {
+    "code": "avsync-sha-mismatch",
+    "guarantee": "output",
+    "hint": "pin the exact shipped bundle",
+    "message": "sha256 does not pin events+pairs",
+    "severity": "error"
+   },
+   {
+    "code": "avsync-output-failed",
+    "guarantee": "output",
+    "hint": "fix the job before shipping",
+    "message": "the sync measurement failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "avsync: 7 error(s), 1 warning(s), avsync_ready=False — BLOCKED\n[avsync-film-undeclared] film name not declared\n[avsync-source-undeclared] event source not declared\n[avsync-duration-undeclared] clip duration not declared\n[avsync-measured-mismatch] shipped measurement is not the pairing of the declared events\n[avsync-offset-large] median offset 150.0ms (sound late); shift audio by -0.150s\n[avsync-many-unmatched] 33% of events unmatched\n[avsync-sha-mismatch] sha256 does not pin events+pairs\n[avsync-output-failed] the sync measurement failed",
+  "waived": [],
+  "warnings": 1
+ },
+ "avsync_success": {
+  "avsync_ready": true,
+  "avsync_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pairs",
+    "offset",
+    "drift",
+    "unmatched",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, duration, events",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one-to-one nearest pairing",
+     "stage": "pairs",
+     "status": "covered"
+    },
+    {
+     "note": "median + residual capped",
+     "stage": "offset",
+     "status": "covered"
+    },
+    {
+     "note": "least-squares ms/s capped",
+     "stage": "drift",
+     "status": "covered"
+    },
+    {
+     "note": "both sides counted, capped",
+     "stage": "unmatched",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "correction_shift_s": -0.0135,
+   "drift_ms_per_s": 0.1429,
+   "median_offset_ms": 13.5,
+   "pair_count": 6,
+   "residual_max_ms": 4.5,
+   "sha256": "0e08af91a746164fbf1b731a26f144cef91ae23e031e1dbac071bf2a1d6ea5e1",
+   "unmatched_share": 0.0
+  },
+  "findings": [],
+  "ok": true,
+  "text": "avsync: 0 error(s), 0 warning(s), avsync_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "avsync_warnings": {
+  "avsync_ready": false,
+  "avsync_verified": false,
+  "by_code": {
+   "avsync-drift-noticeable": 1,
+   "avsync-offset-noticeable": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "pairs",
+    "offset",
+    "drift",
+    "unmatched",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, duration, events",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one-to-one nearest pairing",
+     "stage": "pairs",
+     "status": "covered"
+    },
+    {
+     "note": "median + residual capped",
+     "stage": "offset",
+     "status": "covered"
+    },
+    {
+     "note": "least-squares ms/s capped",
+     "stage": "drift",
+     "status": "covered"
+    },
+    {
+     "note": "both sides counted, capped",
+     "stage": "unmatched",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "correction_shift_s": -0.0575,
+   "drift_ms_per_s": 5.0,
+   "median_offset_ms": 57.5,
+   "pair_count": 6,
+   "residual_max_ms": 12.5,
+   "sha256": "8ce86c8085707801b49efdff88340b37fe8d4b557cfe4c5cbba01e9c9e092cdb",
+   "unmatched_share": 0.0
+  },
+  "findings": [
+   {
+    "code": "avsync-offset-noticeable",
+    "guarantee": "offset",
+    "hint": "consider the correction shift",
+    "message": "median offset 57.5ms is noticeable",
+    "severity": "warning"
+   },
+   {
+    "code": "avsync-drift-noticeable",
+    "guarantee": "drift",
+    "hint": "watch longer clips for drift",
+    "message": "offset drifts 5.00ms/s",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "avsync: 0 error(s), 2 warning(s), avsync_ready=False — SHIPS\n[avsync-offset-noticeable] median offset 57.5ms is noticeable\n[avsync-drift-noticeable] offset drifts 5.00ms/s",
+  "waived": [],
+  "warnings": 2
+ },
+ "capabilities": 168,
+ "sample_application": {
+  "change_count": 6,
+  "correction_shift_s": -0.0135,
+  "drift_ms_per_s": 0.1429,
+  "duration_s": 6.0,
+  "max_abs_offset_ms": 18.0,
+  "max_pair_ms": 250.0,
+  "mean_offset_ms": 13.5,
+  "median_offset_ms": 13.5,
+  "onset_count": 6,
+  "pair_count": 6,
+  "pairs": [
+   {
+    "audio_label": null,
+    "audio_t": 0.512,
+    "offset_ms": 12.0,
+    "picture_label": null,
+    "picture_t": 0.5
+   },
+   {
+    "audio_label": null,
+    "audio_t": 1.518,
+    "offset_ms": 18.0,
+    "picture_label": null,
+    "picture_t": 1.5
+   },
+   {
+    "audio_label": null,
+    "audio_t": 2.509,
+    "offset_ms": 9.0,
+    "picture_label": null,
+    "picture_t": 2.5
+   },
+   {
+    "audio_label": null,
+    "audio_t": 3.515,
+    "offset_ms": 15.0,
+    "picture_label": null,
+    "picture_t": 3.5
+   },
+   {
+    "audio_label": null,
+    "audio_t": 4.511,
+    "offset_ms": 11.0,
+    "picture_label": null,
+    "picture_t": 4.5
+   },
+   {
+    "audio_label": null,
+    "audio_t": 5.516,
+    "offset_ms": 16.0,
+    "picture_label": null,
+    "picture_t": 5.5
+   }
+  ],
+  "residual_max_ms": 4.5,
+  "sha256": "0e08af91a746164fbf1b731a26f144cef91ae23e031e1dbac071bf2a1d6ea5e1",
+  "spread_ms": 3.096,
+  "status": "completed",
+  "unmatched_audio": [],
+  "unmatched_picture": [],
+  "unmatched_share": 0.0
+ },
+ "sha256": "ad411241d110ac809b49b81dea787711923f535219cfa00869197e6807d921fa"
+}
