@@ -203,6 +203,13 @@
   "external_calls": false
  },
  {
+  "id": "film.retake",
+  "purpose": "بوابة تجميع أفضل لقطة لكل كلمة: لكل كلمة في النص تُختار أعلى نسخة ثقة عبر اللقطات، ويُقطع في منتصف الصمت لا عبر كلمة، وتُوازَن جهارة المقاطع RMS بكسب مسقوف وتُلحم بتلاشٍ متقاطع متساوي القدرة مع قياس الوصلات والذروة وهاش مثبّت — بخلاف دمج التوقيتات، هذه تلحم عينات حقيقية وتحكم عليها قبل الشحن",
+  "inputs": "film{name}, source, script[words], takes[{id?,samples,words[{word,start,end,confidence?}]}], sample_rate?, crossfade_ms?, rendered? | script + takes, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
