@@ -17,9 +17,24 @@ def _spring_step(t, damping, cycles):
     return 1-error
 
 
+def _box(raw):
+    x, y = (_number(raw[k], 0, 1) for k in ("x", "y"))
+    half = _number(raw["scale"], .25, 1)/2
+    box = (x-half, y-half, x+half, y+half)
+    if min(box[:2]) < -1e-12 or max(box[2:]) > 1+1e-12:
+        raise ValueError("camera_2d window falls outside the drawing")
+    return box
+
+
+def _cubic(a, b, c, d, t):
+    u = 1-t
+    return tuple(u**3*w + 3*u*u*t*x + 3*u*t*t*y + t**3*z
+                 for w, x, y, z in zip(a, b, c, d))
+
+
 def track(spec, frames, width, height):
     """Sample normalized windows at integer frames, holding aspect ratio."""
-    if not isinstance(spec, dict) or set(spec) - {"keyframes", "easing", "anticipation", "spring"}:
+    if not isinstance(spec, dict) or set(spec) - {"keyframes", "easing", "anticipation", "spring", "path_controls"}:
         raise ValueError("invalid camera_2d object")
     keys = spec.get("keyframes")
     easing = spec.get("easing", "smoothstep")
@@ -42,15 +57,27 @@ def track(spec, frames, width, height):
         frame = integer(raw["frame"], 0, frames-1)
         if points and frame <= points[-1][0]:
             raise ValueError("camera_2d frame numbers must increase")
-        x, y = (_number(raw[k], 0, 1) for k in ("x", "y"))
-        half = _number(raw["scale"], .25, 1)/2
-        box = (x-half, y-half, x+half, y+half)
-        if min(box[:2]) < -1e-12 or max(box[2:]) > 1+1e-12:
-            raise ValueError("camera_2d window falls outside the drawing")
-        points.append((frame, box))
+        points.append((frame, _box(raw)))
     if points[0][0] != 0 or points[-1][0] != frames-1:
         raise ValueError("camera_2d must cover the first and last frame")
     proof = {"easing": easing, "frames": frames, "keyframes": keys}
+    controls = None
+    if "path_controls" in spec:
+        raw = spec["path_controls"]
+        if easing == "spring" or "anticipation" in spec:
+            raise ValueError("camera path_controls cannot combine with spring or anticipation")
+        if not isinstance(raw, list) or len(raw) != len(points)-1:
+            raise ValueError("camera path_controls needs one handle pair per keyframe segment")
+        controls = []
+        for pair in raw:
+            if (not isinstance(pair, list) or len(pair) != 2 or any(
+                    not isinstance(handle, dict) or set(handle) != {"x", "y", "scale"}
+                    for handle in pair)):
+                raise ValueError("each camera handle needs x, y and scale")
+            controls.append(tuple(_box(handle) for handle in pair))
+        # Valid viewport boxes form a convex set; no interpolation point can
+        # leave it when the parameter stays between 0 and 1.
+        proof["path"] = {"type": "cubic_bezier", "controls": raw, "segments": len(controls)}
     if spring is not None:
         proof["spring"] = {"damping": spring[0], "cycles": spring[1],
                            "rule": "remotion:8"}
@@ -74,7 +101,7 @@ def track(spec, frames, width, height):
                                  "rule":"video-shotcraft:5",
                                  "lesson":"https://github.com/kosif199022-jpg/living-pen/blob/715b1cc20ac8b69e0d5b54ecbd67f4d5ed856bf0/teach/repos/video-shotcraft.md"}
     windows = []
-    for (f0, b0), (f1, b1) in zip(points, points[1:]):
+    for i, ((f0, b0), (f1, b1)) in enumerate(zip(points, points[1:])):
         if spring is not None and f1-f0 < 10:
             raise ValueError("camera spring needs at least ten frame intervals per segment")
         for f in range(f0, f1):
@@ -83,7 +110,8 @@ def track(spec, frames, width, height):
                 t = t*t*(3-2*t)
             elif spring is not None:
                 t = _spring_step(t, *spring)
-            box = tuple(a+(b-a)*t for a,b in zip(b0,b1))
+            box = (_cubic(b0, *controls[i], b1, t) if controls is not None
+                   else tuple(a+(b-a)*t for a,b in zip(b0,b1)))
             if spring is not None and (min(box[:2]) < -1e-12 or max(box[2:]) > 1+1e-12
                                        or not .25-1e-12 <= box[2]-box[0] <= 1+1e-12):
                 raise ValueError(f"camera spring leaves drawing or zoom limits at frame {f}")
