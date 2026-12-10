@@ -51,6 +51,8 @@ from .gate_report import gate_report as _gate_report
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
 
 CAPABILITY = "film.phonepost"
 
@@ -557,32 +559,8 @@ def _raw_findings(d):
 
 
 def _apply_accepted(raw, accepted):
-    raw_codes = {f["code"] for f in raw}
-    waived, extra = [], []
-    for entry in accepted or []:
-        entry = entry if isinstance(entry, dict) else {}
-        code = entry.get("code")
-        reason = str(entry.get("reason", "") or "").strip()
-        if not reason:
-            extra.append({
-                "code": "phonepost-accept-no-reason",
-                "severity": "error",
-                "message": "finding %r is accepted with "
-                           "no reason" % (code,),
-                "hint": "accept only with exact code + "
-                        "reason", "guarantee": "accepted"})
-        elif code not in raw_codes:
-            extra.append({
-                "code": "phonepost-accept-unknown-code",
-                "severity": "error",
-                "message": "accepted code %r matches no "
-                           "finding" % (code,),
-                "hint": "accept only a finding actually "
-                        "raised", "guarantee": "accepted"})
-        elif code not in waived:
-            waived.append(code)
-    final = [f for f in raw if f["code"] not in waived]
-    return final + extra, waived
+    return _gate_apply_accepted(
+        "phonepost", raw, accepted)
 
 
 def _evaluate(d):

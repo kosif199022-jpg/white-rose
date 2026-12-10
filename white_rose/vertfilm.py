@@ -44,6 +44,8 @@ from .gate_report import gate_report as _gate_report
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
 
 CAPABILITY = "film.vertfilm"
 
@@ -585,36 +587,9 @@ def _raw_findings(d):
 
 
 def _apply_accepted(raw, accepted):
-    final = []
-    known = {f["code"] for f in raw}
-    accepted_codes = set()
-    for entry in accepted or []:
-        if not isinstance(entry, dict) \
-                or not str(entry.get("reason")
-                           or "").strip():
-            final.append({
-                "code": "vertfilm-accept-no-reason",
-                "severity": "error",
-                "message": "accepted finding without a "
-                           "reason",
-                "hint": "give a reason for every waiver",
-                "guarantee": "accepted"})
-            continue
-        code = entry.get("code")
-        if code not in known:
-            final.append({
-                "code": "vertfilm-accept-unknown-code",
-                "severity": "error",
-                "message": "accepted unknown code %r"
-                           % (code,),
-                "hint": "waive only findings that exist",
-                "guarantee": "accepted"})
-            continue
-        accepted_codes.add(code)
-    waived = sorted(accepted_codes)
-    final.extend(f for f in raw
-                 if f["code"] not in accepted_codes)
-    return final, waived
+    return _gate_apply_accepted(
+        "vertfilm", raw, accepted,
+        errors_first=True)
 
 
 def _evaluate(d):
