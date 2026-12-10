@@ -1,0 +1,355 @@
+{
+  "capabilities": 153,
+  "vad_failure": {
+    "by_code": {
+      "vad-film-undeclared": 1,
+      "vad-no-segments": 1,
+      "vad-noise-floor-high": 1,
+      "vad-output-failed": 1,
+      "vad-peak-clipping": 1,
+      "vad-sha-mismatch": 1,
+      "vad-source-undeclared": 1,
+      "vad-speech-too-little": 1
+    },
+    "complete": false,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر الصوت مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تقسيم VAD بعتبة تكيّفية على إطارات",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة الكلام وحدود الفجوات",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول أدنى",
+          "stage": "bounds",
+          "status": "covered"
+        },
+        {
+          "note": "صدق الذروة وأرضية الضوضاء",
+          "stage": "levels",
+          "status": "covered"
+        },
+        {
+          "note": "هاش المقاطع مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ ffmpeg الفعلي خطوة لاحقة",
+          "stage": "cut",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 8,
+    "facts": {
+      "duration_s": 6.2,
+      "max_gap_s": 0.0,
+      "min_segment_s": 0.0,
+      "noise_floor_dbfs": -10.0,
+      "peak_dbfs": 2.5,
+      "segment_count": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "speech_ratio": 0.0,
+      "threshold_dbfs": -30.0
+    },
+    "findings": [
+      {
+        "code": "vad-film-undeclared",
+        "guarantee": "declared",
+        "hint": "declare film.name",
+        "message": "film name not declared",
+        "severity": "error"
+      },
+      {
+        "code": "vad-source-undeclared",
+        "guarantee": "declared",
+        "hint": "declare source.audio",
+        "message": "audio source not declared",
+        "severity": "error"
+      },
+      {
+        "code": "vad-no-segments",
+        "guarantee": "segments",
+        "hint": "segment real speech audio",
+        "message": "only 0 speech segments detected",
+        "severity": "error"
+      },
+      {
+        "code": "vad-speech-too-little",
+        "guarantee": "coverage",
+        "hint": "mostly silence is not a dua track",
+        "message": "speech ratio 0.0 under 0.03",
+        "severity": "error"
+      },
+      {
+        "code": "vad-peak-clipping",
+        "guarantee": "levels",
+        "hint": "normalise before segmenting",
+        "message": "peak 2.5 dBFS clips",
+        "severity": "error"
+      },
+      {
+        "code": "vad-noise-floor-high",
+        "guarantee": "levels",
+        "hint": "denoise or re-record",
+        "message": "noise floor -10.0 dBFS too high to trust VAD",
+        "severity": "error"
+      },
+      {
+        "code": "vad-sha-mismatch",
+        "guarantee": "output",
+        "hint": "pin the exact segments shipped",
+        "message": "sha256 does not pin the segment list",
+        "severity": "error"
+      },
+      {
+        "code": "vad-output-failed",
+        "guarantee": "output",
+        "hint": "fix the segmentation before shipping",
+        "message": "the VAD segmentation failed",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "vad_gate: 8 error(s), 0 warning(s), vad_ready=False — BLOCKED\n[vad-film-undeclared] film name not declared\n[vad-source-undeclared] audio source not declared\n[vad-no-segments] only 0 speech segments detected\n[vad-speech-too-little] speech ratio 0.0 under 0.03\n[vad-peak-clipping] peak 2.5 dBFS clips\n[vad-noise-floor-high] noise floor -10.0 dBFS too high to trust VAD\n[vad-sha-mismatch] sha256 does not pin the segment list\n[vad-output-failed] the VAD segmentation failed",
+    "vad_ready": false,
+    "vad_verified": false,
+    "waived": [],
+    "warnings": 0
+  },
+  "vad_segmented": {
+    "duration_s": 6.2,
+    "frame_count": 310,
+    "max_gap_s": 0.64,
+    "min_segment_s": 1.16,
+    "noise_floor_dbfs": -60.23,
+    "peak_dbfs": -7.2,
+    "sample_rate": 16000,
+    "segment_count": 3,
+    "segments": [
+      {
+        "duration_s": 1.36,
+        "end_s": 1.78,
+        "peak_dbfs": -7.2,
+        "rms_dbfs": -12.19,
+        "start_s": 0.42
+      },
+      {
+        "duration_s": 1.76,
+        "end_s": 4.18,
+        "peak_dbfs": -7.2,
+        "rms_dbfs": -12.0,
+        "start_s": 2.42
+      },
+      {
+        "duration_s": 1.16,
+        "end_s": 5.78,
+        "peak_dbfs": -7.21,
+        "rms_dbfs": -12.34,
+        "start_s": 4.62
+      }
+    ],
+    "sha256": "0eb1230a303dd87b802ceb2e4571795c0b2fd7af27c058621ad6b17a5130ec0b",
+    "silences": [
+      {
+        "duration_s": 0.42,
+        "end_s": 0.42,
+        "start_s": 0.0
+      },
+      {
+        "duration_s": 0.64,
+        "end_s": 2.42,
+        "start_s": 1.78
+      },
+      {
+        "duration_s": 0.44,
+        "end_s": 4.62,
+        "start_s": 4.18
+      },
+      {
+        "duration_s": 0.42,
+        "end_s": 6.2,
+        "start_s": 5.78
+      }
+    ],
+    "speech_ratio": 0.6903,
+    "speech_s": 4.28,
+    "status": "completed",
+    "threshold_dbfs": -48.23
+  },
+  "vad_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر الصوت مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تقسيم VAD بعتبة تكيّفية على إطارات",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة الكلام وحدود الفجوات",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول أدنى",
+          "stage": "bounds",
+          "status": "covered"
+        },
+        {
+          "note": "صدق الذروة وأرضية الضوضاء",
+          "stage": "levels",
+          "status": "covered"
+        },
+        {
+          "note": "هاش المقاطع مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ ffmpeg الفعلي خطوة لاحقة",
+          "stage": "cut",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "duration_s": 6.2,
+      "max_gap_s": 0.64,
+      "min_segment_s": 1.16,
+      "noise_floor_dbfs": -60.23,
+      "peak_dbfs": -7.2,
+      "segment_count": 3,
+      "sha256": "0eb1230a303dd87b802ceb2e4571795c0b2fd7af27c058621ad6b17a5130ec0b",
+      "speech_ratio": 0.6903,
+      "threshold_dbfs": -48.23
+    },
+    "findings": [],
+    "ok": true,
+    "text": "vad_gate: 0 error(s), 0 warning(s), vad_ready=True — SHIPS",
+    "vad_ready": true,
+    "vad_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "vad_warnings": {
+    "by_code": {
+      "vad-gap-long": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "note": "الفيلم ومصدر الصوت مُعلنان",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "تقسيم VAD بعتبة تكيّفية على إطارات",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "نسبة الكلام وحدود الفجوات",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "مرتبة داخل الصوت وبطول أدنى",
+          "stage": "bounds",
+          "status": "covered"
+        },
+        {
+          "note": "صدق الذروة وأرضية الضوضاء",
+          "stage": "levels",
+          "status": "covered"
+        },
+        {
+          "note": "هاش المقاطع مثبّت",
+          "stage": "output",
+          "status": "covered"
+        },
+        {
+          "note": "قصّ ffmpeg الفعلي خطوة لاحقة",
+          "stage": "cut",
+          "status": "new"
+        }
+      ],
+      "total": 6
+    },
+    "errors": 0,
+    "facts": {
+      "duration_s": 8.4,
+      "max_gap_s": 4.84,
+      "min_segment_s": 1.36,
+      "noise_floor_dbfs": -60.36,
+      "peak_dbfs": -7.2,
+      "segment_count": 2,
+      "sha256": "a9b527663825ac31ac1e57f96bb0356d3dc0ce3c78f426bb9940955dcc33fa39",
+      "speech_ratio": 0.3238,
+      "threshold_dbfs": -48.36
+    },
+    "findings": [
+      {
+        "code": "vad-gap-long",
+        "guarantee": "coverage",
+        "hint": "a long gap may be a missed phrase",
+        "message": "longest silence gap 4.84s",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "vad_gate: 0 error(s), 1 warning(s), vad_ready=False — SHIPS\n[vad-gap-long] longest silence gap 4.84s",
+    "vad_ready": false,
+    "vad_verified": false,
+    "waived": [],
+    "warnings": 1
+  }
+}
