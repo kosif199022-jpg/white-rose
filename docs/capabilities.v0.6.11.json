@@ -1076,5 +1076,12 @@
     "inputs": "film{name}, source{words[], audio}, measured? | known_words/words + asr_words[] + duration_s?, accepted?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "film.text_on_path",
+    "purpose": "بوابة تخطيط النص على مسار: ضع كلمات الدعاء/العنوان كاملة (تشكيلها سليم) بطول القوس على قوس أو منحنى، RTL من اليمين، بزاوية مماس لكل كلمة وهاش مثبّت للمواضع، واحكم على الإعلان والملاءمة والتباعد والزاوية والحرفية والمخرج — بخلاف lyric_layout التي تنسّق على سطر، هذه تضع الكلمات على مسار هندسي معلن وتقيس تجاوزه وانعطافه قبل الرسم",
+    "inputs": "film{name}, source{words[], path}, measured? | words + path_points[] + widths_px? + font_px? + gap_px? + direction? + align?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
