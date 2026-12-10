@@ -309,3 +309,6 @@ JavaScript وC وC++ وPerl وTcl. [الفحص والتشغيل](docs/MIGRATION-
 
 للمؤثرات اللي لها مكان داخل الصورة، `sound_stage` يوزّع الأصوات يمين وشمال
 ويحسب التأخير والشدة حسب المسافة. [مثال تشغيل وحدود التصدير](docs/MIGRATION-PRODUCTION-SOUND-STAGE.md).
+
+[نقش PostScript متحرك](docs/MIGRATION-POSTSCRIPT-ENGRAVING.md): مسارات دقيقة ملوّنة
+ينتجها Ghostscript، وتتحرك داخل لقطة الرسم العادية.
