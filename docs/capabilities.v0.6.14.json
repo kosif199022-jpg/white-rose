@@ -1587,5 +1587,19 @@
   "inputs": "board{name}, licence, title, segments, duration_s, fps?, width?, height?, merge_gap_s?, merge_dist?, scale_tol?, stiffness?, damping_ratio?, min_zoom?, max_zoom?, captions?, rendered? | title+segments+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.activeregion",
+  "purpose": "بوابة قصّ المنطقة النشطة: مستطيلات نشاط مؤقّتة تتّحد في نافذة النظر لكل إطار وتتوسّع بالحشو وتأخذ نسبة أبعاد الإطار وتحترم أقصى تكبير وتُحصر داخل الإطار، ومركز القصّ ولوغاريتم عرضه يخفّان أسيًّا نحو الهدف (الخروج أسرع من الدخول) ويثبت عبر الخمول القصير ثم يعود للإطار الكامل، واحتواء مساحة النشاط ونسبة مساحة القصّ ومسافة الكاميرا وذروة سرعتها وتغطية التعليقات وسرعة قراءتها تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, samples, duration_s, fps?, width?, height?, padding?, window_s?, max_zoom?, min_weight?, smoothing_tau_s?, hold_s?, captions?, rendered? | title+samples+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.edgesettle",
+  "purpose": "بوابة كاميرا الحافة والاستقرار: مرساة تثبت بينما يهتز المؤشر داخل منطقة ميتة حولها والحركات الدقيقة تُكبت وتُعدّ، ولا يعاد تثبيتها إلا عند حافة — خروج من المنطقة الميتة ثم استقرار داخل نصف قطر الاستقرار مدة الاستقرار أو حدث نقر/مفتاح — ومركز القصّ ولوغاريتم مقياسه يخفّان أسيًّا نحو المرساة ويُحصر داخل الإطار، والمشغّلات وزمن الثبات ومسافة الكاميرا وذروة سرعتها واحتواء المؤشر وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, deadzone_px?, settle_radius_px?, settle_s?, zoom?, smoothing_tau_s?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
