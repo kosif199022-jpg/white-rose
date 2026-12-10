@@ -245,6 +245,7 @@ python -m white_rose.produce examples/japan-night-production.json japan-night.mp
 أضف انتقال `dip_black` حول أي قطع محدد. يخف النور ثم يرجع من غير
 حذف فريم أو تغيير وقت القطع أو تمديد الفيديو. [التشغيل والدليل](docs/MIGRATION-0.6.13.md).
 أو استخدم `dip_color` لاختيار لون من المشهد نفسه. [المثال والتحقق](docs/MIGRATION-COLORED-DIP.md).
+أو استخدم `dissolve` لذوبان الصورة في أول اللقطة التالية من غير تغيير الصوت أو الترجمة. [الدليل](docs/MIGRATION-PICTURE-DISSOLVE.md).
 
 ## 0.6.14: الإضاءة تستجيب للصوت
 اختياريًا، يحلّل المشروع صوتًا محليًا ويضيف تغيرًا قصيرًا في الإضاءة على بدايات
