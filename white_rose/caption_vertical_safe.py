@@ -23,7 +23,7 @@ def _stamp(seconds):
     return f"0:{seconds//60:02d}:{seconds%60:02d}.00"
 
 
-def _mask_ass(text, count):
+def _mask_ass(text, count, *, opaque=False):
     # Use the identical layout/shaping, but let the dark border and shadow
     # count by painting every style component white over black.
     output = []
@@ -35,6 +35,9 @@ def _mask_ass(text, count):
             line = ",".join(cells)
         elif line.startswith("Dialogue: 0,"):
             layer, _, _, payload = line.split(",", 3)
+            if opaque:
+                # Only renderer-generated alpha overrides exist in this mode.
+                payload = re.sub(r"\\alpha&H[0-9A-F]{2}&", "", payload)
             line = ",".join((layer, _stamp(i), _stamp(i+1), payload))
             i += 1
         output.append(line)
@@ -71,11 +74,11 @@ def _boxes(metadata, count, safe_box):
     return out
 
 
-def verify(ff, ass, layout, count):
+def verify(ff, ass, layout, count, *, opaque=False):
     width,height = layout["canvas_px"]
     with tempfile.TemporaryDirectory(prefix="vertical-caption-", dir=ass.parent) as d:
         mask = Path(d)/"proof.ass"
-        mask.write_text(_mask_ass(ass.read_text(encoding="utf-8"), count), encoding="utf-8")
+        mask.write_text(_mask_ass(ass.read_text(encoding="utf-8"), count, opaque=opaque), encoding="utf-8")
         raw = local_edit.run_tool(ff, ["-nostdin","-v","error","-filter_threads","1",
                                        "-f","lavfi","-i",f"color=c=black:s={width}x{height}:r=1",
                                        "-vf","ass=filename=proof.ass:shaping=complex,"
