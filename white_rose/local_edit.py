@@ -53,7 +53,7 @@ def edit(project_path, output, *, pulse=None):
     fps=p.integer(opts.get("fps",24),12,30)
     clips=p.seq(opts.get("clips"),1,12)
     timeline=[]; cuts=[]; looks=[]; look_proofs=[]; hold_proofs=[]; n_frames=0
-    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]
+    reframes=[]; reframe_proofs=[]; reverses=[]; reverse_proofs=[]; auto_looks=[]
     for c in clips:
         if not isinstance(c,dict): raise ValueError("clip must be an object")
         f=input_file(c["file"],root,{".mp4",".mov",".m4v"})
@@ -81,7 +81,10 @@ def edit(project_path, output, *, pulse=None):
                                    "end_frame_exclusive":n_frames+frames,**reframe})
         cuts.append((f,start,frames,hold))
         reframes.append(reframe)
-        looks.append(production_look.compile_grade(c["grade"]) if "grade" in c else None)
+        grade=c.get("grade")
+        auto=isinstance(grade,dict) and "auto" in grade
+        auto_looks.append(production_look.read_auto(grade,frames=active) if auto else None)
+        looks.append(production_look.compile_grade(grade) if "grade" in c and not auto else None)
         timeline.append({"start_frame":n_frames,"end_frame_exclusive":n_frames+frames})
         n_frames+=frames
     dips, opening_blends, transition_receipts=transitions.compile_picture(opts.get("transitions",[]), [cut[2] for cut in cuts])
@@ -111,6 +114,16 @@ def edit(project_path, output, *, pulse=None):
         for i,(src,start,frames,hold) in enumerate(cuts):
             target=temp/f"piece{i:03}.mp4"
             look_filter=""
+            reframe=reframes[i]
+            crop=clip_reframe.crop_filter(reframe) if reframe else ""
+            input_args=["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
+                        "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn"]
+            if auto_looks[i] is not None:
+                sample=run_tool(ff,common+input_args+["-vf",f"fps={fps}"+crop
+                          +production_look.sample_filter(auto_looks[i][0]),
+                          "-frames:v","1","-c:v","rawvideo","-threads","1","-f","rawvideo","pipe:1"],
+                          stdout=True)
+                looks[i]=production_look.compile_auto(sample,auto_looks[i])
             if looks[i] is not None:
                 cube, look_proof=looks[i]
                 (temp/production_look.LUT_NAME).write_bytes(cube.encode("ascii"))
@@ -118,8 +131,6 @@ def edit(project_path, output, *, pulse=None):
                 look_proofs.append({"shot":i,"start_frame":timeline[i]["start_frame"],
                                     "end_frame_exclusive":timeline[i]["end_frame_exclusive"],
                                     **look_proof})
-            reframe=reframes[i]
-            crop=clip_reframe.crop_filter(reframe) if reframe else ""
             size=(f",scale={width}:{height}" if reframe
                   else f",scale={width}:{height}:force_original_aspect_ratio=decrease")
             pad="" if reframe else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
@@ -128,8 +139,7 @@ def edit(project_path, output, *, pulse=None):
                   +(reverse_picture.filter_suffix(frames) if reverses[i] else "")
                   +audio_pulse.filter_suffix(pulse,timeline[i]["start_frame"],frames)
                   +transitions.filter_suffix(frames,*dips[i]))
-            run_tool(ff,common+["-protocol_whitelist","file","-f","mov","-ss",f"{start/1000:.3f}",
-                        "-threads","2","-i",src,"-map","0:v:0","-an","-sn","-dn","-vf",filt,
+            run_tool(ff,common+input_args+["-vf",filt,
                         "-frames:v",str(frames)]+encoding+[str(target)],cwd=temp if look_filter else None)
             if i in opening_blends:
                 blended=temp/f"blend{i:03}.mp4"
