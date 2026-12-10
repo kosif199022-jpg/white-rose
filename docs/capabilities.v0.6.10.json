@@ -1517,5 +1517,12 @@
   "inputs": "board{name}, licence, title, events, width?, height?, fps?, duration_s?, zoom?, spotlight_radius?, smoothing?, rendered? | title+events, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.openscreen",
+  "purpose": "بوابة تحرير مشروع التسجيل الشاشي: مقاطع مصدر تُقصّ وتُسرَّع في خط مخرجات بدقة الإطار، وقصّ داخل المصدر وحشوة خلفية ونصف قطر زوايا يُقاسان وتشوه النسبة يُسمّى، ومناطق تكبير مخففة بمقياس ومركز مستوفَين لكل إطار وقصّها الفعّال يُحصر داخل القصّ الأساسي، وعيّنات مؤشر مملّسة سفرها يُقاس قبل/بعد، وتغطية التعليقات وسرعة قراءتها تُقاسان، وورقة PNG وخط SVG زمني وفصول ffmetadata وبيان مونتاج قبل الشحن",
+  "inputs": "board{name}, licence, title, clips, width?, height?, fps?, padding?, corner_radius?, background?, cursor_smoothing?, rendered? | title+clips, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
