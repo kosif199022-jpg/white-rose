@@ -1,0 +1,480 @@
+{
+ "capabilities": 208,
+ "flowdesc_failure": {
+  "by_code": {
+   "flowdesc-decision-gap": 1,
+   "flowdesc-licence": 1,
+   "flowdesc-unreachable": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "roled",
+    "numbered",
+    "gapped",
+    "described",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "logic role per node",
+     "stage": "roled",
+     "status": "covered"
+    },
+    {
+     "note": "topological steps, cycles named",
+     "stage": "numbered",
+     "status": "covered"
+    },
+    {
+     "note": "branches/orphans/dead ends",
+     "stage": "gapped",
+     "status": "covered"
+    },
+    {
+     "note": "flow text + SVG + PNG sheet",
+     "stage": "described",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 2,
+  "facts": {
+   "edges": 5,
+   "longest_path": [
+    "brief",
+    "shots",
+    "ok",
+    "render",
+    "publish"
+   ],
+   "nodes": 6,
+   "numbered": 6,
+   "sha256": "db53afbd376093eb8be544567f30271841097a527ccaac4f8088546266d9a5c3"
+  },
+  "findings": [
+   {
+    "code": "flowdesc-licence",
+    "guarantee": "declared",
+    "hint": "declare MIT; the canvas host stays outside",
+    "message": "licence 'GPL-3.0' is not MIT",
+    "severity": "error"
+   },
+   {
+    "code": "flowdesc-decision-gap",
+    "guarantee": "gapped",
+    "hint": "give every decision labelled branches",
+    "message": "decision(s) without two labelled branches: ['ok']",
+    "severity": "error"
+   },
+   {
+    "code": "flowdesc-unreachable",
+    "guarantee": "gapped",
+    "hint": "connect them to the flow",
+    "message": "node(s) unreachable from start: ['revise']",
+    "severity": "warning"
+   }
+  ],
+  "flowdesc_ready": false,
+  "flowdesc_verified": true,
+  "ok": false,
+  "text": "flowdesc: 2 error(s), 1 warning(s), flowdesc_ready=False — BLOCKED\n[flowdesc-licence] licence 'GPL-3.0' is not MIT\n[flowdesc-decision-gap] decision(s) without two labelled branches: ['ok']\n[flowdesc-unreachable] node(s) unreachable from start: ['revise']",
+  "waived": [],
+  "warnings": 1
+ },
+ "flowdesc_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "roled",
+    "numbered",
+    "gapped",
+    "described",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "logic role per node",
+     "stage": "roled",
+     "status": "covered"
+    },
+    {
+     "note": "topological steps, cycles named",
+     "stage": "numbered",
+     "status": "covered"
+    },
+    {
+     "note": "branches/orphans/dead ends",
+     "stage": "gapped",
+     "status": "covered"
+    },
+    {
+     "note": "flow text + SVG + PNG sheet",
+     "stage": "described",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "edges": 6,
+   "longest_path": [
+    "brief",
+    "shots",
+    "ok",
+    "render",
+    "publish"
+   ],
+   "nodes": 6,
+   "numbered": 6,
+   "sha256": "3db037d03a250f207fb6996f576ad77c142f886e567d6919d0e039000a81767d"
+  },
+  "findings": [],
+  "flowdesc_ready": true,
+  "flowdesc_verified": true,
+  "ok": true,
+  "text": "flowdesc: 0 error(s), 0 warning(s), flowdesc_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "flowdesc_warnings": {
+  "by_code": {
+   "flowdesc-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "roled",
+    "numbered",
+    "gapped",
+    "described",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "film, MIT licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "logic role per node",
+     "stage": "roled",
+     "status": "covered"
+    },
+    {
+     "note": "topological steps, cycles named",
+     "stage": "numbered",
+     "status": "covered"
+    },
+    {
+     "note": "branches/orphans/dead ends",
+     "stage": "gapped",
+     "status": "covered"
+    },
+    {
+     "note": "flow text + SVG + PNG sheet",
+     "stage": "described",
+     "status": "covered"
+    },
+    {
+     "note": "deterministic, hashed",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "edges": 6,
+   "longest_path": [
+    "brief",
+    "shots",
+    "ok",
+    "render",
+    "publish"
+   ],
+   "nodes": 7,
+   "numbered": 7,
+   "sha256": "122773bff24f2126f27b873be04b8edd8f61d37ddafdc8e844bb94fe1d69b9e4"
+  },
+  "findings": [
+   {
+    "code": "flowdesc-unlabelled",
+    "guarantee": "described",
+    "hint": "label every node",
+    "message": "unlabelled node(s): ['blank']",
+    "severity": "warning"
+   }
+  ],
+  "flowdesc_ready": true,
+  "flowdesc_verified": true,
+  "ok": true,
+  "text": "flowdesc: 0 error(s), 1 warning(s), flowdesc_ready=True — SHIPS\n[flowdesc-unlabelled] unlabelled node(s): ['blank']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "edges": [
+   {
+    "from": "brief",
+    "id": "brief->shots",
+    "label": "",
+    "to": "shots"
+   },
+   {
+    "from": "shots",
+    "id": "shots->ok",
+    "label": "",
+    "to": "ok"
+   },
+   {
+    "from": "ok",
+    "id": "ok->render",
+    "label": "yes",
+    "to": "render"
+   },
+   {
+    "from": "ok",
+    "id": "ok->revise",
+    "label": "no",
+    "to": "revise"
+   },
+   {
+    "from": "render",
+    "id": "render->publish",
+    "label": "",
+    "to": "publish"
+   },
+   {
+    "from": "revise",
+    "id": "revise->publish",
+    "label": "",
+    "to": "publish"
+   }
+  ],
+  "flow_text": "1. [start] Brief -> shots\n2. [step] Shots -> ok\n3. [decision] Approved? -> revise (no), render (yes)\n4. [step] Render -> publish\n5. [step] Revise -> publish\n6. [end] Publish",
+  "nodes": [
+   {
+    "id": "brief",
+    "kind": "card",
+    "label": "Brief",
+    "role": "start",
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "id": "shots",
+    "kind": "card",
+    "label": "Shots",
+    "role": "step",
+    "x": 200.0,
+    "y": 0.0
+   },
+   {
+    "id": "ok",
+    "kind": "shape",
+    "label": "Approved?",
+    "role": "decision",
+    "x": 400.0,
+    "y": 0.0
+   },
+   {
+    "id": "render",
+    "kind": "card",
+    "label": "Render",
+    "role": "step",
+    "x": 600.0,
+    "y": 0.0
+   },
+   {
+    "id": "revise",
+    "kind": "sticky",
+    "label": "Revise",
+    "role": "step",
+    "x": 600.0,
+    "y": 160.0
+   },
+   {
+    "id": "publish",
+    "kind": "card",
+    "label": "Publish",
+    "role": "end",
+    "x": 800.0,
+    "y": 80.0
+   }
+  ],
+  "sha256": "3db037d03a250f207fb6996f576ad77c142f886e567d6919d0e039000a81767d",
+  "stats": {
+   "dead_ends": [],
+   "decision_gaps": [],
+   "decisions": [
+    {
+     "branches": [
+      {
+       "label": "no",
+       "to": "revise"
+      },
+      {
+       "label": "yes",
+       "to": "render"
+      }
+     ],
+     "id": "ok"
+    }
+   ],
+   "duplicate_labels": {},
+   "edges": 6,
+   "ends": [
+    "publish"
+   ],
+   "in_cycle": [],
+   "longest_path": [
+    "brief",
+    "shots",
+    "ok",
+    "render",
+    "publish"
+   ],
+   "max_depth": 4,
+   "nodes": 6,
+   "numbered": 6,
+   "orphans": [],
+   "roles": {
+    "decision": 1,
+    "end": 1,
+    "input": 0,
+    "note": 0,
+    "output": 0,
+    "start": 1,
+    "step": 3
+   },
+   "starts": [
+    "brief"
+   ],
+   "unlabelled": [],
+   "unreachable": []
+  },
+  "steps": [
+   {
+    "depth": 0,
+    "id": "brief",
+    "kind": "card",
+    "label": "Brief",
+    "n": 1,
+    "next": [
+     {
+      "label": "",
+      "to": "shots"
+     }
+    ],
+    "role": "start",
+    "text": "1. [start] Brief -> shots"
+   },
+   {
+    "depth": 1,
+    "id": "shots",
+    "kind": "card",
+    "label": "Shots",
+    "n": 2,
+    "next": [
+     {
+      "label": "",
+      "to": "ok"
+     }
+    ],
+    "role": "step",
+    "text": "2. [step] Shots -> ok"
+   },
+   {
+    "depth": 2,
+    "id": "ok",
+    "kind": "shape",
+    "label": "Approved?",
+    "n": 3,
+    "next": [
+     {
+      "label": "no",
+      "to": "revise"
+     },
+     {
+      "label": "yes",
+      "to": "render"
+     }
+    ],
+    "role": "decision",
+    "text": "3. [decision] Approved? -> revise (no), render (yes)"
+   },
+   {
+    "depth": 3,
+    "id": "render",
+    "kind": "card",
+    "label": "Render",
+    "n": 4,
+    "next": [
+     {
+      "label": "",
+      "to": "publish"
+     }
+    ],
+    "role": "step",
+    "text": "4. [step] Render -> publish"
+   },
+   {
+    "depth": 3,
+    "id": "revise",
+    "kind": "sticky",
+    "label": "Revise",
+    "n": 5,
+    "next": [
+     {
+      "label": "",
+      "to": "publish"
+     }
+    ],
+    "role": "step",
+    "text": "5. [step] Revise -> publish"
+   },
+   {
+    "depth": 4,
+    "id": "publish",
+    "kind": "card",
+    "label": "Publish",
+    "n": 6,
+    "next": [],
+    "role": "end",
+    "text": "6. [end] Publish"
+   }
+  ]
+ },
+ "sha256": "49eb3dcd5b866f22d90e7359918e18901c9f5a3d7380d1ac6027ea20ee6e1369"
+}
