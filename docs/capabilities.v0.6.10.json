@@ -63,6 +63,34 @@
   "external_calls": false
  },
  {
+  "id": "film.metro",
+  "purpose": "بوابة Metro-ASR: فكّ شعاع بادئة CTC لإطارات 40ms برأس لغة n-gram قابل للفصل يصوّت alpha/beta والجشع بجانبه فتغيير نموذج اللغة ظاهر، ونطاقات كلمات وتبديل لغوي مقيس وإيصال تبديل رأس مثبّت بهاش الصوتيات — تحكم على فكّ ASR المصري نفسه قبل الشحن",
+  "inputs": "film{name}, licence, wer?, frames[], mode?, beam_width?, language_head?, previous_head?, alpha?, beta?, frame_seconds?, rendered? | frames, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.tinyvoca",
+  "purpose": "بوابة خلفية TTS فصحى صغيرة: طلب يُجمَّع بتوسيع أرقام محلي مدرج وتغطية تشكيل مقيسة وفصحى فقط وقطع جُمل محدودة وميزانية عينات 24kHz وعلم مسودة فقط أبدًا لا يستبدل صوتًا مرجعيًا — تحكم على طلب التوليف نفسه قبل الشحن",
+  "inputs": "film{name}, licence, wer?, text, voice?, dialect?, sample_rate?, diacritizer?, rate?, rendered? | text, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.deadcode",
+  "purpose": "بوابة تدقيق الكود الميت: دالة خاصة على المستوى الأعلى لا يظهر اسمها في موضع آخر من وحدتها ولا في نص خارجي معلن ميتة، واسم معرّف مرتين تظليل يُظهَر، والعامة API أبدًا لا تُعدّ ميتة، وذكر السلسلة مرجع متحفظ — تحكم على نص المصدر نفسه قبل الشحن",
+  "inputs": "film{name}, module, source_text, external_texts?, allow?, rendered? | source_text, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.cohere",
+  "purpose": "بوابة خلفية ASR بتوقيت كلمات أصلي: كلمات حرفية مؤقّتة تُجمَّع وتُفحص بشبكة بيئة مقيسة (10ms/80ms، خارج الشبكة مدرج أبدًا لا يُقرَّب) وفرق نص منظَّف بمفاتيح مطوية يسقط الحشوات فقط والإدخال/الاستبدال يُظهَران، ولغة صريحة تحت 4 ثوانٍ وتوافق لغة مكشوفة مقيس — بخلاف محوّل المقاطع، هذه تحكم على نتيجة توقيت الكلمات الأصلي نفسها",
+  "inputs": "film{name}, source{engine,licence,wer_percent}, words[], mode?, language?, detected_language?, detect_confidence?, duration_s?, runtime?, clean_text?, rendered? | words, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.ctc",
   "purpose": "بوابة فكّ CTC بمرور واحد وتوقيت الكلمات: احتمالات رموز لكل إطار تُفكّ جشعًا بانهيار التكرار وفصل الفراغ (تكرار عبر فراغ يُصدَر مرتين) وكلمات ببداية/نهاية من امتدادات الإطارات، ودرجة CTC واحتمال المفكّك منفصلتان أبدًا لا تُدمجان، وخلاف المفكّك وحصة البديل التناسبي يُظهَران — بخلاف جريانات الفونيمات، هذه تفكّ تيار رموز CTC نفسه وتحكم عليه",
   "inputs": "film{name}, source{engine,licence,wer_percent,fallback_share}, frames[], frame_seconds?, blank?, token_kind?, decoder_words?, rendered? | frames, accepted?",
