@@ -1,0 +1,266 @@
+{
+ "capabilities": 172,
+ "retake_failure": {
+  "by_code": {
+   "retake-film-undeclared": 1,
+   "retake-output-failed": 1,
+   "retake-rendered-mismatch": 1,
+   "retake-source-undeclared": 1
+  },
+  "complete": false,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "confidence",
+    "cuts",
+    "joins",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, script, takes",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script word in some take",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "best take per word, floor gated",
+     "stage": "confidence",
+     "status": "covered"
+    },
+    {
+     "note": "pause-midpoint cuts, RMS match",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "equal-power crossfade, jump/clip",
+     "stage": "joins",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 4,
+  "facts": {
+   "duration_s": 1.674,
+   "max_join_jump": 0.0,
+   "min_confidence": 0.93,
+   "peak": 0.4,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "takes_used": [
+    "take-1",
+    "take-2"
+   ],
+   "words": 4
+  },
+  "findings": [
+   {
+    "code": "retake-film-undeclared",
+    "guarantee": "declared",
+    "hint": "declare film.name",
+    "message": "film not declared",
+    "severity": "error"
+   },
+   {
+    "code": "retake-source-undeclared",
+    "guarantee": "declared",
+    "hint": "declare source (takes origin + date)",
+    "message": "takes source not declared",
+    "severity": "error"
+   },
+   {
+    "code": "retake-rendered-mismatch",
+    "guarantee": "output",
+    "hint": "ship retake_splice(...) verbatim",
+    "message": "shipped audio is not the re-derived best-take splice",
+    "severity": "error"
+   },
+   {
+    "code": "retake-output-failed",
+    "guarantee": "output",
+    "hint": "fix the job before shipping",
+    "message": "the retake splice job failed",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "retake_ready": false,
+  "retake_verified": false,
+  "text": "retake: 4 error(s), 0 warning(s), retake_ready=False — BLOCKED\n[retake-film-undeclared] film not declared\n[retake-source-undeclared] takes source not declared\n[retake-rendered-mismatch] shipped audio is not the re-derived best-take splice\n[retake-output-failed] the retake splice job failed",
+  "waived": [],
+  "warnings": 0
+ },
+ "retake_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "confidence",
+    "cuts",
+    "joins",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, script, takes",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script word in some take",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "best take per word, floor gated",
+     "stage": "confidence",
+     "status": "covered"
+    },
+    {
+     "note": "pause-midpoint cuts, RMS match",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "equal-power crossfade, jump/clip",
+     "stage": "joins",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 1.674,
+   "max_join_jump": 0.0,
+   "min_confidence": 0.93,
+   "peak": 0.4,
+   "sha256": "6551e5f3edc5b2ca76e204cb47eae1f8f250dcb2604abb50c0a3aa6714613f94",
+   "takes_used": [
+    "take-1",
+    "take-2"
+   ],
+   "words": 4
+  },
+  "findings": [],
+  "ok": true,
+  "retake_ready": true,
+  "retake_verified": true,
+  "text": "retake: 0 error(s), 0 warning(s), retake_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "retake_warnings": {
+  "by_code": {
+   "retake-confidence-thin": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 6,
+   "guarantees": [
+    "declared",
+    "coverage",
+    "confidence",
+    "cuts",
+    "joins",
+    "output"
+   ],
+   "pipeline": [
+    {
+     "note": "film, source, script, takes",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script word in some take",
+     "stage": "coverage",
+     "status": "covered"
+    },
+    {
+     "note": "best take per word, floor gated",
+     "stage": "confidence",
+     "status": "covered"
+    },
+    {
+     "note": "pause-midpoint cuts, RMS match",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "equal-power crossfade, jump/clip",
+     "stage": "joins",
+     "status": "covered"
+    },
+    {
+     "note": "output re-derived, sha",
+     "stage": "output",
+     "status": "covered"
+    }
+   ],
+   "total": 6
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 1.674,
+   "max_join_jump": 0.0,
+   "min_confidence": 0.7,
+   "peak": 0.4,
+   "sha256": "cab7332b6597cbb623223e912bed16243518d3ca2cf87ee75b4d32aa8b495d74",
+   "takes_used": [
+    "take-1",
+    "take-2"
+   ],
+   "words": 4
+  },
+  "findings": [
+   {
+    "code": "retake-confidence-thin",
+    "guarantee": "confidence",
+    "hint": "prefer takes >= 0.75",
+    "message": "weakest chosen word 0.70 confident",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "retake_ready": false,
+  "retake_verified": false,
+  "text": "retake: 0 error(s), 1 warning(s), retake_ready=False — SHIPS\n[retake-confidence-thin] weakest chosen word 0.70 confident",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "duration_s": 1.674,
+  "max_join_jump": 0.0,
+  "min_confidence": 0.93,
+  "pcm_sha256": "cee763a8027057aea7ce7e66962c15a0de4ce6ea441a90ac7c9513d5a9b8bbde",
+  "peak": 0.4,
+  "sha256": "6551e5f3edc5b2ca76e204cb47eae1f8f250dcb2604abb50c0a3aa6714613f94",
+  "status": "completed",
+  "takes_used": [
+   "take-1",
+   "take-2"
+  ],
+  "words": 4
+ },
+ "sha256": "73c2589ea3e693d2f222d76c50a969ef1dd83b070c9e537c3f1154b491cd12e3"
+}
