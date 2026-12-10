@@ -1069,5 +1069,12 @@
     "inputs": "film{name}, source{audio}, measured? | samples[] + sample_rate? + threshold_db? + min_speech_s? + min_silence_s? + pad_s?, accepted?",
     "status": "implemented_unverified",
     "external_calls": false
+  },
+  {
+    "id": "film.lyric_anchor",
+    "purpose": "بوابة مرساة الكلمات المعروفة: حاذِ كلمات الدعاء/الأغنية الحرفية تسلسليًا إلى توقيتات ASR بتشابه مُطبَّع عربيًا، وثبّت المرساة على توقيتها واستوفِ ما فات ASR أو سمعه خطأ بين الجيران، مع هاش مثبّت، واحكم على الإعلان والمرساة والتغطية والتوقيت والحرفية والمخرج — بخلاف word_caption التي تجمّع توقيتات جاهزة، هذه تصنع التوقيتات من نص معروف وتوقيتات خام",
+    "inputs": "film{name}, source{words[], audio}, measured? | known_words/words + asr_words[] + duration_s?, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
   }
 ]
