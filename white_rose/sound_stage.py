@@ -11,6 +11,7 @@ from .production import integer, num, seq
 
 RATE = 48000
 FADE = 240
+ATTACK, RELEASE = 960, 3840
 KEYS = {"file", "frame", "distance_m", "lateral_m", "level_db"}
 
 
@@ -31,8 +32,45 @@ def _read(path, limit):
     return raw
 
 
+def _mix_bed(spec, root, total, receipts, bus):
+    """Attenuate only the bed, following actual (delayed) cue windows."""
+    source = input_file(spec["bed"], root, {".wav"})
+    duck = num(spec["duck_db"], -24, -3)
+    depth = 1 - 10**(duck/20)
+    try:
+        with wave.open(source, "rb") as wav:
+            ch, sw, rate, count, kind, _ = wav.getparams()
+            if (ch, sw, rate, count, kind) != (2, 2, RATE, total, "NONE"):
+                raise ValueError("sound_stage bed must be full-length stereo 48 kHz PCM16 WAV")
+            raw = wav.readframes(total)
+            if len(raw) != 4*total:
+                raise ValueError("truncated sound_stage bed")
+    except (EOFError, wave.Error) as exc:
+        raise ValueError("invalid sound_stage bed WAV") from exc
+    background = array("h")
+    background.frombytes(raw)
+    if sys.byteorder != "little":
+        background.byteswap()
+    reduction = array("d", [0]) * total
+    for e in receipts:
+        start, end = e["heard_start_sample"], e["heard_end_sample_exclusive"]
+        for i in range(max(0,start-ATTACK), min(total,end+RELEASE)):
+            ramp = min(1, (i-start+ATTACK)/ATTACK, (end+RELEASE-i)/RELEASE)
+            reduction[i] = max(reduction[i], depth*ramp)
+    for i, amount in enumerate(reduction):
+        j = 2*i
+        bus[j] += background[j] * (1-amount)
+        bus[j+1] += background[j+1] * (1-amount)
+    return {"file": Path(source).name, "input_pcm_sha256": sha256(raw).hexdigest(),
+            "duck_db": duck, "attack_samples": ATTACK, "release_samples": RELEASE,
+            "overlaps": "strongest_only", "unchanged_outside_cue_envelopes_before_aac": True}
+
+
 def mix(spec, root, frames, fps, target):
-    cues = seq(spec, 1, 12)
+    bed = isinstance(spec, dict)
+    if bed and spec.keys() != {"cues", "bed", "duck_db"}:
+        raise ValueError("sound_stage with a bed needs cues, bed and duck_db")
+    cues = seq(spec["cues"] if bed else spec, 1, 12)
     total = round(frames * RATE / fps)
     # Accumulate without integer truncation until all tracks have been summed.
     bus = array("d", [0]) * (2*total)
@@ -70,6 +108,7 @@ def mix(spec, root, frames, fps, target):
             "delay_samples": delay, "pan": round(pan, 6), "left_gain": round(left, 9),
             "right_gain": round(right, 9), "input_pcm_sha256": sha256(raw).hexdigest(),
         })
+    bed_proof = _mix_bed(spec, root, total, receipts, bus) if bed else None
     pcm = array("h")
     peak = 0
     for sample in bus:
@@ -86,4 +125,5 @@ def mix(spec, root, frames, fps, target):
         wav.writeframes(data)
     return {"type": "picture_cue_stereo_stage", "channels": 2, "sample_rate": RATE,
             "sample_count": total, "edge_ramp_samples": FADE, "peak_pcm": peak, "events": receipts,
-            "mix_pcm_sha256": sha256(data).hexdigest(), "preserves_original_audio_packets": False}
+            "mix_pcm_sha256": sha256(data).hexdigest(), "preserves_original_audio_packets": False,
+            **({"bed":bed_proof} if bed else {})}
