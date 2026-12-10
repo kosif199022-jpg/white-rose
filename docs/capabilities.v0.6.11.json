@@ -1489,5 +1489,19 @@
   "inputs": "demo{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.animatic",
+  "purpose": "بوابة الأنيماتيك القابل للبحث: لوحات ستوري بورد تُبلّط الخط الزمني بدقة الإطار وأي زمن يُبحث عنه فيرجع اللوحة والإزاحة والإطار والكاميرا المستوفاة ومزج الانتقال، وحركة الكاميرا والانتقالات تُقاس مقابل الجارين، وكلمات الحوار تقود المدة الغائبة وتتحقق من المعلنة، والصامت والطويل والساكن والسريع وغياب إشارة الصوت تُسمّى، والتعليقات SRT وفصول ffmetadata وبيان concat وورقة PNG وخط SVG قبل الشحن",
+  "inputs": "board{name}, licence, title, panels, width?, height?, fps?, seek_times?, rendered? | title+panels, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.aidemo",
+  "purpose": "بوابة إعادة تشغيل الستوري بورد: خطوات انتقال/نقر/كتابة/تمرير/انتظار/تأكيد/تحويم تُبلّط بدقة الإطار وكل فعل يحمل هدفه أو رابطه أو نصه، ومسار المؤشر يُقاس ويُستوفى بتنعيم عند أي زمن، وقصّ التكبير التلقائي يُحصر داخل الإطار والأهداف الصغيرة تُسمّى، وخطوات التأكيد تثبّت النص المتوقع، وكلمات السرد تقود المدة الغائبة وتتحقق من المعلنة، والتعليقات SRT وبيان إعادة التشغيل وورقة PNG وخط SVG قبل الشحن",
+  "inputs": "board{name}, licence, title, steps, width?, height?, fps?, rendered? | title+steps, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
