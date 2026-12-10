@@ -1,0 +1,72 @@
+"""اختبارات جسم تقرير البوابة المشترك (تدقيق
+2026-12-10 مقابل شريحة القلم gate-report audit
+collapse 79 reports into _gate_report حتى
+57d5f77): 51 جسم ``*_report`` مطابقًا عبر وحدات
+البوابات طُوي في ``gate_report`` المشترك،
+والتقارير ذات الحقول الخاصة بقيت منفصلة."""
+import pathlib
+import unittest
+
+from white_rose import feedback, gate_report, scatter
+
+
+class GateReportTests(unittest.TestCase):
+    def test_counts_and_text_synthetic(self):
+        def check(plan):
+            return {"ok": False, "errors": 2, "warnings": 1,
+                    "findings": [{"code": "a"}, {"code": "a"},
+                                 {"code": "b"}]}
+        out = gate_report.gate_report(
+            check, lambda plan: "txt:" + plan, "dawn")
+        self.assertEqual(out["by_code"], {"a": 2, "b": 1})
+        self.assertEqual(out["text"], "txt:dawn")
+        self.assertEqual(out["errors"], 2)
+
+    def test_feedback_delegate_exact(self):
+        bundle = {"film": {"name": "dawn-feedback"},
+                  "licence": "GPL-3.0",
+                  "canvas": {"width": 720, "height": 1280},
+                  "items": [], "resolutions": [],
+                  "status": "completed", "accepted": []}
+        bundle["rendered"] = feedback.feedback_compile(
+            bundle["canvas"], [], [])
+        report = feedback.feedback_report(
+            feedback.feedback_plan(bundle))
+        self.assertEqual(report["by_code"],
+                         {"feedback-licence": 1,
+                          "feedback-none": 1})
+        self.assertIn("BLOCKED", report["text"])
+
+    def test_scatter_delegate_exact(self):
+        bundle = {"film": {"name": "dawn-scatter"},
+                  "licence": "MIT",
+                  "canvas": {"width": 720, "height": 1280},
+                  "count": 10, "seed": 7,
+                  "status": "completed", "accepted": []}
+        bundle["rendered"] = scatter.scatter_compile(
+            bundle["canvas"], count=10, seed=7)
+        report = scatter.scatter_report(
+            scatter.scatter_plan(bundle))
+        self.assertEqual(report["by_code"],
+                         {"scatter-no-exclusions": 1})
+        self.assertIn("SHIPS", report["text"])
+
+    def test_single_implementation(self):
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count("return _gate_report(")
+        self.assertEqual(delegates, 51)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count('by_code[finding["code"]]'), 1)
+
+    def test_no_capability_registered(self):
+        self.assertFalse(hasattr(gate_report, "HANDLERS"))
+        self.assertFalse(hasattr(gate_report, "INFO"))
+
+
+if __name__ == "__main__":
+    unittest.main()

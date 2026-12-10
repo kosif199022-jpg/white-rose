@@ -2,7 +2,7 @@ from unittest.mock import patch
 from white_rose import studio_ready as s
 i=s.inventory()
 c=i["workforce_catalog"]
-assert i["sources"]==32
+assert i["sources"]==39
 assert len(c["entries"])==173==len({v["name"] for v in c["entries"]})
 assert sum(e["evidence"]=="verified_in_pinned_linux_receipt" for e in c["entries"])==71
 with patch.object(s.shutil,"which",return_value=None):
