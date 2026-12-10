@@ -4,14 +4,16 @@
 القلم الحي ``pen_director.py`` (وضع المخرج: ``direct()`` يكتب
 برومبت توليد صور مفصّلًا من القواعد، و``critique()`` يقيّم
 وصف مشهد مقابل القواعد نفسها ويراجع البرومبت عند المخالفة).
-لا نسخ حرفي ولا استيراد من القلم: القواعد الـ 102 هنا بيانات
+لا نسخ حرفي ولا استيراد من القلم: القواعد الـ 114 هنا بيانات
+(تشمل مبادئ الحركة الاثني عشر PRINCIPLE-01..12 لنوع figure
+وحده، لأن الشخصيتين تتحركان فتُوجَّه اللقطة وحركتها معًا)
 بصياغة الوردة الخاصة (العناوين والتوجيهات مكتوبة من فهم
 النموذج)، والدوال والفحوصات مكتوبة من الصفر.
 
 المكتبة القياسية فقط. المخرج يكتب برومبتات وينقد نصًا فقط؛
 لا يولّد صورًا ولا فيديو ولا يتصل بأي خدمة.
 
-القاعدة الأصلب في الوردة، فوق القواعد الـ 102: الشخصيتان
+القاعدة الأصلب في الوردة، فوق القواعد الـ 114: الشخصيتان
 فقط هما المسموح بهما في أي مشهد — بنت بضفيرة طويلة ومعطف
 خمري وحذاء أحمر، وولد بشعر مجعد ونظارة سوداء ووشاح خمري
 ومعطف رمادي. لا شخصية ثالثة ولا أسماء مخترعة لهما، والبرومبت
@@ -30,7 +32,7 @@ BOY = ("a boy with curly brown hair, black glasses, maroon scarf "
        "and grey coat")
 CHARACTERS_LINE = GIRL + "; " + BOY
 
-# القواعد الـ 102 كبيانات: id -> {title, group, kinds, note}.
+# القواعد الـ 114 كبيانات: id -> {title, group, kinds, note}.
 # العناوين والملاحظات صياغة خاصة من فهم النموذج المدروس.
 RULES = {
     # --- الشبه والشخصية ---
@@ -425,10 +427,54 @@ RULES.update({
                  "note": "جذور الوحدة تنظم التكرار حول الدائرة."},
 })
 
+RULES.update({
+    # --- مبادئ الحركة الاثنا عشر (PRINCIPLE-01..12) ---
+    # القائمة الكلاسيكية المعروفة لمبادئ التحريك، بصياغة الوردة
+    # الخاصة؛ لنوع figure وحده لأن الشخصيتين تتحركان، فتُوجَّه
+    # اللقطة وحركتها معًا. مبالغة المبدأ 10 حركةٌ فوق الحقيقي
+    # بقليل، لا كاريكاتير ملامح (COLLIER-5 يبقى حاكمًا للوجه).
+    "PRINCIPLE-01": {"title": "السحق والتمدد مع ثبات الحجم",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الشكل ينضغط ويمتد عند الاصطدام دون أن يتغير حجمه."},
+    "PRINCIPLE-02": {"title": "الترقب قبل الحركة الكبيرة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "حركة عكسية صغيرة تسبق الحركة الكبيرة فتُقرأ ولا تفاجئ."},
+    "PRINCIPLE-03": {"title": "إخراج بتركيز واحد واضح",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "في كل إيقاع فكرة واحدة تقود العين، لا أفكار متنافسة."},
+    "PRINCIPLE-04": {"title": "طريقة بناء الحركة معلنة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "رسم مباشر متتابع أو وضعيات مفتاحية — الطريقة تُسمّى قبل التنفيذ."},
+    "PRINCIPLE-05": {"title": "المتابعة والتداخل للأجزاء التابعة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الضفيرة والوشاح والثوب يتأخرون قليلًا عن الجسم ولا يقفون معه دفعة واحدة."},
+    "PRINCIPLE-06": {"title": "بطء في الدخول والخروج",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الحركة تتسارع وتهدأ عند الطرفين؛ لا سرعة خطية آلية."},
+    "PRINCIPLE-07": {"title": "الحركة على أقواس لا خطوط مستقيمة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الأيدي والرؤوس تسير في مسارات منحنية كالحياة."},
+    "PRINCIPLE-08": {"title": "فعل ثانوي يدعم ولا ينافس",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "حركة مساندة صغيرة تخدم الفعل الرئيسي ولا تسرق البؤرة."},
+    "PRINCIPLE-09": {"title": "التوقيت على قدر الكتلة والمسافة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الأثقل أبطأ والأبعد أطول؛ المدة تحكي الوزن."},
+    "PRINCIPLE-10": {"title": "مبالغة الحركة بقليل فوق الحقيقي",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "ادفع الحركة خطوة فوق الواقع لتُقرأ، دون تشويه الملامح."},
+    "PRINCIPLE-11": {"title": "رسم متين بلا حجم منكسر",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "الأحجام موجبة ومحدودة والجسم متماسك في كل وضعية."},
+    "PRINCIPLE-12": {"title": "جاذبية مكتوبة للقطة",
+                     "group": "مبادئ الحركة", "kinds": ("figure",),
+                     "note": "ما يجعل اللقطة محبوبة يُكتب صراحة قبل التنفيذ."},
+})
+
 KIND_RULES = {kind: [rid for rid in RULES if kind in RULES[rid]["kinds"]]
               for kind in KINDS}
 
-# قواعد الوردة الصلبة فوق الكتالوج الـ 102 (ليست من الـ 102).
+# قواعد الوردة الصلبة فوق الكتالوج الـ 114 (ليست من الـ 114).
 CHARACTER_LOCK = {"id": "ROSE-CHARACTER-LOCK",
                   "title": "الشخصيتان فقط — لا ثالثة ولا أسماء مخترعة",
                   "note": "البنت بضفيرة طويلة ومعطف خمري وحذاء أحمر؛ "
@@ -624,6 +670,85 @@ _CHECKS = {
                       "on the video, not in the picture."),
 }
 
+# جوانب نقد مبادئ الحركة — تُفحص لنوع figure وحده (PRINCIPLE-01..12).
+_MOTION_CHECKS = {
+    "motion_squash": ("PRINCIPLE-01",
+                      ("squash and stretch", "volume preserved",
+                       "سحق وتمدد", "الحجم ثابت"),
+                      ("volume changes", "volume broken", "يتغير الحجم",
+                       "حجم منكسر", "dead stop"),
+                      "Squash and stretch on impact while preserving "
+                      "the volume."),
+    "motion_anticipation": ("PRINCIPLE-02",
+                            ("anticipation", "counter-move", "ترقب",
+                             "حركة عكسية"),
+                            ("no anticipation", "teleport", "بلا ترقب",
+                             "يظهر فجأة"),
+                            "Add a small counter-move before the big move."),
+    "motion_staging": ("PRINCIPLE-03",
+                       ("one focus", "single focus", "تركيز واحد",
+                        "بؤرة واحدة"),
+                       ("two focuses", "competing actions", "تركيزان",
+                        "أفعال متنافسة", "cluttered action"),
+                       "Stage one clear focus per beat."),
+    "motion_method": ("PRINCIPLE-04",
+                      ("pose-to-pose", "straight-ahead", "وضعيات مفتاحية",
+                       "رسم مباشر"),
+                      ("method undeclared", "no method", "طريقة غير معلنة"),
+                      "Declare the method: straight-ahead or pose-to-pose."),
+    "motion_follow_through": ("PRINCIPLE-05",
+                              ("follow-through", "follow through",
+                               "overlapping", "متابعة", "تداخل",
+                               "يتأخر قليلًا"),
+                              ("stops dead", "no follow-through",
+                               "يقف فجأة", "بلا متابعة"),
+                              "Let trailing parts (braid, scarf, cloth) "
+                              "lag a little behind the body."),
+    "motion_easing": ("PRINCIPLE-06",
+                      ("slow in", "ease-in-out", "ease out", "بطء في الدخول",
+                       "تتسارع وتهدأ"),
+                      ("linear motion", "linear ease", "حركة خطية",
+                       "سرعة ثابتة"),
+                      "Ease in and out; never move at a linear speed."),
+    "motion_arcs": ("PRINCIPLE-07",
+                    ("arc", "arcs", "قوس", "أقواس", "مسار منحني"),
+                    ("straight line path", "straight path", "خط مستقيم",
+                     "مسار مستقيم"),
+                    "Bend spatial movement into arcs."),
+    "motion_secondary": ("PRINCIPLE-08",
+                         ("secondary action supports", "فعل ثانوي يدعم",
+                          "supports the main action"),
+                         ("secondary action competes", "steals the focus",
+                          "فعل ثانوي ينافس", "يسرق البؤرة"),
+                         "Keep the secondary action supporting, never "
+                         "competing with the focus."),
+    "motion_timing": ("PRINCIPLE-09",
+                      ("timing fits", "heavier is slower", "توقيت مناسب",
+                       "الأثقل أبطأ"),
+                      ("too fast for its weight", "timing wrong",
+                       "سريع على وزنه", "توقيت خاطئ"),
+                      "Fit duration to mass and distance: heavier "
+                      "moves slower."),
+    "motion_exaggeration": ("PRINCIPLE-10",
+                            ("slightly exaggerated motion",
+                             "مبالغة حركة خفيفة", "فوق الحقيقي بقليل"),
+                            ("motion understated", "flat motion",
+                             "حركة باهتة", "بلا مبالغة حركة"),
+                            "Push the motion a little past reality so it "
+                            "reads — without distorting the faces."),
+    "motion_solid": ("PRINCIPLE-11",
+                     ("solid drawing", "رسم متين", "حجم متماسك"),
+                     ("broken volume", "negative scale", "حجم مكسور",
+                      "مقياس سالب"),
+                     "Keep volumes positive, bounded and solid in "
+                     "every pose."),
+    "motion_appeal": ("PRINCIPLE-12",
+                      ("appeal note", "lovable", "جاذبية مكتوبة", "محبوبة"),
+                      ("no appeal", "unappealing", "بلا جاذبية",
+                       "غير محبوبة"),
+                      "Write down what makes this shot lovable."),
+}
+
 # جوانب النقد النصي للبرومبت نفسه (تُقرأ من نص البرومبت لا من ملاحظة).
 _PROMPT_CHECKS = ("prompt_anatomy", "prompt_characters", "prompt_no_text")
 
@@ -667,6 +792,13 @@ def _build_prompt(kind, brief, plan):
         "Characters: " + CHARACTERS_LINE + ". Only these two characters "
         "appear; no third character, no extra people, no invented names.",
         "Action: " + plan["action"] + ".",
+        ("Motion: squash and stretch with volume preserved, a small "
+         "anticipation counter-move before big moves, one clear focus, "
+         "follow-through on braid and scarf, slow in and slow out, "
+         "movement on arcs, a supporting secondary action, timing "
+         "fitted to mass, motion pushed a little past reality, solid "
+         "drawing, and a written appeal note."
+         if kind == "figure" else "Motion: still image, no movement."),
         "Setting: " + plan["setting"] + ".",
         "Camera: " + plan["view"] + "; framing: " + plan["framing"] + ".",
         "Light: " + plan["light"] + ".",
@@ -796,7 +928,10 @@ def critique(observations, direction):
     checks = []
     failed = []
     plan = direction.get("shot_plan") or {}
-    for aspect, (rule_id, expected, contradicts, fix) in _CHECKS.items():
+    aspects = dict(_CHECKS)
+    if kind == "figure":
+        aspects.update(_MOTION_CHECKS)
+    for aspect, (rule_id, expected, contradicts, fix) in aspects.items():
         if aspect == "view":
             planned = str(plan.get("view", "")).casefold()
             if "front" in planned:

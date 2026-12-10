@@ -1,7 +1,7 @@
 """Deterministic bounded planner over reviewed local handlers only."""
-from . import advisor, approval_board, arabic_copy, arabic_justify, audit, audit_controls, beat_map, bg_rotation, cap_pack, character_camera, coa_map, collision, delivery_check, director, drawing, evidence_bundle, export_hd, film_plan, film_qa, film_render, font_match, font_metrics, fts_index, html_report, ink_sim, job_retry, kinetic_words, knowledge, layers, look, look_grade, lrc, lyric_layout, materiality, media, media_manifest, montage, motion_craft, pdf_text, period_close, permission_log, production, promo_mj, reader, reencode, reel_assemble, reel_render, rig_motion, render_tools, scene_history, shot_analysis, shot_board, template_catalog, video_analysis, visual, walk_cycle, wave_align, whiteboard_paint, word_track
+from . import drawing_craft, film_scenes, gates_delivery, gates_media, gates_morph, gates_motion, gates_story, advisor, approval_board, arabic_copy, arabic_justify, audit, audit_controls, beat_map, bg_rotation, cap_pack, character_camera, coa_map, collision, delivery_check, director, drawing, evidence_bundle, export_hd, film_plan, film_qa, film_render, font_match, font_metrics, fts_index, html_report, ink_sim, job_retry, kinetic_words, knowledge, layers, look, look_grade, lrc, lyric_layout, materiality, media, media_manifest, montage, motion_craft, pdf_text, period_close, permission_log, production, promo_mj, reader, reencode, reel_assemble, reel_render, rig_motion, render_tools, scene_history, shot_analysis, shot_board, template_catalog, video_analysis, visual, walk_cycle, wave_align, whiteboard_paint, word_track
 
-_EXTENSIONS=(advisor,approval_board,arabic_copy,arabic_justify,audit_controls,beat_map,bg_rotation,cap_pack,character_camera,coa_map,collision,delivery_check,director,drawing,evidence_bundle,export_hd,film_plan,film_qa,film_render,font_match,font_metrics,fts_index,html_report,ink_sim,job_retry,kinetic_words,layers,look,look_grade,lrc,lyric_layout,materiality,media_manifest,montage,motion_craft,pdf_text,period_close,permission_log,production,promo_mj,reader,reencode,reel_assemble,reel_render,render_tools,rig_motion,scene_history,shot_analysis,shot_board,template_catalog,video_analysis,wave_align,walk_cycle,whiteboard_paint,word_track)
+_EXTENSIONS=(drawing_craft,film_scenes,gates_delivery,gates_media,gates_morph,gates_motion,gates_story,advisor,approval_board,arabic_copy,arabic_justify,audit_controls,beat_map,bg_rotation,cap_pack,character_camera,coa_map,collision,delivery_check,director,drawing,evidence_bundle,export_hd,film_plan,film_qa,film_render,font_match,font_metrics,fts_index,html_report,ink_sim,job_retry,kinetic_words,layers,look,look_grade,lrc,lyric_layout,materiality,media_manifest,montage,motion_craft,pdf_text,period_close,permission_log,production,promo_mj,reader,reencode,reel_assemble,reel_render,render_tools,rig_motion,scene_history,shot_analysis,shot_board,template_catalog,video_analysis,wave_align,walk_cycle,whiteboard_paint,word_track)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -222,6 +222,63 @@ def plan(task, available=None):
             add("edit.html_report","ولّد تقرير إنتاج HTML مستقلًا.")
             if anyof("TikTok تصدير HD"):
                 add("edit.export_hd","خطط تصدير TikTok HD وتحقق من الملف بعد التصدير.")
+    if anyof("بوابة بوابات نشر شحن موتيف حتمية مقاطع اعتماد"):
+        add("edit.film_publish_gate","بوابة النشر: صيغة وصوت ورخص وتعليق واعتماد بشري.")
+        add("edit.ship_gate","بوابة الشحن: الملف النهائي كما هو معلن قبل التسليم.")
+        add("edit.export_check","فحص التصدير: تطابق صوت وصورة ولا إطارات سوداء.")
+        add("edit.two_gate_approval","اعتمادان: الفكرة ثم معاينة 720p قبل الرندر النهائي.")
+        add("edit.determinism","نفس المدخلات تعيد نفس الإطارات بالهاش.")
+        add("edit.segment_sync","مدد المقاطع المعلنة تطابق الصوت المقاس.")
+        add("edit.motif_review","مراجعة الموتيفات المعلنة واعتماد الفروق.")
+    if anyof("seek كرتوني شفاه فيزيم تعبيرات أفاتار نظرتان طقم"):
+        add("motion.seek_t","المشهد دالة نقية في الزمن: نفس اللحظة نفس البكسل.")
+        add("motion.cartoon_timing","توقيت كرتوني على شبكة ones/twos/threes.")
+        add("motion.lip_sync","مزامنة شفاه مع الحروف المتحركة بلا فجوات.")
+        add("motion.expression_sheet","ورقة تعبيرات سبع بمراسٍ ثابتة.")
+        add("motion.viseme_track","مسار فيزيمات 15 بتماسك زمني.")
+        add("motion.avatar_package","حزمة أفاتار بستة تعبيرات ولوحة موحدة.")
+        add("motion.two_view","اتفاق نظرتين أمامية وجانبية على زوايا المفاصل.")
+        add("look.style_kit_review","الألوان والخطوط والحركة تطابق طقم الأسلوب.")
+    if anyof("أطلس خامات بانوراما svg لوحة ألوان تكبير بلاطات جهارة محاذاة كلمات arap تشويه"):
+        add("render.texture_atlas","رص الخامات الصغيرة في أطلس واحد والتحقق منه.")
+        add("render.panorama_stitch","خياطة بانوراما بتغطية وتداخل مقاسين.")
+        add("visual.svg_export","تحسين SVG وتصغيره مع بقاء عناصره.")
+        add("look.palette_gate","لوحة ألوان مستخرجة ومفحوصة التباين والتميز.")
+        add("render.tiled_upscale","تكبير مبلط بحشو يمنع درزات الخياطة.")
+        add("audio.loudnorm_job","تطبيع جهارة EBU R128 بمرورين.")
+        add("audio.health","صحة الصوت: ذروة وقص وصمت وتوازن.")
+        add("text.word_alignment","محاذاة الكلمات مع الصوت بثقة وترتيب.")
+        add("motion.arap_deform","تشويه شبكة مع الحفاظ على صلابتها المحلية.")
+    if anyof("قصة ضربات أسلوب أساليب كاميرا ناقد شرح وحي إنجيل مشروع حقيقة"):
+        add("direct.six_beat","قصة ست ضربات بلا فجوات قبل الرندر.")
+        add("look.style_crosswalk","39 أسلوب رسم بحالات تغطيتها وبوابة شحنها.")
+        add("direct.camera_moves","كتالوج حركات كاميرا وانتقالاتها بحدودها.")
+        add("direct.critic","ناقد بدرجات وأسوأ ثلاث نقاط قبل الشحن.")
+        add("direct.explainer_rubric","سلم شرح تسعة أبعاد بلا بعد منهار.")
+        add("render.oracle","وحي رندر: قياسات الإطار الحقيقية تحكم.")
+        add("direct.project_bible","إنجيل مشروع: رحلة واعتمادات ومراسٍ واستمرارية.")
+        add("direct.project_truth","ملف حقيقة واحد للمشروع بلقطات قابلة للعكس.")
+        add("direct.checkin","ثلاث نقاط تحقق: ضربات وحقائق وإطارات مظهر.")
+        add("direct.studio_review","مراجعة استوديو بملاحظات موقوتة وقائمة فحص.")
+        add("text.lyric_story","عقد قصة غنائية: كل كلمة موقوتة ومظهر معتمد.")
+        add("text.lyric_align","محاذاة كلمات صادقة مع فحص RTL وتشكيل.")
+        add("text.live_lyrics","كلمات حية تنساب مع الكلمة النشطة مضيئة.")
+    if anyof("تشريح منظور خط يد سبورة شخصية مختبر لوحة تناغم"):
+        add("visual.anatomy","نسب تشريح: رؤوس وعيون ومثلث وجه.")
+        add("visual.perspective","منظور بنقطتي تلاشٍ وصندوق متقارب الحواف.")
+        add("visual.handwriting","ضربات خط يد بعرض ضغط متغير وتوقيت.")
+        add("visual.whiteboard_doodle","عمليات سبورة JSON موقوتة بطول المسار.")
+        add("direct.character_build","بناء شخصية سبع خطوات بتناظر وتعبير.")
+        add("look.palette_lab","مختبر لوحة: استخراج وتناغم وتباين WCAG.")
+        add("look.colour_scheme","مخطط لون بتناغم وحصص مساحة ومسار عين.")
+    if anyof("خط زمني كلمات وايرفريم أدلة لوحة pov وجهة نظر ستوري بورد تحوّل شكل مورف"):
+        add("edit.word_timeline","خط كلمات زمني مربوط بالمشاهد والإشارات.")
+        add("visual.wireframe_reveal","كشف وايرفريم: محيط يرسم ثم زجاج يهبط.")
+        add("visual.evidence_wall","جدار أدلة بكاميرا تنساب لبطل كل سطر.")
+        add("visual.painting_reveal","كشف لوحة: رصاص ثم غسلات لون صاعدة.")
+        add("direct.pov_shot","لقطة وجهة نظر بيدين ومنطقة أمان.")
+        add("direct.storyboard_core","نواة ستوري بورد بأنيماتيك دقيق الإطارات.")
+        add("motion.shape_morph","تحول شكل لشكل بلا تقاطع ولا انهيار مساحة.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,

@@ -6,7 +6,7 @@
   خلف بوابة في التعليقات، هاشتاجات مكدّسة في النهاية، بلا روابط أو أسعار
   في المتن. والقواعد 26–31 من المسح الموسّع: بوابة رسائل خاصة، سلسلة
   مسمّاة باسم ثابت، عنوان من كلمة واحدة يكفي مع صورة قوية، سؤال هوية
-  بدل البوابة، وتسامح إملائي لكلمة البوابة.
+  بدل البوابة، وتسامح إملائي لكلمة البوابة (30) ولخطاف العنوان (31).
 * صياغة برومبت Midjourney من دراسة ميدانية لمجموعة عامة — 62 منشورًا
   و81 تعليقًا: الموضوع أولًا، فكرة واحدة في جملة واحدة، ثم الصفات
   والمكان والإضاءة والأسلوب والكاميرا، ثم البارامترات في النهاية
@@ -35,6 +35,19 @@ ASK_WORDS_AR = ("علق", "تابع", "شارك", "اشترك")
 ASK_WORDS_EN = ("comment", "follow", "share", "subscribe", "like")
 REACH_TAGS = ("everyone", "followers", "highlights", "followme", "الجميع")
 GATES = ("comment", "follow", "dm", "identity")
+
+# قواعد 26-31 كبيانات قابلة للقياس (الفحوص في _check_promo_plan
+# وkeyword_matches و_title_hook_ok).
+PROMO_RULES_26_31 = {
+    26: "بوابة الرسائل الخاصة تجلب أعلى التعليقات — تُسمّى صراحة في سطر الطلب",
+    27: "سلسلة مسمّاة باسم ثابت يظهر في العنوان أو المشهد",
+    28: "عنوان من كلمة واحدة يكفي مع صورة قوية، لا بلا صورة",
+    29: "سؤال هوية بدل البوابة — سؤال فعلي وبلا كلمة بوابة منافسة",
+    30: "تحمّل إملاء كلمة البوابة: تشكيل وتطويل وهمزات وتاء مربوطة وخطأ حرف واحد",
+    31: "تحمّل خطأ خطاف العنوان: فعل أمر بخطأ حرف واحد يبقى خطافًا",
+}
+# ترتيب البوابات بعدد التعليقات المتوقع (26: الرسائل الخاصة أولًا).
+GATE_COMMENT_RANK = {"dm": 1, "comment": 2, "identity": 3, "follow": 4}
 
 _LINK_RX = re.compile(r"https?://|www\.|t\.me/|bit\.ly/", re.IGNORECASE)
 _PRICE_RX = re.compile(
@@ -87,9 +100,66 @@ def _strip_marks(text):
                    if not ("\u064b" <= ch <= "\u0652"))
 
 
+_FOLD = str.maketrans({"\u0629": "\u0647", "\u0649": "\u064a",
+                       "\u0623": "\u0627", "\u0625": "\u0627",
+                       "\u0622": "\u0627", "\u0624": "\u0648",
+                       "\u0626": "\u064a"})
+
+
+def _fold_word(word):
+    """طيّ إملائي عربي متسامح (قاعدة 30): ة/ه، ى/ي، الهمزات،
+    بلا تشكيل ولا تطويل، وبأحرف صغيرة."""
+    return _strip_marks(word).strip().casefold().translate(_FOLD)
+
+
 def _keyword_key(word):
-    """مفتاح كلمة البوابة: بلا تشكيل ولا تطويل، وبأحرف صغيرة."""
-    return _strip_marks(word).strip().casefold()
+    """مفتاح كلمة البوابة بعد الطيّ الإملائي المتسامح (قاعدة 30)."""
+    return _fold_word(word)
+
+
+def _edit_distance(a, b):
+    """مسافة تحرير بسيطة (إدخال/حذف/استبدال) — مكتبة قياسية فقط."""
+    if a == b:
+        return 0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1,
+                           prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _near(word, target, min_len=4):
+    """قرب إملائي: تطابق بعد الطيّ، أو خطأ حرف واحد لكلمة من
+    أربعة أحرف فأكثر (الأقصر من ذلك يلتبس بغيره)."""
+    a, b = _fold_word(word), _fold_word(target)
+    if a == b:
+        return True
+    return len(b) >= min_len and _edit_distance(a, b) <= 1
+
+
+def keyword_matches(comment, keyword):
+    """هل تعليق الجمهور يطابق كلمة البوابة بتسامح قاعدة 30؟
+
+    يقبل التشكيل والتطويل وحالة الأحرف وبدائل ة/ه وى/ي والهمزات،
+    وخطأ حرف واحد في كلمة من أربعة أحرف فأكثر، سواء جاءت الكلمة
+    وحدها في التعليق أو ضمن كلماته. كلمة بوابة فارغة لا تطابق شيئًا.
+    """
+    key = _fold_word(keyword)
+    if not key:
+        return False
+    tokens = _WORD_RX.findall(_strip_marks(comment))
+    return any(_near(tok, key) for tok in tokens)
+
+
+def promo_gate_rank(gate):
+    """رتبة البوابة بعدد التعليقات المتوقع (قاعدة 26: dm أولًا)."""
+    if gate not in GATE_COMMENT_RANK:
+        raise ValueError("promo_post: gate must be one of %s, got %r"
+                         % (list(GATES), gate))
+    return GATE_COMMENT_RANK[gate]
 
 
 def _clean_tags(hashtags):
@@ -191,6 +261,7 @@ def promo_post_plan(title, image="", value="", gate="comment", keyword="",
         "image_description": scene,
         "has_image": bool(has_image),
         "gate": gate,
+        "gate_comment_rank": GATE_COMMENT_RANK[gate],
         "gate_keyword": keyword.strip(),
         "keyword_key": _keyword_key(keyword),
         "ask_line": ask,
@@ -233,12 +304,17 @@ def render_promo_post(plan):
 
 def _title_hook_ok(title, ask, has_image):
     """الخطاف: فعل أمر أولًا أو سهم للأسفل؛ وعنوان من كلمة واحدة
-    يكفي مع صورة قوية (قاعدة 28)."""
+    يكفي مع صورة قوية (قاعدة 28)؛ وخطأ حرف واحد في فعل الأمر
+    لا يكسر الخطاف (قاعدة 31)."""
     plain = _strip_marks(title)
     if len(plain.split()) <= 1 and has_image:
         return True
     first = _first_word(title)
     if first in AR_ORDERS or first in EN_ORDERS:
+        return True
+    # قاعدة 31: فعل أمر بخطأ حرف واحد يبقى خطافًا.
+    if first and any(_near(first, order, min_len=3)
+                     for order in AR_ORDERS + EN_ORDERS):
         return True
     if "\U0001f447" in title or "\u2193" in title \
             or "\U0001f447" in ask or "\u2193" in ask:
@@ -293,6 +369,31 @@ def _check_promo_plan(plan):
             findings.append(_note(
                 "keyword-hard", "error",
                 "كلمة البوابة %r ليست كلمة واحدة سهلة" % keyword))
+    # قاعدة 26: بوابة الرسائل الخاصة تُسمّى صراحة في سطر الطلب،
+    # وإلا لم يعرف الجمهور أين تصله القيمة فلا يعلّق.
+    if gate == "dm" and not any(
+            w in _fold_word(ask)
+            for w in ("رسال", "خاص", "dm", "private", "message")):
+        findings.append(_note(
+            "dm-gate-unstated", "error",
+            "بوابة رسائل خاصة بلا ذكر للرسالة في سطر الطلب"))
+    # قاعدة 29: سؤال الهوية سؤال فعلي، وبلا كلمة بوابة منافسة.
+    if gate == "identity":
+        if keyword:
+            findings.append(_note(
+                "identity-with-keyword", "error",
+                "سؤال هوية مع كلمة بوابة %r — طلبان متنافسان" % keyword))
+        question = plan.get("identity_question") or ask
+        if "؟" not in question and "?" not in question:
+            findings.append(_note(
+                "identity-not-question", "warning",
+                "سؤال الهوية بلا علامة استفهام"))
+    # قاعدة 28: كلمة واحدة بلا صورة لا تحمل المنشور.
+    if len(_strip_marks(title).split()) <= 1 \
+            and not plan.get("has_image", True):
+        findings.append(_note(
+            "one-word-no-image", "warning",
+            "عنوان من كلمة واحدة بلا صورة — الكلمة تكفي مع صورة فقط"))
     if plan.get("value_in") == "body" and plan.get("value"):
         findings.append(_note(
             "value-exposed", "error",
@@ -345,8 +446,8 @@ def _check_promo_plan(plan):
     for field, label in (("seasonal_tie", "المناسبة"),
                          ("series_name", "اسم السلسلة")):
         named = plan.get(field)
-        if named and _strip_marks(named).casefold() not in \
-                _strip_marks(title + " " + scene).casefold():
+        if named and _fold_word(named) not in \
+                _fold_word(title + " " + scene):
             findings.append(_note(
                 "named-thing-missing", "warning",
                 "%s %r لا تظهر في المنشور" % (label, named)))
