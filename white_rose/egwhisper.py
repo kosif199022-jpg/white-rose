@@ -48,6 +48,7 @@ import json
 import math
 
 from .word_caption import word_caption_parse_vtt
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.egwhisper"
 
@@ -722,13 +723,7 @@ def egwhisper_check(plan):
 
 def egwhisper_report(plan):
     """Gate result + per-code counts for one job."""
-    result = egwhisper_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = egwhisper_text(plan)
-    return result
+    return _gate_report(egwhisper_check, egwhisper_text, plan)
 
 
 def egwhisper_text(plan):

@@ -48,6 +48,7 @@ import json
 import math
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.g2p"
 
@@ -564,13 +565,7 @@ def g2p_check(plan):
 
 def g2p_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = g2p_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = g2p_text(plan)
-    return result
+    return _gate_report(g2p_check, g2p_text, plan)
 
 
 def g2p_text(plan):

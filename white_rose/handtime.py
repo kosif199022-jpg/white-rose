@@ -53,6 +53,7 @@ import hashlib
 import json
 
 from .wordcaps import caption_doc_build
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.handtime"
 
@@ -624,13 +625,7 @@ def handtime_check(plan):
 
 def handtime_report(plan):
     """نتيجة البوابة + عدّ لكل كود لدمج توقيت واحد."""
-    result = handtime_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = handtime_text(plan)
-    return result
+    return _gate_report(handtime_check, handtime_text, plan)
 
 
 def handtime_text(plan):

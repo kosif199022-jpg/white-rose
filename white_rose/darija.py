@@ -39,6 +39,7 @@ import json
 
 from .codeswitch import _char_class
 from .word_caption import word_caption_compile
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.darija"
 
@@ -583,13 +584,7 @@ def darija_check(plan):
 
 def darija_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = darija_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = darija_text(plan)
-    return result
+    return _gate_report(darija_check, darija_text, plan)
 
 
 def darija_text(plan):

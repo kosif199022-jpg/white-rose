@@ -33,6 +33,7 @@ ffmpeg (lut3d) إطارًا بعد إطار. الفكرة والعتبات مد�
 
 import hashlib
 from .numeric import gate_is_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.grade_lut"
 
@@ -493,13 +494,7 @@ def grade_lut_check(plan):
 
 def grade_lut_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل LUT واحد."""
-    result = grade_lut_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = grade_lut_text(plan)
-    return result
+    return _gate_report(grade_lut_check, grade_lut_text, plan)
 
 
 def grade_lut_text(plan):

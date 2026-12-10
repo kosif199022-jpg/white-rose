@@ -36,6 +36,7 @@ import math
 
 from . import grade_lut
 from .numeric import gate_is_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.auto_grade"
 
@@ -431,13 +432,7 @@ def auto_grade_check(plan):
 
 def auto_grade_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل تصحيح واحد."""
-    result = auto_grade_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = auto_grade_text(plan)
-    return result
+    return _gate_report(auto_grade_check, auto_grade_text, plan)
 
 
 def auto_grade_text(plan):

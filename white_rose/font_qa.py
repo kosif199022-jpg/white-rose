@@ -25,6 +25,7 @@
 """
 
 import struct
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.font_qa"
 
@@ -457,13 +458,7 @@ def font_qa_check(plan):
 
 def font_qa_report(plan):
     """نتيجة البوابة + عدّ لكل كود + النص الملخص."""
-    result = font_qa_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = font_qa_text(plan)
-    return result
+    return _gate_report(font_qa_check, font_qa_text, plan)
 
 
 def font_qa_text(plan):

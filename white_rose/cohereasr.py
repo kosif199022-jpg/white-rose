@@ -57,6 +57,7 @@ import json
 from .foldkey import arabic_fold_key
 from .word_caption import word_caption_compile
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.cohere"
 
@@ -682,13 +683,7 @@ def cohere_check(plan):
 
 def cohere_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = cohere_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = cohere_text(plan)
-    return result
+    return _gate_report(cohere_check, cohere_text, plan)
 
 
 def cohere_text(plan):

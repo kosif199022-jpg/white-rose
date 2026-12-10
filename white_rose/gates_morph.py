@@ -15,6 +15,7 @@
 
 import bisect
 import math
+from .gate_report import gate_report as _gate_report
 
 GUARANTEES = (
     ("declared", "الفيلم والمورف مُعلنان بالاسم"),
@@ -410,13 +411,7 @@ def morph_check(plan):
 
 def morph_report(plan):
     """حكم البوابة + عدّ لكل كود + نص ملخص."""
-    result = morph_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = morph_text(plan)
-    return result
+    return _gate_report(morph_check, morph_text, plan)
 
 
 def morph_text(plan):

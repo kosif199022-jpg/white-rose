@@ -41,6 +41,7 @@ import io
 import json
 import math
 import random
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.doodla"
 
@@ -597,13 +598,7 @@ def doodla_check(plan):
 
 def doodla_report(plan):
     """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    result = doodla_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = doodla_text(plan)
-    return result
+    return _gate_report(doodla_check, doodla_text, plan)
 
 
 def doodla_text(plan):

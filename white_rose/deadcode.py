@@ -33,6 +33,7 @@ import ast
 import hashlib
 import io
 import re
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.deadcode"
 
@@ -380,13 +381,7 @@ def deadcode_check(plan):
 
 def deadcode_report(plan):
     """Gate result + per-code counts for one job."""
-    result = deadcode_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = deadcode_text(plan)
-    return result
+    return _gate_report(deadcode_check, deadcode_text, plan)
 
 
 def deadcode_text(plan):

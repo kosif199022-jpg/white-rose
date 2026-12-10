@@ -44,6 +44,7 @@ import hashlib
 import io
 import json
 import re
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.brushstudio"
 
@@ -903,13 +904,7 @@ def brushstudio_check(plan):
 
 def brushstudio_report(plan):
     """Gate result + per-code counts for one job."""
-    result = brushstudio_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = brushstudio_text(plan)
-    return result
+    return _gate_report(brushstudio_check, brushstudio_text, plan)
 
 
 def brushstudio_text(plan):

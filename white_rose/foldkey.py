@@ -45,6 +45,7 @@
 import hashlib
 import json
 from . import arabic_fold as _fold
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.foldkey"
 
@@ -498,13 +499,7 @@ def foldkey_check(plan):
 
 def foldkey_report(plan):
     """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    result = foldkey_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = foldkey_text(plan)
-    return result
+    return _gate_report(foldkey_check, foldkey_text, plan)
 
 
 def foldkey_text(plan):

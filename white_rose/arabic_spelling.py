@@ -28,6 +28,7 @@
 """
 
 import re
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.arabic_spell"
 
@@ -433,14 +434,7 @@ def arabic_spell_check(plan):
 
 def arabic_spell_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل إملاء واحد."""
-    result = arabic_spell_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = arabic_spell_text(plan)
-    return result
+    return _gate_report(arabic_spell_check, arabic_spell_text, plan)
 
 
 def arabic_spell_text(plan):

@@ -40,6 +40,7 @@ import json
 import math
 
 from .word_caption import word_caption_compile
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.fusealign"
 
@@ -592,13 +593,7 @@ def fusealign_check(plan):
 
 def fusealign_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = fusealign_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = fusealign_text(plan)
-    return result
+    return _gate_report(fusealign_check, fusealign_text, plan)
 
 
 def fusealign_text(plan):

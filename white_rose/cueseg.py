@@ -44,6 +44,7 @@
 
 import hashlib
 import json
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.cueseg"
 
@@ -605,13 +606,7 @@ def cueseg_check(plan):
 
 def cueseg_report(plan):
     """نتيجة البوابة + عدّ لكل كود لقطع واحد."""
-    result = cueseg_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = cueseg_text(plan)
-    return result
+    return _gate_report(cueseg_check, cueseg_text, plan)
 
 
 def cueseg_text(plan):
