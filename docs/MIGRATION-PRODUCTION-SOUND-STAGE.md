@@ -27,3 +27,25 @@ PYTHONPATH=. python examples/sound-stage/demo.py
 ```
 
 مصدر المبدأ: [ربط الصوت بالمشهد في القلم الحي](https://github.com/kosif199022-jpg/living-pen/blob/66e7ca7872ac763009a977b6e198fbaaaed33e44/engine/film_audio.py#L1491-L1527).
+
+## المؤثرات فوق موسيقى مستمرة
+
+بدل قائمة المؤثرات وحدها، استخدم شكل الكائن التالي. خلفية الموسيقى لازم تكون
+WAV ستيريو PCM16 بتردد 48 kHz وطول مطابق للفيديو:
+
+```json
+"sound_stage": {
+  "bed": "music.wav",
+  "duck_db": -12,
+  "cues": [
+    {"file":"chime.wav","frame":18,"distance_m":2,"lateral_m":-1.8,"level_db":-3}
+  ]
+}
+```
+
+الخلفية بتبدأ تخفت قبل وصول المؤثر بـ٢٠ مللي ثانية وتعود تدريجيًا خلال ٨٠
+مللي ثانية بعد انتهائه. تداخل المؤثرات لا يضاعف الخفض؛ بنستخدم أكبر خفض
+لحظي، ومحتوى الخلفية خارج النوافذ لا يتغير في WAV الوسيط قبل ترميز AAC.
+الخفض يقبل من ‎−٢٤ إلى ‎−٣ dB. مثال: `PYTHONPATH=. python examples/sound-stage/demo.py --bed`.
+
+مرجع استخدام خفض الخلفية حول الأحداث: [القلم الحي، المزج الإيقاعي](https://github.com/kosif199022-jpg/living-pen/blob/66e7ca7872ac763009a977b6e198fbaaaed33e44/engine/film_audio.py#L1410-L1416).
