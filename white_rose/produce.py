@@ -83,7 +83,7 @@ def produce(project, output):
             clip_reframe.prepare(s["reframe_9_16"],width,height,s["frames"]-hold)
     palette = drawing_palette.read_palette(d.get("drawing_palette", {}))
     dips=d.get("transitions",[])
-    dip_windows,wipes,_ = transitions.compile_picture(dips,[s["frames"] for s in shots])
+    dip_windows,opening_blends,_ = transitions.compile_picture(dips,[s["frames"] for s in shots])
     total=sum(s["frames"] for s in shots)
     if total>fps*20:raise ValueError("maximum production length: 20s")
     spatial = "sound_stage" in d
@@ -106,10 +106,10 @@ def produce(project, output):
     if pulse_options is not None and sound is None:
         raise ValueError("audio_pulse needs a supplied sound track or synthetic audio")
     for i, (shot, ((incoming, _), (outgoing, _))) in enumerate(zip(shots, dip_windows)):
-        incoming=max(incoming,wipes.get(i,{}).get("frames",0))
+        incoming=max(incoming,opening_blends.get(i,{}).get("frames",0))
         hold = shot.get("reading_hold_frames",0)
         if hold and (outgoing or pulse_options is not None or incoming >= shot["frames"]-hold):
-            raise ValueError("reading hold cannot overlap a dip or changing video pulse")
+            raise ValueError("reading hold cannot overlap a picture transition or changing video pulse")
     src_audio=local_edit.input_file(sound,project.parent,{".wav",".m4a"}) if sound not in (None,"synthetic") else None
     align_reference=None
     if "sound_align_reference" in d:
