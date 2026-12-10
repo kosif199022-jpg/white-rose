@@ -168,6 +168,13 @@
   "external_calls": false
  },
  {
+  "id": "film.diactag",
+  "purpose": "بوابة التشكيل المبوَّب بالثقة: طبّق مقترحات مشكّل آلي فقط حيث تبلغ الثقة عتبة معلنة (افتراضي 0.85 وأرضية 0.70)، كلمات اليد المشكولة لا تُمسّ والمقترح عليها مُهمَل مدقَّق، مقترح يعيد كتابة الحروف أو بكومة علامات غير قياسية مرفوض، وتحت العتبة امتناع لقائمة مراجعة بشرية بحصة مسقوفة، بهاش مثبّت — بخلاف phoneme_timing التي تنتج الصورة المنطوقة من نص مشكول، هذه تقرر أي تشكيل آلي يصل الشاشة أصلًا",
+  "inputs": "film{name}, source, text, proposals[], threshold?, measured? | text + proposals[] + threshold?, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.auto_grade",
   "purpose": "بوابة التدرج اللوني التلقائي: قِس لقطة ثابتة (مضيء shades-of-grey ووسيط إضاءة وتشبع)، وحلّ مكاسب توازن أبيض وتعريضًا وتباينًا وتشبعًا في وصفة grade-LUT، وطبّقها وأعد القياس، واحكم على الإعلان والقياس والوصفة والحيادية والتعريض والهاش",
   "inputs": "film{name}, source{still}, measured? | pixels[] + strength? + target_mid?, accepted?",
