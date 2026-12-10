@@ -43,6 +43,7 @@ import hashlib
 import io
 import json
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.jais"
 
@@ -697,13 +698,7 @@ def jais_check(plan):
 
 def jais_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = jais_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = jais_text(plan)
-    return result
+    return _gate_report(jais_check, jais_text, plan)
 
 
 def jais_text(plan):

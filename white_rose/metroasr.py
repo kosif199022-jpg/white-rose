@@ -36,6 +36,7 @@ import hashlib
 import io
 import json
 import math
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.metro"
 
@@ -630,13 +631,7 @@ def metro_check(plan):
 
 def metro_report(plan):
     """Gate result + per-code counts for one job."""
-    result = metro_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = metro_text(plan)
-    return result
+    return _gate_report(metro_check, metro_text, plan)
 
 
 def metro_text(plan):

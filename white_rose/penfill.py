@@ -51,6 +51,7 @@
 import hashlib
 import json
 import math
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.penfill"
 
@@ -624,13 +625,7 @@ def penfill_check(plan):
 
 def penfill_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل تظليل واحد."""
-    result = penfill_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = penfill_text(plan)
-    return result
+    return _gate_report(penfill_check, penfill_text, plan)
 
 
 def penfill_text(plan):

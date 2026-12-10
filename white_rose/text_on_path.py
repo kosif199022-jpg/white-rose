@@ -44,6 +44,7 @@ import hashlib
 import json
 import math
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.text_on_path"
 
@@ -425,14 +426,7 @@ def text_on_path_check(plan):
 
 def text_on_path_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل تخطيط واحد."""
-    result = text_on_path_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = text_on_path_text(plan)
-    return result
+    return _gate_report(text_on_path_check, text_on_path_text, plan)
 
 
 def text_on_path_text(plan):

@@ -41,6 +41,7 @@ import json
 import re
 
 from .phoneme_timing import arabic_phoneme_timing
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.tinyvoca"
 
@@ -506,13 +507,7 @@ def tinyvoca_check(plan):
 
 def tinyvoca_report(plan):
     """Gate result + per-code counts for one job."""
-    result = tinyvoca_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = tinyvoca_text(plan)
-    return result
+    return _gate_report(tinyvoca_check, tinyvoca_text, plan)
 
 
 def tinyvoca_text(plan):

@@ -38,6 +38,7 @@ import hashlib
 import json
 import math
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.vad_gate"
 
@@ -426,14 +427,7 @@ def vad_check(plan):
 
 def vad_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل تقسيم واحد."""
-    result = vad_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = vad_text(plan)
-    return result
+    return _gate_report(vad_check, vad_text, plan)
 
 
 def vad_text(plan):

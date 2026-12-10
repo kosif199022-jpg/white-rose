@@ -44,6 +44,7 @@ import json
 import math
 import struct
 import wave
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.retake"
 
@@ -588,14 +589,7 @@ def retake_check(plan):
 
 def retake_report(plan):
     """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    result = retake_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = retake_text(plan)
-    return result
+    return _gate_report(retake_check, retake_text, plan)
 
 
 def retake_text(plan):

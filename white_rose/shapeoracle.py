@@ -54,6 +54,7 @@ import json
 import unicodedata
 
 from . import font_qa
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.shapeoracle"
 
@@ -628,13 +629,7 @@ def shapeoracle_check(plan):
 
 def shapeoracle_report(plan):
     """نتيجة البوابة + عدّ لكل كود لمهمة واحدة."""
-    result = shapeoracle_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = shapeoracle_text(plan)
-    return result
+    return _gate_report(shapeoracle_check, shapeoracle_text, plan)
 
 
 def shapeoracle_text(plan):

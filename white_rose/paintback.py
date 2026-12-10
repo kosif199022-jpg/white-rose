@@ -38,6 +38,7 @@ import hashlib
 import io
 import json
 import re
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.paintback"
 
@@ -670,13 +671,7 @@ def paintback_check(plan):
 
 def paintback_report(plan):
     """Gate result + per-code counts for one job."""
-    result = paintback_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = paintback_text(plan)
-    return result
+    return _gate_report(paintback_check, paintback_text, plan)
 
 
 def paintback_text(plan):

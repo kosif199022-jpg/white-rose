@@ -37,6 +37,7 @@
 import hashlib
 import re
 from .numeric import gate_is_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.word_caption"
 
@@ -468,14 +469,7 @@ def word_caption_check(plan):
 
 def word_caption_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل تجميع واحد."""
-    result = word_caption_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = word_caption_text(plan)
-    return result
+    return _gate_report(word_caption_check, word_caption_text, plan)
 
 
 def word_caption_text(plan):

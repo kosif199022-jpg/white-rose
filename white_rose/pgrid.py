@@ -34,6 +34,7 @@ import hashlib
 import io
 import json
 import re
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.pgrid"
 
@@ -533,13 +534,7 @@ def pgrid_check(plan):
 
 def pgrid_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    result = pgrid_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = pgrid_text(plan)
-    return result
+    return _gate_report(pgrid_check, pgrid_text, plan)
 
 
 def pgrid_text(plan):

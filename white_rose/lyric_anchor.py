@@ -41,6 +41,7 @@ MIT في القلم)؛ الكود هنا من الصفر بمكتبة قياسي
 import hashlib
 import json
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.lyric_anchor"
 
@@ -481,14 +482,7 @@ def lyric_anchor_check(plan):
 
 def lyric_anchor_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل محاذاة واحد."""
-    result = lyric_anchor_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = lyric_anchor_text(plan)
-    return result
+    return _gate_report(lyric_anchor_check, lyric_anchor_text, plan)
 
 
 def lyric_anchor_text(plan):

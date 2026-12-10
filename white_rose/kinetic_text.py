@@ -41,6 +41,7 @@
 import hashlib
 import json
 from .numeric import gate_is_finite_num
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.kinetic_text"
 
@@ -425,14 +426,7 @@ def kinetic_text_check(plan):
 
 def kinetic_text_report(plan):
     """نتيجة البوابة + عدّ لكل كود لشغل عيّنة واحد."""
-    result = kinetic_text_check(plan)
-    by_code = {}
-    for finding in result["findings"]:
-        by_code[finding["code"]] = \
-            by_code.get(finding["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = kinetic_text_text(plan)
-    return result
+    return _gate_report(kinetic_text_check, kinetic_text_text, plan)
 
 
 def kinetic_text_text(plan):

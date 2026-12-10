@@ -47,6 +47,7 @@ import heapq
 import json
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
+from .gate_report import gate_report as _gate_report
 
 CAPABILITY = "film.notation"
 
@@ -579,13 +580,7 @@ def notation_check(plan):
 
 def notation_report(plan):
     """نتيجة البوابة + عدّ لكل كود لتحويل واحد."""
-    result = notation_check(plan)
-    by_code = {}
-    for f in result["findings"]:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    result["by_code"] = by_code
-    result["text"] = notation_text(plan)
-    return result
+    return _gate_report(notation_check, notation_text, plan)
 
 
 def notation_text(plan):
