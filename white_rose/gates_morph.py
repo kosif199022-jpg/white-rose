@@ -16,6 +16,9 @@
 import bisect
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_coverage as _gate_coverage
 from .gate_report import \
     gate_finding_adder as \
@@ -363,10 +366,8 @@ def _normalise(d):
     film = d.get("film") if isinstance(d.get("film"), dict) else {}
     morph = d.get("morph") if isinstance(d.get("morph"), dict) else {}
     measured = d.get("measured") if isinstance(d.get("measured"), dict) else {}
-    accepted = []
-    for a in d.get("accepted", []) or []:
-        a = a if isinstance(a, dict) else {}
-        accepted.append({"code": a.get("code"), "reason": a.get("reason")})
+    accepted = _gate_accepted_list(
+        d.get("accepted", []))
     return {"film": {"name": film.get("name")},
             "morph": {"name": morph.get("name"),
                       "from": morph.get("from"), "to": morph.get("to")},

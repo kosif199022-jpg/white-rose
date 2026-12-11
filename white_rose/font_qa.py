@@ -26,6 +26,9 @@
 
 import struct
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_text as _gate_text
 from .gate_report import gate_coverage as _gate_coverage
 
@@ -410,11 +413,8 @@ def _normalise(d):
         raise ValueError("font QA bundle must be a dict")
     film = d.get("film") if isinstance(d.get("film"), dict) else {}
     font = d.get("font") if isinstance(d.get("font"), dict) else {}
-    accepted = []
-    for entry in d.get("accepted") or []:
-        entry = entry if isinstance(entry, dict) else {}
-        accepted.append({"code": entry.get("code"),
-                         "reason": entry.get("reason")})
+    accepted = _gate_accepted_list(
+        d.get("accepted", []))
     return {"film": {"name": film.get("name")},
             "font": {"family": font.get("family"),
                      "path": font.get("path")},

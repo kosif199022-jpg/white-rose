@@ -41,6 +41,9 @@
 import hashlib
 import json
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
@@ -392,11 +395,8 @@ def _normalise(bundle):
         if isinstance(bundle.get("film"), dict) else {}
     source = bundle.get("source") \
         if isinstance(bundle.get("source"), dict) else {}
-    accepted = []
-    for entry in bundle.get("accepted", []) or []:
-        entry = entry if isinstance(entry, dict) else {}
-        accepted.append({"code": entry.get("code"),
-                         "reason": entry.get("reason")})
+    accepted = _gate_accepted_list(
+        bundle.get("accepted", []))
     measured = dict(bundle.get("measured") or {})
     return {"film": {"name": film.get("name")},
             "source": {"text": source.get("text"),

@@ -29,6 +29,9 @@ orphans/silent و``*_verified`` تبقى كما هي).
 import math
 
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 
 # ------------------------------------------------------------ ثوابت مشتركة
 
@@ -76,13 +79,9 @@ def _apply_accepted(findings, accepted, prefix):
 
 
 def _accepted_of(d):
-    out = []
-    raw = d.get("accepted") if isinstance(d, dict) else None
-    for entry in raw or []:
-        entry = entry if isinstance(entry, dict) else {}
-        out.append({"code": entry.get("code"),
-                    "reason": entry.get("reason")})
-    return out
+    return _gate_accepted_list(
+        d.get("accepted")
+        if isinstance(d, dict) else None)
 
 
 def _by_code(findings):

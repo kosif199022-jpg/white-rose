@@ -52,6 +52,9 @@ from .phoneme_timing import (PHONEME_DIALECTS,
                              PHONEME_VOCAL_MIN,
                              arabic_phoneme_timing)
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
@@ -553,11 +556,8 @@ def _normalise(bundle):
         if isinstance(bundle.get("film"), dict) else {}
     label, text, dialect, rate = _declared(bundle)
     measured = dict(bundle.get("measured") or {})
-    accepted = []
-    for a in bundle.get("accepted", []) or []:
-        a = a if isinstance(a, dict) else {}
-        accepted.append({"code": a.get("code"),
-                         "reason": a.get("reason")})
+    accepted = _gate_accepted_list(
+        bundle.get("accepted", []))
     return {"film": {"name": film.get("name")},
             "source": label,
             "text": text,

@@ -117,6 +117,22 @@ accepted) طُويت في :func:`gate_normalise`
 لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
 مطابقة حرفيًا (لقطة 122 دالة × 5 حالات قبل/
 بعد الطيّ متطابقة).
+
+تدقيق gate-accepted (2026-12-11، مقابل شريحة
+القلم run 120 ``gate accepted audit collapse``
+حتى ``a036fcd``؛ في القلم 65 مفوّضًا: 61 من
+الحزمة و4 من قاموس فرعي، تنفيذ واحد): حلقات
+تطبيع قائمة ``accepted`` داخل أجسام
+``_normalise`` (كل إدخال يُختزل إلى
+code/reason وغير القاموس إلى قيمتين فارغتين)
+طُويت في :func:`gate_accepted_list` أدناه؛ كل
+بوابة تحتفظ بمصدر قائمتها وتفوّض هنا، فشكل
+الإعفاء المطبَّع يوجد مرة واحدة بالضبط.
+الأجسام ذات الحراسة المختلفة (``keylib``
+يقبل القائمة فقط) تحتفظ بحراستها عند موضع
+الاستدعاء. لا قدرة جديدة — إعادة تنظيم
+داخلية بمخرجات مطابقة حرفيًا (لقطة 42 وحدة ×
+حالات accepted قبل/بعد الطيّ متطابقة).
 """
 
 
@@ -388,4 +404,23 @@ def gate_normalise(d, label, keys, kwargs_fn):
     out.update({"rendered": d.get("rendered"),
                 "status": d.get("status", "completed"),
                 "accepted": d.get("accepted") or []})
+    return out
+
+
+def gate_accepted_list(raw):
+    """Shared accepted-list normalisation of the
+    gate ``_normalise`` bodies: every entry is
+    reduced to its exact ``code``/``reason`` pair
+    (a non-dict entry becomes two Nones, extra
+    keys are dropped), preserving order and the
+    historical iteration over any truthy raw
+    value. Each gate keeps its own source
+    expression (bundle or subdict) and delegates
+    here, so the normalised waiver shape exists
+    exactly once."""
+    out = []
+    for entry in raw or []:
+        entry = entry if isinstance(entry, dict) else {}
+        out.append({"code": entry.get("code"),
+                    "reason": entry.get("reason")})
     return out
