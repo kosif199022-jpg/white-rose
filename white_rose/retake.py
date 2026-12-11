@@ -53,6 +53,9 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder as \
+    _gate_finding_adder
 
 CAPABILITY = "film.retake"
 
@@ -336,12 +339,7 @@ def retake_wav_bytes(takes, script, sample_rate=16000,
 def _raw_findings(bundle):
     findings = []
 
-    def add(code, severity, message, hint, guarantee):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder(findings)
 
     film = bundle.get("film") \
         if isinstance(bundle, dict) else {}

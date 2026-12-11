@@ -71,6 +71,11 @@ from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import \
     gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder_declared as \
+    _gate_finding_adder_declared
+from .gate_report import \
+    gate_normalise as _gate_normalise
 
 CAPABILITY = "film.silencecut"
 
@@ -774,13 +779,7 @@ def _compile_kwargs(d):
 def _raw_findings(d):
     findings = []
 
-    def add(code, severity, message, hint,
-            guarantee="declared"):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder_declared(findings)
 
     board = d.get("board") if isinstance(d, dict) \
         else None
@@ -940,19 +939,9 @@ def _evaluate(d):
 
 
 def _normalise(d):
-    if not isinstance(d, dict):
-        raise ValueError(
-            "silencecut bundle must be a dict")
-    out = {"board": d.get("board"),
-           "licence": d.get("licence"),
-           "title": d.get("title"),
-           "intervals": d.get("intervals"),
-           "duration_s": d.get("duration_s")}
-    out.update(_compile_kwargs(d))
-    out.update({"rendered": d.get("rendered"),
-                "status": d.get("status", "completed"),
-                "accepted": d.get("accepted") or []})
-    return out
+    return _gate_normalise(
+        d, 'silencecut', ('board', 'licence', 'title',
+         'intervals', 'duration_s'), _compile_kwargs)
 
 
 def silencecut_plan(d):

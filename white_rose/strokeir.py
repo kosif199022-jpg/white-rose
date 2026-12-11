@@ -50,6 +50,9 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder as \
+    _gate_finding_adder
 
 CAPABILITY = "film.strokeir"
 
@@ -416,10 +419,7 @@ def stroke_ir_png_bytes(strokes, source=None, **params):
 def _raw_findings(d):
     findings = []
 
-    def add(code, severity, message, hint, guarantee):
-        findings.append({"code": code, "severity": severity,
-                         "message": message, "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder(findings)
 
     film = d.get("film") if isinstance(d, dict) else {}
     film = film if isinstance(film, dict) else {}
