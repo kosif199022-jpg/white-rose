@@ -377,7 +377,7 @@ class OpenscreenCompileTests(unittest.TestCase):
 class OpenscreenRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.openscreen", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 274)
+        self.assertEqual(len(core.HANDLERS), 275)
 
     def test_measure_mode(self):
         payload = bundle()
