@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 278,
+ "count": 279,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 135,
+  "film": 136,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.axisline",
+   "group": "film",
+   "module": "white_rose.axisline",
+   "purpose": "بوابة خط المحور وقاعدة 180 درجة: حجب معلن بالمتر بأشخاص ومحاور ولقطات بموضع كاميرا وبعد بؤري يُجمَّع إلى جانب كاميرا بإشارة حاصل الضرب الاتجاهي وعبور بلا محايدة أو إعادة تأسيس يحظر وكاميرا على المحور تحظر وترتيب شاشة لا ينقلب وخطوط نظر تطابق الشريك وعدسة تحوي طرفي المحور، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (axisline 180 degree rule axis crossing screen direction eyeline neutral reset on-axis camera side focal field of view blocking continuity auditable)",
+   "inputs": "board{name}, licence, title, subjects, axes, shots, duration_s, captions?, rendered? | title+subjects+axes+shots+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nsubjects, axes, shots, duration_s} فيُجمَّع\nهنا (mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_axisline.py",
+   "sample_output": "examples/axisline_demo.json"
   },
   {
    "id": "film.boardclock",
