@@ -126,6 +126,13 @@
   "external_calls": false
  },
  {
+  "id": "film.beatweave",
+  "purpose": "بوابة نسج نبضات الاستمرارية: مشهد معلن من 2 إلى 8 نبضات بنص مصدر وفحوص استمرارية بالأقسام لكل فحص مسؤول وحالة وخطورة ودليل مقتبس يظهر فعلًا في نبضته، ونبضة بلا فحص أو دليل مفقود أو قسم مطلوب بلا تغطية أو مفتوح عالي الخطورة يحظر، وورقة نسج PNG ومخطط SVG وقائمة فحص وبيان وتصدير JSON وCSV قبل الشحن (beatweave beat continuity weave checks departments evidence quote rollup checklist storyboard ship auditable)",
+  "inputs": "board{name}, licence, title, beats, checks, duration_s, departments?, required_departments?, captions?, rendered? | title+beats+checks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.assetgrid",
   "purpose": "بوابة شبكة الأصول والإصدارات: أصول معلنة بنوع وإصدار حالي وحالة مراجعة ومسؤول وسجلات إصدارات بأزمنة مصدر وتصدير وبصمة ومخرج منشور لكل أصل، والتصدير الأقدم من مصدره بائت ويحظر والمنشور خلف الحالي أو المتغير بعد النشر يحظر وneeds-changes يحظر، وورقة شبكة PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (assetgrid asset version grid current stale export published hash review assignee production tracker auditable)",
   "inputs": "board{name}, licence, title, assets, versions, published, duration_s, captions?, rendered? | title+assets+versions+published+duration_s, accepted?",
