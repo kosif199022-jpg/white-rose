@@ -133,6 +133,19 @@ code/reason وغير القاموس إلى قيمتين فارغتين)
 الاستدعاء. لا قدرة جديدة — إعادة تنظيم
 داخلية بمخرجات مطابقة حرفيًا (لقطة 42 وحدة ×
 حالات accepted قبل/بعد الطيّ متطابقة).
+تدقيق gate-bundle (2026-12-12، مقابل شريحة
+القلم run 168 ``gate-bundle dispatch collapse``
+حتى ``92eb27c``): في القلم طُويت 165 كتلة
+إرسال مكررة في ``check_storyboard`` إلى مساعد
+واحد وجداول ``(name, bundle, check)``. الوردة
+لا مجمّع ستوري بورد فيها أصلًا — كل بوابة وحدة
+مستقلة — فنُقلت الدلالة نفسها مساعدًا مشتركًا
+:func:`gate_bundle_findings` بشكل نتائج الوردة
+القاموسي، فإرسال أي حزم بوابات اختيارية
+مستقبلًا سطر جدول واحد لا كتلة منسوخة،
+والبوابات ذات الشكل المختلف تبقى منفصلة كما
+في القلم (15 كتلة مختلفة عنده). لا قدرة
+جديدة — إعادة تنظيم داخلية بمخرجات مطابقة.
 """
 
 
@@ -461,3 +474,39 @@ def gate_accepted_list(raw):
         out.append({"code": entry.get("code"),
                     "reason": entry.get("reason")})
     return out
+
+
+def gate_bundle_findings(findings, bundles):
+    """Append findings from uniform opt-in gate
+    bundles: *bundles* is a sequence of
+    ``(name, bundle, check)`` triples in declared
+    order, ``None`` bundles are skipped, and a
+    present bundle must be a dict carrying a
+    ``plan`` (else ValueError naming the gate).
+    Each check finding becomes one storyboard
+    finding dict verbatim in White Rose shape:
+    ``rule`` is the gate name, ``message`` is
+    ``"[code]: message"``, severity and hint pass
+    through, and the time/node fields are the
+    neutral 0.0/0.0/"" of a bundle-level finding.
+    Returns *findings* (appended in place), so a
+    new uniform gate is one table line."""
+    for name, bundle, check in bundles:
+        if bundle is None:
+            continue
+        if not isinstance(bundle, dict) \
+                or "plan" not in bundle:
+            raise ValueError(
+                "%s must be a dict with a plan" % name)
+        for finding in check(bundle["plan"])["findings"]:
+            findings.append({
+                "rule": name,
+                "code": finding["code"],
+                "severity": finding["severity"],
+                "start_s": 0.0, "end_s": 0.0,
+                "node": "",
+                "message": "[%s]: %s"
+                           % (finding["code"],
+                              finding["message"]),
+                "hint": finding["hint"]})
+    return findings
