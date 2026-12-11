@@ -432,7 +432,7 @@ class OnianvilRegistryTests(unittest.TestCase):
         self.assertIn("film.onianvil", onianvil.HANDLERS)
         self.assertIn("film.onianvil", onianvil.INFO)
         if "film.onianvil" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 269)
+            self.assertEqual(len(core.HANDLERS), 270)
             plan = core.plan(
                 "استيراد إطارات حذف تكرار أطلس "
                 "onianvil aseprite atlas dedup")
