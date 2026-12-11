@@ -17,6 +17,9 @@ import bisect
 import math
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder as \
+    _gate_finding_adder
 
 GUARANTEES = (
     ("declared", "الفيلم والمورف مُعلنان بالاسم"),
@@ -208,10 +211,7 @@ def morph_outlines(from_pts, to_pts, points=64, frames=9):
 def _evaluate(d):
     findings = []
 
-    def add(code, severity, message, hint, guarantee):
-        findings.append({"code": code, "severity": severity,
-                         "message": message, "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder(findings)
 
     d = d if isinstance(d, dict) else {}
     film = d.get("film") if isinstance(d.get("film"), dict) else {}

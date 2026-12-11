@@ -46,6 +46,11 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder_declared as \
+    _gate_finding_adder_declared
+from .gate_report import \
+    gate_normalise as _gate_normalise
 from .scatter import (_SplitMix64, _bounded_number,
                       _canvas_size, _range_pair)
 
@@ -429,13 +434,7 @@ def _compile_kwargs(bundle):
 def _raw_findings(bundle):
     findings = []
 
-    def add(code, severity, message, hint,
-            guarantee="declared"):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder_declared(findings)
 
     film = bundle.get("film") \
         if isinstance(bundle, dict) else None
@@ -535,16 +534,8 @@ def _evaluate(bundle):
 
 
 def _normalise(bundle):
-    if not isinstance(bundle, dict):
-        raise ValueError("particles bundle must be a dict")
-    out = {"film": bundle.get("film"),
-           "licence": bundle.get("licence"),
-           "canvas": bundle.get("canvas")}
-    out.update(_compile_kwargs(bundle))
-    out.update({"rendered": bundle.get("rendered"),
-                "status": bundle.get("status", "completed"),
-                "accepted": bundle.get("accepted") or []})
-    return out
+    return _gate_normalise(
+        bundle, 'particles', ('film', 'licence', 'canvas'), _compile_kwargs)
 
 
 def _counts(findings):

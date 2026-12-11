@@ -42,6 +42,9 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder as \
+    _gate_finding_adder
 
 CAPABILITY = "film.grade_lut"
 
@@ -259,10 +262,7 @@ def grade_lut_measure(compiled, pixels):
 def _findings(bundle):
     findings = []
 
-    def add(code, severity, message, hint, guarantee):
-        findings.append({"code": code, "severity": severity,
-                         "message": message, "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder(findings)
 
     film = bundle.get("film") if isinstance(bundle, dict) else {}
     film = film if isinstance(film, dict) else {}

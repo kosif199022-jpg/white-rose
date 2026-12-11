@@ -48,6 +48,9 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder_declared as \
+    _gate_finding_adder_declared
 
 CAPABILITY = "film.poseguide"
 
@@ -472,13 +475,7 @@ def poseguide_png_bytes(canvas, joints, style="realistic",
 def _raw_findings(bundle):
     findings = []
 
-    def add(code, severity, message, hint,
-            guarantee="declared"):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder_declared(findings)
 
     film = bundle.get("film") \
         if isinstance(bundle, dict) else None

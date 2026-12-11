@@ -94,6 +94,29 @@ facts) طُويت في :func:`gate_plan` أدناه؛ كل خطة
 تبقى منفصلة في وحداتها كما في القلم. لا قدرة
 جديدة — إعادة تنظيم داخلية بمخرجات مطابقة
 حرفيًا.
+تدقيق gate-findings/normalise (2026-12-11،
+مقابل شريحة القلم run 114 ``gate findings/
+normalise audit collapse`` حتى ``be92401``):
+إغلاقات ``add`` المُقَولبة داخل دوال نتائج
+البوابات (قاموس code/severity/message/hint/
+guarantee يُلحق بقائمة النتائج) طُويت في
+:func:`gate_finding_adder` بشكليها التاريخيين:
+المطلوب الضمان (39 إغلاقًا) و``declared``
+الافتراضي (46 إغلاقًا)، وأجسام ``_normalise``
+المُقَولبة (رفض غير القاموس ثم مفاتيح معلنة
+ثم kwargs البوابة ثم ذيل rendered/status/
+accepted) طُويت في :func:`gate_normalise`
+(37 جسمًا). كل بوابة تحتفظ باسمها ووسمها
+ومفاتيحها وتفوّض هنا، فأسلاك النتائج
+والتطبيع توجد مرة واحدة بالضبط. الإغلاقات
+ذات البناة الخاصة (الأجسام العربية
+``font_qa`` و``gates_cue_cinema`` و
+``gates_sheet_sprite`` و``gates_story`` عبر
+``_finding``) وأجسام التطبيع ذات الشكل
+المختلف تبقى منفصلة في وحداتها كما في القلم.
+لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
+مطابقة حرفيًا (لقطة 122 دالة × 5 حالات قبل/
+بعد الطيّ متطابقة).
 """
 
 
@@ -316,3 +339,53 @@ def gate_coverage(guarantees, stages):
                           "note": note}
                          for stage, status, note
                          in stages]}
+
+
+def gate_finding_adder(findings):
+    """Shared ``add`` closure of the gate findings
+    functions: appends one finding dict
+    (code/severity/message/hint/guarantee) to
+    *findings*. This flavour requires the guarantee
+    argument, exactly as the copied closures it
+    replaces did."""
+    def add(code, severity, message, hint, guarantee):
+        findings.append({"code": code,
+                         "severity": severity,
+                         "message": message,
+                         "hint": hint,
+                         "guarantee": guarantee})
+    return add
+
+
+def gate_finding_adder_declared(findings):
+    """gate_finding_adder with guarantee defaulting
+    to "declared" — the other historical flavour
+    of the copied ``add`` closures. The two
+    flavours are not interchangeable: each findings
+    function keeps the one it had."""
+    base = gate_finding_adder(findings)
+
+    def add(code, severity, message, hint,
+            guarantee="declared"):
+        base(code, severity, message, hint, guarantee)
+    return add
+
+
+def gate_normalise(d, label, keys, kwargs_fn):
+    """Shared body of the templated gate
+    ``_normalise`` functions: *d* must be a dict
+    (else ValueError naming the bundle), the
+    declared *keys* are picked verbatim, the
+    gate's own kwargs dict is merged over them,
+    and the rendered/status/accepted tail is
+    appended last. Each gate keeps its name,
+    label, keys and kwargs function."""
+    if not isinstance(d, dict):
+        raise ValueError(
+            "%s bundle must be a dict" % label)
+    out = {key: d.get(key) for key in keys}
+    out.update(kwargs_fn(d))
+    out.update({"rendered": d.get("rendered"),
+                "status": d.get("status", "completed"),
+                "accepted": d.get("accepted") or []})
+    return out
