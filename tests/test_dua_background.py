@@ -73,3 +73,22 @@ class BackgroundTest(unittest.TestCase):
         self.assertEqual(out.read_bytes(),b"keep")
         with self.assertRaisesRegex(GateError,"durations"):
             render(self.audio,[self.red],[4],self.root/"mismatch.mp4")
+
+    def test_remuxed_picture_cannot_fill_a_second_slot(self):
+        remux = self.root/"remux.mov"
+        ff("-i",self.blue,"-map","0:v:0","-c:v","copy","-metadata","title=Repacked",remux)
+        self.assertNotEqual(remux.read_bytes(),self.blue.read_bytes())
+        out = self.root/"remux-reject.mp4"
+        with self.assertRaisesRegex(GateError,"unused"):
+            render(self.audio,[self.blue,remux],[9,15],out)
+        self.assertFalse(out.exists())
+
+    def test_video_history_excludes_remux_with_distinct_file_hash(self):
+        remux = self.root/"rewrapped.mov"
+        ff("-i",self.blue,"-map","0:v:0","-c:v","copy","-metadata","title=New label",remux)
+        first = render(self.audio,[self.red,self.blue],[9,15],self.root/"first.mp4")
+        out = self.root/"history-reject.mp4"
+        with self.assertRaisesRegex(GateError,"unused"):
+            render(self.audio,[remux,self.green],[9,15],out,
+                   used=first["used_sha256"],used_video=first["used_video_sha256"])
+        self.assertFalse(out.exists())
