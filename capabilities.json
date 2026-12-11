@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 285,
+ "count": 286,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 142,
+  "film": 143,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.rigbridge",
+   "group": "film",
+   "module": "white_rose.rigbridge",
+   "purpose": "بوابة جسر الهيكل العظمي: عقد تبادل معلن بعظام هرمية جذرها وحيد وعمقها محسوب وفتحات بترتيب رسم فريد وأغلفة مرفقاتها تسمي فتحات معلنة وحركات بمفاتيح تُستوفى حتميًا إلى وضعية وصيغة تصدير spine_json وspine_binary وdragonbones وgif وpng_seq مع أطلس معلن ومجسّات وضعية تُتحقق ضد التقييم الفعلي، وورقة هيكل PNG ومخطط SVG وتقرير عظام وبيان وتصدير JSON وCSV قبل الشحن (rigbridge skeletal rig bone slot skin animation spine dragonbones atlas draw order pose probe interchange storyboard ship auditable)",
+   "inputs": "board{name}, licence, title, bones, slots, skins, animations, duration_s, format?, project_format?, atlas?, probes?, captions?, fps?, width?, height?, rendered? | title+bones+slots+skins+animations+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nbones, slots, skins, animations,\nduration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_rigbridge.py",
+   "sample_output": "examples/rigbridge_demo.json"
   },
   {
    "id": "film.frameeval",
