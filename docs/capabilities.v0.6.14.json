@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.liveface",
+    "purpose": "بوابة وجه الحديث الحي المتدفق: عقد إطارات وجه بأوزان viseme من 15 شكلًا ومهيمن وانفتاح فم محسوبين لكل إطار وblink وbrow وgaze وتزامن فم مع صوت بنسبة عدم تطابق ومجسّات شكل مهيمن عند زمن فم مستبق ورمش طبيعي مقاس وعقد بث fps واستباق وتنعيم وكمون مقابل ميزانية وتشغيل على الجهاز بلا خادم، وورقة بث PNG ومخطط SVG وتقرير مجمع بالشكل وبيان وتصدير JSON وCSV قبل الشحن (liveface streaming talking face viseme dominant mouth open blink brow gaze lip sync anticipation latency on-device probe ship auditable)",
+    "inputs": "board{name}, licence, title, frames, duration_s, probes?, captions?, fps?, anticipation_ms?, smoothing?, latency_ms?, max_latency_ms?, on_device?, server_required?, rendered? | title+frames+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.scrubqa",
     "purpose": "بوابة ضمان جودة المسح الحتمي: عقد عينات تصيير عند زمن معلن ببذرة وهاش إطار وهاش تكرار متطابق وحكم pass وfail وpending لكل خلية في ورقة اتصال rows x cols مغطاة بالكامل وحالة pseudo محسوبة من البذرة والزمن ومجسّات أقرب عينة تُتحقق وتصدير fps وحجم وsupersample وفضاء لون محسوب، وورقة اتصال PNG ومخطط SVG وتقرير مجمع بالصف وبيان وتصدير JSON وCSV قبل الشحن (scrubqa deterministic scrub QA render-at-time seed repeat hash contact sheet grid verdict pass fail pending probe supersample bt709 ship auditable)",
     "inputs": "board{name}, licence, title, samples, duration_s, probes?, captions?, rows?, cols?, fps?, width?, height?, supersample?, colour_space?, seed?, wall_clock?, random_unseeded?, rendered? | title+samples+duration_s, accepted?",
