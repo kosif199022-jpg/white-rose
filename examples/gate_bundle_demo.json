@@ -1,0 +1,49 @@
+{
+  "bundles": [
+    "alpha (None, skipped)",
+    "feedback (real gate)",
+    "beta (synthetic warning)"
+  ],
+  "capabilities": 289,
+  "errors": 1,
+  "findings": [
+    {
+      "code": "feedback-licence",
+      "end_s": 0.0,
+      "hint": "declare the model licence; the preview host stays outside",
+      "message": "[feedback-licence]: licence 'GPL-3.0' is not the declared MIT",
+      "node": "",
+      "rule": "feedback",
+      "severity": "error",
+      "start_s": 0.0
+    },
+    {
+      "code": "feedback-none",
+      "end_s": 0.0,
+      "hint": "a preview round with zero notes is possible but worth confirming",
+      "message": "[feedback-none]: no feedback items recorded",
+      "node": "",
+      "rule": "feedback",
+      "severity": "warning",
+      "start_s": 0.0
+    },
+    {
+      "code": "b-one",
+      "end_s": 0.0,
+      "hint": "fix it",
+      "message": "[b-one]: careful",
+      "node": "",
+      "rule": "beta",
+      "severity": "warning",
+      "start_s": 0.0
+    }
+  ],
+  "fingerprint_sha256": "00d579032df123170959d1f90c9a8c5747d710dfd8fe2ad1a73fe46f83154b9f",
+  "kind": "gate_bundle_dispatch_audit",
+  "manual_block_equivalent": true,
+  "note": "audit refactor, no new capability; White Rose has no storyboard aggregator, so the Pen dispatch semantics land as shared gate_report.gate_bundle_findings in White Rose dict finding shape",
+  "pen_delta": "3420639..92eb27c",
+  "pen_run": 168,
+  "sha256": "225b938b900c5272587cf690a06773753a9bbd455dbd12e49377bfa5a83b2e86",
+  "warnings": 2
+}
