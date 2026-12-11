@@ -544,7 +544,7 @@ class ClickblockCompileTests(unittest.TestCase):
 class ClickblockRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.clickblock", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 238)
+        self.assertEqual(len(core.HANDLERS), 239)
 
     def test_measure_mode(self):
         payload = bundle()

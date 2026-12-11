@@ -494,7 +494,7 @@ class ElemzoomRegistrationTests(unittest.TestCase):
         # Parent registers film.elemzoom in core;
         # 224 total after integration.
         self.assertIn("film.elemzoom", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 238)
+        self.assertEqual(len(core.HANDLERS), 239)
 
     def test_measure_mode(self):
         payload = bundle()
