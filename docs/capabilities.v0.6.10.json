@@ -63,15 +63,22 @@
   "external_calls": false
  },
  {
+  "id": "film.wordsync",
+  "purpose": "بوابة السرد المتزامن كلمةً كلمة: كلمات نص معلنة بأزمنة هدف وكلمات مسموعة مقاسة بثقة تُحاذى بمسافة التحرير، وخطأ توقيت كل كلمة بالملي ثانية وتصنيفه مبكر/متأخر/في وقته والمفقود والزائد والمستبدل وانجراف إيقاع الكلام وميل الخطأ تُقاس، وجدول إبراز كاريوكي بالكلمة النشطة لكل مدى إطارات يُجمَّع، وناقص التوقيت وخارج الخط يحظران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (wordsync word sync script heard alignment error drift karaoke highlight)",
+  "inputs": "board{name}, licence, title, script, heard, duration_s, captions?, tolerance_ms?, max_drift_ms?, fps?, rendered? | title+script+heard+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.voiceprof",
-  "purpose": "بوابة اتساق ملفات الصوت: ملفات راوٍ معلنة بهدف حدة وسرعة كلام وعلو ولغة وسماحيات وسطور مقاسة، وانحراف كل سطر عن هدف ملفه بأنصاف النغمات والنسبة ووحدات LU واتساق كل ملف وانجراف النصفين والتبديلات وحصة المهيمن تُقاس، والمجهول ملفه وخارج الخط وناقص القياس يحظرون وخارج السماحية والانجراف يحذّران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (voiceprof voice profile pitch rate loudness tolerance consistency drift switches dominant)",
+  "purpose": "بوابة اتساق ملفات الصوت: ملفات صوت معلنة لكل راوٍ بهدف حدة وسرعة كلام وعلو ولغة وسماحيات وسطور مقاسة، وانحراف كل سطر عن هدف ملفه بأنصاف النغمات والنسبة ووحدات LU واتساق كل ملف وانجراف النصفين والتبديلات وحصة المهيمن تُقاس، والمجهول ملفه وخارج الخط وناقص القياس يحظرون، وخارج السماحية والانجراف يحذّران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (voiceprof voice profile pitch rate loudness tolerance consistency drift switches dominant)",
   "inputs": "board{name}, licence, title, profiles, lines, duration_s, captions?, max_switches?, max_pitch_drift?, max_rate_drift_pct?, rendered? | title+profiles+lines+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
  {
   "id": "film.narrsync",
-  "purpose": "بوابة مزامنة السرد مع الصورة: سطور سرد معلنة بفتحة صورة ومشهد مرساة وصوت ولقطة توليف مقاسة وزمن مهمة تُوضَع بترتيب الإعلان لا قبل الفتحة ولا داخل اللقطة السابقة، والانجراف التراكمي ونسبة الملاءمة وعامل إعادة التوقيت وفيض المشهد وسرعة القراءة تُقاس، ومهام التوليف تُجدوَل على عمال متوازين بزمن إتمام وأحمال وتسريع، والمفقود لقطته والمجهول مشهده وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (narrsync narration sync slot take drift retime scene overflow worker makespan speedup)",
+  "purpose": "بوابة مزامنة السرد مع الصورة: سطور سرد معلنة بفتحة صورة ومشهد مرساة ولقطة توليف مقاسة تُوضَع بترتيب الإعلان لا قبل الفتحة ولا داخل اللقطة السابقة، والانجراف التراكمي ونسبة الملاءمة وعامل إعادة التوقيت وفيض المشهد تُقاس، ومهام التوليف تُجدوَل على عمال متوازين بزمن إتمام وتسريع، والمفقود لقطته والمجهول مشهده وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (narrsync narration sync slot take drift retime scene overflow worker makespan speedup)",
   "inputs": "board{name}, licence, title, lines, scenes, duration_s, captions?, workers?, max_drift_s?, max_retime?, max_cps?, min_gap_s?, rendered? | title+lines+scenes+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
