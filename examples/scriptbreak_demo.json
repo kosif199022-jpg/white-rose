@@ -1,0 +1,945 @@
+{
+  "capabilities": 273,
+  "sample_application": {
+    "bibles": {
+      "characters": {
+        "declared": 3,
+        "unused": [],
+        "unused_bible": [],
+        "used": [
+          "ana",
+          "omar",
+          "layla"
+        ],
+        "used_without_bible": [],
+        "with_bible": [
+          "ana",
+          "omar",
+          "layla"
+        ],
+        "without_bible": []
+      },
+      "hero_props": {
+        "declared": 1,
+        "unused": [],
+        "unused_bible": [],
+        "used": [
+          "brass_key"
+        ],
+        "used_without_bible": [],
+        "with_bible": [
+          "brass_key"
+        ],
+        "without_bible": []
+      },
+      "locations": {
+        "declared": 3,
+        "unused": [],
+        "unused_bible": [],
+        "used": [
+          "river_bank",
+          "market",
+          "garden_house"
+        ],
+        "used_without_bible": [],
+        "with_bible": [
+          "river_bank",
+          "market",
+          "garden_house"
+        ],
+        "without_bible": []
+      }
+    },
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "six scenes broken down by slugline",
+        "words_per_s": 1.0
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "coverage ready for every scene",
+        "words_per_s": 0.833333
+      }
+    ],
+    "characters": [
+      {
+        "bible": true,
+        "id": "ana",
+        "label": "Ana lead",
+        "scene_ids": [
+          "s1",
+          "s2",
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "bible": true,
+        "id": "omar",
+        "label": "Omar second",
+        "scene_ids": [
+          "s1",
+          "s3"
+        ]
+      },
+      {
+        "bible": true,
+        "id": "layla",
+        "label": "Layla third",
+        "scene_ids": [
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "elements": [],
+        "id": "c1",
+        "label": "s1 wide",
+        "scene": "s1",
+        "shot": "wide",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c2",
+        "label": "s1 key close",
+        "scene": "s1",
+        "shot": "close-up",
+        "source": "starter"
+      },
+      {
+        "elements": [],
+        "id": "c3",
+        "label": "s2 boat wide",
+        "scene": "s2",
+        "shot": "wide",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c4",
+        "label": "s3 chase tracking",
+        "scene": "s3",
+        "shot": "tracking",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c5",
+        "label": "s3 crowd insert",
+        "scene": "s3",
+        "shot": "insert",
+        "source": "starter"
+      },
+      {
+        "elements": [],
+        "id": "c6",
+        "label": "s4 bargain two-shot",
+        "scene": "s4",
+        "shot": "two-shot",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c7",
+        "label": "s5 tea close",
+        "scene": "s5",
+        "shot": "close-up",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c8",
+        "label": "s6 farewell wide",
+        "scene": "s6",
+        "shot": "wide",
+        "source": "script"
+      },
+      {
+        "elements": [],
+        "id": "c9",
+        "label": "s6 key insert",
+        "scene": "s6",
+        "shot": "insert",
+        "source": "starter"
+      }
+    ],
+    "duration_s": 12.0,
+    "elements": [
+      {
+        "category": "background",
+        "hero": false,
+        "id": "market_crowd",
+        "label": "market crowd",
+        "scene_ids": [
+          "s3"
+        ]
+      },
+      {
+        "category": "background",
+        "hero": false,
+        "id": "river_mist",
+        "label": "river mist",
+        "scene_ids": [
+          "s1"
+        ]
+      },
+      {
+        "category": "background",
+        "hero": false,
+        "id": "sunset",
+        "label": "sunset",
+        "scene_ids": [
+          "s6"
+        ]
+      },
+      {
+        "category": "prop",
+        "hero": true,
+        "id": "brass_key",
+        "label": "brass key",
+        "scene_ids": [
+          "s1",
+          "s2",
+          "s6"
+        ]
+      },
+      {
+        "category": "prop",
+        "hero": false,
+        "id": "ledger",
+        "label": "ledger",
+        "scene_ids": [
+          "s4"
+        ]
+      },
+      {
+        "category": "prop",
+        "hero": false,
+        "id": "teapot",
+        "label": "teapot",
+        "scene_ids": [
+          "s5"
+        ]
+      },
+      {
+        "category": "set_dressing",
+        "hero": false,
+        "id": "stall",
+        "label": "stall",
+        "scene_ids": [
+          "s4"
+        ]
+      },
+      {
+        "category": "vehicle",
+        "hero": false,
+        "id": "hand_cart",
+        "label": "hand cart",
+        "scene_ids": [
+          "s3"
+        ]
+      },
+      {
+        "category": "vehicle",
+        "hero": false,
+        "id": "rowboat",
+        "label": "rowboat",
+        "scene_ids": [
+          "s2"
+        ]
+      },
+      {
+        "category": "vfx",
+        "hero": false,
+        "id": "rising_water",
+        "label": "rising water",
+        "scene_ids": [
+          "s2"
+        ]
+      },
+      {
+        "category": "wardrobe",
+        "hero": false,
+        "id": "garden_dress",
+        "label": "garden dress",
+        "scene_ids": [
+          "s5"
+        ]
+      },
+      {
+        "category": "wardrobe",
+        "hero": false,
+        "id": "market_shawl",
+        "label": "market shawl",
+        "scene_ids": [
+          "s3"
+        ]
+      },
+      {
+        "category": "wardrobe",
+        "hero": false,
+        "id": "rain_coat",
+        "label": "rain coat",
+        "scene_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "hero_props": [
+      {
+        "bible": true,
+        "id": "brass_key",
+        "label": "hero brass key",
+        "scene_ids": [
+          "s1",
+          "s2",
+          "s6"
+        ]
+      }
+    ],
+    "lanes": [
+      {
+        "first": "s1",
+        "gaps": [
+          "s3",
+          "s4"
+        ],
+        "id": "ana",
+        "label": "Ana lead",
+        "last": "s6",
+        "scene_count": 4,
+        "scene_ids": [
+          "s1",
+          "s2",
+          "s5",
+          "s6"
+        ],
+        "span": 6
+      },
+      {
+        "first": "s1",
+        "gaps": [
+          "s2"
+        ],
+        "id": "omar",
+        "label": "Omar second",
+        "last": "s3",
+        "scene_count": 2,
+        "scene_ids": [
+          "s1",
+          "s3"
+        ],
+        "span": 3
+      },
+      {
+        "first": "s3",
+        "gaps": [],
+        "id": "layla",
+        "label": "Layla third",
+        "last": "s6",
+        "scene_count": 4,
+        "scene_ids": [
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "span": 4
+      }
+    ],
+    "locations": [
+      {
+        "bible": true,
+        "id": "river_bank",
+        "label": "river bank",
+        "scene_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "bible": true,
+        "id": "market",
+        "label": "market street",
+        "scene_ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "bible": true,
+        "id": "garden_house",
+        "label": "garden house",
+        "scene_ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "cast": [
+          "ana",
+          "omar"
+        ],
+        "coverage_count": 2,
+        "coverage_ids": [
+          "c1",
+          "c2"
+        ],
+        "day_night": "DAWN",
+        "eighths": 20.0,
+        "elements": [
+          {
+            "category": "prop",
+            "evidence": "Ana lifts the brass key",
+            "hero": true,
+            "id": "brass_key",
+            "label": "brass key"
+          },
+          {
+            "category": "wardrobe",
+            "evidence": "her rain coat drips",
+            "hero": false,
+            "id": "rain_coat",
+            "label": "rain coat"
+          },
+          {
+            "category": "background",
+            "evidence": "mist over the river",
+            "hero": false,
+            "id": "river_mist",
+            "label": "river mist"
+          }
+        ],
+        "id": "s1",
+        "index": 0,
+        "int_ext": "EXT",
+        "label": "dawn arrival",
+        "location": "river_bank",
+        "pages": 2.5,
+        "slugline": "EXT. river_bank - DAWN"
+      },
+      {
+        "cast": [
+          "ana"
+        ],
+        "coverage_count": 1,
+        "coverage_ids": [
+          "c3"
+        ],
+        "day_night": "DAY",
+        "eighths": 24.0,
+        "elements": [
+          {
+            "category": "vehicle",
+            "evidence": "the rowboat pushes off",
+            "hero": false,
+            "id": "rowboat",
+            "label": "rowboat"
+          },
+          {
+            "category": "vfx",
+            "evidence": "water rises fast",
+            "hero": false,
+            "id": "rising_water",
+            "label": "rising water"
+          },
+          {
+            "category": "prop",
+            "evidence": "key clenched in her fist",
+            "hero": true,
+            "id": "brass_key",
+            "label": "brass key"
+          }
+        ],
+        "id": "s2",
+        "index": 1,
+        "int_ext": "EXT",
+        "label": "river crossing",
+        "location": "river_bank",
+        "pages": 3.0,
+        "slugline": "EXT. river_bank - DAY"
+      },
+      {
+        "cast": [
+          "omar",
+          "layla"
+        ],
+        "coverage_count": 2,
+        "coverage_ids": [
+          "c4",
+          "c5"
+        ],
+        "day_night": "DAY",
+        "eighths": 32.0,
+        "elements": [
+          {
+            "category": "wardrobe",
+            "evidence": "shawl snags on a hook",
+            "hero": false,
+            "id": "market_shawl",
+            "label": "market shawl"
+          },
+          {
+            "category": "background",
+            "evidence": "crowd parts",
+            "hero": false,
+            "id": "market_crowd",
+            "label": "market crowd"
+          },
+          {
+            "category": "vehicle",
+            "evidence": "cart tips over",
+            "hero": false,
+            "id": "hand_cart",
+            "label": "hand cart"
+          }
+        ],
+        "id": "s3",
+        "index": 2,
+        "int_ext": "EXT",
+        "label": "market chase",
+        "location": "market",
+        "pages": 4.0,
+        "slugline": "EXT. market - DAY"
+      },
+      {
+        "cast": [
+          "layla"
+        ],
+        "coverage_count": 1,
+        "coverage_ids": [
+          "c6"
+        ],
+        "day_night": "DAY",
+        "eighths": 16.0,
+        "elements": [
+          {
+            "category": "prop",
+            "evidence": "ledger slams shut",
+            "hero": false,
+            "id": "ledger",
+            "label": "ledger"
+          },
+          {
+            "category": "set_dressing",
+            "evidence": "stall awning flaps",
+            "hero": false,
+            "id": "stall",
+            "label": "stall"
+          }
+        ],
+        "id": "s4",
+        "index": 3,
+        "int_ext": "INT",
+        "label": "stall bargain",
+        "location": "market",
+        "pages": 2.0,
+        "slugline": "INT. market - DAY"
+      },
+      {
+        "cast": [
+          "ana",
+          "layla"
+        ],
+        "coverage_count": 1,
+        "coverage_ids": [
+          "c7"
+        ],
+        "day_night": "DAY",
+        "eighths": 20.0,
+        "elements": [
+          {
+            "category": "prop",
+            "evidence": "teapot steams",
+            "hero": false,
+            "id": "teapot",
+            "label": "teapot"
+          },
+          {
+            "category": "wardrobe",
+            "evidence": "dress hem in the dew",
+            "hero": false,
+            "id": "garden_dress",
+            "label": "garden dress"
+          }
+        ],
+        "id": "s5",
+        "index": 4,
+        "int_ext": "INT",
+        "label": "garden tea",
+        "location": "garden_house",
+        "pages": 2.5,
+        "slugline": "INT. garden_house - DAY"
+      },
+      {
+        "cast": [
+          "ana",
+          "layla"
+        ],
+        "coverage_count": 2,
+        "coverage_ids": [
+          "c8",
+          "c9"
+        ],
+        "day_night": "DUSK",
+        "eighths": 24.0,
+        "elements": [
+          {
+            "category": "prop",
+            "evidence": "she returns the key",
+            "hero": true,
+            "id": "brass_key",
+            "label": "brass key"
+          },
+          {
+            "category": "background",
+            "evidence": "sun drops behind hedge",
+            "hero": false,
+            "id": "sunset",
+            "label": "sunset"
+          }
+        ],
+        "id": "s6",
+        "index": 5,
+        "int_ext": "EXT",
+        "label": "sunset farewell",
+        "location": "garden_house",
+        "pages": 3.0,
+        "slugline": "EXT. garden_house - DUSK"
+      }
+    ],
+    "sha256": "a47251f995a8b07f45ca74b8f1ef456f1405b7abe44836859d23f50815d9928e",
+    "stats": {
+      "bad_characters": [],
+      "bad_coverage": [],
+      "bad_elements": [],
+      "bad_hero_props": [],
+      "bad_locations": [],
+      "bad_scenes": [],
+      "bad_source": [],
+      "caption_coverage": 1.0,
+      "category_counts": {
+        "background": 3,
+        "prop": 5,
+        "set_dressing": 1,
+        "vehicle": 2,
+        "vfx": 1,
+        "wardrobe": 3
+      },
+      "characters": 3,
+      "coverage_per_scene": {
+        "s1": 2,
+        "s2": 1,
+        "s3": 2,
+        "s4": 1,
+        "s5": 1,
+        "s6": 2
+      },
+      "coverage_shots": 9,
+      "day_night_mix": {
+        "DAWN": 1,
+        "DAY": 4,
+        "DUSK": 1
+      },
+      "double_cast": [],
+      "duplicate_characters": [],
+      "duplicate_coverage": [],
+      "duplicate_hero_props": [],
+      "duplicate_labels": {},
+      "duplicate_locations": [],
+      "duplicate_scenes": [],
+      "element_tags": 15,
+      "elements": 13,
+      "evidence_missing": [],
+      "fast_captions": [],
+      "hero_props": 1,
+      "hero_without_bible": [],
+      "int_ext_mix": {
+        "EXT": 4,
+        "INT": 2
+      },
+      "locations": 3,
+      "missing_bible": [],
+      "no_cast": [],
+      "no_coverage": [],
+      "no_elements": [],
+      "no_scenes": false,
+      "scenes": 6,
+      "scenes_per_element": {
+        "background:market_crowd": 1,
+        "background:river_mist": 1,
+        "background:sunset": 1,
+        "prop:brass_key": 3,
+        "prop:ledger": 1,
+        "prop:teapot": 1,
+        "set_dressing:stall": 1,
+        "vehicle:hand_cart": 1,
+        "vehicle:rowboat": 1,
+        "vfx:rising_water": 1,
+        "wardrobe:garden_dress": 1,
+        "wardrobe:market_shawl": 1,
+        "wardrobe:rain_coat": 1
+      },
+      "starter_only": [],
+      "timeline_outside": [],
+      "total_eighths": 136.0,
+      "total_pages": 17.0,
+      "unknown_cast": [],
+      "unknown_elements": [],
+      "unknown_locations": [],
+      "unknown_scenes": [],
+      "unlabelled": [],
+      "unused_bible": []
+    },
+    "title": "scriptbreak-demo"
+  },
+  "scriptbreak_failure": {
+    "by_code": {
+      "scriptbreak-caption-coverage": 1,
+      "scriptbreak-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "breakdown, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "sluglines, pages/eighths, mix",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "presence lanes, spans, gaps",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "categories, evidence, scenes each",
+          "stage": "elements",
+          "status": "covered"
+        },
+        {
+          "note": "character/location/hero coverage",
+          "stage": "bibles",
+          "status": "covered"
+        },
+        {
+          "note": "script/starter shots, zero blocks",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "coverage_shots": 9,
+      "elements": 13,
+      "scenes": 6,
+      "sha256": "cc32575d9132c6d96f99bdd1df0aba80934250bd6a9f5a695bbce3483b2a0a41",
+      "total_eighths": 136.0,
+      "total_pages": 17.0
+    },
+    "findings": [
+      {
+        "code": "scriptbreak-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (wassermanproductions/scriptbreak, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "scriptbreak-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "scriptbreak_ready": false,
+    "scriptbreak_verified": true,
+    "text": "scriptbreak: 2 error(s), 0 warning(s), scriptbreak_ready=False — BLOCKED\n[scriptbreak-licence] licence 'MIT' is not contract-only (wassermanproductions/scriptbreak, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)\n[scriptbreak-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "scriptbreak_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "breakdown, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "sluglines, pages/eighths, mix",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "presence lanes, spans, gaps",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "categories, evidence, scenes each",
+          "stage": "elements",
+          "status": "covered"
+        },
+        {
+          "note": "character/location/hero coverage",
+          "stage": "bibles",
+          "status": "covered"
+        },
+        {
+          "note": "script/starter shots, zero blocks",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "coverage_shots": 9,
+      "elements": 13,
+      "scenes": 6,
+      "sha256": "a47251f995a8b07f45ca74b8f1ef456f1405b7abe44836859d23f50815d9928e",
+      "total_eighths": 136.0,
+      "total_pages": 17.0
+    },
+    "findings": [],
+    "ok": true,
+    "scriptbreak_ready": true,
+    "scriptbreak_verified": true,
+    "text": "scriptbreak: 0 error(s), 0 warning(s), scriptbreak_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "scriptbreak_warnings": {
+    "by_code": {
+      "scriptbreak-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "breakdown, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "sluglines, pages/eighths, mix",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "presence lanes, spans, gaps",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "categories, evidence, scenes each",
+          "stage": "elements",
+          "status": "covered"
+        },
+        {
+          "note": "character/location/hero coverage",
+          "stage": "bibles",
+          "status": "covered"
+        },
+        {
+          "note": "script/starter shots, zero blocks",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "coverage_shots": 9,
+      "elements": 13,
+      "scenes": 6,
+      "sha256": "75932e0f587739f3a18deb1bb875b853f2baca1eec21626839d4f5a878fbf6bb",
+      "total_eighths": 136.0,
+      "total_pages": 17.0
+    },
+    "findings": [
+      {
+        "code": "scriptbreak-unlabelled",
+        "guarantee": "scenes",
+        "hint": "label every scene/character/location/hero prop/coverage shot",
+        "message": "unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "scriptbreak_ready": true,
+    "scriptbreak_verified": true,
+    "text": "scriptbreak: 0 error(s), 1 warning(s), scriptbreak_ready=True — SHIPS\n[scriptbreak-unlabelled] unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "8ed1df9b23cba1ab89bdc86949d737863ca31d6bfc82440127cc26a72ac5de93"
+}
