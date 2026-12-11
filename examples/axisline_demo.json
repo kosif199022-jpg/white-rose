@@ -1,0 +1,543 @@
+{
+  "axisline_failure": {
+    "axisline_ready": false,
+    "axisline_verified": true,
+    "by_code": {
+      "axisline-caption-coverage": 1,
+      "axisline-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "axis",
+        "crossing",
+        "screen",
+        "eyeline",
+        "lens",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, axes, shots in metres",
+          "stage": "axis",
+          "status": "covered"
+        },
+        {
+          "note": "side sign, unreset crossing blocks",
+          "stage": "crossing",
+          "status": "covered"
+        },
+        {
+          "note": "screen order held or re-established",
+          "stage": "screen",
+          "status": "covered"
+        },
+        {
+          "note": "facing matches partner screen side",
+          "stage": "eyeline",
+          "status": "covered"
+        },
+        {
+          "note": "fov holds both axis subjects",
+          "stage": "lens",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "axes": 1,
+      "crossings": 0,
+      "sha256": "ddad299b51ff075f69fd0afc3e40af7a13ffdc1a1ed8e9500990fdd01628eea3",
+      "ship_ready": true,
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "axisline-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'AGPL-3.0' is not contract-only (AI Movie Studio 2, AGPL-3.0 per comfyui-wiki listing 2026-09-07; copyleft, contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "axisline-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "axisline: 2 error(s), 0 warning(s), axisline_ready=False — BLOCKED\n[axisline-licence] licence 'AGPL-3.0' is not contract-only (AI Movie Studio 2, AGPL-3.0 per comfyui-wiki listing 2026-09-07; copyleft, contract-only, host outside, no code or text copied)\n[axisline-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "axisline_success": {
+    "axisline_ready": true,
+    "axisline_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "axis",
+        "crossing",
+        "screen",
+        "eyeline",
+        "lens",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, axes, shots in metres",
+          "stage": "axis",
+          "status": "covered"
+        },
+        {
+          "note": "side sign, unreset crossing blocks",
+          "stage": "crossing",
+          "status": "covered"
+        },
+        {
+          "note": "screen order held or re-established",
+          "stage": "screen",
+          "status": "covered"
+        },
+        {
+          "note": "facing matches partner screen side",
+          "stage": "eyeline",
+          "status": "covered"
+        },
+        {
+          "note": "fov holds both axis subjects",
+          "stage": "lens",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "axes": 1,
+      "crossings": 0,
+      "sha256": "b219d1a2aac5b083cc084d7c34e74c24b12276412ad9ee61f9d37b1ab2b74255",
+      "ship_ready": true,
+      "shots": 6
+    },
+    "findings": [],
+    "ok": true,
+    "text": "axisline: 0 error(s), 0 warning(s), axisline_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "axisline_warnings": {
+    "axisline_ready": true,
+    "axisline_verified": true,
+    "by_code": {
+      "axisline-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "axis",
+        "crossing",
+        "screen",
+        "eyeline",
+        "lens",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, axes, shots in metres",
+          "stage": "axis",
+          "status": "covered"
+        },
+        {
+          "note": "side sign, unreset crossing blocks",
+          "stage": "crossing",
+          "status": "covered"
+        },
+        {
+          "note": "screen order held or re-established",
+          "stage": "screen",
+          "status": "covered"
+        },
+        {
+          "note": "facing matches partner screen side",
+          "stage": "eyeline",
+          "status": "covered"
+        },
+        {
+          "note": "fov holds both axis subjects",
+          "stage": "lens",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "axes": 1,
+      "crossings": 0,
+      "sha256": "062d882c8d04fb3ccb7a7cc1aea7058ec8ed29dd404222773697490e8fe8a25e",
+      "ship_ready": true,
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "axisline-unlabelled",
+        "guarantee": "shots",
+        "hint": "label every subject, axis and shot",
+        "message": "unlabelled subject/axis/shot(s) ['s-wide', 's-close', 's-neutral', 's-reverse', 's-reset', 's-final']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "axisline: 0 error(s), 1 warning(s), axisline_ready=True — SHIPS\n[axisline-unlabelled] unlabelled subject/axis/shot(s) ['s-wide', 's-close', 's-neutral', 's-reverse', 's-reset', 's-final']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 279,
+  "sample_application": {
+    "axes": [
+      {
+        "a": "sub-a",
+        "b": "sub-b",
+        "established_order": "a-left",
+        "established_side": -1,
+        "id": "ax-main",
+        "label": "main axis",
+        "length_m": 4.0,
+        "shots": 6
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "stay on one side of the line",
+        "words_per_s": 1.166667
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "neutral and reset re-establish",
+        "words_per_s": 0.666667
+      }
+    ],
+    "duration_s": 12.0,
+    "sha256": "b219d1a2aac5b083cc084d7c34e74c24b12276412ad9ee61f9d37b1ab2b74255",
+    "shots": [
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 6.0,
+        "camera": {
+          "x": 2.0,
+          "y": -6.0
+        },
+        "end_s": 2.0,
+        "focal_mm": 35.0,
+        "fov_deg": 54.432223,
+        "id": "s-wide",
+        "kind": "coverage",
+        "label": "wide two shot",
+        "order": 1.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "a-left",
+        "side": -1,
+        "start_s": 0.0
+      },
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 5.0,
+        "camera": {
+          "x": 0.5,
+          "y": -5.0
+        },
+        "end_s": 4.0,
+        "focal_mm": 40.0,
+        "fov_deg": 48.455491,
+        "id": "s-close",
+        "kind": "coverage",
+        "label": "closer two shot",
+        "order": 2.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "a-left",
+        "side": -1,
+        "start_s": 2.0
+      },
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 0.0,
+        "camera": {
+          "x": 6.0,
+          "y": 0.0
+        },
+        "end_s": 6.0,
+        "focal_mm": 35.0,
+        "fov_deg": 54.432223,
+        "id": "s-neutral",
+        "kind": "neutral",
+        "label": "neutral on axis",
+        "order": 3.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "a-left",
+        "side": 0,
+        "start_s": 4.0
+      },
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 6.0,
+        "camera": {
+          "x": 2.0,
+          "y": 6.0
+        },
+        "end_s": 8.0,
+        "focal_mm": 35.0,
+        "fov_deg": 54.432223,
+        "id": "s-reverse",
+        "kind": "coverage",
+        "label": "reverse side",
+        "order": 4.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "b-left",
+        "side": 1,
+        "start_s": 6.0
+      },
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 6.0,
+        "camera": {
+          "x": 2.0,
+          "y": -6.0
+        },
+        "end_s": 10.0,
+        "focal_mm": 35.0,
+        "fov_deg": 54.432223,
+        "id": "s-reset",
+        "kind": "reset",
+        "label": "reset to first side",
+        "order": 5.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "a-left",
+        "side": -1,
+        "start_s": 8.0
+      },
+      {
+        "axis": "ax-main",
+        "axis_distance_m": 5.0,
+        "camera": {
+          "x": 3.0,
+          "y": -5.0
+        },
+        "end_s": 12.0,
+        "focal_mm": 40.0,
+        "fov_deg": 48.455491,
+        "id": "s-final",
+        "kind": "coverage",
+        "label": "final two shot",
+        "order": 6.0,
+        "out_of_frame": [],
+        "screen": [
+          {
+            "eyeline_to": "sub-b",
+            "facing": "right",
+            "screen_x": -0.5,
+            "subject": "sub-a"
+          },
+          {
+            "eyeline_to": "sub-a",
+            "facing": "left",
+            "screen_x": 0.5,
+            "subject": "sub-b"
+          }
+        ],
+        "screen_order": "a-left",
+        "side": -1,
+        "start_s": 10.0
+      }
+    ],
+    "stats": {
+      "axes": 1,
+      "bad_axes": [],
+      "bad_screen": [],
+      "bad_shots": [],
+      "bad_subjects": [],
+      "caption_coverage": 1.0,
+      "crossing_count": 0,
+      "crossings": [],
+      "duplicate_axes": [],
+      "duplicate_label_text": {},
+      "duplicate_orders": [],
+      "duplicate_shots": [],
+      "duplicate_subjects": [],
+      "established": {
+        "ax-main": {
+          "order": "a-left",
+          "side": -1
+        }
+      },
+      "eyeline_mismatch": [],
+      "fast_captions": [],
+      "focal_jumps": [],
+      "gaps": [],
+      "kind_mix": {
+        "coverage": 4,
+        "neutral": 1,
+        "reset": 1
+      },
+      "near_axis": [],
+      "neutral_shots": [
+        "s-neutral"
+      ],
+      "no_axes": false,
+      "no_shots": false,
+      "no_subjects": false,
+      "on_axis_blocks": [],
+      "out_of_frame": [],
+      "overlaps": [],
+      "resets": [
+        "s-reset"
+      ],
+      "screen_flips": [],
+      "ship_ready": true,
+      "shots": 6,
+      "shots_without_screen": [],
+      "subjects": 3,
+      "timeline_coverage": 1.0,
+      "timeline_outside": [],
+      "unknown_axes": [],
+      "unknown_subjects": [],
+      "unlabelled": []
+    },
+    "subjects": [
+      {
+        "id": "sub-a",
+        "label": "subject A",
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "id": "sub-b",
+        "label": "subject B",
+        "x": 4.0,
+        "y": 0.0
+      },
+      {
+        "id": "sub-c",
+        "label": "subject C",
+        "x": 4.0,
+        "y": 3.0
+      }
+    ],
+    "title": "axisline-demo"
+  },
+  "sha256": "59be3911c6e7b9d62df2592d5cb35b35c73ad27b3a2bbc6975799dd3c8b583f5"
+}
