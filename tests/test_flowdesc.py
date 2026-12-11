@@ -325,7 +325,7 @@ class FlowdescGateTests(unittest.TestCase):
 class FlowdescRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.flowdesc", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 270)
+        self.assertEqual(len(core.HANDLERS), 272)
 
     def test_measure_mode(self):
         payload = bundle()
