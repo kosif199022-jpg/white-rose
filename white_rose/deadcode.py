@@ -42,6 +42,9 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder_declared as \
+    _gate_finding_adder_declared
 
 CAPABILITY = "film.deadcode"
 
@@ -198,13 +201,7 @@ def deadcode_png_bytes(source, **kwargs):
 def _deadcode_raw_findings(d):
     findings = []
 
-    def add(code, severity, message, hint,
-            guarantee="declared"):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder_declared(findings)
 
     film = d.get("film") if isinstance(d, dict) else None
     if not isinstance(film, dict) \

@@ -52,6 +52,11 @@ from .gate_report import \
 from .gate_report import \
     gate_evaluate as _gate_evaluate
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_finding_adder_declared as \
+    _gate_finding_adder_declared
+from .gate_report import \
+    gate_normalise as _gate_normalise
 
 CAPABILITY = "film.animatic"
 
@@ -510,13 +515,7 @@ def _compile_kwargs(d):
 def _raw_findings(d):
     findings = []
 
-    def add(code, severity, message, hint,
-            guarantee="declared"):
-        findings.append({"code": code,
-                         "severity": severity,
-                         "message": message,
-                         "hint": hint,
-                         "guarantee": guarantee})
+    add = _gate_finding_adder_declared(findings)
 
     board = d.get("board") if isinstance(d, dict) else None
     if not isinstance(board, dict) \
@@ -639,17 +638,9 @@ def _evaluate(d):
 
 
 def _normalise(d):
-    if not isinstance(d, dict):
-        raise ValueError("animatic bundle must be a dict")
-    out = {"board": d.get("board"),
-           "licence": d.get("licence"),
-           "title": d.get("title"),
-           "panels": d.get("panels")}
-    out.update(_compile_kwargs(d))
-    out.update({"rendered": d.get("rendered"),
-                "status": d.get("status", "completed"),
-                "accepted": d.get("accepted") or []})
-    return out
+    return _gate_normalise(
+        d, 'animatic', ('board', 'licence', 'title',
+         'panels'), _compile_kwargs)
 
 
 def animatic_plan(d):
