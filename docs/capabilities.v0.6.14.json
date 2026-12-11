@@ -1664,5 +1664,12 @@
   "inputs": "board{name}, licence, title, ops, duration_s, fps?, history?, captions?, rendered? | title+ops+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.cursorloop",
+  "purpose": "بوابة حلقة المؤشر والارتداد والتمايل: مقاطع قياس مؤشر معلنة بنقاط طريق ووضع حلقة (تكرار يلتفّ وذهاب وإياب ينعكس وارتداد بتسهيل عند الطرفين وتمايل عمودي جيبي يتلاشى عند اللحام) تُجمَّع إلى مواضع لكل إطار، وخطأ إغلاق الحلقة وانقطاع سرعة اللحام يُقاسان لكل مقطع والإغلاق فوق السقف المعلن يحظر، وعدد الارتدادات وأقصى تمايل وطول المسار وذروة السرعة وزمن الخمول وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, duration_s, fps?, captions?, closure_cap_px?, rendered? | title+segments+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
