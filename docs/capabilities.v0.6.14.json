@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.stripboard",
+  "purpose": "بوابة لوحة الشرائط: مشاهد معلنة بموقع وداخلي/خارجي ونهاري/ليلي وصفحات بالأثمان وعناصر تمثيل وساعات تقديرية وأيام تصوير بسعة وساعة بدء وشرائط مرتّبة تُسند كل مشهد مرة واحدة، تُجمَّع إلى صفحات وساعات مقابل السعة وحركات شركة ووقت انعطاف وجدول يوم-خارج-أيام للتمثيل JSON وCSV، وغير المجدول والمكرر وفوق السعة وقصير الانعطاف والمجهول يحظرون، وورقة لوحة PNG ومخطط SVG وفصول وبيان قبل الشحن (stripboard schedule scenes days strips pages capacity turnaround day-out-of-days dod cast company moves wrap)",
+  "inputs": "board{name}, licence, title, scenes, days, strips, duration_s, fps?, cast?, captions?, rendered? | title+scenes+days+strips+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.foleychamber",
   "purpose": "بوابة غرفة الفولي: مصادر صوت معلنة بنوع وكسب وغرفة بعرض وعمق وصدى وباب ومستمع وإشارات بإطارات مفتاحية موقّتة لموضع وفتحة باب وكسب تُستكمل خطيًا وتُقاس مسارًا وسرعة، وكسب مسافة وبان ستيريو متساوي القدرة ولمعان باب ونبضات صدى، وذروة مكس لكل إطار ومسار مكس JSON وCSV، والقصّ وخارج الغرفة والمجهول وخارج الخط يحظرون، وورقة غرفة PNG ومخطط SVG وفصول وبيان قبل الشحن (foleychamber foley chamber sources cues door echo stereo pan distance gain brightness clipping mix)",
   "inputs": "board{name}, licence, title, sources, cues, duration_s, fps?, chamber?, captions?, rendered? | title+sources+cues+duration_s, accepted?",
@@ -85,21 +92,21 @@
  },
  {
   "id": "film.claudepxl",
-  "purpose": "بوابة البكسل ككود DSL: كانفس محدود بخلفية ولوحة ألوان مفتاح/عنوان/حرف/hex وإطارات بعمليات fill/clear/rect/circle/line/point تُجمَّع إلى شبكات بكسل دقيقة لكل إطار وحساب عملية/لون مجهول وهندسة سيئة ومقصوص وإفراط رسم وحبر وبكسل متغير وإعادة تشغيل، والمجهول والسيئ وخارج الخط يحظرون، وورقة PNG وSVG وفصول وبيان قبل الشحن (claudepxl pixel dsl palette ops frames replay canvas grid ink)",
+  "purpose": "بوابة بكسل-كود معلن: كانفس محدود بخلفية معلنة ولوحة ألوان مقفلة بمفتاح وعنوان وحرف وhex وإطارات بعمليات رسم مرتبة fill/clear/rect/circle/line/point تُجمَّع إلى شبكات بكسل دقيقة بحبر ومقصوص وإعادة رسم وبكسلات متغيرة وإثبات إعادة تشغيل، والمجهول وغير الصالح والمتداخل وخارج الخط يحظرون، وورقة شريط إطارات PNG ومخطط SVG وفصول وبيان قبل الشحن (claudepxl pixel code dsl palette canvas ops fill rect circle line point frames grid replay overdraw clipped ink changed)",
   "inputs": "board{name}, licence, title, canvas, palette, frames, duration_s, captions?, rendered? | title+canvas+palette+frames+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
  {
   "id": "film.bonedry",
-  "purpose": "بوابة الهيكل والتحريك الإجرائي: هيكل معلن بعظام وآباء وأطوال وزوايا راحة وحدود مفاصل وسلاسل IK مرتبطة بالأب ومقاطع إجرائية بإطارات مفتاحية مخففة ومحركات sway/bob يُجمَّع إلى حركية أمامية حتمية لكل إطار وانتهاكات حدود وخطأ طرف سلسلة وانزلاق قدم مزروعة، وتجاوز الحدود وبعيد الهدف والانزلاق وخارج الخط يحظرون، وورقة PNG وهيكل SVG وفصول وبيان قبل الشحن (bonedry skeleton rigging IK chain forward kinematics joint limits foot slide procedural)",
+  "purpose": "بوابة الهيكل العظمي والتحريك الإجرائي: عظام معلنة بأب وطول وزاوية راحة وحدود مفصل وسلاسل IK بهدف وتسامح ومقاطع بمفاتيح مخففة ومحركات sway/bob ونوافذ تماس قدم تُجمَّع إلى مواضع مفاصل وأطراف لكل إطار بحركية أمامية، وانتهاك حدود المفصل وهدف IK خارج الوصول وانزلاق القدم المثبتة والدوري والمجهول وخارج الخط يحظرون، وورقة هيكل PNG ومخطط SVG وفصول وبيان قبل الشحن (bonedry skeleton bone joint IK chain forward kinematics rigging procedural clip sway bob foot contact slide limit)",
   "inputs": "board{name}, licence, title, bones, chains, clips, duration_s, captions?, fps?, root?, contacts?, ground_y?, rendered? | title+bones+chains+clips+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
  {
   "id": "film.blockout",
-  "purpose": "بوابة الحجب المسرحي ثلاثي الأبعاد: قطع ديكور وممثلون وعلامات بمواضع ثلاثية وضربات انتقال من علامة إلى علامة تحت إعداد كاميرا لكل ضربة يُجمَّع إلى مسافة وسرعة انتقال وتصادم وإطالة إطار ومسافة وارتفاع وجانب محور حركة (قاعدة 180 درجة) واستمرارية اتجاه خط نظر وترتيب عمق قريب-بعيد مع تداخل وحجب، وكسر المحور والتصادم وخارج الإطار وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (blockout stage blocking axis eyeline depth marks beats camera)",
+  "purpose": "بوابة الحجب المسرحي: مسرح معلن بقطع ديكور وممثلين وعلامات أرضية وضربات تنقل الممثلين من علامة إلى علامة تحت إعداد كاميرا لكل ضربة يُجمَّع إلى حركات وسرعات وتصادم وإطالة إطار وجانب محور الحركة قاعدة 180 وخطوط نظر واتجاه شاشة وترتيب عمق وحجب وتراكب، وعبور المحور واختلاف خط النظر وانقلاب الاتجاه والمحجوب وخارج الإطار يحظرون، وورقة مسرح علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (blockout blocking stage marks beats axis eyeline screen direction depth occlusion continuity camera setup)",
   "inputs": "board{name}, licence, title, pieces, actors, marks, beats, cameras, duration_s, captions?, axis?, rendered? | title+pieces+actors+marks+beats+cameras+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
