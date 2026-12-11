@@ -1671,5 +1671,26 @@
   "inputs": "board{name}, licence, title, segments, duration_s, fps?, captions?, closure_cap_px?, rendered? | title+segments+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.textzoom",
+  "purpose": "بوابة التكبير العالي للنص الصغير: كتل نص معلنة بمستطيل وحجم خط يُشتقّ منها التكبير المطلوب ليبلغ الخط الهدف المقروء محصورًا بسقف ومحدودًا باتساع الكتلة والحشوة داخل قصّ مقفل النسبة، وتُجمَّع لكل إطار قيم التكبير والمركز والقصّ والحجم الفعّال بتخفيف smoothstep، والوضوح قبل/بعد وإطارات دون العتبة وترتيب القراءة وزمن الإبقاء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, blocks, duration_s, fps?, width?, height?, target_px?, max_zoom?, ease_s?, pad_px?, captions?, rendered? | title+blocks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.inkstudio",
+  "purpose": "بوابة خلايا استوديو الحبر وقشر البصل والتصدير: خلايا إطار-بإطار معلنة بطبقة ومؤلف تُجمَّع إلى ترتيب تسطيح لكل إطار وأشباح قشر بصل (سابق أحمر وتالٍ أخضر بعتامة متناقصة) وتعارضات مؤلفين عند تداخل الطبقة نفسها، وعقد تصدير GIF بقصّ سنتي-ثانية وانحراف وAPNG بكسور تأخير وWebM/MP4 بعدد إطارات وسلسلة PNG بتسمية، وفجوات واحتجازات طويلة وتغطية تعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, cels, duration_s, fps?, width?, height?, onion_before?, onion_after?, onion_alpha?, formats?, captions?, rendered? | title+cels+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.tooncraft",
+  "purpose": "بوابة رموز وعظام السيل: رموز معلنة قابلة لإعادة الاستخدام (حجم ونقطة ارتكاز) مربوطة بشجرة عظام، ووضعيات مفتاحية بزوايا محلية تُستكمل لكل إطار وتُحلّ بحركية أمامية، والجذور وعمق السلسلة والمؤثرات الطرفية وإعادة استخدام الرموز ومدى الزوايا تُقاس، واليتيم والدورة والمرجع المجهول وانتهاك حد المفصل يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (tooncraft symbol bone rig pose forward kinematics joint limit end effector)",
+  "inputs": "board{name}, licence, title, symbols, bones, poses, duration_s, fps?, width?, height?, root_x?, root_y?, captions?, rendered? | title+symbols+bones+poses+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
