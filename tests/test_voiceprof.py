@@ -445,7 +445,7 @@ class VoiceprofHandlerTests(unittest.TestCase):
 
 class VoiceprofRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 289)
+        self.assertEqual(len(core.HANDLERS), 290)
         self.assertIn("film.voiceprof", core.HANDLERS)
 
     def test_plan_selects(self):
