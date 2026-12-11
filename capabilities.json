@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 288,
+ "count": 289,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 145,
+  "film": 146,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.liveface",
+   "group": "film",
+   "module": "white_rose.liveface",
+   "purpose": "بوابة وجه الحديث الحي المتدفق: عقد إطارات وجه بأوزان viseme من 15 شكلًا ومهيمن وانفتاح فم محسوبين لكل إطار وblink وbrow وgaze وتزامن فم مع صوت بنسبة عدم تطابق ومجسّات شكل مهيمن عند زمن فم مستبق ورمش طبيعي مقاس وعقد بث fps واستباق وتنعيم وكمون مقابل ميزانية وتشغيل على الجهاز بلا خادم، وورقة بث PNG ومخطط SVG وتقرير مجمع بالشكل وبيان وتصدير JSON وCSV قبل الشحن (liveface streaming talking face viseme dominant mouth open blink brow gaze lip sync anticipation latency on-device probe ship auditable)",
+   "inputs": "board{name}, licence, title, frames, duration_s, probes?, captions?, fps?, anticipation_ms?, smoothing?, latency_ms?, max_latency_ms?, on_device?, server_required?, rendered? | title+frames+duration_s, accepted?",
+   "doc": "حكم film.liveface على حزمة معلنة.\n\nبحمولة فيها title وframes وduration_s بلا\nrendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_liveface.py",
+   "sample_output": "examples/liveface_demo.json"
   },
   {
    "id": "film.scrubqa",
