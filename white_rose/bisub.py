@@ -107,7 +107,21 @@ BISUB_MAX_ITEMS = 65536
 _RGB = [(95, 209, 201), (150, 190, 255),
         (232, 179, 75), (200, 120, 220),
         (120, 220, 140), (240, 140, 140)]
-_NUMBERS = re.compile(r"\d+(?:[.,]\d+)?")
+_NUMBERS = re.compile(r"(?<!\d)[+−-]?\d+(?:٬\d+)*(?:[.,٫]\d+)?")
+_ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫−",
+                               "01234567890123456789.-")
+_ARABIC_GROUPED = re.compile(r"[+-]?[0-9]{1,3}(?:٬[0-9]{3})+(?:\.[0-9]+)?")
+
+
+def _number_keys(values):
+    """Compare Arabic numeral glyphs without rewriting subtitle text."""
+    result = []
+    for value in values:
+        value = value.translate(_ARABIC_DIGITS)
+        if _ARABIC_GROUPED.fullmatch(value):
+            value = value.replace("٬","")
+        result.append(value)
+    return result
 
 
 def _num(value, what):
@@ -246,7 +260,7 @@ def _pair_cues(source_cues, target_cues, glossary):
             "source_numbers": source["numbers"],
             "target_numbers": best["numbers"],
             "numbers_match":
-                source["numbers"] == best["numbers"],
+                _number_keys(source["numbers"]) == _number_keys(best["numbers"]),
             "glossary_hits": hits,
             "glossary_misses": misses,
             "empty_target": not best["text"],
