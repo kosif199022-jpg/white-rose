@@ -380,7 +380,7 @@ class FeedbackGateTests(unittest.TestCase):
 class FeedbackRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.feedback", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 273)
+        self.assertEqual(len(core.HANDLERS), 274)
 
     def test_measure_mode(self):
         payload = bundle()
