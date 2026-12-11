@@ -287,7 +287,7 @@ class ParticlesGateTests(unittest.TestCase):
 class ParticlesRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.particles", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 272)
+        self.assertEqual(len(core.HANDLERS), 273)
 
     def test_measure_mode(self):
         payload = bundle()
