@@ -1,0 +1,746 @@
+{
+  "capabilities": 283,
+  "flabridge_failure": {
+    "by_code": {
+      "flabridge-caption-coverage": 1,
+      "flabridge-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "items",
+        "kinds",
+        "compatibility",
+        "roundtrip",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "items",
+          "status": "covered"
+        },
+        {
+          "note": "fla/xfl, native, ActionScript blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "compatibility",
+          "status": "covered"
+        },
+        {
+          "note": "silent degradation blocks",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/direction",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "items": 10,
+      "omitted_pct": 0.0,
+      "sha256": "abc2d2142560b4a80cbc5f7428483d5786542992b7f2bce6dcbe0586c15925fd",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [
+      {
+        "code": "flabridge-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (alvillafm/LibreToon, MIT per GitHub listing, 27 stars, Rust 2D animation app v1.0.2; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "flabridge-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "flabridge_ready": false,
+    "flabridge_verified": true,
+    "ok": false,
+    "text": "flabridge: 2 error(s), 0 warning(s), flabridge_ready=False — BLOCKED\n[flabridge-licence] licence 'MIT' is not contract-only (alvillafm/LibreToon, MIT per GitHub listing, 27 stars, Rust 2D animation app v1.0.2; house pattern contract-only, host outside, no code or text copied)\n[flabridge-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "flabridge_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "items",
+        "kinds",
+        "compatibility",
+        "roundtrip",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "items",
+          "status": "covered"
+        },
+        {
+          "note": "fla/xfl, native, ActionScript blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "compatibility",
+          "status": "covered"
+        },
+        {
+          "note": "silent degradation blocks",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/direction",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "items": 10,
+      "omitted_pct": 0.0,
+      "sha256": "d978d22db8caa7ba93c09e50d067133fa3b82448a38358ae306d7d4640d6b505",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [],
+    "flabridge_ready": true,
+    "flabridge_verified": true,
+    "ok": true,
+    "text": "flabridge: 0 error(s), 0 warning(s), flabridge_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "flabridge_warnings": {
+    "by_code": {
+      "flabridge-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "items",
+        "kinds",
+        "compatibility",
+        "roundtrip",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "items",
+          "status": "covered"
+        },
+        {
+          "note": "fla/xfl, native, ActionScript blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "compatibility",
+          "status": "covered"
+        },
+        {
+          "note": "silent degradation blocks",
+          "stage": "roundtrip",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/direction",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "items": 10,
+      "omitted_pct": 0.0,
+      "sha256": "9ea10ad2a02bc1ac5786d94f4704d4fc9883704ac9159c71bde6184a42f7243f",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [
+      {
+        "code": "flabridge-unlabelled",
+        "guarantee": "items",
+        "hint": "label every interchange item",
+        "message": "unlabelled item(s) ['i10']",
+        "severity": "warning"
+      }
+    ],
+    "flabridge_ready": true,
+    "flabridge_verified": true,
+    "ok": true,
+    "text": "flabridge: 0 error(s), 1 warning(s), flabridge_ready=True — SHIPS\n[flabridge-unlabelled] unlabelled item(s) ['i10']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "format": "fla",
+    "items": [
+      {
+        "count": 40,
+        "direction": "both",
+        "frames": 288,
+        "id": "i1",
+        "kind": "vector",
+        "label": "harbour outlines",
+        "note": "paths kept as vectors",
+        "ref": "",
+        "severity": "high",
+        "status": "supported"
+      },
+      {
+        "count": 12,
+        "direction": "import",
+        "frames": 24,
+        "id": "i2",
+        "kind": "bitmap",
+        "label": "painted backdrop",
+        "note": "bitmaps embedded",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported"
+      },
+      {
+        "count": 8,
+        "direction": "both",
+        "frames": 96,
+        "id": "i3",
+        "kind": "gradient_fill",
+        "label": "dawn sky wash",
+        "note": "gradient stops flattened to four",
+        "ref": "",
+        "severity": "medium",
+        "status": "approximated"
+      },
+      {
+        "count": 6,
+        "direction": "export",
+        "frames": 48,
+        "id": "i4",
+        "kind": "gradient_stroke",
+        "label": "lantern rim",
+        "note": "stroke gradient kept",
+        "ref": "",
+        "severity": "low",
+        "status": "supported"
+      },
+      {
+        "count": 15,
+        "direction": "both",
+        "frames": 180,
+        "id": "i5",
+        "kind": "symbol",
+        "label": "gull symbol",
+        "note": "symbol instances kept",
+        "ref": "i1",
+        "severity": "high",
+        "status": "supported"
+      },
+      {
+        "count": 20,
+        "direction": "both",
+        "frames": 240,
+        "id": "i6",
+        "kind": "motion_tween",
+        "label": "boat drift",
+        "note": "tween keys kept",
+        "ref": "",
+        "severity": "high",
+        "status": "supported"
+      },
+      {
+        "count": 5,
+        "direction": "export",
+        "frames": 60,
+        "id": "i7",
+        "kind": "shape_tween",
+        "label": "coat flutter",
+        "note": "shape hints approximated",
+        "ref": "",
+        "severity": "low",
+        "status": "approximated"
+      },
+      {
+        "count": 9,
+        "direction": "import",
+        "frames": 108,
+        "id": "i8",
+        "kind": "bone",
+        "label": "braid bones",
+        "note": "bone chain kept",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported"
+      },
+      {
+        "count": 2,
+        "direction": "both",
+        "frames": 288,
+        "id": "i9",
+        "kind": "camera",
+        "label": "wide camera",
+        "note": "camera moves kept",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported"
+      },
+      {
+        "count": 3,
+        "direction": "export",
+        "frames": 36,
+        "id": "i10",
+        "kind": "sound",
+        "label": "bell sound",
+        "note": "sound clips kept",
+        "ref": "",
+        "severity": "low",
+        "status": "supported"
+      }
+    ],
+    "native_format": ".ltoon",
+    "round_trip": [
+      {
+        "degraded": false,
+        "id": "i1",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i3",
+        "status": "approximated"
+      },
+      {
+        "degraded": false,
+        "id": "i4",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i5",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i6",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i7",
+        "status": "approximated"
+      },
+      {
+        "degraded": false,
+        "id": "i9",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i10",
+        "status": "supported"
+      }
+    ],
+    "sha256": "d978d22db8caa7ba93c09e50d067133fa3b82448a38358ae306d7d4640d6b505",
+    "stats": {
+      "actionscript_items": [],
+      "approximated_count": 13,
+      "approximated_frames": 156,
+      "approximated_items": 2,
+      "approximated_no_note_high": [],
+      "approximated_no_note_rest": [],
+      "approximated_pct": 10.833333,
+      "bad_format": [],
+      "bad_items": [],
+      "caption_coverage": 1.0,
+      "direction_mix": {
+        "both": 5,
+        "export": 3,
+        "import": 2
+      },
+      "direction_rollup": {
+        "both": {
+          "actionscript": [],
+          "approximated": 1,
+          "approximated_count": 8,
+          "approximated_frames": 96,
+          "approximated_pct": 9.411765,
+          "count": 85,
+          "frames": 1092,
+          "items": 5,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 4,
+          "supported_count": 77,
+          "supported_frames": 996,
+          "supported_pct": 90.588235
+        },
+        "export": {
+          "actionscript": [],
+          "approximated": 1,
+          "approximated_count": 5,
+          "approximated_frames": 60,
+          "approximated_pct": 35.714286,
+          "count": 14,
+          "frames": 144,
+          "items": 3,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 2,
+          "supported_count": 9,
+          "supported_frames": 84,
+          "supported_pct": 64.285714
+        },
+        "import": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 21,
+          "frames": 132,
+          "items": 2,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 2,
+          "supported_count": 21,
+          "supported_frames": 132,
+          "supported_pct": 100.0
+        }
+      },
+      "duplicate_items": [],
+      "duplicate_label_text": {},
+      "fast_captions": [],
+      "items": 10,
+      "kind_mix": {
+        "bitmap": 1,
+        "bone": 1,
+        "camera": 1,
+        "gradient_fill": 1,
+        "gradient_stroke": 1,
+        "motion_tween": 1,
+        "shape_tween": 1,
+        "sound": 1,
+        "symbol": 1,
+        "vector": 1
+      },
+      "kind_rollup": {
+        "bitmap": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 12,
+          "frames": 24,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 12,
+          "supported_frames": 24,
+          "supported_pct": 100.0
+        },
+        "bone": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 9,
+          "frames": 108,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 9,
+          "supported_frames": 108,
+          "supported_pct": 100.0
+        },
+        "camera": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 2,
+          "frames": 288,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 2,
+          "supported_frames": 288,
+          "supported_pct": 100.0
+        },
+        "gradient_fill": {
+          "actionscript": [],
+          "approximated": 1,
+          "approximated_count": 8,
+          "approximated_frames": 96,
+          "approximated_pct": 100.0,
+          "count": 8,
+          "frames": 96,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 0,
+          "supported_count": 0,
+          "supported_frames": 0,
+          "supported_pct": 0.0
+        },
+        "gradient_stroke": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 6,
+          "frames": 48,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 6,
+          "supported_frames": 48,
+          "supported_pct": 100.0
+        },
+        "motion_tween": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 20,
+          "frames": 240,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 20,
+          "supported_frames": 240,
+          "supported_pct": 100.0
+        },
+        "shape_tween": {
+          "actionscript": [],
+          "approximated": 1,
+          "approximated_count": 5,
+          "approximated_frames": 60,
+          "approximated_pct": 100.0,
+          "count": 5,
+          "frames": 60,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 0,
+          "supported_count": 0,
+          "supported_frames": 0,
+          "supported_pct": 0.0
+        },
+        "sound": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 3,
+          "frames": 36,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 3,
+          "supported_frames": 36,
+          "supported_pct": 100.0
+        },
+        "symbol": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 15,
+          "frames": 180,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 15,
+          "supported_frames": 180,
+          "supported_pct": 100.0
+        },
+        "vector": {
+          "actionscript": [],
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 40,
+          "frames": 288,
+          "items": 1,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "supported": 1,
+          "supported_count": 40,
+          "supported_frames": 288,
+          "supported_pct": 100.0
+        }
+      },
+      "kinds": 10,
+      "no_items": false,
+      "omitted_count": 0,
+      "omitted_frames": 0,
+      "omitted_high": [],
+      "omitted_items": 0,
+      "omitted_no_note": [],
+      "omitted_pct": 0.0,
+      "omitted_rest": [],
+      "round_trip_bad": [],
+      "round_trip_degraded": [],
+      "round_trip_missing": [],
+      "round_trip_unknown": [],
+      "severity_mix": {
+        "high": 3,
+        "low": 3,
+        "medium": 4
+      },
+      "ship_ready": true,
+      "status_mix": {
+        "approximated": 2,
+        "supported": 8
+      },
+      "supported_count": 107,
+      "supported_frames": 1212,
+      "supported_items": 8,
+      "supported_pct": 89.166667,
+      "timeline_outside": [],
+      "total_count": 120,
+      "total_frames": 1368,
+      "unknown_refs": [],
+      "unlabelled": []
+    },
+    "title": "flabridge-demo"
+  },
+  "sha256": "02fbaae6289ed8213fcbf63c341bdc9273b3bdc0051037cedfaea16915798e61"
+}
