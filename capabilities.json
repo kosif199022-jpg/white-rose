@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 289,
+ "count": 290,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 146,
+  "film": 147,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.keeplist",
+   "group": "film",
+   "module": "white_rose.keeplist",
+   "purpose": "بوابة قائمة حفظ ورقة السبرايت: عقد علامات محفوظة بأنواع face وbody وprop وcolour وعلامات وجه أولًا وقائمة مؤكدة قبل الحكم وفقد محسوب لكل إطار وحصة فقد على خلايا إطار×علامة وفقد وجه مسمّى وإصلاح من أقرب إطار محتفظ بكل المفقود مع برهان بكسلات غير ملموسة وانزلاق قدم مؤرضة مقابل ميزانية بكسل وختم حلقة يغلق ومجسّات حضور علامة تُتحقق ضد أقرب إطار، وورقة شبكة PNG ومخطط SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (keeplist sprite sheet keep list marks face first confirmed loss repair nearest keeper untouched foot slide loop seam probe ship auditable)",
+   "inputs": "board{name}, licence, title, marks, frames, duration_s, probes?, captions?, fps?, confirmed?, loop?, max_foot_slide_px?, min_untouched?, rendered? | title+marks+frames+duration_s, accepted?",
+   "doc": "حكم film.keeplist على حزمة معلنة.\n\nبحمولة فيها title وmarks وframes وduration_s\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_keeplist.py",
+   "sample_output": "examples/keeplist_demo.json"
   },
   {
    "id": "film.liveface",
