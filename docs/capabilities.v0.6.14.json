@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.keeplist",
+    "purpose": "بوابة قائمة حفظ ورقة السبرايت: عقد علامات محفوظة بأنواع face وbody وprop وcolour وعلامات وجه أولًا وقائمة مؤكدة قبل الحكم وفقد محسوب لكل إطار وحصة فقد على خلايا إطار×علامة وفقد وجه مسمّى وإصلاح من أقرب إطار محتفظ بكل المفقود مع برهان بكسلات غير ملموسة وانزلاق قدم مؤرضة مقابل ميزانية بكسل وختم حلقة يغلق ومجسّات حضور علامة تُتحقق ضد أقرب إطار، وورقة شبكة PNG ومخطط SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (keeplist sprite sheet keep list marks face first confirmed loss repair nearest keeper untouched foot slide loop seam probe ship auditable)",
+    "inputs": "board{name}, licence, title, marks, frames, duration_s, probes?, captions?, fps?, confirmed?, loop?, max_foot_slide_px?, min_untouched?, rendered? | title+marks+frames+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.liveface",
     "purpose": "بوابة وجه الحديث الحي المتدفق: عقد إطارات وجه بأوزان viseme من 15 شكلًا ومهيمن وانفتاح فم محسوبين لكل إطار وblink وbrow وgaze وتزامن فم مع صوت بنسبة عدم تطابق ومجسّات شكل مهيمن عند زمن فم مستبق ورمش طبيعي مقاس وعقد بث fps واستباق وتنعيم وكمون مقابل ميزانية وتشغيل على الجهاز بلا خادم، وورقة بث PNG ومخطط SVG وتقرير مجمع بالشكل وبيان وتصدير JSON وCSV قبل الشحن (liveface streaming talking face viseme dominant mouth open blink brow gaze lip sync anticipation latency on-device probe ship auditable)",
     "inputs": "board{name}, licence, title, frames, duration_s, probes?, captions?, fps?, anticipation_ms?, smoothing?, latency_ms?, max_latency_ms?, on_device?, server_required?, rendered? | title+frames+duration_s, accepted?",
