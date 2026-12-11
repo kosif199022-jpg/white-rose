@@ -1,0 +1,2428 @@
+{
+ "capabilities": 242,
+ "sample_application": {
+  "bones": [
+   {
+    "id": "spine",
+    "label": "",
+    "length": 200.0,
+    "max_deg": -60.0,
+    "min_deg": -120.0,
+    "parent": null,
+    "rest_angle_deg": -90.0,
+    "symbol": "torso"
+   },
+   {
+    "id": "upper",
+    "label": "",
+    "length": 150.0,
+    "max_deg": 120.0,
+    "min_deg": 0.0,
+    "parent": "spine",
+    "rest_angle_deg": 60.0,
+    "symbol": "arm"
+   },
+   {
+    "id": "fore",
+    "label": "",
+    "length": 130.0,
+    "max_deg": 90.0,
+    "min_deg": -10.0,
+    "parent": "upper",
+    "rest_angle_deg": 20.0,
+    "symbol": "arm"
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 2.0,
+    "start_s": 0.0,
+    "text": "wave the arm"
+   },
+   {
+    "end_s": 4.0,
+    "start_s": 2.0,
+    "text": "wave the arm"
+   }
+  ],
+  "duration_s": 4.0,
+  "fps": 12.0,
+  "frames": [
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1217.928819,
+      "end_y": 242.425737,
+      "local_angle_deg": 20.0,
+      "symbol": "arm",
+      "world_angle_deg": -10.0,
+      "x": 1089.903811,
+      "y": 265.0
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 960.0,
+      "end_y": 340.0,
+      "local_angle_deg": -90.0,
+      "symbol": "torso",
+      "world_angle_deg": -90.0,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1089.903811,
+      "end_y": 265.0,
+      "local_angle_deg": 60.0,
+      "symbol": "arm",
+      "world_angle_deg": -30.0,
+      "x": 960.0,
+      "y": 340.0
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1217.928819,
+      242.425737
+     ]
+    },
+    "frame": 0,
+    "t": 0.0
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1218.593492,
+      "end_y": 242.414022,
+      "local_angle_deg": 21.666667,
+      "symbol": "arm",
+      "world_angle_deg": -9.166666,
+      "x": 1090.253707,
+      "y": 263.123914
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 961.454428,
+      "end_y": 340.005288,
+      "local_angle_deg": -89.583333,
+      "symbol": "torso",
+      "world_angle_deg": -89.583333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.253707,
+      "end_y": 263.123914,
+      "local_angle_deg": 58.75,
+      "symbol": "arm",
+      "world_angle_deg": -30.833333,
+      "x": 961.454428,
+      "y": 340.005288
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1218.593492,
+      242.414022
+     ]
+    },
+    "frame": 1,
+    "t": 0.083333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.203693,
+      "end_y": 242.433524,
+      "local_angle_deg": 23.333333,
+      "symbol": "arm",
+      "world_angle_deg": -8.333334,
+      "x": 1090.57628,
+      "y": 261.274666
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 962.90878,
+      "end_y": 340.021154,
+      "local_angle_deg": -89.166667,
+      "symbol": "torso",
+      "world_angle_deg": -89.166667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.57628,
+      "end_y": 261.274666,
+      "local_angle_deg": 57.5,
+      "symbol": "arm",
+      "world_angle_deg": -31.666667,
+      "x": 962.90878,
+      "y": 340.021154
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.203693,
+      242.433524
+     ]
+    },
+    "frame": 2,
+    "t": 0.166667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.759526,
+      "end_y": 242.484249,
+      "local_angle_deg": 25.0,
+      "symbol": "arm",
+      "world_angle_deg": -7.5,
+      "x": 1090.871694,
+      "y": 259.452654
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 964.362977,
+      "end_y": 340.047595,
+      "local_angle_deg": -88.75,
+      "symbol": "torso",
+      "world_angle_deg": -88.75,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.871694,
+      "end_y": 259.452654,
+      "local_angle_deg": 56.25,
+      "symbol": "arm",
+      "world_angle_deg": -32.5,
+      "x": 964.362977,
+      "y": 340.047595
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.759526,
+      242.484249
+     ]
+    },
+    "frame": 3,
+    "t": 0.25
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.261103,
+      "end_y": 242.566186,
+      "local_angle_deg": 26.666667,
+      "symbol": "arm",
+      "world_angle_deg": -6.666666,
+      "x": 1091.140116,
+      "y": 257.658264
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 965.816944,
+      "end_y": 340.08461,
+      "local_angle_deg": -88.333333,
+      "symbol": "torso",
+      "world_angle_deg": -88.333333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.140116,
+      "end_y": 257.658264,
+      "local_angle_deg": 55.0,
+      "symbol": "arm",
+      "world_angle_deg": -33.333333,
+      "x": 965.816944,
+      "y": 340.08461
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.261103,
+      242.566186
+     ]
+    },
+    "frame": 4,
+    "t": 0.333333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.708546,
+      "end_y": 242.67932,
+      "local_angle_deg": 28.333333,
+      "symbol": "arm",
+      "world_angle_deg": -5.833334,
+      "x": 1091.381719,
+      "y": 255.891881
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 967.270603,
+      "end_y": 340.132198,
+      "local_angle_deg": -87.916667,
+      "symbol": "torso",
+      "world_angle_deg": -87.916667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.381719,
+      "end_y": 255.891881,
+      "local_angle_deg": 53.75,
+      "symbol": "arm",
+      "world_angle_deg": -34.166667,
+      "x": 967.270603,
+      "y": 340.132198
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.708546,
+      242.67932
+     ]
+    },
+    "frame": 5,
+    "t": 0.416667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.101995,
+      "end_y": 242.823644,
+      "local_angle_deg": 30.0,
+      "symbol": "arm",
+      "world_angle_deg": -5.0,
+      "x": 1091.596684,
+      "y": 254.153891
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 968.723877,
+      "end_y": 340.190356,
+      "local_angle_deg": -87.5,
+      "symbol": "torso",
+      "world_angle_deg": -87.5,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.596684,
+      "end_y": 254.153891,
+      "local_angle_deg": 52.5,
+      "symbol": "arm",
+      "world_angle_deg": -35.0,
+      "x": 968.723877,
+      "y": 340.190356
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.101995,
+      242.823644
+     ]
+    },
+    "frame": 6,
+    "t": 0.5
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.441596,
+      "end_y": 242.999131,
+      "local_angle_deg": 31.666667,
+      "symbol": "arm",
+      "world_angle_deg": -4.166666,
+      "x": 1091.785197,
+      "y": 252.444666
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 970.176691,
+      "end_y": 340.25908,
+      "local_angle_deg": -87.083333,
+      "symbol": "torso",
+      "world_angle_deg": -87.083333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.785197,
+      "end_y": 252.444666,
+      "local_angle_deg": 51.25,
+      "symbol": "arm",
+      "world_angle_deg": -35.833333,
+      "x": 970.176691,
+      "y": 340.25908
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.441596,
+      242.999131
+     ]
+    },
+    "frame": 7,
+    "t": 0.583333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.727505,
+      "end_y": 243.20575,
+      "local_angle_deg": 33.333333,
+      "symbol": "arm",
+      "world_angle_deg": -3.333334,
+      "x": 1091.947444,
+      "y": 250.764579
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 971.628966,
+      "end_y": 340.338368,
+      "local_angle_deg": -86.666667,
+      "symbol": "torso",
+      "world_angle_deg": -86.666667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.947444,
+      "end_y": 250.764579,
+      "local_angle_deg": 50.0,
+      "symbol": "arm",
+      "world_angle_deg": -36.666667,
+      "x": 971.628966,
+      "y": 340.338368
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.727505,
+      243.20575
+     ]
+    },
+    "frame": 8,
+    "t": 0.666667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.959896,
+      "end_y": 243.443481,
+      "local_angle_deg": 35.0,
+      "symbol": "arm",
+      "world_angle_deg": -2.5,
+      "x": 1092.083627,
+      "y": 249.114001
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 973.080626,
+      "end_y": 340.428215,
+      "local_angle_deg": -86.25,
+      "symbol": "torso",
+      "world_angle_deg": -86.25,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.083627,
+      "end_y": 249.114001,
+      "local_angle_deg": 48.75,
+      "symbol": "arm",
+      "world_angle_deg": -37.5,
+      "x": 973.080626,
+      "y": 340.428215
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.959896,
+      243.443481
+     ]
+    },
+    "frame": 9,
+    "t": 0.75
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.138948,
+      "end_y": 243.712281,
+      "local_angle_deg": 36.666667,
+      "symbol": "arm",
+      "world_angle_deg": -1.666666,
+      "x": 1092.193944,
+      "y": 247.493294
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 974.531594,
+      "end_y": 340.528617,
+      "local_angle_deg": -85.833333,
+      "symbol": "torso",
+      "world_angle_deg": -85.833333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.193944,
+      "end_y": 247.493294,
+      "local_angle_deg": 47.5,
+      "symbol": "arm",
+      "world_angle_deg": -38.333333,
+      "x": 974.531594,
+      "y": 340.528617
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.138948,
+      243.712281
+     ]
+    },
+    "frame": 10,
+    "t": 0.833333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.264852,
+      "end_y": 244.012107,
+      "local_angle_deg": 38.333333,
+      "symbol": "arm",
+      "world_angle_deg": -0.833334,
+      "x": 1092.278602,
+      "y": 245.902814
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 975.981794,
+      "end_y": 340.639567,
+      "local_angle_deg": -85.416667,
+      "symbol": "torso",
+      "world_angle_deg": -85.416667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.278602,
+      "end_y": 245.902814,
+      "local_angle_deg": 46.25,
+      "symbol": "arm",
+      "world_angle_deg": -39.166667,
+      "x": 975.981794,
+      "y": 340.639567
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.264852,
+      244.012107
+     ]
+    },
+    "frame": 11,
+    "t": 0.916667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.337815,
+      "end_y": 244.342919,
+      "local_angle_deg": 40.0,
+      "symbol": "arm",
+      "world_angle_deg": 0.0,
+      "x": 1092.337815,
+      "y": 244.342919
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 977.431149,
+      "end_y": 340.76106,
+      "local_angle_deg": -85.0,
+      "symbol": "torso",
+      "world_angle_deg": -85.0,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.337815,
+      "end_y": 244.342919,
+      "local_angle_deg": 45.0,
+      "symbol": "arm",
+      "world_angle_deg": -40.0,
+      "x": 977.431149,
+      "y": 340.76106
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.337815,
+      244.342919
+     ]
+    },
+    "frame": 12,
+    "t": 1.0
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.358049,
+      "end_y": 244.704664,
+      "local_angle_deg": 41.666667,
+      "symbol": "arm",
+      "world_angle_deg": 0.833334,
+      "x": 1092.371799,
+      "y": 242.813957
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 978.879581,
+      "end_y": 340.893091,
+      "local_angle_deg": -84.583333,
+      "symbol": "torso",
+      "world_angle_deg": -84.583333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.371799,
+      "end_y": 242.813957,
+      "local_angle_deg": 43.75,
+      "symbol": "arm",
+      "world_angle_deg": -40.833333,
+      "x": 978.879581,
+      "y": 340.893091
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.358049,
+      244.704664
+     ]
+    },
+    "frame": 13,
+    "t": 1.083333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.32578,
+      "end_y": 245.097283,
+      "local_angle_deg": 43.333333,
+      "symbol": "arm",
+      "world_angle_deg": 1.666666,
+      "x": 1092.380776,
+      "y": 241.31627
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 980.327016,
+      "end_y": 341.03565,
+      "local_angle_deg": -84.166667,
+      "symbol": "torso",
+      "world_angle_deg": -84.166667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.380776,
+      "end_y": 241.31627,
+      "local_angle_deg": 42.5,
+      "symbol": "arm",
+      "world_angle_deg": -41.666667,
+      "x": 980.327016,
+      "y": 341.03565
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.32578,
+      245.097283
+     ]
+    },
+    "frame": 14,
+    "t": 1.166667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.241245,
+      "end_y": 245.520721,
+      "local_angle_deg": 45.0,
+      "symbol": "arm",
+      "world_angle_deg": 2.5,
+      "x": 1092.364976,
+      "y": 239.850201
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 981.773375,
+      "end_y": 341.188732,
+      "local_angle_deg": -83.75,
+      "symbol": "torso",
+      "world_angle_deg": -83.75,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.364976,
+      "end_y": 239.850201,
+      "local_angle_deg": 41.25,
+      "symbol": "arm",
+      "world_angle_deg": -42.5,
+      "x": 981.773375,
+      "y": 341.188732
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.241245,
+      245.520721
+     ]
+    },
+    "frame": 15,
+    "t": 1.25
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.104691,
+      "end_y": 245.974912,
+      "local_angle_deg": 46.666667,
+      "symbol": "arm",
+      "world_angle_deg": 3.333334,
+      "x": 1092.32463,
+      "y": 238.416083
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 983.218583,
+      "end_y": 341.352328,
+      "local_angle_deg": -83.333333,
+      "symbol": "torso",
+      "world_angle_deg": -83.333333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.32463,
+      "end_y": 238.416083,
+      "local_angle_deg": 40.0,
+      "symbol": "arm",
+      "world_angle_deg": -43.333333,
+      "x": 983.218583,
+      "y": 341.352328
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.104691,
+      245.974912
+     ]
+    },
+    "frame": 16,
+    "t": 1.333333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.916373,
+      "end_y": 246.459779,
+      "local_angle_deg": 48.333333,
+      "symbol": "arm",
+      "world_angle_deg": 4.166666,
+      "x": 1092.259974,
+      "y": 237.014244
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 984.662563,
+      "end_y": 341.52643,
+      "local_angle_deg": -82.916667,
+      "symbol": "torso",
+      "world_angle_deg": -82.916667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.259974,
+      "end_y": 237.014244,
+      "local_angle_deg": 38.75,
+      "symbol": "arm",
+      "world_angle_deg": -44.166667,
+      "x": 984.662563,
+      "y": 341.52643
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.916373,
+      246.459779
+     ]
+    },
+    "frame": 17,
+    "t": 1.416667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.676566,
+      "end_y": 246.975258,
+      "local_angle_deg": 50.0,
+      "symbol": "arm",
+      "world_angle_deg": 5.0,
+      "x": 1092.171255,
+      "y": 235.645011
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 986.105238,
+      "end_y": 341.711028,
+      "local_angle_deg": -82.5,
+      "symbol": "torso",
+      "world_angle_deg": -82.5,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.171255,
+      "end_y": 235.645011,
+      "local_angle_deg": 37.5,
+      "symbol": "arm",
+      "world_angle_deg": -45.0,
+      "x": 986.105238,
+      "y": 341.711028
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.676566,
+      246.975258
+     ]
+    },
+    "frame": 18,
+    "t": 1.5
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.385547,
+      "end_y": 247.521262,
+      "local_angle_deg": 51.666667,
+      "symbol": "arm",
+      "world_angle_deg": 5.833334,
+      "x": 1092.05872,
+      "y": 234.308701
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 987.546534,
+      "end_y": 341.906112,
+      "local_angle_deg": -82.083333,
+      "symbol": "torso",
+      "world_angle_deg": -82.083333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.05872,
+      "end_y": 234.308701,
+      "local_angle_deg": 36.25,
+      "symbol": "arm",
+      "world_angle_deg": -45.833333,
+      "x": 987.546534,
+      "y": 341.906112
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.385547,
+      247.521262
+     ]
+    },
+    "frame": 19,
+    "t": 1.583333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.043604,
+      "end_y": 248.097703,
+      "local_angle_deg": 53.333333,
+      "symbol": "arm",
+      "world_angle_deg": 6.666666,
+      "x": 1091.922617,
+      "y": 233.005625
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 988.986372,
+      "end_y": 342.111672,
+      "local_angle_deg": -81.666667,
+      "symbol": "torso",
+      "world_angle_deg": -81.666667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.922617,
+      "end_y": 233.005625,
+      "local_angle_deg": 35.0,
+      "symbol": "arm",
+      "world_angle_deg": -46.666667,
+      "x": 988.986372,
+      "y": 342.111672
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.043604,
+      248.097703
+     ]
+    },
+    "frame": 20,
+    "t": 1.666667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.65104,
+      "end_y": 248.704502,
+      "local_angle_deg": 55.0,
+      "symbol": "arm",
+      "world_angle_deg": 7.5,
+      "x": 1091.763208,
+      "y": 231.736097
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 990.424677,
+      "end_y": 342.327698,
+      "local_angle_deg": -81.25,
+      "symbol": "torso",
+      "world_angle_deg": -81.25,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.763208,
+      "end_y": 231.736097,
+      "local_angle_deg": 33.75,
+      "symbol": "arm",
+      "world_angle_deg": -47.5,
+      "x": 990.424677,
+      "y": 342.327698
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.65104,
+      248.704502
+     ]
+    },
+    "frame": 21,
+    "t": 1.75
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.208167,
+      "end_y": 249.341559,
+      "local_angle_deg": 56.666667,
+      "symbol": "arm",
+      "world_angle_deg": 8.333334,
+      "x": 1091.580754,
+      "y": 230.500417
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 991.861374,
+      "end_y": 342.554177,
+      "local_angle_deg": -80.833333,
+      "symbol": "torso",
+      "world_angle_deg": -80.833333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.580754,
+      "end_y": 230.500417,
+      "local_angle_deg": 32.5,
+      "symbol": "arm",
+      "world_angle_deg": -48.333333,
+      "x": 991.861374,
+      "y": 342.554177
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.208167,
+      249.341559
+     ]
+    },
+    "frame": 22,
+    "t": 1.833333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.715304,
+      "end_y": 250.008773,
+      "local_angle_deg": 58.333333,
+      "symbol": "arm",
+      "world_angle_deg": 9.166666,
+      "x": 1091.375519,
+      "y": 229.298881
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 993.296385,
+      "end_y": 342.791099,
+      "local_angle_deg": -80.416667,
+      "symbol": "torso",
+      "world_angle_deg": -80.416667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.375519,
+      "end_y": 229.298881,
+      "local_angle_deg": 31.25,
+      "symbol": "arm",
+      "world_angle_deg": -49.166667,
+      "x": 993.296385,
+      "y": 342.791099
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.715304,
+      250.008773
+     ]
+    },
+    "frame": 23,
+    "t": 1.916667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.172785,
+      "end_y": 250.706046,
+      "local_angle_deg": 60.0,
+      "symbol": "arm",
+      "world_angle_deg": 10.0,
+      "x": 1091.147777,
+      "y": 228.131783
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 994.729636,
+      "end_y": 343.038449,
+      "local_angle_deg": -80.0,
+      "symbol": "torso",
+      "world_angle_deg": -80.0,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.147777,
+      "end_y": 228.131783,
+      "local_angle_deg": 30.0,
+      "symbol": "arm",
+      "world_angle_deg": -50.0,
+      "x": 994.729636,
+      "y": 343.038449
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.172785,
+      250.706046
+     ]
+    },
+    "frame": 24,
+    "t": 2.0
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.715304,
+      "end_y": 250.008773,
+      "local_angle_deg": 58.333333,
+      "symbol": "arm",
+      "world_angle_deg": 9.166666,
+      "x": 1091.375519,
+      "y": 229.298881
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 993.296385,
+      "end_y": 342.791099,
+      "local_angle_deg": -80.416667,
+      "symbol": "torso",
+      "world_angle_deg": -80.416667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.375519,
+      "end_y": 229.298881,
+      "local_angle_deg": 31.25,
+      "symbol": "arm",
+      "world_angle_deg": -49.166667,
+      "x": 993.296385,
+      "y": 342.791099
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.715304,
+      250.008773
+     ]
+    },
+    "frame": 25,
+    "t": 2.083333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.208167,
+      "end_y": 249.341559,
+      "local_angle_deg": 56.666667,
+      "symbol": "arm",
+      "world_angle_deg": 8.333334,
+      "x": 1091.580754,
+      "y": 230.500417
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 991.861374,
+      "end_y": 342.554177,
+      "local_angle_deg": -80.833333,
+      "symbol": "torso",
+      "world_angle_deg": -80.833333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.580754,
+      "end_y": 230.500417,
+      "local_angle_deg": 32.5,
+      "symbol": "arm",
+      "world_angle_deg": -48.333333,
+      "x": 991.861374,
+      "y": 342.554177
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.208167,
+      249.341559
+     ]
+    },
+    "frame": 26,
+    "t": 2.166667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.65104,
+      "end_y": 248.704502,
+      "local_angle_deg": 55.0,
+      "symbol": "arm",
+      "world_angle_deg": 7.5,
+      "x": 1091.763208,
+      "y": 231.736097
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 990.424677,
+      "end_y": 342.327698,
+      "local_angle_deg": -81.25,
+      "symbol": "torso",
+      "world_angle_deg": -81.25,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.763208,
+      "end_y": 231.736097,
+      "local_angle_deg": 33.75,
+      "symbol": "arm",
+      "world_angle_deg": -47.5,
+      "x": 990.424677,
+      "y": 342.327698
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.65104,
+      248.704502
+     ]
+    },
+    "frame": 27,
+    "t": 2.25
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.043604,
+      "end_y": 248.097703,
+      "local_angle_deg": 53.333333,
+      "symbol": "arm",
+      "world_angle_deg": 6.666666,
+      "x": 1091.922617,
+      "y": 233.005625
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 988.986372,
+      "end_y": 342.111672,
+      "local_angle_deg": -81.666667,
+      "symbol": "torso",
+      "world_angle_deg": -81.666667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.922617,
+      "end_y": 233.005625,
+      "local_angle_deg": 35.0,
+      "symbol": "arm",
+      "world_angle_deg": -46.666667,
+      "x": 988.986372,
+      "y": 342.111672
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.043604,
+      248.097703
+     ]
+    },
+    "frame": 28,
+    "t": 2.333333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.385547,
+      "end_y": 247.521262,
+      "local_angle_deg": 51.666667,
+      "symbol": "arm",
+      "world_angle_deg": 5.833334,
+      "x": 1092.05872,
+      "y": 234.308701
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 987.546534,
+      "end_y": 341.906112,
+      "local_angle_deg": -82.083333,
+      "symbol": "torso",
+      "world_angle_deg": -82.083333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.05872,
+      "end_y": 234.308701,
+      "local_angle_deg": 36.25,
+      "symbol": "arm",
+      "world_angle_deg": -45.833333,
+      "x": 987.546534,
+      "y": 341.906112
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.385547,
+      247.521262
+     ]
+    },
+    "frame": 29,
+    "t": 2.416667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.676566,
+      "end_y": 246.975258,
+      "local_angle_deg": 50.0,
+      "symbol": "arm",
+      "world_angle_deg": 5.0,
+      "x": 1092.171255,
+      "y": 235.645011
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 986.105238,
+      "end_y": 341.711028,
+      "local_angle_deg": -82.5,
+      "symbol": "torso",
+      "world_angle_deg": -82.5,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.171255,
+      "end_y": 235.645011,
+      "local_angle_deg": 37.5,
+      "symbol": "arm",
+      "world_angle_deg": -45.0,
+      "x": 986.105238,
+      "y": 341.711028
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.676566,
+      246.975258
+     ]
+    },
+    "frame": 30,
+    "t": 2.5
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.916373,
+      "end_y": 246.459779,
+      "local_angle_deg": 48.333333,
+      "symbol": "arm",
+      "world_angle_deg": 4.166666,
+      "x": 1092.259974,
+      "y": 237.014244
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 984.662563,
+      "end_y": 341.52643,
+      "local_angle_deg": -82.916667,
+      "symbol": "torso",
+      "world_angle_deg": -82.916667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.259974,
+      "end_y": 237.014244,
+      "local_angle_deg": 38.75,
+      "symbol": "arm",
+      "world_angle_deg": -44.166667,
+      "x": 984.662563,
+      "y": 341.52643
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.916373,
+      246.459779
+     ]
+    },
+    "frame": 31,
+    "t": 2.583333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.104691,
+      "end_y": 245.974912,
+      "local_angle_deg": 46.666667,
+      "symbol": "arm",
+      "world_angle_deg": 3.333334,
+      "x": 1092.32463,
+      "y": 238.416083
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 983.218583,
+      "end_y": 341.352328,
+      "local_angle_deg": -83.333333,
+      "symbol": "torso",
+      "world_angle_deg": -83.333333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.32463,
+      "end_y": 238.416083,
+      "local_angle_deg": 40.0,
+      "symbol": "arm",
+      "world_angle_deg": -43.333333,
+      "x": 983.218583,
+      "y": 341.352328
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.104691,
+      245.974912
+     ]
+    },
+    "frame": 32,
+    "t": 2.666667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.241245,
+      "end_y": 245.520721,
+      "local_angle_deg": 45.0,
+      "symbol": "arm",
+      "world_angle_deg": 2.5,
+      "x": 1092.364976,
+      "y": 239.850201
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 981.773375,
+      "end_y": 341.188732,
+      "local_angle_deg": -83.75,
+      "symbol": "torso",
+      "world_angle_deg": -83.75,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.364976,
+      "end_y": 239.850201,
+      "local_angle_deg": 41.25,
+      "symbol": "arm",
+      "world_angle_deg": -42.5,
+      "x": 981.773375,
+      "y": 341.188732
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.241245,
+      245.520721
+     ]
+    },
+    "frame": 33,
+    "t": 2.75
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.32578,
+      "end_y": 245.097283,
+      "local_angle_deg": 43.333333,
+      "symbol": "arm",
+      "world_angle_deg": 1.666666,
+      "x": 1092.380776,
+      "y": 241.31627
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 980.327016,
+      "end_y": 341.03565,
+      "local_angle_deg": -84.166667,
+      "symbol": "torso",
+      "world_angle_deg": -84.166667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.380776,
+      "end_y": 241.31627,
+      "local_angle_deg": 42.5,
+      "symbol": "arm",
+      "world_angle_deg": -41.666667,
+      "x": 980.327016,
+      "y": 341.03565
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.32578,
+      245.097283
+     ]
+    },
+    "frame": 34,
+    "t": 2.833333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.358049,
+      "end_y": 244.704664,
+      "local_angle_deg": 41.666667,
+      "symbol": "arm",
+      "world_angle_deg": 0.833334,
+      "x": 1092.371799,
+      "y": 242.813957
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 978.879581,
+      "end_y": 340.893091,
+      "local_angle_deg": -84.583333,
+      "symbol": "torso",
+      "world_angle_deg": -84.583333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.371799,
+      "end_y": 242.813957,
+      "local_angle_deg": 43.75,
+      "symbol": "arm",
+      "world_angle_deg": -40.833333,
+      "x": 978.879581,
+      "y": 340.893091
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.358049,
+      244.704664
+     ]
+    },
+    "frame": 35,
+    "t": 2.916667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.337815,
+      "end_y": 244.342919,
+      "local_angle_deg": 40.0,
+      "symbol": "arm",
+      "world_angle_deg": 0.0,
+      "x": 1092.337815,
+      "y": 244.342919
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 977.431149,
+      "end_y": 340.76106,
+      "local_angle_deg": -85.0,
+      "symbol": "torso",
+      "world_angle_deg": -85.0,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.337815,
+      "end_y": 244.342919,
+      "local_angle_deg": 45.0,
+      "symbol": "arm",
+      "world_angle_deg": -40.0,
+      "x": 977.431149,
+      "y": 340.76106
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.337815,
+      244.342919
+     ]
+    },
+    "frame": 36,
+    "t": 3.0
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.264852,
+      "end_y": 244.012107,
+      "local_angle_deg": 38.333333,
+      "symbol": "arm",
+      "world_angle_deg": -0.833334,
+      "x": 1092.278602,
+      "y": 245.902814
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 975.981794,
+      "end_y": 340.639567,
+      "local_angle_deg": -85.416667,
+      "symbol": "torso",
+      "world_angle_deg": -85.416667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.278602,
+      "end_y": 245.902814,
+      "local_angle_deg": 46.25,
+      "symbol": "arm",
+      "world_angle_deg": -39.166667,
+      "x": 975.981794,
+      "y": 340.639567
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.264852,
+      244.012107
+     ]
+    },
+    "frame": 37,
+    "t": 3.083333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1222.138948,
+      "end_y": 243.712281,
+      "local_angle_deg": 36.666667,
+      "symbol": "arm",
+      "world_angle_deg": -1.666666,
+      "x": 1092.193944,
+      "y": 247.493294
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 974.531594,
+      "end_y": 340.528617,
+      "local_angle_deg": -85.833333,
+      "symbol": "torso",
+      "world_angle_deg": -85.833333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.193944,
+      "end_y": 247.493294,
+      "local_angle_deg": 47.5,
+      "symbol": "arm",
+      "world_angle_deg": -38.333333,
+      "x": 974.531594,
+      "y": 340.528617
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1222.138948,
+      243.712281
+     ]
+    },
+    "frame": 38,
+    "t": 3.166667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.959896,
+      "end_y": 243.443481,
+      "local_angle_deg": 35.0,
+      "symbol": "arm",
+      "world_angle_deg": -2.5,
+      "x": 1092.083627,
+      "y": 249.114001
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 973.080626,
+      "end_y": 340.428215,
+      "local_angle_deg": -86.25,
+      "symbol": "torso",
+      "world_angle_deg": -86.25,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1092.083627,
+      "end_y": 249.114001,
+      "local_angle_deg": 48.75,
+      "symbol": "arm",
+      "world_angle_deg": -37.5,
+      "x": 973.080626,
+      "y": 340.428215
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.959896,
+      243.443481
+     ]
+    },
+    "frame": 39,
+    "t": 3.25
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.727505,
+      "end_y": 243.20575,
+      "local_angle_deg": 33.333333,
+      "symbol": "arm",
+      "world_angle_deg": -3.333334,
+      "x": 1091.947444,
+      "y": 250.764579
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 971.628966,
+      "end_y": 340.338368,
+      "local_angle_deg": -86.666667,
+      "symbol": "torso",
+      "world_angle_deg": -86.666667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.947444,
+      "end_y": 250.764579,
+      "local_angle_deg": 50.0,
+      "symbol": "arm",
+      "world_angle_deg": -36.666667,
+      "x": 971.628966,
+      "y": 340.338368
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.727505,
+      243.20575
+     ]
+    },
+    "frame": 40,
+    "t": 3.333333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.441596,
+      "end_y": 242.999131,
+      "local_angle_deg": 31.666667,
+      "symbol": "arm",
+      "world_angle_deg": -4.166666,
+      "x": 1091.785197,
+      "y": 252.444666
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 970.176691,
+      "end_y": 340.25908,
+      "local_angle_deg": -87.083333,
+      "symbol": "torso",
+      "world_angle_deg": -87.083333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.785197,
+      "end_y": 252.444666,
+      "local_angle_deg": 51.25,
+      "symbol": "arm",
+      "world_angle_deg": -35.833333,
+      "x": 970.176691,
+      "y": 340.25908
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.441596,
+      242.999131
+     ]
+    },
+    "frame": 41,
+    "t": 3.416667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1221.101995,
+      "end_y": 242.823644,
+      "local_angle_deg": 30.0,
+      "symbol": "arm",
+      "world_angle_deg": -5.0,
+      "x": 1091.596684,
+      "y": 254.153891
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 968.723877,
+      "end_y": 340.190356,
+      "local_angle_deg": -87.5,
+      "symbol": "torso",
+      "world_angle_deg": -87.5,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.596684,
+      "end_y": 254.153891,
+      "local_angle_deg": 52.5,
+      "symbol": "arm",
+      "world_angle_deg": -35.0,
+      "x": 968.723877,
+      "y": 340.190356
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1221.101995,
+      242.823644
+     ]
+    },
+    "frame": 42,
+    "t": 3.5
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.708546,
+      "end_y": 242.67932,
+      "local_angle_deg": 28.333333,
+      "symbol": "arm",
+      "world_angle_deg": -5.833334,
+      "x": 1091.381719,
+      "y": 255.891881
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 967.270603,
+      "end_y": 340.132198,
+      "local_angle_deg": -87.916667,
+      "symbol": "torso",
+      "world_angle_deg": -87.916667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.381719,
+      "end_y": 255.891881,
+      "local_angle_deg": 53.75,
+      "symbol": "arm",
+      "world_angle_deg": -34.166667,
+      "x": 967.270603,
+      "y": 340.132198
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.708546,
+      242.67932
+     ]
+    },
+    "frame": 43,
+    "t": 3.583333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1220.261103,
+      "end_y": 242.566186,
+      "local_angle_deg": 26.666667,
+      "symbol": "arm",
+      "world_angle_deg": -6.666666,
+      "x": 1091.140116,
+      "y": 257.658264
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 965.816944,
+      "end_y": 340.08461,
+      "local_angle_deg": -88.333333,
+      "symbol": "torso",
+      "world_angle_deg": -88.333333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1091.140116,
+      "end_y": 257.658264,
+      "local_angle_deg": 55.0,
+      "symbol": "arm",
+      "world_angle_deg": -33.333333,
+      "x": 965.816944,
+      "y": 340.08461
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1220.261103,
+      242.566186
+     ]
+    },
+    "frame": 44,
+    "t": 3.666667
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.759526,
+      "end_y": 242.484249,
+      "local_angle_deg": 25.0,
+      "symbol": "arm",
+      "world_angle_deg": -7.5,
+      "x": 1090.871694,
+      "y": 259.452654
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 964.362977,
+      "end_y": 340.047595,
+      "local_angle_deg": -88.75,
+      "symbol": "torso",
+      "world_angle_deg": -88.75,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.871694,
+      "end_y": 259.452654,
+      "local_angle_deg": 56.25,
+      "symbol": "arm",
+      "world_angle_deg": -32.5,
+      "x": 964.362977,
+      "y": 340.047595
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.759526,
+      242.484249
+     ]
+    },
+    "frame": 45,
+    "t": 3.75
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1219.203693,
+      "end_y": 242.433524,
+      "local_angle_deg": 23.333333,
+      "symbol": "arm",
+      "world_angle_deg": -8.333334,
+      "x": 1090.57628,
+      "y": 261.274666
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 962.90878,
+      "end_y": 340.021154,
+      "local_angle_deg": -89.166667,
+      "symbol": "torso",
+      "world_angle_deg": -89.166667,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.57628,
+      "end_y": 261.274666,
+      "local_angle_deg": 57.5,
+      "symbol": "arm",
+      "world_angle_deg": -31.666667,
+      "x": 962.90878,
+      "y": 340.021154
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1219.203693,
+      242.433524
+     ]
+    },
+    "frame": 46,
+    "t": 3.833333
+   },
+   {
+    "bones": {
+     "fore": {
+      "depth": 2,
+      "end_x": 1218.593492,
+      "end_y": 242.414022,
+      "local_angle_deg": 21.666667,
+      "symbol": "arm",
+      "world_angle_deg": -9.166666,
+      "x": 1090.253707,
+      "y": 263.123914
+     },
+     "spine": {
+      "depth": 0,
+      "end_x": 961.454428,
+      "end_y": 340.005288,
+      "local_angle_deg": -89.583333,
+      "symbol": "torso",
+      "world_angle_deg": -89.583333,
+      "x": 960.0,
+      "y": 540.0
+     },
+     "upper": {
+      "depth": 1,
+      "end_x": 1090.253707,
+      "end_y": 263.123914,
+      "local_angle_deg": 58.75,
+      "symbol": "arm",
+      "world_angle_deg": -30.833333,
+      "x": 961.454428,
+      "y": 340.005288
+     }
+    },
+    "end_effectors": {
+     "fore": [
+      1218.593492,
+      242.414022
+     ]
+    },
+    "frame": 47,
+    "t": 3.916667
+   }
+  ],
+  "height": 1080.0,
+  "poses": [
+   {
+    "angles": {
+     "fore": 20.0,
+     "spine": -90.0,
+     "upper": 60.0
+    },
+    "label": "rest",
+    "outside": false,
+    "t": 0.0
+   },
+   {
+    "angles": {
+     "fore": 60.0,
+     "spine": -80.0,
+     "upper": 30.0
+    },
+    "label": "wave",
+    "outside": false,
+    "t": 2.0
+   },
+   {
+    "angles": {
+     "fore": 20.0,
+     "spine": -90.0,
+     "upper": 60.0
+    },
+    "label": "rest",
+    "outside": false,
+    "t": 4.0
+   }
+  ],
+  "root_x": 960.0,
+  "root_y": 540.0,
+  "sha256": "1dafd625136bc5111dc5b9eb90c49f375d055cccfaae059d85ab5eb63e011224",
+  "stats": {
+   "angle_ranges": {
+    "fore": [
+     20.0,
+     60.0
+    ],
+    "spine": [
+     -90.0,
+     -80.0
+    ],
+    "upper": [
+     30.0,
+     60.0
+    ]
+   },
+   "bones": 3,
+   "caption_coverage": 1.0,
+   "captions": 2,
+   "cycles": [],
+   "depths": {
+    "fore": 2,
+    "spine": 0,
+    "upper": 1
+   },
+   "duplicate_bones": [],
+   "duplicate_pose_times": 0,
+   "duplicate_symbols": [],
+   "end_effectors": [
+    "fore"
+   ],
+   "fast_captions": [],
+   "final_end_effectors": {
+    "fore": [
+     1218.593492,
+     242.414022
+    ]
+   },
+   "frames": 48,
+   "joint_violation_count": 0,
+   "joint_violations": [],
+   "max_depth": 2,
+   "no_bones": false,
+   "no_poses": false,
+   "no_symbols": false,
+   "orphans": [],
+   "out_of_order": 0,
+   "outside_poses": [],
+   "poses": 3,
+   "roots": [
+    "spine"
+   ],
+   "symbol_reuse": {
+    "arm": 2,
+    "torso": 1
+   },
+   "symbols": 2,
+   "unknown_pose_bones": [],
+   "unknown_symbols": [],
+   "unlabelled_poses": [],
+   "unlabelled_symbols": [],
+   "unposed_bones": [],
+   "unresolved": [],
+   "unused_symbols": []
+  },
+  "symbols": [
+   {
+    "height": 300.0,
+    "id": "torso",
+    "label": "torso",
+    "pivot_x": 0.5,
+    "pivot_y": 0.5,
+    "width": 200.0
+   },
+   {
+    "height": 180.0,
+    "id": "arm",
+    "label": "arm",
+    "pivot_x": 0.5,
+    "pivot_y": 0.1,
+    "width": 60.0
+   }
+  ],
+  "title": "dawn-demo",
+  "width": 1920.0
+ },
+ "sha256": "aa2ee8565198d77f45c43859578a3c62a6da45177978600d7b77471aa205faaf",
+ "tooncraft_failure": {
+  "by_code": {
+   "tooncraft-licence": 1,
+   "tooncraft-pose-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "rigged",
+    "posed",
+    "limited",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, Apache-2.0 licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "symbols/bones declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "roots, depth, orphan/cycle/unknown",
+     "stage": "rigged",
+     "status": "covered"
+    },
+    {
+     "note": "pose interpolation, forward kinematics",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "joint limits, angle ranges",
+     "stage": "limited",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "bones": 3,
+   "frames": 48,
+   "max_depth": 2,
+   "poses": 3,
+   "sha256": "c6ef2b02142ef433136b0e9dbb076f908f1e164ea851eb1b3bb8bfc22f46f2a8",
+   "symbols": 2
+  },
+  "findings": [
+   {
+    "code": "tooncraft-licence",
+    "guarantee": "declared",
+    "hint": "declare Apache-2.0; no code copied",
+    "message": "licence 'GPL-3.0' is not Apache-2.0 (tooncraft per listing; contract only, host outside)",
+    "severity": "error"
+   },
+   {
+    "code": "tooncraft-pose-outside",
+    "guarantee": "posed",
+    "hint": "keep poses inside the duration",
+    "message": "pose(s) at [9.0] outside the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "tooncraft: 2 error(s), 0 warning(s), tooncraft_ready=False — BLOCKED\n[tooncraft-licence] licence 'GPL-3.0' is not Apache-2.0 (tooncraft per listing; contract only, host outside)\n[tooncraft-pose-outside] pose(s) at [9.0] outside the timeline",
+  "tooncraft_ready": false,
+  "tooncraft_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "tooncraft_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "rigged",
+    "posed",
+    "limited",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, Apache-2.0 licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "symbols/bones declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "roots, depth, orphan/cycle/unknown",
+     "stage": "rigged",
+     "status": "covered"
+    },
+    {
+     "note": "pose interpolation, forward kinematics",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "joint limits, angle ranges",
+     "stage": "limited",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 3,
+   "frames": 48,
+   "max_depth": 2,
+   "poses": 3,
+   "sha256": "1dafd625136bc5111dc5b9eb90c49f375d055cccfaae059d85ab5eb63e011224",
+   "symbols": 2
+  },
+  "findings": [],
+  "ok": true,
+  "text": "tooncraft: 0 error(s), 0 warning(s), tooncraft_ready=True — SHIPS",
+  "tooncraft_ready": true,
+  "tooncraft_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "tooncraft_warnings": {
+  "by_code": {
+   "tooncraft-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "rigged",
+    "posed",
+    "limited",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, Apache-2.0 licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "symbols/bones declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "roots, depth, orphan/cycle/unknown",
+     "stage": "rigged",
+     "status": "covered"
+    },
+    {
+     "note": "pose interpolation, forward kinematics",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "joint limits, angle ranges",
+     "stage": "limited",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 3,
+   "frames": 48,
+   "max_depth": 2,
+   "poses": 3,
+   "sha256": "bc7e694c65354d25c3fdba64b2b8e033c10bda59dd01943bdb7edc10601b8039",
+   "symbols": 2
+  },
+  "findings": [
+   {
+    "code": "tooncraft-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every symbol and pose",
+    "message": "unlabelled symbol(s) ['torso', 'arm'] pose(s) []",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "tooncraft: 0 error(s), 1 warning(s), tooncraft_ready=True — SHIPS\n[tooncraft-unlabelled] unlabelled symbol(s) ['torso', 'arm'] pose(s) []",
+  "tooncraft_ready": true,
+  "tooncraft_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}
