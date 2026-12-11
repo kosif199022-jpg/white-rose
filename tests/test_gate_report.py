@@ -588,6 +588,109 @@ class GateReportTests(unittest.TestCase):
         self.assertEqual(
             shared.count("def gate_accepted_list("), 1)
 
+
+    def test_gate_bundle_findings_exact(self):
+        # Run-168 fold: None bundles skip, present
+        # bundles dispatch in table order, findings
+        # keep code/severity/hint verbatim with the
+        # gate name as rule and "[code]: message".
+        findings = [{"rule": "seed"}]
+        out = gate_report.gate_bundle_findings(
+            findings, (
+                ("alpha", None,
+                 lambda plan: {"findings": []}),
+                ("beta", {"plan": {"x": 1}},
+                 lambda plan: {"findings": [
+                     {"code": "b-one",
+                      "severity": "warning",
+                      "message": "careful",
+                      "hint": "fix it"}]}),
+                ("gamma", {"plan": {}},
+                 lambda plan: {"findings": [
+                     {"code": "g-one",
+                      "severity": "error",
+                      "message": "broken",
+                      "hint": "repair"}]}),
+            ))
+        self.assertIs(out, findings)
+        self.assertEqual(findings[1], {
+            "rule": "beta", "code": "b-one",
+            "severity": "warning", "start_s": 0.0,
+            "end_s": 0.0, "node": "",
+            "message": "[b-one]: careful",
+            "hint": "fix it"})
+        self.assertEqual(findings[2]["rule"], "gamma")
+        self.assertEqual(findings[2]["severity"], "error")
+        with self.assertRaises(ValueError) as caught:
+            gate_report.gate_bundle_findings(
+                [], (("delta", {"nope": 1},
+                      lambda plan: {"findings": []}),))
+        self.assertEqual(
+            str(caught.exception),
+            "delta must be a dict with a plan")
+        with self.assertRaises(ValueError) as caught:
+            gate_report.gate_bundle_findings(
+                [], (("epsilon", [],
+                      lambda plan: {"findings": []}),))
+        self.assertEqual(
+            str(caught.exception),
+            "epsilon must be a dict with a plan")
+
+    def test_gate_bundle_dispatch_wired_equivalent(self):
+        # A real gate dispatched through the table
+        # yields exactly the manual block's findings.
+        bundle = {"film": {"name": "dawn-feedback"},
+                  "licence": "GPL-3.0",
+                  "canvas": {"width": 720,
+                             "height": 1280},
+                  "items": [], "resolutions": [],
+                  "status": "completed", "accepted": []}
+        bundle["rendered"] = feedback.feedback_compile(
+            bundle["canvas"], [], [])
+        plan = feedback.feedback_plan(bundle)
+        manual = []
+        for finding in feedback.feedback_check(
+                plan)["findings"]:
+            manual.append({
+                "rule": "feedback",
+                "code": finding["code"],
+                "severity": finding["severity"],
+                "start_s": 0.0, "end_s": 0.0,
+                "node": "",
+                "message": "[%s]: %s"
+                           % (finding["code"],
+                              finding["message"]),
+                "hint": finding["hint"]})
+        table = gate_report.gate_bundle_findings(
+            [], (("feedback", {"plan": plan},
+                  feedback.feedback_check),))
+        self.assertEqual(table, manual)
+        self.assertEqual(
+            [f["code"] for f in table],
+            ["feedback-licence", "feedback-none"])
+        self.assertEqual(table[0]["severity"], "error")
+
+    def test_gate_bundle_single_implementation(self):
+        # Run-168 fold: the bundle error wording and
+        # dispatch live once in gate_report; White
+        # Rose has no storyboard aggregator copying
+        # per-gate blocks (Pen collapsed 165 there).
+        root = pathlib.Path("white_rose")
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_bundle_findings("), 1)
+        self.assertEqual(
+            shared.count("must be a dict with a plan"), 1)
+        copies = 0
+        for path in root.glob("*.py"):
+            if path.name == "gate_report.py":
+                continue
+            copies += path.read_text(
+                encoding="utf-8").count(
+                    "must be a dict with a plan")
+        self.assertEqual(copies, 0)
+
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
         self.assertFalse(hasattr(gate_report, "INFO"))
