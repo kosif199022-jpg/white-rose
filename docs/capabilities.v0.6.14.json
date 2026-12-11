@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.onianvil",
+  "purpose": "بوابة استيراد الإطارات وحذف تكرار الأطلس: بيان استيراد معلن بإطارات بهاش محتوى وأبعاد وقص ووسوم وشرائح ومدة إمساك يُجمَّع إلى حذف تكرار قانوني بالهاش+الأبعاد وخريطة أسماء بديلة وحزم رفّي للفريد فقط في أطلس معلن بحشوة، والفيض والنطاق المجهول وخارج الخط يحظرون، والبكسلات/البايتات الموفّرة والإشغال تُقاس، وورقة PNG ومستطيلات SVG وفصول وبيان قبل الشحن (onianvil aseprite import atlas dedup canonical alias shelf pack hash trim slice)",
+  "inputs": "board{name}, licence, title, frames, duration_s, captions?, atlas?, tags?, rendered? | title+frames+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.spookygroup",
+  "purpose": "بوابة مجموعات التحريك الإجرائية: أجزاء معلنة بمحاور وآباء ومجموعات sway/bob/drift/spin/pulse بسعة وفترة وطور ونافذة وتخفيف تُجمَّع إلى تحويلات دقيقة لكل إطار محلية وعالمية عبر سلسلة الآباء، وتعارض نفس الجزء+الخاصية في نوافذ متداخلة والدوري والمجهول وخارج الخط يحظرون، والذروات والأجزاء الساكنة وتغطية النوافذ والتعليقات تُقاس، وورقة PNG ومسارات SVG وفصول وبيان قبل الشحن (spookygroup procedural animation group sway bob drift spin pulse part pivot transform conflict)",
+  "inputs": "board{name}, licence, title, parts, groups, duration_s, captions?, fps?, rendered? | title+parts+groups+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.storycanvas",
   "purpose": "بوابة عقد كانفس الستوري بورد العقدي: عقد كانفس معلنة وحواف مكتوبة الأنواع تُجمَّع إلى رسم عقدي بترتيب طوبولوجي وكشف دورات ووصول من البداية ويتامى ونهايات ميتة وتداخل وحدود وتقاطعات وأطول مسار بالمدة وتبليط خط زمني، والدوري والمجهول وخارج الكانفس وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG ورسم SVG وفصول وبيان قبل الشحن (storycanvas storyboard canvas node graph topological cycle branch merge longest path)",
   "inputs": "board{name}, licence, title, nodes, edges, duration_s, captions?, canvas?, rendered? | title+nodes+edges+duration_s, accepted?",
