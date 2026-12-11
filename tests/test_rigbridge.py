@@ -595,7 +595,7 @@ class RigbridgeRegistryTests(unittest.TestCase):
         self.assertIn("film.rigbridge",
                       rigbridge.INFO)
         if "film.rigbridge" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 287)
+            self.assertEqual(len(core.HANDLERS), 288)
             plan = core.plan(
                 "هيكل عظمي عظام فتحات أغلفة حركات "
                 "مفاتيح وضعية أطلس ترتيب رسم جذر "
