@@ -264,7 +264,7 @@ class GateTests(unittest.TestCase):
 class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.auto_grade", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 283)
+        self.assertEqual(len(core.HANDLERS), 284)
 
     def test_handler_correct_mode(self):
         result = core.execute("film.auto_grade", {
