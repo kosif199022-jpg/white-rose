@@ -331,7 +331,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.doodla", core.HANDLERS)
         self.assertIn("film.doodla", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 249)
+        self.assertEqual(len(core.HANDLERS), 250)
 
     def test_handler_measure_mode(self):
         r = core.HANDLERS["film.doodla"]({
