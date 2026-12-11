@@ -1,0 +1,555 @@
+{
+ "capabilities": 255,
+ "sample_application": {
+  "canvas": {
+   "height": 700.0,
+   "width": 1200.0
+  },
+  "captions": [
+   {
+    "end_s": 3.5,
+    "start_s": 0.0,
+    "text": "opening choice paths",
+    "words_per_s": 0.857143
+   },
+   {
+    "end_s": 7.0,
+    "start_s": 3.5,
+    "text": "left right finale",
+    "words_per_s": 0.857143
+   }
+  ],
+  "duration_s": 7.0,
+  "edges": [
+   {
+    "from": "start",
+    "id": "e1",
+    "index": 0,
+    "kind": "flow",
+    "known": true,
+    "label": "open",
+    "to": "opening"
+   },
+   {
+    "from": "opening",
+    "id": "e2",
+    "index": 1,
+    "kind": "flow",
+    "known": true,
+    "label": "decide",
+    "to": "choice"
+   },
+   {
+    "from": "choice",
+    "id": "e3",
+    "index": 2,
+    "kind": "branch",
+    "known": true,
+    "label": "go left",
+    "to": "left"
+   },
+   {
+    "from": "choice",
+    "id": "e4",
+    "index": 3,
+    "kind": "branch",
+    "known": true,
+    "label": "go right",
+    "to": "right"
+   },
+   {
+    "from": "left",
+    "id": "e5",
+    "index": 4,
+    "kind": "merge",
+    "known": true,
+    "label": "join left",
+    "to": "finale"
+   },
+   {
+    "from": "right",
+    "id": "e6",
+    "index": 5,
+    "kind": "merge",
+    "known": true,
+    "label": "join right",
+    "to": "finale"
+   }
+  ],
+  "nodes": [
+   {
+    "duration_s": 0.0,
+    "height": 90.0,
+    "id": "start",
+    "index": 0,
+    "kind": "start",
+    "label": "begin",
+    "width": 140.0,
+    "x": 20.0,
+    "y": 300.0
+   },
+   {
+    "duration_s": 2.0,
+    "height": 140.0,
+    "id": "opening",
+    "index": 1,
+    "kind": "shot",
+    "label": "opening shot",
+    "width": 220.0,
+    "x": 220.0,
+    "y": 290.0
+   },
+   {
+    "duration_s": 1.0,
+    "height": 120.0,
+    "id": "choice",
+    "index": 2,
+    "kind": "decision",
+    "label": "choose path",
+    "width": 180.0,
+    "x": 500.0,
+    "y": 300.0
+   },
+   {
+    "duration_s": 2.0,
+    "height": 140.0,
+    "id": "left",
+    "index": 3,
+    "kind": "shot",
+    "label": "left path",
+    "width": 220.0,
+    "x": 740.0,
+    "y": 140.0
+   },
+   {
+    "duration_s": 2.0,
+    "height": 140.0,
+    "id": "right",
+    "index": 4,
+    "kind": "shot",
+    "label": "right path",
+    "width": 220.0,
+    "x": 740.0,
+    "y": 460.0
+   },
+   {
+    "duration_s": 0.0,
+    "height": 90.0,
+    "id": "finale",
+    "index": 5,
+    "kind": "end",
+    "label": "finale",
+    "width": 140.0,
+    "x": 1020.0,
+    "y": 300.0
+   }
+  ],
+  "order": [
+   "start",
+   "opening",
+   "choice",
+   "left",
+   "right",
+   "finale"
+  ],
+  "sha256": "99e7c1bf9faa487db3bf261749d45829c5c95e721dcef115d74f95c07fed5346",
+  "stats": {
+   "branch_unlabelled": [],
+   "branches": [
+    "choice"
+   ],
+   "canvas_coverage": 0.165714,
+   "caption_coverage": 1.0,
+   "crossings": 0,
+   "dead_ends": [],
+   "duplicate_edges": [],
+   "duplicate_labels": {},
+   "duplicate_nodes": [],
+   "edges": 6,
+   "ends": [
+    "finale"
+   ],
+   "fast_captions": [],
+   "in_cycle": [],
+   "known_edges": 6,
+   "long_nodes": [],
+   "longest_path": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "finale"
+   ],
+   "longest_path_s": 5.0,
+   "max_depth": 4,
+   "merges": [
+    "finale"
+   ],
+   "no_edges": false,
+   "no_nodes": false,
+   "no_start": false,
+   "node_area": 139200.0,
+   "nodes": 6,
+   "order": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "right",
+    "finale"
+   ],
+   "orphans": [],
+   "out_of_bounds": [],
+   "overlap_area": 0.0,
+   "overlap_count": 0,
+   "overlaps": [],
+   "reachable": [
+    "choice",
+    "finale",
+    "left",
+    "opening",
+    "right",
+    "start"
+   ],
+   "roots": [
+    "start"
+   ],
+   "self_loops": [],
+   "starts": [
+    "start"
+   ],
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 7.0,
+   "unknown_edge_kinds": [],
+   "unknown_endpoints": [],
+   "unknown_node_kinds": [],
+   "unlabelled": [],
+   "unreachable": [],
+   "zero_duration_shots": []
+  },
+  "timeline": [
+   {
+    "depth": 0,
+    "duration_s": 0.0,
+    "end_s": 0.0,
+    "kind": "start",
+    "label": "begin",
+    "node": "start",
+    "start_s": 0.0,
+    "step": 0
+   },
+   {
+    "depth": 1,
+    "duration_s": 2.0,
+    "end_s": 2.0,
+    "kind": "shot",
+    "label": "opening shot",
+    "node": "opening",
+    "start_s": 0.0,
+    "step": 1
+   },
+   {
+    "depth": 2,
+    "duration_s": 1.0,
+    "end_s": 3.0,
+    "kind": "decision",
+    "label": "choose path",
+    "node": "choice",
+    "start_s": 2.0,
+    "step": 2
+   },
+   {
+    "depth": 3,
+    "duration_s": 2.0,
+    "end_s": 5.0,
+    "kind": "shot",
+    "label": "left path",
+    "node": "left",
+    "start_s": 3.0,
+    "step": 3
+   },
+   {
+    "depth": 3,
+    "duration_s": 2.0,
+    "end_s": 7.0,
+    "kind": "shot",
+    "label": "right path",
+    "node": "right",
+    "start_s": 5.0,
+    "step": 4
+   },
+   {
+    "depth": 4,
+    "duration_s": 0.0,
+    "end_s": 7.0,
+    "kind": "end",
+    "label": "finale",
+    "node": "finale",
+    "start_s": 7.0,
+    "step": 5
+   }
+  ],
+  "title": "board-demo"
+ },
+ "sha256": "dd1d76df779ef98393c537f5dfb1a3f6b6f12c75b472c3078cbb2b1d82b06b03",
+ "storycanvas_failure": {
+  "by_code": {
+   "storycanvas-caption-coverage": 1,
+   "storycanvas-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "placed",
+    "wired",
+    "ordered",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "node kinds, bounds, overlaps",
+     "stage": "placed",
+     "status": "covered"
+    },
+    {
+     "note": "edge kinds, endpoints, branches",
+     "stage": "wired",
+     "status": "covered"
+    },
+    {
+     "note": "topo order, cycles, reachability",
+     "stage": "ordered",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, longest path",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "edges": 6,
+   "longest_path_s": 5.0,
+   "nodes": 6,
+   "order": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "right",
+    "finale"
+   ],
+   "sha256": "3f5e66006807f89e08ba1d87ea86f56e6419bad0fbb32716cdefd42cb5551788",
+   "timeline_s": 7.0
+  },
+  "findings": [
+   {
+    "code": "storycanvas-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ganbo-gab/open-storyboard-canvas licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "storycanvas-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "storycanvas_ready": false,
+  "storycanvas_verified": true,
+  "text": "storycanvas: 2 error(s), 0 warning(s), storycanvas_ready=False — BLOCKED\n[storycanvas-licence] licence 'MIT' is not contract-only (ganbo-gab/open-storyboard-canvas licence unverified; host outside, no code copied)\n[storycanvas-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "storycanvas_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "placed",
+    "wired",
+    "ordered",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "node kinds, bounds, overlaps",
+     "stage": "placed",
+     "status": "covered"
+    },
+    {
+     "note": "edge kinds, endpoints, branches",
+     "stage": "wired",
+     "status": "covered"
+    },
+    {
+     "note": "topo order, cycles, reachability",
+     "stage": "ordered",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, longest path",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "edges": 6,
+   "longest_path_s": 5.0,
+   "nodes": 6,
+   "order": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "right",
+    "finale"
+   ],
+   "sha256": "99e7c1bf9faa487db3bf261749d45829c5c95e721dcef115d74f95c07fed5346",
+   "timeline_s": 7.0
+  },
+  "findings": [],
+  "ok": true,
+  "storycanvas_ready": true,
+  "storycanvas_verified": true,
+  "text": "storycanvas: 0 error(s), 0 warning(s), storycanvas_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "storycanvas_warnings": {
+  "by_code": {
+   "storycanvas-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "placed",
+    "wired",
+    "ordered",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "node kinds, bounds, overlaps",
+     "stage": "placed",
+     "status": "covered"
+    },
+    {
+     "note": "edge kinds, endpoints, branches",
+     "stage": "wired",
+     "status": "covered"
+    },
+    {
+     "note": "topo order, cycles, reachability",
+     "stage": "ordered",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, longest path",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "edges": 6,
+   "longest_path_s": 5.0,
+   "nodes": 6,
+   "order": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "right",
+    "finale"
+   ],
+   "sha256": "b309abbbc1722a4fd0e4e74ab463b210b70e247f20edcc112ca5126793dd8706",
+   "timeline_s": 7.0
+  },
+  "findings": [
+   {
+    "code": "storycanvas-unlabelled",
+    "guarantee": "placed",
+    "hint": "label every node",
+    "message": "unlabelled node id(s) ['start', 'opening', 'choice', 'left', 'right', 'finale']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "storycanvas_ready": true,
+  "storycanvas_verified": true,
+  "text": "storycanvas: 0 error(s), 1 warning(s), storycanvas_ready=True — SHIPS\n[storycanvas-unlabelled] unlabelled node id(s) ['start', 'opening', 'choice', 'left', 'right', 'finale']",
+  "waived": [],
+  "warnings": 1
+ }
+}
