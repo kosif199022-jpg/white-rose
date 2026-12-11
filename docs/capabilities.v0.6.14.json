@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.scrubqa",
+    "purpose": "بوابة ضمان جودة المسح الحتمي: عقد عينات تصيير عند زمن معلن ببذرة وهاش إطار وهاش تكرار متطابق وحكم pass وfail وpending لكل خلية في ورقة اتصال rows x cols مغطاة بالكامل وحالة pseudo محسوبة من البذرة والزمن ومجسّات أقرب عينة تُتحقق وتصدير fps وحجم وsupersample وفضاء لون محسوب، وورقة اتصال PNG ومخطط SVG وتقرير مجمع بالصف وبيان وتصدير JSON وCSV قبل الشحن (scrubqa deterministic scrub QA render-at-time seed repeat hash contact sheet grid verdict pass fail pending probe supersample bt709 ship auditable)",
+    "inputs": "board{name}, licence, title, samples, duration_s, probes?, captions?, rows?, cols?, fps?, width?, height?, supersample?, colour_space?, seed?, wall_clock?, random_unseeded?, rendered? | title+samples+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.toontime",
     "purpose": "بوابة نموذج توقيت الكرتون: عقد جدول توقيت معلن بأفعال بممثل وإطاري بداية ونهاية ومراحل anticipation وaction وovershoot وsettle تجمع بالضبط إلى المدة وتعريض ones وtwos وthrees برسوم مكشوفة وإطارات محتجزة محسوبة ومسافات easing بمواضع على القوس وsquash مربوط بالسرعة ومجسّات مرحلة وموضع تُتحقق ضد النموذج المحسوب، وورقة توقيت PNG ومخطط SVG وتقرير جدول توقيت وبيان وتصدير JSON وCSV قبل الشحن (toontime cartoon timing chart action actor anticipation overshoot settle exposure ones twos threes easing spacing arc squash smear moving hold probe overlap storyboard ship auditable)",
     "inputs": "board{name}, licence, title, actions, duration_s, probes?, captions?, fps?, width?, height?, hold_min?, rendered? | title+actions+duration_s, accepted?",
