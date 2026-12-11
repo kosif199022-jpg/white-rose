@@ -501,7 +501,7 @@ class SettlezoomCompileTests(unittest.TestCase):
 class SettlezoomRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.settlezoom", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 275)
+        self.assertEqual(len(core.HANDLERS), 276)
 
     def test_measure_mode(self):
         payload = bundle()

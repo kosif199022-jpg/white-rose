@@ -309,7 +309,7 @@ class HandlerTests(unittest.TestCase):
 
     def test_registered_and_planned(self):
         self.assertIn("film.kinetic_text", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 275)
+        self.assertEqual(len(core.HANDLERS), 276)
         plan = core.plan("نص حركي عينة إطارات كلمات موقتة")
         self.assertIn("film.kinetic_text",
                       [s["id"] for s in plan["steps"]])
