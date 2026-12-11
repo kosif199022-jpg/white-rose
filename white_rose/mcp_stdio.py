@@ -2,7 +2,7 @@
 import json
 import sys
 
-from . import core
+from . import agent_index, core
 
 VERSIONS=("2025-11-25","2025-06-18","2025-03-26","2024-11-05")
 MAX_LINE=2_000_000
@@ -13,6 +13,8 @@ TOOLS=[
   "inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
  {"name":"white_rose_plan","description":"Select and explain relevant operations for a user goal; does not execute them.",
   "inputSchema":{"type":"object","properties":{"task":TEXT},"required":["task"],"additionalProperties":False}},
+ {"name":"white_rose_describe","description":"Show one operation's purpose, input fields and notes before running it.",
+  "inputSchema":{"type":"object","properties":{"capability":TEXT},"required":["capability"],"additionalProperties":False}},
  {"name":"white_rose_run","description":"Invoke one registered pure-data operation. Check its contract first. No arbitrary commands/files.",
   "inputSchema":{"type":"object","properties":{"capability":TEXT,"payload":OBJECT},"required":["capability","payload"],"additionalProperties":False}},
 ]
@@ -48,6 +50,7 @@ class Session:
         try:
             if name=="white_rose_capabilities" and not a: result=core.capabilities()
             elif name=="white_rose_plan" and set(a)=={"task"}:result=core.plan(a["task"])
+            elif name=="white_rose_describe" and set(a)=={"capability"}:result=agent_index.describe(a["capability"])
             elif name=="white_rose_run" and set(a)=={"capability","payload"}:result=core.execute(a["capability"],a["payload"])
             else:return error(i,-32602,"Unknown tool or arguments")
             rendered=encoded(result)

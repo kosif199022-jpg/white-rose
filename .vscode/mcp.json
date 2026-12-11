@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "white-rose": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${workspaceFolder}/start_mcp.py"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

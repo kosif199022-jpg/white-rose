@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import core
+from . import agent_index, core
 
 
 def main():
@@ -13,12 +13,24 @@ def main():
     sub.add_parser("doctor")
     plan=sub.add_parser("plan");plan.add_argument("task");plan.add_argument("--available",nargs="*")
     run=sub.add_parser("run");run.add_argument("capability");run.add_argument("input",type=Path)
+    desc=sub.add_parser("describe");desc.add_argument("capability")
+    idx=sub.add_parser("index");idx.add_argument("--write",action="store_true",
+        help="write capabilities.json in the White Rose folder instead of printing")
     a=p.parse_args()
     try:
         if a.mode=="capabilities": result=core.capabilities()
         elif a.mode=="doctor":
             result={"python":sys.version.split()[0],"registered":len(core.HANDLERS),
-                    "runtime_requires_external_repo":False,"depth":"installation_smoke_only"}
+                    "runtime_requires_external_repo":False,"depth":"installation_smoke_only",
+                    **agent_index.doctor()}
+        elif a.mode=="describe": result=agent_index.describe(a.capability)
+        elif a.mode=="index":
+            text=agent_index.render()
+            if not a.write:
+                sys.stdout.write(text);return
+            target=agent_index.ROOT/agent_index.INDEX_FILE
+            with target.open("w",encoding="utf-8",newline="\n") as f: f.write(text)
+            result={"written":str(target),"count":len(core.HANDLERS)}
         elif a.mode=="plan": result=core.plan(a.task,a.available)
         else:
             with a.input.open("rb") as f: raw=f.read(2_000_001)

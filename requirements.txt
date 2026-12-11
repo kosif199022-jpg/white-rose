@@ -1,0 +1,6 @@
+# White Rose core needs one Python package. Versions are pinned to the ones
+# tested with this release. install.py checks that Pillow imports; it never
+# installs anything.
+# Source: https://pypi.org/project/Pillow/  License: MIT-CMU (HPND)
+Pillow==12.3.0 ; python_version < "3.11"
+Pillow==13.0.0 ; python_version >= "3.11"

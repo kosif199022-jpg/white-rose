@@ -25,6 +25,33 @@ python -m white_rose run prompt.stages examples/prompt.json
 - [نسخة مصادر الجرد المرصودة](docs/sources.lock.json)، للاستخدام المصرّح به فقط
 
 
+## الاستخدام مع أدوات الذكاء الاصطناعي
+
+المجلد نفسه هو الحزمة: نزّله أو فك ضغط النسخة، ثم ثبّت المكتبة الوحيدة
+اللازمة (Pillow بإصدار مثبّت في `requirements.txt`) وافحص الجاهزية:
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt   # ويندوز: .venv\Scripts\python
+.venv/bin/python install.py
+```
+
+- **Claude Code:** افتح المجلد؛ `CLAUDE.md` يحمّل الدستور والدليل، و`.mcp.json` يشغّل أدوات الوردة.
+- **Claude Desktop:** أضف خادم MCP أمره Python ووسيطه المسار الكامل إلى `start_mcp.py`.
+- **Gemini CLI:** `gemini extensions link .` من داخل المجلد، أو التثبيت برابط المستودع؛ يقرأ `gemini-extension.json` و`GEMINI.md`.
+- **GitHub Copilot وVS Code:** `.github/copilot-instructions.md` و`.vscode/mcp.json`.
+- **أي أداة أخرى أو رفع في دردشة:** ابدأ من `AGENTS.md` ثم [`docs/AI-AGENT-GUIDE.md`](docs/AI-AGENT-GUIDE.md)، وكل القدرات بعقودها في [`capabilities.json`](capabilities.json). الدردشة التي لا تشغّل أوامر تقرأ وتخطط فقط.
+
+أدوات MCP الأربع: `white_rose_capabilities` و`white_rose_plan`
+و`white_rose_describe` و`white_rose_run`. أوامر الطرفية المقابلة:
+`python -m white_rose capabilities | plan | describe | run | doctor | index`.
+`doctor` يبيّن البرامج الاختيارية الموجودة (FFmpeg وBlender وNode وغيرها)،
+وهذه لا تُضمَّن في الحزمة ولا تُثبَّت تلقائيًا. بعض مسارات الإنتاج تحتاج
+NumPy أيضًا، وإصدارها مثبّت في `requirements-optional.txt`.
+
+نسخة واحدة قابلة للتحميل فيها كل الملفات وفهرس القدرات وبصمات SHA-256:
+`python tools/build_release.py` (تُكتب في `dist/`).
+
 ## الجديد في 0.2
 
 إجمالي ٢٦ وظيفة أصلية: قراءة نصوص بتوقيت والبحث والعلامات؛ جدول خفض خلفية؛
