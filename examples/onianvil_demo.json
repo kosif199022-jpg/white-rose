@@ -1,0 +1,774 @@
+{
+ "capabilities": 257,
+ "onianvil_failure": {
+  "by_code": {
+   "onianvil-caption-coverage": 1,
+   "onianvil-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "frames",
+    "dedup",
+    "atlas",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashes, trims, tags, slices",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "canonical map, saved pixels/bytes",
+     "stage": "dedup",
+     "status": "covered"
+    },
+    {
+     "note": "shelf-packing, overflow, occupancy",
+     "stage": "atlas",
+     "status": "covered"
+    },
+    {
+     "note": "holds inside, tag ranges",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "aliases": 3,
+   "frames": 8,
+   "saved_bytes": 9216,
+   "saved_pixels": 2304,
+   "sha256": "ab673d741251917bc082736a4ee6deda8179a9ba2e14b8036d382d9eac549c0c",
+   "unique_frames": 5
+  },
+  "findings": [
+   {
+    "code": "onianvil-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (rbm13s/OniAnvil licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "onianvil-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "onianvil_ready": false,
+  "onianvil_verified": true,
+  "text": "onianvil: 2 error(s), 0 warning(s), onianvil_ready=False — BLOCKED\n[onianvil-licence] licence 'MIT' is not contract-only (rbm13s/OniAnvil licence unverified; host outside, no code copied)\n[onianvil-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "onianvil_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "frames",
+    "dedup",
+    "atlas",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashes, trims, tags, slices",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "canonical map, saved pixels/bytes",
+     "stage": "dedup",
+     "status": "covered"
+    },
+    {
+     "note": "shelf-packing, overflow, occupancy",
+     "stage": "atlas",
+     "status": "covered"
+    },
+    {
+     "note": "holds inside, tag ranges",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aliases": 3,
+   "frames": 8,
+   "saved_bytes": 9216,
+   "saved_pixels": 2304,
+   "sha256": "86a692ed6b3c702fd7416a8dea6339d6eded2817cda842bc04bd7b20aa204ae1",
+   "unique_frames": 5
+  },
+  "findings": [],
+  "ok": true,
+  "onianvil_ready": true,
+  "onianvil_verified": true,
+  "text": "onianvil: 0 error(s), 0 warning(s), onianvil_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "onianvil_warnings": {
+  "by_code": {
+   "onianvil-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "frames",
+    "dedup",
+    "atlas",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashes, trims, tags, slices",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "canonical map, saved pixels/bytes",
+     "stage": "dedup",
+     "status": "covered"
+    },
+    {
+     "note": "shelf-packing, overflow, occupancy",
+     "stage": "atlas",
+     "status": "covered"
+    },
+    {
+     "note": "holds inside, tag ranges",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aliases": 3,
+   "frames": 8,
+   "saved_bytes": 9216,
+   "saved_pixels": 2304,
+   "sha256": "66ebc97defe027caab503a1712cd5031710b09898cd4fa6fcee5c5e78b499ac6",
+   "unique_frames": 5
+  },
+  "findings": [
+   {
+    "code": "onianvil-unlabelled",
+    "guarantee": "frames",
+    "hint": "label every frame and tag",
+    "message": "unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "onianvil_ready": true,
+  "onianvil_verified": true,
+  "text": "onianvil: 0 error(s), 1 warning(s), onianvil_ready=True — SHIPS\n[onianvil-unlabelled] unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "alias_map": {
+   "f0": "f0",
+   "f1": "f0",
+   "f2": "f2",
+   "f3": "f2",
+   "f4": "f4",
+   "f5": "f4",
+   "f6": "f6",
+   "f7": "f7"
+  },
+  "atlas": {
+   "height": 128,
+   "padding": 2,
+   "width": 128
+  },
+  "captions": [
+   {
+    "end_s": 2.0,
+    "start_s": 0.0,
+    "text": "idle step spark",
+    "words_per_s": 1.5
+   },
+   {
+    "end_s": 4.0,
+    "start_s": 2.0,
+    "text": "cape settles down",
+    "words_per_s": 1.5
+   }
+  ],
+  "duration_s": 4.0,
+  "frames": [
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "canonical": "f0",
+    "hash": "1111111111111111",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f0",
+    "index": 0,
+    "is_alias": false,
+    "label": "idle a",
+    "slices": [
+     {
+      "id": "hitbox",
+      "in_bounds": true,
+      "label": "hit box",
+      "rect": {
+       "height": 24,
+       "width": 24,
+       "x": 4,
+       "y": 4
+      }
+     }
+    ],
+    "tags": [
+     "idle"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "canonical": "f0",
+    "hash": "1111111111111111",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f1",
+    "index": 1,
+    "is_alias": true,
+    "label": "idle b",
+    "slices": [],
+    "tags": [
+     "idle"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 34,
+     "y": 0
+    },
+    "canonical": "f2",
+    "hash": "2222222222222222",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f2",
+    "index": 2,
+    "is_alias": false,
+    "label": "step a",
+    "slices": [],
+    "tags": [
+     "step"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 34,
+     "y": 0
+    },
+    "canonical": "f2",
+    "hash": "2222222222222222",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f3",
+    "index": 3,
+    "is_alias": true,
+    "label": "step b",
+    "slices": [],
+    "tags": [
+     "step"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   },
+   {
+    "atlas_rect": {
+     "height": 16,
+     "width": 16,
+     "x": 68,
+     "y": 0
+    },
+    "canonical": "f4",
+    "hash": "3333333333333333",
+    "height": 16,
+    "hold_s": 0.5,
+    "id": "f4",
+    "index": 4,
+    "is_alias": false,
+    "label": "spark a",
+    "slices": [],
+    "tags": [
+     "fx"
+    ],
+    "trim": {
+     "height": 12,
+     "width": 12,
+     "x": 2,
+     "y": 2
+    },
+    "trim_in_bounds": true,
+    "width": 16
+   },
+   {
+    "atlas_rect": {
+     "height": 16,
+     "width": 16,
+     "x": 68,
+     "y": 0
+    },
+    "canonical": "f4",
+    "hash": "3333333333333333",
+    "height": 16,
+    "hold_s": 0.5,
+    "id": "f5",
+    "index": 5,
+    "is_alias": true,
+    "label": "spark b",
+    "slices": [],
+    "tags": [
+     "fx"
+    ],
+    "trim": {
+     "height": 16,
+     "width": 16,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 16
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 86,
+     "y": 0
+    },
+    "canonical": "f6",
+    "hash": "4444444444444444",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f6",
+    "index": 6,
+    "is_alias": false,
+    "label": "cape a",
+    "slices": [],
+    "tags": [
+     "cape"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 34
+    },
+    "canonical": "f7",
+    "hash": "5555555555555555",
+    "height": 32,
+    "hold_s": 0.5,
+    "id": "f7",
+    "index": 7,
+    "is_alias": false,
+    "label": "cape b",
+    "slices": [],
+    "tags": [
+     "cape"
+    ],
+    "trim": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "trim_in_bounds": true,
+    "width": 32
+   }
+  ],
+  "placements": {
+   "f0": {
+    "height": 32,
+    "width": 32,
+    "x": 0,
+    "y": 0
+   },
+   "f2": {
+    "height": 32,
+    "width": 32,
+    "x": 34,
+    "y": 0
+   },
+   "f4": {
+    "height": 16,
+    "width": 16,
+    "x": 68,
+    "y": 0
+   },
+   "f6": {
+    "height": 32,
+    "width": 32,
+    "x": 86,
+    "y": 0
+   },
+   "f7": {
+    "height": 32,
+    "width": 32,
+    "x": 0,
+    "y": 34
+   }
+  },
+  "sha256": "86a692ed6b3c702fd7416a8dea6339d6eded2817cda842bc04bd7b20aa204ae1",
+  "stats": {
+   "alias_ids": [
+    "f1",
+    "f3",
+    "f5"
+   ],
+   "aliases": 3,
+   "atlas_occupancy": 0.265625,
+   "bad_hashes": [],
+   "bad_slices": [],
+   "bad_trims": [],
+   "caption_coverage": 1.0,
+   "dedup_ratio": 0.375,
+   "duplicate_frames": [],
+   "duplicate_labels": {},
+   "duplicate_tags": [],
+   "empty_frames": [],
+   "fast_captions": [],
+   "frames": 8,
+   "invalid_holds": [],
+   "no_frames": false,
+   "overflow": [],
+   "saved_bytes": 9216,
+   "saved_pixels": 2304,
+   "savings_ratio": 0.346154,
+   "shelves": 2,
+   "slices": 1,
+   "tag_coverage": 1.0,
+   "tagged_frames": 8,
+   "tags": 4,
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 4.0,
+   "total_pixels": 6656,
+   "unique_frames": 5,
+   "unique_pixels": 4352,
+   "unknown_tag_ranges": [],
+   "unlabelled": [],
+   "unused_tags": []
+  },
+  "tags": [
+   {
+    "frames": [
+     "f0",
+     "f1"
+    ],
+    "from": 0,
+    "id": "idle",
+    "label": "idle tag",
+    "to": 1
+   },
+   {
+    "frames": [
+     "f2",
+     "f3"
+    ],
+    "from": 2,
+    "id": "step",
+    "label": "step tag",
+    "to": 3
+   },
+   {
+    "frames": [
+     "f4",
+     "f5"
+    ],
+    "from": 4,
+    "id": "fx",
+    "label": "fx tag",
+    "to": 5
+   },
+   {
+    "frames": [
+     "f6",
+     "f7"
+    ],
+    "from": 6,
+    "id": "cape",
+    "label": "cape tag",
+    "to": 7
+   }
+  ],
+  "timeline": [
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "canonical": "f0",
+    "end_s": 0.5,
+    "frame": "f0",
+    "hold_s": 0.5,
+    "index": 0,
+    "is_alias": false,
+    "start_s": 0.0,
+    "tags": [
+     "idle"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 0
+    },
+    "canonical": "f0",
+    "end_s": 1.0,
+    "frame": "f1",
+    "hold_s": 0.5,
+    "index": 1,
+    "is_alias": true,
+    "start_s": 0.5,
+    "tags": [
+     "idle"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 34,
+     "y": 0
+    },
+    "canonical": "f2",
+    "end_s": 1.5,
+    "frame": "f2",
+    "hold_s": 0.5,
+    "index": 2,
+    "is_alias": false,
+    "start_s": 1.0,
+    "tags": [
+     "step"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 34,
+     "y": 0
+    },
+    "canonical": "f2",
+    "end_s": 2.0,
+    "frame": "f3",
+    "hold_s": 0.5,
+    "index": 3,
+    "is_alias": true,
+    "start_s": 1.5,
+    "tags": [
+     "step"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 16,
+     "width": 16,
+     "x": 68,
+     "y": 0
+    },
+    "canonical": "f4",
+    "end_s": 2.5,
+    "frame": "f4",
+    "hold_s": 0.5,
+    "index": 4,
+    "is_alias": false,
+    "start_s": 2.0,
+    "tags": [
+     "fx"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 16,
+     "width": 16,
+     "x": 68,
+     "y": 0
+    },
+    "canonical": "f4",
+    "end_s": 3.0,
+    "frame": "f5",
+    "hold_s": 0.5,
+    "index": 5,
+    "is_alias": true,
+    "start_s": 2.5,
+    "tags": [
+     "fx"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 86,
+     "y": 0
+    },
+    "canonical": "f6",
+    "end_s": 3.5,
+    "frame": "f6",
+    "hold_s": 0.5,
+    "index": 6,
+    "is_alias": false,
+    "start_s": 3.0,
+    "tags": [
+     "cape"
+    ]
+   },
+   {
+    "atlas_rect": {
+     "height": 32,
+     "width": 32,
+     "x": 0,
+     "y": 34
+    },
+    "canonical": "f7",
+    "end_s": 4.0,
+    "frame": "f7",
+    "hold_s": 0.5,
+    "index": 7,
+    "is_alias": false,
+    "start_s": 3.5,
+    "tags": [
+     "cape"
+    ]
+   }
+  ],
+  "title": "anvil-demo"
+ },
+ "sha256": "16ccc1063de1eefaf9aa2eed204e531d5f7cdfbd4b0a9892604dcdba07454649"
+}
