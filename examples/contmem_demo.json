@@ -1,0 +1,931 @@
+{
+  "capabilities": 275,
+  "contmem_failure": {
+    "by_code": {
+      "contmem-caption-coverage": 1,
+      "contmem-licence": 1
+    },
+    "complete": true,
+    "contmem_ready": false,
+    "contmem_verified": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "references",
+        "rules",
+        "monitor",
+        "corrections",
+        "memory",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production memory, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, confirmed attributes",
+          "stage": "references",
+          "status": "covered"
+        },
+        {
+          "note": "source, from-order, prompt application",
+          "stage": "rules",
+          "status": "covered"
+        },
+        {
+          "note": "per-shot checks, match score",
+          "stage": "monitor",
+          "status": "covered"
+        },
+        {
+          "note": "correction becomes a reusable rule",
+          "stage": "corrections",
+          "status": "covered"
+        },
+        {
+          "note": "auditable loop, unknown/duplicate refs",
+          "stage": "memory",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "corrections": 1,
+      "match_score": 1.0,
+      "references": 2,
+      "rules": 5,
+      "sha256": "11239a61498e3f8166e6c6961e61411c7e6c6f95aaccc5c18626358d0e573076",
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "contmem-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Scripty AI script supervisor, licence UNVERIFIED, record-only lead; house pattern keeps the host and its AI outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "contmem-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "contmem: 2 error(s), 0 warning(s), contmem_ready=False — BLOCKED\n[contmem-licence] licence 'MIT' is not contract-only (Scripty AI script supervisor, licence UNVERIFIED, record-only lead; house pattern keeps the host and its AI outside, no code or text copied)\n[contmem-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "contmem_success": {
+    "by_code": {},
+    "complete": true,
+    "contmem_ready": true,
+    "contmem_verified": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "references",
+        "rules",
+        "monitor",
+        "corrections",
+        "memory",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production memory, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, confirmed attributes",
+          "stage": "references",
+          "status": "covered"
+        },
+        {
+          "note": "source, from-order, prompt application",
+          "stage": "rules",
+          "status": "covered"
+        },
+        {
+          "note": "per-shot checks, match score",
+          "stage": "monitor",
+          "status": "covered"
+        },
+        {
+          "note": "correction becomes a reusable rule",
+          "stage": "corrections",
+          "status": "covered"
+        },
+        {
+          "note": "auditable loop, unknown/duplicate refs",
+          "stage": "memory",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "corrections": 1,
+      "match_score": 1.0,
+      "references": 2,
+      "rules": 5,
+      "sha256": "ce266bace7eb952e68301cbe91456b9d8af0cd76e1efd21ee27e0d4a671e5efc",
+      "shots": 6
+    },
+    "findings": [],
+    "ok": true,
+    "text": "contmem: 0 error(s), 0 warning(s), contmem_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "contmem_warnings": {
+    "by_code": {
+      "contmem-unlabelled": 1
+    },
+    "complete": true,
+    "contmem_ready": true,
+    "contmem_verified": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "references",
+        "rules",
+        "monitor",
+        "corrections",
+        "memory",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production memory, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "subjects, confirmed attributes",
+          "stage": "references",
+          "status": "covered"
+        },
+        {
+          "note": "source, from-order, prompt application",
+          "stage": "rules",
+          "status": "covered"
+        },
+        {
+          "note": "per-shot checks, match score",
+          "stage": "monitor",
+          "status": "covered"
+        },
+        {
+          "note": "correction becomes a reusable rule",
+          "stage": "corrections",
+          "status": "covered"
+        },
+        {
+          "note": "auditable loop, unknown/duplicate refs",
+          "stage": "memory",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "corrections": 1,
+      "match_score": 1.0,
+      "references": 2,
+      "rules": 5,
+      "sha256": "145b9b29867b11d5c46c061403921772fec3247c42543502142e813669a7d514",
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "contmem-unlabelled",
+        "guarantee": "references",
+        "hint": "label every reference/rule/shot/correction",
+        "message": "unlabelled id(s) ['ref-ana', 'ref-omar']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "contmem: 0 error(s), 1 warning(s), contmem_ready=True — SHIPS\n[contmem-unlabelled] unlabelled id(s) ['ref-ana', 'ref-omar']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "confirmed details stay consistent",
+        "words_per_s": 0.666667
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "correction saved for next shots",
+        "words_per_s": 0.833333
+      }
+    ],
+    "corrections": [
+      {
+        "attribute": "braid",
+        "closed": true,
+        "expected": "left-shoulder",
+        "id": "c1",
+        "label": "braid side fix",
+        "observed": "right-shoulder",
+        "rule_id": "r5",
+        "shot": "sh3",
+        "subject": "ana"
+      }
+    ],
+    "duration_s": 12.0,
+    "references": [
+      {
+        "attributes": {
+          "braid": "left-shoulder",
+          "coat": "burgundy",
+          "ring_hand": "right"
+        },
+        "id": "ref-ana",
+        "label": "ana reference",
+        "observed_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "rule_ids": [
+          "r1",
+          "r2",
+          "r5"
+        ],
+        "subject": "ana"
+      },
+      {
+        "attributes": {
+          "glasses": "black",
+          "scarf": "maroon"
+        },
+        "id": "ref-omar",
+        "label": "omar reference",
+        "observed_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "rule_ids": [
+          "r3",
+          "r4"
+        ],
+        "subject": "omar"
+      }
+    ],
+    "rules": [
+      {
+        "applied_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "attribute": "ring_hand",
+        "checked": 6,
+        "expected": "right",
+        "from_order": 1,
+        "id": "r1",
+        "label": "ring stays right",
+        "passed": 6,
+        "source": "reference",
+        "subject": "ana",
+        "violations": 0
+      },
+      {
+        "applied_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "attribute": "coat",
+        "checked": 6,
+        "expected": "burgundy",
+        "from_order": 1,
+        "id": "r2",
+        "label": "burgundy coat",
+        "passed": 6,
+        "source": "reference",
+        "subject": "ana",
+        "violations": 0
+      },
+      {
+        "applied_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "attribute": "scarf",
+        "checked": 6,
+        "expected": "maroon",
+        "from_order": 1,
+        "id": "r3",
+        "label": "maroon scarf",
+        "passed": 6,
+        "source": "reference",
+        "subject": "omar",
+        "violations": 0
+      },
+      {
+        "applied_in": [
+          "sh1",
+          "sh2",
+          "sh3",
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "attribute": "glasses",
+        "checked": 6,
+        "expected": "black",
+        "from_order": 1,
+        "id": "r4",
+        "label": "black glasses",
+        "passed": 6,
+        "source": "reference",
+        "subject": "omar",
+        "violations": 0
+      },
+      {
+        "applied_in": [
+          "sh4",
+          "sh5",
+          "sh6"
+        ],
+        "attribute": "braid",
+        "checked": 3,
+        "expected": "left-shoulder",
+        "from_order": 4,
+        "id": "r5",
+        "label": "braid left shoulder",
+        "passed": 3,
+        "source": "correction",
+        "subject": "ana",
+        "violations": 0
+      }
+    ],
+    "sha256": "ce266bace7eb952e68301cbe91456b9d8af0cd76e1efd21ee27e0d4a671e5efc",
+    "shots": [
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "checked": 4,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          }
+        ],
+        "id": "sh1",
+        "label": "shot 1",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "left-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 1,
+        "passed": 4,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "scene": "s1",
+        "violations": []
+      },
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "checked": 4,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          }
+        ],
+        "id": "sh2",
+        "label": "shot 2",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "left-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 2,
+        "passed": 4,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "scene": "s1",
+        "violations": []
+      },
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "checked": 4,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          }
+        ],
+        "id": "sh3",
+        "label": "shot 3",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "right-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 3,
+        "passed": 4,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "scene": "s1",
+        "violations": []
+      },
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "checked": 5,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          },
+          {
+            "attribute": "braid",
+            "expected": "left-shoulder",
+            "observed": "left-shoulder",
+            "ok": true,
+            "rule": "r5",
+            "subject": "ana"
+          }
+        ],
+        "id": "sh4",
+        "label": "shot 4",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "left-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 4,
+        "passed": 5,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "scene": "s2",
+        "violations": []
+      },
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "checked": 5,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          },
+          {
+            "attribute": "braid",
+            "expected": "left-shoulder",
+            "observed": "left-shoulder",
+            "ok": true,
+            "rule": "r5",
+            "subject": "ana"
+          }
+        ],
+        "id": "sh5",
+        "label": "shot 5",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "left-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 5,
+        "passed": 5,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "scene": "s2",
+        "violations": []
+      },
+      {
+        "active_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "checked": 5,
+        "checks": [
+          {
+            "attribute": "ring_hand",
+            "expected": "right",
+            "observed": "right",
+            "ok": true,
+            "rule": "r1",
+            "subject": "ana"
+          },
+          {
+            "attribute": "coat",
+            "expected": "burgundy",
+            "observed": "burgundy",
+            "ok": true,
+            "rule": "r2",
+            "subject": "ana"
+          },
+          {
+            "attribute": "scarf",
+            "expected": "maroon",
+            "observed": "maroon",
+            "ok": true,
+            "rule": "r3",
+            "subject": "omar"
+          },
+          {
+            "attribute": "glasses",
+            "expected": "black",
+            "observed": "black",
+            "ok": true,
+            "rule": "r4",
+            "subject": "omar"
+          },
+          {
+            "attribute": "braid",
+            "expected": "left-shoulder",
+            "observed": "left-shoulder",
+            "ok": true,
+            "rule": "r5",
+            "subject": "ana"
+          }
+        ],
+        "id": "sh6",
+        "label": "shot 6",
+        "match_score": 1.0,
+        "observations": {
+          "ana": {
+            "braid": "left-shoulder",
+            "coat": "burgundy",
+            "ring_hand": "right"
+          },
+          "omar": {
+            "glasses": "black",
+            "scarf": "maroon"
+          }
+        },
+        "order": 6,
+        "passed": 5,
+        "prompt_rules": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ],
+        "scene": "s2",
+        "violations": []
+      }
+    ],
+    "stats": {
+      "bad_corrections": [],
+      "bad_references": [],
+      "bad_rules": [],
+      "bad_shots": [],
+      "caption_coverage": 1.0,
+      "checks": 27,
+      "closed_corrections": 1,
+      "corrections": 1,
+      "duplicate_corrections": [],
+      "duplicate_labels": {},
+      "duplicate_orders": [],
+      "duplicate_references": [],
+      "duplicate_rules": [],
+      "duplicate_shots": [],
+      "fast_captions": [],
+      "match_score": 1.0,
+      "missing_prompt_rules": [],
+      "no_references": false,
+      "no_rules": false,
+      "no_shots": false,
+      "passed": 27,
+      "reference_no_rule": [],
+      "references": 2,
+      "rule_not_applied_later": [],
+      "rules": 5,
+      "rules_never_checked": [],
+      "scene_mix": {
+        "s1": 3,
+        "s2": 3
+      },
+      "shots": 6,
+      "source_mix": {
+        "correction": 1,
+        "reference": 4
+      },
+      "subjects": 2,
+      "timeline_outside": [],
+      "unclosed_corrections": [],
+      "unknown_rules": [],
+      "unknown_shots": [],
+      "unknown_subjects": [],
+      "unlabelled": [],
+      "unused_references": [],
+      "violation_count": 0,
+      "violations": []
+    },
+    "subjects": [
+      {
+        "checked": 15,
+        "match_score": 1.0,
+        "passed": 15,
+        "references": [
+          "ref-ana"
+        ],
+        "rules": [
+          "r1",
+          "r2",
+          "r5"
+        ],
+        "subject": "ana",
+        "violations": 0
+      },
+      {
+        "checked": 12,
+        "match_score": 1.0,
+        "passed": 12,
+        "references": [
+          "ref-omar"
+        ],
+        "rules": [
+          "r3",
+          "r4"
+        ],
+        "subject": "omar",
+        "violations": 0
+      }
+    ],
+    "title": "contmem-demo"
+  },
+  "sha256": "86fbc31d40933aa35c66995deb70342b99968277e2793b8bd42cd5026eb3d44e"
+}
