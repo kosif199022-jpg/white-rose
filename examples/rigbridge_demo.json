@@ -1,0 +1,745 @@
+{
+  "capabilities": 286,
+  "rigbridge_failure": {
+    "by_code": {
+      "rigbridge-caption-coverage": 1,
+      "rigbridge-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "bones",
+        "slots",
+        "skins",
+        "animations",
+        "interchange",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one root, parents known, depth",
+          "stage": "bones",
+          "status": "covered"
+        },
+        {
+          "note": "unique draw order, bone refs",
+          "stage": "slots",
+          "status": "covered"
+        },
+        {
+          "note": "attachments name declared slots",
+          "stage": "skins",
+          "status": "covered"
+        },
+        {
+          "note": "keys interpolate to a pose",
+          "stage": "animations",
+          "status": "covered"
+        },
+        {
+          "note": "format, atlas, probes verified",
+          "stage": "interchange",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "animations": 2,
+      "bones": 13,
+      "keys": 16,
+      "max_depth": 5,
+      "probes_passed": 3,
+      "sha256": "26dae8b5f86d61f6868b7c01be38c49c24ea4264e13b57644b4653a691af8af4",
+      "ship_ready": true,
+      "skins": 2,
+      "slots": 6
+    },
+    "findings": [
+      {
+        "code": "rigbridge-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (iamgatz/Bone-2D, MIT, browser 2D skeletal editor model; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "rigbridge-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "rigbridge_ready": false,
+    "rigbridge_verified": true,
+    "text": "rigbridge: 2 error(s), 0 warning(s), rigbridge_ready=False — BLOCKED\n[rigbridge-licence] licence 'MIT' is not contract-only (iamgatz/Bone-2D, MIT, browser 2D skeletal editor model; house pattern contract-only, host outside, no code or text copied)\n[rigbridge-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "rigbridge_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "bones",
+        "slots",
+        "skins",
+        "animations",
+        "interchange",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one root, parents known, depth",
+          "stage": "bones",
+          "status": "covered"
+        },
+        {
+          "note": "unique draw order, bone refs",
+          "stage": "slots",
+          "status": "covered"
+        },
+        {
+          "note": "attachments name declared slots",
+          "stage": "skins",
+          "status": "covered"
+        },
+        {
+          "note": "keys interpolate to a pose",
+          "stage": "animations",
+          "status": "covered"
+        },
+        {
+          "note": "format, atlas, probes verified",
+          "stage": "interchange",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "animations": 2,
+      "bones": 13,
+      "keys": 16,
+      "max_depth": 5,
+      "probes_passed": 3,
+      "sha256": "47686375f70241a5b440615e19811bb44abbf14e0ae26ba5e9b514d6db584eaa",
+      "ship_ready": true,
+      "skins": 2,
+      "slots": 6
+    },
+    "findings": [],
+    "ok": true,
+    "rigbridge_ready": true,
+    "rigbridge_verified": true,
+    "text": "rigbridge: 0 error(s), 0 warning(s), rigbridge_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "rigbridge_warnings": {
+    "by_code": {
+      "rigbridge-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "bones",
+        "slots",
+        "skins",
+        "animations",
+        "interchange",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one root, parents known, depth",
+          "stage": "bones",
+          "status": "covered"
+        },
+        {
+          "note": "unique draw order, bone refs",
+          "stage": "slots",
+          "status": "covered"
+        },
+        {
+          "note": "attachments name declared slots",
+          "stage": "skins",
+          "status": "covered"
+        },
+        {
+          "note": "keys interpolate to a pose",
+          "stage": "animations",
+          "status": "covered"
+        },
+        {
+          "note": "format, atlas, probes verified",
+          "stage": "interchange",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "animations": 2,
+      "bones": 13,
+      "keys": 16,
+      "max_depth": 5,
+      "probes_passed": 3,
+      "sha256": "984da9b5eb5586f28842cf3a0310e9f3d6bbcb13a7c8e1015b3173d7ab6d58d5",
+      "ship_ready": true,
+      "skins": 2,
+      "slots": 6
+    },
+    "findings": [
+      {
+        "code": "rigbridge-unlabelled",
+        "guarantee": "bones",
+        "hint": "label every bone, slot, skin and animation",
+        "message": "unlabelled item(s) ['bone:foot_r']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "rigbridge_ready": true,
+    "rigbridge_verified": true,
+    "text": "rigbridge: 0 error(s), 1 warning(s), rigbridge_ready=True — SHIPS\n[rigbridge-unlabelled] unlabelled item(s) ['bone:foot_r']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "animations": [
+      {
+        "duration_s": 4.0,
+        "id": "walk",
+        "keys": [
+          {
+            "bone": "arm_l",
+            "rotation": -10.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "hips",
+            "rotation": 0.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "leg_l",
+            "rotation": 25.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "leg_r",
+            "rotation": -25.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "hips",
+            "rotation": 0.0,
+            "time_s": 2.0,
+            "x": 10.0,
+            "y": -4.0
+          },
+          {
+            "bone": "leg_l",
+            "rotation": -25.0,
+            "time_s": 2.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "leg_r",
+            "rotation": 25.0,
+            "time_s": 2.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "arm_l",
+            "rotation": 10.0,
+            "time_s": 4.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "hips",
+            "rotation": 0.0,
+            "time_s": 4.0,
+            "x": 20.0,
+            "y": 0.0
+          },
+          {
+            "bone": "leg_l",
+            "rotation": 25.0,
+            "time_s": 4.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "leg_r",
+            "rotation": -25.0,
+            "time_s": 4.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        ],
+        "label": "walk cycle",
+        "skin": null
+      },
+      {
+        "duration_s": 3.0,
+        "id": "wave",
+        "keys": [
+          {
+            "bone": "arm_r",
+            "rotation": 20.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "head",
+            "rotation": 0.0,
+            "time_s": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "arm_r",
+            "rotation": -140.0,
+            "time_s": 1.5,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "arm_r",
+            "rotation": 20.0,
+            "time_s": 3.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "bone": "head",
+            "rotation": 8.0,
+            "time_s": 3.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        ],
+        "label": "wave",
+        "skin": "alt"
+      }
+    ],
+    "atlas": "hero.atlas",
+    "bones": [
+      {
+        "depth": 0,
+        "id": "root",
+        "label": "root",
+        "length": 0.0,
+        "parent": null,
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 1,
+        "id": "hips",
+        "label": "hips",
+        "length": 40.0,
+        "parent": "root",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 2,
+        "id": "spine",
+        "label": "spine",
+        "length": 60.0,
+        "parent": "hips",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 3,
+        "id": "chest",
+        "label": "chest",
+        "length": 50.0,
+        "parent": "spine",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 4,
+        "id": "head",
+        "label": "head",
+        "length": 30.0,
+        "parent": "chest",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 4,
+        "id": "arm_l",
+        "label": "left arm",
+        "length": 45.0,
+        "parent": "chest",
+        "rotation": -20.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 5,
+        "id": "hand_l",
+        "label": "left hand",
+        "length": 35.0,
+        "parent": "arm_l",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 4,
+        "id": "arm_r",
+        "label": "right arm",
+        "length": 45.0,
+        "parent": "chest",
+        "rotation": 20.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 5,
+        "id": "hand_r",
+        "label": "right hand",
+        "length": 35.0,
+        "parent": "arm_r",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 2,
+        "id": "leg_l",
+        "label": "left leg",
+        "length": 70.0,
+        "parent": "hips",
+        "rotation": 5.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 3,
+        "id": "foot_l",
+        "label": "left foot",
+        "length": 40.0,
+        "parent": "leg_l",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 2,
+        "id": "leg_r",
+        "label": "right leg",
+        "length": 70.0,
+        "parent": "hips",
+        "rotation": -5.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "depth": 3,
+        "id": "foot_r",
+        "label": "right foot",
+        "length": 40.0,
+        "parent": "leg_r",
+        "rotation": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "format": "spine_json",
+    "fps": 30,
+    "height": 1920,
+    "probes": [
+      {
+        "actual": {
+          "hips": {
+            "x": 5.0,
+            "y": -2.0
+          },
+          "leg_l": {
+            "rotation": 0.0
+          }
+        },
+        "animation": "walk",
+        "expect_bones": {
+          "hips": {
+            "x": 5.0,
+            "y": -2.0
+          },
+          "leg_l": {
+            "rotation": 0.0
+          }
+        },
+        "passed": true,
+        "time_s": 1.0
+      },
+      {
+        "actual": {
+          "arm_r": {
+            "rotation": -140.0
+          }
+        },
+        "animation": "wave",
+        "expect_bones": {
+          "arm_r": {
+            "rotation": -140.0
+          }
+        },
+        "passed": true,
+        "time_s": 1.5
+      },
+      {
+        "actual": {
+          "leg_l": {
+            "rotation": -25.0
+          }
+        },
+        "animation": "walk",
+        "expect_bones": {
+          "leg_l": {
+            "rotation": -25.0
+          }
+        },
+        "passed": true,
+        "time_s": 2.0
+      }
+    ],
+    "project_format": "bone-2d",
+    "sha256": "47686375f70241a5b440615e19811bb44abbf14e0ae26ba5e9b514d6db584eaa",
+    "skins": [
+      {
+        "attachments": {
+          "foot_l_slot": "boot_l",
+          "foot_r_slot": "boot_r",
+          "hand_l_slot": "glove_l",
+          "hand_r_slot": "glove_r",
+          "head_slot": "face",
+          "torso": "shirt"
+        },
+        "id": "default",
+        "label": "default skin"
+      },
+      {
+        "attachments": {
+          "foot_l_slot": "foot_l_slot_alt",
+          "foot_r_slot": "foot_r_slot_alt",
+          "hand_l_slot": "hand_l_slot_alt",
+          "hand_r_slot": "hand_r_slot_alt",
+          "head_slot": "head_slot_alt",
+          "torso": "torso_alt"
+        },
+        "id": "alt",
+        "label": "alt skin"
+      }
+    ],
+    "slots": [
+      {
+        "attachment": "shirt",
+        "bone": "chest",
+        "draw_order": 0,
+        "id": "torso",
+        "label": "torso slot"
+      },
+      {
+        "attachment": "face",
+        "bone": "head",
+        "draw_order": 1,
+        "id": "head_slot",
+        "label": "head slot"
+      },
+      {
+        "attachment": "glove_l",
+        "bone": "hand_l",
+        "draw_order": 2,
+        "id": "hand_l_slot",
+        "label": "left hand slot"
+      },
+      {
+        "attachment": "glove_r",
+        "bone": "hand_r",
+        "draw_order": 3,
+        "id": "hand_r_slot",
+        "label": "right hand slot"
+      },
+      {
+        "attachment": "boot_l",
+        "bone": "foot_l",
+        "draw_order": 4,
+        "id": "foot_l_slot",
+        "label": "left foot slot"
+      },
+      {
+        "attachment": "boot_r",
+        "bone": "foot_r",
+        "draw_order": 5,
+        "id": "foot_r_slot",
+        "label": "right foot slot"
+      }
+    ],
+    "stats": {
+      "animations": 2,
+      "animations_outside": [],
+      "attachments": 12,
+      "bad_animations": [],
+      "bad_bones": [],
+      "bad_format": [],
+      "bad_skins": [],
+      "bad_slots": [],
+      "bones": 13,
+      "caption_coverage": 1.0,
+      "cycles": [],
+      "depth_rollup": {
+        "0": {
+          "bones": 1,
+          "leaves": 0,
+          "slots": 0
+        },
+        "1": {
+          "bones": 1,
+          "leaves": 0,
+          "slots": 0
+        },
+        "2": {
+          "bones": 3,
+          "leaves": 0,
+          "slots": 0
+        },
+        "3": {
+          "bones": 3,
+          "leaves": 2,
+          "slots": 3
+        },
+        "4": {
+          "bones": 3,
+          "leaves": 1,
+          "slots": 1
+        },
+        "5": {
+          "bones": 2,
+          "leaves": 2,
+          "slots": 2
+        }
+      },
+      "duplicate_animations": [],
+      "duplicate_bones": [],
+      "duplicate_draw_order": [],
+      "duplicate_keys": [],
+      "duplicate_label_text": {},
+      "duplicate_skins": [],
+      "duplicate_slots": [],
+      "expected_frames": 360,
+      "fast_captions": [],
+      "fps": 30,
+      "height": 1920,
+      "keys": 16,
+      "keys_outside": [],
+      "leaf_no_slot": [],
+      "leaves": 5,
+      "max_depth": 5,
+      "no_bones": false,
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "root": "root",
+      "roots": [
+        "root"
+      ],
+      "ship_ready": true,
+      "skins": 2,
+      "slots": 6,
+      "timeline_outside": [],
+      "total_frames": 360,
+      "unknown_refs": [],
+      "unlabelled": [],
+      "unused_skins": [],
+      "width": 1080
+    },
+    "title": "rigbridge-demo",
+    "total_frames": 360,
+    "width": 1080
+  },
+  "sha256": "a22004fb9e28c568e52b7218c5dfbda1d5b5bc30d50640565d9f9fce145d2619"
+}
