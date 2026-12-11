@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.foleychamber",
+  "purpose": "بوابة غرفة الفولي: مصادر صوت معلنة بنوع وكسب وغرفة بعرض وعمق وصدى وباب ومستمع وإشارات بإطارات مفتاحية موقّتة لموضع وفتحة باب وكسب تُستكمل خطيًا وتُقاس مسارًا وسرعة، وكسب مسافة وبان ستيريو متساوي القدرة ولمعان باب ونبضات صدى، وذروة مكس لكل إطار ومسار مكس JSON وCSV، والقصّ وخارج الغرفة والمجهول وخارج الخط يحظرون، وورقة غرفة PNG ومخطط SVG وفصول وبيان قبل الشحن (foleychamber foley chamber sources cues door echo stereo pan distance gain brightness clipping mix)",
+  "inputs": "board{name}, licence, title, sources, cues, duration_s, fps?, chamber?, captions?, rendered? | title+sources+cues+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.camdirector",
+  "purpose": "بوابة مخرج الكاميرا والأقنعة: عناصر مسرح معلنة بموضع وارتفاع وأقنعة تأطير متعددة النسب تُجمَّع إلى مستطيلات آمنة داخل إطار التسليم ولقطات متسلسلة بإطارات كاميرا مخففة ببعد بؤري بالمليمتر تُستكمل وتُقاس مسارًا وسرعة وبان وزومًا، وإسقاط كل موضوع داخل الإطار وكل قناع معلن بهامش مقيس، ومسار كاميرا لكل إطار JSON وCSV، وخارج القناع وخارج الإطار وفجوة الطابور والمجهول وخارج الخط يحظرون، وورقة مسرح وأقنعة PNG ومخطط SVG وفصول وبيان قبل الشحن (camdirector camera director stage masks framing focal keyframes easing track previs containment)",
+  "inputs": "board{name}, licence, title, stage, masks, shots, duration_s, fps?, frame_aspect?, captions?, rendered? | title+stage+masks+shots+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.blockingroom",
   "purpose": "بوابة غرفة الحجب والبريفيز: ممثلون بإطارات مفتاحية موقّتة تُستكمل خطيًا وتُقاس مساراتهم وسرعاتهم وكاميرات ببعد بؤري بالمليمتر تُشتق زاويتا رؤيتها من حساس 36x24 وطابور لقطات متسلسل يبلّط الخط الزمني بإطارات مرجعية عند fps معلن يُجمَّع إلى تأطير موضوع لكل لقطة ومسافة زوجية وتصادم معيّن وقائمة لقطات JSON وCSV، والتصادم وخارج الإطار وفجوة الطابور والمجهول وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (blockingroom previs blocking keyframes focal lens sensor fov shot queue shotlist framing collision camera)",
   "inputs": "board{name}, licence, title, actors, cameras, shots, duration_s, fps?, captions?, rendered? | title+actors+cameras+shots+duration_s, accepted?",
