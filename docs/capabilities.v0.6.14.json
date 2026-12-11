@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.lensblock",
+  "purpose": "بوابة تحرير رسم البريفيز: مشهد معلن بأجسام وممثلين ودعائم بموضع ثلاثي وحجم وكاميرات بإطارات مفتاحية موضع/نظر/fov وعقد مكتوبة الأنواع shot/camera-move/cut وحواف يُجمَّع إلى ترتيب طوبولوجي وخط زمني واستيفاء كاميرا خطي وإطالة إطار بزاوية مقابل fov/2 عند البداية/الوسط/النهاية ومسافة وحجب قطعة، والدوري وغير القابل للوصول وخارج الإطار والمحجوب وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (lensblock previs graph camera keyframe frustum framing occlusion blocking shot)",
+  "inputs": "board{name}, licence, title, objects, cameras, nodes, edges, duration_s, captions?, rendered? | title+objects+cameras+nodes+edges+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.onianvil",
   "purpose": "بوابة استيراد الإطارات وحذف تكرار الأطلس: بيان استيراد معلن بإطارات بهاش محتوى وأبعاد وقص ووسوم وشرائح ومدة إمساك يُجمَّع إلى حذف تكرار قانوني بالهاش+الأبعاد وخريطة أسماء بديلة وحزم رفّي للفريد فقط في أطلس معلن بحشوة، والفيض والنطاق المجهول وخارج الخط يحظرون، والبكسلات/البايتات الموفّرة والإشغال تُقاس، وورقة PNG ومستطيلات SVG وفصول وبيان قبل الشحن (onianvil aseprite import atlas dedup canonical alias shelf pack hash trim slice)",
   "inputs": "board{name}, licence, title, frames, duration_s, captions?, atlas?, tags?, rendered? | title+frames+duration_s, accepted?",
