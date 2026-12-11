@@ -361,7 +361,7 @@ class CinedeckRegistryTests(unittest.TestCase):
         self.assertIn("film.cinedeck", cinedeck.HANDLERS)
         self.assertIn("film.cinedeck", cinedeck.INFO)
         if "film.cinedeck" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 265)
+            self.assertEqual(len(core.HANDLERS), 266)
             plan = core.plan(
                 "عرض دروس سينمائي نبضات سرد "
                 "cinedeck cinematic lesson deck")

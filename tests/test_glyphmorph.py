@@ -291,7 +291,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.glyphmorph", core.HANDLERS)
         self.assertIn("film.glyphmorph", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 265)
+        self.assertEqual(len(core.HANDLERS), 266)
 
     def test_handler_measure_mode(self):
         r = core.HANDLERS["film.glyphmorph"]({
