@@ -547,7 +547,7 @@ class BoardclockRegistryTests(unittest.TestCase):
         self.assertIn("film.boardclock",
                       boardclock.INFO)
         if "film.boardclock" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 282)
+            self.assertEqual(len(core.HANDLERS), 283)
             plan = core.plan(
                 "ستوري بورد ساعة فيلم لوحة مرسومة "
                 "تفكيك دوران دفع انفجار تجميع خلاصة "
