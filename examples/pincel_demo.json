@@ -1,0 +1,622 @@
+{
+ "capabilities": 254,
+ "pincel_failure": {
+  "by_code": {
+   "pincel-caption-coverage": 1,
+   "pincel-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "framed",
+    "tagged",
+    "played",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "frame ids, hold durations",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "ranges, modes, coverage, overlaps",
+     "stage": "tagged",
+     "status": "covered"
+    },
+    {
+     "note": "playlist loops, tick expansion",
+     "stage": "played",
+     "status": "covered"
+    },
+    {
+     "note": "schedule tiling, tick times",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "frames": 8,
+   "loops_total": 4,
+   "schedule_s": 5.0,
+   "sha256": "6f0b760d8a042b18e26f86a76dcbfbcaa4cf371bbf8185161e349c65cab4637d",
+   "tags": 2,
+   "ticks": 20
+  },
+  "findings": [
+   {
+    "code": "pincel-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (amigo-labs/pincel MIT/Apache-2.0 per site listing only, unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "pincel-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "pincel_ready": false,
+  "pincel_verified": true,
+  "text": "pincel: 2 error(s), 0 warning(s), pincel_ready=False — BLOCKED\n[pincel-licence] licence 'MIT' is not contract-only (amigo-labs/pincel MIT/Apache-2.0 per site listing only, unverified; host outside, no code copied)\n[pincel-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "pincel_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "framed",
+    "tagged",
+    "played",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "frame ids, hold durations",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "ranges, modes, coverage, overlaps",
+     "stage": "tagged",
+     "status": "covered"
+    },
+    {
+     "note": "playlist loops, tick expansion",
+     "stage": "played",
+     "status": "covered"
+    },
+    {
+     "note": "schedule tiling, tick times",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 8,
+   "loops_total": 4,
+   "schedule_s": 5.0,
+   "sha256": "32007b431ecd38b8e4b2d49ff78f98b6a8700ec5f0016e9ca14b9569b6796b15",
+   "tags": 2,
+   "ticks": 20
+  },
+  "findings": [],
+  "ok": true,
+  "pincel_ready": true,
+  "pincel_verified": true,
+  "text": "pincel: 0 error(s), 0 warning(s), pincel_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "pincel_warnings": {
+  "by_code": {
+   "pincel-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "framed",
+    "tagged",
+    "played",
+    "timed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "frame ids, hold durations",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "ranges, modes, coverage, overlaps",
+     "stage": "tagged",
+     "status": "covered"
+    },
+    {
+     "note": "playlist loops, tick expansion",
+     "stage": "played",
+     "status": "covered"
+    },
+    {
+     "note": "schedule tiling, tick times",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 8,
+   "loops_total": 4,
+   "schedule_s": 5.0,
+   "sha256": "0bad0ba64b9adfd67ea2f9210cbebc09cf0e2bed41928be1fdc9853c512dd066",
+   "tags": 2,
+   "ticks": 20
+  },
+  "findings": [
+   {
+    "code": "pincel-unlabelled",
+    "guarantee": "framed",
+    "hint": "label every frame and tag",
+    "message": "unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'idle', 'wave']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "pincel_ready": true,
+  "pincel_verified": true,
+  "text": "pincel: 0 error(s), 1 warning(s), pincel_ready=True — SHIPS\n[pincel-unlabelled] unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'idle', 'wave']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 2.5,
+    "start_s": 0.0,
+    "text": "idle sway ping pong",
+    "words_per_s": 1.6
+   },
+   {
+    "end_s": 5.0,
+    "start_s": 2.5,
+    "text": "wave forward twice now",
+    "words_per_s": 1.6
+   }
+  ],
+  "duration_s": 5.0,
+  "frames": [
+   {
+    "duration_ms": 250.0,
+    "id": "f0",
+    "index": 0,
+    "label": "frame 0"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f1",
+    "index": 1,
+    "label": "frame 1"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f2",
+    "index": 2,
+    "label": "frame 2"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f3",
+    "index": 3,
+    "label": "frame 3"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f4",
+    "index": 4,
+    "label": "frame 4"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f5",
+    "index": 5,
+    "label": "frame 5"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f6",
+    "index": 6,
+    "label": "frame 6"
+   },
+   {
+    "duration_ms": 250.0,
+    "id": "f7",
+    "index": 7,
+    "label": "frame 7"
+   }
+  ],
+  "max_ticks": 100000,
+  "playlist": [
+   {
+    "duration_ms": 3000.0,
+    "end_s": 3.0,
+    "known": true,
+    "loops": 2,
+    "start_s": 0.0,
+    "tag": "idle",
+    "ticks": 12
+   },
+   {
+    "duration_ms": 2000.0,
+    "end_s": 5.0,
+    "known": true,
+    "loops": 2,
+    "start_s": 3.0,
+    "tag": "wave",
+    "ticks": 8
+   }
+  ],
+  "playlist_declared": true,
+  "sha256": "32007b431ecd38b8e4b2d49ff78f98b6a8700ec5f0016e9ca14b9569b6796b15",
+  "stats": {
+   "adjacent_repeats": 0,
+   "bad_ranges": [],
+   "caption_coverage": 1.0,
+   "duplicate_frames": [],
+   "duplicate_tags": [],
+   "fast_captions": [],
+   "fast_frames": [],
+   "frames": 8,
+   "loops_total": 4,
+   "modes": [
+    "forward",
+    "pingpong"
+   ],
+   "no_frames": false,
+   "no_playlist": false,
+   "no_tags": false,
+   "over_ticks": false,
+   "overlap_count": 0,
+   "overlapping_frames": [],
+   "pingpong_tags": [
+    "idle"
+   ],
+   "playlist_entries": 2,
+   "schedule_s": 5.0,
+   "single_frame_tags": [],
+   "slow_frames": [],
+   "tag_coverage": 1.0,
+   "tags": 2,
+   "ticks": 20,
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 5.0,
+   "unknown_modes": [],
+   "unknown_playlist_tags": [],
+   "unlabelled": [],
+   "untagged_frames": [],
+   "unused_tags": []
+  },
+  "tags": [
+   {
+    "frame_ids": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f2",
+     "f1"
+    ],
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     2,
+     1
+    ],
+    "from": 0,
+    "label": "idle sway",
+    "mode": "pingpong",
+    "name": "idle",
+    "play_ms": 1500.0,
+    "to": 3,
+    "valid": true
+   },
+   {
+    "frame_ids": [
+     "f4",
+     "f5",
+     "f6",
+     "f7"
+    ],
+    "frames": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "from": 4,
+    "label": "wave hello",
+    "mode": "forward",
+    "name": "wave",
+    "play_ms": 1000.0,
+    "to": 7,
+    "valid": true
+   }
+  ],
+  "ticks": [
+   {
+    "duration_ms": 250.0,
+    "end_s": 0.25,
+    "frame": "f0",
+    "frame_index": 0,
+    "loop": 1,
+    "start_s": 0.0,
+    "tag": "idle",
+    "tick": 0
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 0.5,
+    "frame": "f1",
+    "frame_index": 1,
+    "loop": 1,
+    "start_s": 0.25,
+    "tag": "idle",
+    "tick": 1
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 0.75,
+    "frame": "f2",
+    "frame_index": 2,
+    "loop": 1,
+    "start_s": 0.5,
+    "tag": "idle",
+    "tick": 2
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 1.0,
+    "frame": "f3",
+    "frame_index": 3,
+    "loop": 1,
+    "start_s": 0.75,
+    "tag": "idle",
+    "tick": 3
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 1.25,
+    "frame": "f2",
+    "frame_index": 2,
+    "loop": 1,
+    "start_s": 1.0,
+    "tag": "idle",
+    "tick": 4
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 1.5,
+    "frame": "f1",
+    "frame_index": 1,
+    "loop": 1,
+    "start_s": 1.25,
+    "tag": "idle",
+    "tick": 5
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 1.75,
+    "frame": "f0",
+    "frame_index": 0,
+    "loop": 2,
+    "start_s": 1.5,
+    "tag": "idle",
+    "tick": 6
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 2.0,
+    "frame": "f1",
+    "frame_index": 1,
+    "loop": 2,
+    "start_s": 1.75,
+    "tag": "idle",
+    "tick": 7
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 2.25,
+    "frame": "f2",
+    "frame_index": 2,
+    "loop": 2,
+    "start_s": 2.0,
+    "tag": "idle",
+    "tick": 8
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 2.5,
+    "frame": "f3",
+    "frame_index": 3,
+    "loop": 2,
+    "start_s": 2.25,
+    "tag": "idle",
+    "tick": 9
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 2.75,
+    "frame": "f2",
+    "frame_index": 2,
+    "loop": 2,
+    "start_s": 2.5,
+    "tag": "idle",
+    "tick": 10
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 3.0,
+    "frame": "f1",
+    "frame_index": 1,
+    "loop": 2,
+    "start_s": 2.75,
+    "tag": "idle",
+    "tick": 11
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 3.25,
+    "frame": "f4",
+    "frame_index": 4,
+    "loop": 1,
+    "start_s": 3.0,
+    "tag": "wave",
+    "tick": 12
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 3.5,
+    "frame": "f5",
+    "frame_index": 5,
+    "loop": 1,
+    "start_s": 3.25,
+    "tag": "wave",
+    "tick": 13
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 3.75,
+    "frame": "f6",
+    "frame_index": 6,
+    "loop": 1,
+    "start_s": 3.5,
+    "tag": "wave",
+    "tick": 14
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 4.0,
+    "frame": "f7",
+    "frame_index": 7,
+    "loop": 1,
+    "start_s": 3.75,
+    "tag": "wave",
+    "tick": 15
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 4.25,
+    "frame": "f4",
+    "frame_index": 4,
+    "loop": 2,
+    "start_s": 4.0,
+    "tag": "wave",
+    "tick": 16
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 4.5,
+    "frame": "f5",
+    "frame_index": 5,
+    "loop": 2,
+    "start_s": 4.25,
+    "tag": "wave",
+    "tick": 17
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 4.75,
+    "frame": "f6",
+    "frame_index": 6,
+    "loop": 2,
+    "start_s": 4.5,
+    "tag": "wave",
+    "tick": 18
+   },
+   {
+    "duration_ms": 250.0,
+    "end_s": 5.0,
+    "frame": "f7",
+    "frame_index": 7,
+    "loop": 2,
+    "start_s": 4.75,
+    "tag": "wave",
+    "tick": 19
+   }
+  ],
+  "title": "anim-demo"
+ },
+ "sha256": "f19410a4f5a363a8f9519804eebfe66040cfd7771467cc2c8e484bb3b971f97d"
+}

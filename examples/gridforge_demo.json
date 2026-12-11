@@ -1,0 +1,614 @@
+{
+ "capabilities": 253,
+ "gridforge_failure": {
+  "by_code": {
+   "gridforge-caption-coverage": 1,
+   "gridforge-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "native",
+    "snapped",
+    "quantised",
+    "alpha",
+    "timed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "cell declare/detect, remainder",
+     "stage": "native",
+     "status": "covered"
+    },
+    {
+     "note": "majority/centre, snap error",
+     "stage": "snapped",
+     "status": "covered"
+    },
+    {
+     "note": "locked palette, distance, dither",
+     "stage": "quantised",
+     "status": "covered"
+    },
+    {
+     "note": "threshold, semi accounting",
+     "stage": "alpha",
+     "status": "covered"
+    },
+    {
+     "note": "holds, caption coverage, speed",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "mean_quantise_distance": 0.0,
+   "native_cells": 48,
+   "sha256": "87017f88b9c44cc8550c09917fc9678355e3aa7e5fd7c445ddb1f1a96609e952",
+   "snap_error": 0.013889,
+   "sprites": 2
+  },
+  "findings": [
+   {
+    "code": "gridforge-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (isabellagreco1997/sprite-forge MIT per listing only, unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "gridforge-caption-coverage",
+    "guarantee": "timed",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "gridforge_ready": false,
+  "gridforge_verified": true,
+  "ok": false,
+  "text": "gridforge: 2 error(s), 0 warning(s), gridforge_ready=False — BLOCKED\n[gridforge-licence] licence 'MIT' is not contract-only (isabellagreco1997/sprite-forge MIT per listing only, unverified; host outside, no code copied)\n[gridforge-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "gridforge_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "native",
+    "snapped",
+    "quantised",
+    "alpha",
+    "timed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "cell declare/detect, remainder",
+     "stage": "native",
+     "status": "covered"
+    },
+    {
+     "note": "majority/centre, snap error",
+     "stage": "snapped",
+     "status": "covered"
+    },
+    {
+     "note": "locked palette, distance, dither",
+     "stage": "quantised",
+     "status": "covered"
+    },
+    {
+     "note": "threshold, semi accounting",
+     "stage": "alpha",
+     "status": "covered"
+    },
+    {
+     "note": "holds, caption coverage, speed",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "mean_quantise_distance": 0.0,
+   "native_cells": 48,
+   "sha256": "fc309a40497ba9c94294c70e5a5ab2a982ac881e9751635f922ead46349f0762",
+   "snap_error": 0.013889,
+   "sprites": 2
+  },
+  "findings": [],
+  "gridforge_ready": true,
+  "gridforge_verified": true,
+  "ok": true,
+  "text": "gridforge: 0 error(s), 0 warning(s), gridforge_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "gridforge_warnings": {
+  "by_code": {
+   "gridforge-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "native",
+    "snapped",
+    "quantised",
+    "alpha",
+    "timed",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "cell declare/detect, remainder",
+     "stage": "native",
+     "status": "covered"
+    },
+    {
+     "note": "majority/centre, snap error",
+     "stage": "snapped",
+     "status": "covered"
+    },
+    {
+     "note": "locked palette, distance, dither",
+     "stage": "quantised",
+     "status": "covered"
+    },
+    {
+     "note": "threshold, semi accounting",
+     "stage": "alpha",
+     "status": "covered"
+    },
+    {
+     "note": "holds, caption coverage, speed",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "mean_quantise_distance": 0.0,
+   "native_cells": 48,
+   "sha256": "a526707dfe70d6d8b107a29a8913502c3fdf0ce399a5868fd2d23f81db1e02b0",
+   "snap_error": 0.013889,
+   "sprites": 2
+  },
+  "findings": [
+   {
+    "code": "gridforge-unlabelled",
+    "guarantee": "native",
+    "hint": "label every sprite and colour",
+    "message": "unlabelled sprite/palette id(s) ['hero', 'hero2', 'red', 'gold', 'sky', 'paper']",
+    "severity": "warning"
+   }
+  ],
+  "gridforge_ready": true,
+  "gridforge_verified": true,
+  "ok": true,
+  "text": "gridforge: 0 error(s), 1 warning(s), gridforge_ready=True — SHIPS\n[gridforge-unlabelled] unlabelled sprite/palette id(s) ['hero', 'hero2', 'red', 'gold', 'sky', 'paper']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "alpha_threshold": 128,
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "native grid snapped clean",
+    "words_per_s": 1.0
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "palette locked and measured",
+    "words_per_s": 1.0
+   }
+  ],
+  "dither": false,
+  "duration_s": 8.0,
+  "max_quantise_distance": 96.0,
+  "max_snap_error": 0.25,
+  "palette": [
+   {
+    "colour": "#b03040",
+    "id": "red",
+    "label": "coat red",
+    "rgb": [
+     176,
+     48,
+     64
+    ]
+   },
+   {
+    "colour": "#f2c230",
+    "id": "gold",
+    "label": "lamp gold",
+    "rgb": [
+     242,
+     194,
+     48
+    ]
+   },
+   {
+    "colour": "#87ceeb",
+    "id": "sky",
+    "label": "dawn sky",
+    "rgb": [
+     135,
+     206,
+     235
+    ]
+   },
+   {
+    "colour": "#f4ead8",
+    "id": "paper",
+    "label": "warm paper",
+    "rgb": [
+     244,
+     234,
+     216
+    ]
+   }
+  ],
+  "sha256": "fc309a40497ba9c94294c70e5a5ab2a982ac881e9751635f922ead46349f0762",
+  "sprites": [
+   {
+    "cell": 3,
+    "cell_detected": false,
+    "dithered_cells": 0,
+    "end_s": 4.0,
+    "hold_s": 4.0,
+    "id": "hero",
+    "label": "hero idle",
+    "max_cell_error": 0.111111,
+    "max_quantise_distance": 0.0,
+    "mean_quantise_distance": 0.0,
+    "native_h": 4,
+    "native_rgb": [
+     [
+      null,
+      null,
+      [
+       176,
+       48,
+       64
+      ],
+      [
+       176,
+       48,
+       64
+      ],
+      null,
+      null
+     ],
+     [
+      null,
+      [
+       176,
+       48,
+       64
+      ],
+      [
+       242,
+       194,
+       48
+      ],
+      [
+       242,
+       194,
+       48
+      ],
+      [
+       176,
+       48,
+       64
+      ],
+      null
+     ],
+     [
+      null,
+      null,
+      [
+       135,
+       206,
+       235
+      ],
+      [
+       135,
+       206,
+       235
+      ],
+      null,
+      null
+     ],
+     [
+      [
+       244,
+       234,
+       216
+      ],
+      [
+       244,
+       234,
+       216
+      ],
+      null,
+      null,
+      [
+       244,
+       234,
+       216
+      ],
+      [
+       244,
+       234,
+       216
+      ]
+     ]
+    ],
+    "native_w": 6,
+    "opaque_cells": 12,
+    "quantised": [
+     [
+      null,
+      null,
+      "red",
+      "red",
+      null,
+      null
+     ],
+     [
+      null,
+      "red",
+      "gold",
+      "gold",
+      "red",
+      null
+     ],
+     [
+      null,
+      null,
+      "sky",
+      "sky",
+      null,
+      null
+     ],
+     [
+      "paper",
+      "paper",
+      null,
+      null,
+      "paper",
+      "paper"
+     ]
+    ],
+    "remainder_pixels": 0,
+    "semi_pixels": 0,
+    "snap": "majority",
+    "snap_error": 0.013889,
+    "source_h": 12,
+    "source_w": 18,
+    "start_s": 0.0,
+    "thresholded_cells": 0,
+    "transparent_cells": 12
+   },
+   {
+    "cell": 3,
+    "cell_detected": false,
+    "dithered_cells": 0,
+    "end_s": 8.0,
+    "hold_s": 4.0,
+    "id": "hero2",
+    "label": "hero blink",
+    "max_cell_error": 0.111111,
+    "max_quantise_distance": 0.0,
+    "mean_quantise_distance": 0.0,
+    "native_h": 4,
+    "native_rgb": [
+     [
+      null,
+      null,
+      [
+       135,
+       206,
+       235
+      ],
+      [
+       135,
+       206,
+       235
+      ],
+      null,
+      null
+     ],
+     [
+      null,
+      [
+       135,
+       206,
+       235
+      ],
+      [
+       176,
+       48,
+       64
+      ],
+      [
+       176,
+       48,
+       64
+      ],
+      [
+       135,
+       206,
+       235
+      ],
+      null
+     ],
+     [
+      null,
+      null,
+      [
+       242,
+       194,
+       48
+      ],
+      [
+       242,
+       194,
+       48
+      ],
+      null,
+      null
+     ],
+     [
+      [
+       244,
+       234,
+       216
+      ],
+      null,
+      null,
+      null,
+      null,
+      [
+       244,
+       234,
+       216
+      ]
+     ]
+    ],
+    "native_w": 6,
+    "opaque_cells": 10,
+    "quantised": [
+     [
+      null,
+      null,
+      "sky",
+      "sky",
+      null,
+      null
+     ],
+     [
+      null,
+      "sky",
+      "red",
+      "red",
+      "sky",
+      null
+     ],
+     [
+      null,
+      null,
+      "gold",
+      "gold",
+      null,
+      null
+     ],
+     [
+      "paper",
+      null,
+      null,
+      null,
+      null,
+      "paper"
+     ]
+    ],
+    "remainder_pixels": 0,
+    "semi_pixels": 0,
+    "snap": "majority",
+    "snap_error": 0.013889,
+    "source_h": 12,
+    "source_w": 18,
+    "start_s": 4.0,
+    "thresholded_cells": 0,
+    "transparent_cells": 14
+   }
+  ],
+  "stats": {
+   "caption_coverage": 1.0,
+   "cells": [
+    3
+   ],
+   "detected_cells": [],
+   "dithered_cells": 0,
+   "duplicate_palette": [],
+   "duplicate_sprites": [],
+   "empty_sprites": [],
+   "fast_captions": [],
+   "max_cell_error": 0.111111,
+   "max_quantise_distance": 0.0,
+   "mean_quantise_distance": 0.0,
+   "native_cells": 48,
+   "no_palette": false,
+   "no_sprites": false,
+   "non_divisible": [],
+   "off_grid_energy": 0.013889,
+   "opaque_cells": 22,
+   "over_quantise": false,
+   "over_snap": false,
+   "palette_colours": 4,
+   "semi_pixels": 0,
+   "snap_error": 0.013889,
+   "source_pixels": 432,
+   "sprites": 2,
+   "thresholded_cells": 0,
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 8.0,
+   "transparent_cells": 26,
+   "unknown_snaps": [],
+   "unlabelled": [],
+   "unused_palette": []
+  },
+  "title": "sprite-demo"
+ },
+ "sha256": "6231536a7602e0468ec5aa4d7eb57c15e38f022c77fcdce6b08b5b41be4e3688"
+}
