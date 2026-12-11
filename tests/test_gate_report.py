@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 96)
+        self.assertEqual(delegates, 97)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 102)
+        self.assertEqual(delegates, 103)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 92)
+        self.assertEqual(delegates, 93)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +183,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 94)
+        self.assertEqual(delegates, 95)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -293,13 +293,141 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_apply_accepted(")
-        self.assertEqual(delegates, 94)
+        # Run-126 fold: the last 7 legacy Arabic
+        # apply-accepted bodies (font_qa, cue/cinema,
+        # delivery, sheet/sprite, motion _waive,
+        # morph and project-bible inline) delegate
+        # via the wording parameter; deadcode and
+        # tinyvoca already delegated errors_first.
+        self.assertEqual(delegates, 102)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
-            shared.count('"-accept-no-reason"'), 2)
+            shared.count('"-accept-no-reason"'), 3)
         self.assertEqual(
-            shared.count('"-accept-unknown-code"'), 2)
+            shared.count('"-accept-unknown-code"'), 3)
+
+    def test_gate_waiver_legacy_wording_exact(self):
+        # Run-126: legacy Arabic wording preserved
+        # byte-for-byte through the wording tuple.
+        from white_rose import gates_delivery
+        raw = [{"code": "a-code", "severity": "error"}]
+        final, waived = gates_delivery._apply_accepted(
+            raw,
+            [{"code": "zz", "reason": "ok"},
+             {"code": "a-code"}],
+            "ship")
+        self.assertEqual(waived, [])
+        self.assertEqual(
+            [f["code"] for f in final],
+            ["a-code", "ship-accept-unknown-code",
+             "ship-accept-no-reason"])
+        self.assertEqual(
+            final[1]["message"],
+            "الكود المقبول 'zz' لا يطابق ملاحظة")
+        self.assertEqual(
+            final[1]["hint"],
+            "اقبل فقط ما رفعته هذه البوابة فعلًا")
+        self.assertEqual(
+            final[2]["message"],
+            "قُبلت ملاحظة 'a-code' بلا سبب")
+        self.assertEqual(
+            final[2]["hint"],
+            "اقبل بكود دقيق وسبب مكتوب")
+
+    def test_gate_waiver_legacy_battery_identical(self):
+        # 7 folded legacy bodies x 7 cases,
+        # byte-identical to the pre-fold battery
+        # captured for the run-126 transfer.
+        import copy
+        import hashlib
+        import json
+        from white_rose import (
+            font_qa, gates_cue_cinema, gates_delivery,
+            gates_morph, gates_motion,
+            gates_sheet_sprite, gates_story)
+        raw0 = [
+            {"code": "a-code", "severity": "error",
+             "message": "m1", "hint": "h1",
+             "guarantee": "g"},
+            {"code": "b-code", "severity": "warning",
+             "message": "m2", "hint": "h2",
+             "guarantee": "g"},
+            {"code": "c-code", "severity": "error",
+             "message": "m3", "hint": "h3",
+             "guarantee": "g"}]
+        cases = [None, [], "junk", 123,
+                 [{"code": "b-code", "reason": "ok"},
+                  {"code": "a-code", "reason": "ok"},
+                  {"code": "b-code", "reason": "dup"},
+                  {"code": "zz", "reason": "ok"},
+                  {"code": "c-code"}, "junk", None],
+                 [{"code": "zz"},
+                  {"code": None, "reason": "  "},
+                  {"reason": "ok"}, 123,
+                  {"code": "a-code", "reason": 5}],
+                 [{"code": "c-code",
+                   "reason": " yes "}]]
+
+        def run(fn):
+            out = []
+            for c in cases:
+                try:
+                    out.append(repr(fn(
+                        copy.deepcopy(raw0),
+                        copy.deepcopy(c))))
+                except Exception as exc:
+                    out.append(type(exc).__name__
+                               + ":" + str(exc))
+            return out
+
+        blob = {
+            "font_qa": run(
+                lambda r, a: font_qa._apply_accepted(
+                    r, a)),
+            "cue_cinema": run(
+                lambda r, a:
+                gates_cue_cinema._apply_accepted(
+                    r, a, "cue")),
+            "delivery": run(
+                lambda r, a:
+                gates_delivery._apply_accepted(
+                    r, a, "ship")),
+            "sheet_sprite": run(
+                lambda r, a:
+                gates_sheet_sprite._apply_accepted(
+                    r, a, "sheet")),
+            "motion_waive": run(
+                lambda r, a: gates_motion._waive(
+                    r, a, "motion")),
+        }
+        morph_out, bible_out = [], []
+        for c in cases:
+            try:
+                morph_out.append(repr(
+                    gates_morph._evaluate(
+                        {"accepted":
+                         copy.deepcopy(c)})))
+            except Exception as exc:
+                morph_out.append(
+                    type(exc).__name__ + ":" + str(exc))
+            try:
+                norm = gates_story._bible_normalise(
+                    {"accepted": copy.deepcopy(c)})
+                bible_out.append(repr(
+                    gates_story._bible_evaluate(norm)))
+            except Exception as exc:
+                bible_out.append(
+                    type(exc).__name__ + ":" + str(exc))
+        blob["morph_evaluate"] = morph_out
+        blob["bible_evaluate"] = bible_out
+        data = json.dumps(
+            blob, sort_keys=True,
+            ensure_ascii=False).encode("utf-8")
+        self.assertEqual(
+            hashlib.sha256(data).hexdigest(),
+            "08489029838b1e4c6e0140830231460cec597b"
+            "723a25124b44d2cc7f48981d9f")
 
     def test_gate_evaluate_single_implementation(self):
         # Run-102 fold: 73 templated *_evaluate bodies
@@ -311,7 +439,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 94)
+        self.assertEqual(delegates, 95)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -331,7 +459,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_coverage(")
-        self.assertEqual(delegates, 107)
+        self.assertEqual(delegates, 108)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -376,7 +504,7 @@ class GateReportTests(unittest.TestCase):
                 "add = _gate_finding_adder_declared"
                 "(findings)")
         self.assertEqual(required, 39)
-        self.assertEqual(declared, 56)
+        self.assertEqual(declared, 57)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -416,7 +544,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_normalise(")
-        self.assertEqual(delegates, 47)
+        self.assertEqual(delegates, 48)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
