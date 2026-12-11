@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 274,
+ "count": 275,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 131,
+  "film": 132,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.contmem",
+   "group": "film",
+   "module": "white_rose.contmem",
+   "purpose": "بوابة ذاكرة استمرارية الإنتاج: مراجع شخصيات بخصائص مؤكدة وقواعد استمرارية تنشط من ترتيب لقطة وتُطبَّق على مطالبات اللقطات التالية ومراقب يفحص الخصائص المرصودة لكل لقطة ضد القواعد النشطة ودرجة مطابقة لكل لقطة وموضوع وتصحيح مبدع يصبح قاعدة قابلة لإعادة الاستخدام في ذاكرة الإنتاج، وانتهاك وتصحيح غير مغلق وقاعدة نشطة غائبة من مطالبة يحظرون، وورقة لقطات PNG ومخطط SVG وفصول وبيان وقواعد JSON وCSV قبل الشحن (contmem continuity memory production reference confirmed attributes rule from-order prompt monitor match score correction reusable auditable)",
+   "inputs": "memory{name}, licence, title, references, rules, shots, corrections, duration_s, captions?, rendered? | title+references+rules+shots+corrections+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {memory, licence, title,\nreferences, rules, shots, corrections,\nduration_s} فيُجمَّع هنا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_contmem.py",
+   "sample_output": "examples/contmem_demo.json"
   },
   {
    "id": "film.slatelog",
