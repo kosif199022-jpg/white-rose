@@ -489,7 +489,7 @@ class SubdubHandlerTests(unittest.TestCase):
 
 class SubdubRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 287)
+        self.assertEqual(len(core.HANDLERS), 288)
         self.assertIn("film.subdub", core.HANDLERS)
 
     def test_plan_selects(self):

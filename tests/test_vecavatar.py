@@ -466,7 +466,7 @@ class VecavatarHandlerTests(unittest.TestCase):
 
 class VecavatarRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 287)
+        self.assertEqual(len(core.HANDLERS), 288)
         self.assertIn("film.vecavatar", core.HANDLERS)
 
     def test_plan_selects(self):
