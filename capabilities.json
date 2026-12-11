@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 277,
+ "count": 278,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 134,
+  "film": 135,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.boardclock",
+   "group": "film",
+   "module": "white_rose.boardclock",
+   "purpose": "بوابة الستوري بورد كساعة الفيلم: لقطات تفكيك ودوران ودفع وانفجار وتجميع وخلاصة بترتيب اللوحة تُبلّط المدة بفصول وقوالب، ووسوم مثبّتة بأجزاء ومراسٍ داخل لقطاتها، وتعليق بلقطة واحدة مقصوص على اللوحة، ورندرات مربوطة بمراجعة اللوحة المعتمدة فالبائت يحظر، وسكة فصول من اللوحة ودفعة تصدير، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (boardclock storyboard clock teardown orbit push_in explode assemble recap pinned labels one take approved revision stale render chapter rail export batch auditable)",
+   "inputs": "board{name}, licence, title, shots, labels, narration, renders, duration_s, approved_revision?, captions?, rendered? | title+shots+labels+narration+renders+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nshots, labels, narration, renders, duration_s}\nفيُجمَّع هنا (mode: \"measure\")؛ بلا مخرج تُحكم\nالحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_boardclock.py",
+   "sample_output": "examples/boardclock_demo.json"
   },
   {
    "id": "film.revdeck",
