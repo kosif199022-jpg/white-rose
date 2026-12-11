@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.gitboard",
+    "purpose": "بوابة لوحة اللقطات على طريقة Git: لقطات معلنة تُبلّط الخط الزمني ومحاولات بفروع cell/<shot>/take-N ودرجة واستمرارية وحالة وتكلفة، وطباعة واحدة بالضبط لكل لقطة وسجل وظائف مفتوحة/مطبوعة/مغلقة بتكلفة المطبوع مقابل الكلي وسجل JSON وCSV، والمزدوج وغير المطبوع وفشل الاستمرارية ودون الحد يحظرون، وورقة لوحة PNG ومخطط SVG وفصول وبيان قبل الشحن (gitboard git board shots takes branch print printed continuity ledger jobs cost storyboard)",
+    "inputs": "board{name}, licence, title, shots, takes, duration_s, fps?, captions?, min_score?, min_continuity?, rendered? | title+shots+takes+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.motionenergy",
     "purpose": "بوابة طاقة الحركة: عناصر معلنة بوزن وإطارات مفتاحية مُطبَّعة تُستوفى لكل إطار فتُجمع السرعة ومعدل الحجم والعتامة موزونة في مسار طاقة بمتوسط وذروة ومناطق موت وطفرات ولقطات ثابتة بكود زمني وإزاحات قشر بصل ومسار JSON وCSV، والطويل الميت وخارج الخط والقاصّ يحظرون، وورقة طاقة PNG ومخطط SVG وفصول وبيان قبل الشحن (motionenergy motion energy keyframes elements weight dead zones spikes stills onion track continuity)",
     "inputs": "board{name}, licence, title, elements, duration_s, fps?, captions?, dead_threshold?, dead_min_s?, spike_factor?, stills?, rendered? | title+elements+duration_s, accepted?",
