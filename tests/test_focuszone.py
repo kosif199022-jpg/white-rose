@@ -428,7 +428,7 @@ class FocuszoneCompileTests(unittest.TestCase):
 class FocuszoneRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.focuszone", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 235)
+        self.assertEqual(len(core.HANDLERS), 238)
 
     def test_measure_mode(self):
         payload = bundle()
