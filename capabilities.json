@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 275,
+ "count": 276,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 132,
+  "film": 133,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.stepbill",
+   "group": "film",
+   "module": "white_rose.stepbill",
+   "purpose": "بوابة فاتورة خطوات الإنتاج: مراحل خط أنابيب بسقوف تكلفة وترتيب فريد وخطوات تُحاسَب محاولات في تكلفة وحدة وهدر إعادات مقاس وميزانية بباقٍ مجمَّع ومسودة قابلة للتحرير بمساراتها، وتجاوز الميزانية أو سقف مرحلة أو خطوة فاشلة في المسودة يحظرون، وورقة مراحل PNG ومخطط SVG وفصول وبيان ودفتر JSON وCSV قبل الشحن (stepbill production ledger stage cap step attempts unit cost retry waste budget remainder editable draft track auditable)",
+   "inputs": "ledger{name}, licence, title, stages, steps, tracks, duration_s, budget?, captions?, rendered? | title+stages+steps+tracks+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {ledger, licence, title,\nstages, steps, tracks, duration_s, budget}\nفيُجمَّع هنا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_stepbill.py",
+   "sample_output": "examples/stepbill_demo.json"
   },
   {
    "id": "film.contmem",
