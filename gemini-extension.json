@@ -1,0 +1,13 @@
+{
+  "name": "white-rose",
+  "version": "0.6.20",
+  "description": "Local White Rose creative and audit capabilities over MCP (stdio, no network).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "white-rose": {
+      "command": "python3",
+      "args": ["${extensionPath}${/}start_mcp.py"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}
