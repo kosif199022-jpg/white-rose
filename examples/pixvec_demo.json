@@ -1,0 +1,675 @@
+{
+ "capabilities": 251,
+ "pixvec_failure": {
+  "by_code": {
+   "pixvec-caption-coverage": 1,
+   "pixvec-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "merged",
+    "vector",
+    "framed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "layers, z-order, one canvas size",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "maximal rects, exact area proof",
+     "stage": "merged",
+     "status": "covered"
+    },
+    {
+     "note": "one path per layer/colour, saving",
+     "stage": "vector",
+     "status": "covered"
+    },
+    {
+     "note": "frames, offsets, coverage, gaps",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "frames": 3,
+   "ink_cells": 270,
+   "layers": 3,
+   "merge_ratio": 15.0,
+   "rects": 18,
+   "sha256": "0f98f39340a787aed40b9cf91085b9499b22b2afe04009cb6ec6a2ca138fcdc9"
+  },
+  "findings": [
+   {
+    "code": "pixvec-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (baipix/baipix MIT per listing only, unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "pixvec-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "pixvec_ready": false,
+  "pixvec_verified": true,
+  "text": "pixvec: 2 error(s), 0 warning(s), pixvec_ready=False — BLOCKED\n[pixvec-licence] licence 'MIT' is not contract-only (baipix/baipix MIT per listing only, unverified; host outside, no code copied)\n[pixvec-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "pixvec_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "merged",
+    "vector",
+    "framed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "layers, z-order, one canvas size",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "maximal rects, exact area proof",
+     "stage": "merged",
+     "status": "covered"
+    },
+    {
+     "note": "one path per layer/colour, saving",
+     "stage": "vector",
+     "status": "covered"
+    },
+    {
+     "note": "frames, offsets, coverage, gaps",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 3,
+   "ink_cells": 270,
+   "layers": 3,
+   "merge_ratio": 15.0,
+   "rects": 18,
+   "sha256": "3b14d6a9e54e4a0db3ec64e892c16f253feb175da65321886cd022446febb531"
+  },
+  "findings": [],
+  "ok": true,
+  "pixvec_ready": true,
+  "pixvec_verified": true,
+  "text": "pixvec: 0 error(s), 0 warning(s), pixvec_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "pixvec_warnings": {
+  "by_code": {
+   "pixvec-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "merged",
+    "vector",
+    "framed",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "layers, z-order, one canvas size",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "maximal rects, exact area proof",
+     "stage": "merged",
+     "status": "covered"
+    },
+    {
+     "note": "one path per layer/colour, saving",
+     "stage": "vector",
+     "status": "covered"
+    },
+    {
+     "note": "frames, offsets, coverage, gaps",
+     "stage": "framed",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 3,
+   "ink_cells": 270,
+   "layers": 3,
+   "merge_ratio": 15.0,
+   "rects": 18,
+   "sha256": "7a783cafac22c37f23d77393b78f044c9c99abdd43ce1ee02168bba4eb3df38a"
+  },
+  "findings": [
+   {
+    "code": "pixvec-unlabelled",
+    "guarantee": "layered",
+    "hint": "label every layer",
+    "message": "unlabelled layer(s) ['backdrop', 'hero', 'sparkles']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "pixvec_ready": true,
+  "pixvec_verified": true,
+  "text": "pixvec: 0 error(s), 1 warning(s), pixvec_ready=True — SHIPS\n[pixvec-unlabelled] unlabelled layer(s) ['backdrop', 'hero', 'sparkles']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "canvas": {
+   "height": 12,
+   "width": 16
+  },
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "pixels merge into clean paths",
+    "words_per_s": 1.25
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "every colour one vector path",
+    "words_per_s": 1.25
+   }
+  ],
+  "duration_s": 8.0,
+  "frames": [
+   {
+    "at_s": 0.0,
+    "duration_s": 3.0,
+    "end_s": 3.0,
+    "id": "idle",
+    "label": "idle",
+    "offsets": {},
+    "outside": false
+   },
+   {
+    "at_s": 3.0,
+    "duration_s": 2.0,
+    "end_s": 5.0,
+    "id": "hop",
+    "label": "hop",
+    "offsets": {
+     "hero": [
+      0,
+      -1
+     ],
+     "sparkles": [
+      1,
+      0
+     ]
+    },
+    "outside": false
+   },
+   {
+    "at_s": 5.0,
+    "duration_s": 3.0,
+    "end_s": 8.0,
+    "id": "settle",
+    "label": "settle",
+    "offsets": {},
+    "outside": false
+   }
+  ],
+  "layers": [
+   {
+    "area_exact": true,
+    "bbox": [
+     0,
+     0,
+     15,
+     11
+    ],
+    "fully_occluded": false,
+    "height": 12,
+    "id": "backdrop",
+    "ink_cells": 192,
+    "label": "sky and ground",
+    "merge_ratio": 96.0,
+    "occluded_cells": 78,
+    "opacity": 1.0,
+    "orphans": [],
+    "paths": [
+     {
+      "char": "G",
+      "colour": "#3E9B4F",
+      "d": "M0 8h16v4h-16Z",
+      "rects": 1
+     },
+     {
+      "char": "S",
+      "colour": "#87CEEB",
+      "d": "M0 0h16v8h-16Z",
+      "rects": 1
+     }
+    ],
+    "rect_area": 192,
+    "rect_count": 2,
+    "rects": [
+     {
+      "area": 128,
+      "char": "S",
+      "colour": "#87CEEB",
+      "h": 8,
+      "w": 16,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "area": 64,
+      "char": "G",
+      "colour": "#3E9B4F",
+      "h": 4,
+      "w": 16,
+      "x": 0,
+      "y": 8
+     }
+    ],
+    "rows": [
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSS",
+     "GGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGG",
+     "GGGGGGGGGGGGGGGG"
+    ],
+    "width": 16,
+    "z": 0
+   },
+   {
+    "area_exact": true,
+    "bbox": [
+     3,
+     2,
+     12,
+     11
+    ],
+    "fully_occluded": false,
+    "height": 12,
+    "id": "hero",
+    "ink_cells": 70,
+    "label": "hero figure",
+    "merge_ratio": 5.0,
+    "occluded_cells": 0,
+    "opacity": 1.0,
+    "orphans": [],
+    "paths": [
+     {
+      "char": "K",
+      "colour": "#22222A",
+      "d": "M6 2h4v1h-4ZM5 3h1v2h-1ZM10 3h1v2h-1ZM6 5h4v1h-4ZM4 10h3v2h-3ZM9 10h3v2h-3Z",
+      "rects": 6
+     },
+     {
+      "char": "R",
+      "colour": "#B03040",
+      "d": "M4 6h8v2h-8ZM3 7h1v3h-1ZM12 7h1v3h-1ZM4 8h2v2h-2ZM10 8h2v2h-2ZM6 9h4v1h-4Z",
+      "rects": 6
+     },
+     {
+      "char": "W",
+      "colour": "#F5F0E6",
+      "d": "M6 3h4v2h-4Z",
+      "rects": 1
+     },
+     {
+      "char": "Y",
+      "colour": "#F2C230",
+      "d": "M6 8h4v1h-4Z",
+      "rects": 1
+     }
+    ],
+    "rect_area": 70,
+    "rect_count": 14,
+    "rects": [
+     {
+      "area": 4,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 1,
+      "w": 4,
+      "x": 6,
+      "y": 2
+     },
+     {
+      "area": 2,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 2,
+      "w": 1,
+      "x": 5,
+      "y": 3
+     },
+     {
+      "area": 8,
+      "char": "W",
+      "colour": "#F5F0E6",
+      "h": 2,
+      "w": 4,
+      "x": 6,
+      "y": 3
+     },
+     {
+      "area": 2,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 2,
+      "w": 1,
+      "x": 10,
+      "y": 3
+     },
+     {
+      "area": 4,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 1,
+      "w": 4,
+      "x": 6,
+      "y": 5
+     },
+     {
+      "area": 16,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 2,
+      "w": 8,
+      "x": 4,
+      "y": 6
+     },
+     {
+      "area": 3,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 3,
+      "w": 1,
+      "x": 3,
+      "y": 7
+     },
+     {
+      "area": 3,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 3,
+      "w": 1,
+      "x": 12,
+      "y": 7
+     },
+     {
+      "area": 4,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 2,
+      "w": 2,
+      "x": 4,
+      "y": 8
+     },
+     {
+      "area": 4,
+      "char": "Y",
+      "colour": "#F2C230",
+      "h": 1,
+      "w": 4,
+      "x": 6,
+      "y": 8
+     },
+     {
+      "area": 4,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 2,
+      "w": 2,
+      "x": 10,
+      "y": 8
+     },
+     {
+      "area": 4,
+      "char": "R",
+      "colour": "#B03040",
+      "h": 1,
+      "w": 4,
+      "x": 6,
+      "y": 9
+     },
+     {
+      "area": 6,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 2,
+      "w": 3,
+      "x": 4,
+      "y": 10
+     },
+     {
+      "area": 6,
+      "char": "K",
+      "colour": "#22222A",
+      "h": 2,
+      "w": 3,
+      "x": 9,
+      "y": 10
+     }
+    ],
+    "rows": [
+     "................",
+     "................",
+     "......KKKK......",
+     ".....KWWWWK.....",
+     ".....KWWWWK.....",
+     "......KKKK......",
+     "....RRRRRRRR....",
+     "...RRRRRRRRRR...",
+     "...RRRYYYYRRR...",
+     "...RRRRRRRRRR...",
+     "....KKK..KKK....",
+     "....KKK..KKK...."
+    ],
+    "width": 16,
+    "z": 1
+   },
+   {
+    "area_exact": true,
+    "bbox": [
+     2,
+     1,
+     13,
+     2
+    ],
+    "fully_occluded": false,
+    "height": 12,
+    "id": "sparkles",
+    "ink_cells": 8,
+    "label": "sparkles",
+    "merge_ratio": 4.0,
+    "occluded_cells": 0,
+    "opacity": 1.0,
+    "orphans": [],
+    "paths": [
+     {
+      "char": "Y",
+      "colour": "#F2C230",
+      "d": "M2 1h2v2h-2ZM12 1h2v2h-2Z",
+      "rects": 2
+     }
+    ],
+    "rect_area": 8,
+    "rect_count": 2,
+    "rects": [
+     {
+      "area": 4,
+      "char": "Y",
+      "colour": "#F2C230",
+      "h": 2,
+      "w": 2,
+      "x": 2,
+      "y": 1
+     },
+     {
+      "area": 4,
+      "char": "Y",
+      "colour": "#F2C230",
+      "h": 2,
+      "w": 2,
+      "x": 12,
+      "y": 1
+     }
+    ],
+    "rows": [
+     "................",
+     "..YY........YY..",
+     "..YY........YY..",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................"
+    ],
+    "width": 16,
+    "z": 2
+   }
+  ],
+  "min_merge_ratio": 1.2,
+  "palette": {
+   ".": "transparent",
+   "G": "#3E9B4F",
+   "K": "#22222A",
+   "R": "#B03040",
+   "S": "#87CEEB",
+   "W": "#F5F0E6",
+   "Y": "#F2C230"
+  },
+  "sha256": "3b14d6a9e54e4a0db3ec64e892c16f253feb175da65321886cd022446febb531",
+  "stats": {
+   "area_exact": true,
+   "caption_coverage": 1.0,
+   "clipped_offsets": [],
+   "colours": 6,
+   "composite_coverage": 1.0,
+   "composite_ink": 192,
+   "duplicate_frame_times": 0,
+   "duplicate_frames": [],
+   "duplicate_layers": [],
+   "duplicate_z": [],
+   "empty_layers": [],
+   "fast_captions": [],
+   "frame_coverage": 1.0,
+   "frame_outside": [],
+   "frame_overlaps": 0,
+   "frames": 3,
+   "frames_out_of_order": 0,
+   "fully_occluded": [],
+   "hidden_layers": [],
+   "ink_cells": 270,
+   "layers": 3,
+   "low_merge_layers": [],
+   "merge_ratio": 15.0,
+   "mismatched_dims": [],
+   "naive_chars": 12420,
+   "no_layers": false,
+   "orphan_count": 0,
+   "rects": 18,
+   "svg_chars": 506,
+   "svg_saving": 0.959259,
+   "unknown_chars": [],
+   "unknown_frame_layers": [],
+   "unlabelled": [],
+   "unused_palette": []
+  },
+  "title": "dawn-demo"
+ },
+ "sha256": "eb420daf6ef01375debf79394b83a6314e8176abf10ceca7b2807b1370cf612a"
+}

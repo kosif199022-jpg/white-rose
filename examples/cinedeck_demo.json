@@ -1,0 +1,540 @@
+{
+ "capabilities": 252,
+ "cinedeck_failure": {
+  "by_code": {
+   "cinedeck-caption-coverage": 1,
+   "cinedeck-licence": 1
+  },
+  "cinedeck_ready": false,
+  "cinedeck_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "outlined",
+    "timed",
+    "narrated",
+    "offline",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lessons, beat kinds, ids",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "sequential tiling, beat lengths",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "words to speaking time per beat",
+     "stage": "narrated",
+     "status": "covered"
+    },
+    {
+     "note": "local assets, byte budget",
+     "stage": "offline",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "asset_bytes": 600000,
+   "beats": 6,
+   "lessons": 2,
+   "sha256": "c0502f9b9517d1e3f3ea4e087ae6b0569a7931437089976a7ddb698101dd72a4",
+   "timeline_coverage": 1.0
+  },
+  "findings": [
+   {
+    "code": "cinedeck-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (romanticamaj/cinematic-deck MIT per listing only, unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "cinedeck-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "cinedeck: 2 error(s), 0 warning(s), cinedeck_ready=False — BLOCKED\n[cinedeck-licence] licence 'MIT' is not contract-only (romanticamaj/cinematic-deck MIT per listing only, unverified; host outside, no code copied)\n[cinedeck-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "cinedeck_success": {
+  "by_code": {},
+  "cinedeck_ready": true,
+  "cinedeck_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "outlined",
+    "timed",
+    "narrated",
+    "offline",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lessons, beat kinds, ids",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "sequential tiling, beat lengths",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "words to speaking time per beat",
+     "stage": "narrated",
+     "status": "covered"
+    },
+    {
+     "note": "local assets, byte budget",
+     "stage": "offline",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "asset_bytes": 600000,
+   "beats": 6,
+   "lessons": 2,
+   "sha256": "83d3e07668bf01cabd4bf32388b1d844d281a77a6cca9be4e9860307bfb8994a",
+   "timeline_coverage": 1.0
+  },
+  "findings": [],
+  "ok": true,
+  "text": "cinedeck: 0 error(s), 0 warning(s), cinedeck_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "cinedeck_warnings": {
+  "by_code": {
+   "cinedeck-unlabelled": 1
+  },
+  "cinedeck_ready": true,
+  "cinedeck_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "outlined",
+    "timed",
+    "narrated",
+    "offline",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lessons, beat kinds, ids",
+     "stage": "outlined",
+     "status": "covered"
+    },
+    {
+     "note": "sequential tiling, beat lengths",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "words to speaking time per beat",
+     "stage": "narrated",
+     "status": "covered"
+    },
+    {
+     "note": "local assets, byte budget",
+     "stage": "offline",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "asset_bytes": 600000,
+   "beats": 6,
+   "lessons": 2,
+   "sha256": "68bee1f041b383238b7c7c9053c342660272608c5dd3f36e62a65c4fce5ae1c5",
+   "timeline_coverage": 1.0
+  },
+  "findings": [
+   {
+    "code": "cinedeck-unlabelled",
+    "guarantee": "outlined",
+    "hint": "label every lesson and beat",
+    "message": "unlabelled lesson/beat(s) ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "cinedeck: 0 error(s), 1 warning(s), cinedeck_ready=True — SHIPS\n[cinedeck-unlabelled] unlabelled lesson/beat(s) ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "assets": [
+   {
+    "bytes": 420000,
+    "external": false,
+    "id": "art-hero",
+    "kind": "image",
+    "url": ""
+   },
+   {
+    "bytes": 180000,
+    "external": false,
+    "id": "font-main",
+    "kind": "font",
+    "url": ""
+   }
+  ],
+  "beats": [
+   {
+    "asset_refs": [
+     "art-hero"
+    ],
+    "duration_s": 4.0,
+    "end_s": 4.0,
+    "id": "b1",
+    "kind": "hook",
+    "label": "cold open",
+    "lesson_id": "l1",
+    "narration": "one outline becomes a short film deck",
+    "speaking_s": 2.8,
+    "speech_ratio": 0.7,
+    "start_s": 0.0,
+    "visual": "scene for b1",
+    "words": 7
+   },
+   {
+    "asset_refs": [
+     "art-hero"
+    ],
+    "duration_s": 4.0,
+    "end_s": 8.0,
+    "id": "b2",
+    "kind": "scene",
+    "label": "the outline",
+    "lesson_id": "l1",
+    "narration": "lessons hold ordered beats with visuals",
+    "speaking_s": 2.4,
+    "speech_ratio": 0.6,
+    "start_s": 4.0,
+    "visual": "scene for b2",
+    "words": 6
+   },
+   {
+    "asset_refs": [
+     "font-main"
+    ],
+    "duration_s": 4.0,
+    "end_s": 12.0,
+    "id": "b3",
+    "kind": "recap",
+    "label": "recap one",
+    "lesson_id": "l1",
+    "narration": "outline first then beats then film",
+    "speaking_s": 2.4,
+    "speech_ratio": 0.6,
+    "start_s": 8.0,
+    "visual": "scene for b3",
+    "words": 6
+   },
+   {
+    "asset_refs": [
+     "art-hero",
+     "font-main"
+    ],
+    "duration_s": 4.0,
+    "end_s": 16.0,
+    "id": "b4",
+    "kind": "scene",
+    "label": "local assets",
+    "lesson_id": "l2",
+    "narration": "every asset stays inside one file",
+    "speaking_s": 2.4,
+    "speech_ratio": 0.6,
+    "start_s": 12.0,
+    "visual": "scene for b4",
+    "words": 6
+   },
+   {
+    "asset_refs": [
+     "font-main"
+    ],
+    "duration_s": 4.0,
+    "end_s": 20.0,
+    "id": "b5",
+    "kind": "recap",
+    "label": "recap two",
+    "lesson_id": "l2",
+    "narration": "offline means nothing loads from network",
+    "speaking_s": 2.4,
+    "speech_ratio": 0.6,
+    "start_s": 16.0,
+    "visual": "scene for b5",
+    "words": 6
+   },
+   {
+    "asset_refs": [
+     "art-hero"
+    ],
+    "duration_s": 4.0,
+    "end_s": 24.0,
+    "id": "b6",
+    "kind": "close",
+    "label": "closing line",
+    "lesson_id": "l2",
+    "narration": "present beat by beat or play it",
+    "speaking_s": 2.8,
+    "speech_ratio": 0.7,
+    "start_s": 20.0,
+    "visual": "scene for b6",
+    "words": 7
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 12.0,
+    "start_s": 0.0,
+    "text": "one outline becomes a film deck",
+    "words_per_s": 0.5
+   },
+   {
+    "end_s": 24.0,
+    "start_s": 12.0,
+    "text": "every asset stays offline inside",
+    "words_per_s": 0.416667
+   }
+  ],
+  "duration_s": 24.0,
+  "lessons": [
+   {
+    "beat_count": 3,
+    "beats": [
+     {
+      "asset_refs": [
+       "art-hero"
+      ],
+      "duration_s": 4.0,
+      "end_s": 4.0,
+      "id": "b1",
+      "kind": "hook",
+      "label": "cold open",
+      "lesson_id": "l1",
+      "narration": "one outline becomes a short film deck",
+      "speaking_s": 2.8,
+      "speech_ratio": 0.7,
+      "start_s": 0.0,
+      "visual": "scene for b1",
+      "words": 7
+     },
+     {
+      "asset_refs": [
+       "art-hero"
+      ],
+      "duration_s": 4.0,
+      "end_s": 8.0,
+      "id": "b2",
+      "kind": "scene",
+      "label": "the outline",
+      "lesson_id": "l1",
+      "narration": "lessons hold ordered beats with visuals",
+      "speaking_s": 2.4,
+      "speech_ratio": 0.6,
+      "start_s": 4.0,
+      "visual": "scene for b2",
+      "words": 6
+     },
+     {
+      "asset_refs": [
+       "font-main"
+      ],
+      "duration_s": 4.0,
+      "end_s": 12.0,
+      "id": "b3",
+      "kind": "recap",
+      "label": "recap one",
+      "lesson_id": "l1",
+      "narration": "outline first then beats then film",
+      "speaking_s": 2.4,
+      "speech_ratio": 0.6,
+      "start_s": 8.0,
+      "visual": "scene for b3",
+      "words": 6
+     }
+    ],
+    "duration_s": 12.0,
+    "end_s": 12.0,
+    "id": "l1",
+    "label": "why decks",
+    "start_s": 0.0
+   },
+   {
+    "beat_count": 3,
+    "beats": [
+     {
+      "asset_refs": [
+       "art-hero",
+       "font-main"
+      ],
+      "duration_s": 4.0,
+      "end_s": 16.0,
+      "id": "b4",
+      "kind": "scene",
+      "label": "local assets",
+      "lesson_id": "l2",
+      "narration": "every asset stays inside one file",
+      "speaking_s": 2.4,
+      "speech_ratio": 0.6,
+      "start_s": 12.0,
+      "visual": "scene for b4",
+      "words": 6
+     },
+     {
+      "asset_refs": [
+       "font-main"
+      ],
+      "duration_s": 4.0,
+      "end_s": 20.0,
+      "id": "b5",
+      "kind": "recap",
+      "label": "recap two",
+      "lesson_id": "l2",
+      "narration": "offline means nothing loads from network",
+      "speaking_s": 2.4,
+      "speech_ratio": 0.6,
+      "start_s": 16.0,
+      "visual": "scene for b5",
+      "words": 6
+     },
+     {
+      "asset_refs": [
+       "art-hero"
+      ],
+      "duration_s": 4.0,
+      "end_s": 24.0,
+      "id": "b6",
+      "kind": "close",
+      "label": "closing line",
+      "lesson_id": "l2",
+      "narration": "present beat by beat or play it",
+      "speaking_s": 2.8,
+      "speech_ratio": 0.7,
+      "start_s": 20.0,
+      "visual": "scene for b6",
+      "words": 7
+     }
+    ],
+    "duration_s": 12.0,
+    "end_s": 24.0,
+    "id": "l2",
+    "label": "offline proof",
+    "start_s": 12.0
+   }
+  ],
+  "max_asset_bytes": 2000000,
+  "sha256": "83d3e07668bf01cabd4bf32388b1d844d281a77a6cca9be4e9860307bfb8994a",
+  "stats": {
+   "asset_budget_ratio": 0.3,
+   "asset_bytes": 600000,
+   "assets": 2,
+   "beats": 6,
+   "caption_coverage": 1.0,
+   "closes": 1,
+   "duplicate_assets": [],
+   "duplicate_beats": [],
+   "duplicate_lessons": [],
+   "empty_lessons": [],
+   "external_assets": [],
+   "fast_captions": [],
+   "first_kind": "hook",
+   "hooks": 1,
+   "last_kind": "close",
+   "lessons": 2,
+   "long_beats": [],
+   "no_lessons": false,
+   "no_visual": [],
+   "over_budget": false,
+   "recaps": 2,
+   "rushed": [],
+   "short_beats": [],
+   "sparse": [],
+   "speaking_s": 15.2,
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 24.0,
+   "unknown_assets": [],
+   "unknown_kinds": [],
+   "unlabelled": [],
+   "unused_assets": [],
+   "words": 38
+  },
+  "title": "deck-demo"
+ },
+ "sha256": "5c24e990899f531bbb614a1d4d5a7dd5d4fd1a2ef92da5ede5627f11bcbf2860"
+}
