@@ -332,7 +332,7 @@ class CoordgridGateTests(unittest.TestCase):
 class CoordgridRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.coordgrid", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 280)
+        self.assertEqual(len(core.HANDLERS), 281)
 
     def test_measure_mode(self):
         payload = bundle()
