@@ -12,11 +12,12 @@ upper_arm ‏-57.5 وطرف foot ‏[0.099123, 0.00058].
 9b30996f… (رخصة MIT وتعليقات فارغة، خطآن)
 والتحذيرية a4388612… (عظام بلا عناوين) وat
 057b39f7… وSVG ‏7f9c1c8c… والفصول 8f0aa058…
-والبيان f5f2242e… كلها مطابقة للقلم. PNG الخام
-564eddb9… وورقة القلم المنشورة مركّبة.
+والبيان f5f2242e… كلها مطابقة للقلم. يتحقق اختبار PNG
+من هندسة اللوحة بعد فك الترميز.
 """
 import copy
 import hashlib
+import io
 import json
 import unittest
 
@@ -38,8 +39,6 @@ CHAPTERS_SHA = ("8f0aa058b9e25dda6d93bac5a263e2160280"
                 "90d1f00d6a91ed05ce903f718ba1")
 MANIFEST_SHA = ("f5f2242ecd9ae51648fe3694f1fbc59e9a54"
                 "b91b5b62691a02acd6386d6ac575")
-PNG_SHA = ("564eddb9a385322a733c9acd3e1f67f00df619a1"
-           "87469843dd170fb1e545222f")
 
 
 def bones():
@@ -348,13 +347,43 @@ class BonedryCompileTests(unittest.TestCase):
             bonedry.bonedry_manifest_text(
                 *args, **kwargs())), MANIFEST_SHA)
 
-    def test_png_bytes(self):
+    def test_png_decodes_to_three_distinct_pose_panels(self):
+        from PIL import Image
+
         png = bonedry.bonedry_png_bytes(
             "bone-demo", bones(), chains(), clips(),
             4.0, **kwargs())
-        self.assertTrue(png.startswith(b"\x89PNG"))
-        self.assertEqual(
-            hashlib.sha256(png).hexdigest(), PNG_SHA)
+        with Image.open(io.BytesIO(png)) as sheet:
+            self.assertEqual(sheet.format, "PNG")
+            self.assertEqual(sheet.mode, "RGB")
+            self.assertEqual(sheet.size, (1100, 640))
+            sheet.load()
+
+            # Check fixed fixture landmarks rather than PNG compression
+            # bytes or font rasterization. Arms differ across poses; the
+            # planted foot stays put in the first two panels and then moves.
+            background = (24, 24, 32)
+            arm = (135, 206, 235)
+            foot = (176, 48, 64)
+            for panel, arm_xy, foot_xy in (
+                (0, (108, 141), (87, 427)),
+                (1, (443, 132), (437, 427)),
+                (2, (792, 140), (809, 424)),
+            ):
+                with self.subTest(panel=panel):
+                    dx = panel * 350
+                    self.assertEqual(sheet.getpixel((50 + dx, 60)),
+                                     (200, 200, 215))
+                    self.assertEqual(sheet.getpixel((160 + dx, 124)),
+                                     (255, 90, 90))
+                    self.assertEqual(sheet.getpixel((300 + dx, 430)),
+                                     (120, 120, 140))
+                    self.assertEqual(sheet.getpixel(arm_xy), arm)
+                    self.assertEqual(sheet.getpixel(foot_xy), foot)
+            self.assertNotEqual(sheet.getpixel((458, 141)), arm)
+            self.assertEqual(sheet.getpixel((787, 427)), background)
+            self.assertEqual(sheet.getpixel((100, 500)), foot)
+            self.assertEqual(sheet.getpixel((1069, 500)), (40, 40, 52))
 
 
 class BonedryGateTests(unittest.TestCase):
