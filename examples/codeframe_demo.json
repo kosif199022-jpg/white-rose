@@ -1,0 +1,755 @@
+{
+  "capabilities": 284,
+  "codeframe_failure": {
+    "by_code": {
+      "codeframe-caption-coverage": 1,
+      "codeframe-licence": 1
+    },
+    "codeframe_ready": false,
+    "codeframe_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "kinds",
+        "support",
+        "parity",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "formats, alpha, DOM-only blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "support",
+          "status": "covered"
+        },
+        {
+          "note": "silent preview/export drift blocks",
+          "stage": "parity",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/surface",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "omitted_pct": 0.0,
+      "scenes": 10,
+      "sha256": "eeb1947db47fc0032105828bfea001b467f6383f14a6ac86e37c1a664f883409",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [
+      {
+        "code": "codeframe-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (celesta-studio/Celesta, MIT OR Apache-2.0 per README, Apache-2.0 per GitHub listing, 35 stars, code-first video tool; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "codeframe-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "codeframe: 2 error(s), 0 warning(s), codeframe_ready=False — BLOCKED\n[codeframe-licence] licence 'MIT' is not contract-only (celesta-studio/Celesta, MIT OR Apache-2.0 per README, Apache-2.0 per GitHub listing, 35 stars, code-first video tool; house pattern contract-only, host outside, no code or text copied)\n[codeframe-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "codeframe_success": {
+    "by_code": {},
+    "codeframe_ready": true,
+    "codeframe_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "kinds",
+        "support",
+        "parity",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "formats, alpha, DOM-only blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "support",
+          "status": "covered"
+        },
+        {
+          "note": "silent preview/export drift blocks",
+          "stage": "parity",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/surface",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "omitted_pct": 0.0,
+      "scenes": 10,
+      "sha256": "e35733c68544284418936aa2fceb90cfb4f5d7ddf796803f77fc9438985ddc93",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [],
+    "ok": true,
+    "text": "codeframe: 0 error(s), 0 warning(s), codeframe_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "codeframe_warnings": {
+    "by_code": {
+      "codeframe-unlabelled": 1
+    },
+    "codeframe_ready": true,
+    "codeframe_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "kinds",
+        "support",
+        "parity",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, count, frames, note",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "formats, alpha, DOM-only blocks",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "omissions and approximations named",
+          "stage": "support",
+          "status": "covered"
+        },
+        {
+          "note": "silent preview/export drift blocks",
+          "stage": "parity",
+          "status": "covered"
+        },
+        {
+          "note": "count-weighted, per kind/surface",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approximated_pct": 10.833333,
+      "omitted_pct": 0.0,
+      "scenes": 10,
+      "sha256": "fae5efa3f6406ab37ea5a9ede96d08ba4e0c015124ddc1456bfe7cafb4828cfa",
+      "ship_ready": true,
+      "supported_pct": 89.166667,
+      "total_count": 120
+    },
+    "findings": [
+      {
+        "code": "codeframe-unlabelled",
+        "guarantee": "scenes",
+        "hint": "label every scene element",
+        "message": "unlabelled scene(s) ['i10']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "codeframe: 0 error(s), 1 warning(s), codeframe_ready=True — SHIPS\n[codeframe-unlabelled] unlabelled scene(s) ['i10']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "alpha": false,
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "format": "mp4",
+    "fps": 30,
+    "height": 1920,
+    "parity": [
+      {
+        "degraded": false,
+        "id": "i1",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i3",
+        "status": "approximated"
+      },
+      {
+        "degraded": false,
+        "id": "i4",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i5",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i6",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i7",
+        "status": "approximated"
+      },
+      {
+        "degraded": false,
+        "id": "i9",
+        "status": "supported"
+      },
+      {
+        "degraded": false,
+        "id": "i10",
+        "status": "supported"
+      }
+    ],
+    "project_format": "react-ts",
+    "scenes": [
+      {
+        "count": 40,
+        "frames": 288,
+        "id": "i1",
+        "kind": "video",
+        "label": "harbour scene",
+        "note": "video scene renders in both",
+        "ref": "",
+        "severity": "high",
+        "status": "supported",
+        "surface": "both"
+      },
+      {
+        "count": 12,
+        "frames": 24,
+        "id": "i2",
+        "kind": "image",
+        "label": "painted backdrop",
+        "note": "image previewed frame by frame",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported",
+        "surface": "preview"
+      },
+      {
+        "count": 8,
+        "frames": 96,
+        "id": "i3",
+        "kind": "text",
+        "label": "dawn title",
+        "note": "font hinting approximated",
+        "ref": "",
+        "severity": "medium",
+        "status": "approximated",
+        "surface": "both"
+      },
+      {
+        "count": 6,
+        "frames": 48,
+        "id": "i4",
+        "kind": "shape",
+        "label": "lantern shape",
+        "note": "shape exported exactly",
+        "ref": "",
+        "severity": "low",
+        "status": "supported",
+        "surface": "export"
+      },
+      {
+        "count": 15,
+        "frames": 180,
+        "id": "i5",
+        "kind": "svg",
+        "label": "gull sprite",
+        "note": "svg sprite kept",
+        "ref": "i1",
+        "severity": "high",
+        "status": "supported",
+        "surface": "both"
+      },
+      {
+        "count": 20,
+        "frames": 240,
+        "id": "i6",
+        "kind": "transition",
+        "label": "boat motion",
+        "note": "transition keys kept",
+        "ref": "",
+        "severity": "high",
+        "status": "supported",
+        "surface": "both"
+      },
+      {
+        "count": 5,
+        "frames": 60,
+        "id": "i7",
+        "kind": "effect",
+        "label": "coat flutter",
+        "note": "effect approximated in export",
+        "ref": "",
+        "severity": "low",
+        "status": "approximated",
+        "surface": "export"
+      },
+      {
+        "count": 9,
+        "frames": 108,
+        "id": "i8",
+        "kind": "chart",
+        "label": "timing chart",
+        "note": "chart previewed",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported",
+        "surface": "preview"
+      },
+      {
+        "count": 2,
+        "frames": 288,
+        "id": "i9",
+        "kind": "camera",
+        "label": "wide camera",
+        "note": "camera moves kept",
+        "ref": "",
+        "severity": "medium",
+        "status": "supported",
+        "surface": "both"
+      },
+      {
+        "count": 3,
+        "frames": 36,
+        "id": "i10",
+        "kind": "audio",
+        "label": "bell sound",
+        "note": "audio mixed in export",
+        "ref": "",
+        "severity": "low",
+        "status": "supported",
+        "surface": "export"
+      }
+    ],
+    "sha256": "e35733c68544284418936aa2fceb90cfb4f5d7ddf796803f77fc9438985ddc93",
+    "stats": {
+      "alpha": false,
+      "approximated_count": 13,
+      "approximated_frames": 156,
+      "approximated_no_note_high": [],
+      "approximated_no_note_rest": [],
+      "approximated_pct": 10.833333,
+      "approximated_scenes": 2,
+      "bad_format": [],
+      "bad_scenes": [],
+      "caption_coverage": 1.0,
+      "dom_only_scenes": [],
+      "duplicate_label_text": {},
+      "duplicate_scenes": [],
+      "expected_frames": 360,
+      "fast_captions": [],
+      "fps": 30,
+      "height": 1920,
+      "kind_mix": {
+        "audio": 1,
+        "camera": 1,
+        "chart": 1,
+        "effect": 1,
+        "image": 1,
+        "shape": 1,
+        "svg": 1,
+        "text": 1,
+        "transition": 1,
+        "video": 1
+      },
+      "kind_rollup": {
+        "audio": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 3,
+          "dom_only": [],
+          "frames": 36,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 3,
+          "supported_frames": 36,
+          "supported_pct": 100.0
+        },
+        "camera": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 2,
+          "dom_only": [],
+          "frames": 288,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 2,
+          "supported_frames": 288,
+          "supported_pct": 100.0
+        },
+        "chart": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 9,
+          "dom_only": [],
+          "frames": 108,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 9,
+          "supported_frames": 108,
+          "supported_pct": 100.0
+        },
+        "effect": {
+          "approximated": 1,
+          "approximated_count": 5,
+          "approximated_frames": 60,
+          "approximated_pct": 100.0,
+          "count": 5,
+          "dom_only": [],
+          "frames": 60,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 0,
+          "supported_count": 0,
+          "supported_frames": 0,
+          "supported_pct": 0.0
+        },
+        "image": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 12,
+          "dom_only": [],
+          "frames": 24,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 12,
+          "supported_frames": 24,
+          "supported_pct": 100.0
+        },
+        "shape": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 6,
+          "dom_only": [],
+          "frames": 48,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 6,
+          "supported_frames": 48,
+          "supported_pct": 100.0
+        },
+        "svg": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 15,
+          "dom_only": [],
+          "frames": 180,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 15,
+          "supported_frames": 180,
+          "supported_pct": 100.0
+        },
+        "text": {
+          "approximated": 1,
+          "approximated_count": 8,
+          "approximated_frames": 96,
+          "approximated_pct": 100.0,
+          "count": 8,
+          "dom_only": [],
+          "frames": 96,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 0,
+          "supported_count": 0,
+          "supported_frames": 0,
+          "supported_pct": 0.0
+        },
+        "transition": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 20,
+          "dom_only": [],
+          "frames": 240,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 20,
+          "supported_frames": 240,
+          "supported_pct": 100.0
+        },
+        "video": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 40,
+          "dom_only": [],
+          "frames": 288,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 1,
+          "supported": 1,
+          "supported_count": 40,
+          "supported_frames": 288,
+          "supported_pct": 100.0
+        }
+      },
+      "kinds": 10,
+      "no_scenes": false,
+      "omitted_count": 0,
+      "omitted_frames": 0,
+      "omitted_high": [],
+      "omitted_no_note": [],
+      "omitted_pct": 0.0,
+      "omitted_rest": [],
+      "omitted_scenes": 0,
+      "parity_bad": [],
+      "parity_degraded": [],
+      "parity_missing": [],
+      "parity_unknown": [],
+      "scenes": 10,
+      "severity_mix": {
+        "high": 3,
+        "low": 3,
+        "medium": 4
+      },
+      "ship_ready": true,
+      "status_mix": {
+        "approximated": 2,
+        "supported": 8
+      },
+      "supported_count": 107,
+      "supported_frames": 1212,
+      "supported_pct": 89.166667,
+      "supported_scenes": 8,
+      "surface_mix": {
+        "both": 5,
+        "export": 3,
+        "preview": 2
+      },
+      "surface_rollup": {
+        "both": {
+          "approximated": 1,
+          "approximated_count": 8,
+          "approximated_frames": 96,
+          "approximated_pct": 9.411765,
+          "count": 85,
+          "dom_only": [],
+          "frames": 1092,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 5,
+          "supported": 4,
+          "supported_count": 77,
+          "supported_frames": 996,
+          "supported_pct": 90.588235
+        },
+        "export": {
+          "approximated": 1,
+          "approximated_count": 5,
+          "approximated_frames": 60,
+          "approximated_pct": 35.714286,
+          "count": 14,
+          "dom_only": [],
+          "frames": 144,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 3,
+          "supported": 2,
+          "supported_count": 9,
+          "supported_frames": 84,
+          "supported_pct": 64.285714
+        },
+        "preview": {
+          "approximated": 0,
+          "approximated_count": 0,
+          "approximated_frames": 0,
+          "approximated_pct": 0.0,
+          "count": 21,
+          "dom_only": [],
+          "frames": 132,
+          "omitted": 0,
+          "omitted_count": 0,
+          "omitted_frames": 0,
+          "omitted_high": [],
+          "omitted_pct": 0.0,
+          "scenes": 2,
+          "supported": 2,
+          "supported_count": 21,
+          "supported_frames": 132,
+          "supported_pct": 100.0
+        }
+      },
+      "timeline_outside": [],
+      "total_count": 120,
+      "total_frames": 1368,
+      "unknown_refs": [],
+      "unlabelled": [],
+      "width": 1080
+    },
+    "title": "codeframe-demo",
+    "width": 1080
+  },
+  "sha256": "47179ad380df52625fa5373285ea1b9ac0148b24b1b19a0e5dc4723d43faa25e"
+}
