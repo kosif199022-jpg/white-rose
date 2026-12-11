@@ -1,0 +1,566 @@
+{
+  "capabilities": 277,
+  "revdeck_failure": {
+    "by_code": {
+      "revdeck-caption-coverage": 1,
+      "revdeck-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "binding",
+        "verdicts",
+        "cleanup",
+        "export",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "review deck, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, revision, media, assignee",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "stale approval blocks",
+          "stage": "binding",
+          "status": "covered"
+        },
+        {
+          "note": "approve, changes, later, undecided",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "decided or superseded media listed",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "claimable batch, JSON/CSV rows",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approved": 6,
+      "cards": 6,
+      "cleanup_count": 6,
+      "decisions": 6,
+      "export_ready": 6,
+      "sha256": "4075116aafa43836fedba6e41ff8634959570c898efe8f7620be4691d5349e22"
+    },
+    "findings": [
+      {
+        "code": "revdeck-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (OMrice8383/reviewdeck, MIT per listing; house pattern keeps the host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "revdeck-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "revdeck_ready": false,
+    "revdeck_verified": true,
+    "text": "revdeck: 2 error(s), 0 warning(s), revdeck_ready=False — BLOCKED\n[revdeck-licence] licence 'MIT' is not contract-only (OMrice8383/reviewdeck, MIT per listing; house pattern keeps the host outside, no code or text copied)\n[revdeck-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "revdeck_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "binding",
+        "verdicts",
+        "cleanup",
+        "export",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "review deck, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, revision, media, assignee",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "stale approval blocks",
+          "stage": "binding",
+          "status": "covered"
+        },
+        {
+          "note": "approve, changes, later, undecided",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "decided or superseded media listed",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "claimable batch, JSON/CSV rows",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved": 6,
+      "cards": 6,
+      "cleanup_count": 6,
+      "decisions": 6,
+      "export_ready": 6,
+      "sha256": "d9e5440336d7982a87a08acc4cfd10c235e09e81dbda1a707561522386f7d130"
+    },
+    "findings": [],
+    "ok": true,
+    "revdeck_ready": true,
+    "revdeck_verified": true,
+    "text": "revdeck: 0 error(s), 0 warning(s), revdeck_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "revdeck_warnings": {
+    "by_code": {
+      "revdeck-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "binding",
+        "verdicts",
+        "cleanup",
+        "export",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "review deck, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, revision, media, assignee",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "stale approval blocks",
+          "stage": "binding",
+          "status": "covered"
+        },
+        {
+          "note": "approve, changes, later, undecided",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "decided or superseded media listed",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "claimable batch, JSON/CSV rows",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved": 6,
+      "cards": 6,
+      "cleanup_count": 6,
+      "decisions": 6,
+      "export_ready": 6,
+      "sha256": "89857f64d0a224b371d33d1fbd989250eb14af9563f5b4292e3c2a5bd3ad6a48"
+    },
+    "findings": [
+      {
+        "code": "revdeck-unlabelled",
+        "guarantee": "cards",
+        "hint": "label every review card",
+        "message": "unlabelled card(s) ['c-home', 'c-cut', 'c-grade', 'c-live', 'c-title', 'c-end']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "revdeck_ready": true,
+    "revdeck_verified": true,
+    "text": "revdeck: 0 error(s), 1 warning(s), revdeck_ready=True — SHIPS\n[revdeck-unlabelled] unlabelled card(s) ['c-home', 'c-cut', 'c-grade', 'c-live', 'c-title', 'c-end']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "every approval names its revision",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "old approvals never carry over",
+        "words_per_s": 0.833333
+      }
+    ],
+    "cards": [
+      {
+        "assignee": "ana",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-home",
+        "kind": "screenshot",
+        "label": "home screenshot",
+        "media_ref": "media/home.png",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      },
+      {
+        "assignee": "omar",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-cut",
+        "kind": "video",
+        "label": "cut video",
+        "media_ref": "media/cut.mp4",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      },
+      {
+        "assignee": "ana",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-grade",
+        "kind": "before_after",
+        "label": "grade before after",
+        "media_ref": "media/grade.png",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      },
+      {
+        "assignee": "omar",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-live",
+        "kind": "live_link",
+        "label": "live preview link",
+        "media_ref": "https://example.invalid/preview",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      },
+      {
+        "assignee": "ana",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-title",
+        "kind": "screenshot",
+        "label": "title screenshot",
+        "media_ref": "media/title.png",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      },
+      {
+        "assignee": "omar",
+        "bound": true,
+        "decision_revision": "a1b2c3",
+        "id": "c-end",
+        "kind": "video",
+        "label": "end card video",
+        "media_ref": "media/end.mp4",
+        "note": "ship it",
+        "project": "pen-film",
+        "revision": "a1b2c3",
+        "state": "approve",
+        "superseded_by": "",
+        "verdict": "approve"
+      }
+    ],
+    "current_revision": "a1b2c3",
+    "decisions": [
+      {
+        "bound": true,
+        "card": "c-home",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      },
+      {
+        "bound": true,
+        "card": "c-cut",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      },
+      {
+        "bound": true,
+        "card": "c-grade",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      },
+      {
+        "bound": true,
+        "card": "c-live",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      },
+      {
+        "bound": true,
+        "card": "c-title",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      },
+      {
+        "bound": true,
+        "card": "c-end",
+        "note": "ship it",
+        "reviewer": "owner",
+        "revision": "a1b2c3",
+        "verdict": "approve"
+      }
+    ],
+    "duration_s": 12.0,
+    "sha256": "d9e5440336d7982a87a08acc4cfd10c235e09e81dbda1a707561522386f7d130",
+    "stats": {
+      "approval_rate": 1.0,
+      "approved": [
+        "c-home",
+        "c-cut",
+        "c-grade",
+        "c-live",
+        "c-title",
+        "c-end"
+      ],
+      "assignees": {
+        "ana": {
+          "approve": 3,
+          "cards": 3,
+          "changes": 0,
+          "later": 0,
+          "undecided": 0
+        },
+        "omar": {
+          "approve": 3,
+          "cards": 3,
+          "changes": 0,
+          "later": 0,
+          "undecided": 0
+        }
+      },
+      "bad_cards": [],
+      "bad_decisions": [],
+      "caption_coverage": 1.0,
+      "cards": 6,
+      "changes_requested": [],
+      "changes_without_note": [],
+      "cleanup_count": 6,
+      "cleanup_media": [
+        {
+          "card": "c-home",
+          "media_ref": "media/home.png",
+          "reason": "decided"
+        },
+        {
+          "card": "c-cut",
+          "media_ref": "media/cut.mp4",
+          "reason": "decided"
+        },
+        {
+          "card": "c-grade",
+          "media_ref": "media/grade.png",
+          "reason": "decided"
+        },
+        {
+          "card": "c-live",
+          "media_ref": "https://example.invalid/preview",
+          "reason": "decided"
+        },
+        {
+          "card": "c-title",
+          "media_ref": "media/title.png",
+          "reason": "decided"
+        },
+        {
+          "card": "c-end",
+          "media_ref": "media/end.mp4",
+          "reason": "decided"
+        }
+      ],
+      "decided": 6,
+      "decisions": 6,
+      "double_decisions": [],
+      "duplicate_cards": [],
+      "duplicate_labels": {},
+      "export_batch": [
+        {
+          "assignee": "ana",
+          "card": "c-home",
+          "kind": "screenshot",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        },
+        {
+          "assignee": "omar",
+          "card": "c-cut",
+          "kind": "video",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        },
+        {
+          "assignee": "ana",
+          "card": "c-grade",
+          "kind": "before_after",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        },
+        {
+          "assignee": "omar",
+          "card": "c-live",
+          "kind": "live_link",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        },
+        {
+          "assignee": "ana",
+          "card": "c-title",
+          "kind": "screenshot",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        },
+        {
+          "assignee": "omar",
+          "card": "c-end",
+          "kind": "video",
+          "note": "ship it",
+          "project": "pen-film",
+          "revision": "a1b2c3",
+          "verdict": "approve"
+        }
+      ],
+      "export_ready": 6,
+      "fast_captions": [],
+      "kind_mix": {
+        "before_after": 1,
+        "live_link": 1,
+        "screenshot": 2,
+        "video": 2
+      },
+      "later": [],
+      "missing_media": [],
+      "missing_revision": [],
+      "no_assignee": [],
+      "no_cards": false,
+      "no_decisions": false,
+      "no_project": [],
+      "projects": {
+        "pen-film": {
+          "approve": 6,
+          "cards": 6,
+          "changes": 0,
+          "later": 0,
+          "undecided": 0
+        }
+      },
+      "ship_ready": true,
+      "stale_approvals": [],
+      "stale_decisions": [],
+      "superseded_cards": [],
+      "timeline_outside": [],
+      "undecided": [],
+      "unknown_cards": [],
+      "unlabelled": [],
+      "verdict_mix": {
+        "approve": 6
+      }
+    },
+    "title": "revdeck-demo"
+  },
+  "sha256": "551026822caf257cc8728ac99f88c4bb5b9ea7ddaa8552142456f434a79d1623"
+}
