@@ -1,0 +1,673 @@
+{
+ "capabilities": 247,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "good morning friend learn",
+    "words_per_s": 1.0
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "three steps today now",
+    "words_per_s": 1.0
+   }
+  ],
+  "duration_s": 8.0,
+  "fps": 30,
+  "heard": [
+   {
+    "confidence": 0.95,
+    "end_s": 1.05,
+    "id": "h1",
+    "label": "good",
+    "missing_timing": false,
+    "norm": "good",
+    "outside": false,
+    "start_s": 0.05,
+    "word": "good"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 2.05,
+    "id": "h2",
+    "label": "morning",
+    "missing_timing": false,
+    "norm": "morning",
+    "outside": false,
+    "start_s": 1.05,
+    "word": "morning"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 3.05,
+    "id": "h3",
+    "label": "friend",
+    "missing_timing": false,
+    "norm": "friend",
+    "outside": false,
+    "start_s": 2.05,
+    "word": "friend"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 4.05,
+    "id": "h4",
+    "label": "learn",
+    "missing_timing": false,
+    "norm": "learn",
+    "outside": false,
+    "start_s": 3.05,
+    "word": "learn"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 5.05,
+    "id": "h5",
+    "label": "three",
+    "missing_timing": false,
+    "norm": "three",
+    "outside": false,
+    "start_s": 4.05,
+    "word": "three"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 6.05,
+    "id": "h6",
+    "label": "steps",
+    "missing_timing": false,
+    "norm": "steps",
+    "outside": false,
+    "start_s": 5.05,
+    "word": "steps"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 7.05,
+    "id": "h7",
+    "label": "today",
+    "missing_timing": false,
+    "norm": "today",
+    "outside": false,
+    "start_s": 6.05,
+    "word": "today"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 8.0,
+    "id": "h8",
+    "label": "now",
+    "missing_timing": false,
+    "norm": "now",
+    "outside": false,
+    "start_s": 7.05,
+    "word": "now"
+   }
+  ],
+  "highlight_runs": [
+   {
+    "end_s": 1.05,
+    "frame_end": 31,
+    "frame_start": 1,
+    "start_s": 0.05,
+    "word": "Good",
+    "word_id": "w1"
+   },
+   {
+    "end_s": 2.05,
+    "frame_end": 61,
+    "frame_start": 31,
+    "start_s": 1.05,
+    "word": "morning",
+    "word_id": "w2"
+   },
+   {
+    "end_s": 3.05,
+    "frame_end": 91,
+    "frame_start": 61,
+    "start_s": 2.05,
+    "word": "friend",
+    "word_id": "w3"
+   },
+   {
+    "end_s": 4.05,
+    "frame_end": 121,
+    "frame_start": 91,
+    "start_s": 3.05,
+    "word": "learn",
+    "word_id": "w4"
+   },
+   {
+    "end_s": 5.05,
+    "frame_end": 151,
+    "frame_start": 121,
+    "start_s": 4.05,
+    "word": "three",
+    "word_id": "w5"
+   },
+   {
+    "end_s": 6.05,
+    "frame_end": 181,
+    "frame_start": 151,
+    "start_s": 5.05,
+    "word": "steps",
+    "word_id": "w6"
+   },
+   {
+    "end_s": 7.05,
+    "frame_end": 211,
+    "frame_start": 181,
+    "start_s": 6.05,
+    "word": "today",
+    "word_id": "w7"
+   },
+   {
+    "end_s": 8.0,
+    "frame_end": 239,
+    "frame_start": 211,
+    "start_s": 7.05,
+    "word": "now",
+    "word_id": "w8"
+   }
+  ],
+  "max_drift_ms": 500.0,
+  "pairs": [
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 1.05,
+    "heard_id": "h1",
+    "heard_start_s": 0.05,
+    "heard_word": "good",
+    "matched": true,
+    "script_id": "w1",
+    "span_ratio": 1.0,
+    "target_end_s": 1.0,
+    "target_start_s": 0.0,
+    "word": "Good"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 2.05,
+    "heard_id": "h2",
+    "heard_start_s": 1.05,
+    "heard_word": "morning",
+    "matched": true,
+    "script_id": "w2",
+    "span_ratio": 1.0,
+    "target_end_s": 2.0,
+    "target_start_s": 1.0,
+    "word": "morning"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 3.05,
+    "heard_id": "h3",
+    "heard_start_s": 2.05,
+    "heard_word": "friend",
+    "matched": true,
+    "script_id": "w3",
+    "span_ratio": 1.0,
+    "target_end_s": 3.0,
+    "target_start_s": 2.0,
+    "word": "friend"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 4.05,
+    "heard_id": "h4",
+    "heard_start_s": 3.05,
+    "heard_word": "learn",
+    "matched": true,
+    "script_id": "w4",
+    "span_ratio": 1.0,
+    "target_end_s": 4.0,
+    "target_start_s": 3.0,
+    "word": "learn"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 5.05,
+    "heard_id": "h5",
+    "heard_start_s": 4.05,
+    "heard_word": "three",
+    "matched": true,
+    "script_id": "w5",
+    "span_ratio": 1.0,
+    "target_end_s": 5.0,
+    "target_start_s": 4.0,
+    "word": "three"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 6.05,
+    "heard_id": "h6",
+    "heard_start_s": 5.05,
+    "heard_word": "steps",
+    "matched": true,
+    "script_id": "w6",
+    "span_ratio": 1.0,
+    "target_end_s": 6.0,
+    "target_start_s": 5.0,
+    "word": "steps"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 50.0,
+    "error_ms": 50.0,
+    "heard_end_s": 7.05,
+    "heard_id": "h7",
+    "heard_start_s": 6.05,
+    "heard_word": "today",
+    "matched": true,
+    "script_id": "w7",
+    "span_ratio": 1.0,
+    "target_end_s": 7.0,
+    "target_start_s": 6.0,
+    "word": "today"
+   },
+   {
+    "class": "on_time",
+    "confidence": 0.95,
+    "end_error_ms": 0.0,
+    "error_ms": 50.0,
+    "heard_end_s": 8.0,
+    "heard_id": "h8",
+    "heard_start_s": 7.05,
+    "heard_word": "now",
+    "matched": true,
+    "script_id": "w8",
+    "span_ratio": 0.95,
+    "target_end_s": 8.0,
+    "target_start_s": 7.0,
+    "word": "now"
+   }
+  ],
+  "script": [
+   {
+    "end_s": 1.0,
+    "id": "w1",
+    "label": "Good",
+    "missing_timing": false,
+    "norm": "good",
+    "outside": false,
+    "start_s": 0.0,
+    "word": "Good"
+   },
+   {
+    "end_s": 2.0,
+    "id": "w2",
+    "label": "morning",
+    "missing_timing": false,
+    "norm": "morning",
+    "outside": false,
+    "start_s": 1.0,
+    "word": "morning"
+   },
+   {
+    "end_s": 3.0,
+    "id": "w3",
+    "label": "friend",
+    "missing_timing": false,
+    "norm": "friend",
+    "outside": false,
+    "start_s": 2.0,
+    "word": "friend"
+   },
+   {
+    "end_s": 4.0,
+    "id": "w4",
+    "label": "learn",
+    "missing_timing": false,
+    "norm": "learn",
+    "outside": false,
+    "start_s": 3.0,
+    "word": "learn"
+   },
+   {
+    "end_s": 5.0,
+    "id": "w5",
+    "label": "three",
+    "missing_timing": false,
+    "norm": "three",
+    "outside": false,
+    "start_s": 4.0,
+    "word": "three"
+   },
+   {
+    "end_s": 6.0,
+    "id": "w6",
+    "label": "steps",
+    "missing_timing": false,
+    "norm": "steps",
+    "outside": false,
+    "start_s": 5.0,
+    "word": "steps"
+   },
+   {
+    "end_s": 7.0,
+    "id": "w7",
+    "label": "today",
+    "missing_timing": false,
+    "norm": "today",
+    "outside": false,
+    "start_s": 6.0,
+    "word": "today"
+   },
+   {
+    "end_s": 8.0,
+    "id": "w8",
+    "label": "now",
+    "missing_timing": false,
+    "norm": "now",
+    "outside": false,
+    "start_s": 7.0,
+    "word": "now"
+   }
+  ],
+  "sha256": "75401a77bf63ecf56ba6a1961599a19102b5187ee3496d90b27cf0a2c9db6b9d",
+  "stats": {
+   "accuracy": 1.0,
+   "caption_coverage": 1.0,
+   "drift_ms": 0.0,
+   "drift_over": false,
+   "duplicate_heard": [],
+   "duplicate_script": [],
+   "duplicate_starts": 0,
+   "early": [],
+   "edit_distance": 0,
+   "empty_word": [],
+   "extra": [],
+   "fast_captions": [],
+   "heard_words": 8,
+   "heard_wpm": 60.0,
+   "highlight_coverage": 0.99375,
+   "highlight_frames": 239,
+   "highlight_script_coverage": 0.99375,
+   "late": [],
+   "low_confidence": [],
+   "matched": 8,
+   "max_abs_error_ms": 50.0,
+   "mean_abs_error_ms": 50.0,
+   "mean_error_ms": 50.0,
+   "missed": [],
+   "missing_timing": [],
+   "no_heard": false,
+   "no_script": false,
+   "on_time": 8,
+   "out_of_order": 0,
+   "outside": [],
+   "overlaps": [],
+   "pace_ratio": 1.0,
+   "pairs": 8,
+   "script_words": 8,
+   "slope_ms_per_min": 0.0,
+   "substituted": [],
+   "target_wpm": 60.0,
+   "total_frames": 240,
+   "unlabelled": []
+  },
+  "title": "dawn-demo",
+  "tolerance_ms": 250.0
+ },
+ "sha256": "a22c132bf0e65c4fc5f971bd7eeb73031719c259639942704e0586f4cf3ab590",
+ "wordsync_failure": {
+  "by_code": {
+   "wordsync-licence": 1,
+   "wordsync-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "aligned",
+    "timed",
+    "highlighted",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "script/heard declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "edit-distance missed/extra/substituted",
+     "stage": "aligned",
+     "status": "covered"
+    },
+    {
+     "note": "error ms, early/late, pace drift",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "active-word frame runs, coverage",
+     "stage": "highlighted",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "drift_ms": 0.0,
+   "heard_words": 8,
+   "matched": 8,
+   "mean_abs_error_ms": 50.0,
+   "script_words": 8,
+   "sha256": "90d89b951c7a3784841786bec769b2775f7beac8fd3e94cc38e6bf3ff226b41e"
+  },
+  "findings": [
+   {
+    "code": "wordsync-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Dancan254/voiceover-video-skill MIT per listing, licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "wordsync-outside",
+    "guarantee": "tracked",
+    "hint": "keep spans inside the duration",
+    "message": "word(s) ['h8'] outside the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "wordsync: 2 error(s), 0 warning(s), wordsync_ready=False — BLOCKED\n[wordsync-licence] licence 'MIT' is not contract-only (Dancan254/voiceover-video-skill MIT per listing, licence unverified; host outside, no code copied)\n[wordsync-outside] word(s) ['h8'] outside the timeline",
+  "waived": [],
+  "warnings": 0,
+  "wordsync_ready": false,
+  "wordsync_verified": true
+ },
+ "wordsync_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "aligned",
+    "timed",
+    "highlighted",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "script/heard declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "edit-distance missed/extra/substituted",
+     "stage": "aligned",
+     "status": "covered"
+    },
+    {
+     "note": "error ms, early/late, pace drift",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "active-word frame runs, coverage",
+     "stage": "highlighted",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "drift_ms": 0.0,
+   "heard_words": 8,
+   "matched": 8,
+   "mean_abs_error_ms": 50.0,
+   "script_words": 8,
+   "sha256": "75401a77bf63ecf56ba6a1961599a19102b5187ee3496d90b27cf0a2c9db6b9d"
+  },
+  "findings": [],
+  "ok": true,
+  "text": "wordsync: 0 error(s), 0 warning(s), wordsync_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0,
+  "wordsync_ready": true,
+  "wordsync_verified": true
+ },
+ "wordsync_warnings": {
+  "by_code": {
+   "wordsync-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "aligned",
+    "timed",
+    "highlighted",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "script/heard declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "edit-distance missed/extra/substituted",
+     "stage": "aligned",
+     "status": "covered"
+    },
+    {
+     "note": "error ms, early/late, pace drift",
+     "stage": "timed",
+     "status": "covered"
+    },
+    {
+     "note": "active-word frame runs, coverage",
+     "stage": "highlighted",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "drift_ms": 0.0,
+   "heard_words": 8,
+   "matched": 8,
+   "mean_abs_error_ms": 50.0,
+   "script_words": 8,
+   "sha256": "e9fd67f16cad57f820dd89c8336e35545e55cac4cd136c444d8db9424c6c12cc"
+  },
+  "findings": [
+   {
+    "code": "wordsync-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every word",
+    "message": "unlabelled word(s) ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "wordsync: 0 error(s), 1 warning(s), wordsync_ready=True — SHIPS\n[wordsync-unlabelled] unlabelled word(s) ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']",
+  "waived": [],
+  "warnings": 1,
+  "wordsync_ready": true,
+  "wordsync_verified": true
+ }
+}
