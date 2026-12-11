@@ -63,6 +63,97 @@
   "external_calls": false
  },
  {
+  "id": "film.bisub",
+  "purpose": "بوابة مراجعة الترجمة ثنائية اللغة: مسارا إشارات مصدر وهدف ومسرد مصطلحات، كل إشارة مصدر تُقرن بأكبر هدف تداخلًا، ونسبة التداخل والإزاحة والمدة والحروف وسرعتا القراءة تُقاس، ومطابقة الأرقام وضربات المسرد وغير المترجم تُراجع، وغير المقترن وخارج الخط يحظران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (bisub bilingual subtitle review pair overlap glossary numbers untranslated)",
+  "inputs": "board{name}, licence, title, source_cues, target_cues, glossary, duration_s, source_lang?, target_lang?, max_cps?, max_offset_s?, min_char_ratio?, max_char_ratio?, captions?, rendered? | title+source_cues+target_cues+glossary+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.subdub",
+  "purpose": "بوابة الترجمة والدبلجة واللجنة: مقاطع مصدر معلنة وإشارات ترجمة بنص نهائي بعد تحرير اللجنة ولقطات دبلجة تُجمَّع إلى سرعة قراءة ولفّ أسطر وإزاحة عن المقطع ونسبة ملاءمة دبلجة وتسريعها وقائمة شحن المقبولة والمحرَّرة، والمقاطع غير المغطاة والمعلقة وخارج الخط والتداخل وتمدد الدبلجة يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (subdub subtitle dub panel cue segment take cps fit ratio ship list)",
+  "inputs": "board{name}, licence, title, segments, cues, takes, duration_s, source_lang?, target_lang?, max_cps?, max_line_chars?, max_lines?, dub_tolerance?, captions?, rendered? | title+segments+cues+takes+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.tooncraft",
+  "purpose": "بوابة رموز وعظام السيل: رموز معلنة قابلة لإعادة الاستخدام (حجم ونقطة ارتكاز) مربوطة بشجرة عظام، ووضعيات مفتاحية بزوايا محلية تُستكمل لكل إطار وتُحلّ بحركية أمامية، والجذور وعمق السلسلة والمؤثرات الطرفية وإعادة استخدام الرموز ومدى الزوايا تُقاس، واليتيم والدورة والمرجع المجهول وانتهاك حد المفصل يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (tooncraft symbol bone rig pose forward kinematics joint limit end effector)",
+  "inputs": "board{name}, licence, title, symbols, bones, poses, duration_s, fps?, width?, height?, root_x?, root_y?, captions?, rendered? | title+symbols+bones+poses+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.inkstudio",
+  "purpose": "بوابة خلايا استوديو الحبر وقشر البصل والتصدير: خلايا إطار-بإطار معلنة بطبقة ومؤلف تُجمَّع إلى ترتيب تسطيح لكل إطار وأشباح قشر بصل (سابق أحمر وتالٍ أخضر بعتامة متناقصة) وتعارضات مؤلفين عند تداخل الطبقة نفسها، وعقد تصدير GIF بقصّ سنتي-ثانية وانحراف وAPNG بكسور تأخير وWebM/MP4 بعدد إطارات وسلسلة PNG بتسمية، وفجوات واحتجازات طويلة وتغطية تعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, cels, duration_s, fps?, width?, height?, onion_before?, onion_after?, onion_alpha?, formats?, captions?, rendered? | title+cels+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.textzoom",
+  "purpose": "بوابة التكبير العالي للنص الصغير: كتل نص معلنة بمستطيل وحجم خط يُشتقّ منها التكبير المطلوب ليبلغ الخط الهدف المقروء محصورًا بسقف ومحدودًا باتساع الكتلة والحشوة داخل قصّ مقفل النسبة، وتُجمَّع لكل إطار قيم التكبير والمركز والقصّ والحجم الفعّال بتخفيف smoothstep، والوضوح قبل/بعد وإطارات دون العتبة وترتيب القراءة وزمن الإبقاء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, blocks, duration_s, fps?, width?, height?, target_px?, max_zoom?, ease_s?, pad_px?, captions?, rendered? | title+blocks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.cursorloop",
+  "purpose": "بوابة حلقة المؤشر والارتداد والتمايل: مقاطع قياس مؤشر معلنة بنقاط طريق ووضع حلقة (تكرار يلتفّ وذهاب وإياب ينعكس وارتداد بتسهيل عند الطرفين وتمايل عمودي جيبي يتلاشى عند اللحام) تُجمَّع إلى مواضع لكل إطار، وخطأ إغلاق الحلقة وانقطاع سرعة اللحام يُقاسان لكل مقطع والإغلاق فوق السقف المعلن يحظر، وعدد الارتدادات وأقصى تمايل وطول المسار وذروة السرعة وزمن الخمول وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, duration_s, fps?, captions?, closure_cap_px?, rendered? | title+segments+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.undostack",
+  "purpose": "بوابة مكدّس التراجع في قصّ التخطي: عمليات تحرير معلنة (قصّ وتخطٍّ وتشذيب وتقسيم ودمج ونقل) تُعاد تشغيلها بترتيب سجلّ معلن عبر مكدّس تراجع/إعادة، فالتراجع يستعيد الخط الزمني السابق بالضبط والإعادة تطبّق من جديد وتطبيق جديد بعد التراجع يمسح مكدّس الإعادة معدودًا ومسمّى والتراجع أو الإعادة على فارغ يُرفضان ويُعدّان، وقائمة قرارات التحرير النهائية تربط المصدر بالخرج، والتعليقات تُعاد خريطتها فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, ops, duration_s, fps?, history?, captions?, rendered? | title+ops+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.talkingcut",
+  "purpose": "بوابة قاعدة الكلام في قصّ الشاشة: مقاطع تفريغ معلنة تُصنَّف كلامًا وكتابة وصمتًا وحشوًا وإعادة، فالكلام بسرعته الحقيقية والكتابة مسرّعة بالعامل المعلن والصمت والحشو والإعادات المستبدَلة ساقطة والأخذة الأخيرة باقية، وقائمة قرارات القصّ تربط المصدر بالخرج ونسبة الساقط مقابل سقفها، والتعليقات تُعاد خريطتها عبر سرعة الكتابة فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وتغطية التعليقات والرأس المتكلم تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, duration_s, fps?, typing_speed?, max_drop_fraction?, drop_filler?, drop_retakes?, captions?, head?, rendered? | title+segments+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.silencecut",
+  "purpose": "بوابة قصّ الوقفات الصامتة: فترات الصمت معلنة بمعرّف وامتداد وذروة dB وعنوان أو مشتقة من عيّنات طاقة معلنة، والمتداخلة تندمج والوقفة عند العتبة تُقصّ إلى حشوة محفوظة والأقصر تبقى كاملة والمقاطع المحفوظة الصغيرة تندمج، وقائمة قرارات التحرير تربط المصدر بالخرج والتعليقات تُعاد خريطتها فتسقط داخل القصّ وتُحصر عبره، ونسبة القصّ وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, intervals, duration_s, fps?, threshold_s?, keep_pad_s?, min_kept_s?, max_cut_fraction?, captions?, speech?, energy_samples?, energy_step_s?, silence_db?, rendered? | title+intervals+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.winfollow",
+  "purpose": "بوابة متابعة النافذة النشطة: النوافذ معلنة بمعرّف وتطبيق وعنوان وامتداد نشاط ومستطيل وترتيب عمق، والأعلى غير المصغّرة تقود الكاميرا والمتداخلات تُظلَّل والمصغّرة لا تُتابَع وملء الشاشة يمسك الإطار الكامل والفجوات تعود إليه، وكل نافذة مؤطَّرة بحشوة داخل قصّ بنسبة المصدر وتكبير ملاءمة محصور والمركز والتكبير ينعمان عبر تبديلات التركيز، والمقاطع والمكوث والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, windows, duration_s, fps?, width?, height?, max_zoom?, padding_px?, transition_s?, captions?, rendered? | title+windows+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.suggestzoom",
+  "purpose": "بوابة التكبير المقترح والإطار: النقرات ودفعات الكتابة تقترح مقاطع تكبير بمهلة دخول وثبات وتُدمج المتداخلة، وكل مقترح ينتظر قرار قبول أو رفض أو تحرير معلن والمقبول والمحرَّر وحدهما يقودان الكاميرا، والناتج مؤطَّر على لوحة preset بحشوة وخلفية معلنة (تدرّج أو لون أو صورة) والمركز والتكبير ينعمان والقصّ محصور، والمقاطع والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lead_in_s?, hold_s?, typing_burst_keys?, typing_gap_s?, transition_s?, decisions?, preset?, padding_px?, background?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.clickcluster",
+  "purpose": "بوابة تكبير عنقود النقرات والتهدئة: التكبير ينطلق فقط عند عتبة مكانية-زمنية (نقرات كافية داخل نافذة ونصف قطر من مركزها أو دفعة كتابة سريعة) والنقرات دون العتبة تُهمَل وتُعدّ، وكل انطلاق يفتح حلقة ثبات على الهدف والتمرير يفرض تصغيرًا مبكرًا ونافذة تهدئة بعد الحلقة تكبت إعادة الانطلاق وتعدّها، والمركز يتبع الهدف بنابض والتكبير لوغاريتمي والقصّ محصور، والحلقات وتغطية التكبير والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, cluster_clicks?, cluster_window_s?, cluster_radius_px?, cooldown_s?, hold_s?, typing_burst_keys?, typing_gap_s?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.lookspring",
+  "purpose": "بوابة كاميرا المؤشر الاستباقية النابضية: قياس مؤشر بأحداث زمن وموضع ونوع وعنوان يُستوفى خطيًا، وهدف الكاميرا موضع المؤشر بعد زمن استباق فيسبقه الإطار، والهدف داخل منطقة ميتة حول المرساة يثبّتها ويكبت الاهتزاز والخروج يعيد المرساة ويعدّ مشغّلًا، والمركز يتبع بنابض درجة ثانية بصلابة وتخميد والتكبير لوغاريتمي والقصّ محصور، والتقدم ووقت المنطقة الميتة وخطأ المؤشر والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lookahead_s?, deadzone_px?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.camkey",
   "purpose": "بوابة الكاميرا ذات الإطارات المفتاحية: المؤلف يعلن إطارات بزمن ومركز وتكبير ودوران وتخفيف لكل مقطع (خطي وsmoothstep وease وcubic-bezier) وعنوان ونقطة تركيز، وكل مقطع يستوفي المركز ولوغاريتم التكبير والدوران والتركيز إطارًا إطارًا وتثبت الكاميرا قبل الأول وبعد الأخير ويُحصر القصّ داخل الإطار، ومسافة المقطع وسرعتاه ومقاطع الثبات وطول المسار واحتواء التركيز وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
   "inputs": "board{name}, licence, title, keyframes, duration_s, fps?, width?, height?, max_zoom?, captions?, rendered? | title+keyframes+duration_s, accepted?",
@@ -1613,83 +1704,6 @@
   "id": "text.word_track",
   "purpose": "تتبع مواضع الكلمات فوق اللقطة — موضع حتمي لكل كلمة في كل إطار مع بوابات الحدود والتداخل والتوقيت",
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.lookspring",
-  "purpose": "بوابة كاميرا المؤشر الاستباقية النابضية: قياس مؤشر بأحداث زمن وموضع ونوع وعنوان يُستوفى خطيًا، وهدف الكاميرا موضع المؤشر بعد زمن استباق فيسبقه الإطار، والهدف داخل منطقة ميتة حول المرساة يثبّتها ويكبت الاهتزاز والخروج يعيد المرساة ويعدّ مشغّلًا، والمركز يتبع بنابض درجة ثانية بصلابة وتخميد والتكبير لوغاريتمي والقصّ محصور، والتقدم ووقت المنطقة الميتة وخطأ المؤشر والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lookahead_s?, deadzone_px?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.clickcluster",
-  "purpose": "بوابة تكبير عنقود النقرات والتهدئة: التكبير ينطلق فقط عند عتبة مكانية-زمنية (نقرات كافية داخل نافذة ونصف قطر من مركزها أو دفعة كتابة سريعة) والنقرات دون العتبة تُهمَل وتُعدّ، وكل انطلاق يفتح حلقة ثبات على الهدف والتمرير يفرض تصغيرًا مبكرًا ونافذة تهدئة بعد الحلقة تكبت إعادة الانطلاق وتعدّها، والمركز يتبع الهدف بنابض والتكبير لوغاريتمي والقصّ محصور، والحلقات وتغطية التكبير والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, cluster_clicks?, cluster_window_s?, cluster_radius_px?, cooldown_s?, hold_s?, typing_burst_keys?, typing_gap_s?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.suggestzoom",
-  "purpose": "بوابة التكبير المقترح والإطار: النقرات ودفعات الكتابة تقترح مقاطع تكبير بمهلة دخول وثبات وتُدمج المتداخلة، وكل مقترح ينتظر قرار قبول أو رفض أو تحرير معلن والمقبول والمحرَّر وحدهما يقودان الكاميرا، والناتج مؤطَّر على لوحة preset بحشوة وخلفية معلنة (تدرّج أو لون أو صورة) والمركز والتكبير ينعمان والقصّ محصور، والمقاطع والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lead_in_s?, hold_s?, typing_burst_keys?, typing_gap_s?, transition_s?, decisions?, preset?, padding_px?, background?, captions?, rendered? | title+events+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.winfollow",
-  "purpose": "بوابة متابعة النافذة النشطة: النوافذ معلنة بمعرّف وتطبيق وعنوان وامتداد نشاط ومستطيل وترتيب عمق، والأعلى غير المصغّرة تقود الكاميرا والمتداخلات تُظلَّل والمصغّرة لا تُتابَع وملء الشاشة يمسك الإطار الكامل والفجوات تعود إليه، وكل نافذة مؤطَّرة بحشوة داخل قصّ بنسبة المصدر وتكبير ملاءمة محصور والمركز والتكبير ينعمان عبر تبديلات التركيز، والمقاطع والمكوث والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, windows, duration_s, fps?, width?, height?, max_zoom?, padding_px?, transition_s?, captions?, rendered? | title+windows+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.silencecut",
-  "purpose": "بوابة قصّ الوقفات الصامتة: فترات الصمت معلنة بمعرّف وامتداد وذروة dB وعنوان أو مشتقة من عيّنات طاقة معلنة، والمتداخلة تندمج والوقفة عند العتبة تُقصّ إلى حشوة محفوظة والأقصر تبقى كاملة والمقاطع المحفوظة الصغيرة تندمج، وقائمة قرارات التحرير تربط المصدر بالخرج والتعليقات تُعاد خريطتها فتسقط داخل القصّ وتُحصر عبره، ونسبة القصّ وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, intervals, duration_s, fps?, threshold_s?, keep_pad_s?, min_kept_s?, max_cut_fraction?, captions?, speech?, energy_samples?, energy_step_s?, silence_db?, rendered? | title+intervals+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.talkingcut",
-  "purpose": "بوابة قاعدة الكلام في قصّ الشاشة: مقاطع تفريغ معلنة تُصنَّف كلامًا وكتابة وصمتًا وحشوًا وإعادة، فالكلام بسرعته الحقيقية والكتابة مسرّعة بالعامل المعلن والصمت والحشو والإعادات المستبدَلة ساقطة والأخذة الأخيرة باقية، وقائمة قرارات القصّ تربط المصدر بالخرج ونسبة الساقط مقابل سقفها، والتعليقات تُعاد خريطتها عبر سرعة الكتابة فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وتغطية التعليقات والرأس المتكلم تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, segments, duration_s, fps?, typing_speed?, max_drop_fraction?, drop_filler?, drop_retakes?, captions?, head?, rendered? | title+segments+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.undostack",
-  "purpose": "بوابة مكدّس التراجع في قصّ التخطي: عمليات تحرير معلنة (قصّ وتخطٍّ وتشذيب وتقسيم ودمج ونقل) تُعاد تشغيلها بترتيب سجلّ معلن عبر مكدّس تراجع/إعادة، فالتراجع يستعيد الخط الزمني السابق بالضبط والإعادة تطبّق من جديد وتطبيق جديد بعد التراجع يمسح مكدّس الإعادة معدودًا ومسمّى والتراجع أو الإعادة على فارغ يُرفضان ويُعدّان، وقائمة قرارات التحرير النهائية تربط المصدر بالخرج، والتعليقات تُعاد خريطتها فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, ops, duration_s, fps?, history?, captions?, rendered? | title+ops+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.cursorloop",
-  "purpose": "بوابة حلقة المؤشر والارتداد والتمايل: مقاطع قياس مؤشر معلنة بنقاط طريق ووضع حلقة (تكرار يلتفّ وذهاب وإياب ينعكس وارتداد بتسهيل عند الطرفين وتمايل عمودي جيبي يتلاشى عند اللحام) تُجمَّع إلى مواضع لكل إطار، وخطأ إغلاق الحلقة وانقطاع سرعة اللحام يُقاسان لكل مقطع والإغلاق فوق السقف المعلن يحظر، وعدد الارتدادات وأقصى تمايل وطول المسار وذروة السرعة وزمن الخمول وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, segments, duration_s, fps?, captions?, closure_cap_px?, rendered? | title+segments+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.textzoom",
-  "purpose": "بوابة التكبير العالي للنص الصغير: كتل نص معلنة بمستطيل وحجم خط يُشتقّ منها التكبير المطلوب ليبلغ الخط الهدف المقروء محصورًا بسقف ومحدودًا باتساع الكتلة والحشوة داخل قصّ مقفل النسبة، وتُجمَّع لكل إطار قيم التكبير والمركز والقصّ والحجم الفعّال بتخفيف smoothstep، والوضوح قبل/بعد وإطارات دون العتبة وترتيب القراءة وزمن الإبقاء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, blocks, duration_s, fps?, width?, height?, target_px?, max_zoom?, ease_s?, pad_px?, captions?, rendered? | title+blocks+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.inkstudio",
-  "purpose": "بوابة خلايا استوديو الحبر وقشر البصل والتصدير: خلايا إطار-بإطار معلنة بطبقة ومؤلف تُجمَّع إلى ترتيب تسطيح لكل إطار وأشباح قشر بصل (سابق أحمر وتالٍ أخضر بعتامة متناقصة) وتعارضات مؤلفين عند تداخل الطبقة نفسها، وعقد تصدير GIF بقصّ سنتي-ثانية وانحراف وAPNG بكسور تأخير وWebM/MP4 بعدد إطارات وسلسلة PNG بتسمية، وفجوات واحتجازات طويلة وتغطية تعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
-  "inputs": "board{name}, licence, title, cels, duration_s, fps?, width?, height?, onion_before?, onion_after?, onion_alpha?, formats?, captions?, rendered? | title+cels+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.tooncraft",
-  "purpose": "بوابة رموز وعظام السيل: رموز معلنة قابلة لإعادة الاستخدام (حجم ونقطة ارتكاز) مربوطة بشجرة عظام، ووضعيات مفتاحية بزوايا محلية تُستكمل لكل إطار وتُحلّ بحركية أمامية، والجذور وعمق السلسلة والمؤثرات الطرفية وإعادة استخدام الرموز ومدى الزوايا تُقاس، واليتيم والدورة والمرجع المجهول وانتهاك حد المفصل يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (tooncraft symbol bone rig pose forward kinematics joint limit end effector)",
-  "inputs": "board{name}, licence, title, symbols, bones, poses, duration_s, fps?, width?, height?, root_x?, root_y?, captions?, rendered? | title+symbols+bones+poses+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  }
