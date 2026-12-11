@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 276,
+ "count": 277,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 133,
+  "film": 134,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.revdeck",
+   "group": "film",
+   "module": "white_rose.revdeck",
+   "purpose": "بوابة رزمة مراجعة بالتمرير: بطاقات لقطة وفيديو وقبل/بعد ورابط حي بمراجعات ثابتة ومراجع وسائط ومسندين ومشاريع، وقرارات موافقة وتغييرات ولاحقًا مربوطة بالمراجعة المراجعة بالضبط فالموافقة البائتة تحظر، وتنظيف وسائط مقررة أو مستبدلة، ودفعة تصدير جاهزة للمطالبة، وورقة بطاقات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (revdeck review deck swipe card verdict approve changes later revision binding stale approval cleanup export batch auditable)",
+   "inputs": "deck{name}, licence, title, cards, decisions, duration_s, current_revision?, captions?, rendered? | title+cards+decisions+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {deck, licence, title,\ncards, decisions, duration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_revdeck.py",
+   "sample_output": "examples/revdeck_demo.json"
   },
   {
    "id": "film.stepbill",
