@@ -318,7 +318,7 @@ class AutokastCompileTests(unittest.TestCase):
 class AutokastRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.autokast", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 247)
+        self.assertEqual(len(core.HANDLERS), 248)
 
     def test_measure_mode(self):
         payload = bundle()
