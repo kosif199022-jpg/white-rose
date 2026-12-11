@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 280,
+ "count": 281,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 137,
+  "film": 138,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -192,6 +192,18 @@
    "sample_output": null
   },
   {
+   "id": "film.assetgrid",
+   "group": "film",
+   "module": "white_rose.assetgrid",
+   "purpose": "بوابة شبكة الأصول والإصدارات: أصول معلنة بنوع وإصدار حالي وحالة مراجعة ومسؤول وسجلات إصدارات بأزمنة مصدر وتصدير وبصمة ومخرج منشور لكل أصل، والتصدير الأقدم من مصدره بائت ويحظر والمنشور خلف الحالي أو المتغير بعد النشر يحظر وneeds-changes يحظر، وورقة شبكة PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (assetgrid asset version grid current stale export published hash review assignee production tracker auditable)",
+   "inputs": "board{name}, licence, title, assets, versions, published, duration_s, captions?, rendered? | title+assets+versions+published+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nassets, versions, published, duration_s}\nفيُجمَّع هنا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_assetgrid.py",
+   "sample_output": "examples/assetgrid_demo.json"
+  },
+  {
    "id": "film.boardtable",
    "group": "film",
    "module": "white_rose.boardtable",
@@ -200,8 +212,8 @@
    "doc": "حزمة كاملة، أو {board, licence, title,\nrows, covers, exports, duration_s} فيُجمَّع\nهنا (mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
    "status": "implemented_unverified",
    "external_calls": false,
-   "payload_examples": null,
-   "sample_output": null
+   "payload_examples": "tests/test_boardtable.py",
+   "sample_output": "examples/boardtable_demo.json"
   },
   {
    "id": "film.axisline",
