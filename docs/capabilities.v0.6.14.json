@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.cinedeck",
+  "purpose": "بوابة عقد عرض الدروس السينمائي: مخطط دروس معلن بنبضات hook/scene/recap/close بسرد ومرئي يُبلَّط على خط زمني متسلسل، وكلمات السرد تُحوَّل لزمن كلام عند 2.5 كلمة/ث وتُقارن بمدة النبضة، وكل أصل محلي داخل ميزانية البايتات ليبقى العرض ملفًا واحدًا دون اتصال، والخارجي والمجهول وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخط SVG وفصول وبيان قبل الشحن (cinedeck cinematic lesson deck beats narration offline assets)",
+  "inputs": "board{name}, licence, title, lessons, duration_s, captions?, assets?, max_asset_bytes?, rendered? | title+lessons+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.pixvec",
+  "purpose": "بوابة عقد البكسل الطبقي إلى متجه نظيف: طبقات بكسل معلنة تتشارك لوحة واحدة ولوحة ألوان مقفلة تُدمج خلايا حبرها جشعًا إلى مستطيلات قصوى لكل طبقة ولون بمساحة دقيقة تساوي الحبر، ومسار SVG واحد لكل لون مع قياس التوفير مقابل بكسل-مستطيل، وحجب مركّب وإطارات حركة بإزاحات لكل طبقة، والمجهول والمختلف المقاس وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG ومتجه SVG وفصول وبيان قبل الشحن (pixvec layered pixel vector merge rectangles svg paths occlusion frames)",
+  "inputs": "board{name}, licence, title, layers, palette, duration_s, captions?, frames?, min_merge_ratio?, rendered? | title+layers+palette+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.layerforge",
   "purpose": "بوابة عقد تقسيم رسمة واحدة إلى طبقات: طبقات معلنة بأدوار وترتيب z وصناديق ومحاور وآباء وثقة وحجب وترميم وروابط معاملات تُجمَّع مع معاملات ووضعيات إلى مكدّس تجهيز Live2D بتغطية لوحة دقيقة وتناظر عينين وتوسيط فم وتحويلات وضعيات عبر سلسلة الأب، والمفقود والمجهول والدورات والمحجوب بلا ترميم يحظرون، وتغطية التعليقات تُقاس، وورقة PNG ومكدّس SVG وفصول وبيان قبل الشحن (layerforge live2d one drawing layers rig pose bindings symmetry inpaint)",
   "inputs": "board{name}, licence, title, layers, canvas, duration_s, captions?, parameters?, poses?, min_confidence?, max_binding_px?, rendered? | title+layers+canvas+duration_s, accepted?",
