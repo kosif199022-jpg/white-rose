@@ -468,7 +468,7 @@ class RevdeckRegistryTests(unittest.TestCase):
                       revdeck.HANDLERS)
         self.assertIn("film.revdeck", revdeck.INFO)
         if "film.revdeck" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 281)
+            self.assertEqual(len(core.HANDLERS), 282)
             plan = core.plan(
                 "رزمة مراجعة تمرير بطاقات قرارات "
                 "موافقة تغييرات لاحقًا مراجعة ثابتة "

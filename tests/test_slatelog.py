@@ -586,7 +586,7 @@ class SlatelogRegistryTests(unittest.TestCase):
                       slatelog.HANDLERS)
         self.assertIn("film.slatelog", slatelog.INFO)
         if "film.slatelog" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 281)
+            self.assertEqual(len(core.HANDLERS), 282)
             plan = core.plan(
                 "كلاكيت سجل لقطات سيناريو مخطط سطور "
                 "حوار خارج كادر تقييم دائرة تقرير "

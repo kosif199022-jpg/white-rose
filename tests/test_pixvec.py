@@ -385,7 +385,7 @@ class PixvecRegistryTests(unittest.TestCase):
         self.assertIn("film.pixvec", pixvec.HANDLERS)
         self.assertIn("film.pixvec", pixvec.INFO)
         if "film.pixvec" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 281)
+            self.assertEqual(len(core.HANDLERS), 282)
             plan = core.plan(
                 "بكسل طبقي متجه دمج مستطيلات "
                 "pixvec pixel vector merge svg")

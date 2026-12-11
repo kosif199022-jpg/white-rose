@@ -525,7 +525,7 @@ class InkstudioHandlerTests(unittest.TestCase):
 
 class InkstudioRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 281)
+        self.assertEqual(len(core.HANDLERS), 282)
         self.assertIn("film.inkstudio", core.HANDLERS)
 
     def test_plan_selects(self):
