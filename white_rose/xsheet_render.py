@@ -1,10 +1,12 @@
 """Render prepared PNG drawings through a White Rose exposure sheet."""
 import argparse
+from io import BytesIO
 import json
 import math
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryFile
+from zipfile import ZipFile
 
 from PIL import Image
 
@@ -77,16 +79,59 @@ def _load_assets(assets, plan, root):
     return drawings, size
 
 
+def _composites(plan, drawings, size):
+    bottom_to_top = [layer["id"] for layer in plan["layers"]]
+    for row in plan["frames"]:
+        composite = Image.new("RGBA", size)
+        for layer in bottom_to_top:
+            name = row["layers"].get(layer)
+            if name is None:
+                continue
+            xy = row["pegbar"].get(layer, (0, 0))
+            if len(xy) != 2 or not all(math.isfinite(x) for x in xy):
+                raise ValueError("invalid pegbar position")
+            pos = tuple(round(x) for x in xy)
+            if all(abs(x) < bound for x, bound in zip(pos, size)):
+                composite.alpha_composite(drawings[layer, name], dest=pos)
+        yield composite
+
+
+def _write_png_sequence(output, frames, report):
+    # Use fixed entry names; ZIP paths never come from the job or assets.
+    with output.open("xb") as target:
+        try:
+            with ZipFile(target, "w") as archive:
+                for index, composite in enumerate(frames, 1):
+                    png = BytesIO()
+                    composite.save(png, format="PNG")
+                    archive.writestr(f"frames/frame-{index:06d}.png", png.getvalue())
+                archive.writestr("sequence.json", json.dumps(report, ensure_ascii=False))
+        except Exception:
+            target.close()
+            output.unlink(missing_ok=True)
+            raise
+
+
 def export_xsheet(job, output, *, asset_root):
-    """Write a new lossless transparent FFV1/Matroska master; never overwrite."""
+    """Write a new transparent FFV1 master or PNG sequence ZIP."""
     output = Path(output)
-    if output.suffix.lower() != ".mkv" or output.exists():
-        raise ValueError("pick a new .mkv output")
+    kind = output.suffix.lower()
+    if kind not in (".mkv", ".zip") or output.exists():
+        raise ValueError("pick a new .mkv or .zip output")
     plan = _compile(job)
     drawings, size = _load_assets(job.get("assets"), plan, Path(asset_root).resolve())
-    bottom_to_top = [layer["id"] for layer in plan["layers"]]
+    frames = _composites(plan, drawings, size)
     n = len(plan["frames"])
     fps = plan["fps"]
+    report = {
+        "frames": n, "fps": fps, "duration_s": n / fps, "canvas": list(size),
+        "codec": "png" if kind == ".zip" else "ffv1",
+        "alpha": True, "xsheet_sha256": plan["sha256"],
+    }
+    if kind == ".zip":
+        _write_png_sequence(output, frames, report)
+        return report
+
     cmd = [
         "ffmpeg", "-nostdin", "-v", "error", "-xerror",
         "-f", "rawvideo", "-pixel_format", "rgba", "-video_size",
@@ -95,18 +140,7 @@ def export_xsheet(job, output, *, asset_root):
         "-threads:v", "1", "-f", "matroska", "pipe:1",
     ]
     with TemporaryFile() as raw:
-        for row in plan["frames"]:
-            composite = Image.new("RGBA", size)
-            for layer in bottom_to_top:
-                name = row["layers"].get(layer)
-                if name is None:
-                    continue
-                xy = row["pegbar"].get(layer, (0, 0))
-                if len(xy) != 2 or not all(math.isfinite(x) for x in xy):
-                    raise ValueError("invalid pegbar position")
-                pos = tuple(round(x) for x in xy)
-                if all(abs(x) < bound for x, bound in zip(pos, size)):
-                    composite.alpha_composite(drawings[layer, name], dest=pos)
+        for composite in frames:
             raw.write(composite.tobytes())
         raw.seek(0)
         # Reserve a brand-new path; on encoder failure remove only this file.
@@ -118,10 +152,7 @@ def export_xsheet(job, output, *, asset_root):
                 target.close()
                 output.unlink(missing_ok=True)
                 raise ValueError("FFmpeg could not encode the transparent master") from exc
-    return {
-        "frames": n, "fps": fps, "duration_s": n / fps, "canvas": list(size),
-        "codec": "ffv1", "alpha": True, "xsheet_sha256": plan["sha256"],
-    }
+    return report
 
 
 def main(argv=None):
