@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.layerforge",
+  "purpose": "بوابة عقد تقسيم رسمة واحدة إلى طبقات: طبقات معلنة بأدوار وترتيب z وصناديق ومحاور وآباء وثقة وحجب وترميم وروابط معاملات تُجمَّع مع معاملات ووضعيات إلى مكدّس تجهيز Live2D بتغطية لوحة دقيقة وتناظر عينين وتوسيط فم وتحويلات وضعيات عبر سلسلة الأب، والمفقود والمجهول والدورات والمحجوب بلا ترميم يحظرون، وتغطية التعليقات تُقاس، وورقة PNG ومكدّس SVG وفصول وبيان قبل الشحن (layerforge live2d one drawing layers rig pose bindings symmetry inpaint)",
+  "inputs": "board{name}, licence, title, layers, canvas, duration_s, captions?, parameters?, poses?, min_confidence?, max_binding_px?, rendered? | title+layers+canvas+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.framecap",
+  "purpose": "بوابة عقد التقاط الإطارات: مهام التقاط معلنة لكل مشهد بدقة ومقياس جهاز وصيغة ونمط اسم ملف تُجمَّع إلى جدول التقاط دقيق لكل إطار بأزمنة مكمّمة على الشبكة وفائت ومكرر وخارج مدى مسمّى وأسماء ملفات بفحص تصادم وأمان وأحجام مقدّرة، والمجهول وخارج الخط والتصادم يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (framecap frame capture schedule quantise filename collision size estimate)",
+  "inputs": "board{name}, licence, title, jobs, duration_s, captions?, fps?, quantise_tolerance_ms?, max_frame_bytes?, max_total_bytes?, rendered? | title+jobs+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.vecavatar",
   "purpose": "بوابة الأفاتار المتجهي: هيكل أفاتار معلن بأجزاء ومحاور وآباء وفيزيمات وإيماءات بإطارات مفتاحية وخط إشارات كلام وإيماء يُجمَّعان إلى حالة لكل إطار بوضعيات مخففة وفيزيم مندمج تجاوريًا وفتح وعرض فم ورمشات وتمايل رأس وتحويلات عبر سلسلة الآباء، وقمة الإيماءة تُحاذى للمقطع المشدّد، والمجهول والدوري وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (vecavatar vector avatar rig viseme gesture blink apex lip sync)",
   "inputs": "board{name}, licence, title, rig, cues, duration_s, captions?, fps?, blink_period_s?, max_blink_gap_s?, apex_tolerance_ms?, coarticulation_s?, rendered? | title+rig+cues+duration_s, accepted?",
@@ -1732,13 +1746,6 @@
   "id": "text.word_track",
   "purpose": "تتبع مواضع الكلمات فوق اللقطة — موضع حتمي لكل كلمة في كل إطار مع بوابات الحدود والتداخل والتوقيت",
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.framecap",
-  "purpose": "بوابة عقد التقاط الإطارات: مهام التقاط معلنة لكل مشهد بدقة ومقياس جهاز وصيغة ونمط اسم ملف تُجمَّع إلى جدول التقاط دقيق لكل إطار بأزمنة مكمّمة على الشبكة وفائت ومكرر وخارج مدى مسمّى وأسماء ملفات بفحص تصادم وأمان وأحجام مقدّرة، والمجهول وخارج الخط والتصادم يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (framecap frame capture schedule quantise filename collision size estimate)",
-  "inputs": "board{name}, licence, title, jobs, duration_s, captions?, fps?, quantise_tolerance_ms?, max_frame_bytes?, max_total_bytes?, rendered? | title+jobs+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  }
