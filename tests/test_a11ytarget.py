@@ -410,7 +410,7 @@ class A11ytargetGateTests(unittest.TestCase):
 
 class A11ytargetRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 281)
+        self.assertEqual(len(core.HANDLERS), 282)
         self.assertIn("film.a11ytarget", core.HANDLERS)
 
     def test_plan_selects(self):

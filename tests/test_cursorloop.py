@@ -473,7 +473,7 @@ class CursorloopGateTests(unittest.TestCase):
 
 class CursorloopRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 281)
+        self.assertEqual(len(core.HANDLERS), 282)
         self.assertIn("film.cursorloop", core.HANDLERS)
 
     def test_plan_selects(self):

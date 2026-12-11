@@ -360,7 +360,7 @@ class HandlerTests(unittest.TestCase):
 
     def test_registered_and_planned(self):
         self.assertIn("text.arabic_fold", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 281)
+        self.assertEqual(len(core.HANDLERS), 282)
         plan = core.plan("طي عربي بحث تشكيل مطابقة إزاحات")
         self.assertIn("text.arabic_fold",
                       [s["id"] for s in plan["steps"]])
