@@ -185,7 +185,7 @@ class RegistryTests(unittest.TestCase):
         ids = {c["id"] for c in core.capabilities()}
         self.assertIn("text.arabic_copy", ids)
         self.assertIn("text.arabic_shaping", ids)
-        self.assertEqual(len(core.HANDLERS), 289)
+        self.assertEqual(len(core.HANDLERS), 290)
         for cap in core.capabilities():
             if cap["id"].startswith("text.arabic"):
                 self.assertEqual(cap["status"], "implemented_unverified")
