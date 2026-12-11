@@ -371,7 +371,7 @@ class GateTests(unittest.TestCase):
 class RegistrationTests(unittest.TestCase):
     def test_registered_164(self):
         self.assertIn("film.handtime", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 288)
+        self.assertEqual(len(core.HANDLERS), 289)
 
     def test_plan_trigger(self):
         steps = core.plan("توقيت يدوي handtime retime")["steps"]
