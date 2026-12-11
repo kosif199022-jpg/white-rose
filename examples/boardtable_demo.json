@@ -1,0 +1,446 @@
+{
+  "boardtable_failure": {
+    "boardtable_ready": false,
+    "boardtable_verified": true,
+    "by_code": {
+      "boardtable-caption-coverage": 1,
+      "boardtable-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "table",
+        "dialogue",
+        "assets",
+        "voiceover",
+        "covers",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "rows tile in order, overlaps block",
+          "stage": "table",
+          "status": "covered"
+        },
+        {
+          "note": "speaking rate measured per row",
+          "stage": "dialogue",
+          "status": "covered"
+        },
+        {
+          "note": "approved asset required to ship",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "offset plus duration fits the shot",
+          "stage": "voiceover",
+          "status": "covered"
+        },
+        {
+          "note": "vertical 9:16 and horizontal 16:9",
+          "stage": "covers",
+          "status": "covered"
+        },
+        {
+          "note": "format set, captions, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approved_assets": 5,
+      "covers": 2,
+      "exports": 4,
+      "rows": 6,
+      "sha256": "e158bf18a597f39b49dcc37b98918a1c596b5d16c29a75aa9e637cd6201dd60a",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "boardtable-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Yuuhann1999/agent-storyboard, MIT per reporank listing, 406 stars; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "boardtable-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "boardtable: 2 error(s), 0 warning(s), boardtable_ready=False — BLOCKED\n[boardtable-licence] licence 'MIT' is not contract-only (Yuuhann1999/agent-storyboard, MIT per reporank listing, 406 stars; house pattern contract-only, host outside, no code or text copied)\n[boardtable-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "boardtable_success": {
+    "boardtable_ready": true,
+    "boardtable_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "table",
+        "dialogue",
+        "assets",
+        "voiceover",
+        "covers",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "rows tile in order, overlaps block",
+          "stage": "table",
+          "status": "covered"
+        },
+        {
+          "note": "speaking rate measured per row",
+          "stage": "dialogue",
+          "status": "covered"
+        },
+        {
+          "note": "approved asset required to ship",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "offset plus duration fits the shot",
+          "stage": "voiceover",
+          "status": "covered"
+        },
+        {
+          "note": "vertical 9:16 and horizontal 16:9",
+          "stage": "covers",
+          "status": "covered"
+        },
+        {
+          "note": "format set, captions, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_assets": 5,
+      "covers": 2,
+      "exports": 4,
+      "rows": 6,
+      "sha256": "d2e9337ed146dbd41acbbc30a27855b6a4a99d82569dec13efaca67f58defdb1",
+      "ship_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "boardtable: 0 error(s), 0 warning(s), boardtable_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "boardtable_warnings": {
+    "boardtable_ready": true,
+    "boardtable_verified": true,
+    "by_code": {
+      "boardtable-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "table",
+        "dialogue",
+        "assets",
+        "voiceover",
+        "covers",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "rows tile in order, overlaps block",
+          "stage": "table",
+          "status": "covered"
+        },
+        {
+          "note": "speaking rate measured per row",
+          "stage": "dialogue",
+          "status": "covered"
+        },
+        {
+          "note": "approved asset required to ship",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "offset plus duration fits the shot",
+          "stage": "voiceover",
+          "status": "covered"
+        },
+        {
+          "note": "vertical 9:16 and horizontal 16:9",
+          "stage": "covers",
+          "status": "covered"
+        },
+        {
+          "note": "format set, captions, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_assets": 5,
+      "covers": 2,
+      "exports": 4,
+      "rows": 6,
+      "sha256": "2d46bce0a69bb5146d3b4cac3c9315bce172e967d1ed9b9b2a269c50e0d0a32f",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "boardtable-unlabelled",
+        "guarantee": "table",
+        "hint": "label every row and cover",
+        "message": "unlabelled row/cover(s) ['s-open', 's-walk', 's-hands', 's-sea', 's-face', 's-end']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "boardtable: 0 error(s), 1 warning(s), boardtable_ready=True — SHIPS\n[boardtable-unlabelled] unlabelled row/cover(s) ['s-open', 's-walk', 's-hands', 's-sea', 's-face', 's-end']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 280,
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "covers": [
+      {
+        "aspect": 0.5625,
+        "aspect_ok": true,
+        "height": 1920.0,
+        "id": "cover-v",
+        "label": "vertical cover",
+        "orientation": "vertical",
+        "shot": "s-open",
+        "width": 1080.0
+      },
+      {
+        "aspect": 1.777778,
+        "aspect_ok": true,
+        "height": 1080.0,
+        "id": "cover-h",
+        "label": "horizontal cover",
+        "orientation": "horizontal",
+        "shot": "s-face",
+        "width": 1920.0
+      }
+    ],
+    "duration_s": 12.0,
+    "exports": [
+      "markdown",
+      "html",
+      "word",
+      "plain-text"
+    ],
+    "rows": [
+      {
+        "asset_status": "approved",
+        "description": "wide shot of the harbour at dawn",
+        "dialogue": "the harbour wakes at dawn",
+        "dialogue_words": 5,
+        "duration_s": 2.0,
+        "end_s": 2.0,
+        "id": "s-open",
+        "label": "opening wide",
+        "method": "generate",
+        "notes": "pacing beat 1",
+        "order": 1.0,
+        "speaking_wps": 2.5,
+        "start_s": 0.0,
+        "voiceover_duration_s": 1.6,
+        "voiceover_offset_s": 0.2
+      },
+      {
+        "asset_status": "approved",
+        "description": "tracking shot along the quay",
+        "dialogue": "we walk to the market",
+        "dialogue_words": 5,
+        "duration_s": 2.0,
+        "end_s": 4.0,
+        "id": "s-walk",
+        "label": "walk to market",
+        "method": "upload",
+        "notes": "pacing beat 2",
+        "order": 2.0,
+        "speaking_wps": 2.5,
+        "start_s": 2.0,
+        "voiceover_duration_s": 1.6,
+        "voiceover_offset_s": 0.2
+      },
+      {
+        "asset_status": "approved",
+        "description": "close on hands sketching the boat",
+        "dialogue": "every line tells a story",
+        "dialogue_words": 5,
+        "duration_s": 2.0,
+        "end_s": 6.0,
+        "id": "s-hands",
+        "label": "hands sketching",
+        "method": "draw",
+        "notes": "pacing beat 3",
+        "order": 3.0,
+        "speaking_wps": 2.5,
+        "start_s": 4.0,
+        "voiceover_duration_s": 1.6,
+        "voiceover_offset_s": 0.2
+      },
+      {
+        "asset_status": "approved",
+        "description": "waves rolling under grey light",
+        "dialogue": "the sea keeps its rhythm",
+        "dialogue_words": 5,
+        "duration_s": 2.0,
+        "end_s": 8.0,
+        "id": "s-sea",
+        "label": "sea stock shot",
+        "method": "stock",
+        "notes": "pacing beat 4",
+        "order": 4.0,
+        "speaking_wps": 2.5,
+        "start_s": 6.0,
+        "voiceover_duration_s": 1.6,
+        "voiceover_offset_s": 0.2
+      },
+      {
+        "asset_status": "approved",
+        "description": "portrait by the workshop window",
+        "dialogue": "she smiles at the plan",
+        "dialogue_words": 5,
+        "duration_s": 2.0,
+        "end_s": 10.0,
+        "id": "s-face",
+        "label": "face in window light",
+        "method": "generate",
+        "notes": "pacing beat 5",
+        "order": 5.0,
+        "speaking_wps": 2.5,
+        "start_s": 8.0,
+        "voiceover_duration_s": 1.6,
+        "voiceover_offset_s": 0.2
+      },
+      {
+        "asset_status": "none",
+        "description": "title card over the harbour",
+        "dialogue": "",
+        "dialogue_words": 0,
+        "duration_s": 2.0,
+        "end_s": 12.0,
+        "id": "s-end",
+        "label": "closing card",
+        "method": "none",
+        "notes": "pacing beat 6",
+        "order": 6.0,
+        "speaking_wps": 0.0,
+        "start_s": 10.0,
+        "voiceover_duration_s": null,
+        "voiceover_offset_s": null
+      }
+    ],
+    "sha256": "d2e9337ed146dbd41acbbc30a27855b6a4a99d82569dec13efaca67f58defdb1",
+    "stats": {
+      "approved_assets": 5,
+      "asset_draft": [],
+      "asset_missing": [],
+      "asset_mix": {
+        "approved": 5,
+        "none": 1
+      },
+      "asset_unused": [],
+      "bad_covers": [],
+      "bad_rows": [],
+      "caption_coverage": 1.0,
+      "cover_aspect_bad": [],
+      "covers": 2,
+      "covers_missing": [],
+      "dialogue_fast": [],
+      "dialogue_too_fast": [],
+      "dialogue_without_voiceover": [],
+      "dialogue_words": 25,
+      "duplicate_covers": [],
+      "duplicate_label_text": {},
+      "duplicate_orders": [],
+      "duplicate_rows": [],
+      "export_unknown": [],
+      "exports": 4,
+      "exports_missing": [],
+      "fast_captions": [],
+      "gaps": [],
+      "method_mix": {
+        "draw": 1,
+        "generate": 2,
+        "none": 1,
+        "stock": 1,
+        "upload": 1
+      },
+      "no_covers": false,
+      "no_description": [],
+      "no_exports": false,
+      "no_rows": false,
+      "orientations_present": [
+        "horizontal",
+        "vertical"
+      ],
+      "overlaps": [],
+      "rows": 6,
+      "ship_ready": true,
+      "timeline_coverage": 1.0,
+      "timeline_outside": [],
+      "unknown_shots": [],
+      "unlabelled": [],
+      "voiceover_spill": [],
+      "voiceover_without_dialogue": []
+    },
+    "title": "boardtable-demo"
+  },
+  "sha256": "280e0279cf8d577405ba634781fd7d41fc96a316bec3dac66c7f6c4feac3210e"
+}
