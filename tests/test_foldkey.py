@@ -281,7 +281,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.foldkey", core.HANDLERS)
         self.assertIn("film.foldkey", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 279)
+        self.assertEqual(len(core.HANDLERS), 280)
 
     def test_handler_measure_mode(self):
         r = core.HANDLERS["film.foldkey"]({

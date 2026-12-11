@@ -247,7 +247,7 @@ class GateTests(unittest.TestCase):
 class RegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.cueseg", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 279)
+        self.assertEqual(len(core.HANDLERS), 280)
 
     def test_handler_segment_mode(self):
         r = core.HANDLERS["film.cueseg"]({
