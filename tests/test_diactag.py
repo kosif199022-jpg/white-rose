@@ -295,7 +295,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.diactag", core.HANDLERS)
         self.assertIn("film.diactag", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 262)
+        self.assertEqual(len(core.HANDLERS), 264)
 
     def test_handler_apply_mode(self):
         r = core.HANDLERS["film.diactag"]({
