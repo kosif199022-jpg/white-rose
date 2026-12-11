@@ -420,7 +420,7 @@ class ClickclusterGateTests(unittest.TestCase):
 
 class ClickclusterRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 268)
+        self.assertEqual(len(core.HANDLERS), 269)
         self.assertIn("film.clickcluster", core.HANDLERS)
 
     def test_plan_selects(self):
