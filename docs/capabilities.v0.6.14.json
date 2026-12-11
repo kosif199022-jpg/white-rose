@@ -1615,5 +1615,33 @@
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.lookspring",
+  "purpose": "بوابة كاميرا المؤشر الاستباقية النابضية: قياس مؤشر بأحداث زمن وموضع ونوع وعنوان يُستوفى خطيًا، وهدف الكاميرا موضع المؤشر بعد زمن استباق فيسبقه الإطار، والهدف داخل منطقة ميتة حول المرساة يثبّتها ويكبت الاهتزاز والخروج يعيد المرساة ويعدّ مشغّلًا، والمركز يتبع بنابض درجة ثانية بصلابة وتخميد والتكبير لوغاريتمي والقصّ محصور، والتقدم ووقت المنطقة الميتة وخطأ المؤشر والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lookahead_s?, deadzone_px?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.clickcluster",
+  "purpose": "بوابة تكبير عنقود النقرات والتهدئة: التكبير ينطلق فقط عند عتبة مكانية-زمنية (نقرات كافية داخل نافذة ونصف قطر من مركزها أو دفعة كتابة سريعة) والنقرات دون العتبة تُهمَل وتُعدّ، وكل انطلاق يفتح حلقة ثبات على الهدف والتمرير يفرض تصغيرًا مبكرًا ونافذة تهدئة بعد الحلقة تكبت إعادة الانطلاق وتعدّها، والمركز يتبع الهدف بنابض والتكبير لوغاريتمي والقصّ محصور، والحلقات وتغطية التكبير والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, cluster_clicks?, cluster_window_s?, cluster_radius_px?, cooldown_s?, hold_s?, typing_burst_keys?, typing_gap_s?, stiffness?, damping_ratio?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.suggestzoom",
+  "purpose": "بوابة التكبير المقترح والإطار: النقرات ودفعات الكتابة تقترح مقاطع تكبير بمهلة دخول وثبات وتُدمج المتداخلة، وكل مقترح ينتظر قرار قبول أو رفض أو تحرير معلن والمقبول والمحرَّر وحدهما يقودان الكاميرا، والناتج مؤطَّر على لوحة preset بحشوة وخلفية معلنة (تدرّج أو لون أو صورة) والمركز والتكبير ينعمان والقصّ محصور، والمقاطع والمسار والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, events, duration_s, fps?, width?, height?, zoom?, max_zoom?, lead_in_s?, hold_s?, typing_burst_keys?, typing_gap_s?, transition_s?, decisions?, preset?, padding_px?, background?, captions?, rendered? | title+events+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.winfollow",
+  "purpose": "بوابة متابعة النافذة النشطة: النوافذ معلنة بمعرّف وتطبيق وعنوان وامتداد نشاط ومستطيل وترتيب عمق، والأعلى غير المصغّرة تقود الكاميرا والمتداخلات تُظلَّل والمصغّرة لا تُتابَع وملء الشاشة يمسك الإطار الكامل والفجوات تعود إليه، وكل نافذة مؤطَّرة بحشوة داخل قصّ بنسبة المصدر وتكبير ملاءمة محصور والمركز والتكبير ينعمان عبر تبديلات التركيز، والمقاطع والمكوث والاحتواء وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, windows, duration_s, fps?, width?, height?, max_zoom?, padding_px?, transition_s?, captions?, rendered? | title+windows+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
