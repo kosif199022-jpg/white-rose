@@ -91,6 +91,13 @@
     "external_calls": false
   },
   {
+    "id": "film.contmem",
+    "purpose": "بوابة ذاكرة استمرارية الإنتاج: مراجع شخصيات بخصائص مؤكدة وقواعد استمرارية تنشط من ترتيب لقطة وتُطبَّق على مطالبات اللقطات التالية ومراقب يفحص الخصائص المرصودة لكل لقطة ضد القواعد النشطة ودرجة مطابقة لكل لقطة وموضوع وتصحيح مبدع يصبح قاعدة قابلة لإعادة الاستخدام في ذاكرة الإنتاج، وانتهاك وتصحيح غير مغلق وقاعدة نشطة غائبة من مطالبة يحظرون، وورقة لقطات PNG ومخطط SVG وفصول وبيان وقواعد JSON وCSV قبل الشحن (contmem continuity memory production reference confirmed attributes rule from-order prompt monitor match score correction reusable auditable)",
+    "inputs": "memory{name}, licence, title, references, rules, shots, corrections, duration_s, captions?, rendered? | title+references+rules+shots+corrections+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.xsheet",
     "purpose": "بوابة ورقة التعريض متعددة الطبقات: طبقات معلنة بمخزون رسوم ومقاطع hold وsequence وcycle وboil وtween بخطوات ones/twos/threes ووضع loop/swing وجداول تباعد even/halves/thirds ومعدِّلات repeat وreverse وmirror وtime-stretch وpegbar تُوسَّع إلى خريطة رسم لكل إطار لكل طبقة وقائمة إطارات JSON وCSV، والمجهول والمكرر والسيئ وخارج الخط يحظرون، وورقة طبقات PNG ومخطط SVG وفصول وبيان قبل الشحن (xsheet exposure sheet layers segments drawings hold sequence cycle swing boil tween spacing modifiers pegbar frames)",
     "inputs": "sheet{name}, licence, title, layers, segments, duration_s, fps?, captions?, max_hold_frames?, rendered? | title+layers+segments+duration_s, accepted?",
