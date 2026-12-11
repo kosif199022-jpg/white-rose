@@ -339,7 +339,7 @@ class HandlerTests(unittest.TestCase):
 
     def test_registered_and_planned(self):
         self.assertIn("film.text_on_path", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 254)
+        self.assertEqual(len(core.HANDLERS), 255)
         plan = core.plan("نص الدعاء على قوس منحنى")
         self.assertIn("film.text_on_path",
                       [s["id"] for s in plan["steps"]])
