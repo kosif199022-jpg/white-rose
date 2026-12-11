@@ -108,8 +108,8 @@ Some tests need FFmpeg, fonts or other programs and fail or skip without them.
 python tools/build_release.py            # writes dist/White-Rose-<version>.zip
 ```
 
-Build from a clean Git checkout, not from an extracted ZIP. If you change
-the registry, regenerate and commit `capabilities.json` before building.
+Build from a clean Git checkout, not from an extracted ZIP. The builder
+generates its index from the same committed runtime that goes into the ZIP.
 The archive only includes allowlisted runtime files and reads their bytes
 from the commit. It omits source inventories, work notes, old releases and
 most examples and tests. It includes a runtime index and a SHA-256 manifest.

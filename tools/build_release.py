@@ -13,6 +13,7 @@ import json
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import zipfile
 from pathlib import Path
 
@@ -58,7 +59,7 @@ def _clean_commit():
 
 
 def _included(name):
-    if name in REQUIRED or name in EXTRAS or name == "capabilities.json":
+    if name in REQUIRED or name in EXTRAS:
         return True
     return (name.startswith("white_rose/")
             and all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
@@ -83,6 +84,26 @@ def _snapshot(commit):
     return files, modes
 
 
+def _generate_index(payloads):
+    # Generate from the exact runtime that will be shipped, not from the
+    # parent worktree or the older index committed by a parallel branch.
+    with TemporaryDirectory(prefix="white-rose-index-") as directory:
+        root = Path(directory)
+        for name, content in payloads.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-c",
+             "import sys; sys.path.insert(0, sys.argv[1]); "
+             "from white_rose import agent_index; "
+             "sys.stdout.buffer.write(agent_index.render().encode('utf-8'))",
+             str(root)],
+            cwd=root, check=True, capture_output=True, timeout=120,
+        )
+        return json.loads(result.stdout)
+
+
 def _index_bytes(index, bundled):
     for row in index["capabilities"]:
         for key in ("payload_examples", "sample_output"):
@@ -94,10 +115,10 @@ def _index_bytes(index, bundled):
 def build(out_dir):
     commit = _clean_commit()
     payloads, modes = _snapshot(commit)
-    missing = set(REQUIRED + ("capabilities.json",)) - payloads.keys()
+    missing = set(REQUIRED) - payloads.keys()
     if missing:
         raise SystemExit("missing required files: " + ", ".join(sorted(missing)))
-    index = json.loads(payloads["capabilities.json"])
+    index = _generate_index(payloads)
     version = index["version"]
     if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}(?:[-+][A-Za-z0-9.-]+)?", version):
         raise SystemExit("invalid committed release version")

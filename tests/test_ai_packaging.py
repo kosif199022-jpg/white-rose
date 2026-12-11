@@ -161,7 +161,8 @@ class ReleaseSourceTests(unittest.TestCase):
             def git(*args):
                 subprocess.run(["git", "-C", str(root), *args], check=True,
                                capture_output=True)
-            write("capabilities.json", json.dumps({
+            write("capabilities.json", "stale standing index")
+            fixture = json.dumps({
                 "version": "1.2.3", "count": 1, "requirements": {
                     "optional_programs": {}, "optional_python": {},
                 }, "capabilities": [{
@@ -169,7 +170,8 @@ class ReleaseSourceTests(unittest.TestCase):
                     "payload_examples": "examples/prompt.json",
                     "sample_output": "docs/sources.lock.json",
                 }],
-            }))
+            })
+            write("white_rose/agent_index.py", "def render(): return " + repr(fixture))
             for name in build_release.REQUIRED + ("docs/sources.lock.json",
                     "examples/prompt.json", ".gitignore", "local.note", "white_rose/native.rb"):
                 write(name, "ignored.local\n" if name == ".gitignore" else "synthetic")
