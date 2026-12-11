@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 286,
+ "count": 287,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 143,
+  "film": 144,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.toontime",
+   "group": "film",
+   "module": "white_rose.toontime",
+   "purpose": "بوابة نموذج توقيت الكرتون: عقد جدول توقيت معلن بأفعال بممثل وإطاري بداية ونهاية ومراحل anticipation وaction وovershoot وsettle تجمع بالضبط إلى المدة وتعريض ones وtwos وthrees برسوم مكشوفة وإطارات محتجزة محسوبة ومسافات easing بمواضع على القوس وsquash مربوط بالسرعة ومجسّات مرحلة وموضع تُتحقق ضد النموذج المحسوب، وورقة توقيت PNG ومخطط SVG وتقرير جدول توقيت وبيان وتصدير JSON وCSV قبل الشحن (toontime cartoon timing chart action actor anticipation overshoot settle exposure ones twos threes easing spacing arc squash smear moving hold probe overlap storyboard ship auditable)",
+   "inputs": "board{name}, licence, title, actions, duration_s, probes?, captions?, fps?, width?, height?, hold_min?, rendered? | title+actions+duration_s, accepted?",
+   "doc": "حكم film.toontime على حزمة معلنة.\n\nبحمولة فيها title وactions وduration_s بلا\nrendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_toontime.py",
+   "sample_output": "examples/toontime_demo.json"
   },
   {
    "id": "film.rigbridge",
