@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 284,
+ "count": 285,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 141,
+  "film": 142,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.frameeval",
+   "group": "film",
+   "module": "white_rose.frameeval",
+   "purpose": "بوابة تقييم الإطار: عقد تقييم نقي لوثيقة طبقات معلنة بأنواع normal وguide وmask وmasked وfolder وmotion_guide وaudio وcamera وإطارات مفتاحية بتخفيفات، حالة أي إطار دالة حتمية من الوثيقة، الدليل والكاميرا خارج الرسم والقناع لا يُرسم والمقنّعة بلا قناع سابق تحظر والمجسّات المرئية تُتحقق ضد التقييم الفعلي، وورقة طبقات PNG ومخطط SVG وتقرير طبقات وبيان وتصدير JSON وCSV قبل الشحن (frameeval frame evaluation pure function layer keyframe easing mask masked guide probe visible deterministic storyboard ship auditable)",
+   "inputs": "board{name}, licence, title, layers, duration_s, format?, project_format?, probes?, captions?, fps?, width?, height?, rendered? | title+layers+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nlayers, duration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_frameeval.py",
+   "sample_output": "examples/frameeval_demo.json"
   },
   {
    "id": "film.codeframe",
