@@ -1,0 +1,607 @@
+{
+ "capabilities": 266,
+ "reelcue_failure": {
+  "by_code": {
+   "reelcue-caption-coverage": 1,
+   "reelcue-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "cues",
+    "grid",
+    "overlap",
+    "ducking",
+    "headroom",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kinds, spans, gain, fades, key/mode",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "tempo, bars/beats, hit offsets",
+     "stage": "grid",
+     "status": "covered"
+    },
+    {
+     "note": "same-kind clashes, score gaps",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "dialogue windows, duck depth/timing",
+     "stage": "ducking",
+     "status": "covered"
+    },
+    {
+     "note": "peak estimate, cue-sheet JSON/CSV",
+     "stage": "headroom",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "cues": 5,
+   "headroom_db": 7.105307,
+   "hit_points": 6,
+   "sha256": "0a51e9a5b49e76caa46d487672c9583198736ee23b6b2a51f3acb8b33cd3b881"
+  },
+  "findings": [
+   {
+    "code": "reelcue-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (bmz404/ReelCue MIT per listing only, licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "reelcue-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "reelcue_ready": false,
+  "reelcue_verified": true,
+  "text": "reelcue: 2 error(s), 0 warning(s), reelcue_ready=False — BLOCKED\n[reelcue-licence] licence 'MIT' is not contract-only (bmz404/ReelCue MIT per listing only, licence unverified; host outside, no code copied)\n[reelcue-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "reelcue_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "cues",
+    "grid",
+    "overlap",
+    "ducking",
+    "headroom",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kinds, spans, gain, fades, key/mode",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "tempo, bars/beats, hit offsets",
+     "stage": "grid",
+     "status": "covered"
+    },
+    {
+     "note": "same-kind clashes, score gaps",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "dialogue windows, duck depth/timing",
+     "stage": "ducking",
+     "status": "covered"
+    },
+    {
+     "note": "peak estimate, cue-sheet JSON/CSV",
+     "stage": "headroom",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 5,
+   "headroom_db": 7.105307,
+   "hit_points": 6,
+   "sha256": "b1da90d6bb9fe0dfe9e034eb0470de0d9475db1a0196fb49a5c8cb85fe205643"
+  },
+  "findings": [],
+  "ok": true,
+  "reelcue_ready": true,
+  "reelcue_verified": true,
+  "text": "reelcue: 0 error(s), 0 warning(s), reelcue_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "reelcue_warnings": {
+  "by_code": {
+   "reelcue-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "cues",
+    "grid",
+    "overlap",
+    "ducking",
+    "headroom",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kinds, spans, gain, fades, key/mode",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "tempo, bars/beats, hit offsets",
+     "stage": "grid",
+     "status": "covered"
+    },
+    {
+     "note": "same-kind clashes, score gaps",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "dialogue windows, duck depth/timing",
+     "stage": "ducking",
+     "status": "covered"
+    },
+    {
+     "note": "peak estimate, cue-sheet JSON/CSV",
+     "stage": "headroom",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 5,
+   "headroom_db": 7.105307,
+   "hit_points": 6,
+   "sha256": "5cc6d1b5ff53d3a76649a46b3730246e8615b597df0169f8611c0abf87367168"
+  },
+  "findings": [
+   {
+    "code": "reelcue-unlabelled",
+    "guarantee": "cues",
+    "hint": "label every cue and dialogue window",
+    "message": "unlabelled id(s) ['amb1', 'score1', 'sfx1', 'score2', 'sting1']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "reelcue_ready": true,
+  "reelcue_verified": true,
+  "text": "reelcue: 0 error(s), 1 warning(s), reelcue_ready=True — SHIPS\n[reelcue-unlabelled] unlabelled id(s) ['amb1', 'score1', 'sfx1', 'score2', 'sting1']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 6.0,
+    "start_s": 0.0,
+    "text": "the theme opens over dialogue",
+    "words_per_s": 0.833333
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 6.0,
+    "text": "then closing sting lands",
+    "words_per_s": 0.666667
+   }
+  ],
+  "cues": [
+   {
+    "bar_s": null,
+    "bars": null,
+    "beat_s": null,
+    "beats_per_bar": 4,
+    "duck_db": -12.0,
+    "duck_under_dialogue": false,
+    "duration_s": 12.0,
+    "end_s": 12.0,
+    "fade_in_s": 0.5,
+    "fade_out_s": 0.5,
+    "gain_db": -30.0,
+    "hit_points": [],
+    "id": "amb1",
+    "key": "",
+    "kind": "ambience",
+    "label": "room tone",
+    "mode": "",
+    "start_offset_ms": 0.0,
+    "start_s": 0.0,
+    "tempo_bpm": null
+   },
+   {
+    "bar_s": 2.0,
+    "bars": 3.0,
+    "beat_s": 0.5,
+    "beats_per_bar": 4,
+    "duck_db": -12.0,
+    "duck_under_dialogue": true,
+    "duration_s": 6.0,
+    "end_s": 6.0,
+    "fade_in_s": 0.25,
+    "fade_out_s": 0.25,
+    "gain_db": -14.0,
+    "hit_points": [
+     {
+      "bar": 1,
+      "beat": 1,
+      "label": "downbeat",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 0.0,
+      "time_s": 0.0
+     },
+     {
+      "bar": 2,
+      "beat": 1,
+      "label": "door opens",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 2.0,
+      "time_s": 2.0
+     },
+     {
+      "bar": 3,
+      "beat": 1,
+      "label": "reveal",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 4.0,
+      "time_s": 4.0
+     }
+    ],
+    "id": "score1",
+    "key": "C",
+    "kind": "score",
+    "label": "opening theme",
+    "mode": "major",
+    "start_offset_ms": 0.0,
+    "start_s": 0.0,
+    "tempo_bpm": 120.0
+   },
+   {
+    "bar_s": null,
+    "bars": null,
+    "beat_s": null,
+    "beats_per_bar": 4,
+    "duck_db": -12.0,
+    "duck_under_dialogue": false,
+    "duration_s": 0.5,
+    "end_s": 2.5,
+    "fade_in_s": 0.0,
+    "fade_out_s": 0.0,
+    "gain_db": -18.0,
+    "hit_points": [],
+    "id": "sfx1",
+    "key": "",
+    "kind": "sfx",
+    "label": "door creak",
+    "mode": "",
+    "start_offset_ms": 0.0,
+    "start_s": 2.0,
+    "tempo_bpm": null
+   },
+   {
+    "bar_s": 2.0,
+    "bars": 3.0,
+    "beat_s": 0.5,
+    "beats_per_bar": 4,
+    "duck_db": -12.0,
+    "duck_under_dialogue": true,
+    "duration_s": 6.0,
+    "end_s": 12.0,
+    "fade_in_s": 0.25,
+    "fade_out_s": 0.5,
+    "gain_db": -16.0,
+    "hit_points": [
+     {
+      "bar": 2,
+      "beat": 1,
+      "label": "turn",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 8.0,
+      "time_s": 8.0
+     },
+     {
+      "bar": 3,
+      "beat": 1,
+      "label": "farewell",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 10.0,
+      "time_s": 10.0
+     }
+    ],
+    "id": "score2",
+    "key": "G",
+    "kind": "score",
+    "label": "closing theme",
+    "mode": "major",
+    "start_offset_ms": 0.0,
+    "start_s": 6.0,
+    "tempo_bpm": 120.0
+   },
+   {
+    "bar_s": 2.0,
+    "bars": 0.5,
+    "beat_s": 0.5,
+    "beats_per_bar": 4,
+    "duck_db": -12.0,
+    "duck_under_dialogue": false,
+    "duration_s": 1.0,
+    "end_s": 11.0,
+    "fade_in_s": 0.0,
+    "fade_out_s": 0.0,
+    "gain_db": -12.0,
+    "hit_points": [
+     {
+      "bar": 1,
+      "beat": 1,
+      "label": "hit",
+      "off_grid": false,
+      "offset_ms": 0.0,
+      "snapped_s": 10.0,
+      "time_s": 10.0
+     }
+    ],
+    "id": "sting1",
+    "key": "C",
+    "kind": "sting",
+    "label": "final sting",
+    "mode": "major",
+    "start_offset_ms": 0.0,
+    "start_s": 10.0,
+    "tempo_bpm": 120.0
+   }
+  ],
+  "dialogue": [
+   {
+    "duration_s": 2.0,
+    "end_s": 3.0,
+    "id": "dlg1",
+    "label": "greeting",
+    "start_s": 1.0
+   },
+   {
+    "duration_s": 2.0,
+    "end_s": 9.0,
+    "id": "dlg2",
+    "label": "farewell line",
+    "start_s": 7.0
+   }
+  ],
+  "ducking": [
+   {
+    "cue": "amb1",
+    "dialogue": "dlg1",
+    "duck_db": 0.0,
+    "ducked": false,
+    "effective_gain_db": -30.0,
+    "end_s": 3.0,
+    "overlap_s": 2.0,
+    "start_s": 1.0
+   },
+   {
+    "cue": "amb1",
+    "dialogue": "dlg2",
+    "duck_db": 0.0,
+    "ducked": false,
+    "effective_gain_db": -30.0,
+    "end_s": 9.0,
+    "overlap_s": 2.0,
+    "start_s": 7.0
+   },
+   {
+    "cue": "score1",
+    "dialogue": "dlg1",
+    "duck_db": -12.0,
+    "ducked": true,
+    "effective_gain_db": -26.0,
+    "end_s": 3.0,
+    "overlap_s": 2.0,
+    "start_s": 1.0
+   },
+   {
+    "cue": "sfx1",
+    "dialogue": "dlg1",
+    "duck_db": 0.0,
+    "ducked": false,
+    "effective_gain_db": -18.0,
+    "end_s": 2.5,
+    "overlap_s": 0.5,
+    "start_s": 2.0
+   },
+   {
+    "cue": "score2",
+    "dialogue": "dlg2",
+    "duck_db": -12.0,
+    "ducked": true,
+    "effective_gain_db": -28.0,
+    "end_s": 9.0,
+    "overlap_s": 2.0,
+    "start_s": 7.0
+   }
+  ],
+  "duration_s": 12.0,
+  "fps": 24,
+  "overlaps": [
+   {
+    "a": "amb1",
+    "b": "score1",
+    "clash": false,
+    "end_s": 6.0,
+    "kinds": [
+     "ambience",
+     "score"
+    ],
+    "overlap_s": 6.0,
+    "start_s": 0.0
+   },
+   {
+    "a": "amb1",
+    "b": "sfx1",
+    "clash": false,
+    "end_s": 2.5,
+    "kinds": [
+     "ambience",
+     "sfx"
+    ],
+    "overlap_s": 0.5,
+    "start_s": 2.0
+   },
+   {
+    "a": "amb1",
+    "b": "score2",
+    "clash": false,
+    "end_s": 12.0,
+    "kinds": [
+     "ambience",
+     "score"
+    ],
+    "overlap_s": 6.0,
+    "start_s": 6.0
+   },
+   {
+    "a": "amb1",
+    "b": "sting1",
+    "clash": false,
+    "end_s": 11.0,
+    "kinds": [
+     "ambience",
+     "sting"
+    ],
+    "overlap_s": 1.0,
+    "start_s": 10.0
+   },
+   {
+    "a": "score1",
+    "b": "sfx1",
+    "clash": false,
+    "end_s": 2.5,
+    "kinds": [
+     "score",
+     "sfx"
+    ],
+    "overlap_s": 0.5,
+    "start_s": 2.0
+   },
+   {
+    "a": "score2",
+    "b": "sting1",
+    "clash": false,
+    "end_s": 11.0,
+    "kinds": [
+     "score",
+     "sting"
+    ],
+    "overlap_s": 1.0,
+    "start_s": 10.0
+   }
+  ],
+  "score_gaps": [],
+  "sha256": "b1da90d6bb9fe0dfe9e034eb0470de0d9475db1a0196fb49a5c8cb85fe205643",
+  "stats": {
+   "bad_cues": [],
+   "bad_dialogue": [],
+   "bad_tempos": [],
+   "caption_coverage": 1.0,
+   "clashes": [],
+   "cues": 5,
+   "dialogue_windows": 2,
+   "ducked_windows": 2,
+   "duplicate_cues": [],
+   "duplicate_labels": {},
+   "fast_captions": [],
+   "fast_tempos": [],
+   "gap_cues": [],
+   "headroom_db": 7.105307,
+   "hit_off_grid": [],
+   "hit_points": 6,
+   "kinds": {
+    "ambience": 1,
+    "score": 2,
+    "sfx": 1,
+    "sting": 1
+   },
+   "long_cues": [],
+   "masking": [],
+   "max_hit_offset_ms": 0.0,
+   "no_cues": false,
+   "out_of_order": false,
+   "overlaps": 6,
+   "peak_at_s": 10.0,
+   "peak_linear": 0.441301,
+   "score_coverage": 1.0,
+   "score_gap_s": 0,
+   "tight_headroom": false,
+   "timeline_outside": [],
+   "total_frames": 288,
+   "unlabelled": [],
+   "unused_dialogue": []
+  },
+  "title": "cue-demo"
+ },
+ "sha256": "4e52f1641e6f4aab5149c970981a25c804fbfa31f990735c783f42d317739f00"
+}
