@@ -1,0 +1,506 @@
+{
+ "capabilities": 243,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "good morning friend"
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "learn today see you"
+   }
+  ],
+  "cues": [
+   {
+    "chars": 20,
+    "cps": 6.666667,
+    "decision": "approve",
+    "dub": {
+     "fit_ratio": 0.966667,
+     "out_of_tolerance": false,
+     "speed_pct": -3.333333,
+     "take": "t1",
+     "voice": "narrator"
+    },
+    "end_offset_s": 0.0,
+    "end_s": 3.0,
+    "final_text": "Good morning, friend",
+    "id": "c1",
+    "label": "greeting",
+    "line_count": 1,
+    "lines": [
+     "Good morning, friend"
+    ],
+    "longest_line": 20,
+    "outside": false,
+    "reviewer": "panel",
+    "segment": "s1",
+    "ships": true,
+    "slot_s": 3.0,
+    "start_offset_s": 0.0,
+    "start_s": 0.0,
+    "text": "Good morning, friend"
+   },
+   {
+    "chars": 24,
+    "cps": 9.6,
+    "decision": "edit",
+    "dub": {
+     "fit_ratio": 1.04,
+     "out_of_tolerance": false,
+     "speed_pct": 4.0,
+     "take": "t2",
+     "voice": "narrator"
+    },
+    "end_offset_s": 0.0,
+    "end_s": 5.5,
+    "final_text": "I will learn a lot today",
+    "id": "c2",
+    "label": "promise",
+    "line_count": 1,
+    "lines": [
+     "I will learn a lot today"
+    ],
+    "longest_line": 24,
+    "outside": false,
+    "reviewer": "panel",
+    "segment": "s2",
+    "ships": true,
+    "slot_s": 2.5,
+    "start_offset_s": 0.0,
+    "start_s": 3.0,
+    "text": "I will learn today"
+   },
+   {
+    "chars": 12,
+    "cps": 4.8,
+    "decision": "approve",
+    "dub": {
+     "fit_ratio": 0.96,
+     "out_of_tolerance": false,
+     "speed_pct": -4.0,
+     "take": "t3",
+     "voice": "narrator"
+    },
+    "end_offset_s": 0.0,
+    "end_s": 8.0,
+    "final_text": "See you soon",
+    "id": "c3",
+    "label": "close",
+    "line_count": 1,
+    "lines": [
+     "See you soon"
+    ],
+    "longest_line": 12,
+    "outside": false,
+    "reviewer": "panel",
+    "segment": "s3",
+    "ships": true,
+    "slot_s": 2.5,
+    "start_offset_s": 0.0,
+    "start_s": 5.5,
+    "text": "See you soon"
+   }
+  ],
+  "dub_tolerance": 0.15,
+  "duration_s": 8.0,
+  "max_cps": 20.0,
+  "max_line_chars": 42,
+  "max_lines": 2,
+  "segments": [
+   {
+    "end_s": 3.0,
+    "id": "s1",
+    "label": "greeting",
+    "outside": false,
+    "start_s": 0.0,
+    "text": "sabah al-khayr"
+   },
+   {
+    "end_s": 5.5,
+    "id": "s2",
+    "label": "promise",
+    "outside": false,
+    "start_s": 3.0,
+    "text": "sa-ataallam al-yawm"
+   },
+   {
+    "end_s": 8.0,
+    "id": "s3",
+    "label": "close",
+    "outside": false,
+    "start_s": 5.5,
+    "text": "ila al-liqa"
+   }
+  ],
+  "sha256": "8378db1be57002c46e6833f5724e78581b9b2196cd0205adaafb8a47735a2901",
+  "shipped": [
+   {
+    "decision": "approve",
+    "end_s": 3.0,
+    "id": "c1",
+    "segment": "s1",
+    "start_s": 0.0,
+    "text": "Good morning, friend"
+   },
+   {
+    "decision": "edit",
+    "end_s": 5.5,
+    "id": "c2",
+    "segment": "s2",
+    "start_s": 3.0,
+    "text": "I will learn a lot today"
+   },
+   {
+    "decision": "approve",
+    "end_s": 8.0,
+    "id": "c3",
+    "segment": "s3",
+    "start_s": 5.5,
+    "text": "See you soon"
+   }
+  ],
+  "source_lang": "ar",
+  "stats": {
+   "bad_decisions": [],
+   "caption_coverage": 1.0,
+   "captions": 2,
+   "covered_segments": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "cues": 3,
+   "dub_stretch": [],
+   "duplicate_cues": [],
+   "duplicate_segments": [],
+   "duplicate_starts": 0,
+   "duplicate_takes": [],
+   "early_cues": [],
+   "fast_captions": [],
+   "fast_reading": [],
+   "gaps": [],
+   "late_cues": [],
+   "long_lines": [],
+   "max_cps_seen": 9.6,
+   "missing_dub": [],
+   "no_cues": false,
+   "no_segments": false,
+   "no_shipped": false,
+   "out_of_order": 0,
+   "outside_cues": [],
+   "outside_segments": [],
+   "overlaps": [],
+   "panel": {
+    "approve": 2,
+    "edit": 1,
+    "pending": 0,
+    "reject": 0
+   },
+   "pending": [],
+   "rejected": [],
+   "segments": 3,
+   "shipped": 3,
+   "shipped_coverage": 1.0,
+   "source_coverage": 1.0,
+   "takes": 3,
+   "uncovered_segments": [],
+   "unknown_decisions": [],
+   "unknown_segments": [],
+   "unknown_takes": [],
+   "unlabelled_cues": [],
+   "unlabelled_segments": []
+  },
+  "takes": [
+   {
+    "cue": "c1",
+    "duration_s": 2.9,
+    "fit_ratio": 0.966667,
+    "id": "t1",
+    "out_of_tolerance": false,
+    "slot_s": 3.0,
+    "speed_pct": -3.333333,
+    "voice": "narrator"
+   },
+   {
+    "cue": "c2",
+    "duration_s": 2.6,
+    "fit_ratio": 1.04,
+    "id": "t2",
+    "out_of_tolerance": false,
+    "slot_s": 2.5,
+    "speed_pct": 4.0,
+    "voice": "narrator"
+   },
+   {
+    "cue": "c3",
+    "duration_s": 2.4,
+    "fit_ratio": 0.96,
+    "id": "t3",
+    "out_of_tolerance": false,
+    "slot_s": 2.5,
+    "speed_pct": -4.0,
+    "voice": "narrator"
+   }
+  ],
+  "target_lang": "en",
+  "title": "dawn-demo"
+ },
+ "sha256": "694c8041f4db2cab17f20ea46c254f5b95d11bdb0db117654cc81e312be74c5e",
+ "subdub_failure": {
+  "by_code": {
+   "subdub-licence": 1,
+   "subdub-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "subtitled",
+    "dubbed",
+    "panelled",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "segments/cues declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "cps, wrap, timing fit",
+     "stage": "subtitled",
+     "status": "covered"
+    },
+    {
+     "note": "fit ratio, speed percent, tolerance",
+     "stage": "dubbed",
+     "status": "covered"
+    },
+    {
+     "note": "approve/edit/reject/pending ship list",
+     "stage": "panelled",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "cues": 3,
+   "panel": {
+    "approve": 2,
+    "edit": 1,
+    "pending": 0,
+    "reject": 0
+   },
+   "segments": 3,
+   "sha256": "b426cff930a83e4da7f3f47b97956c58c644ab1ba7cd74734e1e2d2a48eefa6a",
+   "shipped": 3,
+   "takes": 3
+  },
+  "findings": [
+   {
+    "code": "subdub-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (AIEVv2 licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "subdub-outside",
+    "guarantee": "subtitled",
+    "hint": "keep spans inside the duration",
+    "message": "segment(s) [] cue(s) ['c3'] outside the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "subdub_ready": false,
+  "subdub_verified": true,
+  "text": "subdub: 2 error(s), 0 warning(s), subdub_ready=False — BLOCKED\n[subdub-licence] licence 'MIT' is not contract-only (AIEVv2 licence unverified; host outside, no code copied)\n[subdub-outside] segment(s) [] cue(s) ['c3'] outside the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "subdub_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "subtitled",
+    "dubbed",
+    "panelled",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "segments/cues declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "cps, wrap, timing fit",
+     "stage": "subtitled",
+     "status": "covered"
+    },
+    {
+     "note": "fit ratio, speed percent, tolerance",
+     "stage": "dubbed",
+     "status": "covered"
+    },
+    {
+     "note": "approve/edit/reject/pending ship list",
+     "stage": "panelled",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 3,
+   "panel": {
+    "approve": 2,
+    "edit": 1,
+    "pending": 0,
+    "reject": 0
+   },
+   "segments": 3,
+   "sha256": "8378db1be57002c46e6833f5724e78581b9b2196cd0205adaafb8a47735a2901",
+   "shipped": 3,
+   "takes": 3
+  },
+  "findings": [],
+  "ok": true,
+  "subdub_ready": true,
+  "subdub_verified": true,
+  "text": "subdub: 0 error(s), 0 warning(s), subdub_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "subdub_warnings": {
+  "by_code": {
+   "subdub-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "subtitled",
+    "dubbed",
+    "panelled",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "segments/cues declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "cps, wrap, timing fit",
+     "stage": "subtitled",
+     "status": "covered"
+    },
+    {
+     "note": "fit ratio, speed percent, tolerance",
+     "stage": "dubbed",
+     "status": "covered"
+    },
+    {
+     "note": "approve/edit/reject/pending ship list",
+     "stage": "panelled",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 3,
+   "panel": {
+    "approve": 2,
+    "edit": 1,
+    "pending": 0,
+    "reject": 0
+   },
+   "segments": 3,
+   "sha256": "6da95fc3a68a17baf1ce34d0ea4ba15911e48c6de53795c39305d18304a63c74",
+   "shipped": 3,
+   "takes": 3
+  },
+  "findings": [
+   {
+    "code": "subdub-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every segment and cue",
+    "message": "unlabelled segment(s) ['s1', 's2', 's3'] cue(s) []",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "subdub_ready": true,
+  "subdub_verified": true,
+  "text": "subdub: 0 error(s), 1 warning(s), subdub_ready=True — SHIPS\n[subdub-unlabelled] unlabelled segment(s) ['s1', 's2', 's3'] cue(s) []",
+  "waived": [],
+  "warnings": 1
+ }
+}

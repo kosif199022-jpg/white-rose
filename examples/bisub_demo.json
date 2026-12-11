@@ -1,0 +1,475 @@
+{
+ "bisub_failure": {
+  "bisub_ready": false,
+  "bisub_verified": true,
+  "by_code": {
+   "bisub-licence": 1,
+   "bisub-offset": 1,
+   "bisub-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "paired",
+    "faithful",
+    "readable",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "two cue tracks declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "overlap pairing, offset, duration ratio",
+     "stage": "paired",
+     "status": "covered"
+    },
+    {
+     "note": "numbers, glossary, untranslated",
+     "stage": "faithful",
+     "status": "covered"
+    },
+    {
+     "note": "cps both languages, char ratio",
+     "stage": "readable",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "glossary_hits": 1,
+   "pairs": 3,
+   "sha256": "ca5c682b8a03f992a898784d4221213cc8ed4836f5a3886dcc59d51d940413fa",
+   "source_cues": 3,
+   "target_cues": 3
+  },
+  "findings": [
+   {
+    "code": "bisub-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (qiaomu-screen2video licence unverified, MIT per article only; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "bisub-outside",
+    "guarantee": "paired",
+    "hint": "keep spans inside the duration",
+    "message": "source cue(s) [] target cue(s) ['t3'] outside the timeline",
+    "severity": "error"
+   },
+   {
+    "code": "bisub-offset",
+    "guarantee": "paired",
+    "hint": "retime targets onto sources",
+    "message": "pair(s) ['s3'] offset over 0.500s",
+    "severity": "warning"
+   }
+  ],
+  "ok": false,
+  "text": "bisub: 2 error(s), 1 warning(s), bisub_ready=False — BLOCKED\n[bisub-licence] licence 'MIT' is not contract-only (qiaomu-screen2video licence unverified, MIT per article only; host outside, no code copied)\n[bisub-outside] source cue(s) [] target cue(s) ['t3'] outside the timeline\n[bisub-offset] pair(s) ['s3'] offset over 0.500s",
+  "waived": [],
+  "warnings": 1
+ },
+ "bisub_success": {
+  "bisub_ready": true,
+  "bisub_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "paired",
+    "faithful",
+    "readable",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "two cue tracks declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "overlap pairing, offset, duration ratio",
+     "stage": "paired",
+     "status": "covered"
+    },
+    {
+     "note": "numbers, glossary, untranslated",
+     "stage": "faithful",
+     "status": "covered"
+    },
+    {
+     "note": "cps both languages, char ratio",
+     "stage": "readable",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "glossary_hits": 1,
+   "pairs": 3,
+   "sha256": "6dd9ed575da28342eb795385d05fccbcbcd704707bf5e4cb01b940cf8ab39f63",
+   "source_cues": 3,
+   "target_cues": 3
+  },
+  "findings": [],
+  "ok": true,
+  "text": "bisub: 0 error(s), 0 warning(s), bisub_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "bisub_warnings": {
+  "bisub_ready": true,
+  "bisub_verified": true,
+  "by_code": {
+   "bisub-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "paired",
+    "faithful",
+    "readable",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "two cue tracks declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "overlap pairing, offset, duration ratio",
+     "stage": "paired",
+     "status": "covered"
+    },
+    {
+     "note": "numbers, glossary, untranslated",
+     "stage": "faithful",
+     "status": "covered"
+    },
+    {
+     "note": "cps both languages, char ratio",
+     "stage": "readable",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "glossary_hits": 1,
+   "pairs": 3,
+   "sha256": "8b4fa40ef66a454b6a13050b49bbdc9b9674d0d46658e756d7a8f8a7528fca0f",
+   "source_cues": 3,
+   "target_cues": 3
+  },
+  "findings": [
+   {
+    "code": "bisub-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every cue",
+    "message": "unlabelled source cue(s) ['s1', 's2', 's3'] target cue(s) []",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "bisub: 0 error(s), 1 warning(s), bisub_ready=True — SHIPS\n[bisub-unlabelled] unlabelled source cue(s) ['s1', 's2', 's3'] target cue(s) []",
+  "waived": [],
+  "warnings": 1
+ },
+ "capabilities": 244,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "good morning friend"
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "learn steps see you"
+   }
+  ],
+  "duration_s": 8.0,
+  "glossary": [
+   {
+    "source": "qalam",
+    "target": "pen"
+   }
+  ],
+  "max_char_ratio": 2.5,
+  "max_cps": 20.0,
+  "max_offset_s": 0.5,
+  "min_char_ratio": 0.4,
+  "pairs": [
+   {
+    "char_ratio": 0.92,
+    "duration_ratio": 1.0,
+    "empty_target": false,
+    "end_offset_s": 0.0,
+    "end_s": 3.0,
+    "glossary_hits": [],
+    "glossary_misses": [],
+    "numbers_match": true,
+    "overlap_ratio": 1.0,
+    "overlap_s": 3.0,
+    "source": "s1",
+    "source_cps": 8.333333,
+    "source_numbers": [],
+    "source_text": "sabah al-khayr, ya sadiqi",
+    "start_offset_s": 0.0,
+    "start_s": 0.0,
+    "target": "t1",
+    "target_cps": 7.666667,
+    "target_numbers": [],
+    "target_text": "Good morning, my friend",
+    "untranslated": false
+   },
+   {
+    "char_ratio": 1.0,
+    "duration_ratio": 1.0,
+    "empty_target": false,
+    "end_offset_s": 0.0,
+    "end_s": 5.5,
+    "glossary_hits": [
+     "qalam"
+    ],
+    "glossary_misses": [],
+    "numbers_match": true,
+    "overlap_ratio": 1.0,
+    "overlap_s": 2.5,
+    "source": "s2",
+    "source_cps": 13.2,
+    "source_numbers": [
+     "3"
+    ],
+    "source_text": "sa-ataallam 3 khutuwat bi-l-qalam",
+    "start_offset_s": 0.0,
+    "start_s": 3.0,
+    "target": "t2",
+    "target_cps": 13.2,
+    "target_numbers": [
+     "3"
+    ],
+    "target_text": "I will learn 3 steps with the pen",
+    "untranslated": false
+   },
+   {
+    "char_ratio": 0.888889,
+    "duration_ratio": 1.0,
+    "empty_target": false,
+    "end_offset_s": 0.0,
+    "end_s": 8.0,
+    "glossary_hits": [],
+    "glossary_misses": [],
+    "numbers_match": true,
+    "overlap_ratio": 1.0,
+    "overlap_s": 2.5,
+    "source": "s3",
+    "source_cps": 7.2,
+    "source_numbers": [],
+    "source_text": "ila al-liqa ghadan",
+    "start_offset_s": 0.0,
+    "start_s": 5.5,
+    "target": "t3",
+    "target_cps": 6.4,
+    "target_numbers": [],
+    "target_text": "See you tomorrow",
+    "untranslated": false
+   }
+  ],
+  "sha256": "6dd9ed575da28342eb795385d05fccbcbcd704707bf5e4cb01b940cf8ab39f63",
+  "source_cues": [
+   {
+    "chars": 25,
+    "cps": 8.333333,
+    "end_s": 3.0,
+    "id": "s1",
+    "label": "greeting",
+    "numbers": [],
+    "outside": false,
+    "slot_s": 3.0,
+    "start_s": 0.0,
+    "text": "sabah al-khayr, ya sadiqi"
+   },
+   {
+    "chars": 33,
+    "cps": 13.2,
+    "end_s": 5.5,
+    "id": "s2",
+    "label": "promise",
+    "numbers": [
+     "3"
+    ],
+    "outside": false,
+    "slot_s": 2.5,
+    "start_s": 3.0,
+    "text": "sa-ataallam 3 khutuwat bi-l-qalam"
+   },
+   {
+    "chars": 18,
+    "cps": 7.2,
+    "end_s": 8.0,
+    "id": "s3",
+    "label": "close",
+    "numbers": [],
+    "outside": false,
+    "slot_s": 2.5,
+    "start_s": 5.5,
+    "text": "ila al-liqa ghadan"
+   }
+  ],
+  "source_lang": "ar",
+  "stats": {
+   "caption_coverage": 1.0,
+   "captions": 2,
+   "char_ratio_out": [],
+   "duplicate_source": [],
+   "duplicate_starts": 0,
+   "duplicate_target": [],
+   "duration_ratio_out": [],
+   "empty_source": [],
+   "empty_target": [],
+   "fast_captions": [],
+   "fast_source": [],
+   "fast_target": [],
+   "glossary_hits": 1,
+   "glossary_misses": [],
+   "glossary_terms": 1,
+   "max_abs_offset_s": 0.0,
+   "max_source_cps": 13.2,
+   "max_target_cps": 13.2,
+   "no_pairs": false,
+   "no_source": false,
+   "no_target": false,
+   "number_mismatch": [],
+   "offset_pairs": [],
+   "out_of_order": 0,
+   "outside_source": [],
+   "outside_target": [],
+   "paired_source_coverage": 1.0,
+   "paired_target_coverage": 1.0,
+   "pairs": 3,
+   "source_coverage": 1.0,
+   "source_cues": 3,
+   "source_overlaps": [],
+   "target_coverage": 1.0,
+   "target_cues": 3,
+   "target_overlaps": [],
+   "unlabelled_source": [],
+   "unlabelled_target": [],
+   "unpaired_source": [],
+   "unpaired_target": [],
+   "untranslated": []
+  },
+  "target_cues": [
+   {
+    "chars": 23,
+    "cps": 7.666667,
+    "end_s": 3.0,
+    "id": "t1",
+    "label": "greeting",
+    "numbers": [],
+    "outside": false,
+    "slot_s": 3.0,
+    "start_s": 0.0,
+    "text": "Good morning, my friend"
+   },
+   {
+    "chars": 33,
+    "cps": 13.2,
+    "end_s": 5.5,
+    "id": "t2",
+    "label": "promise",
+    "numbers": [
+     "3"
+    ],
+    "outside": false,
+    "slot_s": 2.5,
+    "start_s": 3.0,
+    "text": "I will learn 3 steps with the pen"
+   },
+   {
+    "chars": 16,
+    "cps": 6.4,
+    "end_s": 8.0,
+    "id": "t3",
+    "label": "close",
+    "numbers": [],
+    "outside": false,
+    "slot_s": 2.5,
+    "start_s": 5.5,
+    "text": "See you tomorrow"
+   }
+  ],
+  "target_lang": "en",
+  "title": "dawn-demo"
+ },
+ "sha256": "4cea20a47f187b43cdc97e70bbd4660ad8964f6dc94cf26d67618d974eccb18e"
+}
