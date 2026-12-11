@@ -1,0 +1,761 @@
+{
+  "capabilities": 267,
+  "eventsfx_failure": {
+    "by_code": {
+      "eventsfx-caption-coverage": 1,
+      "eventsfx-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "variations, gain, priority, cooldown, caps",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "kind, time, sound ref, intensity, pan",
+          "stage": "events",
+          "status": "covered"
+        },
+        {
+          "note": "offset applied, tolerance measured",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "round-robin, caps, stealing, drops",
+          "stage": "voices",
+          "status": "covered"
+        },
+        {
+          "note": "suppression, headroom, track JSON/CSV",
+          "stage": "cooldown",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "eventsfx_ready": false,
+    "eventsfx_verified": true,
+    "facts": {
+      "events": 11,
+      "headroom_db": 17.01337,
+      "sha256": "11aa1a1dbd34b6e9a757794c3fbe788d5cadc4c16307a04ac99985dcde35d6c4",
+      "sounds": 4,
+      "voices": 11
+    },
+    "findings": [
+      {
+        "code": "eventsfx-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (SkillBay Event-Scored SFX licence unverified; host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "eventsfx-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "eventsfx: 2 error(s), 0 warning(s), eventsfx_ready=False — BLOCKED\n[eventsfx-licence] licence 'MIT' is not contract-only (SkillBay Event-Scored SFX licence unverified; host outside, no code copied)\n[eventsfx-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "eventsfx_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "variations, gain, priority, cooldown, caps",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "kind, time, sound ref, intensity, pan",
+          "stage": "events",
+          "status": "covered"
+        },
+        {
+          "note": "offset applied, tolerance measured",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "round-robin, caps, stealing, drops",
+          "stage": "voices",
+          "status": "covered"
+        },
+        {
+          "note": "suppression, headroom, track JSON/CSV",
+          "stage": "cooldown",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "eventsfx_ready": true,
+    "eventsfx_verified": true,
+    "facts": {
+      "events": 11,
+      "headroom_db": 17.01337,
+      "sha256": "b8d9c91ced351d4ca15876a9cf708c96f1271aef9d76d43f86c042dd02d6f611",
+      "sounds": 4,
+      "voices": 11
+    },
+    "findings": [],
+    "ok": true,
+    "text": "eventsfx: 0 error(s), 0 warning(s), eventsfx_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "eventsfx_warnings": {
+    "by_code": {
+      "eventsfx-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "variations, gain, priority, cooldown, caps",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "kind, time, sound ref, intensity, pan",
+          "stage": "events",
+          "status": "covered"
+        },
+        {
+          "note": "offset applied, tolerance measured",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "round-robin, caps, stealing, drops",
+          "stage": "voices",
+          "status": "covered"
+        },
+        {
+          "note": "suppression, headroom, track JSON/CSV",
+          "stage": "cooldown",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "eventsfx_ready": true,
+    "eventsfx_verified": true,
+    "facts": {
+      "events": 11,
+      "headroom_db": 17.01337,
+      "sha256": "ff8de32de03ae536f5183ed5bd836cf75582b6dbe983226a0c613aec5c52637f",
+      "sounds": 4,
+      "voices": 11
+    },
+    "findings": [
+      {
+        "code": "eventsfx-unlabelled",
+        "guarantee": "library",
+        "hint": "label every sound and event",
+        "message": "unlabelled id(s) ['wind', 'step', 'door', 'bell', 'gust', 'step1', 'step2', 'step3', 'door_open', 'bell1', 'bell2', 'door_close', 'step4', 'step5', 'bell3']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "eventsfx: 0 error(s), 1 warning(s), eventsfx_ready=True — SHIPS\n[eventsfx-unlabelled] unlabelled id(s) ['wind', 'step', 'door', 'bell', 'gust', 'step1', 'step2', 'step3', 'door_open', 'bell1', 'bell2', 'door_close', 'step4', 'step5', 'bell3']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "steps approach the creaking door",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "bell tolls as steps leave",
+        "words_per_s": 0.833333
+      }
+    ],
+    "dropped": [],
+    "duration_s": 12.0,
+    "events": [
+      {
+        "distance_m": 5.0,
+        "end_s": 3.0,
+        "id": "gust",
+        "intensity": 0.8,
+        "kind": "ambience",
+        "label": "wind rises",
+        "pan": -0.4,
+        "sound": "wind",
+        "start_s": 0.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 0.0
+      },
+      {
+        "distance_m": 2.0,
+        "end_s": 1.25,
+        "id": "step1",
+        "intensity": 0.7,
+        "kind": "foley",
+        "label": "first step",
+        "pan": -0.2,
+        "sound": "step",
+        "start_s": 1.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 1.0
+      },
+      {
+        "distance_m": 2.0,
+        "end_s": 1.75,
+        "id": "step2",
+        "intensity": 0.8,
+        "kind": "foley",
+        "label": "second step",
+        "pan": 0.0,
+        "sound": "step",
+        "start_s": 1.5,
+        "sync_offset_ms": 0.0,
+        "time_s": 1.5
+      },
+      {
+        "distance_m": 2.0,
+        "end_s": 2.25,
+        "id": "step3",
+        "intensity": 0.9,
+        "kind": "foley",
+        "label": "third step",
+        "pan": 0.2,
+        "sound": "step",
+        "start_s": 2.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 2.0
+      },
+      {
+        "distance_m": 1.5,
+        "end_s": 3.12,
+        "id": "door_open",
+        "intensity": 1.0,
+        "kind": "impact",
+        "label": "door opens",
+        "pan": 0.3,
+        "sound": "door",
+        "start_s": 2.52,
+        "sync_offset_ms": 20.0,
+        "time_s": 2.5
+      },
+      {
+        "distance_m": 3.0,
+        "end_s": 5.2,
+        "id": "bell1",
+        "intensity": 0.9,
+        "kind": "impact",
+        "label": "first toll",
+        "pan": 0.0,
+        "sound": "bell",
+        "start_s": 4.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 4.0
+      },
+      {
+        "distance_m": 3.0,
+        "end_s": 7.2,
+        "id": "bell2",
+        "intensity": 0.9,
+        "kind": "impact",
+        "label": "second toll",
+        "pan": 0.0,
+        "sound": "bell",
+        "start_s": 6.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 6.0
+      },
+      {
+        "distance_m": 1.5,
+        "end_s": 8.57,
+        "id": "door_close",
+        "intensity": 0.9,
+        "kind": "impact",
+        "label": "door closes",
+        "pan": 0.3,
+        "sound": "door",
+        "start_s": 7.97,
+        "sync_offset_ms": -30.0,
+        "time_s": 8.0
+      },
+      {
+        "distance_m": 2.0,
+        "end_s": 9.25,
+        "id": "step4",
+        "intensity": 0.8,
+        "kind": "foley",
+        "label": "leaving step",
+        "pan": 0.2,
+        "sound": "step",
+        "start_s": 9.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 9.0
+      },
+      {
+        "distance_m": 2.0,
+        "end_s": 9.75,
+        "id": "step5",
+        "intensity": 0.7,
+        "kind": "foley",
+        "label": "last step",
+        "pan": 0.4,
+        "sound": "step",
+        "start_s": 9.5,
+        "sync_offset_ms": 0.0,
+        "time_s": 9.5
+      },
+      {
+        "distance_m": 3.0,
+        "end_s": 11.2,
+        "id": "bell3",
+        "intensity": 1.0,
+        "kind": "impact",
+        "label": "final toll",
+        "pan": 0.0,
+        "sound": "bell",
+        "start_s": 10.0,
+        "sync_offset_ms": 0.0,
+        "time_s": 10.0
+      }
+    ],
+    "fps": 24,
+    "max_voices": 8,
+    "sha256": "b8d9c91ced351d4ca15876a9cf708c96f1271aef9d76d43f86c042dd02d6f611",
+    "sounds": [
+      {
+        "cooldown_s": 0.0,
+        "duration_s": 3.0,
+        "gain_db": -26.0,
+        "id": "wind",
+        "label": "wind bed",
+        "max_voices": 1,
+        "priority": 20,
+        "variations": 1
+      },
+      {
+        "cooldown_s": 0.18,
+        "duration_s": 0.25,
+        "gain_db": -20.0,
+        "id": "step",
+        "label": "footstep",
+        "max_voices": 4,
+        "priority": 40,
+        "variations": 4
+      },
+      {
+        "cooldown_s": 0.5,
+        "duration_s": 0.6,
+        "gain_db": -14.0,
+        "id": "door",
+        "label": "door creak",
+        "max_voices": 2,
+        "priority": 60,
+        "variations": 3
+      },
+      {
+        "cooldown_s": 1.0,
+        "duration_s": 1.2,
+        "gain_db": -12.0,
+        "id": "bell",
+        "label": "bell toll",
+        "max_voices": 1,
+        "priority": 80,
+        "variations": 2
+      }
+    ],
+    "stats": {
+      "bad_events": [],
+      "bad_sounds": [],
+      "caption_coverage": 1.0,
+      "dropped": [],
+      "duplicate_events": [],
+      "duplicate_labels": {},
+      "duplicate_sounds": [],
+      "events": 11,
+      "fast_captions": [],
+      "headroom_db": 17.01337,
+      "kinds": {
+        "ambience": 1,
+        "creature": 0,
+        "foley": 5,
+        "impact": 5,
+        "magic": 0,
+        "ui": 0,
+        "vehicle": 0,
+        "whoosh": 0
+      },
+      "long_sounds": [],
+      "max_polyphony": 2,
+      "max_sync_offset_ms": 30.0,
+      "no_events": false,
+      "no_sounds": false,
+      "out_of_order": false,
+      "peak_at_s": 2.52,
+      "peak_linear": 0.141036,
+      "sounds": 4,
+      "stolen": [],
+      "strict_cooldown_violations": [],
+      "suppressed": [],
+      "sync_off": [],
+      "tight_headroom": false,
+      "timeline_outside": [],
+      "total_frames": 288,
+      "unknown_sounds": [],
+      "unlabelled": [],
+      "unused_sounds": [],
+      "variations_used": 9,
+      "voices": 11
+    },
+    "stolen": [],
+    "strict_cooldown": false,
+    "suppressed": [],
+    "sync_tolerance_ms": 80.0,
+    "title": "sfx-demo",
+    "track": [
+      {
+        "distance_db": -13.9794,
+        "distance_m": 5.0,
+        "effective_end_s": 3.0,
+        "effective_gain_db": -41.9176,
+        "end_s": 3.0,
+        "event": "gust",
+        "gain_db": -26.0,
+        "intensity": 0.8,
+        "intensity_db": -1.9382,
+        "kind": "ambience",
+        "label": "wind rises",
+        "pan": -0.4,
+        "pan_left": 0.891007,
+        "pan_right": 0.45399,
+        "priority": 20,
+        "sound": "wind",
+        "start_s": 0.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 0.0,
+        "variation": 1
+      },
+      {
+        "distance_db": -6.0206,
+        "distance_m": 2.0,
+        "effective_end_s": 1.25,
+        "effective_gain_db": -29.118639,
+        "end_s": 1.25,
+        "event": "step1",
+        "gain_db": -20.0,
+        "intensity": 0.7,
+        "intensity_db": -3.098039,
+        "kind": "foley",
+        "label": "first step",
+        "pan": -0.2,
+        "pan_left": 0.809017,
+        "pan_right": 0.587785,
+        "priority": 40,
+        "sound": "step",
+        "start_s": 1.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 1.0,
+        "variation": 1
+      },
+      {
+        "distance_db": -6.0206,
+        "distance_m": 2.0,
+        "effective_end_s": 1.75,
+        "effective_gain_db": -27.9588,
+        "end_s": 1.75,
+        "event": "step2",
+        "gain_db": -20.0,
+        "intensity": 0.8,
+        "intensity_db": -1.9382,
+        "kind": "foley",
+        "label": "second step",
+        "pan": 0.0,
+        "pan_left": 0.707107,
+        "pan_right": 0.707107,
+        "priority": 40,
+        "sound": "step",
+        "start_s": 1.5,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 1.5,
+        "variation": 2
+      },
+      {
+        "distance_db": -6.0206,
+        "distance_m": 2.0,
+        "effective_end_s": 2.25,
+        "effective_gain_db": -26.93575,
+        "end_s": 2.25,
+        "event": "step3",
+        "gain_db": -20.0,
+        "intensity": 0.9,
+        "intensity_db": -0.91515,
+        "kind": "foley",
+        "label": "third step",
+        "pan": 0.2,
+        "pan_left": 0.587785,
+        "pan_right": 0.809017,
+        "priority": 40,
+        "sound": "step",
+        "start_s": 2.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 2.0,
+        "variation": 3
+      },
+      {
+        "distance_db": -3.521825,
+        "distance_m": 1.5,
+        "effective_end_s": 3.12,
+        "effective_gain_db": -17.521825,
+        "end_s": 3.12,
+        "event": "door_open",
+        "gain_db": -14.0,
+        "intensity": 1.0,
+        "intensity_db": 0.0,
+        "kind": "impact",
+        "label": "door opens",
+        "pan": 0.3,
+        "pan_left": 0.522499,
+        "pan_right": 0.85264,
+        "priority": 60,
+        "sound": "door",
+        "start_s": 2.52,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 20.0,
+        "time_s": 2.5,
+        "variation": 1
+      },
+      {
+        "distance_db": -9.542425,
+        "distance_m": 3.0,
+        "effective_end_s": 5.2,
+        "effective_gain_db": -22.457575,
+        "end_s": 5.2,
+        "event": "bell1",
+        "gain_db": -12.0,
+        "intensity": 0.9,
+        "intensity_db": -0.91515,
+        "kind": "impact",
+        "label": "first toll",
+        "pan": 0.0,
+        "pan_left": 0.707107,
+        "pan_right": 0.707107,
+        "priority": 80,
+        "sound": "bell",
+        "start_s": 4.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 4.0,
+        "variation": 1
+      },
+      {
+        "distance_db": -9.542425,
+        "distance_m": 3.0,
+        "effective_end_s": 7.2,
+        "effective_gain_db": -22.457575,
+        "end_s": 7.2,
+        "event": "bell2",
+        "gain_db": -12.0,
+        "intensity": 0.9,
+        "intensity_db": -0.91515,
+        "kind": "impact",
+        "label": "second toll",
+        "pan": 0.0,
+        "pan_left": 0.707107,
+        "pan_right": 0.707107,
+        "priority": 80,
+        "sound": "bell",
+        "start_s": 6.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 6.0,
+        "variation": 2
+      },
+      {
+        "distance_db": -3.521825,
+        "distance_m": 1.5,
+        "effective_end_s": 8.57,
+        "effective_gain_db": -18.436975,
+        "end_s": 8.57,
+        "event": "door_close",
+        "gain_db": -14.0,
+        "intensity": 0.9,
+        "intensity_db": -0.91515,
+        "kind": "impact",
+        "label": "door closes",
+        "pan": 0.3,
+        "pan_left": 0.522499,
+        "pan_right": 0.85264,
+        "priority": 60,
+        "sound": "door",
+        "start_s": 7.97,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": -30.0,
+        "time_s": 8.0,
+        "variation": 2
+      },
+      {
+        "distance_db": -6.0206,
+        "distance_m": 2.0,
+        "effective_end_s": 9.25,
+        "effective_gain_db": -27.9588,
+        "end_s": 9.25,
+        "event": "step4",
+        "gain_db": -20.0,
+        "intensity": 0.8,
+        "intensity_db": -1.9382,
+        "kind": "foley",
+        "label": "leaving step",
+        "pan": 0.2,
+        "pan_left": 0.587785,
+        "pan_right": 0.809017,
+        "priority": 40,
+        "sound": "step",
+        "start_s": 9.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 9.0,
+        "variation": 4
+      },
+      {
+        "distance_db": -6.0206,
+        "distance_m": 2.0,
+        "effective_end_s": 9.75,
+        "effective_gain_db": -29.118639,
+        "end_s": 9.75,
+        "event": "step5",
+        "gain_db": -20.0,
+        "intensity": 0.7,
+        "intensity_db": -3.098039,
+        "kind": "foley",
+        "label": "last step",
+        "pan": 0.4,
+        "pan_left": 0.45399,
+        "pan_right": 0.891007,
+        "priority": 40,
+        "sound": "step",
+        "start_s": 9.5,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 9.5,
+        "variation": 1
+      },
+      {
+        "distance_db": -9.542425,
+        "distance_m": 3.0,
+        "effective_end_s": 11.2,
+        "effective_gain_db": -21.542425,
+        "end_s": 11.2,
+        "event": "bell3",
+        "gain_db": -12.0,
+        "intensity": 1.0,
+        "intensity_db": 0.0,
+        "kind": "impact",
+        "label": "final toll",
+        "pan": 0.0,
+        "pan_left": 0.707107,
+        "pan_right": 0.707107,
+        "priority": 80,
+        "sound": "bell",
+        "start_s": 10.0,
+        "stolen": false,
+        "stolen_at_s": null,
+        "sync_offset_ms": 0.0,
+        "time_s": 10.0,
+        "variation": 1
+      }
+    ]
+  },
+  "sha256": "96da7a32a801eb48e8b91668e4d83ae6d55eded9b8f4e02397ce4039929aae4c"
+}
