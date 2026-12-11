@@ -1,0 +1,679 @@
+{
+  "boardclock_failure": {
+    "boardclock_ready": false,
+    "boardclock_verified": true,
+    "by_code": {
+      "boardclock-caption-coverage": 1,
+      "boardclock-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "boardclock",
+        "labels",
+        "narration",
+        "approval",
+        "chapters",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "shots tile the clock in board order",
+          "stage": "boardclock",
+          "status": "covered"
+        },
+        {
+          "note": "pinned part labels inside their shot",
+          "stage": "labels",
+          "status": "covered"
+        },
+        {
+          "note": "one take cut to board windows",
+          "stage": "narration",
+          "status": "covered"
+        },
+        {
+          "note": "renders bound to approved revision",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "rail and export read from the board",
+          "stage": "chapters",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "board_coverage": 1.0,
+      "chapters": 3,
+      "export_ready": 6,
+      "labels": 6,
+      "sha256": "acff3bb9596fe472a4097b9c962ecfce6f876c3bbb682f1f9f7da0ad461fe02b",
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "boardclock-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (zeative/motion-educator, MIT per listing; house pattern keeps the host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "boardclock-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "boardclock: 2 error(s), 0 warning(s), boardclock_ready=False — BLOCKED\n[boardclock-licence] licence 'MIT' is not contract-only (zeative/motion-educator, MIT per listing; house pattern keeps the host outside, no code or text copied)\n[boardclock-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "boardclock_success": {
+    "boardclock_ready": true,
+    "boardclock_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "boardclock",
+        "labels",
+        "narration",
+        "approval",
+        "chapters",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "shots tile the clock in board order",
+          "stage": "boardclock",
+          "status": "covered"
+        },
+        {
+          "note": "pinned part labels inside their shot",
+          "stage": "labels",
+          "status": "covered"
+        },
+        {
+          "note": "one take cut to board windows",
+          "stage": "narration",
+          "status": "covered"
+        },
+        {
+          "note": "renders bound to approved revision",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "rail and export read from the board",
+          "stage": "chapters",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "board_coverage": 1.0,
+      "chapters": 3,
+      "export_ready": 6,
+      "labels": 6,
+      "sha256": "bc8e49a0e4d94834ad2500a3d4b0524e72eef0fd2f7a76bf19ba77c95172e819",
+      "shots": 6
+    },
+    "findings": [],
+    "ok": true,
+    "text": "boardclock: 0 error(s), 0 warning(s), boardclock_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "boardclock_warnings": {
+    "boardclock_ready": true,
+    "boardclock_verified": true,
+    "by_code": {
+      "boardclock-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "boardclock",
+        "labels",
+        "narration",
+        "approval",
+        "chapters",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "shots tile the clock in board order",
+          "stage": "boardclock",
+          "status": "covered"
+        },
+        {
+          "note": "pinned part labels inside their shot",
+          "stage": "labels",
+          "status": "covered"
+        },
+        {
+          "note": "one take cut to board windows",
+          "stage": "narration",
+          "status": "covered"
+        },
+        {
+          "note": "renders bound to approved revision",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "rail and export read from the board",
+          "stage": "chapters",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "board_coverage": 1.0,
+      "chapters": 3,
+      "export_ready": 6,
+      "labels": 6,
+      "sha256": "0e73360e475f35b82303a2ccc7e4876571bbe5bfff3cbedaacaba34943af2762",
+      "shots": 6
+    },
+    "findings": [
+      {
+        "code": "boardclock-unlabelled",
+        "guarantee": "shots",
+        "hint": "label every board shot",
+        "message": "unlabelled shot(s) ['s-open', 's-orbit', 's-push', 's-explode', 's-assemble', 's-recap']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "boardclock: 0 error(s), 1 warning(s), boardclock_ready=True — SHIPS\n[boardclock-unlabelled] unlabelled shot(s) ['s-open', 's-orbit', 's-push', 's-explode', 's-assemble', 's-recap']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 278,
+  "sample_application": {
+    "approved_revision": "b7c1",
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the board is the film clock",
+        "words_per_s": 1.0
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "nothing renders before approval",
+        "words_per_s": 0.666667
+      }
+    ],
+    "duration_s": 12.0,
+    "labels": [
+      {
+        "anchor": "pin",
+        "end_s": 1.75,
+        "id": "l-open",
+        "inside_shot": true,
+        "part": "part-open",
+        "shot": "s-open",
+        "start_s": 0.25,
+        "text": "open the case"
+      },
+      {
+        "anchor": "pin",
+        "end_s": 3.75,
+        "id": "l-orbit",
+        "inside_shot": true,
+        "part": "part-orbit",
+        "shot": "s-orbit",
+        "start_s": 2.25,
+        "text": "orbit the shell"
+      },
+      {
+        "anchor": "pin",
+        "end_s": 5.75,
+        "id": "l-push",
+        "inside_shot": true,
+        "part": "part-push",
+        "shot": "s-push",
+        "start_s": 4.25,
+        "text": "push to the gear"
+      },
+      {
+        "anchor": "pin",
+        "end_s": 7.75,
+        "id": "l-explode",
+        "inside_shot": true,
+        "part": "part-explode",
+        "shot": "s-explode",
+        "start_s": 6.25,
+        "text": "explode the stack"
+      },
+      {
+        "anchor": "pin",
+        "end_s": 9.75,
+        "id": "l-assemble",
+        "inside_shot": true,
+        "part": "part-assemble",
+        "shot": "s-assemble",
+        "start_s": 8.25,
+        "text": "assemble it back"
+      },
+      {
+        "anchor": "pin",
+        "end_s": 11.75,
+        "id": "l-recap",
+        "inside_shot": true,
+        "part": "part-recap",
+        "shot": "s-recap",
+        "start_s": 10.25,
+        "text": "recap the parts"
+      }
+    ],
+    "narration": [
+      {
+        "end_s": 1.9,
+        "id": "n-open",
+        "inside_shot": true,
+        "shot": "s-open",
+        "start_s": 0.1,
+        "take": "take-1",
+        "text": "open the case"
+      },
+      {
+        "end_s": 3.9,
+        "id": "n-orbit",
+        "inside_shot": true,
+        "shot": "s-orbit",
+        "start_s": 2.1,
+        "take": "take-1",
+        "text": "orbit the shell"
+      },
+      {
+        "end_s": 5.9,
+        "id": "n-push",
+        "inside_shot": true,
+        "shot": "s-push",
+        "start_s": 4.1,
+        "take": "take-1",
+        "text": "push to the gear"
+      },
+      {
+        "end_s": 7.9,
+        "id": "n-explode",
+        "inside_shot": true,
+        "shot": "s-explode",
+        "start_s": 6.1,
+        "take": "take-1",
+        "text": "explode the stack"
+      },
+      {
+        "end_s": 9.9,
+        "id": "n-assemble",
+        "inside_shot": true,
+        "shot": "s-assemble",
+        "start_s": 8.1,
+        "take": "take-1",
+        "text": "assemble it back"
+      },
+      {
+        "end_s": 11.9,
+        "id": "n-recap",
+        "inside_shot": true,
+        "shot": "s-recap",
+        "start_s": 10.1,
+        "take": "take-1",
+        "text": "recap the parts"
+      }
+    ],
+    "renders": [
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-open",
+        "shot": "s-open",
+        "status": "rendered"
+      },
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-orbit",
+        "shot": "s-orbit",
+        "status": "rendered"
+      },
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-push",
+        "shot": "s-push",
+        "status": "rendered"
+      },
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-explode",
+        "shot": "s-explode",
+        "status": "rendered"
+      },
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-assemble",
+        "shot": "s-assemble",
+        "status": "rendered"
+      },
+      {
+        "board_revision": "b7c1",
+        "bound": true,
+        "id": "r-recap",
+        "shot": "s-recap",
+        "status": "rendered"
+      }
+    ],
+    "sha256": "bc8e49a0e4d94834ad2500a3d4b0524e72eef0fd2f7a76bf19ba77c95172e819",
+    "shots": [
+      {
+        "bound": true,
+        "chapter": "open",
+        "end_s": 2.0,
+        "id": "s-open",
+        "kind": "teardown",
+        "label": "open the case",
+        "labels": 1,
+        "narration": 1,
+        "order": 1.0,
+        "render_status": "rendered",
+        "start_s": 0.0,
+        "template": "teardown"
+      },
+      {
+        "bound": true,
+        "chapter": "open",
+        "end_s": 4.0,
+        "id": "s-orbit",
+        "kind": "orbit",
+        "label": "orbit the shell",
+        "labels": 1,
+        "narration": 1,
+        "order": 2.0,
+        "render_status": "rendered",
+        "start_s": 2.0,
+        "template": "product"
+      },
+      {
+        "bound": true,
+        "chapter": "inside",
+        "end_s": 6.0,
+        "id": "s-push",
+        "kind": "push_in",
+        "label": "push to the gear",
+        "labels": 1,
+        "narration": 1,
+        "order": 3.0,
+        "render_status": "rendered",
+        "start_s": 4.0,
+        "template": "product"
+      },
+      {
+        "bound": true,
+        "chapter": "inside",
+        "end_s": 8.0,
+        "id": "s-explode",
+        "kind": "explode",
+        "label": "explode the stack",
+        "labels": 1,
+        "narration": 1,
+        "order": 4.0,
+        "render_status": "rendered",
+        "start_s": 6.0,
+        "template": "teardown"
+      },
+      {
+        "bound": true,
+        "chapter": "close",
+        "end_s": 10.0,
+        "id": "s-assemble",
+        "kind": "assemble",
+        "label": "assemble it back",
+        "labels": 1,
+        "narration": 1,
+        "order": 5.0,
+        "render_status": "rendered",
+        "start_s": 8.0,
+        "template": "teardown"
+      },
+      {
+        "bound": true,
+        "chapter": "close",
+        "end_s": 12.0,
+        "id": "s-recap",
+        "kind": "recap",
+        "label": "recap the parts",
+        "labels": 1,
+        "narration": 1,
+        "order": 6.0,
+        "render_status": "rendered",
+        "start_s": 10.0,
+        "template": "product"
+      }
+    ],
+    "stats": {
+      "bad_labels": [],
+      "bad_narration": [],
+      "bad_renders": [],
+      "bad_shots": [],
+      "board_coverage": 1.0,
+      "caption_coverage": 1.0,
+      "chapter_count": 3,
+      "chapter_rail": [
+        {
+          "chapter": "open",
+          "shot": "s-open",
+          "start_s": 0.0
+        },
+        {
+          "chapter": "inside",
+          "shot": "s-push",
+          "start_s": 4.0
+        },
+        {
+          "chapter": "close",
+          "shot": "s-assemble",
+          "start_s": 8.0
+        }
+      ],
+      "chapters": {
+        "close": {
+          "labels": 2,
+          "narration": 2,
+          "rendered": 2,
+          "shots": 2
+        },
+        "inside": {
+          "labels": 2,
+          "narration": 2,
+          "rendered": 2,
+          "shots": 2
+        },
+        "open": {
+          "labels": 2,
+          "narration": 2,
+          "rendered": 2,
+          "shots": 2
+        }
+      },
+      "double_renders": [],
+      "duplicate_label_text": {},
+      "duplicate_labels": [],
+      "duplicate_orders": [],
+      "duplicate_shots": [],
+      "export_batch": [
+        {
+          "chapter": "open",
+          "end_s": 2.0,
+          "kind": "teardown",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-open",
+          "start_s": 0.0
+        },
+        {
+          "chapter": "open",
+          "end_s": 4.0,
+          "kind": "orbit",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-orbit",
+          "start_s": 2.0
+        },
+        {
+          "chapter": "inside",
+          "end_s": 6.0,
+          "kind": "push_in",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-push",
+          "start_s": 4.0
+        },
+        {
+          "chapter": "inside",
+          "end_s": 8.0,
+          "kind": "explode",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-explode",
+          "start_s": 6.0
+        },
+        {
+          "chapter": "close",
+          "end_s": 10.0,
+          "kind": "assemble",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-assemble",
+          "start_s": 8.0
+        },
+        {
+          "chapter": "close",
+          "end_s": 12.0,
+          "kind": "recap",
+          "labels": 1,
+          "render_status": "rendered",
+          "shot": "s-recap",
+          "start_s": 10.0
+        }
+      ],
+      "export_ready": 6,
+      "failed_renders": [],
+      "fast_captions": [],
+      "gaps": [],
+      "kind_mix": {
+        "assemble": 1,
+        "explode": 1,
+        "orbit": 1,
+        "push_in": 1,
+        "recap": 1,
+        "teardown": 1
+      },
+      "label_outside_shot": [],
+      "labels": 6,
+      "missing_chapter": [],
+      "missing_template": [],
+      "narration": 6,
+      "narration_outside_shot": [],
+      "no_renders": false,
+      "no_shots": false,
+      "one_take": true,
+      "order_breaks": [],
+      "overlaps": [],
+      "pending_renders": [],
+      "render_mix": {
+        "rendered": 6
+      },
+      "rendered_shots": [
+        "s-open",
+        "s-orbit",
+        "s-push",
+        "s-explode",
+        "s-assemble",
+        "s-recap"
+      ],
+      "renders": 6,
+      "ship_ready": true,
+      "shots": 6,
+      "shots_without_labels": [],
+      "shots_without_narration": [],
+      "stale_renders": [],
+      "takes": [
+        "take-1"
+      ],
+      "templates": {
+        "product": {
+          "labels": 3,
+          "narration": 3,
+          "rendered": 3,
+          "shots": 3
+        },
+        "teardown": {
+          "labels": 3,
+          "narration": 3,
+          "rendered": 3,
+          "shots": 3
+        }
+      },
+      "timeline_outside": [],
+      "unknown_shots": [],
+      "unlabelled": [],
+      "unrendered_shots": []
+    },
+    "title": "boardclock-demo"
+  },
+  "sha256": "a2e0db06c1e4240ad20ed567237d43ee4941dfed301a01dc10beae9178ae262f"
+}
