@@ -345,7 +345,7 @@ class LiveboardGateTests(unittest.TestCase):
 class LiveboardRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.liveboard", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 235)
+        self.assertEqual(len(core.HANDLERS), 238)
 
     def test_measure_mode(self):
         payload = bundle()
