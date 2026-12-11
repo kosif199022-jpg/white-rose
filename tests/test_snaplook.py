@@ -318,7 +318,7 @@ class SnaplookGateTests(unittest.TestCase):
 class SnaplookRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.snaplook", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 265)
+        self.assertEqual(len(core.HANDLERS), 266)
 
     def test_measure_mode(self):
         payload = bundle()

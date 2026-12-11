@@ -420,7 +420,7 @@ class NarrsyncHandlerTests(unittest.TestCase):
 
 class NarrsyncRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 265)
+        self.assertEqual(len(core.HANDLERS), 266)
         self.assertIn("film.narrsync", core.HANDLERS)
 
     def test_plan_selects(self):
