@@ -76,3 +76,20 @@ class ToonTimeRenderTests(unittest.TestCase):
             with ZipFile(out) as archive:
                 frame = Image.open(io.BytesIO(archive.read("frames/frame-000002.png")))
                 self.assertEqual(frame.getpixel((2, 3)), (5, 20, 209, 255))
+
+    def test_moving_hold_translates_the_same_drawing_on_every_frame(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            out = root / "move.zip"
+            job = sample(root)
+            job["actions"][0]["moving_hold"] = True
+            report = toontime_render.export_toon_timing(job, out, asset_root=root)
+            self.assertEqual(report["frames"], 10)
+            with ZipFile(out) as archive:
+                for i, x in enumerate([None, 2, 4, 6, 8, 10, 12, 14, 16, None], 1):
+                    with Image.open(io.BytesIO(archive.read(f"frames/frame-{i:06d}.png"))) as frame:
+                        expected = Image.new("RGBA", (24, 16))
+                        if x is not None:
+                            expected.putpixel((x, 3), (211, 129, 31, 170))
+                        self.assertEqual(frame.tobytes(), expected.tobytes(), i)
+

@@ -17,8 +17,11 @@ The renderer places the actor at each exposed pose from the chart and holds
 that exact position until the next exposure. It rounds offsets to whole
 pixels, clips to the canvas, and leaves inactive pixels transparent. It
 rejects overlapping actions for the same actor and failed timing probes.
-Squash, smears and moving holds are not rendered; requesting them fails
-rather than silently dropping the effect. Captions are timing references
+Set `"moving_hold": true` on an action to keep its original artwork
+while updating its position on every frame. Use this for a smooth glide
+without extra drawings. Leave it off for stepped placement on twos or threes.
+Squash and smears are not rendered; requesting them fails rather than silently
+dropping the effect. Captions are timing references
 only and are not burned in. This tool does not generate artwork or audio.
 
 Extract the ZIP and import the PNGs in order, at the fps in `sequence.json`.

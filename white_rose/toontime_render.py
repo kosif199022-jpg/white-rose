@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from .toontime import toontime_compile
+from .toontime import _toontime_state, toontime_compile
 from .xsheet_render import _composites, _load_assets, _write_png_sequence
 
 MAX_ACTIONS = 64
@@ -28,8 +28,10 @@ def _timing(job):
         start, end = a.get("start_frame"), a.get("end_frame")
         if not (type(start) is type(end) is int and 0 <= start < end <= round(duration * fps)):
             raise ValueError("action frame interval outside the timing chart")
-        if a.get("squash", 0) != 0 or a.get("smear") or a.get("moving_hold"):
-            raise ValueError("this renderer supports placement only, not squash, smears or moving holds")
+        if a.get("squash", 0) != 0 or a.get("smear"):
+            raise ValueError("this renderer supports placement only, not squash or smears")
+        if type(a.get("moving_hold", False)) is not bool:
+            raise ValueError("moving_hold must be true or false")
         if not all(isinstance(a.get(k), str) and a[k].strip() == a[k] and a[k]
                    for k in ("id", "actor")):
             raise ValueError("action and actor IDs must be non-empty text with no outer whitespace")
@@ -58,6 +60,19 @@ def _timing(job):
     return plan
 
 
+def _placement_windows(action):
+    if action["moving_hold"]:
+        # Keep the original artwork, but evaluate its position at each frame.
+        for i in range(action["start_frame"], action["end_frame"]):
+            pose = _toontime_state([action], i)["active"][0]
+            yield i, i + 1, (pose["x"], pose["y"])
+    else:
+        slots = action["spacing"]
+        for i, point in enumerate(slots):
+            end = slots[i + 1]["frame"] if i + 1 < len(slots) else action["end_frame"]
+            yield point["frame"], end, (point["x"], point["y"])
+
+
 def export_toon_timing(job, output, *, asset_root):
     """Export a chart as a transparent PNG sequence."""
     output = Path(output)
@@ -74,13 +89,11 @@ def export_toon_timing(job, output, *, asset_root):
     assets = {actor: {"sprite": sprites[actor]} for actor in actors}
     frames = [{"layers": {}, "pegbar": {}} for _ in range(plan["total_frames"])]
     for a in plan["actions"]:
-        slots = a["spacing"]
         actor = a["actor"]
-        for i, point in enumerate(slots):
-            end = slots[i + 1]["frame"] if i + 1 < len(slots) else a["end_frame"]
-            for frame in frames[point["frame"]:end]:
+        for start, end, xy in _placement_windows(a):
+            for frame in frames[start:end]:
                 frame["layers"][actor] = "sprite"
-                frame["pegbar"][actor] = (point["x"], point["y"])
+                frame["pegbar"][actor] = xy
     exposure = {"layers": [{"id": actor} for actor in actors], "frames": frames}
     drawings, size = _load_assets(assets, exposure, Path(asset_root).resolve())
     report = {
