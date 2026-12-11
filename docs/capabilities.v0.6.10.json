@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.pincel",
+  "purpose": "بوابة عقد الوسوم والبينغ-بونغ: إطارات معلنة بمدد إمساك ووسوم مسماة بنطاقات وتشغيل أمامي/عكسي/بينغ-بونغ لا يكرر الطرفين وقائمة تشغيل بلفات تُوسَّع إلى جدول نبضات دقيق على خط زمني واحد، وتغطية الوسوم والتداخلات وغير الموسوم ومجاميع اللفات تُقاس، والنطاق السيئ والمجهول وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وشريط SVG وفصول وبيان قبل الشحن (pincel tag pingpong playlist loops tick schedule forward reverse frame)",
+  "inputs": "board{name}, licence, title, frames, tags, duration_s, captions?, playlist?, max_ticks?, rendered? | title+frames+tags+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.gridforge",
+  "purpose": "بوابة عقد التقاط الشبكة الأصلية: سبرايتات معلنة مفرطة العيّنة تُكتشف خليتها الأصلية من انتظام الكتل أو تُعلن، وتُلتقط كل خلية بالأغلبية أو بعينة المركز مع قياس خطأ الالتقاط وطاقة خارج الشبكة، وتُعتب ألفا المتوسطة، وتُكمَّم الخلايا المعتمة إلى لوحة ألوان مقفلة بمسافة لكل لون وتدرّج اختياري، وخارج الشبكة وبعيد اللون وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وشبكة SVG وفصول وبيان قبل الشحن (gridforge native grid snap majority centre quantise palette dither alpha sprite)",
+  "inputs": "board{name}, licence, title, sprites, duration_s, captions?, palette?, max_snap_error?, max_quantise_distance?, alpha_threshold?, dither?, rendered? | title+sprites+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.cinedeck",
   "purpose": "بوابة عقد عرض الدروس السينمائي: مخطط دروس معلن بنبضات hook/scene/recap/close بسرد ومرئي يُبلَّط على خط زمني متسلسل، وكلمات السرد تُحوَّل لزمن كلام عند 2.5 كلمة/ث وتُقارن بمدة النبضة، وكل أصل محلي داخل ميزانية البايتات ليبقى العرض ملفًا واحدًا دون اتصال، والخارجي والمجهول وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخط SVG وفصول وبيان قبل الشحن (cinedeck cinematic lesson deck beats narration offline assets)",
   "inputs": "board{name}, licence, title, lessons, duration_s, captions?, assets?, max_asset_bytes?, rendered? | title+lessons+duration_s, accepted?",
