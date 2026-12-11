@@ -490,7 +490,7 @@ class SpringsegGateTests(unittest.TestCase):
 class SpringsegRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.springseg", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 267)
+        self.assertEqual(len(core.HANDLERS), 268)
 
     def test_measure_mode(self):
         payload = bundle()

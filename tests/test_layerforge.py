@@ -535,7 +535,7 @@ class LayerforgeRegistryTests(unittest.TestCase):
                       layerforge.HANDLERS)
         self.assertIn("film.layerforge", layerforge.INFO)
         if "film.layerforge" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 267)
+            self.assertEqual(len(core.HANDLERS), 268)
             plan = core.plan(
                 "تقسيم رسمة طبقات تجهيز وضعيات "
                 "layerforge live2d layers rig pose")
