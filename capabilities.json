@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 282,
+ "count": 283,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 139,
+  "film": 140,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.flabridge",
+   "group": "film",
+   "module": "white_rose.flabridge",
+   "purpose": "بوابة جسر FLA/XFL: تقرير توافق تبادل معلن بين fla أو xfl والصيغة الأصلية عناصر بأنواع واتجاهات وحالات مدعوم ومقرّب ومحذوف بوزن العدد، وActionScript يحظر والمحذوف العالي والمقرّب العالي بلا ملاحظة يحظران ورحلة العودة لا تتدهور صامتة، وورقة جسر PNG ومخطط SVG وتقرير توافق وبيان وتصدير JSON وCSV قبل الشحن (flabridge fla xfl bridge compatibility interchange supported approximated omitted actionscript round trip count weighted native storyboard ship auditable)",
+   "inputs": "board{name}, licence, title, items, duration_s, format?, native_format?, round_trip?, captions?, rendered? | title+items+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nitems, duration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_flabridge.py",
+   "sample_output": "examples/flabridge_demo.json"
   },
   {
    "id": "film.beatweave",
