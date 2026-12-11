@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.reelcue",
+  "purpose": "بوابة إشارات الموسيقى والمؤثرات: إشارات معلنة score وsfx وsting وambience ببداية ونهاية وكسب وخبو ومفتاح ومقام وإيقاع وضربات مازورة ونقاط ضرب تُجمَّع إلى شبكة مازورة وضربة بانحراف ملي ثانية وتداخلات نوع واحد متصادمة وخفض تحت نوافذ الحوار أو حجبها وهامش علوّ صوت وفجوات تغطية موسيقى وجدول إشارات JSON وCSV، وخارج الشبكة والمتصادم والحاجب والقاصّ والمجهول يحظرون، وورقة مسارات PNG ومخطط SVG وفصول وبيان قبل الشحن (reelcue score sfx sting ambience cues tempo bar beat hit points ducking dialogue headroom cue sheet)",
+  "inputs": "board{name}, licence, title, cues, duration_s, fps?, dialogue?, captions?, rendered? | title+cues+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.stripboard",
   "purpose": "بوابة لوحة الشرائط: مشاهد معلنة بموقع وداخلي/خارجي ونهاري/ليلي وصفحات بالأثمان وعناصر تمثيل وساعات تقديرية وأيام تصوير بسعة وساعة بدء وشرائط مرتّبة تُسند كل مشهد مرة واحدة، تُجمَّع إلى صفحات وساعات مقابل السعة وحركات شركة ووقت انعطاف وجدول يوم-خارج-أيام للتمثيل JSON وCSV، وغير المجدول والمكرر وفوق السعة وقصير الانعطاف والمجهول يحظرون، وورقة لوحة PNG ومخطط SVG وفصول وبيان قبل الشحن (stripboard schedule scenes days strips pages capacity turnaround day-out-of-days dod cast company moves wrap)",
   "inputs": "board{name}, licence, title, scenes, days, strips, duration_s, fps?, cast?, captions?, rendered? | title+scenes+days+strips+duration_s, accepted?",
