@@ -46,7 +46,8 @@ python -m venv .venv
 و`white_rose_describe` و`white_rose_run`. أوامر الطرفية المقابلة:
 `python -m white_rose capabilities | plan | describe | run | doctor | index`.
 `doctor` يبيّن البرامج الاختيارية الموجودة (FFmpeg وBlender وNode وغيرها)،
-وهذه لا تُضمَّن في الحزمة ولا تُثبَّت تلقائيًا.
+وهذه لا تُضمَّن في الحزمة ولا تُثبَّت تلقائيًا. بعض مسارات الإنتاج تحتاج
+NumPy أيضًا، وإصدارها مثبّت في `requirements-optional.txt`.
 
 نسخة واحدة قابلة للتحميل فيها كل الملفات وفهرس القدرات وبصمات SHA-256:
 `python tools/build_release.py` (تُكتب في `dist/`).

@@ -1,0 +1,8 @@
+# Optional: only some production paths need these (dua_track, foil_sweep,
+# creative_seven). The core and the MCP server run without them. Install only
+# with the user's permission. Pyxel and librosa keep their own locks in
+# requirements/ and runtime_profiles/.
+# Source: https://pypi.org/project/numpy/  License: BSD-3-Clause and others
+-r requirements.txt
+numpy==2.2.6 ; python_version < "3.12"
+numpy==2.5.3 ; python_version >= "3.12"

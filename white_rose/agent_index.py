@@ -39,6 +39,7 @@ OPTIONAL_PROGRAMS = {
     "gcc": "C/C++ language layers",
 }
 OPTIONAL_PYTHON = {
+    "numpy": "dua_track, foil_sweep, creative_seven (requirements-optional.txt)",
     "pyxel": "pixel drawing (requirements/pyxel-3.0.6.lock)",
     "librosa": "audio features (runtime_profiles/librosa)",
 }
@@ -112,6 +113,7 @@ def build():
         "requirements": {
             "python": ">=3.10",
             "python_packages": "requirements.txt",
+            "optional_python_packages": "requirements-optional.txt",
             "optional_programs": OPTIONAL_PROGRAMS,
             "optional_python": OPTIONAL_PYTHON,
         },

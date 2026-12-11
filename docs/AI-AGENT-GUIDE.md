@@ -31,7 +31,8 @@ python -m venv .venv
 
 `install.py` only checks the environment; it never downloads or installs.
 Per `AGENTS.md`, do not install anything (Pillow included) without the user's
-permission for that specific package. Optional external programs (FFmpeg,
+permission for that specific package. A few production paths also use NumPy
+(`requirements-optional.txt`). Optional external programs (FFmpeg,
 Blender, Node and others) are listed in `capabilities.json` under
 `requirements.optional_programs`; `python -m white_rose doctor` shows which
 are present. Never claim a tool ran when it is not installed.
