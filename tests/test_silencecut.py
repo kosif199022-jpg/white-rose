@@ -440,7 +440,7 @@ class SilencecutGateTests(unittest.TestCase):
 
 class SilencecutRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 261)
+        self.assertEqual(len(core.HANDLERS), 262)
         self.assertIn("film.silencecut", core.HANDLERS)
 
     def test_plan_selects(self):
