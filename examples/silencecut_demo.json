@@ -1,0 +1,508 @@
+{
+ "capabilities": 238,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "dawn over the harbour"
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 5.0,
+    "text": "we open the editor"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.6,
+    "text": "the build starts"
+   },
+   {
+    "end_s": 15.0,
+    "start_s": 12.5,
+    "text": "tests go green"
+   },
+   {
+    "end_s": 20.0,
+    "start_s": 18.0,
+    "text": "ship the film"
+   }
+  ],
+  "cuts": [
+   {
+    "id": "cut-1",
+    "label": "thinking",
+    "pause_end_s": 5.0,
+    "pause_ids": [
+     "p1"
+    ],
+    "pause_start_s": 3.0,
+    "saved_s": 1.65,
+    "source_end_s": 4.825,
+    "source_start_s": 3.175
+   },
+   {
+    "id": "cut-2",
+    "label": "breath",
+    "pause_end_s": 9.6,
+    "pause_ids": [
+     "p2"
+    ],
+    "pause_start_s": 8.0,
+    "saved_s": 1.25,
+    "source_end_s": 9.425,
+    "source_start_s": 8.175
+   },
+   {
+    "id": "cut-3",
+    "label": "loading",
+    "pause_end_s": 18.0,
+    "pause_ids": [
+     "p4"
+    ],
+    "pause_start_s": 15.0,
+    "saved_s": 2.65,
+    "source_end_s": 17.825,
+    "source_start_s": 15.175
+   }
+  ],
+  "derived_from_energy": false,
+  "duration_s": 20.0,
+  "fps": 30.0,
+  "intervals": [
+   {
+    "end_s": 5.0,
+    "id": "p1",
+    "label": "thinking",
+    "outside": false,
+    "peak_db": -52.0,
+    "start_s": 3.0
+   },
+   {
+    "end_s": 9.6,
+    "id": "p2",
+    "label": "breath",
+    "outside": false,
+    "peak_db": -49.0,
+    "start_s": 8.0
+   },
+   {
+    "end_s": 12.5,
+    "id": "p3",
+    "label": "beat",
+    "outside": false,
+    "peak_db": -47.0,
+    "start_s": 12.0
+   },
+   {
+    "end_s": 18.0,
+    "id": "p4",
+    "label": "loading",
+    "outside": false,
+    "peak_db": -55.0,
+    "start_s": 15.0
+   }
+  ],
+  "keep_pad_s": 0.35,
+  "kept": [
+   {
+    "duration_s": 3.175,
+    "id": "keep-1",
+    "output_end_s": 3.175,
+    "output_start_s": 0.0,
+    "source_end_s": 3.175,
+    "source_start_s": 0.0
+   },
+   {
+    "duration_s": 3.35,
+    "id": "keep-2",
+    "output_end_s": 6.525,
+    "output_start_s": 3.175,
+    "source_end_s": 8.175,
+    "source_start_s": 4.825
+   },
+   {
+    "duration_s": 5.75,
+    "id": "keep-3",
+    "output_end_s": 12.275,
+    "output_start_s": 6.525,
+    "source_end_s": 15.175,
+    "source_start_s": 9.425
+   },
+   {
+    "duration_s": 2.175,
+    "id": "keep-4",
+    "output_end_s": 14.45,
+    "output_start_s": 12.275,
+    "source_end_s": 20.0,
+    "source_start_s": 17.825
+   }
+  ],
+  "max_cut_fraction": 0.6,
+  "min_kept_s": 0.4,
+  "pauses": [
+   {
+    "duration_s": 2.0,
+    "end_s": 5.0,
+    "ids": [
+     "p1"
+    ],
+    "label": "thinking",
+    "start_s": 3.0
+   },
+   {
+    "duration_s": 1.6,
+    "end_s": 9.6,
+    "ids": [
+     "p2"
+    ],
+    "label": "breath",
+    "start_s": 8.0
+   },
+   {
+    "duration_s": 0.5,
+    "end_s": 12.5,
+    "ids": [
+     "p3"
+    ],
+    "label": "beat",
+    "start_s": 12.0
+   },
+   {
+    "duration_s": 3.0,
+    "end_s": 18.0,
+    "ids": [
+     "p4"
+    ],
+    "label": "loading",
+    "start_s": 15.0
+   }
+  ],
+  "remapped_captions": [
+   {
+    "clamped": false,
+    "output_end_s": 3.0,
+    "output_start_s": 0.0,
+    "source_end_s": 3.0,
+    "source_start_s": 0.0,
+    "text": "dawn over the harbour"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 6.35,
+    "output_start_s": 3.35,
+    "source_end_s": 8.0,
+    "source_start_s": 5.0,
+    "text": "we open the editor"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 9.1,
+    "output_start_s": 6.7,
+    "source_end_s": 12.0,
+    "source_start_s": 9.6,
+    "text": "the build starts"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 12.1,
+    "output_start_s": 9.6,
+    "source_end_s": 15.0,
+    "source_start_s": 12.5,
+    "text": "tests go green"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 14.45,
+    "output_start_s": 12.45,
+    "source_end_s": 20.0,
+    "source_start_s": 18.0,
+    "text": "ship the film"
+   }
+  ],
+  "sha256": "437d2f06f87078c15e339f6eb6a8d4069ea705f860b9e463d6bd2b2947dd09cf",
+  "speech": [],
+  "stats": {
+   "caption_coverage": 0.892734,
+   "captions": 5,
+   "captions_clamped": [],
+   "captions_dropped": [],
+   "cut_fraction": 0.2775,
+   "cuts": 3,
+   "duplicate_ids": [],
+   "duplicate_starts": 0,
+   "duration_s": 20.0,
+   "fast_captions": [],
+   "intervals": 4,
+   "kept_segments": 4,
+   "long_pauses_kept": [],
+   "longest_kept_pause_s": 0.5,
+   "max_saved_s": 2.65,
+   "mean_saved_s": 1.85,
+   "merged_tiny": 0,
+   "no_intervals": false,
+   "no_kept": false,
+   "out_of_order": 0,
+   "output_duration_s": 14.45,
+   "outside_intervals": [],
+   "pauses": 4,
+   "removed_s": 5.55,
+   "speech_segments": 0,
+   "speedup": 1.384083,
+   "tiny_kept": [],
+   "unlabelled": []
+  },
+  "threshold_s": 0.8,
+  "title": "dawn-demo"
+ },
+ "sha256": "558c86f27989d642684158611e37f7f3a4ac124be94a98a3f6cd874576d52147",
+ "silencecut_failure": {
+  "by_code": {
+   "silencecut-caption-dropped": 1,
+   "silencecut-interval-outside": 1,
+   "silencecut-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "detected",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "silence log or energy samples declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "merged pauses, threshold candidates",
+     "stage": "detected",
+     "status": "covered"
+    },
+    {
+     "note": "kept pad, tiny merge, edit list, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "cut_fraction": 0.3775,
+   "cuts": 3,
+   "intervals": 4,
+   "kept_segments": 3,
+   "output_duration_s": 12.45,
+   "removed_s": 7.55,
+   "sha256": "10a8ed429fdf60cd99e152cc93474462648c0f13833549fa41b82f5249f3430e"
+  },
+  "findings": [
+   {
+    "code": "silencecut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; the OhMyShot host stays outside, no code copied",
+    "message": "licence 'MIT' is not contract-only (OhMyShot is GPL-3.0 record-only, DO-NOT-EMBED)",
+    "severity": "error"
+   },
+   {
+    "code": "silencecut-interval-outside",
+    "guarantee": "tracked",
+    "hint": "keep intervals inside the duration",
+    "message": "interval(s) ['p4'] outside the clip",
+    "severity": "error"
+   },
+   {
+    "code": "silencecut-caption-dropped",
+    "guarantee": "captioned",
+    "hint": "move captions onto kept speech",
+    "message": "caption(s) dropped inside cuts: ['ship the film']",
+    "severity": "warning"
+   }
+  ],
+  "ok": false,
+  "silencecut_ready": false,
+  "silencecut_verified": true,
+  "text": "silencecut: 2 error(s), 1 warning(s), silencecut_ready=False — BLOCKED\n[silencecut-licence] licence 'MIT' is not contract-only (OhMyShot is GPL-3.0 record-only, DO-NOT-EMBED)\n[silencecut-interval-outside] interval(s) ['p4'] outside the clip\n[silencecut-caption-dropped] caption(s) dropped inside cuts: ['ship the film']",
+  "waived": [],
+  "warnings": 1
+ },
+ "silencecut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "detected",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "silence log or energy samples declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "merged pauses, threshold candidates",
+     "stage": "detected",
+     "status": "covered"
+    },
+    {
+     "note": "kept pad, tiny merge, edit list, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cut_fraction": 0.2775,
+   "cuts": 3,
+   "intervals": 4,
+   "kept_segments": 4,
+   "output_duration_s": 14.45,
+   "removed_s": 5.55,
+   "sha256": "437d2f06f87078c15e339f6eb6a8d4069ea705f860b9e463d6bd2b2947dd09cf"
+  },
+  "findings": [],
+  "ok": true,
+  "silencecut_ready": true,
+  "silencecut_verified": true,
+  "text": "silencecut: 0 error(s), 0 warning(s), silencecut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "silencecut_warnings": {
+  "by_code": {
+   "silencecut-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "detected",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "silence log or energy samples declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "merged pauses, threshold candidates",
+     "stage": "detected",
+     "status": "covered"
+    },
+    {
+     "note": "kept pad, tiny merge, edit list, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cut_fraction": 0.2775,
+   "cuts": 3,
+   "intervals": 4,
+   "kept_segments": 4,
+   "output_duration_s": 14.45,
+   "removed_s": 5.55,
+   "sha256": "1e191025b7961928690f690b80576927f7f6ea01eb201d2168f20715f79ba739"
+  },
+  "findings": [
+   {
+    "code": "silencecut-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every pause",
+    "message": "unlabelled interval(s) ['p1', 'p2', 'p3', 'p4']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "silencecut_ready": true,
+  "silencecut_verified": true,
+  "text": "silencecut: 0 error(s), 1 warning(s), silencecut_ready=True — SHIPS\n[silencecut-unlabelled] unlabelled interval(s) ['p1', 'p2', 'p3', 'p4']",
+  "waived": [],
+  "warnings": 1
+ }
+}

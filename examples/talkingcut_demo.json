@@ -1,0 +1,635 @@
+{
+ "capabilities": 238,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "welcome to the harbour build"
+   },
+   {
+    "end_s": 11.6,
+    "start_s": 8.6,
+    "text": "we open the editor"
+   },
+   {
+    "end_s": 17.6,
+    "start_s": 11.6,
+    "text": "typing the fix"
+   },
+   {
+    "end_s": 21.0,
+    "start_s": 17.6,
+    "text": "the tests go green today"
+   },
+   {
+    "end_s": 24.0,
+    "start_s": 21.0,
+    "text": "ship the film tonight"
+   }
+  ],
+  "drop_filler": true,
+  "drop_retakes": true,
+  "drops": [
+   {
+    "duration_s": 0.6,
+    "id": "drop-1",
+    "kind": "filler",
+    "reason": "filler",
+    "segment_id": "s2",
+    "source_end_s": 4.6,
+    "source_start_s": 4.0,
+    "superseded_by": null,
+    "text": "um uh"
+   },
+   {
+    "duration_s": 3.0,
+    "id": "drop-2",
+    "kind": "talking",
+    "reason": "retake-superseded",
+    "segment_id": "s3",
+    "source_end_s": 7.6,
+    "source_start_s": 4.6,
+    "superseded_by": "s5",
+    "text": "we open the editor"
+   },
+   {
+    "duration_s": 1.0,
+    "id": "drop-3",
+    "kind": "silence",
+    "reason": "silence",
+    "segment_id": "s4",
+    "source_end_s": 8.6,
+    "source_start_s": 7.6,
+    "superseded_by": null,
+    "text": ""
+   }
+  ],
+  "duration_s": 24.0,
+  "fps": 30.0,
+  "head": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0
+   },
+   {
+    "end_s": 11.6,
+    "start_s": 8.6
+   },
+   {
+    "end_s": 24.0,
+    "start_s": 17.6
+   }
+  ],
+  "kept": [
+   {
+    "duration_s": 4.0,
+    "head": false,
+    "id": "keep-1",
+    "kind": "talking",
+    "label": "intro",
+    "output_end_s": 4.0,
+    "output_start_s": 0.0,
+    "segment_id": "s1",
+    "source_duration_s": 4.0,
+    "source_end_s": 4.0,
+    "source_start_s": 0.0,
+    "speed": 1.0,
+    "text": "welcome to the harbour build"
+   },
+   {
+    "duration_s": 3.0,
+    "head": false,
+    "id": "keep-2",
+    "kind": "talking",
+    "label": "take two",
+    "output_end_s": 7.0,
+    "output_start_s": 4.0,
+    "segment_id": "s5",
+    "source_duration_s": 3.0,
+    "source_end_s": 11.6,
+    "source_start_s": 8.6,
+    "speed": 1.0,
+    "text": "we open the editor"
+   },
+   {
+    "duration_s": 2.0,
+    "head": false,
+    "id": "keep-3",
+    "kind": "typing",
+    "label": "typing",
+    "output_end_s": 9.0,
+    "output_start_s": 7.0,
+    "segment_id": "s6",
+    "source_duration_s": 6.0,
+    "source_end_s": 17.6,
+    "source_start_s": 11.6,
+    "speed": 3.0,
+    "text": "typing the fix"
+   },
+   {
+    "duration_s": 3.4,
+    "head": false,
+    "id": "keep-4",
+    "kind": "talking",
+    "label": "tests",
+    "output_end_s": 12.4,
+    "output_start_s": 9.0,
+    "segment_id": "s7",
+    "source_duration_s": 3.4,
+    "source_end_s": 21.0,
+    "source_start_s": 17.6,
+    "speed": 1.0,
+    "text": "the tests go green today"
+   },
+   {
+    "duration_s": 3.0,
+    "head": false,
+    "id": "keep-5",
+    "kind": "talking",
+    "label": "ship",
+    "output_end_s": 15.4,
+    "output_start_s": 12.4,
+    "segment_id": "s8",
+    "source_duration_s": 3.0,
+    "source_end_s": 24.0,
+    "source_start_s": 21.0,
+    "speed": 1.0,
+    "text": "ship the film tonight"
+   }
+  ],
+  "max_drop_fraction": 0.6,
+  "remapped_captions": [
+   {
+    "clamped": false,
+    "output_end_s": 4.0,
+    "output_start_s": 0.0,
+    "source_end_s": 4.0,
+    "source_start_s": 0.0,
+    "text": "welcome to the harbour build"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 7.0,
+    "output_start_s": 4.0,
+    "source_end_s": 11.6,
+    "source_start_s": 8.6,
+    "text": "we open the editor"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 9.0,
+    "output_start_s": 7.0,
+    "source_end_s": 17.6,
+    "source_start_s": 11.6,
+    "text": "typing the fix"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 12.4,
+    "output_start_s": 9.0,
+    "source_end_s": 21.0,
+    "source_start_s": 17.6,
+    "text": "the tests go green today"
+   },
+   {
+    "clamped": false,
+    "output_end_s": 15.4,
+    "output_start_s": 12.4,
+    "source_end_s": 24.0,
+    "source_start_s": 21.0,
+    "text": "ship the film tonight"
+   }
+  ],
+  "segments": [
+   {
+    "confidence": 0.95,
+    "decision": "keep",
+    "declared_kind": null,
+    "end_s": 4.0,
+    "head": false,
+    "id": "s1",
+    "kind": "talking",
+    "label": "intro",
+    "norm_text": "welcome to the harbour build",
+    "outside": false,
+    "reason": "talking",
+    "speed": 1.0,
+    "start_s": 0.0,
+    "superseded_by": null,
+    "text": "welcome to the harbour build"
+   },
+   {
+    "confidence": null,
+    "decision": "drop",
+    "declared_kind": null,
+    "end_s": 4.6,
+    "head": false,
+    "id": "s2",
+    "kind": "filler",
+    "label": "filler",
+    "norm_text": "um uh",
+    "outside": false,
+    "reason": "filler",
+    "speed": 1.0,
+    "start_s": 4.0,
+    "superseded_by": null,
+    "text": "um uh"
+   },
+   {
+    "confidence": null,
+    "decision": "drop",
+    "declared_kind": null,
+    "end_s": 7.6,
+    "head": false,
+    "id": "s3",
+    "kind": "talking",
+    "label": "take one",
+    "norm_text": "we open the editor",
+    "outside": false,
+    "reason": "retake-superseded",
+    "speed": 1.0,
+    "start_s": 4.6,
+    "superseded_by": "s5",
+    "text": "we open the editor"
+   },
+   {
+    "confidence": null,
+    "decision": "drop",
+    "declared_kind": null,
+    "end_s": 8.6,
+    "head": false,
+    "id": "s4",
+    "kind": "silence",
+    "label": "pause",
+    "norm_text": "",
+    "outside": false,
+    "reason": "silence",
+    "speed": 1.0,
+    "start_s": 7.6,
+    "superseded_by": null,
+    "text": ""
+   },
+   {
+    "confidence": null,
+    "decision": "keep",
+    "declared_kind": null,
+    "end_s": 11.6,
+    "head": false,
+    "id": "s5",
+    "kind": "talking",
+    "label": "take two",
+    "norm_text": "we open the editor",
+    "outside": false,
+    "reason": "talking",
+    "speed": 1.0,
+    "start_s": 8.6,
+    "superseded_by": null,
+    "text": "we open the editor"
+   },
+   {
+    "confidence": null,
+    "decision": "keep",
+    "declared_kind": "typing",
+    "end_s": 17.6,
+    "head": false,
+    "id": "s6",
+    "kind": "typing",
+    "label": "typing",
+    "norm_text": "typing the fix",
+    "outside": false,
+    "reason": "typing",
+    "speed": 3.0,
+    "start_s": 11.6,
+    "superseded_by": null,
+    "text": "typing the fix"
+   },
+   {
+    "confidence": null,
+    "decision": "keep",
+    "declared_kind": null,
+    "end_s": 21.0,
+    "head": false,
+    "id": "s7",
+    "kind": "talking",
+    "label": "tests",
+    "norm_text": "the tests go green today",
+    "outside": false,
+    "reason": "talking",
+    "speed": 1.0,
+    "start_s": 17.6,
+    "superseded_by": null,
+    "text": "the tests go green today"
+   },
+   {
+    "confidence": null,
+    "decision": "keep",
+    "declared_kind": null,
+    "end_s": 24.0,
+    "head": false,
+    "id": "s8",
+    "kind": "talking",
+    "label": "ship",
+    "norm_text": "ship the film tonight",
+    "outside": false,
+    "reason": "talking",
+    "speed": 1.0,
+    "start_s": 21.0,
+    "superseded_by": null,
+    "text": "ship the film tonight"
+   }
+  ],
+  "sha256": "63b2dfe6199ceec6c5ac0fb80bacfbf8a0ae45b49e3f2a9b593aaa044b0385bf",
+  "stats": {
+   "caption_coverage": 1.0,
+   "captions": 5,
+   "captions_clamped": [],
+   "captions_dropped": [],
+   "compressed_s": 4.0,
+   "drop_fraction": 0.191667,
+   "dropped_s": 4.6,
+   "dropped_segments": 3,
+   "duplicate_ids": [],
+   "duplicate_starts": 0,
+   "duration_s": 24.0,
+   "fast_captions": [],
+   "filler_kept": [],
+   "fillers_dropped": [
+    "s2"
+   ],
+   "head_coverage": 0.87013,
+   "idle_gaps": [],
+   "kept_segments": 5,
+   "kinds": {
+    "filler": 1,
+    "silence": 1,
+    "talking": 5,
+    "typing": 1
+   },
+   "low_confidence": [],
+   "no_kept": false,
+   "no_segments": false,
+   "out_of_order": 0,
+   "output_duration_s": 15.4,
+   "outside_segments": [],
+   "overlaps": 0,
+   "retake_kept": [],
+   "retakes_dropped": [
+    "s3"
+   ],
+   "segments": 8,
+   "speedup": 1.558442,
+   "talking_head_coverage": 1.0,
+   "talking_output_s": 13.4,
+   "typing_source_s": 6.0,
+   "unlabelled": []
+  },
+  "title": "dawn-demo",
+  "typing_speed": 3.0
+ },
+ "sha256": "5df0897d34a8cc9b51e2ef11c74598e1ba1304dc7739b4ca189d992c75019f4f",
+ "talkingcut_failure": {
+  "by_code": {
+   "talkingcut-licence": 1,
+   "talkingcut-segment-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "classified",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "transcript segments declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "talking/typing/silence/filler/retake",
+     "stage": "classified",
+     "status": "covered"
+    },
+    {
+     "note": "realtime talk, sped typing, drops, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, head",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "drop_fraction": 0.191667,
+   "dropped_s": 4.6,
+   "dropped_segments": 3,
+   "head_coverage": 0.87013,
+   "kept_segments": 5,
+   "output_duration_s": 15.4,
+   "segments": 8,
+   "sha256": "6e12a923c40f9b017767ba5a367155dccc0d282f5bd24f358bc84ca0686828f7"
+  },
+  "findings": [
+   {
+    "code": "talkingcut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Screencast Director licence unverified; contract only, host outside)",
+    "severity": "error"
+   },
+   {
+    "code": "talkingcut-segment-outside",
+    "guarantee": "tracked",
+    "hint": "keep segments inside the duration",
+    "message": "segment(s) ['s8'] outside the clip",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "talkingcut_ready": false,
+  "talkingcut_verified": true,
+  "text": "talkingcut: 2 error(s), 0 warning(s), talkingcut_ready=False — BLOCKED\n[talkingcut-licence] licence 'MIT' is not contract-only (Screencast Director licence unverified; contract only, host outside)\n[talkingcut-segment-outside] segment(s) ['s8'] outside the clip",
+  "waived": [],
+  "warnings": 0
+ },
+ "talkingcut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "classified",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "transcript segments declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "talking/typing/silence/filler/retake",
+     "stage": "classified",
+     "status": "covered"
+    },
+    {
+     "note": "realtime talk, sped typing, drops, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, head",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "drop_fraction": 0.191667,
+   "dropped_s": 4.6,
+   "dropped_segments": 3,
+   "head_coverage": 0.87013,
+   "kept_segments": 5,
+   "output_duration_s": 15.4,
+   "segments": 8,
+   "sha256": "63b2dfe6199ceec6c5ac0fb80bacfbf8a0ae45b49e3f2a9b593aaa044b0385bf"
+  },
+  "findings": [],
+  "ok": true,
+  "talkingcut_ready": true,
+  "talkingcut_verified": true,
+  "text": "talkingcut: 0 error(s), 0 warning(s), talkingcut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "talkingcut_warnings": {
+  "by_code": {
+   "talkingcut-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracked",
+    "classified",
+    "cut",
+    "remapped",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "transcript segments declared",
+     "stage": "tracked",
+     "status": "covered"
+    },
+    {
+     "note": "talking/typing/silence/filler/retake",
+     "stage": "classified",
+     "status": "covered"
+    },
+    {
+     "note": "realtime talk, sped typing, drops, cap",
+     "stage": "cut",
+     "status": "covered"
+    },
+    {
+     "note": "source/output lookup through the list",
+     "stage": "remapped",
+     "status": "covered"
+    },
+    {
+     "note": "drop/clamp counted, coverage, head",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "drop_fraction": 0.191667,
+   "dropped_s": 4.6,
+   "dropped_segments": 3,
+   "head_coverage": 0.87013,
+   "kept_segments": 5,
+   "output_duration_s": 15.4,
+   "segments": 8,
+   "sha256": "d02d7395f7e7ac85f7e91245e60e8151c68bd5692bfdd78fe447e05201d4c180"
+  },
+  "findings": [
+   {
+    "code": "talkingcut-unlabelled",
+    "guarantee": "tracked",
+    "hint": "label every segment",
+    "message": "unlabelled segment(s) ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "talkingcut_ready": true,
+  "talkingcut_verified": true,
+  "text": "talkingcut: 0 error(s), 1 warning(s), talkingcut_ready=True — SHIPS\n[talkingcut-unlabelled] unlabelled segment(s) ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']",
+  "waived": [],
+  "warnings": 1
+ }
+}
