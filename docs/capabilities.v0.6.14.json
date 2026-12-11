@@ -63,6 +63,27 @@
   "external_calls": false
  },
  {
+  "id": "film.claudepxl",
+  "purpose": "بوابة البكسل ككود DSL: كانفس محدود بخلفية ولوحة ألوان مفتاح/عنوان/حرف/hex وإطارات بعمليات fill/clear/rect/circle/line/point تُجمَّع إلى شبكات بكسل دقيقة لكل إطار وحساب عملية/لون مجهول وهندسة سيئة ومقصوص وإفراط رسم وحبر وبكسل متغير وإعادة تشغيل، والمجهول والسيئ وخارج الخط يحظرون، وورقة PNG وSVG وفصول وبيان قبل الشحن (claudepxl pixel dsl palette ops frames replay canvas grid ink)",
+  "inputs": "board{name}, licence, title, canvas, palette, frames, duration_s, captions?, rendered? | title+canvas+palette+frames+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.bonedry",
+  "purpose": "بوابة الهيكل والتحريك الإجرائي: هيكل معلن بعظام وآباء وأطوال وزوايا راحة وحدود مفاصل وسلاسل IK مرتبطة بالأب ومقاطع إجرائية بإطارات مفتاحية مخففة ومحركات sway/bob يُجمَّع إلى حركية أمامية حتمية لكل إطار وانتهاكات حدود وخطأ طرف سلسلة وانزلاق قدم مزروعة، وتجاوز الحدود وبعيد الهدف والانزلاق وخارج الخط يحظرون، وورقة PNG وهيكل SVG وفصول وبيان قبل الشحن (bonedry skeleton rigging IK chain forward kinematics joint limits foot slide procedural)",
+  "inputs": "board{name}, licence, title, bones, chains, clips, duration_s, captions?, fps?, root?, contacts?, ground_y?, rendered? | title+bones+chains+clips+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.blockout",
+  "purpose": "بوابة الحجب المسرحي ثلاثي الأبعاد: قطع ديكور وممثلون وعلامات بمواضع ثلاثية وضربات انتقال من علامة إلى علامة تحت إعداد كاميرا لكل ضربة يُجمَّع إلى مسافة وسرعة انتقال وتصادم وإطالة إطار ومسافة وارتفاع وجانب محور حركة (قاعدة 180 درجة) واستمرارية اتجاه خط نظر وترتيب عمق قريب-بعيد مع تداخل وحجب، وكسر المحور والتصادم وخارج الإطار وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (blockout stage blocking axis eyeline depth marks beats camera)",
+  "inputs": "board{name}, licence, title, pieces, actors, marks, beats, cameras, duration_s, captions?, axis?, rendered? | title+pieces+actors+marks+beats+cameras+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.lensblock",
   "purpose": "بوابة تحرير رسم البريفيز: مشهد معلن بأجسام وممثلين ودعائم بموضع ثلاثي وحجم وكاميرات بإطارات مفتاحية موضع/نظر/fov وعقد مكتوبة الأنواع shot/camera-move/cut وحواف يُجمَّع إلى ترتيب طوبولوجي وخط زمني واستيفاء كاميرا خطي وإطالة إطار بزاوية مقابل fov/2 عند البداية/الوسط/النهاية ومسافة وحجب قطعة، والدوري وغير القابل للوصول وخارج الإطار والمحجوب وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (lensblock previs graph camera keyframe frustum framing occlusion blocking shot)",
   "inputs": "board{name}, licence, title, objects, cameras, nodes, edges, duration_s, captions?, rendered? | title+objects+cameras+nodes+edges+duration_s, accepted?",
