@@ -28,3 +28,17 @@ combined canvas pixel budget; use shorter shots for high resolutions.
 Source: White Rose's in-tree exposure-sheet compiler, reviewed at
 `66a3837ebfc6de15032a5f9e4586f8db4a8022d8`, inspired by Living Pen
 run148. No external X-sheet host code, assets, or license assumptions.
+
+## PNG image sequence (no FFmpeg required)
+
+```sh
+python -m white_rose.xsheet_render job.json transparent-frames.zip
+```
+
+Extract the ZIP and import `frames/frame-000001.png` as an image sequence.
+Set the editor's sequence rate to the integer `fps` from `sequence.json`.
+Every exposed frame is present, including repeats and clear gaps. Images
+are straight-alpha RGBA PNG at the source canvas size, so the sequence
+retains partial transparency and can be used without FFV1 support.
+The archive contains rendered frames only, not individual layers, sources,
+or audio. Existing output files are not overwritten.

@@ -66,3 +66,44 @@ class XSheetRenderTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "asset"):
                 export_xsheet(job, out, asset_root=root)
             self.assertFalse(out.exists())
+
+
+class XSheetSequenceTests(unittest.TestCase):
+    def test_zip_frames_preserve_order_alpha_and_fps(self):
+        import io
+        import json
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            out = root / "cells.zip"
+            report = export_xsheet(fixture(root), out, asset_root=root)
+            names = [f"frames/frame-{i:06d}.png" for i in range(1, 9)]
+            with ZipFile(out) as package:
+                self.assertEqual(package.namelist(), names + ["sequence.json"])
+                self.assertIsNone(package.testzip())
+                manifest = json.loads(package.read("sequence.json"))
+                self.assertEqual(manifest["fps"], 8)
+                self.assertEqual(manifest["canvas"], [16, 12])
+                self.assertEqual(manifest, report)
+                for i, name in enumerate(names):
+                    with Image.open(io.BytesIO(package.read(name))) as frame:
+                        self.assertEqual(frame.mode, "RGBA")
+                        held = i % 4 < 2
+                        self.assertEqual(frame.getpixel((3, 3)), (220, 70, 50, 255) if held else (40, 90, 210, 255))
+                        self.assertEqual(frame.getpixel((7, 3)), (0, 0, 0, 0) if held else (87, 235, 60, 128))
+                        self.assertEqual(frame.getpixel((1, 2)), (0, 0, 0, 0))
+
+    def test_zip_preserves_existing_output_and_rejects_invalid_job(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            job = fixture(root)
+            out = root / "cells.zip"
+            out.write_bytes(b"existing")
+            with self.assertRaises(ValueError):
+                export_xsheet(job, out, asset_root=root)
+            self.assertEqual(out.read_bytes(), b"existing")
+            bad = root / "bad.zip"
+            job["assets"]["fg"]["ink-b"] = "../missing.png"
+            with self.assertRaisesRegex(ValueError, "local PNG"):
+                export_xsheet(job, bad, asset_root=root)
+            self.assertFalse(bad.exists())
