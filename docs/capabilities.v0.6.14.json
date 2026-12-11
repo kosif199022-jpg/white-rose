@@ -126,6 +126,13 @@
   "external_calls": false
  },
  {
+  "id": "film.assetgrid",
+  "purpose": "بوابة شبكة الأصول والإصدارات: أصول معلنة بنوع وإصدار حالي وحالة مراجعة ومسؤول وسجلات إصدارات بأزمنة مصدر وتصدير وبصمة ومخرج منشور لكل أصل، والتصدير الأقدم من مصدره بائت ويحظر والمنشور خلف الحالي أو المتغير بعد النشر يحظر وneeds-changes يحظر، وورقة شبكة PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (assetgrid asset version grid current stale export published hash review assignee production tracker auditable)",
+  "inputs": "board{name}, licence, title, assets, versions, published, duration_s, captions?, rendered? | title+assets+versions+published+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.boardtable",
   "purpose": "بوابة جدول الستوري بورد: صفوف لقطات معلنة بوصف وحوار ومدة وطريقة توليد وحالة أصل وملاحظات تُبلّط الخط الزمني بالترتيب والتداخل يحظر ومعدل نطق الحوار فوق 4.5 كلمة/ثانية يحظر والأصل المفقود أو المسودة يحظر وانسكاب التعليق الصوتي خارج لقطته يحظر وغطاءان عمودي 9:16 وأفقي 16:9 ومجموعة تصدير كاملة، وورقة جدول PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (boardtable storyboard shot table rows dialogue speaking rate asset readiness voiceover alignment covers export set auditable)",
   "inputs": "board{name}, licence, title, rows, covers, exports, duration_s, captions?, rendered? | title+rows+covers+exports+duration_s, accepted?",
