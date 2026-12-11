@@ -424,7 +424,7 @@ class CaretzoomRegistrationTests(unittest.TestCase):
         # Parent registers film.caretzoom in core;
         # 223 total after integration.
         self.assertIn("film.caretzoom", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 266)
+        self.assertEqual(len(core.HANDLERS), 267)
 
     def test_measure_mode(self):
         payload = bundle()

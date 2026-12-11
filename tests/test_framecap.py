@@ -346,7 +346,7 @@ class FramecapGateTests(unittest.TestCase):
 
 class FramecapRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 266)
+        self.assertEqual(len(core.HANDLERS), 267)
         self.assertIn("film.framecap", core.HANDLERS)
 
     def test_plan_selects(self):

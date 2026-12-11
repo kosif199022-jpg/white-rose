@@ -347,7 +347,7 @@ class AidemoGateTests(unittest.TestCase):
 class AidemoRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.aidemo", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 266)
+        self.assertEqual(len(core.HANDLERS), 267)
 
     def test_measure_mode(self):
         payload = bundle()
