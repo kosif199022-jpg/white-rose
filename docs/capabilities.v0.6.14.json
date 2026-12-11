@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.toontime",
+    "purpose": "بوابة نموذج توقيت الكرتون: عقد جدول توقيت معلن بأفعال بممثل وإطاري بداية ونهاية ومراحل anticipation وaction وovershoot وsettle تجمع بالضبط إلى المدة وتعريض ones وtwos وthrees برسوم مكشوفة وإطارات محتجزة محسوبة ومسافات easing بمواضع على القوس وsquash مربوط بالسرعة ومجسّات مرحلة وموضع تُتحقق ضد النموذج المحسوب، وورقة توقيت PNG ومخطط SVG وتقرير جدول توقيت وبيان وتصدير JSON وCSV قبل الشحن (toontime cartoon timing chart action actor anticipation overshoot settle exposure ones twos threes easing spacing arc squash smear moving hold probe overlap storyboard ship auditable)",
+    "inputs": "board{name}, licence, title, actions, duration_s, probes?, captions?, fps?, width?, height?, hold_min?, rendered? | title+actions+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.rigbridge",
     "purpose": "بوابة جسر الهيكل العظمي: عقد تبادل معلن بعظام هرمية جذرها وحيد وعمقها محسوب وفتحات بترتيب رسم فريد وأغلفة مرفقاتها تسمي فتحات معلنة وحركات بمفاتيح تُستوفى حتميًا إلى وضعية وصيغة تصدير spine_json وspine_binary وdragonbones وgif وpng_seq مع أطلس معلن ومجسّات وضعية تُتحقق ضد التقييم الفعلي، وورقة هيكل PNG ومخطط SVG وتقرير عظام وبيان وتصدير JSON وCSV قبل الشحن (rigbridge skeletal rig bone slot skin animation spine dragonbones atlas draw order pose probe interchange storyboard ship auditable)",
     "inputs": "board{name}, licence, title, bones, slots, skins, animations, duration_s, format?, project_format?, atlas?, probes?, captions?, fps?, width?, height?, rendered? | title+bones+slots+skins+animations+duration_s, accepted?",
