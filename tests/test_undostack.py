@@ -596,7 +596,7 @@ class UndostackGateTests(unittest.TestCase):
 
 class UndostackRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 278)
+        self.assertEqual(len(core.HANDLERS), 279)
         self.assertIn("film.undostack", core.HANDLERS)
 
     def test_plan_selects(self):
