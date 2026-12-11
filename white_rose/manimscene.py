@@ -33,6 +33,7 @@ import json
 import re
 import shutil
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.manimscene"
 
@@ -322,14 +323,7 @@ def manimscene_text(plan):
 
 
 def manimscene_coverage():
-    return {"total": len(MANIMSCENE_GUARANTEES),
-            "enforced": len(MANIMSCENE_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in MANIMSCENE_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in MANIMSCENE_GUARANTEES]}
+    return _gate_coverage(MANIMSCENE_GUARANTEES, [(g[0], "covered", g[1]) for g in MANIMSCENE_GUARANTEES])
 
 
 def _handler(payload):

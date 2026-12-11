@@ -46,6 +46,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.paintback"
 
@@ -634,26 +635,7 @@ def paintback_coverage():
     fill/filter/layer/undo itself and returns the picture
     after every call; the paint host and live view stay
     outside and nothing is claimed served."""
-    return {"total": len(PAINTBACK_GUARANTEES),
-            "enforced": len(PAINTBACK_GUARANTEES),
-            "guarantees": [g[0] for g in PAINTBACK_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "picture-back",
-                 "status": "covered",
-                 "note": "PNG sha + changed + coverage"},
-                {"stage": "seen-before-next",
-                 "status": "covered",
-                 "note": "seen_sha chain, blind counted"},
-                {"stage": "human-locked",
-                 "status": "covered",
-                 "note": "human/locked refuse writes"},
-                {"stage": "undoable", "status": "covered",
-                 "note": "exact layer-stack restore"},
-                {"stage": "live-local",
-                 "status": "covered",
-                 "note": "localhost only"}]}
+    return _gate_coverage(PAINTBACK_GUARANTEES, [('declared', 'covered', 'film, licence'), ('picture-back', 'covered', 'PNG sha + changed + coverage'), ('seen-before-next', 'covered', 'seen_sha chain, blind counted'), ('human-locked', 'covered', 'human/locked refuse writes'), ('undoable', 'covered', 'exact layer-stack restore'), ('live-local', 'covered', 'localhost only')])
 
 
 def _handler(payload):

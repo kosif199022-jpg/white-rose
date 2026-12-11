@@ -42,6 +42,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.flowdesc"
 
@@ -563,23 +564,7 @@ def flowdesc_coverage():
     plus honest pipeline coverage: the flow is numbered
     and its gaps named here; the infinite-canvas host
     stays outside."""
-    return {"total": len(FLOWDESC_GUARANTEES),
-            "enforced": len(FLOWDESC_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in FLOWDESC_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, MIT licence"},
-                {"stage": "roled", "status": "covered",
-                 "note": "logic role per node"},
-                {"stage": "numbered", "status": "covered",
-                 "note": "topological steps, cycles named"},
-                {"stage": "gapped", "status": "covered",
-                 "note": "branches/orphans/dead ends"},
-                {"stage": "described", "status": "covered",
-                 "note": "flow text + SVG + PNG sheet"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(FLOWDESC_GUARANTEES, [('declared', 'covered', 'film, MIT licence'), ('roled', 'covered', 'logic role per node'), ('numbered', 'covered', 'topological steps, cycles named'), ('gapped', 'covered', 'branches/orphans/dead ends'), ('described', 'covered', 'flow text + SVG + PNG sheet'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

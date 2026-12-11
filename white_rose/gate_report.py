@@ -80,6 +80,20 @@ facts) طُويت في :func:`gate_plan` أدناه؛ كل خطة
 ``gates_story``) تبقى منفصلة في وحداتها كما في
 القلم. لا قدرة جديدة — إعادة تنظيم داخلية
 بمخرجات مطابقة حرفيًا.
+تدقيق gate-coverage (2026-12-11، مقابل شريحة
+القلم run 108 ``gate coverage collapse`` حتى
+``c5d8e1c``): أجسام ``*_coverage`` المُقَولبة
+(مجموع/منفذ الضمانات وأسماؤها بترتيب الإعلان
+ومراحل خط الإنتاج stage/status/note كما
+أُعلنت) طُويت في :func:`gate_coverage` أدناه؛
+كل بوابة تحتفظ باسمها وتوثيقها وبيانات مراحلها
+وتفوّض هنا، فشكل التغطية يوجد مرة واحدة
+بالضبط. الأجسام ذات المفاتيح المختلفة
+(``gates_story``) أو البنية الخاصة
+(``gates_delivery`` بجدول GUARANTEES/_NOT_DONE)
+تبقى منفصلة في وحداتها كما في القلم. لا قدرة
+جديدة — إعادة تنظيم داخلية بمخرجات مطابقة
+حرفيًا.
 """
 
 
@@ -283,3 +297,22 @@ def gate_evaluate(raw_findings, apply_accepted, d,
         else []
     final, waived = apply_accepted(raw, accepted)
     return final, waived, complete, verified, facts
+
+
+def gate_coverage(guarantees, stages):
+    """Shared body of the templated gate
+    ``*_coverage`` functions: guarantees
+    total/enforced with the guarantee names in
+    declared order, plus the pipeline stages
+    (stage/status/note) exactly as declared.
+    Each gate keeps its own name, docstring and
+    stage data and delegates here, so the
+    coverage shape exists exactly once."""
+    return {"total": len(guarantees),
+            "enforced": len(guarantees),
+            "guarantees": [g[0] for g in guarantees],
+            "pipeline": [{"stage": stage,
+                          "status": status,
+                          "note": note}
+                         for stage, status, note
+                         in stages]}

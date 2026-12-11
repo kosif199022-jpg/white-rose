@@ -58,6 +58,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.keylib"
 
@@ -685,7 +686,7 @@ def keylib_coverage():
     القالب وتعاين وتبدّل بمصدر وتبين-إطار على أقواس
     وتوسّع ورقة التعريض حقًا؛ أن تكون المفاتيح رسومًا
     جميلة يبقى عملًا بشريًا."""
-    pipeline = [
+    return _gate_coverage(KEYLIB_GUARANTEES, [
         ("declared", "covered",
          "film and source declared"),
         ("template", "covered",
@@ -697,14 +698,7 @@ def keylib_coverage():
         ("sequence", "covered",
          "exposure sheet expanded frame by frame"),
         ("output", "covered", "library re-derived, sha pinned"),
-    ]
-    return {"total": len(KEYLIB_GUARANTEES),
-            "enforced": len(KEYLIB_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in KEYLIB_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

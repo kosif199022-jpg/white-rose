@@ -65,6 +65,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.elemzoom"
 
@@ -971,23 +972,7 @@ def elemzoom_coverage():
     the Screenize host that inspired the shape, any
     element detection and any MP4 render stay
     outside."""
-    return {"total": len(ELEMZOOM_GUARANTEES),
-            "enforced": len(ELEMZOOM_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in ELEMZOOM_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "resolved", "status": "covered",
-                 "note": "click to smallest element"},
-                {"stage": "fitted", "status": "covered",
-                 "note": "pad fit, containment/frame"},
-                {"stage": "eased", "status": "covered",
-                 "note": "ease/hold, crop clamped"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(ELEMZOOM_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('resolved', 'covered', 'click to smallest element'), ('fitted', 'covered', 'pad fit, containment/frame'), ('eased', 'covered', 'ease/hold, crop clamped'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

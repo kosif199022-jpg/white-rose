@@ -55,6 +55,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.notation"
 
@@ -545,7 +546,7 @@ def notation_coverage():
     notation_convert تحوّل على الرسم، وهذه البوابة تحكم
     على المجهول والأمانة والذهاب والإياب؛ توسيع الجداول
     لمخزونات أخرى يبقى قرارًا واعيًا لا تخمينًا."""
-    pipeline = [
+    return _gate_coverage(NOTATION_GUARANTEES, [
         ("declared", "covered",
          "film, source, text, notations"),
         ("converted", "covered", "graph path re-derived"),
@@ -554,13 +555,7 @@ def notation_coverage():
          "lossy measured, floor held"),
         ("roundtrip", "covered", "reversible routes exact"),
         ("output", "covered", "conversion re-derived, sha"),
-    ]
-    return {"total": len(NOTATION_GUARANTEES),
-            "enforced": len(NOTATION_GUARANTEES),
-            "guarantees": [g[0] for g in NOTATION_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

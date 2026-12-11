@@ -59,6 +59,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.penfill"
 
@@ -592,7 +593,7 @@ def penfill_text(plan):
 
 def penfill_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(PENFILL_GUARANTEES, [
         ("declared", "covered", "الفيلم والمضلع مُعلنان"),
         ("geometry", "covered",
          "مضلع بسيط وثقوب داخلية بلا تداخل"),
@@ -603,13 +604,7 @@ def penfill_coverage():
         ("output", "covered", "حبر معقول وهاش التظليل مثبّت"),
         ("crosshatch", "covered",
          "ثقوب مستبعدة وتمريرة تقاطع عند +90°"),
-    ]
-    return {"total": len(PENFILL_GUARANTEES),
-            "enforced": len(PENFILL_GUARANTEES),
-            "guarantees": [g[0] for g in PENFILL_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

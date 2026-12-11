@@ -41,6 +41,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.grade_lut"
 
@@ -463,7 +464,7 @@ def grade_lut_text(plan):
 
 def grade_lut_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(GRADE_LUT_GUARANTEES, [
         ("declared", "covered", "الفيلم واللوك واللقطة مُعلنة"),
         ("recipe", "covered", "المقابض وCDL في مديات سليمة"),
         ("lattice", "covered", "size³ وcube يُعاد قراءته"),
@@ -472,13 +473,7 @@ def grade_lut_coverage():
         ("output", "covered", "هاش مثبّت وشغل مكتمل"),
         ("bake", "covered", "grade_lut_compile يكتب .cube"),
         ("apply", "new", "ffmpeg lut3d يطبّقه إطارًا إطارًا"),
-    ]
-    return {"total": len(GRADE_LUT_GUARANTEES),
-            "enforced": len(GRADE_LUT_GUARANTEES),
-            "guarantees": [g[0] for g in GRADE_LUT_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

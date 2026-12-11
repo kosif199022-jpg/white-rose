@@ -56,6 +56,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.openscreen"
 
@@ -962,23 +963,7 @@ def openscreen_coverage():
     smoothing, chapters and the edit manifest itself;
     the openscreen host that inspired the shape and
     any MP4 render stay outside."""
-    return {"total": len(OPENSCREEN_GUARANTEES),
-            "enforced": len(OPENSCREEN_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in OPENSCREEN_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "trimmed", "status": "covered",
-                 "note": "trims tile output"},
-                {"stage": "framed", "status": "covered",
-                 "note": "crop/pad/radius measured"},
-                {"stage": "zoomed", "status": "covered",
-                 "note": "eased zoom interpolation"},
-                {"stage": "cursor", "status": "covered",
-                 "note": "smoothing travel measured"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(OPENSCREEN_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('trimmed', 'covered', 'trims tile output'), ('framed', 'covered', 'crop/pad/radius measured'), ('zoomed', 'covered', 'eased zoom interpolation'), ('cursor', 'covered', 'smoothing travel measured'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

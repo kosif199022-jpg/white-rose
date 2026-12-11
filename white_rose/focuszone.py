@@ -60,6 +60,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.focuszone"
 
@@ -902,23 +903,7 @@ def focuszone_coverage():
     manifest itself; the demo-studio host that
     inspired the shape and any recording or MP4
     render stay outside."""
-    return {"total": len(FOCUSZONE_GUARANTEES),
-            "enforced": len(FOCUSZONE_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in FOCUSZONE_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "captured", "status": "covered",
-                 "note": "capture fps hard fail"},
-                {"stage": "zoned", "status": "covered",
-                 "note": "focus/wide beats tile output"},
-                {"stage": "contained", "status": "covered",
-                 "note": "crop containment + margins"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage, silent beats named"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(FOCUSZONE_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('captured', 'covered', 'capture fps hard fail'), ('zoned', 'covered', 'focus/wide beats tile output'), ('contained', 'covered', 'crop containment + margins'), ('captioned', 'covered', 'coverage, silent beats named'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

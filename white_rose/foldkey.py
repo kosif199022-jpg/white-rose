@@ -53,6 +53,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.foldkey"
 
@@ -461,7 +462,7 @@ def foldkey_coverage():
     arabic_dedupe_index يطوي مفاتيح العناصر المعلنة
     ويجمعها ويعرض القريب؛ الحكم على الأزواج القريبة
     يبقى بشريًا ولا يُخترع هنا."""
-    pipeline = [
+    return _gate_coverage(FOLDKEY_GUARANTEES, [
         ("declared", "covered", "film, source, items"),
         ("keys", "covered", "folded key per item"),
         ("duplicates", "covered",
@@ -470,13 +471,7 @@ def foldkey_coverage():
         ("display", "covered",
          "original text byte-identical"),
         ("output", "covered", "output re-derived, sha"),
-    ]
-    return {"total": len(FOLDKEY_GUARANTEES),
-            "enforced": len(FOLDKEY_GUARANTEES),
-            "guarantees": [g[0] for g in FOLDKEY_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

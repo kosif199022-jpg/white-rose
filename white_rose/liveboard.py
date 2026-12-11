@@ -45,6 +45,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.liveboard"
 
@@ -575,29 +576,7 @@ def liveboard_coverage():
     replayed and the converged board rendered here;
     the board host that inspired the shape stays
     outside."""
-    return {"total": len(LIVEBOARD_GUARANTEES),
-            "enforced": len(LIVEBOARD_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in LIVEBOARD_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "film, MIT licence"},
-                {"stage": "converged",
-                 "status": "covered",
-                 "note": "lamport-ordered replay"},
-                {"stage": "idempotent",
-                 "status": "covered",
-                 "note": "duplicate op ids applied once"},
-                {"stage": "conflicts",
-                 "status": "covered",
-                 "note": "stale/post-delete measured"},
-                {"stage": "presence",
-                 "status": "covered",
-                 "note": "activity + cursors measured"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(LIVEBOARD_GUARANTEES, [('declared', 'covered', 'film, MIT licence'), ('converged', 'covered', 'lamport-ordered replay'), ('idempotent', 'covered', 'duplicate op ids applied once'), ('conflicts', 'covered', 'stale/post-delete measured'), ('presence', 'covered', 'activity + cursors measured'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

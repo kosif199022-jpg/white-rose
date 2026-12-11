@@ -45,6 +45,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 from .scatter import (_SplitMix64, _bounded_number,
                       _canvas_size, _range_pair)
 
@@ -589,25 +590,7 @@ def particles_coverage():
     honest pipeline coverage: the simulation and its
     measures run here and render PNG+SVG; presets/host
     stay outside."""
-    return {"total": len(PARTICLES_GUARANTEES),
-            "enforced": len(PARTICLES_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in PARTICLES_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "deterministic",
-                 "status": "covered",
-                 "note": "splitmix64 seed, frame hashes"},
-                {"stage": "simulated", "status": "covered",
-                 "note": "gravity/wind/drag/life/ramps"},
-                {"stage": "bounded", "status": "covered",
-                 "note": "kill/bounce/wrap counted, "
-                         "peak budget"},
-                {"stage": "measured", "status": "covered",
-                 "note": "spawned/peak/empty/distinct"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "PNG sheet + SVG last frame"}]}
+    return _gate_coverage(PARTICLES_GUARANTEES, [('declared', 'covered', 'film, licence'), ('deterministic', 'covered', 'splitmix64 seed, frame hashes'), ('simulated', 'covered', 'gravity/wind/drag/life/ramps'), ('bounded', 'covered', 'kill/bounce/wrap counted, peak budget'), ('measured', 'covered', 'spawned/peak/empty/distinct'), ('rendered', 'covered', 'PNG sheet + SVG last frame')])
 
 
 def _handler(payload):

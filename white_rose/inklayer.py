@@ -51,6 +51,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.inklayer"
 
@@ -501,22 +502,7 @@ def inklayer_coverage():
     proves the human strokes preserved, pins the
     snapshot and names the undo receipt; the host
     application stays outside."""
-    return {"total": len(INKLAYER_GUARANTEES),
-            "enforced": len(INKLAYER_GUARANTEES),
-            "guarantees": [g[0] for g in INKLAYER_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "read-all", "status": "covered",
-                 "note": "all strokes, unique ids"},
-                {"stage": "add-only", "status": "covered",
-                 "note": "fresh ids, append only"},
-                {"stage": "preserved", "status": "covered",
-                 "note": "human sha before/after"},
-                {"stage": "snapshot", "status": "covered",
-                 "note": "hash pinned, rollback"},
-                {"stage": "undo", "status": "covered",
-                 "note": "named receipt, Ctrl+Z"}]}
+    return _gate_coverage(INKLAYER_GUARANTEES, [('declared', 'covered', 'film, licence'), ('read-all', 'covered', 'all strokes, unique ids'), ('add-only', 'covered', 'fresh ids, append only'), ('preserved', 'covered', 'human sha before/after'), ('snapshot', 'covered', 'hash pinned, rollback'), ('undo', 'covered', 'named receipt, Ctrl+Z')])
 
 
 def _handler(payload):

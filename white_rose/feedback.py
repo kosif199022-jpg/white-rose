@@ -46,6 +46,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.feedback"
 
@@ -628,24 +629,7 @@ def feedback_coverage():
     here, staleness/evidence/openness measured here and
     PNG+SVG rendered here; the preview host stays
     outside."""
-    return {"total": len(FEEDBACK_GUARANTEES),
-            "enforced": len(FEEDBACK_GUARANTEES),
-            "guarantees": [g[0] for g in FEEDBACK_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "pinned", "status": "covered",
-                 "note": "picture sha per item, stale "
-                         "counted"},
-                {"stage": "evidence", "status": "covered",
-                 "note": "changed picture / reason / "
-                         "duplicate target"},
-                {"stage": "open-blocks", "status": "covered",
-                 "note": "open must blocks, rest warns"},
-                {"stage": "measured", "status": "covered",
-                 "note": "rates, ages, near-duplicates"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "PNG sheet + SVG markers"}]}
+    return _gate_coverage(FEEDBACK_GUARANTEES, [('declared', 'covered', 'film, licence'), ('pinned', 'covered', 'picture sha per item, stale counted'), ('evidence', 'covered', 'changed picture / reason / duplicate target'), ('open-blocks', 'covered', 'open must blocks, rest warns'), ('measured', 'covered', 'rates, ages, near-duplicates'), ('rendered', 'covered', 'PNG sheet + SVG markers')])
 
 
 def _handler(payload):

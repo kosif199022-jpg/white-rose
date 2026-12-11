@@ -44,6 +44,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.metro"
 
@@ -593,22 +594,7 @@ def metro_coverage():
     n-gram head, spans, code-switch, swap receipt); the
     acoustic weights and KenLM binary stay outside and no
     audio is transcribed or claimed by the gate."""
-    return {"total": len(METRO_GUARANTEES),
-            "enforced": len(METRO_GUARANTEES),
-            "guarantees": [g[0] for g in METRO_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence, mode, WER"},
-                {"stage": "frames", "status": "covered",
-                 "note": "40ms log-probs validated"},
-                {"stage": "decode", "status": "covered",
-                 "note": "prefix beam + greedy beside"},
-                {"stage": "head", "status": "covered",
-                 "note": "head identity, beam needs it"},
-                {"stage": "swap", "status": "covered",
-                 "note": "receipt on acoustic hash"},
-                {"stage": "output", "status": "covered",
-                 "note": "spans, code-switch, sha"}]}
+    return _gate_coverage(METRO_GUARANTEES, [('declared', 'covered', 'film, licence, mode, WER'), ('frames', 'covered', '40ms log-probs validated'), ('decode', 'covered', 'prefix beam + greedy beside'), ('head', 'covered', 'head identity, beam needs it'), ('swap', 'covered', 'receipt on acoustic hash'), ('output', 'covered', 'spans, code-switch, sha')])
 
 
 def _handler(payload):

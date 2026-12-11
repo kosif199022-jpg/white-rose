@@ -16,6 +16,7 @@
 import bisect
 import math
 from .gate_report import gate_report as _gate_report
+from .gate_report import gate_coverage as _gate_coverage
 
 GUARANTEES = (
     ("declared", "الفيلم والمورف مُعلنان بالاسم"),
@@ -427,7 +428,7 @@ def morph_text(plan):
 
 def morph_coverage():
     """الضمانات الست منفذة كلها + تغطية خط الإنتاج بصدق."""
-    stages = [
+    return _gate_coverage(GUARANTEES, [
         ("declared", "covered", "الفيلم والمورف مُعلنان"),
         ("shapes", "covered", "المضلّعان الطرفيان يُحكمان"),
         ("frames", "covered", "مجموعة الإطارات تُحكم"),
@@ -436,11 +437,7 @@ def morph_coverage():
         ("output", "covered", "السفر والحالة يُحكمان"),
         ("morph", "covered", "morph_outlines يحوّل فعليًا"),
         ("render", "new", "تعبئة المحيط مهمة العارض"),
-    ]
-    return {"total": len(GUARANTEES), "enforced": len(GUARANTEES),
-            "guarantees": [g[0] for g in GUARANTEES],
-            "pipeline": [{"stage": s, "status": st, "note": note}
-                         for s, st, note in stages]}
+    ])
 
 
 # ---------------------------------------------------------- ربط السجل

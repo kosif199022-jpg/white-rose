@@ -41,6 +41,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.gridinspect"
 
@@ -646,23 +647,7 @@ def gridinspect_coverage():
     plus honest pipeline coverage: the element list is
     measured and the labelled overlay rendered PNG+SVG
     here; the vector-canvas host stays outside."""
-    return {"total": len(GRIDINSPECT_GUARANTEES),
-            "enforced": len(GRIDINSPECT_GUARANTEES),
-            "guarantees": [g[0] for g in
-                           GRIDINSPECT_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, contract-only licence"},
-                {"stage": "gridded", "status": "covered",
-                 "note": "labelled cells, major lines"},
-                {"stage": "measured", "status": "covered",
-                 "note": "deviation/overlap/occupancy"},
-                {"stage": "patched", "status": "covered",
-                 "note": "#id patches, unknown refused"},
-                {"stage": "inspected", "status": "covered",
-                 "note": "overlay PNG + SVG with ids"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(GRIDINSPECT_GUARANTEES, [('declared', 'covered', 'film, contract-only licence'), ('gridded', 'covered', 'labelled cells, major lines'), ('measured', 'covered', 'deviation/overlap/occupancy'), ('patched', 'covered', '#id patches, unknown refused'), ('inspected', 'covered', 'overlay PNG + SVG with ids'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

@@ -28,6 +28,8 @@ orphans/silent و``*_verified`` تبقى كما هي).
 
 import math
 
+from .gate_report import gate_coverage as _gate_coverage
+
 # ------------------------------------------------------------ ثوابت مشتركة
 
 _EPS = 1e-9
@@ -311,17 +313,13 @@ def cue_audit_text(plan):
 
 def cue_coverage():
     """الضمانات الأربع منفذة كلها + تغطية خط الإنتاج بصدق."""
-    stages = [
+    return _gate_coverage(CUE_GUARANTEES, [
         ("anchors", "covered", "العلامات وحدود الـbeats تُفكّ وتُحكم"),
         ("orphans", "covered", "كل إشارة تُقاس لأقرب مرساة"),
         ("silent", "covered", "كل بداية beat تُفحص مقابل الإشارات"),
         ("tolerance", "covered", "إطار واحد 1/fps شامل للحد"),
         ("audio", "new", "تشغيل الصوت/مزامنته مهمة العارض"),
-    ]
-    return {"total": len(CUE_GUARANTEES), "enforced": len(CUE_GUARANTEES),
-            "guarantees": [g[0] for g in CUE_GUARANTEES],
-            "pipeline": [{"stage": s, "status": st, "note": note}
-                         for s, st, note in stages]}
+    ])
 
 
 # ============================================================ لقطة السينما
@@ -769,7 +767,7 @@ def cinema_text(plan):
 
 def cinema_coverage():
     """الضمانات الست منفذة كلها + تغطية خط الإنتاج بصدق."""
-    stages = [
+    return _gate_coverage(CINEMA_GUARANTEES, [
         ("brief", "covered", "البريف يُكتب ويُحكم قبل الرندر"),
         ("camera", "covered", "حركة كاميرا معروفة بطيئة وorbit مقاس"),
         ("duration", "covered", "مدة النوع تُحكم بتحذير"),
@@ -777,12 +775,7 @@ def cinema_coverage():
         ("finish", "covered", "grain وbloom يُحكمان"),
         ("labels", "covered", "العناوين تُفحص بداية/وسط/نهاية"),
         ("render", "new", "رندر اللقطة مهمة العارض لا البوابة"),
-    ]
-    return {"total": len(CINEMA_GUARANTEES),
-            "enforced": len(CINEMA_GUARANTEES),
-            "guarantees": [g[0] for g in CINEMA_GUARANTEES],
-            "pipeline": [{"stage": s, "status": st, "note": note}
-                         for s, st, note in stages]}
+    ])
 
 
 # ---------------------------------------------------------- ربط السجل

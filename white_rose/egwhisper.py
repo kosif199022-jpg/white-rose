@@ -56,6 +56,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.egwhisper"
 
@@ -687,22 +688,7 @@ def egwhisper_coverage():
     the model weights stay outside, no audio is
     transcribed or claimed, and timestamps stay a
     navigation aid -- never forced alignment."""
-    return {"total": len(EGWHISPER_GUARANTEES),
-            "enforced": len(EGWHISPER_GUARANTEES),
-            "guarantees": [g[0] for g in EGWHISPER_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence, WER"},
-                {"stage": "routing", "status": "covered",
-                 "note": "flag on, mix declared"},
-                {"stage": "words", "status": "covered",
-                 "note": "20ms grid measured"},
-                {"stage": "dropped", "status": "covered",
-                 "note": "text kept, estimate marked"},
-                {"stage": "grouping", "status": "covered",
-                 "note": "cues from words, segments ignored"},
-                {"stage": "output", "status": "covered",
-                 "note": "Imla'i measured, VTT, sha"}]}
+    return _gate_coverage(EGWHISPER_GUARANTEES, [('declared', 'covered', 'film, licence, WER'), ('routing', 'covered', 'flag on, mix declared'), ('words', 'covered', '20ms grid measured'), ('dropped', 'covered', 'text kept, estimate marked'), ('grouping', 'covered', 'cues from words, segments ignored'), ('output', 'covered', "Imla'i measured, VTT, sha")])
 
 
 def _handler(payload):

@@ -28,6 +28,8 @@
 
 import math
 
+from .gate_report import gate_coverage as _gate_coverage
+
 # ---------------------------------------------------------- ثوابت مشتركة
 
 STATUSES = ("completed", "failed")
@@ -137,13 +139,6 @@ def _summary(label, ready_key, check):
     lines += ["[%s] %s" % (f["code"], f["message"])
               for f in check["findings"]]
     return "\n".join(lines)
-
-
-def _coverage(guarantees, pipeline):
-    return {"total": len(guarantees), "enforced": len(guarantees),
-            "guarantees": [g[0] for g in guarantees],
-            "pipeline": [{"stage": s, "status": st, "note": note}
-                         for s, st, note in pipeline]}
 
 
 # ============================================================ جدول اللقطات
@@ -456,7 +451,7 @@ def shot_sheet_text(plan):
 
 def shot_sheet_coverage():
     """الضمانات الست منفذة كلها + تغطية خط الإنتاج بصدق."""
-    return _coverage(SHOT_SHEET_GUARANTEES, [
+    return _gate_coverage(SHOT_SHEET_GUARANTEES, [
         ("declared", "covered", "الفيلم وسطر القصة مُعلنان"),
         ("runtime", "covered", "مجموع معروف والتصاق بلا فجوات"),
         ("hero", "covered", "بطل واحد وحصة محذّرة فوق 60%"),
@@ -798,7 +793,7 @@ def sprite_manifest_text(plan):
 
 def sprite_manifest_coverage():
     """الضمانات الست منفذة كلها + تغطية خط الإنتاج بصدق."""
-    return _coverage(SPRITE_GUARANTEES, [
+    return _gate_coverage(SPRITE_GUARANTEES, [
         ("declared", "covered", "الفيلم وصورة الأطلس مُعلنان"),
         ("frames", "covered", "مستطيلات داخل الصورة وغير متداخلة"),
         ("animations", "covered", "مراجع حقيقية وكل إطار مستعمل"),

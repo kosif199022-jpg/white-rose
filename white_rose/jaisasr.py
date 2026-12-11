@@ -51,6 +51,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.jais"
 
@@ -663,7 +664,7 @@ def jais_coverage():
     عدم تطابق اللهجة وتغطية التشكيل وحصص التبديل
     اللغوي واللاكلام؛ أن النموذج سمع الكلمات صوابًا
     يبقى محصورًا بـWER المعلن وحكم الأذن."""
-    pipeline = [
+    return _gate_coverage(JAIS_GUARANTEES, [
         ("declared", "covered",
          "film, engine, licence, WER declared"),
         ("dialect", "covered",
@@ -676,13 +677,7 @@ def jais_coverage():
          "ordered, in-audio, word-timing share"),
         ("output", "covered", "transcript re-derived, "
          "sha pinned"),
-    ]
-    return {"total": len(JAIS_GUARANTEES),
-            "enforced": len(JAIS_GUARANTEES),
-            "guarantees": [g[0] for g in JAIS_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

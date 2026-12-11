@@ -49,6 +49,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.kinetic_text"
 
@@ -389,7 +390,7 @@ def kinetic_text_text(plan):
 
 def kinetic_text_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(KINETIC_TEXT_GUARANTEES, [
         ("declared", "covered", "الفيلم والكلمات والتوقيت مُعلنة"),
         ("timing", "covered", "توقيتات كلمات مرتبة من النص"),
         ("shaped", "covered", "كلمات كاملة وربطها سليم"),
@@ -397,13 +398,7 @@ def kinetic_text_coverage():
         ("emphasis", "covered", "تكبير الكلمة النشطة ثم استقرار"),
         ("output", "covered", "هاش عيّنة الإطارات مثبّت"),
         ("render", "new", "sprites كلمات تُركَّب لاحقًا"),
-    ]
-    return {"total": len(KINETIC_TEXT_GUARANTEES),
-            "enforced": len(KINETIC_TEXT_GUARANTEES),
-            "guarantees": [g[0] for g in KINETIC_TEXT_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

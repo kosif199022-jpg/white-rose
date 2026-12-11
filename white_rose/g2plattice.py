@@ -56,6 +56,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.g2p"
 
@@ -531,7 +532,7 @@ def g2p_coverage():
     الهامش/الغموض ويسجّل الدرجة وPER؛ أن تطابق
     القراءة الأفضل الصوت المرجعي يبقى عمل الأذن —
     الشبكة تُبقي البدائل القريبة ظاهرة بدل إخفائها."""
-    pipeline = [
+    return _gate_coverage(G2P_GUARANTEES, [
         ("declared", "covered",
          "film, engine, licence, tier, use declared"),
         ("lattice", "covered",
@@ -546,13 +547,7 @@ def g2p_coverage():
          "unknown chars + weak vocalisation surfaced"),
         ("output", "covered", "lattice re-derived, sha "
          "pinned"),
-    ]
-    return {"total": len(G2P_GUARANTEES),
-            "enforced": len(G2P_GUARANTEES),
-            "guarantees": [g[0] for g in G2P_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

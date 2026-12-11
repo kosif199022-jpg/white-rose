@@ -48,6 +48,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.fusealign"
 
@@ -558,7 +559,7 @@ def fusealign_coverage():
     العتبة حقًا، وترمي توقيتات غير الموضوع، وتقدّر
     نوافذها، وتجمّع ترجمة الموضوع فقط؛ صحة درجات الحضور
     نفسها تبقى عمل المحاذي."""
-    pipeline = [
+    return _gate_coverage(FUSEALIGN_GUARANTEES, [
         ("declared", "covered", "film and aligner declared"),
         ("presence", "covered",
          "presence 0..1, sane threshold"),
@@ -570,14 +571,7 @@ def fusealign_coverage():
          "placed words only, verbatim VTT"),
         ("output", "covered",
          "alignment re-derived, sha pinned"),
-    ]
-    return {"total": len(FUSEALIGN_GUARANTEES),
-            "enforced": len(FUSEALIGN_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in FUSEALIGN_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

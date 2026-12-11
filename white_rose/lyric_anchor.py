@@ -49,6 +49,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.lyric_anchor"
 
@@ -445,7 +446,7 @@ def lyric_anchor_text(plan):
 
 def lyric_anchor_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(LYRIC_ANCHOR_GUARANTEES, [
         ("declared", "covered", "الفيلم والكلمات المعروفة مُعلنة"),
         ("anchors", "covered", "محاذاة تسلسلية على توقيتات ASR"),
         ("coverage", "covered", "حدود السلسلة غير المرساة"),
@@ -453,13 +454,7 @@ def lyric_anchor_coverage():
         ("verbatim", "covered", "كلمات المالك لا أخطاء سمع ASR"),
         ("output", "covered", "هاش التوقيتات مثبّت"),
         ("caption", "covered", "يغذّي film.word_caption"),
-    ]
-    return {"total": len(LYRIC_ANCHOR_GUARANTEES),
-            "enforced": len(LYRIC_ANCHOR_GUARANTEES),
-            "guarantees": [g[0] for g in LYRIC_ANCHOR_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

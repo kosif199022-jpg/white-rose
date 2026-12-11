@@ -27,6 +27,7 @@
 import struct
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.font_qa"
 
@@ -472,7 +473,7 @@ def font_qa_coverage():
     """الضمانات الست كلها مُنفَّذة، مع تغطية خط إنتاج صادقة:
     القياس يقرأ الخط الحقيقي والبوابة تحكم ضد النصوص الدقيقة،
     وضبط الحروف نفسه شغل العارض المشكَّل."""
-    pipeline = [
+    return _gate_coverage(FONT_QA_GUARANTEES, [
         ("declared", "covered", "الفيلم والخط مُعلنان"),
         ("coverage", "covered", "نقاط الترميز المطلوبة مقاسة"),
         ("shaping", "covered", "init/medi/fina وliga محكوم عليها"),
@@ -481,13 +482,7 @@ def font_qa_coverage():
         ("output", "covered", "تطابق العائلة واكتمال المهمة"),
         ("probe", "covered", "font_qa_probe يقرأ sfnt/cmap"),
         ("render", "new", "ضبط الحروف شغل العارض المشكَّل"),
-    ]
-    return {"total": len(FONT_QA_GUARANTEES),
-            "enforced": len(FONT_QA_GUARANTEES),
-            "guarantees": [g[0] for g in FONT_QA_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):
