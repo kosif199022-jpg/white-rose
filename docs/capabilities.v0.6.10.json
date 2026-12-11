@@ -1734,5 +1734,12 @@
   "inputs": "words[], shot{}, anchor?, path?, fps?, font_px?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.framecap",
+  "purpose": "بوابة عقد التقاط الإطارات: مهام التقاط معلنة لكل مشهد بدقة ومقياس جهاز وصيغة ونمط اسم ملف تُجمَّع إلى جدول التقاط دقيق لكل إطار بأزمنة مكمّمة على الشبكة وفائت ومكرر وخارج مدى مسمّى وأسماء ملفات بفحص تصادم وأمان وأحجام مقدّرة، والمجهول وخارج الخط والتصادم يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (framecap frame capture schedule quantise filename collision size estimate)",
+  "inputs": "board{name}, licence, title, jobs, duration_s, captions?, fps?, quantise_tolerance_ms?, max_frame_bytes?, max_total_bytes?, rendered? | title+jobs+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
