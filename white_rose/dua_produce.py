@@ -49,7 +49,7 @@ def _join(source, body, outro, output, work, fps):
 
 
 def produce(source, clips, frame_counts, layers, approved_outro, output, *,
-            fps=25, used=(), page_copy=False):
+            fps=25, used=(), used_video=(), page_copy=False):
     """Publish a new local MP4 only after the complete measured gate passes."""
     if type(fps) is not int or fps not in (24,25,30):
         raise GateError("fps must be 24, 25 or 30")
@@ -60,7 +60,7 @@ def produce(source, clips, frame_counts, layers, approved_outro, output, *,
     with tempfile.TemporaryDirectory(dir=dst.parent,prefix=".dua-reel-") as directory:
         work = Path(directory)
         bg,body,final = [work/p for p in ("background.mp4","body.mp4","final.mp4")]
-        plate = backgrounds(source,clips,frame_counts,bg,fps=fps,used=used)
+        plate = backgrounds(source,clips,frame_counts,bg,fps=fps,used=used,used_video=used_video)
         artwork = overlays(bg,layers,body)
         _join(source,body,approved_outro,final,work,fps)
         audit = verify(source,body,final,approved_outro,page_copy=page_copy)

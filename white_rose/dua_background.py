@@ -32,13 +32,35 @@ def _fingerprint(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def _segments(files, frames, fps, used):
+def _video_fingerprint(path):
+    """Identify copied video payload even in a different MP4/MOV container."""
+    stdout, _ = _tool("ffmpeg", [
+        "-v", "error", "-nostdin", "-xerror", "-protocol_whitelist", "file",
+        "-f", "mov", "-i", path, "-map", "0:v:0", "-c:v", "copy",
+        "-f", "streamhash", "-hash", "sha256", "-",
+    ], timeout=90)
+    match = re.fullmatch(r"0,v,SHA256=([0-9a-f]{64})", stdout.strip())
+    if not match or match[1] == hashlib.sha256(b"").hexdigest():
+        raise GateError("background has no verifiable video payload")
+    return match[1]
+
+
+def _history(values):
+    # JSON callers should pass lists, not a string representing one digest.
+    if isinstance(values, (str, bytes, dict)):
+        raise GateError("usage history must be a sequence of digests")
+    values = tuple(values)
+    if len(values) > 10000:
+        raise GateError("usage history exceeds 10000 digests")
+    if any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v) for v in values):
+        raise GateError("used hashes must be lowercase SHA-256 digests")
+    return set(values)
+
+
+def _segments(files, frames, fps, used, used_video):
     candidates = []
     seen = set(used)
-    if len(seen)>10000:
-        raise GateError("usage history exceeds 10000 digests")
-    if any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}",v) for v in seen):
-        raise GateError("used hashes must be lowercase SHA-256 digests")
+    seen_video = set(used_video)
     for file in files:
         path = _input(file)
         digest = _fingerprint(path)
@@ -51,7 +73,11 @@ def _segments(files, frames, fps, used):
         if not 16 <= min(info["width"],info["height"]) or max(info["width"],info["height"])>4096:
             raise GateError("background dimensions must be within 16–4096 pixels")
         duration = Fraction(str(info["duration"]))
-        candidates.append((path, digest, duration))
+        video_digest = _video_fingerprint(path)
+        if video_digest in seen_video:
+            continue
+        seen_video.add(video_digest)
+        candidates.append((path, digest, duration, video_digest))
     picked = []
     for n in frames:
         index = min((i for i, c in enumerate(candidates)
@@ -59,12 +85,12 @@ def _segments(files, frames, fps, used):
                     key=lambda i: candidates[i][2], default=None)
         if index is None:
             raise GateError("not enough unused, sufficiently long background clips")
-        path, digest, _ = candidates.pop(index)
-        picked.append((path, digest, n))
+        path, digest, _, video_digest = candidates.pop(index)
+        picked.append((path, digest, n, video_digest))
     return picked
 
 
-def render(source, files, frame_counts, output, *, fps=25, used=()):
+def render(source, files, frame_counts, output, *, fps=25, used=(), used_video=()):
     """Hard cuts, no text or branding. Files are local and explicitly selected."""
     if type(fps) is not int or fps not in (24, 25, 30):
         raise GateError("fps must be 24, 25 or 30")
@@ -81,13 +107,14 @@ def render(source, files, frame_counts, output, *, fps=25, used=()):
     end = orig[1][-1][0] + orig[1][-1][1]
     if abs(end - Fraction(sum(frame_counts),fps)) > Fraction(1,fps):
         raise GateError("picture and original audio durations differ by more than one frame")
-    used = tuple(used)
-    selected = _segments(files, frame_counts, fps, used)
-    cumulative = sorted(set(used) | {slot[1] for slot in selected})
-    if len(cumulative)>10000:
+    used, used_video = _history(used), _history(used_video)
+    selected = _segments(files, frame_counts, fps, used, used_video)
+    cumulative = sorted(used | {slot[1] for slot in selected})
+    cumulative_video = sorted(used_video | {slot[3] for slot in selected})
+    if max(len(cumulative), len(cumulative_video)) > 10000:
         raise GateError("usage history exceeds 10000 digests")
     inputs, graph = [], []
-    for i, (file, _, n) in enumerate(selected):
+    for i, (file, _, n, _) in enumerate(selected):
         inputs.extend(["-threads","2","-f","mov","-i", file])
         graph.append(
             f"[{i}:v]setpts=PTS-STARTPTS,fps={fps},"
@@ -112,17 +139,18 @@ def render(source, files, frame_counts, output, *, fps=25, used=()):
             raise GateError("exported dimensions, frame count or frame rate did not match")
         if _sound(str(temporary)) != orig:
             raise GateError("original AAC changed; no export was saved")
-        if any(_fingerprint(file) != digest for file,digest,_ in selected):
+        if any(_fingerprint(file) != digest for file,digest,_,_ in selected):
             raise GateError("a clip changed while rendering; no export was saved")
         os.link(temporary,path)  # Never overwrite even if another process races us.
     cut = 0
     shots = []
-    for _, digest, n in selected:
-        shots.append({"sha256":digest,"start_frame":cut,"end_frame_exclusive":cut+n})
+    for _, digest, n, video_digest in selected:
+        shots.append({"sha256":digest,"video_sha256":video_digest,
+                      "start_frame":cut,"end_frame_exclusive":cut+n})
         cut += n
     return {"ok":True,"width":1080,"height":1920,"frames":cut,"fps":fps,
             "audio_packets":len(orig[1]),"audio_unchanged":True,"shots":shots,
-            "used_sha256":cumulative}
+            "used_sha256":cumulative,"used_video_sha256":cumulative_video}
 
 
 def main(argv=None):
@@ -137,7 +165,7 @@ def main(argv=None):
                         help="previous report; all its shots are excluded")
     args = parser.parse_args(argv)
     try:
-        used=[]
+        used, used_video = [], []
         if args.used_manifest:
             with args.used_manifest.open("rb") as f:
                 data = f.read(1048577)
@@ -147,10 +175,11 @@ def main(argv=None):
             used = manifest.get("used_sha256")
             if used is None:
                 used = [s["sha256"] for s in manifest["shots"]]
-            if not isinstance(used,list):
+            used_video = manifest.get("used_video_sha256", [])
+            if not isinstance(used,list) or not isinstance(used_video,list):
                 raise GateError("usage history must be a list")
         value = render(args.source,args.clips,[int(x) for x in args.frames.split(",")],
-                       args.output,fps=args.fps,used=used)
+                       args.output,fps=args.fps,used=used,used_video=used_video)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ZeroDivisionError) as exc:
         print(json.dumps({"ok":False,"unverified":str(exc)},ensure_ascii=False))
         return 2
