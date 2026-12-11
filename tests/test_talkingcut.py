@@ -511,7 +511,7 @@ class TalkingcutGateTests(unittest.TestCase):
 
 class TalkingcutRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 266)
+        self.assertEqual(len(core.HANDLERS), 267)
         self.assertIn("film.talkingcut", core.HANDLERS)
 
     def test_plan_selects(self):
