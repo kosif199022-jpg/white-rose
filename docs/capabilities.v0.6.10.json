@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.frameeval",
+  "purpose": "بوابة تقييم الإطار: عقد تقييم نقي لوثيقة طبقات معلنة بأنواع normal وguide وmask وmasked وfolder وmotion_guide وaudio وcamera وإطارات مفتاحية بتخفيفات، حالة أي إطار دالة حتمية من الوثيقة، الدليل والكاميرا خارج الرسم والقناع لا يُرسم والمقنّعة بلا قناع سابق تحظر والمجسّات المرئية تُتحقق ضد التقييم الفعلي، وورقة طبقات PNG ومخطط SVG وتقرير طبقات وبيان وتصدير JSON وCSV قبل الشحن (frameeval frame evaluation pure function layer keyframe easing mask masked guide probe visible deterministic storyboard ship auditable)",
+  "inputs": "board{name}, licence, title, layers, duration_s, format?, project_format?, probes?, captions?, fps?, width?, height?, rendered? | title+layers+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.codeframe",
   "purpose": "بوابة إطار الكود: تقرير دعم معلن لمشاهد كود أولًا عناصر بأنواع وأسطح معاينة وتصدير وحالات مدعوم ومقرّب ومحذوف بوزن العدد، وDOM-only يحظر والألفا في mp4 تحظر والمحذوف العالي والمقرّب العالي بلا ملاحظة يحظران وتكافؤ المعاينة والتصدير لا ينحرف صامتًا، وورقة مشاهد PNG ومخطط SVG وتقرير دعم وبيان وتصدير JSON وCSV قبل الشحن (codeframe code first scene preview export parity supported approximated omitted dom only alpha fps count weighted project storyboard ship auditable)",
   "inputs": "board{name}, licence, title, scenes, duration_s, format?, project_format?, parity?, captions?, fps?, width?, height?, alpha?, rendered? | title+scenes+duration_s, accepted?",
