@@ -1,0 +1,939 @@
+{
+  "capabilities": 290,
+  "keeplist_failure": {
+    "by_code": {
+      "keeplist-caption-coverage": 1,
+      "keeplist-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "marks",
+        "frames",
+        "losses",
+        "repair",
+        "loop",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "confirmed keep-list, face first",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, present, foot",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "computed losses, foot slide",
+          "stage": "losses",
+          "status": "covered"
+        },
+        {
+          "note": "nearest keeper, untouched proof",
+          "stage": "repair",
+          "status": "covered"
+        },
+        {
+          "note": "seam closes, probes verified",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "frames": 24,
+      "loss_share": 0.027778,
+      "lost_cells": 4,
+      "marks": 6,
+      "probes_passed": 3,
+      "repaired_frames": 3,
+      "sha256": "634c99efb36ae741070f6fab733a839745ec0c3a900d68fbfe3423de4b305ee1",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "keeplist-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (therwn/limberpix, MIT per README footer/listings, sprite-sheet keep-list contract; house pattern contract-only, host outside, no code or skill text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "keeplist-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "keeplist_ready": false,
+    "keeplist_verified": true,
+    "ok": false,
+    "text": "keeplist: 2 error(s), 0 warning(s), keeplist_ready=False — BLOCKED\n[keeplist-licence] licence 'MIT' is not contract-only (therwn/limberpix, MIT per README footer/listings, sprite-sheet keep-list contract; house pattern contract-only, host outside, no code or skill text copied)\n[keeplist-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "keeplist_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "marks",
+        "frames",
+        "losses",
+        "repair",
+        "loop",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "confirmed keep-list, face first",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, present, foot",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "computed losses, foot slide",
+          "stage": "losses",
+          "status": "covered"
+        },
+        {
+          "note": "nearest keeper, untouched proof",
+          "stage": "repair",
+          "status": "covered"
+        },
+        {
+          "note": "seam closes, probes verified",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "frames": 24,
+      "loss_share": 0.027778,
+      "lost_cells": 4,
+      "marks": 6,
+      "probes_passed": 3,
+      "repaired_frames": 3,
+      "sha256": "67f65ba3d8f6f3e724a6ef06166c00c8feaa03e4a0c014cde3270edd2856fee9",
+      "ship_ready": true
+    },
+    "findings": [],
+    "keeplist_ready": true,
+    "keeplist_verified": true,
+    "ok": true,
+    "text": "keeplist: 0 error(s), 0 warning(s), keeplist_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "keeplist_warnings": {
+    "by_code": {
+      "keeplist-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "marks",
+        "frames",
+        "losses",
+        "repair",
+        "loop",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "confirmed keep-list, face first",
+          "stage": "marks",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, present, foot",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "computed losses, foot slide",
+          "stage": "losses",
+          "status": "covered"
+        },
+        {
+          "note": "nearest keeper, untouched proof",
+          "stage": "repair",
+          "status": "covered"
+        },
+        {
+          "note": "seam closes, probes verified",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "frames": 24,
+      "loss_share": 0.027778,
+      "lost_cells": 4,
+      "marks": 6,
+      "probes_passed": 3,
+      "repaired_frames": 3,
+      "sha256": "e601a32f6b3ebc57d5d7c26217490769a8bad2f2f211dac9946d65fe83df2a67",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "keeplist-unlabelled",
+        "guarantee": "frames",
+        "hint": "label every frame",
+        "message": "unlabelled frame(s) ['f23']",
+        "severity": "warning"
+      }
+    ],
+    "keeplist_ready": true,
+    "keeplist_verified": true,
+    "ok": true,
+    "text": "keeplist: 0 error(s), 1 warning(s), keeplist_ready=True — SHIPS\n[keeplist-unlabelled] unlabelled frame(s) ['f23']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 1.0,
+        "start_s": 0.0,
+        "text": "every mark stays put"
+      },
+      {
+        "end_s": 2.0,
+        "start_s": 1.0,
+        "text": "nothing lost between frames"
+      }
+    ],
+    "confirmed": true,
+    "duration_s": 2.0,
+    "fps": 12,
+    "frames": [
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f0",
+        "label": "Frame 0",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.0,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f1",
+        "label": "Frame 1",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.083333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f2",
+        "label": "Frame 2",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.166667,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f3",
+        "label": "Frame 3",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.25,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f4",
+        "label": "Frame 4",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.333333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": "f4",
+        "face_lost": [
+          "cheek_mole"
+        ],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f5",
+        "label": "Frame 5",
+        "lost": [
+          "cheek_mole"
+        ],
+        "present": [
+          "brow_mark",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": true,
+        "repaired_from": "f4",
+        "t_s": 0.416667,
+        "untouched_share": 0.97
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f6",
+        "label": "Frame 6",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.5,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f7",
+        "label": "Frame 7",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.583333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f8",
+        "label": "Frame 8",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.666667,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f9",
+        "label": "Frame 9",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.75,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f10",
+        "label": "Frame 10",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 0.833333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": "f10",
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f11",
+        "label": "Frame 11",
+        "lost": [
+          "boot_stripe",
+          "satchel_clasp"
+        ],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "coat_red"
+        ],
+        "repaired": true,
+        "repaired_from": "f10",
+        "t_s": 0.916667,
+        "untouched_share": 0.96
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f12",
+        "label": "Frame 12",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.0,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f13",
+        "label": "Frame 13",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.083333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f14",
+        "label": "Frame 14",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.166667,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f15",
+        "label": "Frame 15",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.25,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f16",
+        "label": "Frame 16",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.333333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": "f16",
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f17",
+        "label": "Frame 17",
+        "lost": [
+          "braid_tip"
+        ],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": true,
+        "repaired_from": "f16",
+        "t_s": 1.416667,
+        "untouched_share": 0.98
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f18",
+        "label": "Frame 18",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.5,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f19",
+        "label": "Frame 19",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.583333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f20",
+        "label": "Frame 20",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.666667,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f21",
+        "label": "Frame 21",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.75,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f22",
+        "label": "Frame 22",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.833333,
+        "untouched_share": 1.0
+      },
+      {
+        "expected_repair": null,
+        "face_lost": [],
+        "foot_x": 100.0,
+        "foot_y": 200.0,
+        "ground_y": 200.0,
+        "grounded": true,
+        "id": "f23",
+        "label": "Frame 23",
+        "lost": [],
+        "present": [
+          "brow_mark",
+          "cheek_mole",
+          "braid_tip",
+          "boot_stripe",
+          "satchel_clasp",
+          "coat_red"
+        ],
+        "repaired": false,
+        "repaired_from": "",
+        "t_s": 1.916667,
+        "untouched_share": 1.0
+      }
+    ],
+    "loop": true,
+    "marks": [
+      {
+        "id": "brow_mark",
+        "kind": "face",
+        "label": "Brow mark"
+      },
+      {
+        "id": "cheek_mole",
+        "kind": "face",
+        "label": "Cheek mole"
+      },
+      {
+        "id": "braid_tip",
+        "kind": "body",
+        "label": "Braid tip"
+      },
+      {
+        "id": "boot_stripe",
+        "kind": "body",
+        "label": "Boot stripe"
+      },
+      {
+        "id": "satchel_clasp",
+        "kind": "prop",
+        "label": "Satchel clasp"
+      },
+      {
+        "id": "coat_red",
+        "kind": "colour",
+        "label": "Coat red"
+      }
+    ],
+    "max_foot_slide_px": 2.0,
+    "min_untouched": 0.85,
+    "probes": [
+      {
+        "expect_mark": "brow_mark",
+        "expect_present": true,
+        "frame": "f0",
+        "passed": true,
+        "present": true,
+        "t_s": 0.0
+      },
+      {
+        "expect_mark": "cheek_mole",
+        "expect_present": false,
+        "frame": "f5",
+        "passed": true,
+        "present": false,
+        "t_s": 0.416667
+      },
+      {
+        "expect_mark": "boot_stripe",
+        "expect_present": false,
+        "frame": "f11",
+        "passed": true,
+        "present": false,
+        "t_s": 0.916667
+      }
+    ],
+    "sha256": "67f65ba3d8f6f3e724a6ef06166c00c8feaa03e4a0c014cde3270edd2856fee9",
+    "stats": {
+      "bad_format": [],
+      "bad_frames": [],
+      "bad_marks": [],
+      "caption_coverage": 1.0,
+      "cells": 144,
+      "dropped_gaps": 0,
+      "duplicate_frames": [],
+      "duplicate_label_text": {},
+      "duplicate_marks": [],
+      "duplicate_times": [],
+      "face_first": true,
+      "face_lost_cells": 1,
+      "fast_captions": [],
+      "frames": 24,
+      "frames_with_loss": 3,
+      "kind_mix": {
+        "body": 2,
+        "colour": 1,
+        "face": 2,
+        "prop": 1
+      },
+      "loss_share": 0.027778,
+      "loss_share_high": false,
+      "lost_cells": 4,
+      "marks": 6,
+      "max_gap_s": 0.083334,
+      "no_frames": false,
+      "no_keeper": [],
+      "no_marks": false,
+      "outside": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "repair_mismatch": [],
+      "repaired_frames": 3,
+      "seam_detail": "",
+      "seam_mismatch": false,
+      "ship_ready": true,
+      "slide_severe": [],
+      "slide_steps": [],
+      "timeline_outside": [],
+      "unlabelled": [],
+      "unrepaired": [],
+      "unsorted": false,
+      "untouched_low": [],
+      "untouched_min": 0.96,
+      "untouched_warn": []
+    },
+    "title": "keeplist-demo"
+  },
+  "sha256": "c73f4faee93663bc2f327ada92b422ded898ea5d320198947a0f9e0fc4bebbec"
+}
