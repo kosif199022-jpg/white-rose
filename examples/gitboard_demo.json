@@ -1,0 +1,532 @@
+{
+  "capabilities": 269,
+  "gitboard_failure": {
+    "by_code": {
+      "gitboard-caption-coverage": 1,
+      "gitboard-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, gaps, overlaps, duplicate checks",
+          "stage": "shots",
+          "status": "covered"
+        },
+        {
+          "note": "branch, score, continuity, status, cost",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "exactly one printed take per shot",
+          "stage": "print",
+          "status": "covered"
+        },
+        {
+          "note": "bool/score gating, rejected best",
+          "stage": "continuity",
+          "status": "covered"
+        },
+        {
+          "note": "jobs ledger, costs, JSON/CSV export",
+          "stage": "ledger",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "print_ready": true,
+      "printed": 3,
+      "sha256": "576d84880c6f749cc02880ae4ff41d534652f6be0b4c01c41fd6230839ae01f5",
+      "shots": 3,
+      "takes": 6
+    },
+    "findings": [
+      {
+        "code": "gitboard-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (patricktoohey/storyboard MIT verified in the discovery log STUDIED 311; house pattern keeps the host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "gitboard-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "gitboard_ready": false,
+    "gitboard_verified": true,
+    "ok": false,
+    "text": "gitboard: 2 error(s), 0 warning(s), gitboard_ready=False — BLOCKED\n[gitboard-licence] licence 'MIT' is not contract-only (patricktoohey/storyboard MIT verified in the discovery log STUDIED 311; house pattern keeps the host outside, no code copied)\n[gitboard-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "gitboard_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, gaps, overlaps, duplicate checks",
+          "stage": "shots",
+          "status": "covered"
+        },
+        {
+          "note": "branch, score, continuity, status, cost",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "exactly one printed take per shot",
+          "stage": "print",
+          "status": "covered"
+        },
+        {
+          "note": "bool/score gating, rejected best",
+          "stage": "continuity",
+          "status": "covered"
+        },
+        {
+          "note": "jobs ledger, costs, JSON/CSV export",
+          "stage": "ledger",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "print_ready": true,
+      "printed": 3,
+      "sha256": "19d03d6210540776a070362d947f6ce68f111a266f7a27769e6f3fd6909c6a4a",
+      "shots": 3,
+      "takes": 6
+    },
+    "findings": [],
+    "gitboard_ready": true,
+    "gitboard_verified": true,
+    "ok": true,
+    "text": "gitboard: 0 error(s), 0 warning(s), gitboard_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "gitboard_warnings": {
+    "by_code": {
+      "gitboard-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "board, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, gaps, overlaps, duplicate checks",
+          "stage": "shots",
+          "status": "covered"
+        },
+        {
+          "note": "branch, score, continuity, status, cost",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "exactly one printed take per shot",
+          "stage": "print",
+          "status": "covered"
+        },
+        {
+          "note": "bool/score gating, rejected best",
+          "stage": "continuity",
+          "status": "covered"
+        },
+        {
+          "note": "jobs ledger, costs, JSON/CSV export",
+          "stage": "ledger",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "print_ready": true,
+      "printed": 3,
+      "sha256": "b6347abc5f2dd8b3d310db7dc268e9094acd20308ea0b871b0851e4b92304dc1",
+      "shots": 3,
+      "takes": 6
+    },
+    "findings": [
+      {
+        "code": "gitboard-unlabelled",
+        "guarantee": "shots",
+        "hint": "label every shot and take",
+        "message": "unlabelled id(s) ['s1', 's2', 's3']",
+        "severity": "warning"
+      }
+    ],
+    "gitboard_ready": true,
+    "gitboard_verified": true,
+    "ok": true,
+    "text": "gitboard: 0 error(s), 1 warning(s), gitboard_ready=True — SHIPS\n[gitboard-unlabelled] unlabelled id(s) ['s1', 's2', 's3']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "board": [
+      {
+        "best_score": 0.92,
+        "best_take": "t1",
+        "candidates": [
+          "t1",
+          "t2"
+        ],
+        "end_s": 4.0,
+        "frames": 96,
+        "label": "opening",
+        "print_ready": true,
+        "printed_take": "t1",
+        "printed_takes": [
+          "t1"
+        ],
+        "shot": "s1",
+        "start_s": 0.0
+      },
+      {
+        "best_score": 0.88,
+        "best_take": "t3",
+        "candidates": [
+          "t3",
+          "t4"
+        ],
+        "end_s": 8.0,
+        "frames": 96,
+        "label": "crossing",
+        "print_ready": true,
+        "printed_take": "t3",
+        "printed_takes": [
+          "t3"
+        ],
+        "shot": "s2",
+        "start_s": 4.0
+      },
+      {
+        "best_score": 0.95,
+        "best_take": "t5",
+        "candidates": [
+          "t5",
+          "t6"
+        ],
+        "end_s": 12.0,
+        "frames": 96,
+        "label": "arrival",
+        "print_ready": true,
+        "printed_take": "t5",
+        "printed_takes": [
+          "t5"
+        ],
+        "shot": "s3",
+        "start_s": 8.0
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "hero crosses the quiet square",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "lantern light follows them home",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "fps": 24,
+    "ledger": [
+      {
+        "branch": "cell/s1/take-1",
+        "continuity": 0.95,
+        "continuity_ok": true,
+        "cost": 10.0,
+        "is_best": true,
+        "is_printed": true,
+        "job": "JOB-001",
+        "score": 0.92,
+        "shot": "s1",
+        "state": "printed",
+        "status": "printed",
+        "take": "t1"
+      },
+      {
+        "branch": "cell/s1/take-2",
+        "continuity": 1.0,
+        "continuity_ok": true,
+        "cost": 6.0,
+        "is_best": false,
+        "is_printed": false,
+        "job": "JOB-002",
+        "score": 0.8,
+        "shot": "s1",
+        "state": "open",
+        "status": "candidate",
+        "take": "t2"
+      },
+      {
+        "branch": "cell/s2/take-1",
+        "continuity": 0.9,
+        "continuity_ok": true,
+        "cost": 12.0,
+        "is_best": true,
+        "is_printed": true,
+        "job": "JOB-003",
+        "score": 0.88,
+        "shot": "s2",
+        "state": "printed",
+        "status": "printed",
+        "take": "t3"
+      },
+      {
+        "branch": "cell/s2/take-2",
+        "continuity": 0.8,
+        "continuity_ok": true,
+        "cost": 5.0,
+        "is_best": false,
+        "is_printed": false,
+        "job": "JOB-004",
+        "score": 0.75,
+        "shot": "s2",
+        "state": "open",
+        "status": "candidate",
+        "take": "t4"
+      },
+      {
+        "branch": "cell/s3/take-1",
+        "continuity": 1.0,
+        "continuity_ok": true,
+        "cost": 9.0,
+        "is_best": true,
+        "is_printed": true,
+        "job": "JOB-005",
+        "score": 0.95,
+        "shot": "s3",
+        "state": "printed",
+        "status": "printed",
+        "take": "t5"
+      },
+      {
+        "branch": "cell/s3/take-2",
+        "continuity": 0.6,
+        "continuity_ok": true,
+        "cost": 4.0,
+        "is_best": false,
+        "is_printed": false,
+        "job": "JOB-006",
+        "score": 0.7,
+        "shot": "s3",
+        "state": "open",
+        "status": "candidate",
+        "take": "t6"
+      }
+    ],
+    "min_continuity": 0.5,
+    "min_score": 0.5,
+    "sha256": "19d03d6210540776a070362d947f6ce68f111a266f7a27769e6f3fd6909c6a4a",
+    "shots": [
+      {
+        "duration_s": 4.0,
+        "end_s": 4.0,
+        "frames": 96,
+        "id": "s1",
+        "label": "opening",
+        "start_s": 0.0
+      },
+      {
+        "duration_s": 4.0,
+        "end_s": 8.0,
+        "frames": 96,
+        "id": "s2",
+        "label": "crossing",
+        "start_s": 4.0
+      },
+      {
+        "duration_s": 4.0,
+        "end_s": 12.0,
+        "frames": 96,
+        "id": "s3",
+        "label": "arrival",
+        "start_s": 8.0
+      }
+    ],
+    "stats": {
+      "bad_shots": [],
+      "bad_takes": [],
+      "branch_name_bad": [],
+      "candidates": 3,
+      "caption_coverage": 1.0,
+      "double_printed": [],
+      "duplicate_branches": [],
+      "duplicate_labels": {},
+      "duplicate_shots": [],
+      "duplicate_takes": [],
+      "fast_captions": [],
+      "mean_printed_score": 0.916667,
+      "no_shots": false,
+      "no_takes": false,
+      "print_ready": true,
+      "printed": 3,
+      "printed_below_min": [],
+      "printed_continuity_fail": [],
+      "printed_cost": 31.0,
+      "printed_not_best": [],
+      "rejected": 0,
+      "rejected_best_shots": [],
+      "shots": 3,
+      "takes": 6,
+      "tiling_gaps": [],
+      "tiling_overlaps": [],
+      "timeline_outside": [],
+      "total_cost": 46.0,
+      "total_frames": 288,
+      "unknown_shot_takes": [],
+      "unlabelled": [],
+      "unprinted_shots": [],
+      "unused_takes": []
+    },
+    "takes": [
+      {
+        "branch": "cell/s1/take-1",
+        "continuity": 0.95,
+        "continuity_ok": true,
+        "cost": 10.0,
+        "id": "t1",
+        "label": "s1 hero",
+        "score": 0.92,
+        "shot": "s1",
+        "status": "printed"
+      },
+      {
+        "branch": "cell/s1/take-2",
+        "continuity": 1.0,
+        "continuity_ok": true,
+        "cost": 6.0,
+        "id": "t2",
+        "label": "s1 alt",
+        "score": 0.8,
+        "shot": "s1",
+        "status": "candidate"
+      },
+      {
+        "branch": "cell/s2/take-1",
+        "continuity": 0.9,
+        "continuity_ok": true,
+        "cost": 12.0,
+        "id": "t3",
+        "label": "s2 hero",
+        "score": 0.88,
+        "shot": "s2",
+        "status": "printed"
+      },
+      {
+        "branch": "cell/s2/take-2",
+        "continuity": 0.8,
+        "continuity_ok": true,
+        "cost": 5.0,
+        "id": "t4",
+        "label": "s2 alt",
+        "score": 0.75,
+        "shot": "s2",
+        "status": "candidate"
+      },
+      {
+        "branch": "cell/s3/take-1",
+        "continuity": 1.0,
+        "continuity_ok": true,
+        "cost": 9.0,
+        "id": "t5",
+        "label": "s3 hero",
+        "score": 0.95,
+        "shot": "s3",
+        "status": "printed"
+      },
+      {
+        "branch": "cell/s3/take-2",
+        "continuity": 0.6,
+        "continuity_ok": true,
+        "cost": 4.0,
+        "id": "t6",
+        "label": "s3 alt",
+        "score": 0.7,
+        "shot": "s3",
+        "status": "candidate"
+      }
+    ],
+    "title": "board-demo"
+  },
+  "sha256": "9b2b4f2520fabb62cf3a6cdf3422724e69a929540caa53bbcd190beb1942bf30"
+}
