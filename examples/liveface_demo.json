@@ -1,0 +1,2768 @@
+{
+  "capabilities": 289,
+  "liveface_failure": {
+    "by_code": {
+      "liveface-caption-coverage": 1,
+      "liveface-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "visemes",
+        "sync",
+        "behaviour",
+        "stream",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, weights, blink",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "15 shapes, dominant computed",
+          "stage": "visemes",
+          "status": "covered"
+        },
+        {
+          "note": "mouth vs audio, probes verified",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "blinks, brow, gaze measured",
+          "stage": "behaviour",
+          "status": "covered"
+        },
+        {
+          "note": "anticipation, latency, on-device",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "blink_events": 3,
+      "frames": 121,
+      "probes_passed": 3,
+      "sha256": "279aa3093ed24215b9dbb5a1f94aaee8a0e0a98bd3b0079f3985554395c6d63a",
+      "ship_ready": true,
+      "sync_mismatch_share": 0.0
+    },
+    "findings": [
+      {
+        "code": "liveface-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (interviewflowai/talking-avatar, MIT per README, streaming talking-face contract; house pattern contract-only, host outside, no code, weights or avatar copied)",
+        "severity": "error"
+      },
+      {
+        "code": "liveface-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "liveface_ready": false,
+    "liveface_verified": true,
+    "ok": false,
+    "text": "liveface: 2 error(s), 0 warning(s), liveface_ready=False — BLOCKED\n[liveface-licence] licence 'MIT' is not contract-only (interviewflowai/talking-avatar, MIT per README, streaming talking-face contract; house pattern contract-only, host outside, no code, weights or avatar copied)\n[liveface-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "liveface_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "visemes",
+        "sync",
+        "behaviour",
+        "stream",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, weights, blink",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "15 shapes, dominant computed",
+          "stage": "visemes",
+          "status": "covered"
+        },
+        {
+          "note": "mouth vs audio, probes verified",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "blinks, brow, gaze measured",
+          "stage": "behaviour",
+          "status": "covered"
+        },
+        {
+          "note": "anticipation, latency, on-device",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "blink_events": 3,
+      "frames": 121,
+      "probes_passed": 3,
+      "sha256": "64ce38c865f11d4b66d0965fa2c862e2c7f30a3014230ae3883475de710b7576",
+      "ship_ready": true,
+      "sync_mismatch_share": 0.0
+    },
+    "findings": [],
+    "liveface_ready": true,
+    "liveface_verified": true,
+    "ok": true,
+    "text": "liveface: 0 error(s), 0 warning(s), liveface_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "liveface_warnings": {
+    "by_code": {
+      "liveface-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "visemes",
+        "sync",
+        "behaviour",
+        "stream",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, weights, blink",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "15 shapes, dominant computed",
+          "stage": "visemes",
+          "status": "covered"
+        },
+        {
+          "note": "mouth vs audio, probes verified",
+          "stage": "sync",
+          "status": "covered"
+        },
+        {
+          "note": "blinks, brow, gaze measured",
+          "stage": "behaviour",
+          "status": "covered"
+        },
+        {
+          "note": "anticipation, latency, on-device",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "blink_events": 3,
+      "frames": 121,
+      "probes_passed": 3,
+      "sha256": "fe8a691e6cc934dc26a58f842c3f1a16ec1b7c1457c42800cbad8b4ebe4c350e",
+      "ship_ready": true,
+      "sync_mismatch_share": 0.0
+    },
+    "findings": [
+      {
+        "code": "liveface-unlabelled",
+        "guarantee": "frames",
+        "hint": "label every frame",
+        "message": "unlabelled frame(s) ['f120']",
+        "severity": "warning"
+      }
+    ],
+    "liveface_ready": true,
+    "liveface_verified": true,
+    "ok": true,
+    "text": "liveface: 0 error(s), 1 warning(s), liveface_ready=True — SHIPS\n[liveface-unlabelled] unlabelled frame(s) ['f120']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "anticipation_ms": 80.0,
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn"
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story"
+      }
+    ],
+    "duration_s": 12.0,
+    "fps": 10,
+    "frames": [
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f0",
+        "label": "Frame 0",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 0.0,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f1",
+        "label": "Frame 1",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 0.1,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f2",
+        "label": "Frame 2",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 0.2,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f3",
+        "label": "Frame 3",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 0.3,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f4",
+        "label": "Frame 4",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 0.4,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f5",
+        "label": "Frame 5",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 0.5,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f6",
+        "label": "Frame 6",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 0.6,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f7",
+        "label": "Frame 7",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 0.7,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f8",
+        "label": "Frame 8",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 0.8,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f9",
+        "label": "Frame 9",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 0.9,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f10",
+        "label": "Frame 10",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 1.0,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f11",
+        "label": "Frame 11",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 1.1,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f12",
+        "label": "Frame 12",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 1.2,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f13",
+        "label": "Frame 13",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 1.3,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f14",
+        "label": "Frame 14",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 1.4,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f15",
+        "label": "Frame 15",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 1.5,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f16",
+        "label": "Frame 16",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 1.6,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f17",
+        "label": "Frame 17",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 1.7,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f18",
+        "label": "Frame 18",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 1.8,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f19",
+        "label": "Frame 19",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 1.9,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f20",
+        "label": "Frame 20",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 2.0,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f21",
+        "label": "Frame 21",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 2.1,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f22",
+        "label": "Frame 22",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 2.2,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f23",
+        "label": "Frame 23",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 2.3,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f24",
+        "label": "Frame 24",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 2.4,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f25",
+        "label": "Frame 25",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 2.5,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f26",
+        "label": "Frame 26",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 2.6,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f27",
+        "label": "Frame 27",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 2.7,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f28",
+        "label": "Frame 28",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 2.8,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f29",
+        "label": "Frame 29",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 2.9,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.9,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f30",
+        "label": "Frame 30",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 3.0,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.9,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f31",
+        "label": "Frame 31",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 3.1,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f32",
+        "label": "Frame 32",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 3.2,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f33",
+        "label": "Frame 33",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 3.3,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f34",
+        "label": "Frame 34",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 3.4,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f35",
+        "label": "Frame 35",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 3.5,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f36",
+        "label": "Frame 36",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 3.6,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f37",
+        "label": "Frame 37",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 3.7,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f38",
+        "label": "Frame 38",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 3.8,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f39",
+        "label": "Frame 39",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 3.9,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f40",
+        "label": "Frame 40",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 4.0,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f41",
+        "label": "Frame 41",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 4.1,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f42",
+        "label": "Frame 42",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 4.2,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f43",
+        "label": "Frame 43",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 4.3,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f44",
+        "label": "Frame 44",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 4.4,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f45",
+        "label": "Frame 45",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 4.5,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f46",
+        "label": "Frame 46",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 4.6,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f47",
+        "label": "Frame 47",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 4.7,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f48",
+        "label": "Frame 48",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 4.8,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f49",
+        "label": "Frame 49",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 4.9,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f50",
+        "label": "Frame 50",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 5.0,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f51",
+        "label": "Frame 51",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 5.1,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f52",
+        "label": "Frame 52",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 5.2,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f53",
+        "label": "Frame 53",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 5.3,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f54",
+        "label": "Frame 54",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 5.4,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f55",
+        "label": "Frame 55",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 5.5,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f56",
+        "label": "Frame 56",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 5.6,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f57",
+        "label": "Frame 57",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 5.7,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f58",
+        "label": "Frame 58",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 5.8,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f59",
+        "label": "Frame 59",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 5.9,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f60",
+        "label": "Frame 60",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 6.0,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f61",
+        "label": "Frame 61",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 6.1,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f62",
+        "label": "Frame 62",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 6.2,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f63",
+        "label": "Frame 63",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 6.3,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f64",
+        "label": "Frame 64",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 6.4,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f65",
+        "label": "Frame 65",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 6.5,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f66",
+        "label": "Frame 66",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 6.6,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f67",
+        "label": "Frame 67",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 6.7,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f68",
+        "label": "Frame 68",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 6.8,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f69",
+        "label": "Frame 69",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 6.9,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.9,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f70",
+        "label": "Frame 70",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 7.0,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.9,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f71",
+        "label": "Frame 71",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 7.1,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f72",
+        "label": "Frame 72",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 7.2,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f73",
+        "label": "Frame 73",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 7.3,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f74",
+        "label": "Frame 74",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 7.4,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f75",
+        "label": "Frame 75",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 7.5,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f76",
+        "label": "Frame 76",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 7.6,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f77",
+        "label": "Frame 77",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 7.7,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f78",
+        "label": "Frame 78",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 7.8,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f79",
+        "label": "Frame 79",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 7.9,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f80",
+        "label": "Frame 80",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 8.0,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f81",
+        "label": "Frame 81",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 8.1,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f82",
+        "label": "Frame 82",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 8.2,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f83",
+        "label": "Frame 83",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 8.3,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f84",
+        "label": "Frame 84",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 8.4,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f85",
+        "label": "Frame 85",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 8.5,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f86",
+        "label": "Frame 86",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 8.6,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f87",
+        "label": "Frame 87",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 8.7,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f88",
+        "label": "Frame 88",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 8.8,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f89",
+        "label": "Frame 89",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 8.9,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f90",
+        "label": "Frame 90",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 9.0,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f91",
+        "label": "Frame 91",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 9.1,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f92",
+        "label": "Frame 92",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 9.2,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f93",
+        "label": "Frame 93",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 9.3,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f94",
+        "label": "Frame 94",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 9.4,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f95",
+        "label": "Frame 95",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 9.5,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f96",
+        "label": "Frame 96",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 9.6,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f97",
+        "label": "Frame 97",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 9.7,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f98",
+        "label": "Frame 98",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 9.8,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f99",
+        "label": "Frame 99",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 9.9,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f100",
+        "label": "Frame 100",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 10.0,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f101",
+        "label": "Frame 101",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 10.1,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f102",
+        "label": "Frame 102",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 10.2,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f103",
+        "label": "Frame 103",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 10.3,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f104",
+        "label": "Frame 104",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 10.4,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f105",
+        "label": "Frame 105",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 10.5,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f106",
+        "label": "Frame 106",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 10.6,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f107",
+        "label": "Frame 107",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 10.7,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f108",
+        "label": "Frame 108",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 10.8,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f109",
+        "label": "Frame 109",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 10.9,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.9,
+        "brow": -0.1,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f110",
+        "label": "Frame 110",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 11.0,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f111",
+        "label": "Frame 111",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 11.1,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f112",
+        "label": "Frame 112",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 11.2,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f113",
+        "label": "Frame 113",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 11.3,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "I",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f114",
+        "label": "Frame 114",
+        "mouth_open": 0.36,
+        "sync_mismatch": false,
+        "t_s": 11.4,
+        "visemes": {
+          "I": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "O",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f115",
+        "label": "Frame 115",
+        "mouth_open": 0.68,
+        "sync_mismatch": false,
+        "t_s": 11.5,
+        "visemes": {
+          "O": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "U",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f116",
+        "label": "Frame 116",
+        "mouth_open": 0.44,
+        "sync_mismatch": false,
+        "t_s": 11.6,
+        "visemes": {
+          "U": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f117",
+        "label": "Frame 117",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 11.7,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "E",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f118",
+        "label": "Frame 118",
+        "mouth_open": 0.48,
+        "sync_mismatch": false,
+        "t_s": 11.8,
+        "visemes": {
+          "E": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.01,
+        "blink": 0.05,
+        "brow": 0.2,
+        "dominant": "PP",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f119",
+        "label": "Frame 119",
+        "mouth_open": 0.0,
+        "sync_mismatch": false,
+        "t_s": 11.9,
+        "visemes": {
+          "PP": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      },
+      {
+        "audio_rms": 0.3,
+        "blink": 0.05,
+        "brow": -0.1,
+        "dominant": "aa",
+        "gaze": [
+          0.1,
+          0.0
+        ],
+        "id": "f120",
+        "label": "Frame 120",
+        "mouth_open": 0.8,
+        "sync_mismatch": false,
+        "t_s": 12.0,
+        "visemes": {
+          "aa": 0.8,
+          "sil": 0.2
+        },
+        "weight_sum": 1.0
+      }
+    ],
+    "latency_headroom_ms": 90.0,
+    "latency_ms": 60.0,
+    "max_latency_ms": 150.0,
+    "on_device": true,
+    "probes": [
+      {
+        "dominant": "E",
+        "expect_viseme": "E",
+        "frame": "f1",
+        "mouth_t_s": 0.1,
+        "passed": true,
+        "t_s": 0.02
+      },
+      {
+        "dominant": "aa",
+        "expect_viseme": "aa",
+        "frame": "f21",
+        "mouth_t_s": 2.1,
+        "passed": true,
+        "t_s": 2.02
+      },
+      {
+        "dominant": "aa",
+        "expect_viseme": "aa",
+        "frame": "f61",
+        "mouth_t_s": 6.1,
+        "passed": true,
+        "t_s": 6.02
+      }
+    ],
+    "server_required": false,
+    "sha256": "64ce38c865f11d4b66d0965fa2c862e2c7f30a3014230ae3883475de710b7576",
+    "smoothing": 0.5,
+    "stats": {
+      "anticipation_high": false,
+      "bad_format": [],
+      "bad_frames": [],
+      "blink_events": 3,
+      "blink_rate_per_min": 15.0,
+      "caption_coverage": 1.0,
+      "dropped_gaps": 0,
+      "duplicate_frames": [],
+      "duplicate_label_text": {},
+      "duplicate_times": [],
+      "fast_captions": [],
+      "frames": 121,
+      "frantic_blink": false,
+      "held_shut": [],
+      "latency_tight": false,
+      "max_gap_s": 0.1,
+      "mouth_open_max": 0.8,
+      "mouth_open_mean": 0.507438,
+      "no_blink": false,
+      "no_frames": false,
+      "outside": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "ship_ready": true,
+      "stream_blocked": false,
+      "sync_mismatch": [],
+      "sync_mismatch_share": 0.0,
+      "timeline_outside": [],
+      "unlabelled": [],
+      "unsorted": false,
+      "viseme_mix": {
+        "CH": 0,
+        "DD": 0,
+        "E": 30,
+        "FF": 0,
+        "I": 15,
+        "O": 15,
+        "PP": 15,
+        "RR": 0,
+        "SS": 0,
+        "TH": 0,
+        "U": 15,
+        "aa": 31,
+        "kk": 0,
+        "nn": 0,
+        "sil": 0
+      }
+    },
+    "title": "liveface-demo"
+  },
+  "sha256": "07867a0502193b5d1d45afa4743828d09719bb789031be260d5d685fbf4cd26f"
+}
