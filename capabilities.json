@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 283,
+ "count": 284,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 140,
+  "film": 141,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.codeframe",
+   "group": "film",
+   "module": "white_rose.codeframe",
+   "purpose": "بوابة إطار الكود: تقرير دعم معلن لمشاهد كود أولًا عناصر بأنواع وأسطح معاينة وتصدير وحالات مدعوم ومقرّب ومحذوف بوزن العدد، وDOM-only يحظر والألفا في mp4 تحظر والمحذوف العالي والمقرّب العالي بلا ملاحظة يحظران وتكافؤ المعاينة والتصدير لا ينحرف صامتًا، وورقة مشاهد PNG ومخطط SVG وتقرير دعم وبيان وتصدير JSON وCSV قبل الشحن (codeframe code first scene preview export parity supported approximated omitted dom only alpha fps count weighted project storyboard ship auditable)",
+   "inputs": "board{name}, licence, title, scenes, duration_s, format?, project_format?, parity?, captions?, fps?, width?, height?, alpha?, rendered? | title+scenes+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {board, licence, title,\nscenes, duration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_codeframe.py",
+   "sample_output": "examples/codeframe_demo.json"
   },
   {
    "id": "film.flabridge",
