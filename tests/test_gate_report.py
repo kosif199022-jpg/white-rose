@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 79)
+        self.assertEqual(delegates, 83)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 85)
+        self.assertEqual(delegates, 89)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 75)
+        self.assertEqual(delegates, 79)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +183,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 77)
+        self.assertEqual(delegates, 81)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -293,7 +293,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_apply_accepted(")
-        self.assertEqual(delegates, 77)
+        self.assertEqual(delegates, 81)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -311,11 +311,31 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 77)
+        self.assertEqual(delegates, 81)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count("def gate_evaluate("), 1)
+
+
+    def test_gate_coverage_single_implementation(self):
+        # Run-108 fold: 88 templated *_coverage bodies
+        # plus gates_sheet_sprite's 2 and the
+        # lookspring/clickcluster delegates to
+        # gate_coverage; different-key (gates_story)
+        # and special-table (gates_delivery) bodies
+        # stay separate.
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count(
+                "return _gate_coverage(")
+        self.assertEqual(delegates, 94)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_coverage("), 1)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
