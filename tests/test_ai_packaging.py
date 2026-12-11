@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -143,6 +144,60 @@ class ReleaseArchiveTests(unittest.TestCase):
             self.assertEqual(index["count"], len(core.HANDLERS))
             replies = mcp_session(app / "start_mcp.py", tmp, [("tools/list", {})])
             self.assertEqual({t["name"] for t in replies[10]["result"]["tools"]}, MCP_TOOLS)
+
+
+class ReleaseSourceTests(unittest.TestCase):
+    def test_build_fails_closed_and_only_packs_committed_runtime(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_release
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            out = Path(tmp) / "out"
+            def write(name, body="synthetic"):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding="utf-8")
+            def git(*args):
+                subprocess.run(["git", "-C", str(root), *args], check=True,
+                               capture_output=True)
+            write("capabilities.json", json.dumps({
+                "version": "1.2.3", "count": 1, "requirements": {
+                    "optional_programs": {}, "optional_python": {},
+                }, "capabilities": [{
+                    "id": "edit.srt",
+                    "payload_examples": "examples/prompt.json",
+                    "sample_output": "docs/sources.lock.json",
+                }],
+            }))
+            for name in build_release.REQUIRED + ("docs/sources.lock.json",
+                    "examples/prompt.json", ".gitignore", "local.note", "white_rose/native.rb"):
+                write(name, "ignored.local\n" if name == ".gitignore" else "synthetic")
+            with patch.object(build_release, "ROOT", root):
+                with self.assertRaisesRegex(SystemExit, "verifiable Git checkout"):
+                    build_release.build(out)
+                git("init", "-q")
+                git("add", "-A")
+                git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "commit", "-qm", "Fixture")
+                write("ignored.local")
+                one = build_release.build(out)
+                two = build_release.build(Path(tmp) / "again")
+                self.assertEqual(one["sha256"], two["sha256"])
+                with zipfile.ZipFile(one["archive"]) as zf:
+                    for name in ("docs/sources.lock.json", "local.note", "ignored.local"):
+                        self.assertNotIn("white-rose/" + name, zf.namelist())
+                    self.assertIn("white-rose/white_rose/native.rb", zf.namelist())
+                    entry = json.loads(zf.read("white-rose/capabilities.json"))["capabilities"][0]
+                    self.assertIsNone(entry["sample_output"])
+                    self.assertEqual(entry["payload_examples"], "examples/prompt.json")
+                write("extra.tmp")
+                with self.assertRaisesRegex(SystemExit, "clean checkout"):
+                    build_release.build(out)
+                (root / "extra.tmp").unlink()
+                write("white_rose/core.py", "unsaved edits")
+                with self.assertRaisesRegex(SystemExit, "clean checkout"):
+                    build_release.build(out)
 
 
 if __name__ == "__main__":
