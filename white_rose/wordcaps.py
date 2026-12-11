@@ -55,6 +55,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.wordcaps"
 
@@ -459,7 +460,7 @@ def wordcaps_coverage():
     القابل للتحرير، caption_doc_apply تدقّق التعديلات،
     word_caption_compile تعيد التجميع، وهذه البوابة تحكم
     على الغطاء والأمانة."""
-    pipeline = [
+    return _gate_coverage(WORDCAPS_GUARANTEES, [
         ("declared", "covered", "الفيلم ومصدر التوقيتات مُعلنان"),
         ("document", "covered", "وسيط قابل للتحرير بمعرّفات ثابتة"),
         ("edits", "covered", "تدقيق على مستوى الحقل، لا صمت"),
@@ -467,13 +468,7 @@ def wordcaps_coverage():
         ("render", "covered", "VTT معاد تجميعه حرفيًا، انحراف ضئيل"),
         ("output", "covered", "هاش المستند+التدقيق+VTT مثبّت"),
         ("burn-in", "new", "الحرق المتحرك يبقى خطوة لاحقة"),
-    ]
-    return {"total": len(WORDCAPS_GUARANTEES),
-            "enforced": len(WORDCAPS_GUARANTEES),
-            "guarantees": [g[0] for g in WORDCAPS_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.text_on_path"
 
@@ -389,7 +390,7 @@ def text_on_path_text(plan):
 
 def text_on_path_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(TEXT_ON_PATH_GUARANTEES, [
         ("declared", "covered", "الفيلم والكلمات والمسار مُعلنة"),
         ("fit", "covered", "ملاءمة بطول القوس والتجاوز مقاس"),
         ("spacing", "covered", "لا تداخل وحدّ للتغطية"),
@@ -397,13 +398,7 @@ def text_on_path_coverage():
         ("verbatim", "covered", "كلمات كاملة تشكيلها سليم"),
         ("output", "covered", "هاش المواضع مثبّت"),
         ("render", "new", "sprites كلمات مدوّرة لاحقًا"),
-    ]
-    return {"total": len(TEXT_ON_PATH_GUARANTEES),
-            "enforced": len(TEXT_ON_PATH_GUARANTEES),
-            "guarantees": [g[0] for g in TEXT_ON_PATH_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

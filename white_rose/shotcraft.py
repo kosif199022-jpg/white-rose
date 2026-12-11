@@ -30,6 +30,7 @@ Apache-2.0، وRemotion نفسه برخصة منفصلة: مجاني
 import hashlib
 import json
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.shotcraft"
 
@@ -278,14 +279,7 @@ def shotcraft_text(plan):
 
 
 def shotcraft_coverage():
-    return {"total": len(SHOTCRAFT_GUARANTEES),
-            "enforced": len(SHOTCRAFT_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in SHOTCRAFT_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in SHOTCRAFT_GUARANTEES]}
+    return _gate_coverage(SHOTCRAFT_GUARANTEES, [(g[0], "covered", g[1]) for g in SHOTCRAFT_GUARANTEES])
 
 
 def _handler(payload):

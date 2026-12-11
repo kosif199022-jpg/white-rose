@@ -62,6 +62,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.shapeoracle"
 
@@ -589,7 +590,7 @@ def shapeoracle_coverage():
     صريحة: shaping_oracle_measure تبني وتقيس الخط
     الحقيقي؛ رسم النوع والحكم على الفروق المفسَّرة
     يبقى عملًا بشريًا."""
-    pipeline = [
+    return _gate_coverage(SHAPEORACLE_GUARANTEES, [
         ("declared", "covered",
          "film, source, font, cases"),
         ("structure", "covered",
@@ -602,16 +603,7 @@ def shapeoracle_coverage():
          "candidate diffs need reasons"),
         ("output", "covered",
          "output re-derived, sha"),
-    ]
-    return {"total": len(SHAPEORACLE_GUARANTEES),
-            "enforced": len(SHAPEORACLE_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SHAPEORACLE_GUARANTEES],
-            "pipeline": [{"stage": stage,
-                          "status": status,
-                          "note": note}
-                         for stage, status, note
-                         in pipeline]}
+    ])
 
 
 def _handler(payload):

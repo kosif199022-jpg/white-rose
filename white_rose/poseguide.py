@@ -47,6 +47,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.poseguide"
 
@@ -664,30 +665,7 @@ def poseguide_coverage():
     skeleton, proportions, symmetry, balance and angles
     itself and generates the guide overlay; the studio
     host stays outside."""
-    return {"total": len(POSEGUIDE_GUARANTEES),
-            "enforced": len(POSEGUIDE_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in POSEGUIDE_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "skeleton",
-                 "status": "covered",
-                 "note": "required joints, bones, "
-                         "degenerate refused"},
-                {"stage": "proportions",
-                 "status": "covered",
-                 "note": "head units vs style range"},
-                {"stage": "symmetry-balance",
-                 "status": "covered",
-                 "note": "limb pairs + pelvis offset"},
-                {"stage": "angles-foreshorten",
-                 "status": "covered",
-                 "note": "joint angles, short segments "
-                         "flagged"},
-                {"stage": "guide-overlay",
-                 "status": "covered",
-                 "note": "grid/ground/horizon PNG+SVG"}]}
+    return _gate_coverage(POSEGUIDE_GUARANTEES, [('declared', 'covered', 'film, licence'), ('skeleton', 'covered', 'required joints, bones, degenerate refused'), ('proportions', 'covered', 'head units vs style range'), ('symmetry-balance', 'covered', 'limb pairs + pelvis offset'), ('angles-foreshorten', 'covered', 'joint angles, short segments flagged'), ('guide-overlay', 'covered', 'grid/ground/horizon PNG+SVG')])
 
 
 def _handler(payload):

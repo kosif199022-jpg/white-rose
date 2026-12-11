@@ -71,6 +71,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.settlezoom"
 
@@ -1114,23 +1115,7 @@ def settlezoom_coverage():
     keyframes and chapters/manifest itself; the
     FollowCursor recorder host that inspired the
     shape and any MP4 render stay outside."""
-    return {"total": len(SETTLEZOOM_GUARANTEES),
-            "enforced": len(SETTLEZOOM_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SETTLEZOOM_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "detected", "status": "covered",
-                 "note": "settlements/bursts/clusters"},
-                {"stage": "keyframed", "status": "covered",
-                 "note": "scale by spread, merged"},
-                {"stage": "eased", "status": "covered",
-                 "note": "smoothstep, crop clamped"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(SETTLEZOOM_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('detected', 'covered', 'settlements/bursts/clusters'), ('keyframed', 'covered', 'scale by spread, merged'), ('eased', 'covered', 'smoothstep, crop clamped'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.retake"
 
@@ -550,7 +551,7 @@ def retake_coverage():
     صريحة: retake_splice/wav_bytes يختاران ويقطعان
     ويوازنان ويلحمان العينات الحقيقية؛ أن يبدو السطر
     أداءً واحدًا يبقى عملًا بشريًا."""
-    pipeline = [
+    return _gate_coverage(RETAKE_GUARANTEES, [
         ("declared", "covered",
          "film, source, script, takes"),
         ("coverage", "covered",
@@ -562,13 +563,7 @@ def retake_coverage():
         ("joins", "covered",
          "equal-power crossfade, jump/clip"),
         ("output", "covered", "output re-derived, sha"),
-    ]
-    return {"total": len(RETAKE_GUARANTEES),
-            "enforced": len(RETAKE_GUARANTEES),
-            "guarantees": [g[0] for g in RETAKE_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

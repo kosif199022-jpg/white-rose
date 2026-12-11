@@ -67,6 +67,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.springseg"
 
@@ -934,23 +935,7 @@ def springseg_coverage():
     itself; the velvet-cast recorder host that
     inspired the shape and any MP4 render stay
     outside."""
-    return {"total": len(SPRINGSEG_GUARANTEES),
-            "enforced": len(SPRINGSEG_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SPRINGSEG_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "segmented", "status": "covered",
-                 "note": "click-keyframe segments"},
-                {"stage": "merged", "status": "covered",
-                 "note": "space/scale/spring merge"},
-                {"stage": "sprung", "status": "covered",
-                 "note": "spring, overshoot, settle"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "sheet, SVG, chapters, manifest"}]}
+    return _gate_coverage(SPRINGSEG_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('segmented', 'covered', 'click-keyframe segments'), ('merged', 'covered', 'space/scale/spring merge'), ('sprung', 'covered', 'spring, overshoot, settle'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'sheet, SVG, chapters, manifest')])
 
 
 def _handler(payload):

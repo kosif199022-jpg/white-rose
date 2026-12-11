@@ -46,6 +46,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.vad_gate"
 
@@ -393,7 +394,7 @@ def vad_text(plan):
 
 def vad_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(VAD_GUARANTEES, [
         ("declared", "covered", "الفيلم ومصدر الصوت مُعلنان"),
         ("segments", "covered", "تقسيم VAD بعتبة تكيّفية على إطارات"),
         ("coverage", "covered", "نسبة الكلام وحدود الفجوات"),
@@ -401,13 +402,7 @@ def vad_coverage():
         ("levels", "covered", "صدق الذروة وأرضية الضوضاء"),
         ("output", "covered", "هاش المقاطع مثبّت"),
         ("cut", "new", "قصّ ffmpeg الفعلي خطوة لاحقة"),
-    ]
-    return {"total": len(VAD_GUARANTEES),
-            "enforced": len(VAD_GUARANTEES),
-            "guarantees": [g[0] for g in VAD_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

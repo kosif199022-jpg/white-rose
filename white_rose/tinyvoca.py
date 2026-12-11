@@ -49,6 +49,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.tinyvoca"
 
@@ -468,23 +469,7 @@ def tinyvoca_coverage():
     (numbers, coverage, phonemes, chunks, sample budget);
     the ONNX weights themselves stay outside and no audio
     is synthesised or claimed by the gate."""
-    return {"total": len(TINYVOCA_GUARANTEES),
-            "enforced": len(TINYVOCA_GUARANTEES),
-            "guarantees": [g[0] for g in TINYVOCA_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence, voice, WER"},
-                {"stage": "frontend", "status": "covered",
-                 "note": "numbers expanded, listed"},
-                {"stage": "diacritics", "status": "covered",
-                 "note": "coverage measured, thin blocks"},
-                {"stage": "msa", "status": "covered",
-                 "note": "dialect refused, routed away"},
-                {"stage": "chunks", "status": "covered",
-                 "note": "bounded chunks, sample budget"},
-                {"stage": "output", "status": "covered",
-                 "note": "re-derived, sha pinned, "
-                         "draft-only"}]}
+    return _gate_coverage(TINYVOCA_GUARANTEES, [('declared', 'covered', 'film, licence, voice, WER'), ('frontend', 'covered', 'numbers expanded, listed'), ('diacritics', 'covered', 'coverage measured, thin blocks'), ('msa', 'covered', 'dialect refused, routed away'), ('chunks', 'covered', 'bounded chunks, sample budget'), ('output', 'covered', 're-derived, sha pinned, draft-only')])
 
 
 

@@ -43,6 +43,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.readback"
 
@@ -647,23 +648,7 @@ def readback_coverage():
     enforced, plus honest pipeline coverage: the chain
     is diffed and rendered PNG+SVG here; the diagram
     host stays outside."""
-    return {"total": len(READBACK_GUARANTEES),
-            "enforced": len(READBACK_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in READBACK_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, contract-only licence"},
-                {"stage": "readback", "status": "covered",
-                 "note": "latest version, hashed chain"},
-                {"stage": "diffed", "status": "covered",
-                 "note": "human edits vs agent version"},
-                {"stage": "outlined", "status": "covered",
-                 "note": "changed ids + bbox + seconds"},
-                {"stage": "restorable", "status": "covered",
-                 "note": "agent version pinned, undo steps"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "PNG sheet + SVG outlined"}]}
+    return _gate_coverage(READBACK_GUARANTEES, [('declared', 'covered', 'film, contract-only licence'), ('readback', 'covered', 'latest version, hashed chain'), ('diffed', 'covered', 'human edits vs agent version'), ('outlined', 'covered', 'changed ids + bbox + seconds'), ('restorable', 'covered', 'agent version pinned, undo steps'), ('rendered', 'covered', 'PNG sheet + SVG outlined')])
 
 
 def _handler(payload):

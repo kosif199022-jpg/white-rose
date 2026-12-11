@@ -60,6 +60,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.recordly"
 
@@ -972,23 +973,7 @@ def recordly_coverage():
     chapters and the frame manifest itself; the
     Recordly host that inspired the shape and any
     recording or MP4 render stay outside."""
-    return {"total": len(RECORDLY_GUARANTEES),
-            "enforced": len(RECORDLY_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in RECORDLY_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "framed", "status": "covered",
-                 "note": "canvas/pad/content measured"},
-                {"stage": "webcam", "status": "covered",
-                 "note": "PiP rects, travel, easing"},
-                {"stage": "focus", "status": "covered",
-                 "note": "focus occlusion measured"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "safe-zone blockage measured"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(RECORDLY_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('framed', 'covered', 'canvas/pad/content measured'), ('webcam', 'covered', 'PiP rects, travel, easing'), ('focus', 'covered', 'focus occlusion measured'), ('captioned', 'covered', 'safe-zone blockage measured'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

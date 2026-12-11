@@ -48,6 +48,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.vertfilm"
 
@@ -647,29 +648,7 @@ def vertfilm_coverage():
     plus honest pipeline coverage: the shapes are
     drawn and the cues synthesised here; the film
     host that inspired the shape stays outside."""
-    return {"total": len(VERTFILM_GUARANTEES),
-            "enforced": len(VERTFILM_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in VERTFILM_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "film, MIT licence"},
-                {"stage": "asset-free",
-                 "status": "covered",
-                 "note": "code shapes, synth cues"},
-                {"stage": "timed",
-                 "status": "covered",
-                 "note": "scenes tile, frames counted"},
-                {"stage": "sounding",
-                 "status": "covered",
-                 "note": "peak/RMS measured on samples"},
-                {"stage": "captioned",
-                 "status": "covered",
-                 "note": "coverage + reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(VERTFILM_GUARANTEES, [('declared', 'covered', 'film, MIT licence'), ('asset-free', 'covered', 'code shapes, synth cues'), ('timed', 'covered', 'scenes tile, frames counted'), ('sounding', 'covered', 'peak/RMS measured on samples'), ('captioned', 'covered', 'coverage + reading speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

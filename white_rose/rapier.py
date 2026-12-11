@@ -30,6 +30,7 @@ import hashlib
 import json
 import math
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.rapier"
 
@@ -394,14 +395,7 @@ def rapier_text(plan):
 
 
 def rapier_coverage():
-    return {"total": len(RAPIER_GUARANTEES),
-            "enforced": len(RAPIER_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in RAPIER_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in RAPIER_GUARANTEES]}
+    return _gate_coverage(RAPIER_GUARANTEES, [(g[0], "covered", g[1]) for g in RAPIER_GUARANTEES])
 
 
 def _handler(payload):

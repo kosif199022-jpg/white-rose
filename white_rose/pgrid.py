@@ -42,6 +42,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.pgrid"
 
@@ -499,7 +500,7 @@ def pgrid_coverage():
     والاستعمال وصندوق الإحاطة والتماثل وترندر PNG بمقياس
     صحيح؛ أن يشبه السبرايت ما يجب أن يشبهه يبقى عين
     الفنان على ورقة الاتصال."""
-    pipeline = [
+    return _gate_coverage(PGRID_GUARANTEES, [
         ("declared", "covered",
          "film and sprite source declared"),
         ("grid", "covered",
@@ -513,13 +514,7 @@ def pgrid_coverage():
         ("render", "covered",
          "integer-scale nearest PNG"),
         ("output", "covered", "IR re-derived, sha pinned"),
-    ]
-    return {"total": len(PGRID_GUARANTEES),
-            "enforced": len(PGRID_GUARANTEES),
-            "guarantees": [g[0] for g in PGRID_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

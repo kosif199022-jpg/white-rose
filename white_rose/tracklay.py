@@ -60,6 +60,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.tracklay"
 
@@ -808,23 +809,7 @@ def tracklay_coverage():
     compiles EDL/manifest itself; the NativeScreen
     host that inspired the shape and any recording
     or MP4 render stay outside."""
-    return {"total": len(TRACKLAY_GUARANTEES),
-            "enforced": len(TRACKLAY_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in TRACKLAY_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "laid-out", "status": "covered",
-                 "note": "lanes, clip rects, overlaps"},
-                {"stage": "covered", "status": "covered",
-                 "note": "union coverage, gaps"},
-                {"stage": "sourced", "status": "covered",
-                 "note": "source in/out overruns"},
-                {"stage": "mixed", "status": "covered",
-                 "note": "audio peak, caption speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(TRACKLAY_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('laid-out', 'covered', 'lanes, clip rects, overlaps'), ('covered', 'covered', 'union coverage, gaps'), ('sourced', 'covered', 'source in/out overruns'), ('mixed', 'covered', 'audio peak, caption speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

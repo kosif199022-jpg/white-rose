@@ -38,6 +38,7 @@ import hashlib
 import json
 import math
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.stylecard"
 
@@ -272,14 +273,7 @@ def stylecard_text(plan):
 
 
 def stylecard_coverage():
-    return {"total": len(STYLECARD_GUARANTEES),
-            "enforced": len(STYLECARD_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in STYLECARD_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in STYLECARD_GUARANTEES]}
+    return _gate_coverage(STYLECARD_GUARANTEES, [(g[0], "covered", g[1]) for g in STYLECARD_GUARANTEES])
 
 
 def _handler(payload):

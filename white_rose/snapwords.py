@@ -47,6 +47,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.snapwords"
 
@@ -563,7 +564,7 @@ def snapwords_coverage():
     الوقفة فقط، ويرفض الالتصاقات البعيدة، ويجمّع تسميات
     حرفية معاد أساسها؛ صحة توقيتات الكلمات نفسها تبقى
     عمل المصطفّ."""
-    pipeline = [
+    return _gate_coverage(SNAPWORDS_GUARANTEES, [
         ("declared", "covered", "film and trimmer declared"),
         ("words", "covered",
          "ordered timings inside audio"),
@@ -573,14 +574,7 @@ def snapwords_coverage():
         ("captions", "covered",
          "kept words verbatim, rebased"),
         ("output", "covered", "trim re-derived, sha pinned"),
-    ]
-    return {"total": len(SNAPWORDS_GUARANTEES),
-            "enforced": len(SNAPWORDS_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SNAPWORDS_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

@@ -45,6 +45,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 from .paintback import (_apply, _composite,
                         _normalise_canvas,
                         paintback_compile)
@@ -519,23 +520,7 @@ def snaplook_coverage():
     plus honest pipeline coverage: the looks are
     measured from painted pixels here and render
     PNG+SVG; the paint host stays outside."""
-    return {"total": len(SNAPLOOK_GUARANTEES),
-            "enforced": len(SNAPLOOK_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SNAPLOOK_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, contract-only licence"},
-                {"stage": "looked", "status": "covered",
-                 "note": "crop hash from actual pixels"},
-                {"stage": "covered", "status": "covered",
-                 "note": "crop vs change bbox measured"},
-                {"stage": "zoomed", "status": "covered",
-                 "note": "zoom + display size measured"},
-                {"stage": "measured", "status": "covered",
-                 "note": "ink/dominant/edge/blank"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "PNG sheet + SVG overlay"}]}
+    return _gate_coverage(SNAPLOOK_GUARANTEES, [('declared', 'covered', 'film, contract-only licence'), ('looked', 'covered', 'crop hash from actual pixels'), ('covered', 'covered', 'crop vs change bbox measured'), ('zoomed', 'covered', 'zoom + display size measured'), ('measured', 'covered', 'ink/dominant/edge/blank'), ('rendered', 'covered', 'PNG sheet + SVG overlay')])
 
 
 def _handler(payload):

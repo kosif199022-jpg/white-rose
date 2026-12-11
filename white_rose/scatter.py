@@ -48,6 +48,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.scatter"
 
@@ -785,30 +786,7 @@ def scatter_coverage():
     honest pipeline coverage: the scatter measures
     spacing/falloff/exclusions/perspective itself and
     renders PNG+SVG; the studio host stays outside."""
-    return {"total": len(SCATTER_GUARANTEES),
-            "enforced": len(SCATTER_GUARANTEES),
-            "guarantees": [g[0] for g in SCATTER_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "deterministic",
-                 "status": "covered",
-                 "note": "splitmix64 in-code PRNG, "
-                         "sha256 placements"},
-                {"stage": "spacing",
-                 "status": "covered",
-                 "note": "grid min-distance rejection, "
-                         "shortfall measured"},
-                {"stage": "falloff-exclusions",
-                 "status": "covered",
-                 "note": "band densities + exclusion "
-                         "violations counted"},
-                {"stage": "variation-perspective",
-                 "status": "covered",
-                 "note": "ranges + size-y correlation"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "PNG sheet + SVG per point"}]}
+    return _gate_coverage(SCATTER_GUARANTEES, [('declared', 'covered', 'film, licence'), ('deterministic', 'covered', 'splitmix64 in-code PRNG, sha256 placements'), ('spacing', 'covered', 'grid min-distance rejection, shortfall measured'), ('falloff-exclusions', 'covered', 'band densities + exclusion violations counted'), ('variation-perspective', 'covered', 'ranges + size-y correlation'), ('rendered', 'covered', 'PNG sheet + SVG per point')])
 
 
 def _handler(payload):

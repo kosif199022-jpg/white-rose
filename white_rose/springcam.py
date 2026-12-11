@@ -61,6 +61,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.springcam"
 
@@ -914,23 +915,7 @@ def springcam_coverage():
     itself; the screenstudio-alternative host that
     inspired the shape and any recording or MP4
     render stay outside."""
-    return {"total": len(SPRINGCAM_GUARANTEES),
-            "enforced": len(SPRINGCAM_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SPRINGCAM_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "retimed", "status": "covered",
-                 "note": "idle speedup mapping"},
-                {"stage": "clustered", "status": "covered",
-                 "note": "click targets, key chips"},
-                {"stage": "sprung", "status": "covered",
-                 "note": "spring overshoot/settle"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage on output"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(SPRINGCAM_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('retimed', 'covered', 'idle speedup mapping'), ('clustered', 'covered', 'click targets, key chips'), ('sprung', 'covered', 'spring overshoot/settle'), ('captioned', 'covered', 'coverage on output'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

@@ -45,6 +45,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.word_caption"
 
@@ -432,7 +433,7 @@ def word_caption_text(plan):
 
 def word_caption_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(WORD_CAPTION_GUARANTEES, [
         ("declared", "covered", "الفيلم ومصدر التوقيتات مُعلنان"),
         ("words", "covered", "تجميع توقيتات كلمات حقيقية"),
         ("cues", "covered", "حجم الإشارة ومدتها وسرعة قراءتها"),
@@ -440,13 +441,7 @@ def word_caption_coverage():
         ("roundtrip", "covered", "إعادة تحليل VTT: انحراف وحرفية"),
         ("output", "covered", "هاش VTT مثبّت"),
         ("render", "new", "تمييز الكلمة النشطة في المشغّل لاحقًا"),
-    ]
-    return {"total": len(WORD_CAPTION_GUARANTEES),
-            "enforced": len(WORD_CAPTION_GUARANTEES),
-            "guarantees": [g[0] for g in WORD_CAPTION_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

@@ -49,6 +49,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.strokeir"
 
@@ -636,7 +637,7 @@ def strokeir_coverage():
     stroke_ir_compile/png_bytes تنعّمان وتسوّيان وتوسّعان
     وتخطّطان وتؤقّتان الضربات حقًا؛ أن تُقرأ خط يد جميلًا
     يبقى عملًا بشريًا، ولا يُدّعى تعرّف."""
-    pipeline = [
+    return _gate_coverage(STROKEIR_GUARANTEES, [
         ("declared", "covered",
          "film and source declared"),
         ("strokes", "covered",
@@ -648,14 +649,7 @@ def strokeir_coverage():
         ("licence", "covered",
          "engine + weights provenance"),
         ("output", "covered", "IR re-derived, sha pinned"),
-    ]
-    return {"total": len(STROKEIR_GUARANTEES),
-            "enforced": len(STROKEIR_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in STROKEIR_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

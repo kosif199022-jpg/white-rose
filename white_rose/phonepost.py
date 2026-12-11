@@ -55,6 +55,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.phonepost"
 
@@ -631,7 +632,7 @@ def phonepost_coverage():
     الضعيف غير مؤكد؛ صدق الاحتمالات نفسها عمل المستخرج
     محكومًا بمعدل خطئه المعلن — هذه البوابة لا تحوّل
     الفونيمات إلى نص أبدًا."""
-    pipeline = [
+    return _gate_coverage(PHONEPOST_GUARANTEES, [
         ("declared", "covered",
          "film, featurizer, licence, lag/PER declared"),
         ("frames", "covered",
@@ -645,14 +646,7 @@ def phonepost_coverage():
          "refused"),
         ("output", "covered",
          "segments/runs re-derived, sha pinned"),
-    ]
-    return {"total": len(PHONEPOST_GUARANTEES),
-            "enforced": len(PHONEPOST_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in PHONEPOST_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

@@ -31,6 +31,7 @@ import io
 import json
 import math
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.pixelfx"
 
@@ -301,14 +302,7 @@ def pixelfx_text(plan):
 
 
 def pixelfx_coverage():
-    return {"total": len(PIXELFX_GUARANTEES),
-            "enforced": len(PIXELFX_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in PIXELFX_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in PIXELFX_GUARANTEES]}
+    return _gate_coverage(PIXELFX_GUARANTEES, [(g[0], "covered", g[1]) for g in PIXELFX_GUARANTEES])
 
 
 def _handler(payload):

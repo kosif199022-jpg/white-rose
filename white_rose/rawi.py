@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.rawi"
 
@@ -455,7 +456,7 @@ def rawi_coverage():
     speech_model_pin تثبّت النموذج، speech_runtime_compile
     تحلّ الوظائف إلى طلبات، وهذه البوابة تحكم على الرخصة/
     اللهجة/الإفصاح؛ تشغيل الأوزان يبقى لبيئة التشغيل."""
-    pipeline = [
+    return _gate_coverage(RAWI_GUARANTEES, [
         ("declared", "covered", "الفيلم وبيئة التشغيل مُعلنان"),
         ("pinned", "covered", "مراجعة+هاش+حجم لكل نموذج"),
         ("licence", "covered",
@@ -464,13 +465,7 @@ def rawi_coverage():
         ("disclosure", "covered", "الصوت الاصطناعي مُفصَح عنه"),
         ("output", "covered", "طلبات معاد اشتقاقها وهاش مثبّت"),
         ("runtime", "new", "تشغيل الأوزان يبقى لبيئة التشغيل"),
-    ]
-    return {"total": len(RAWI_GUARANTEES),
-            "enforced": len(RAWI_GUARANTEES),
-            "guarantees": [g[0] for g in RAWI_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

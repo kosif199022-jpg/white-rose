@@ -54,6 +54,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.subalign"
 
@@ -655,7 +656,7 @@ def subalign_coverage():
     كل إشارة وتعلّم المقدّر وتسرّد المسموع الزائد
     وتصدر VTT مؤقّتًا بالكلمة؛ صدق توقيتات المسموع نفسه
     يبقى عمل المحاذي/ASR."""
-    pipeline = [
+    return _gate_coverage(SUBALIGN_GUARANTEES, [
         ("declared", "covered",
          "film and aligner declared"),
         ("cues", "covered",
@@ -668,14 +669,7 @@ def subalign_coverage():
          "estimated marked, extra heard listed, "
          "trims measured"),
         ("output", "covered", "VTT re-derived, sha pinned"),
-    ]
-    return {"total": len(SUBALIGN_GUARANTEES),
-            "enforced": len(SUBALIGN_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in SUBALIGN_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

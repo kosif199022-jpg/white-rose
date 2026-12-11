@@ -53,6 +53,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.phoneme_timing"
 
@@ -672,7 +673,7 @@ def phoneme_coverage():
     arabic_phoneme_timing يحوّل ويوقّت، وهذه البوابة تحكم
     على التشكيل/التحويل/المعدل/اللهجة؛ توليد الصوت يبقى
     لخلفية الصوت ولا يحل أبدًا محل صوت الدعاء المرجعي."""
-    pipeline = [
+    return _gate_coverage(PHONEME_GUARANTEES, [
         ("declared", "covered", "الفيلم والنص واللهجة معلنة"),
         ("vocalised", "covered", "التشكيل يُقاس لا يُخمَّن"),
         ("converted", "covered", "قواعد الشمسية/الوصل/الشدة/التنوين/المد"),
@@ -681,13 +682,7 @@ def phoneme_coverage():
          "فصحى + مصرية قاهرية، وغيرهما ومسار مخالف يرفضان"),
         ("output", "covered", "المسار معاد اشتقاقه والهاش مثبّت"),
         ("synthesis", "new", "توليد الصوت لخلفية الصوت، لا بديل عن المرجع"),
-    ]
-    return {"total": len(PHONEME_GUARANTEES),
-            "enforced": len(PHONEME_GUARANTEES),
-            "guarantees": [g[0] for g in PHONEME_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):
