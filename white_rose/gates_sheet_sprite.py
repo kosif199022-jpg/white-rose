@@ -30,6 +30,8 @@ import math
 
 from .gate_report import gate_coverage as _gate_coverage
 from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
 
@@ -84,25 +86,12 @@ def _finding(code, severity, message, hint, guarantee):
 
 def _apply_accepted(findings, accepted, prefix):
     """إعفاءات بكود مطابق وسبب؛ غير ذلك خطأ إضافي بذاته."""
-    known = {f["code"] for f in findings}
-    waived, extra = [], []
-    for entry in accepted if isinstance(accepted, list) else []:
-        entry = entry if isinstance(entry, dict) else {}
-        code = entry.get("code")
-        if not _text(entry.get("reason")):
-            extra.append(_finding(
-                prefix + "-accept-no-reason", "error",
-                "قُبلت ملاحظة %r بلا سبب" % (code,),
-                "اقبل بكودها الدقيق وسبب مكتوب", "accepted"))
-        elif code not in known:
-            extra.append(_finding(
-                prefix + "-accept-unknown-code", "error",
-                "الكود المقبول %r لا يطابق ملاحظة هنا" % (code,),
-                "اقبل فقط ملاحظة رفعتها البوابة فعلًا", "accepted"))
-        elif code not in waived:
-            waived.append(code)
-    kept = [f for f in findings if f["code"] not in waived]
-    return kept + extra, waived
+    return _gate_apply_accepted(
+        prefix, findings, accepted,
+        wording=("قُبلت ملاحظة %r بلا سبب",
+            "اقبل بكودها الدقيق وسبب مكتوب",
+            "الكود المقبول %r لا يطابق ملاحظة هنا",
+            "اقبل فقط ملاحظة رفعتها البوابة فعلًا"))
 
 
 def _accepted_of(d):

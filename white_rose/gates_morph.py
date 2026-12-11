@@ -21,6 +21,8 @@ from .gate_report import \
     _gate_accepted_list
 from .gate_report import gate_coverage as _gate_coverage
 from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
+from .gate_report import \
     gate_finding_adder as \
     _gate_finding_adder
 
@@ -211,6 +213,15 @@ def morph_outlines(from_pts, to_pts, points=64, frames=9):
 
 # ------------------------------------------------------------ البوابة
 
+def _morph_apply_accepted(raw, accepted):
+    return _gate_apply_accepted(
+        "morph", raw, accepted,
+        wording=("قُبلت ملاحظة %r بلا سبب",
+            "اقبل بكودها الدقيق وسبب مكتوب",
+            "الكود المقبول %r لا يطابق ملاحظة هنا",
+            "اقبل فقط ملاحظة رفعتها البوابة فعلًا"))
+
+
 def _evaluate(d):
     findings = []
 
@@ -331,29 +342,8 @@ def _evaluate(d):
             "أصلح الفشل قبل تسليم المورف", "output")
 
     # قبول صريح: إعفاء بكود مطابق وسبب، وإلا خطأ إضافي.
-    raw_codes = {f["code"] for f in findings}
-    waived, extra = [], []
-    accepted = d.get("accepted") if isinstance(d.get("accepted"), list) else []
-    for entry in accepted:
-        entry = entry if isinstance(entry, dict) else {}
-        code = entry.get("code")
-        reason = str(entry.get("reason", "") or "").strip()
-        if not reason:
-            extra.append({"code": "morph-accept-no-reason",
-                          "severity": "error",
-                          "message": "قُبلت ملاحظة %r بلا سبب" % (code,),
-                          "hint": "اقبل بكودها الدقيق وسبب مكتوب",
-                          "guarantee": "accepted"})
-        elif code not in raw_codes:
-            extra.append({"code": "morph-accept-unknown-code",
-                          "severity": "error",
-                          "message": "الكود المقبول %r لا يطابق ملاحظة هنا"
-                                     % (code,),
-                          "hint": "اقبل فقط ملاحظة رفعتها البوابة فعلًا",
-                          "guarantee": "accepted"})
-        elif code not in waived:
-            waived.append(code)
-    final = [f for f in findings if f["code"] not in waived] + extra
+    final, waived = _morph_apply_accepted(
+        findings, d.get("accepted"))
     complete = bool(film_ok and name_ok and shapes_ok and frames_ok
                     and status_ok)
     verified = bool(endpoints_ok and topology_ok and travel_ok)

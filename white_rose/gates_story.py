@@ -41,6 +41,9 @@ import math
 import re
 import unicodedata
 
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
+
 # ------------------------------------------------------------ أدوات عامة
 
 LOUDNESS_BAND = (-16.0, -14.0)     # LUFS: نطاق قبول المكس
@@ -313,29 +316,19 @@ def _bible_raw(d):
     return findings, complete, resumable
 
 
+def _bible_apply_accepted(raw, accepted):
+    return _gate_apply_accepted(
+        "project-bible", raw, accepted,
+        wording=("النتيجة %r مقبولة بلا سبب",
+                 "اقبل نتيجة بكودها الدقيق وسببها فقط",
+                 "الكود المقبول %r لا يطابق نتيجة على هذا الدليل",
+                 "اقبل فقط نتيجة أثارتها البوابة فعلًا"))
+
+
 def _bible_evaluate(d):
     raw, complete, resumable = _bible_raw(d)
-    raw_codes = {f["code"] for f in raw}
-    waived, extra = [], []
-    for row in d["accepted"]:
-        code = row.get("code")
-        reason = str(row.get("reason") or "").strip()
-        if not reason:
-            extra.append(_finding(
-                "project-bible-accept-no-reason", "error",
-                "النتيجة %r مقبولة بلا سبب" % (code,),
-                "اقبل نتيجة بكودها الدقيق وسببها فقط",
-                guarantee="accepted"))
-        elif code not in raw_codes:
-            extra.append(_finding(
-                "project-bible-accept-unknown-code", "error",
-                "الكود المقبول %r لا يطابق نتيجة على هذا الدليل"
-                % (code,),
-                "اقبل فقط نتيجة أثارتها البوابة فعلًا",
-                guarantee="accepted"))
-        elif code not in waived:
-            waived.append(code)
-    final = [f for f in raw if f["code"] not in waived] + extra
+    final, waived = _bible_apply_accepted(
+        raw, d["accepted"])
     return final, waived, complete, resumable
 
 

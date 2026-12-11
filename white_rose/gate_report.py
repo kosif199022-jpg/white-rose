@@ -233,7 +233,7 @@ def gate_check(kind, article, evaluate, coverage, plan,
 
 
 def gate_apply_accepted(prefix, raw, accepted,
-                        errors_first=False):
+                        errors_first=False, wording=None):
     """Shared body of the templated gate
     ``*_apply_accepted`` waiver filters: a finding
     is waived only by its exact code plus a written
@@ -246,9 +246,46 @@ def gate_apply_accepted(prefix, raw, accepted,
     while ``errors_first=True`` sorts the waived
     codes and puts waiver errors before the
     remaining findings, each with its own
-    message/hint wording."""
+    message/hint wording. ``wording`` (a 4-tuple of
+    no-reason message/hint and unknown-code
+    message/hint templates, each message taking the
+    code via ``%r``) selects a legacy gate group's
+    exact historical Arabic wording and its
+    list-guard on ``accepted``; every legacy body
+    delegates here so the waiver filter exists
+    exactly once."""
     known = {f["code"] for f in raw}
     waived, extra = [], []
+    if wording is not None:
+        entries = accepted \
+            if isinstance(accepted, list) else []
+        for entry in entries:
+            entry = entry if isinstance(entry, dict) \
+                else {}
+            code = entry.get("code")
+            reason = str(entry.get("reason")
+                         or "").strip()
+            if not reason:
+                extra.append({
+                    "code": prefix
+                    + "-accept-no-reason",
+                    "severity": "error",
+                    "message": wording[0] % (code,),
+                    "hint": wording[1],
+                    "guarantee": "accepted"})
+            elif code not in known:
+                extra.append({
+                    "code": prefix
+                    + "-accept-unknown-code",
+                    "severity": "error",
+                    "message": wording[2] % (code,),
+                    "hint": wording[3],
+                    "guarantee": "accepted"})
+            elif code not in waived:
+                waived.append(code)
+        remaining = [f for f in raw
+                     if f["code"] not in waived]
+        return remaining + extra, waived
     for entry in accepted or []:
         if errors_first:
             if not isinstance(entry, dict) \

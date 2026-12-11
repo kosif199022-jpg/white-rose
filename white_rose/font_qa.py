@@ -31,6 +31,8 @@ from .gate_report import \
     _gate_accepted_list
 from .gate_report import gate_text as _gate_text
 from .gate_report import gate_coverage as _gate_coverage
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
 
 CAPABILITY = "film.font_qa"
 
@@ -379,25 +381,12 @@ def _raw_findings(d):
 
 def _apply_accepted(raw, accepted):
     """إعفاءات بكود مطابق وسبب؛ غير ذلك خطأ إضافي بذاته."""
-    known = {f["code"] for f in raw}
-    waived, extra = [], []
-    for entry in accepted if isinstance(accepted, list) else []:
-        entry = entry if isinstance(entry, dict) else {}
-        code = entry.get("code")
-        if not str(entry.get("reason") or "").strip():
-            extra.append(_finding(
-                "font-qa-accept-no-reason", "error",
-                "قُبلت ملاحظة %r بلا سبب" % (code,),
-                "اقبل بكودها الدقيق وسبب مكتوب", "accepted"))
-        elif code not in known:
-            extra.append(_finding(
-                "font-qa-accept-unknown-code", "error",
-                "الكود المقبول %r لا يطابق ملاحظة هنا" % (code,),
-                "اقبل فقط ملاحظة رفعتها البوابة فعلًا", "accepted"))
-        elif code not in waived:
-            waived.append(code)
-    kept = [f for f in raw if f["code"] not in waived]
-    return kept + extra, waived
+    return _gate_apply_accepted(
+        "font-qa", raw, accepted,
+        wording=("قُبلت ملاحظة %r بلا سبب",
+            "اقبل بكودها الدقيق وسبب مكتوب",
+            "الكود المقبول %r لا يطابق ملاحظة هنا",
+            "اقبل فقط ملاحظة رفعتها البوابة فعلًا"))
 
 
 def _evaluate(d):

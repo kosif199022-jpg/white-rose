@@ -31,6 +31,9 @@ dict قابلًا لـJSON فيه ``ok`` (لا أخطاء بعد التنازل�
 
 import math
 
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
+
 # ------------------------------------------------------------ عتبات مدروسة
 SEEK_POP_TOL = 0.30        # قفزة فرق إطار فوقها خطأ
 SEEK_POP_WARN = 0.15       # وفوقها تحذير
@@ -155,30 +158,12 @@ class _Gate:
 
 def _waive(raw, accepted, prefix):
     """تنازل بكود دقيق + سبب فقط؛ التنازل الفاسد خطأ بذاته."""
-    raw_codes = {f["code"] for f in raw}
-    waived, extra = [], []
-    for entry in _list(accepted):
-        entry = _dict(entry)
-        code, reason = entry.get("code"), entry.get("reason")
-        if not _named(reason):
-            extra.append({
-                "code": prefix + "-accept-no-reason",
-                "severity": "error",
-                "message": "تنازل عن %r بلا سبب" % (code,),
-                "hint": "التنازل بكود الملاحظة الدقيق مع سبب",
-                "guarantee": "accepted"})
-        elif code not in raw_codes:
-            extra.append({
-                "code": prefix + "-accept-unknown-code",
-                "severity": "error",
-                "message": "كود متنازل عنه %r لا يطابق ملاحظة"
-                           % (code,),
-                "hint": "تنازل فقط عما رفعته البوابة فعلًا",
-                "guarantee": "accepted"})
-        elif code not in waived:
-            waived.append(code)
-    final = [f for f in raw if f["code"] not in waived]
-    return final + extra, waived
+    return _gate_apply_accepted(
+        prefix, raw, accepted,
+        wording=("تنازل عن %r بلا سبب",
+                 "التنازل بكود الملاحظة الدقيق مع سبب",
+                 "كود متنازل عنه %r لا يطابق ملاحظة",
+                 "تنازل فقط عما رفعته البوابة فعلًا"))
 
 
 def _finish(capability, gate, payload, prefix, core_ready,

@@ -19,6 +19,9 @@
 """
 import copy
 
+from .gate_report import \
+    gate_apply_accepted as _gate_apply_accepted
+
 # ------------------------------------------------------------ عتبات مدروسة
 LUFS_MIN, LUFS_MAX = -16.0, -14.0
 PUBLISH_FPS = (24, 25, 30, 60)
@@ -156,22 +159,12 @@ class _Findings:
 
 def _apply_accepted(raw, accepted, prefix):
     """تنازل بكود دقيق + سبب فقط؛ القبول الباطل ملاحظة بذاته."""
-    raw_codes = {f["code"] for f in raw}
-    waived, extra = [], _Findings()
-    for entry in _list(accepted):
-        entry = _dict(entry)
-        code, reason = entry.get("code"), _text(entry.get("reason"))
-        if not reason:
-            extra.add(prefix + "-accept-no-reason", "error",
-                      "قُبلت ملاحظة %r بلا سبب" % (code,),
-                      "اقبل بكود دقيق وسبب مكتوب", "accepted")
-        elif code not in raw_codes:
-            extra.add(prefix + "-accept-unknown-code", "error",
-                      "الكود المقبول %r لا يطابق ملاحظة" % (code,),
-                      "اقبل فقط ما رفعته هذه البوابة فعلًا", "accepted")
-        elif code not in waived:
-            waived.append(code)
-    return [f for f in raw if f["code"] not in waived] + extra.items, waived
+    return _gate_apply_accepted(
+        prefix, raw, accepted,
+        wording=("قُبلت ملاحظة %r بلا سبب",
+                 "اقبل بكود دقيق وسبب مكتوب",
+                 "الكود المقبول %r لا يطابق ملاحظة",
+                 "اقبل فقط ما رفعته هذه البوابة فعلًا"))
 
 
 def _coverage(kind):
