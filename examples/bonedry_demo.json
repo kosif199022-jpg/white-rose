@@ -1,0 +1,3251 @@
+{
+ "bonedry_failure": {
+  "bonedry_ready": false,
+  "bonedry_verified": true,
+  "by_code": {
+   "bonedry-caption-coverage": 1,
+   "bonedry-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "clips",
+    "kinematics",
+    "chains",
+    "contacts",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "parents, lengths, rest, limits, cycles",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "eased keys, sway/bob drivers, conflicts",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "per-frame FK joints, limit violations",
+     "stage": "kinematics",
+     "status": "covered"
+    },
+    {
+     "note": "parent-linked IK reach, end error",
+     "stage": "chains",
+     "status": "covered"
+    },
+    {
+     "note": "planted-foot slide, floating contact",
+     "stage": "contacts",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "bones": 9,
+   "chains": 2,
+   "clips": 1,
+   "frames": 25,
+   "sha256": "6439a08b4d368ea74583ed4f625bc44f6fee95bebb4504412c309640dab87bc6"
+  },
+  "findings": [
+   {
+    "code": "bonedry-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (wrong-nebula/bonedry MIT per listing only, licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "bonedry-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "bonedry: 2 error(s), 0 warning(s), bonedry_ready=False — BLOCKED\n[bonedry-licence] licence 'MIT' is not contract-only (wrong-nebula/bonedry MIT per listing only, licence unverified; host outside, no code copied)\n[bonedry-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "bonedry_success": {
+  "bonedry_ready": true,
+  "bonedry_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "clips",
+    "kinematics",
+    "chains",
+    "contacts",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "parents, lengths, rest, limits, cycles",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "eased keys, sway/bob drivers, conflicts",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "per-frame FK joints, limit violations",
+     "stage": "kinematics",
+     "status": "covered"
+    },
+    {
+     "note": "parent-linked IK reach, end error",
+     "stage": "chains",
+     "status": "covered"
+    },
+    {
+     "note": "planted-foot slide, floating contact",
+     "stage": "contacts",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 9,
+   "chains": 2,
+   "clips": 1,
+   "frames": 25,
+   "sha256": "5820a1cc0389d9e2a380180059b04b6078958591bf4623789bdf0c3ff5916c12"
+  },
+  "findings": [],
+  "ok": true,
+  "text": "bonedry: 0 error(s), 0 warning(s), bonedry_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "bonedry_warnings": {
+  "bonedry_ready": true,
+  "bonedry_verified": true,
+  "by_code": {
+   "bonedry-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "clips",
+    "kinematics",
+    "chains",
+    "contacts",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "parents, lengths, rest, limits, cycles",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "eased keys, sway/bob drivers, conflicts",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "per-frame FK joints, limit violations",
+     "stage": "kinematics",
+     "status": "covered"
+    },
+    {
+     "note": "parent-linked IK reach, end error",
+     "stage": "chains",
+     "status": "covered"
+    },
+    {
+     "note": "planted-foot slide, floating contact",
+     "stage": "contacts",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 9,
+   "chains": 2,
+   "clips": 1,
+   "frames": 25,
+   "sha256": "6480632c21a0010de7d6ea123267d3718e9ad1d49eea4eb1e75ac912ed7d77dd"
+  },
+  "findings": [
+   {
+    "code": "bonedry-unlabelled",
+    "guarantee": "skeleton",
+    "hint": "label every rig item",
+    "message": "unlabelled id(s) ['pelvis', 'spine', 'chest', 'head', 'upper_arm', 'forearm', 'thigh', 'shin', 'foot']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "bonedry: 0 error(s), 1 warning(s), bonedry_ready=True — SHIPS\n[bonedry-unlabelled] unlabelled id(s) ['pelvis', 'spine', 'chest', 'head', 'upper_arm', 'forearm', 'thigh', 'shin', 'foot']",
+  "waived": [],
+  "warnings": 1
+ },
+ "capabilities": 260,
+ "sample_application": {
+  "bones": [
+   {
+    "id": "pelvis",
+    "index": 0,
+    "label": "pelvis bone",
+    "length": 0.3,
+    "limits": [
+     60.0,
+     120.0
+    ],
+    "parent": null,
+    "rest_angle": 90.0
+   },
+   {
+    "id": "spine",
+    "index": 1,
+    "label": "spine bone",
+    "length": 0.4,
+    "limits": [
+     -30.0,
+     30.0
+    ],
+    "parent": "pelvis",
+    "rest_angle": 0.0
+   },
+   {
+    "id": "chest",
+    "index": 2,
+    "label": "chest bone",
+    "length": 0.35,
+    "limits": [
+     -30.0,
+     30.0
+    ],
+    "parent": "spine",
+    "rest_angle": 0.0
+   },
+   {
+    "id": "head",
+    "index": 3,
+    "label": "head bone",
+    "length": 0.3,
+    "limits": [
+     -40.0,
+     40.0
+    ],
+    "parent": "chest",
+    "rest_angle": 0.0
+   },
+   {
+    "id": "upper_arm",
+    "index": 4,
+    "label": "upper arm bone",
+    "length": 0.3,
+    "limits": [
+     -120.0,
+     -20.0
+    ],
+    "parent": "chest",
+    "rest_angle": -70.0
+   },
+   {
+    "id": "forearm",
+    "index": 5,
+    "label": "forearm bone",
+    "length": 0.28,
+    "limits": [
+     -90.0,
+     10.0
+    ],
+    "parent": "upper_arm",
+    "rest_angle": -20.0
+   },
+   {
+    "id": "thigh",
+    "index": 6,
+    "label": "thigh bone",
+    "length": 0.45,
+    "limits": [
+     120.0,
+     210.0
+    ],
+    "parent": "pelvis",
+    "rest_angle": 170.0
+   },
+   {
+    "id": "shin",
+    "index": 7,
+    "label": "shin bone",
+    "length": 0.45,
+    "limits": [
+     -10.0,
+     60.0
+    ],
+    "parent": "thigh",
+    "rest_angle": 10.0
+   },
+   {
+    "id": "foot",
+    "index": 8,
+    "label": "foot bone",
+    "length": 0.18,
+    "limits": [
+     40.0,
+     120.0
+    ],
+    "parent": "shin",
+    "rest_angle": 80.0
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 2.0,
+    "start_s": 0.0,
+    "text": "hero plants one foot",
+    "words_per_s": 2.0
+   },
+   {
+    "end_s": 4.0,
+    "start_s": 2.0,
+    "text": "then steps forward softly",
+    "words_per_s": 2.0
+   }
+  ],
+  "chain_stats": [
+   {
+    "id": "arm",
+    "max_end_error": 0.123566,
+    "max_target_distance": 0.564373,
+    "min_end_error": 0.012152,
+    "reach": 0.58
+   },
+   {
+    "id": "leg",
+    "max_end_error": 0.135517,
+    "max_target_distance": 0.932431,
+    "min_end_error": 0.001051,
+    "reach": 1.08
+   }
+  ],
+  "chains": [
+   {
+    "bones": [
+     "upper_arm",
+     "forearm"
+    ],
+    "id": "arm",
+    "index": 0,
+    "label": "arm chain",
+    "reach": 0.58,
+    "target": [
+     0.45,
+     1.83
+    ],
+    "tolerance": 0.15
+   },
+   {
+    "bones": [
+     "thigh",
+     "shin",
+     "foot"
+    ],
+    "id": "leg",
+    "index": 1,
+    "label": "leg chain",
+    "reach": 1.08,
+    "target": [
+     0.1,
+     0.0
+    ],
+    "tolerance": 0.15
+   }
+  ],
+  "clips": [
+   {
+    "drivers": [
+     {
+      "amplitude": 3.0,
+      "bone": "chest",
+      "kind": "sway",
+      "period_s": 2.0,
+      "phase": 0.0
+     },
+     {
+      "amplitude": 2.0,
+      "bone": "head",
+      "kind": "bob",
+      "period_s": 1.0,
+      "phase": 0.0
+     }
+    ],
+    "end_s": 4.0,
+    "id": "step",
+    "index": 0,
+    "keys": {
+     "chest": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": -4.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "foot": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 10.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "forearm": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": -30.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "head": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 8.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "pelvis": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 5.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "shin": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": -20.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "spine": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 6.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "thigh": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 15.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ],
+     "upper_arm": [
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 0.0
+      },
+      {
+       "angle": 25.0,
+       "ease": "smooth",
+       "t": 2.0
+      },
+      {
+       "angle": 0.0,
+       "ease": "smooth",
+       "t": 4.0
+      }
+     ]
+    },
+    "label": "step clip",
+    "start_s": 0.0
+   }
+  ],
+  "contact_stats": [
+   {
+    "bone": "foot",
+    "end_s": 2.0,
+    "max_slide_mps": 0.0,
+    "min_height": 0.00058,
+    "start_s": 0.0
+   }
+  ],
+  "contacts": [
+   {
+    "bone": "foot",
+    "end_s": 2.0,
+    "index": 0,
+    "label": "foot contact",
+    "start_s": 0.0
+   }
+  ],
+  "duration_s": 4.0,
+  "fps": 6.0,
+  "frames": [
+   {
+    "angles": {
+     "chest": 0.0,
+     "foot": 80.0,
+     "forearm": -20.0,
+     "head": 0.0,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 0.0,
+     "thigh": 170.0,
+     "upper_arm": -70.0
+    },
+    "frame": 0,
+    "joints": {
+     "chest": [
+      0.0,
+      1.325
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.281908,
+      1.777606
+     ],
+     "head": [
+      0.0,
+      1.675
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      0.0,
+      1.675
+     ]
+    },
+    "t": 0.0,
+    "tips": {
+     "chest": [
+      0.0,
+      1.675
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.561908,
+      1.777606
+     ],
+     "head": [
+      0.0,
+      1.975
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      0.0,
+      1.325
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.281908,
+      1.777606
+     ]
+    },
+    "world_angles": {
+     "chest": 90.0,
+     "foot": 350.0,
+     "forearm": 0.0,
+     "head": 90.0,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 90.0,
+     "thigh": 260.0,
+     "upper_arm": 20.0
+    }
+   },
+   {
+    "angles": {
+     "chest": 1.421296,
+     "foot": 80.0,
+     "forearm": -20.590278,
+     "head": 0.657407,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 0.118056,
+     "thigh": 170.0,
+     "upper_arm": -69.508102
+    },
+    "frame": 1,
+    "joints": {
+     "chest": [
+      -0.000824,
+      1.324999
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.267868,
+      1.787407
+     ],
+     "head": [
+      -0.010226,
+      1.674873
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.010226,
+      1.674873
+     ]
+    },
+    "t": 0.166667,
+    "tips": {
+     "chest": [
+      -0.010226,
+      1.674873
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.547779,
+      1.794448
+     ],
+     "head": [
+      -0.021725,
+      1.974653
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.000824,
+      1.324999
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.267868,
+      1.787407
+     ]
+    },
+    "world_angles": {
+     "chest": 91.539352,
+     "foot": 350.0,
+     "forearm": 1.440972,
+     "head": 92.196759,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 90.118056,
+     "thigh": 260.0,
+     "upper_arm": 22.03125
+    }
+   },
+   {
+    "angles": {
+     "chest": 2.30178,
+     "foot": 80.0,
+     "forearm": -22.222222,
+     "head": 2.092593,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 0.444444,
+     "thigh": 170.0,
+     "upper_arm": -68.148148
+    },
+    "frame": 2,
+    "joints": {
+     "chest": [
+      -0.003103,
+      1.324988
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.252903,
+      1.799461
+     ],
+     "head": [
+      -0.019872,
+      1.674586
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.019872,
+      1.674586
+     ]
+    },
+    "t": 0.333333,
+    "tips": {
+     "chest": [
+      -0.019872,
+      1.674586
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.532662,
+      1.811068
+     ],
+     "head": [
+      -0.045178,
+      1.973517
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.003103,
+      1.324988
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.252903,
+      1.799461
+     ]
+    },
+    "world_angles": {
+     "chest": 92.746224,
+     "foot": 350.0,
+     "forearm": 2.375854,
+     "head": 94.838817,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 90.444444,
+     "thigh": 260.0,
+     "upper_arm": 24.598076
+    }
+   },
+   {
+    "angles": {
+     "chest": 2.375,
+     "foot": 80.0,
+     "forearm": -24.6875,
+     "head": 3.25,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 0.9375,
+     "thigh": 170.0,
+     "upper_arm": -66.09375
+    },
+    "frame": 3,
+    "joints": {
+     "chest": [
+      -0.006545,
+      1.324946
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.240011,
+      1.811578
+     ],
+     "head": [
+      -0.026769,
+      1.674361
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.026769,
+      1.674361
+     ]
+    },
+    "t": 0.5,
+    "tips": {
+     "chest": [
+      -0.026769,
+      1.674361
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.519738,
+      1.823944
+     ],
+     "head": [
+      -0.061055,
+      1.972395
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.006545,
+      1.324946
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.240011,
+      1.811578
+     ]
+    },
+    "world_angles": {
+     "chest": 93.3125,
+     "foot": 350.0,
+     "forearm": 2.53125,
+     "head": 96.5625,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 90.9375,
+     "thigh": 260.0,
+     "upper_arm": 27.21875
+    }
+   },
+   {
+    "angles": {
+     "chest": 1.561039,
+     "foot": 80.0,
+     "forearm": -27.777778,
+     "head": 3.574074,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 1.555556,
+     "thigh": 170.0,
+     "upper_arm": -63.518519
+    },
+    "frame": 4,
+    "joints": {
+     "chest": [
+      -0.010858,
+      1.324853
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.230966,
+      1.822509
+     ],
+     "head": [
+      -0.029887,
+      1.674335
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.029887,
+      1.674335
+     ]
+    },
+    "t": 0.666667,
+    "tips": {
+     "chest": [
+      -0.029887,
+      1.674335
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.510825,
+      1.831403
+     ],
+     "head": [
+      -0.06484,
+      1.972292
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.010858,
+      1.324853
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.230966,
+      1.822509
+     ]
+    },
+    "world_angles": {
+     "chest": 93.116595,
+     "foot": 350.0,
+     "forearm": 1.820298,
+     "head": 96.690669,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 91.555556,
+     "thigh": 260.0,
+     "upper_arm": 29.598076
+    }
+   },
+   {
+    "angles": {
+     "chest": -0.00463,
+     "foot": 80.0,
+     "forearm": -31.284722,
+     "head": 3.509259,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 2.256944,
+     "thigh": 170.0,
+     "upper_arm": -60.596065
+    },
+    "frame": 5,
+    "joints": {
+     "chest": [
+      -0.015752,
+      1.32469
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.225857,
+      1.831867
+     ],
+     "head": [
+      -0.029507,
+      1.67442
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.029507,
+      1.67442
+     ]
+    },
+    "t": 0.833333,
+    "tips": {
+     "chest": [
+      -0.029507,
+      1.67442
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.505851,
+      1.833683
+     ],
+     "head": [
+      -0.059624,
+      1.972904
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.015752,
+      1.32469
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.225857,
+      1.831867
+     ]
+    },
+    "world_angles": {
+     "chest": 92.252315,
+     "foot": 350.0,
+     "forearm": 0.371528,
+     "head": 95.761574,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 92.256944,
+     "thigh": 260.0,
+     "upper_arm": 31.65625
+    }
+   },
+   {
+    "angles": {
+     "chest": -2.0,
+     "foot": 80.0,
+     "forearm": -35.0,
+     "head": 4.0,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 3.0,
+     "thigh": 170.0,
+     "upper_arm": -57.5
+    },
+    "frame": 6,
+    "joints": {
+     "chest": [
+      -0.020934,
+      1.324452
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.223124,
+      1.83998
+     ],
+     "head": [
+      -0.027042,
+      1.674399
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.027042,
+      1.674399
+     ]
+    },
+    "t": 1.0,
+    "tips": {
+     "chest": [
+      -0.027042,
+      1.674399
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.503028,
+      1.83265
+     ],
+     "head": [
+      -0.053189,
+      1.973257
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.020934,
+      1.324452
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.223124,
+      1.83998
+     ]
+    },
+    "world_angles": {
+     "chest": 91.0,
+     "foot": 350.0,
+     "forearm": -1.5,
+     "head": 95.0,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 93.0,
+     "thigh": 260.0,
+     "upper_arm": 33.5
+    }
+   },
+   {
+    "angles": {
+     "chest": -3.99537,
+     "foot": 80.0,
+     "forearm": -38.715278,
+     "head": 5.490741,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 3.743056,
+     "thigh": 170.0,
+     "upper_arm": -54.403935
+    },
+    "frame": 7,
+    "joints": {
+     "chest": [
+      -0.026113,
+      1.324147
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.220137,
+      1.847688
+     ],
+     "head": [
+      -0.024572,
+      1.674144
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.024572,
+      1.674144
+     ]
+    },
+    "t": 1.166667,
+    "tips": {
+     "chest": [
+      -0.024572,
+      1.674144
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.499652,
+      1.831221
+     ],
+     "head": [
+      -0.051962,
+      1.972891
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.026113,
+      1.324147
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.220137,
+      1.847688
+     ]
+    },
+    "world_angles": {
+     "chest": 89.747685,
+     "foot": 350.0,
+     "forearm": -3.371528,
+     "head": 95.238426,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 93.743056,
+     "thigh": 260.0,
+     "upper_arm": 35.34375
+    }
+   },
+   {
+    "angles": {
+     "chest": -5.561039,
+     "foot": 80.0,
+     "forearm": -42.222222,
+     "head": 7.425926,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 4.444444,
+     "thigh": 170.0,
+     "upper_arm": -51.481481
+    },
+    "frame": 8,
+    "joints": {
+     "chest": [
+      -0.030997,
+      1.323797
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.214141,
+      1.855952
+     ],
+     "head": [
+      -0.024177,
+      1.673731
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.024177,
+      1.673731
+     ]
+    },
+    "t": 1.333333,
+    "tips": {
+     "chest": [
+      -0.024177,
+      1.673731
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.493151,
+      1.832423
+     ],
+     "head": [
+      -0.057146,
+      1.971914
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.030997,
+      1.323797
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.214141,
+      1.855952
+     ]
+    },
+    "world_angles": {
+     "chest": 88.883405,
+     "foot": 350.0,
+     "forearm": -4.820298,
+     "head": 96.309331,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 94.444444,
+     "thigh": 260.0,
+     "upper_arm": 37.401924
+    }
+   },
+   {
+    "angles": {
+     "chest": -6.375,
+     "foot": 80.0,
+     "forearm": -45.3125,
+     "head": 8.75,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 5.0625,
+     "thigh": 170.0,
+     "upper_arm": -48.90625
+    },
+    "frame": 9,
+    "joints": {
+     "chest": [
+      -0.035297,
+      1.32344
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.203268,
+      1.865305
+     ],
+     "head": [
+      -0.02728,
+      1.673348
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.02728,
+      1.673348
+     ]
+    },
+    "t": 1.5,
+    "tips": {
+     "chest": [
+      -0.02728,
+      1.673348
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.481964,
+      1.838316
+     ],
+     "head": [
+      -0.066113,
+      1.970824
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.035297,
+      1.32344
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.203268,
+      1.865305
+     ]
+    },
+    "world_angles": {
+     "chest": 88.6875,
+     "foot": 350.0,
+     "forearm": -5.53125,
+     "head": 97.4375,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 95.0625,
+     "thigh": 260.0,
+     "upper_arm": 39.78125
+    }
+   },
+   {
+    "angles": {
+     "chest": -6.30178,
+     "foot": 80.0,
+     "forearm": -47.777778,
+     "head": 8.907407,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 5.555556,
+     "thigh": 170.0,
+     "upper_arm": -46.851852
+    },
+    "frame": 10,
+    "joints": {
+     "chest": [
+      -0.038724,
+      1.323121
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.187364,
+      1.875389
+     ],
+     "head": [
+      -0.034166,
+      1.673091
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.034166,
+      1.673091
+     ]
+    },
+    "t": 1.666667,
+    "tips": {
+     "chest": [
+      -0.034166,
+      1.673091
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.466132,
+      1.849156
+     ],
+     "head": [
+      -0.076754,
+      1.970053
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.038724,
+      1.323121
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.187364,
+      1.875389
+     ]
+    },
+    "world_angles": {
+     "chest": 89.253776,
+     "foot": 350.0,
+     "forearm": -5.375854,
+     "head": 98.161183,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 95.555556,
+     "thigh": 260.0,
+     "upper_arm": 42.401924
+    }
+   },
+   {
+    "angles": {
+     "chest": -5.421296,
+     "foot": 80.0,
+     "forearm": -49.409722,
+     "head": 8.342593,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 5.881944,
+     "thigh": 170.0,
+     "upper_arm": -45.491898
+    },
+    "frame": 11,
+    "joints": {
+     "chest": [
+      -0.040992,
+      1.322894
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.168442,
+      1.884899
+     ],
+     "head": [
+      -0.043806,
+      1.672883
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.043806,
+      1.672883
+     ]
+    },
+    "t": 1.833333,
+    "tips": {
+     "chest": [
+      -0.043806,
+      1.672883
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.447601,
+      1.863218
+     ],
+     "head": [
+      -0.089719,
+      1.969349
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.040992,
+      1.322894
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.168442,
+      1.884899
+     ]
+    },
+    "world_angles": {
+     "chest": 90.460648,
+     "foot": 350.0,
+     "forearm": -4.440972,
+     "head": 98.803241,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 95.881944,
+     "thigh": 260.0,
+     "upper_arm": 44.96875
+    }
+   },
+   {
+    "angles": {
+     "chest": -4.0,
+     "foot": 80.0,
+     "forearm": -50.0,
+     "head": 8.0,
+     "pelvis": 90.0,
+     "shin": 10.0,
+     "spine": 6.0,
+     "thigh": 170.0,
+     "upper_arm": -45.0
+    },
+    "frame": 12,
+    "joints": {
+     "chest": [
+      -0.041811,
+      1.322809
+     ],
+     "foot": [
+      -0.078142,
+      0.031837
+     ],
+     "forearm": [
+      0.150574,
+      1.892002
+     ],
+     "head": [
+      -0.054026,
+      1.672596
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.078142,
+      0.481837
+     ],
+     "spine": [
+      0.0,
+      0.925
+     ],
+     "thigh": [
+      0.0,
+      0.925
+     ],
+     "upper_arm": [
+      -0.054026,
+      1.672596
+     ]
+    },
+    "t": 2.0,
+    "tips": {
+     "chest": [
+      -0.054026,
+      1.672596
+     ],
+     "foot": [
+      0.099123,
+      0.00058
+     ],
+     "forearm": [
+      0.43019,
+      1.877348
+     ],
+     "head": [
+      -0.10612,
+      1.968038
+     ],
+     "pelvis": [
+      0.0,
+      0.925
+     ],
+     "shin": [
+      -0.078142,
+      0.031837
+     ],
+     "spine": [
+      -0.041811,
+      1.322809
+     ],
+     "thigh": [
+      -0.078142,
+      0.481837
+     ],
+     "upper_arm": [
+      0.150574,
+      1.892002
+     ]
+    },
+    "world_angles": {
+     "chest": 92.0,
+     "foot": 350.0,
+     "forearm": -3.0,
+     "head": 100.0,
+     "pelvis": 90.0,
+     "shin": 270.0,
+     "spine": 96.0,
+     "thigh": 260.0,
+     "upper_arm": 47.0
+    }
+   },
+   {
+    "angles": {
+     "chest": -2.421296,
+     "foot": 80.196759,
+     "forearm": -49.409722,
+     "head": 8.342593,
+     "pelvis": 90.09838,
+     "shin": 9.606481,
+     "spine": 5.881944,
+     "thigh": 170.295139,
+     "upper_arm": -45.491898
+    },
+    "frame": 13,
+    "joints": {
+     "chest": [
+      -0.04219,
+      1.322823
+     ],
+     "foot": [
+      -0.075611,
+      0.03131
+     ],
+     "forearm": [
+      0.136561,
+      1.895326
+     ],
+     "head": [
+      -0.063917,
+      1.672148
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.075611,
+      0.48131
+     ],
+     "spine": [
+      -0.000515,
+      0.925
+     ],
+     "thigh": [
+      -0.000515,
+      0.925
+     ],
+     "upper_arm": [
+      -0.063917,
+      1.672148
+     ]
+    },
+    "t": 2.166667,
+    "tips": {
+     "chest": [
+      -0.063917,
+      1.672148
+     ],
+     "foot": [
+      0.101761,
+      0.000662
+     ],
+     "forearm": [
+      0.416484,
+      1.888765
+     ],
+     "head": [
+      -0.125787,
+      1.965699
+     ],
+     "pelvis": [
+      -0.000515,
+      0.925
+     ],
+     "shin": [
+      -0.075611,
+      0.03131
+     ],
+     "spine": [
+      -0.04219,
+      1.322823
+     ],
+     "thigh": [
+      -0.075611,
+      0.48131
+     ],
+     "upper_arm": [
+      0.136561,
+      1.895326
+     ]
+    },
+    "world_angles": {
+     "chest": 93.559028,
+     "foot": 350.196759,
+     "forearm": -1.342593,
+     "head": 101.90162,
+     "pelvis": 90.09838,
+     "shin": 270.0,
+     "spine": 95.980324,
+     "thigh": 260.393519,
+     "upper_arm": 48.06713
+    }
+   },
+   {
+    "angles": {
+     "chest": -1.105627,
+     "foot": 80.740741,
+     "forearm": -47.777778,
+     "head": 8.907407,
+     "pelvis": 90.37037,
+     "shin": 8.518519,
+     "spine": 5.555556,
+     "thigh": 171.111111,
+     "upper_arm": -46.851852
+    },
+    "frame": 14,
+    "joints": {
+     "chest": [
+      -0.043236,
+      1.322856
+     ],
+     "foot": [
+      -0.068597,
+      0.029958
+     ],
+     "forearm": [
+      0.128215,
+      1.894451
+     ],
+     "head": [
+      -0.072647,
+      1.671618
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.068597,
+      0.479958
+     ],
+     "spine": [
+      -0.001939,
+      0.924994
+     ],
+     "thigh": [
+      -0.001939,
+      0.924994
+     ],
+     "upper_arm": [
+      -0.072647,
+      1.671618
+     ]
+    },
+    "t": 2.333333,
+    "tips": {
+     "chest": [
+      -0.072647,
+      1.671618
+     ],
+     "foot": [
+      0.109058,
+      0.000996
+     ],
+     "forearm": [
+      0.408213,
+      1.895383
+     ],
+     "head": [
+      -0.143839,
+      1.963048
+     ],
+     "pelvis": [
+      -0.001939,
+      0.924994
+     ],
+     "shin": [
+      -0.068597,
+      0.029958
+     ],
+     "spine": [
+      -0.043236,
+      1.322856
+     ],
+     "thigh": [
+      -0.068597,
+      0.479958
+     ],
+     "upper_arm": [
+      0.128215,
+      1.894451
+     ]
+    },
+    "world_angles": {
+     "chest": 94.820298,
+     "foot": 350.740741,
+     "forearm": 0.190669,
+     "head": 103.727706,
+     "pelvis": 90.37037,
+     "shin": 270.0,
+     "spine": 95.925926,
+     "thigh": 261.481481,
+     "upper_arm": 47.968447
+    }
+   },
+   {
+    "angles": {
+     "chest": -0.375,
+     "foot": 81.5625,
+     "forearm": -45.3125,
+     "head": 8.75,
+     "pelvis": 90.78125,
+     "shin": 6.875,
+     "spine": 5.0625,
+     "thigh": 172.34375,
+     "upper_arm": -48.90625
+    },
+    "frame": 15,
+    "joints": {
+     "chest": [
+      -0.044816,
+      1.322893
+     ],
+     "foot": [
+      -0.057957,
+      0.028208
+     ],
+     "forearm": [
+      0.128097,
+      1.889137
+     ],
+     "head": [
+      -0.078172,
+      1.6713
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.057957,
+      0.478208
+     ],
+     "spine": [
+      -0.00409,
+      0.924972
+     ],
+     "thigh": [
+      -0.00409,
+      0.924972
+     ],
+     "upper_arm": [
+      -0.078172,
+      1.6713
+     ]
+    },
+    "t": 2.5,
+    "tips": {
+     "chest": [
+      -0.078172,
+      1.6713
+     ],
+     "foot": [
+      0.120095,
+      0.001797
+     ],
+     "forearm": [
+      0.40803,
+      1.895245
+     ],
+     "head": [
+      -0.151859,
+      1.96211
+     ],
+     "pelvis": [
+      -0.00409,
+      0.924972
+     ],
+     "shin": [
+      -0.057957,
+      0.028208
+     ],
+     "spine": [
+      -0.044816,
+      1.322893
+     ],
+     "thigh": [
+      -0.057957,
+      0.478208
+     ],
+     "upper_arm": [
+      0.128097,
+      1.889137
+     ]
+    },
+    "world_angles": {
+     "chest": 95.46875,
+     "foot": 351.5625,
+     "forearm": 1.25,
+     "head": 104.21875,
+     "pelvis": 90.78125,
+     "shin": 270.0,
+     "spine": 95.84375,
+     "thigh": 263.125,
+     "upper_arm": 46.5625
+    }
+   },
+   {
+    "angles": {
+     "chest": -0.364887,
+     "foot": 82.592593,
+     "forearm": -42.222222,
+     "head": 7.425926,
+     "pelvis": 91.296296,
+     "shin": 4.814815,
+     "spine": 4.444444,
+     "thigh": 173.888889,
+     "upper_arm": -51.481481
+    },
+    "frame": 16,
+    "joints": {
+     "chest": [
+      -0.046798,
+      1.322917
+     ],
+     "foot": [
+      -0.044558,
+      0.026511
+     ],
+     "forearm": [
+      0.136597,
+      1.879377
+     ],
+     "head": [
+      -0.079589,
+      1.671378
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.044558,
+      0.476511
+     ],
+     "spine": [
+      -0.006787,
+      0.924923
+     ],
+     "thigh": [
+      -0.006787,
+      0.924923
+     ],
+     "upper_arm": [
+      -0.079589,
+      1.671378
+     ]
+    },
+    "t": 2.666667,
+    "tips": {
+     "chest": [
+      -0.079589,
+      1.671378
+     ],
+     "foot": [
+      0.13394,
+      0.003305
+     ],
+     "forearm": [
+      0.416478,
+      1.887548
+     ],
+     "head": [
+      -0.146063,
+      1.963921
+     ],
+     "pelvis": [
+      -0.006787,
+      0.924923
+     ],
+     "shin": [
+      -0.044558,
+      0.026511
+     ],
+     "spine": [
+      -0.046798,
+      1.322917
+     ],
+     "thigh": [
+      -0.044558,
+      0.476511
+     ],
+     "upper_arm": [
+      0.136597,
+      1.879377
+     ]
+    },
+    "world_angles": {
+     "chest": 95.375854,
+     "foot": 352.592593,
+     "forearm": 1.67215,
+     "head": 102.80178,
+     "pelvis": 91.296296,
+     "shin": 270.0,
+     "spine": 95.740741,
+     "thigh": 265.185185,
+     "upper_arm": 43.894373
+    }
+   },
+   {
+    "angles": {
+     "chest": -0.99537,
+     "foot": 83.761574,
+     "forearm": -38.715278,
+     "head": 5.490741,
+     "pelvis": 91.880787,
+     "shin": 2.476852,
+     "spine": 3.743056,
+     "thigh": 175.642361,
+     "upper_arm": -54.403935
+    },
+    "frame": 17,
+    "joints": {
+     "chest": [
+      -0.049045,
+      1.322913
+     ],
+     "foot": [
+      -0.029293,
+      0.025258
+     ],
+     "forearm": [
+      0.151768,
+      1.865507
+     ],
+     "head": [
+      -0.077288,
+      1.671772
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.029293,
+      0.475258
+     ],
+     "spine": [
+      -0.009846,
+      0.924838
+     ],
+     "thigh": [
+      -0.009846,
+      0.924838
+     ],
+     "upper_arm": [
+      -0.077288,
+      1.671772
+     ]
+    },
+    "t": 2.833333,
+    "tips": {
+     "chest": [
+      -0.077288,
+      1.671772
+     ],
+     "foot": [
+      0.149641,
+      0.005698
+     ],
+     "forearm": [
+      0.431671,
+      1.872882
+     ],
+     "head": [
+      -0.129997,
+      1.967105
+     ],
+     "pelvis": [
+      -0.009846,
+      0.924838
+     ],
+     "shin": [
+      -0.029293,
+      0.025258
+     ],
+     "spine": [
+      -0.049045,
+      1.322913
+     ],
+     "thigh": [
+      -0.029293,
+      0.475258
+     ],
+     "upper_arm": [
+      0.151768,
+      1.865507
+     ]
+    },
+    "world_angles": {
+     "chest": 94.628472,
+     "foot": 353.761574,
+     "forearm": 1.509259,
+     "head": 100.119213,
+     "pelvis": 91.880787,
+     "shin": 270.0,
+     "spine": 95.623843,
+     "thigh": 267.523148,
+     "upper_arm": 40.224537
+    }
+   },
+   {
+    "angles": {
+     "chest": -2.0,
+     "foot": 85.0,
+     "forearm": -35.0,
+     "head": 4.0,
+     "pelvis": 92.5,
+     "shin": 0.0,
+     "spine": 3.0,
+     "thigh": 177.5,
+     "upper_arm": -57.5
+    },
+    "frame": 18,
+    "joints": {
+     "chest": [
+      -0.051424,
+      1.322872
+     ],
+     "foot": [
+      -0.013086,
+      0.024714
+     ],
+     "forearm": [
+      0.169914,
+      1.848555
+     ],
+     "head": [
+      -0.072791,
+      1.672219
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      -0.013086,
+      0.474714
+     ],
+     "spine": [
+      -0.013086,
+      0.924714
+     ],
+     "thigh": [
+      -0.013086,
+      0.924714
+     ],
+     "upper_arm": [
+      -0.072791,
+      1.672219
+     ]
+    },
+    "t": 3.0,
+    "tips": {
+     "chest": [
+      -0.072791,
+      1.672219
+     ],
+     "foot": [
+      0.166229,
+      0.009026
+     ],
+     "forearm": [
+      0.449871,
+      1.853442
+     ],
+     "head": [
+      -0.111949,
+      1.969652
+     ],
+     "pelvis": [
+      -0.013086,
+      0.924714
+     ],
+     "shin": [
+      -0.013086,
+      0.024714
+     ],
+     "spine": [
+      -0.051424,
+      1.322872
+     ],
+     "thigh": [
+      -0.013086,
+      0.474714
+     ],
+     "upper_arm": [
+      0.169914,
+      1.848555
+     ]
+    },
+    "world_angles": {
+     "chest": 93.5,
+     "foot": 355.0,
+     "forearm": 1.0,
+     "head": 97.5,
+     "pelvis": 92.5,
+     "shin": 270.0,
+     "spine": 95.5,
+     "thigh": 270.0,
+     "upper_arm": 36.0
+    }
+   },
+   {
+    "angles": {
+     "chest": -3.00463,
+     "foot": 86.238426,
+     "forearm": -31.284722,
+     "head": 3.509259,
+     "pelvis": 93.119213,
+     "shin": -2.476852,
+     "spine": 2.256944,
+     "thigh": 179.357639,
+     "upper_arm": -60.596065
+    },
+    "frame": 19,
+    "joints": {
+     "chest": [
+      -0.053802,
+      1.322796
+     ],
+     "foot": [
+      0.003123,
+      0.024976
+     ],
+     "forearm": [
+      0.18675,
+      1.830474
+     ],
+     "head": [
+      -0.068285,
+      1.672496
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.003123,
+      0.474976
+     ],
+     "spine": [
+      -0.016324,
+      0.924556
+     ],
+     "thigh": [
+      -0.016324,
+      0.924556
+     ],
+     "upper_arm": [
+      -0.068285,
+      1.672496
+     ]
+    },
+    "t": 3.166667,
+    "tips": {
+     "chest": [
+      -0.068285,
+      1.672496
+     ],
+     "foot": [
+      0.182735,
+      0.013167
+     ],
+     "forearm": [
+      0.46674,
+      1.832872
+     ],
+     "head": [
+      -0.099023,
+      1.970917
+     ],
+     "pelvis": [
+      -0.016324,
+      0.924556
+     ],
+     "shin": [
+      0.003123,
+      0.024976
+     ],
+     "spine": [
+      -0.053802,
+      1.322796
+     ],
+     "thigh": [
+      0.003123,
+      0.474976
+     ],
+     "upper_arm": [
+      0.18675,
+      1.830474
+     ]
+    },
+    "world_angles": {
+     "chest": 92.371528,
+     "foot": 356.238426,
+     "forearm": 0.490741,
+     "head": 95.880787,
+     "pelvis": 93.119213,
+     "shin": 270.0,
+     "spine": 95.376157,
+     "thigh": 272.476852,
+     "upper_arm": 31.775463
+    }
+   },
+   {
+    "angles": {
+     "chest": -3.635113,
+     "foot": 87.407407,
+     "forearm": -27.777778,
+     "head": 3.574074,
+     "pelvis": 93.703704,
+     "shin": -4.814815,
+     "spine": 1.555556,
+     "thigh": 181.111111,
+     "upper_arm": -63.518519
+    },
+    "frame": 20,
+    "joints": {
+     "chest": [
+      -0.056044,
+      1.322689
+     ],
+     "foot": [
+      0.018392,
+      0.025961
+     ],
+     "forearm": [
+      0.19866,
+      1.813878
+     ],
+     "head": [
+      -0.065964,
+      1.672548
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.018392,
+      0.475961
+     ],
+     "spine": [
+      -0.019379,
+      0.924373
+     ],
+     "thigh": [
+      -0.019379,
+      0.924373
+     ],
+     "upper_arm": [
+      -0.065964,
+      1.672548
+     ]
+    },
+    "t": 3.333333,
+    "tips": {
+     "chest": [
+      -0.065964,
+      1.672548
+     ],
+     "foot": [
+      0.198208,
+      0.017819
+     ],
+     "forearm": [
+      0.478655,
+      1.81548
+     ],
+     "head": [
+      -0.093144,
+      1.971314
+     ],
+     "pelvis": [
+      -0.019379,
+      0.924373
+     ],
+     "shin": [
+      0.018392,
+      0.025961
+     ],
+     "spine": [
+      -0.056044,
+      1.322689
+     ],
+     "thigh": [
+      0.018392,
+      0.475961
+     ],
+     "upper_arm": [
+      0.19866,
+      1.813878
+     ]
+    },
+    "world_angles": {
+     "chest": 91.624146,
+     "foot": 357.407407,
+     "forearm": 0.32785,
+     "head": 95.19822,
+     "pelvis": 93.703704,
+     "shin": 270.0,
+     "spine": 95.259259,
+     "thigh": 274.814815,
+     "upper_arm": 28.105627
+    }
+   },
+   {
+    "angles": {
+     "chest": -3.625,
+     "foot": 88.4375,
+     "forearm": -24.6875,
+     "head": 3.25,
+     "pelvis": 94.21875,
+     "shin": -6.875,
+     "spine": 0.9375,
+     "thigh": 182.65625,
+     "upper_arm": -66.09375
+    },
+    "frame": 21,
+    "joints": {
+     "chest": [
+      -0.058018,
+      1.322568
+     ],
+     "foot": [
+      0.031798,
+      0.027423
+     ],
+     "forearm": [
+      0.203545,
+      1.801301
+     ],
+     "head": [
+      -0.067371,
+      1.672443
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.031798,
+      0.477423
+     ],
+     "spine": [
+      -0.022069,
+      0.924187
+     ],
+     "thigh": [
+      -0.022069,
+      0.924187
+     ],
+     "upper_arm": [
+      -0.067371,
+      1.672443
+     ]
+    },
+    "t": 3.5,
+    "tips": {
+     "chest": [
+      -0.067371,
+      1.672443
+     ],
+     "foot": [
+      0.211731,
+      0.022515
+     ],
+     "forearm": [
+      0.483521,
+      1.804966
+     ],
+     "head": [
+      -0.092377,
+      1.971399
+     ],
+     "pelvis": [
+      -0.022069,
+      0.924187
+     ],
+     "shin": [
+      0.031798,
+      0.027423
+     ],
+     "spine": [
+      -0.058018,
+      1.322568
+     ],
+     "thigh": [
+      0.031798,
+      0.477423
+     ],
+     "upper_arm": [
+      0.203545,
+      1.801301
+     ]
+    },
+    "world_angles": {
+     "chest": 91.53125,
+     "foot": 358.4375,
+     "forearm": 0.75,
+     "head": 94.78125,
+     "pelvis": 94.21875,
+     "shin": 270.0,
+     "spine": 95.15625,
+     "thigh": 276.875,
+     "upper_arm": 25.4375
+    }
+   },
+   {
+    "angles": {
+     "chest": -2.894373,
+     "foot": 89.259259,
+     "forearm": -22.222222,
+     "head": 2.092593,
+     "pelvis": 94.62963,
+     "shin": -8.518519,
+     "spine": 0.444444,
+     "thigh": 183.888889,
+     "upper_arm": -68.148148
+    },
+    "frame": 22,
+    "joints": {
+     "chest": [
+      -0.059591,
+      1.322453
+     ],
+     "foot": [
+      0.042444,
+      0.028985
+     ],
+     "forearm": [
+      0.201093,
+      1.794372
+     ],
+     "head": [
+      -0.072903,
+      1.6722
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.042444,
+      0.478985
+     ],
+     "spine": [
+      -0.024214,
+      0.924021
+     ],
+     "thigh": [
+      -0.024214,
+      0.924021
+     ],
+     "upper_arm": [
+      -0.072903,
+      1.6722
+     ]
+    },
+    "t": 3.666667,
+    "tips": {
+     "chest": [
+      -0.072903,
+      1.6722
+     ],
+     "foot": [
+      0.222429,
+      0.026658
+     ],
+     "forearm": [
+      0.480953,
+      1.803213
+     ],
+     "head": [
+      -0.095252,
+      1.971366
+     ],
+     "pelvis": [
+      -0.024214,
+      0.924021
+     ],
+     "shin": [
+      0.042444,
+      0.028985
+     ],
+     "spine": [
+      -0.059591,
+      1.322453
+     ],
+     "thigh": [
+      0.042444,
+      0.478985
+     ],
+     "upper_arm": [
+      0.201093,
+      1.794372
+     ]
+    },
+    "world_angles": {
+     "chest": 92.179702,
+     "foot": 359.259259,
+     "forearm": 1.809331,
+     "head": 94.272294,
+     "pelvis": 94.62963,
+     "shin": 270.0,
+     "spine": 95.074074,
+     "thigh": 278.518519,
+     "upper_arm": 24.031553
+    }
+   },
+   {
+    "angles": {
+     "chest": -1.578704,
+     "foot": 89.803241,
+     "forearm": -20.590278,
+     "head": 0.657407,
+     "pelvis": 94.90162,
+     "shin": -9.606481,
+     "spine": 0.118056,
+     "thigh": 184.704861,
+     "upper_arm": -69.508102
+    },
+    "frame": 23,
+    "joints": {
+     "chest": [
+      -0.060633,
+      1.322369
+     ],
+     "foot": [
+      0.049462,
+      0.030213
+     ],
+     "forearm": [
+      0.192566,
+      1.793438
+     ],
+     "head": [
+      -0.08164,
+      1.671738
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.049462,
+      0.480213
+     ],
+     "spine": [
+      -0.025634,
+      0.923903
+     ],
+     "thigh": [
+      -0.025634,
+      0.923903
+     ],
+     "upper_arm": [
+      -0.08164,
+      1.671738
+     ]
+    },
+    "t": 3.833333,
+    "tips": {
+     "chest": [
+      -0.08164,
+      1.671738
+     ],
+     "foot": [
+      0.229461,
+      0.029595
+     ],
+     "forearm": [
+      0.47209,
+      1.809764
+     ],
+     "head": [
+      -0.103081,
+      1.970971
+     ],
+     "pelvis": [
+      -0.025634,
+      0.923903
+     ],
+     "shin": [
+      0.049462,
+      0.030213
+     ],
+     "spine": [
+      -0.060633,
+      1.322369
+     ],
+     "thigh": [
+      0.049462,
+      0.480213
+     ],
+     "upper_arm": [
+      0.192566,
+      1.793438
+     ]
+    },
+    "world_angles": {
+     "chest": 93.440972,
+     "foot": 359.803241,
+     "forearm": 3.342593,
+     "head": 94.09838,
+     "pelvis": 94.90162,
+     "shin": 270.0,
+     "spine": 95.019676,
+     "thigh": 279.606481,
+     "upper_arm": 23.93287
+    }
+   },
+   {
+    "angles": {
+     "chest": -0.0,
+     "foot": 90.0,
+     "forearm": -20.0,
+     "head": 0.0,
+     "pelvis": 95.0,
+     "shin": -10.0,
+     "spine": 0.0,
+     "thigh": 185.0,
+     "upper_arm": -70.0
+    },
+    "frame": 24,
+    "joints": {
+     "chest": [
+      -0.061009,
+      1.322336
+     ],
+     "foot": [
+      0.051995,
+      0.030695
+     ],
+     "forearm": [
+      0.180378,
+      1.797789
+     ],
+     "head": [
+      -0.091514,
+      1.671004
+     ],
+     "pelvis": [
+      0.0,
+      0.625
+     ],
+     "shin": [
+      0.051995,
+      0.480695
+     ],
+     "spine": [
+      -0.026147,
+      0.923858
+     ],
+     "thigh": [
+      -0.026147,
+      0.923858
+     ],
+     "upper_arm": [
+      -0.091514,
+      1.671004
+     ]
+    },
+    "t": 4.0,
+    "tips": {
+     "chest": [
+      -0.091514,
+      1.671004
+     ],
+     "foot": [
+      0.231995,
+      0.030695
+     ],
+     "forearm": [
+      0.459313,
+      1.822193
+     ],
+     "head": [
+      -0.117661,
+      1.969862
+     ],
+     "pelvis": [
+      -0.026147,
+      0.923858
+     ],
+     "shin": [
+      0.051995,
+      0.030695
+     ],
+     "spine": [
+      -0.061009,
+      1.322336
+     ],
+     "thigh": [
+      0.051995,
+      0.480695
+     ],
+     "upper_arm": [
+      0.180378,
+      1.797789
+     ]
+    },
+    "world_angles": {
+     "chest": 95.0,
+     "foot": 360.0,
+     "forearm": 5.0,
+     "head": 95.0,
+     "pelvis": 95.0,
+     "shin": 270.0,
+     "spine": 95.0,
+     "thigh": 280.0,
+     "upper_arm": 25.0
+    }
+   }
+  ],
+  "ground_y": 0.0,
+  "root": [
+   0.0,
+   0.625
+  ],
+  "sha256": "5820a1cc0389d9e2a380180059b04b6078958591bf4623789bdf0c3ff5916c12",
+  "stats": {
+   "angle_range": {
+    "chest": [
+     -6.375,
+     2.375
+    ],
+    "foot": [
+     80.0,
+     90.0
+    ],
+    "forearm": [
+     -50.0,
+     -20.0
+    ],
+    "head": [
+     0.0,
+     8.907407
+    ],
+    "pelvis": [
+     90.0,
+     95.0
+    ],
+    "shin": [
+     -10.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     6.0
+    ],
+    "thigh": [
+     170.0,
+     185.0
+    ],
+    "upper_arm": [
+     -70.0,
+     -45.0
+    ]
+   },
+   "bad_bones": [],
+   "bad_chains": [],
+   "bones": 9,
+   "caption_coverage": 1.0,
+   "chains": 2,
+   "clip_coverage": 1.0,
+   "clips": 1,
+   "conflicts": [],
+   "contacts": 1,
+   "cyclic": [],
+   "drivers": 2,
+   "duplicate_bones": [],
+   "duplicate_chains": [],
+   "duplicate_clips": [],
+   "duplicate_labels": {},
+   "fast_bones": [],
+   "fast_captions": [],
+   "floating_contacts": [],
+   "frames": 25,
+   "ik_error": [],
+   "invalid_clips": [],
+   "invalid_contacts": [],
+   "keyframes": 27,
+   "limit_violations": [],
+   "no_bones": false,
+   "no_chains": false,
+   "no_clips": false,
+   "roots": [
+    "pelvis"
+   ],
+   "slides": [],
+   "static_bones": [],
+   "timeline_outside": false,
+   "unknown_parents": [],
+   "unknown_refs": [],
+   "unlabelled": [],
+   "unreachable": [],
+   "unused_bones": []
+  },
+  "title": "bone-demo"
+ },
+ "sha256": "cfd137d8bda8dc99f635ad3e405a98789d28e58d9cedda51aa8c7f41bfd11fd7"
+}

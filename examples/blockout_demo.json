@@ -1,0 +1,1198 @@
+{
+ "blockout_failure": {
+  "blockout_ready": false,
+  "blockout_verified": true,
+  "by_code": {
+   "blockout-caption-coverage": 1,
+   "blockout-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "stage",
+    "blocking",
+    "cameras",
+    "continuity",
+    "depth",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "pieces, actors, marks, positions",
+     "stage": "stage",
+     "status": "covered"
+    },
+    {
+     "note": "mark-to-mark moves, speed, collision",
+     "stage": "blocking",
+     "status": "covered"
+    },
+    {
+     "note": "setup per beat, frustum, distance",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "axis side, eyeline, screen direction",
+     "stage": "continuity",
+     "status": "covered"
+    },
+    {
+     "note": "near-to-far order, overlap, occlusion",
+     "stage": "depth",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "actors": 2,
+   "axis_side": "right",
+   "beats": 3,
+   "cameras": 3,
+   "marks": 6,
+   "pieces": 2,
+   "sha256": "651cdaa3124b15d028ef5bd81713d207900512203fa67474d9cc110a0a191fbf"
+  },
+  "findings": [
+   {
+    "code": "blockout-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'Apache-2.0' is not contract-only (Blockout Apache-2.0 per comparison listing only, licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "blockout-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "blockout: 2 error(s), 0 warning(s), blockout_ready=False — BLOCKED\n[blockout-licence] licence 'Apache-2.0' is not contract-only (Blockout Apache-2.0 per comparison listing only, licence unverified; host outside, no code copied)\n[blockout-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "blockout_success": {
+  "blockout_ready": true,
+  "blockout_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "stage",
+    "blocking",
+    "cameras",
+    "continuity",
+    "depth",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "pieces, actors, marks, positions",
+     "stage": "stage",
+     "status": "covered"
+    },
+    {
+     "note": "mark-to-mark moves, speed, collision",
+     "stage": "blocking",
+     "status": "covered"
+    },
+    {
+     "note": "setup per beat, frustum, distance",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "axis side, eyeline, screen direction",
+     "stage": "continuity",
+     "status": "covered"
+    },
+    {
+     "note": "near-to-far order, overlap, occlusion",
+     "stage": "depth",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "axis_side": "right",
+   "beats": 3,
+   "cameras": 3,
+   "marks": 6,
+   "pieces": 2,
+   "sha256": "be742d2632f83d280e3f446416e4b3ca84f667734e67be39da7d0a2c94c360ba"
+  },
+  "findings": [],
+  "ok": true,
+  "text": "blockout: 0 error(s), 0 warning(s), blockout_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "blockout_warnings": {
+  "blockout_ready": true,
+  "blockout_verified": true,
+  "by_code": {
+   "blockout-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "stage",
+    "blocking",
+    "cameras",
+    "continuity",
+    "depth",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "pieces, actors, marks, positions",
+     "stage": "stage",
+     "status": "covered"
+    },
+    {
+     "note": "mark-to-mark moves, speed, collision",
+     "stage": "blocking",
+     "status": "covered"
+    },
+    {
+     "note": "setup per beat, frustum, distance",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "axis side, eyeline, screen direction",
+     "stage": "continuity",
+     "status": "covered"
+    },
+    {
+     "note": "near-to-far order, overlap, occlusion",
+     "stage": "depth",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "axis_side": "right",
+   "beats": 3,
+   "cameras": 3,
+   "marks": 6,
+   "pieces": 2,
+   "sha256": "dae566cafb01e0d80cae5a9eff30e5c86f5112d7cb81b55af05b599158b76642"
+  },
+  "findings": [
+   {
+    "code": "blockout-unlabelled",
+    "guarantee": "stage",
+    "hint": "label every stage item",
+    "message": "unlabelled id(s) ['table', 'door']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "blockout: 0 error(s), 1 warning(s), blockout_ready=True — SHIPS\n[blockout-unlabelled] unlabelled id(s) ['table', 'door']",
+  "waived": [],
+  "warnings": 1
+ },
+ "capabilities": 259,
+ "sample_application": {
+  "actors": [
+   {
+    "height": 1.7,
+    "id": "hero",
+    "index": 0,
+    "label": "hero actor",
+    "radius": 0.35
+   },
+   {
+    "height": 1.65,
+    "id": "partner",
+    "index": 1,
+    "label": "partner actor",
+    "radius": 0.35
+   }
+  ],
+  "axis": [
+   "hero",
+   "partner"
+  ],
+  "axis_sides": [
+   {
+    "beat": "beat1",
+    "camera": "camA",
+    "side": "right",
+    "sine": -0.993965
+   },
+   {
+    "beat": "beat2",
+    "camera": "camB",
+    "side": "right",
+    "sine": -0.907009
+   },
+   {
+    "beat": "beat3",
+    "camera": "camC",
+    "side": "right",
+    "sine": -0.854788
+   }
+  ],
+  "beats": [
+   {
+    "camera": "camA",
+    "end_s": 2.0,
+    "eyelines": {
+     "hero": "partner",
+     "partner": "hero"
+    },
+    "id": "beat1",
+    "index": 0,
+    "label": "meet wide",
+    "placements": {
+     "hero": {
+      "from": "hero_start",
+      "to": "hero_mid"
+     },
+     "partner": {
+      "from": "partner_start",
+      "to": "partner_mid"
+     }
+    },
+    "start_s": 0.0
+   },
+   {
+    "camera": "camB",
+    "end_s": 4.0,
+    "eyelines": {
+     "hero": "partner",
+     "partner": "hero"
+    },
+    "id": "beat2",
+    "index": 1,
+    "label": "hero crosses",
+    "placements": {
+     "hero": {
+      "from": "hero_mid",
+      "to": "hero_end"
+     },
+     "partner": {
+      "from": "partner_mid",
+      "to": "partner_end"
+     }
+    },
+    "start_s": 2.0
+   },
+   {
+    "camera": "camC",
+    "end_s": 6.0,
+    "eyelines": {
+     "hero": "partner",
+     "partner": "hero"
+    },
+    "id": "beat3",
+    "index": 2,
+    "label": "partner answers",
+    "placements": {
+     "hero": {
+      "from": "hero_end",
+      "to": "hero_mid"
+     },
+     "partner": {
+      "from": "partner_end",
+      "to": "partner_mid"
+     }
+    },
+    "start_s": 4.0
+   }
+  ],
+  "cameras": [
+   {
+    "fov": 50.0,
+    "id": "camA",
+    "index": 0,
+    "label": "wide camera",
+    "look_at": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "position": [
+     0.0,
+     1.6,
+     8.0
+    ]
+   },
+   {
+    "fov": 50.0,
+    "id": "camB",
+    "index": 1,
+    "label": "hero camera",
+    "look_at": [
+     -0.2,
+     1.0,
+     0.2
+    ],
+    "position": [
+     -3.0,
+     1.7,
+     6.0
+    ]
+   },
+   {
+    "fov": 50.0,
+    "id": "camC",
+    "index": 2,
+    "label": "partner camera",
+    "look_at": [
+     0.25,
+     1.0,
+     0.65
+    ],
+    "position": [
+     3.0,
+     1.8,
+     6.0
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "hero crosses to partner",
+    "words_per_s": 1.333333
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "partner answers softly now",
+    "words_per_s": 1.333333
+   }
+  ],
+  "depth": [
+   {
+    "beat": "beat1",
+    "order": [
+     {
+      "distance": 8.128499,
+      "id": "hero",
+      "kind": "actor",
+      "position": [
+       -1.05,
+       0.0,
+       0.1
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 8.197713,
+      "id": "partner",
+      "kind": "actor",
+      "position": [
+       1.2,
+       0.0,
+       0.05
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 9.563472,
+      "id": "table",
+      "kind": "set",
+      "position": [
+       0.0,
+       0.5,
+       -1.5
+      ],
+      "radius": 1.6
+     },
+     {
+      "distance": 10.457533,
+      "id": "door",
+      "kind": "door",
+      "position": [
+       3.0,
+       1.0,
+       -2.0
+      ],
+      "radius": 1.2
+     }
+    ]
+   },
+   {
+    "beat": "beat2",
+    "order": [
+     {
+      "distance": 6.403905,
+      "id": "hero",
+      "kind": "actor",
+      "position": [
+       -0.4,
+       0.0,
+       0.4
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 6.977822,
+      "id": "partner",
+      "kind": "actor",
+      "position": [
+       0.8,
+       0.0,
+       0.4
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 8.166395,
+      "id": "table",
+      "kind": "set",
+      "position": [
+       0.0,
+       0.5,
+       -1.5
+      ],
+      "radius": 1.6
+     },
+     {
+      "distance": 10.02447,
+      "id": "door",
+      "kind": "door",
+      "position": [
+       3.0,
+       1.0,
+       -2.0
+      ],
+      "radius": 1.2
+     }
+    ]
+   },
+   {
+    "beat": "beat3",
+    "order": [
+     {
+      "distance": 6.280127,
+      "id": "partner",
+      "kind": "actor",
+      "position": [
+       0.8,
+       0.0,
+       0.4
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 6.794115,
+      "id": "hero",
+      "kind": "actor",
+      "position": [
+       -0.4,
+       0.0,
+       0.4
+      ],
+      "radius": 0.35
+     },
+     {
+      "distance": 8.0399,
+      "id": "door",
+      "kind": "door",
+      "position": [
+       3.0,
+       1.0,
+       -2.0
+      ],
+      "radius": 1.2
+     },
+     {
+      "distance": 8.181687,
+      "id": "table",
+      "kind": "set",
+      "position": [
+       0.0,
+       0.5,
+       -1.5
+      ],
+      "radius": 1.6
+     }
+    ]
+   }
+  ],
+  "duration_s": 6.0,
+  "eyelines": [
+   {
+    "actor": "hero",
+    "beat": "beat1",
+    "dot": 0.999753,
+    "screen_direction": "right",
+    "target": "partner"
+   },
+   {
+    "actor": "partner",
+    "beat": "beat1",
+    "dot": -0.999753,
+    "screen_direction": "left",
+    "target": "hero"
+   },
+   {
+    "actor": "hero",
+    "beat": "beat2",
+    "dot": 0.900552,
+    "screen_direction": "right",
+    "target": "partner"
+   },
+   {
+    "actor": "partner",
+    "beat": "beat2",
+    "dot": -0.900552,
+    "screen_direction": "left",
+    "target": "hero"
+   },
+   {
+    "actor": "hero",
+    "beat": "beat3",
+    "dot": 0.889384,
+    "screen_direction": "right",
+    "target": "partner"
+   },
+   {
+    "actor": "partner",
+    "beat": "beat3",
+    "dot": -0.889384,
+    "screen_direction": "left",
+    "target": "hero"
+   }
+  ],
+  "marks": [
+   {
+    "id": "hero_start",
+    "index": 0,
+    "label": "hero start mark",
+    "position": [
+     -1.5,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hero_mid",
+    "index": 1,
+    "label": "hero mid mark",
+    "position": [
+     -0.6,
+     0.0,
+     0.2
+    ]
+   },
+   {
+    "id": "hero_end",
+    "index": 2,
+    "label": "hero end mark",
+    "position": [
+     -0.2,
+     0.0,
+     0.6
+    ]
+   },
+   {
+    "id": "partner_start",
+    "index": 3,
+    "label": "partner start mark",
+    "position": [
+     1.5,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "partner_mid",
+    "index": 4,
+    "label": "partner mid mark",
+    "position": [
+     0.9,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "id": "partner_end",
+    "index": 5,
+    "label": "partner end mark",
+    "position": [
+     0.7,
+     0.0,
+     0.7
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "table",
+    "index": 0,
+    "kind": "set",
+    "label": "table set",
+    "position": [
+     0.0,
+     0.5,
+     -1.5
+    ],
+    "radius": 1.6
+   },
+   {
+    "id": "door",
+    "index": 1,
+    "kind": "door",
+    "label": "door piece",
+    "position": [
+     3.0,
+     1.0,
+     -2.0
+    ],
+    "radius": 1.2
+   }
+  ],
+  "sha256": "be742d2632f83d280e3f446416e4b3ca84f667734e67be39da7d0a2c94c360ba",
+  "stats": {
+   "actors": 2,
+   "axis_crossed": [],
+   "axis_near": [],
+   "axis_side": "right",
+   "bad_cameras": [],
+   "bad_sizes": [],
+   "beat_coverage": 1.0,
+   "beats": 3,
+   "cameras": 3,
+   "caption_coverage": 1.0,
+   "collisions": [],
+   "duplicate_actors": [],
+   "duplicate_beats": [],
+   "duplicate_cameras": [],
+   "duplicate_labels": {},
+   "duplicate_marks": [],
+   "duplicate_pieces": [],
+   "eyeline_centre": [],
+   "eyeline_mismatch": [],
+   "fast_captions": [],
+   "fast_moves": [],
+   "invalid_beats": [],
+   "marks": 6,
+   "no_actors": false,
+   "no_beats": false,
+   "no_cameras": false,
+   "no_marks": false,
+   "no_pieces": false,
+   "occlusions": [],
+   "out_of_frame": [],
+   "overlapping_beats": [],
+   "overlaps": [],
+   "pieces": 2,
+   "placements": 6,
+   "screen_flips": [],
+   "small_actors": [],
+   "static_actors": [],
+   "tight_framing": [],
+   "timeline_outside": false,
+   "total_move": {
+    "hero": 2.053325,
+    "partner": 1.873187
+   },
+   "unknown_axis": [],
+   "unknown_piece_kinds": [],
+   "unknown_refs": [],
+   "unlabelled": [],
+   "unplaced_actors": [],
+   "unused_cameras": [],
+   "unused_marks": []
+  },
+  "timeline": [
+   {
+    "beat": "beat1",
+    "camera": "camA",
+    "depth_order": [
+     "hero",
+     "partner",
+     "table",
+     "door"
+    ],
+    "end_s": 2.0,
+    "label": "meet wide",
+    "moves": [
+     {
+      "actor": "hero",
+      "distance": 0.921954,
+      "from_mark": "hero_start",
+      "from_position": [
+       -1.5,
+       0.0,
+       0.0
+      ],
+      "speed_mps": 0.460977,
+      "to_mark": "hero_mid",
+      "to_position": [
+       -0.6,
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "actor": "partner",
+      "distance": 0.608276,
+      "from_mark": "partner_start",
+      "from_position": [
+       1.5,
+       0.0,
+       0.0
+      ],
+      "speed_mps": 0.304138,
+      "to_mark": "partner_mid",
+      "to_position": [
+       0.9,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "samples": [
+     {
+      "actor": "hero",
+      "angle_deg": 10.627394,
+      "angular_height_deg": 11.873657,
+      "distance": 8.173891,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.75,
+      "in_frustum": true,
+      "position": [
+       -1.5,
+       0.0,
+       0.0
+      ],
+      "t": 0.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 7.62174,
+      "angular_height_deg": 12.122797,
+      "distance": 8.004686,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.75,
+      "in_frustum": true,
+      "position": [
+       -1.05,
+       0.0,
+       0.1
+      ],
+      "t": 1.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 4.540578,
+      "angular_height_deg": 12.34594,
+      "distance": 7.858912,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.75,
+      "in_frustum": true,
+      "position": [
+       -0.6,
+       0.0,
+       0.2
+      ],
+      "t": 2.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 10.643419,
+      "angular_height_deg": 11.523553,
+      "distance": 8.176223,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.775,
+      "in_frustum": true,
+      "position": [
+       1.5,
+       0.0,
+       0.0
+      ],
+      "t": 0.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 8.638178,
+      "angular_height_deg": 11.663685,
+      "distance": 8.077322,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.775,
+      "in_frustum": true,
+      "position": [
+       1.2,
+       0.0,
+       0.05
+      ],
+      "t": 1.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 6.600057,
+      "angular_height_deg": 11.792049,
+      "distance": 7.988781,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.775,
+      "in_frustum": true,
+      "position": [
+       0.9,
+       0.0,
+       0.1
+      ],
+      "t": 2.0
+     }
+    ],
+    "start_s": 0.0
+   },
+   {
+    "beat": "beat2",
+    "camera": "camB",
+    "depth_order": [
+     "hero",
+     "partner",
+     "table",
+     "door"
+    ],
+    "end_s": 4.0,
+    "label": "hero crosses",
+    "moves": [
+     {
+      "actor": "hero",
+      "distance": 0.565685,
+      "from_mark": "hero_mid",
+      "from_position": [
+       -0.6,
+       0.0,
+       0.2
+      ],
+      "speed_mps": 0.282843,
+      "to_mark": "hero_end",
+      "to_position": [
+       -0.2,
+       0.0,
+       0.6
+      ]
+     },
+     {
+      "actor": "partner",
+      "distance": 0.632456,
+      "from_mark": "partner_mid",
+      "from_position": [
+       0.9,
+       0.0,
+       0.1
+      ],
+      "speed_mps": 0.316228,
+      "to_mark": "partner_end",
+      "to_position": [
+       0.7,
+       0.0,
+       0.7
+      ]
+     }
+    ],
+    "samples": [
+     {
+      "actor": "hero",
+      "angle_deg": 3.597314,
+      "angular_height_deg": 15.285894,
+      "distance": 6.334232,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.85,
+      "in_frustum": true,
+      "position": [
+       -0.6,
+       0.0,
+       0.2
+      ],
+      "t": 2.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 1.847111,
+      "angular_height_deg": 15.532691,
+      "distance": 6.232375,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.85,
+      "in_frustum": true,
+      "position": [
+       -0.4,
+       0.0,
+       0.4
+      ],
+      "t": 3.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 2.390043,
+      "angular_height_deg": 15.758736,
+      "distance": 6.141865,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.85,
+      "in_frustum": true,
+      "position": [
+       -0.2,
+       0.0,
+       0.6
+      ],
+      "t": 4.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 7.691553,
+      "angular_height_deg": 13.207093,
+      "distance": 7.126403,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.875,
+      "in_frustum": true,
+      "position": [
+       0.9,
+       0.0,
+       0.1
+      ],
+      "t": 2.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 8.412285,
+      "angular_height_deg": 13.787045,
+      "distance": 6.823901,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.875,
+      "in_frustum": true,
+      "position": [
+       0.8,
+       0.0,
+       0.4
+      ],
+      "t": 3.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 9.206372,
+      "angular_height_deg": 14.417141,
+      "distance": 6.522701,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.875,
+      "in_frustum": true,
+      "position": [
+       0.7,
+       0.0,
+       0.7
+      ],
+      "t": 4.0
+     }
+    ],
+    "start_s": 2.0
+   },
+   {
+    "beat": "beat3",
+    "camera": "camC",
+    "depth_order": [
+     "partner",
+     "hero",
+     "door",
+     "table"
+    ],
+    "end_s": 6.0,
+    "label": "partner answers",
+    "moves": [
+     {
+      "actor": "hero",
+      "distance": 0.565685,
+      "from_mark": "hero_end",
+      "from_position": [
+       -0.2,
+       0.0,
+       0.6
+      ],
+      "speed_mps": 0.282843,
+      "to_mark": "hero_mid",
+      "to_position": [
+       -0.6,
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "actor": "partner",
+      "distance": 0.632456,
+      "from_mark": "partner_end",
+      "from_position": [
+       0.7,
+       0.0,
+       0.7
+      ],
+      "speed_mps": 0.316228,
+      "to_mark": "partner_mid",
+      "to_position": [
+       0.9,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "samples": [
+     {
+      "actor": "hero",
+      "angle_deg": 3.564595,
+      "angular_height_deg": 15.252124,
+      "distance": 6.348425,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.95,
+      "in_frustum": true,
+      "position": [
+       -0.2,
+       0.0,
+       0.6
+      ],
+      "t": 4.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 4.077357,
+      "angular_height_deg": 14.633666,
+      "distance": 6.619856,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.95,
+      "in_frustum": true,
+      "position": [
+       -0.4,
+       0.0,
+       0.4
+      ],
+      "t": 5.0
+     },
+     {
+      "actor": "hero",
+      "angle_deg": 4.594328,
+      "angular_height_deg": 14.061313,
+      "distance": 6.892206,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.95,
+      "in_frustum": true,
+      "position": [
+       -0.6,
+       0.0,
+       0.2
+      ],
+      "t": 6.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 4.210093,
+      "angular_height_deg": 16.029502,
+      "distance": 5.859234,
+      "frac": 0.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.975,
+      "in_frustum": true,
+      "position": [
+       0.7,
+       0.0,
+       0.7
+      ],
+      "t": 4.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 5.922935,
+      "angular_height_deg": 15.416726,
+      "distance": 6.095131,
+      "frac": 0.5,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.975,
+      "in_frustum": true,
+      "position": [
+       0.8,
+       0.0,
+       0.4
+      ],
+      "t": 5.0
+     },
+     {
+      "actor": "partner",
+      "angle_deg": 7.640315,
+      "angular_height_deg": 14.832601,
+      "distance": 6.33803,
+      "frac": 1.0,
+      "half_fov_deg": 25.0,
+      "height_delta": 0.975,
+      "in_frustum": true,
+      "position": [
+       0.9,
+       0.0,
+       0.1
+      ],
+      "t": 6.0
+     }
+    ],
+    "start_s": 4.0
+   }
+  ],
+  "title": "block-demo"
+ },
+ "sha256": "dc2684dc05963267677a08d958725c504b5f8d3679665cf93a50454e97d79b9c"
+}

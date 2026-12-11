@@ -1,0 +1,438 @@
+{
+ "capabilities": 261,
+ "claudepxl_failure": {
+  "by_code": {
+   "claudepxl-caption-coverage": 1,
+   "claudepxl-licence": 1
+  },
+  "claudepxl_ready": false,
+  "claudepxl_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "canvas",
+    "palette",
+    "ops",
+    "frames",
+    "replay",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bounded canvas, declared background",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "key, label, char, hex per colour",
+     "stage": "palette",
+     "status": "covered"
+    },
+    {
+     "note": "fill/clear/rect/circle/line/point",
+     "stage": "ops",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, exact pixel grids",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "replay proof, clipped, overdraw, changed",
+     "stage": "replay",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "frames": 3,
+   "ops": 24,
+   "palette": 6,
+   "sha256": "12bce47a0556af1d73e9e502301765c4fd4ab46ca6a9846bf3583abb4f578eab"
+  },
+  "findings": [
+   {
+    "code": "claudepxl-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (augusto-scarvalho/claude-pxl licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "claudepxl-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "claudepxl: 2 error(s), 0 warning(s), claudepxl_ready=False — BLOCKED\n[claudepxl-licence] licence 'MIT' is not contract-only (augusto-scarvalho/claude-pxl licence unverified; host outside, no code copied)\n[claudepxl-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "claudepxl_success": {
+  "by_code": {},
+  "claudepxl_ready": true,
+  "claudepxl_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "canvas",
+    "palette",
+    "ops",
+    "frames",
+    "replay",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bounded canvas, declared background",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "key, label, char, hex per colour",
+     "stage": "palette",
+     "status": "covered"
+    },
+    {
+     "note": "fill/clear/rect/circle/line/point",
+     "stage": "ops",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, exact pixel grids",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "replay proof, clipped, overdraw, changed",
+     "stage": "replay",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 3,
+   "ops": 24,
+   "palette": 6,
+   "sha256": "c02699702b9b39aa7697ab5ff9a1ae1c917574c3e0449ecb9256f65d37dd728d"
+  },
+  "findings": [],
+  "ok": true,
+  "text": "claudepxl: 0 error(s), 0 warning(s), claudepxl_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "claudepxl_warnings": {
+  "by_code": {
+   "claudepxl-unlabelled": 1
+  },
+  "claudepxl_ready": true,
+  "claudepxl_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "canvas",
+    "palette",
+    "ops",
+    "frames",
+    "replay",
+    "captioned"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bounded canvas, declared background",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "key, label, char, hex per colour",
+     "stage": "palette",
+     "status": "covered"
+    },
+    {
+     "note": "fill/clear/rect/circle/line/point",
+     "stage": "ops",
+     "status": "covered"
+    },
+    {
+     "note": "timeline tiling, exact pixel grids",
+     "stage": "frames",
+     "status": "covered"
+    },
+    {
+     "note": "replay proof, clipped, overdraw, changed",
+     "stage": "replay",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed, renders",
+     "stage": "captioned",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "frames": 3,
+   "ops": 24,
+   "palette": 6,
+   "sha256": "ff11e7e4406197db07e4f49817a6d617ea1b5f4c395b048653594dcf1e278120"
+  },
+  "findings": [
+   {
+    "code": "claudepxl-unlabelled",
+    "guarantee": "palette",
+    "hint": "label every colour and frame",
+    "message": "unlabelled id(s) ['sky', 'grass', 'sun', 'wall', 'roof', 'door']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "claudepxl: 0 error(s), 1 warning(s), claudepxl_ready=True — SHIPS\n[claudepxl-unlabelled] unlabelled id(s) ['sky', 'grass', 'sun', 'wall', 'roof', 'door']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "canvas": {
+   "background": "sky",
+   "height": 16,
+   "width": 24
+  },
+  "captions": [
+   {
+    "end_s": 2.0,
+    "start_s": 0.0,
+    "text": "sun rises over house",
+    "words_per_s": 2.0
+   },
+   {
+    "end_s": 4.0,
+    "start_s": 2.0,
+    "text": "then sets down softly",
+    "words_per_s": 2.0
+   }
+  ],
+  "changed": [
+   {
+    "changed_pixels": 24,
+    "frame": "noon"
+   },
+   {
+    "changed_pixels": 24,
+    "frame": "dusk"
+   }
+  ],
+  "duration_s": 4.0,
+  "frames": [
+   {
+    "clipped": 0,
+    "end_s": 1.5,
+    "grid": [
+     "........................",
+     "....s...................",
+     "...sss..................",
+     "..sssss.....r...........",
+     "...sss......r...........",
+     "....s......r.r..........",
+     ".........rr...rr........",
+     "........rwwwwwwwr.......",
+     ".........wwwwwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg"
+    ],
+    "id": "dawn",
+    "ink": 154,
+    "ink_ratio": 0.401042,
+    "label": "dawn frame",
+    "ops": 8,
+    "overdrawn": 7,
+    "painted": 161,
+    "replay_ok": true,
+    "sha256": "1f67f1c7f550e88271b7947112104ff94334f0d26d07865ba5f804045400f52d",
+    "start_s": 0.0
+   },
+   {
+    "clipped": 0,
+    "end_s": 3.0,
+    "grid": [
+     "........................",
+     "............s...........",
+     "...........sss..........",
+     "..........ssrss.........",
+     "...........srs..........",
+     "...........rsr..........",
+     ".........rr...rr........",
+     "........rwwwwwwwr.......",
+     ".........wwwwwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg"
+    ],
+    "id": "noon",
+    "ink": 152,
+    "ink_ratio": 0.395833,
+    "label": "noon frame",
+    "ops": 8,
+    "overdrawn": 9,
+    "painted": 161,
+    "replay_ok": true,
+    "sha256": "df48a84c158b4d997789403528627fc56ffd175bbae387e48c1850d0cb2a511c",
+    "start_s": 1.5
+   },
+   {
+    "clipped": 0,
+    "end_s": 4.0,
+    "grid": [
+     "........................",
+     "....................s...",
+     "...................sss..",
+     "............r.....sssss.",
+     "............r......sss..",
+     "...........r.r......s...",
+     ".........rr...rr........",
+     "........rwwwwwwwr.......",
+     ".........wwwwwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     ".........wwddwww........",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg",
+     "gggggggggggggggggggggggg"
+    ],
+    "id": "dusk",
+    "ink": 154,
+    "ink_ratio": 0.401042,
+    "label": "dusk frame",
+    "ops": 8,
+    "overdrawn": 7,
+    "painted": 161,
+    "replay_ok": true,
+    "sha256": "0b16d376794cab2daa807dd2f0a17f7039a0717d9a1123fa1020a2eb8f088131",
+    "start_s": 3.0
+   }
+  ],
+  "palette": [
+   {
+    "char": ".",
+    "hex": "#87ceeb",
+    "key": "sky",
+    "label": "sky blue"
+   },
+   {
+    "char": "g",
+    "hex": "#3e9b4f",
+    "key": "grass",
+    "label": "grass green"
+   },
+   {
+    "char": "s",
+    "hex": "#f2c230",
+    "key": "sun",
+    "label": "sun yellow"
+   },
+   {
+    "char": "w",
+    "hex": "#f4ead8",
+    "key": "wall",
+    "label": "wall cream"
+   },
+   {
+    "char": "r",
+    "hex": "#b03040",
+    "key": "roof",
+    "label": "roof red"
+   },
+   {
+    "char": "d",
+    "hex": "#7a4a21",
+    "key": "door",
+    "label": "door brown"
+   }
+  ],
+  "sha256": "c02699702b9b39aa7697ab5ff9a1ae1c917574c3e0449ecb9256f65d37dd728d",
+  "stats": {
+   "background_unknown": false,
+   "bad_palette": [],
+   "caption_coverage": 1.0,
+   "clipped": 0,
+   "duplicate_chars": [],
+   "duplicate_colours": [],
+   "duplicate_frames": [],
+   "duplicate_labels": {},
+   "empty_frames": [],
+   "fast_captions": [],
+   "frame_coverage": 1.0,
+   "frames": 3,
+   "invalid_frames": [],
+   "invalid_ops": [],
+   "no_frames": false,
+   "no_palette": false,
+   "ops": 24,
+   "overdraw_ratio": 0.047619,
+   "overdrawn": 23,
+   "overlaps": [],
+   "painted": 483,
+   "palette": 6,
+   "pixels": 384,
+   "replay_ok": true,
+   "static_frames": [],
+   "timeline_outside": false,
+   "unknown_colours": [],
+   "unknown_ops": [],
+   "unlabelled": [],
+   "unused_colours": []
+  },
+  "title": "pxl-demo"
+ },
+ "sha256": "890f97e0f5594e54ebc366d38292e62c7eacf962bdef55015386771cd58a09a3"
+}
