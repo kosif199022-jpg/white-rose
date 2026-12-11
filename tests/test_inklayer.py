@@ -254,7 +254,7 @@ class InklayerGateTests(unittest.TestCase):
 class InklayerRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.inklayer", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 268)
+        self.assertEqual(len(core.HANDLERS), 269)
 
     def test_measure_mode(self):
         payload = bundle()
