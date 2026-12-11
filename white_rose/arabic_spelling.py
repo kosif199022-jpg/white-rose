@@ -35,6 +35,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.arabic_spell"
 
@@ -410,7 +411,7 @@ def arabic_spell_coverage():
     """الضمانات الست كلها مُنفَّذة، مع تغطية خط إنتاج صادقة:
     التصحيح يحدث فعلًا مقابل القاموس والبوابة تحكم على كل
     تبديل، والقاموس الكامل بيانات يعلنها المالك."""
-    pipeline = [
+    return _gate_coverage(ARABIC_SPELL_GUARANTEES, [
         ("declared", "covered", "الفيلم والنص والقاموس مُعلنة"),
         ("margin", "covered", "لا تبديل إلا بعد هامش معاير"),
         ("protected", "covered", "العامية/الأسماء لا تُمس"),
@@ -421,14 +422,7 @@ def arabic_spell_coverage():
          "arabic_spell_fix بتحرير موزون واعٍ بالعربية"),
         ("lexicon", "new",
          "قاموس فصحى كامل بيانات يعلنها المالك"),
-    ]
-    return {"total": len(ARABIC_SPELL_GUARANTEES),
-            "enforced": len(ARABIC_SPELL_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in ARABIC_SPELL_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

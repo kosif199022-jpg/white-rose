@@ -70,6 +70,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.clickblock"
 
@@ -1220,23 +1221,7 @@ def clickblock_coverage():
     chapters/manifest itself; the tahadx/reel
     recorder host that inspired the shape and any
     MP4 render stay outside."""
-    return {"total": len(CLICKBLOCK_GUARANTEES),
-            "enforced": len(CLICKBLOCK_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in CLICKBLOCK_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "blocked", "status": "covered",
-                 "note": "auto click + manual blocks"},
-                {"stage": "merged", "status": "covered",
-                 "note": "overlap/adjacent merge"},
-                {"stage": "sprung", "status": "covered",
-                 "note": "spring/ease, ripple/halo"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(CLICKBLOCK_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('blocked', 'covered', 'auto click + manual blocks'), ('merged', 'covered', 'overlap/adjacent merge'), ('sprung', 'covered', 'spring/ease, ripple/halo'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

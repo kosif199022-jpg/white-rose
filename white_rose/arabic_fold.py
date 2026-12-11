@@ -48,6 +48,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "text.arabic_fold"
 
@@ -437,7 +438,7 @@ def arabic_fold_text(plan):
 
 def arabic_fold_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(ARABIC_FOLD_GUARANTEES, [
         ("declared", "covered", "الفيلم والنص والاستعلام مُعلنة"),
         ("fold", "covered", "قواعد قابلة للإيقاف وأشكال عرض محظورة"),
         ("offsets", "covered", "خريطة الإزاحات تبلّط وتدور"),
@@ -445,13 +446,7 @@ def arabic_fold_coverage():
         ("verbatim", "covered", "العرض هو الأصل فقط"),
         ("output", "covered", "هاش الطيّ مثبّت"),
         ("highlight", "new", "إبراز النطاق في جودة الترجمة لاحقًا"),
-    ]
-    return {"total": len(ARABIC_FOLD_GUARANTEES),
-            "enforced": len(ARABIC_FOLD_GUARANTEES),
-            "guarantees": [g[0] for g in ARABIC_FOLD_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

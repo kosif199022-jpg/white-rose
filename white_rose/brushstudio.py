@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.brushstudio"
 
@@ -867,29 +868,7 @@ def brushstudio_coverage():
     frames itself and generates the SVG; the studio host
     and SSE preview stay outside, other export formats
     are declared, never claimed written."""
-    return {"total": len(BRUSHSTUDIO_GUARANTEES),
-            "enforced": len(BRUSHSTUDIO_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in BRUSHSTUDIO_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "brush-library",
-                 "status": "covered",
-                 "note": "size/opacity/hardness/spacing/"
-                         "texture/curve stamped"},
-                {"stage": "symmetry", "status": "covered",
-                 "note": "mirrored stamps counted"},
-                {"stage": "preview-feedback",
-                 "status": "covered",
-                 "note": "click/box mapped to pixels, "
-                         "ink measured"},
-                {"stage": "tween-frames",
-                 "status": "covered",
-                 "note": "frames rendered + hashed"},
-                {"stage": "export-declared",
-                 "status": "covered",
-                 "note": "svg generated, rest declared"}]}
+    return _gate_coverage(BRUSHSTUDIO_GUARANTEES, [('declared', 'covered', 'film, licence'), ('brush-library', 'covered', 'size/opacity/hardness/spacing/texture/curve stamped'), ('symmetry', 'covered', 'mirrored stamps counted'), ('preview-feedback', 'covered', 'click/box mapped to pixels, ink measured'), ('tween-frames', 'covered', 'frames rendered + hashed'), ('export-declared', 'covered', 'svg generated, rest declared')])
 
 
 def _handler(payload):

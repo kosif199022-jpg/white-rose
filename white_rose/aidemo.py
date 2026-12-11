@@ -51,6 +51,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.aidemo"
 
@@ -698,23 +699,7 @@ def aidemo_coverage():
     replay timeline, cursor path, zoom crops, captions
     and manifest itself; the browser replay host that
     inspired the shape and any MP4 render stay outside."""
-    return {"total": len(AIDEMO_GUARANTEES),
-            "enforced": len(AIDEMO_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in AIDEMO_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "replayable", "status": "covered",
-                 "note": "steps tile, cursor measured"},
-                {"stage": "zoomed", "status": "covered",
-                 "note": "crop clamped in frame"},
-                {"stage": "asserted", "status": "covered",
-                 "note": "expected text pinned"},
-                {"stage": "voiced", "status": "covered",
-                 "note": "words drive/validate duration"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(AIDEMO_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('replayable', 'covered', 'steps tile, cursor measured'), ('zoomed', 'covered', 'crop clamped in frame'), ('asserted', 'covered', 'expected text pinned'), ('voiced', 'covered', 'words drive/validate duration'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

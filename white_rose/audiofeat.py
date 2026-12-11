@@ -35,6 +35,7 @@ import math
 import struct
 import wave
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.audiofeat"
 
@@ -333,14 +334,7 @@ def audiofeat_text(plan):
 
 
 def audiofeat_coverage():
-    return {"total": len(AUDIOFEAT_GUARANTEES),
-            "enforced": len(AUDIOFEAT_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in AUDIOFEAT_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in AUDIOFEAT_GUARANTEES]}
+    return _gate_coverage(AUDIOFEAT_GUARANTEES, [(g[0], "covered", g[1]) for g in AUDIOFEAT_GUARANTEES])
 
 
 def _handler(payload):

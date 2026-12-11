@@ -47,6 +47,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.cosprite"
 
@@ -766,25 +767,7 @@ def cosprite_coverage():
     proves human layers untouched and renders the
     spritesheet itself; the editor host stays outside and
     no host file is written or claimed."""
-    return {"total": len(COSPRITE_GUARANTEES),
-            "enforced": len(COSPRITE_GUARANTEES),
-            "guarantees": [g[0] for g in COSPRITE_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, licence"},
-                {"stage": "read-project",
-                 "status": "covered",
-                 "note": "palette/layers/frames/tags"},
-                {"stage": "human-locked",
-                 "status": "covered",
-                 "note": "human sha before/after"},
-                {"stage": "journalled", "status": "covered",
-                 "note": "named steps, sha chain"},
-                {"stage": "undoable", "status": "covered",
-                 "note": "inverses, rollback hash"},
-                {"stage": "live-export",
-                 "status": "covered",
-                 "note": "spritesheet, live flag"}]}
+    return _gate_coverage(COSPRITE_GUARANTEES, [('declared', 'covered', 'film, licence'), ('read-project', 'covered', 'palette/layers/frames/tags'), ('human-locked', 'covered', 'human sha before/after'), ('journalled', 'covered', 'named steps, sha chain'), ('undoable', 'covered', 'inverses, rollback hash'), ('live-export', 'covered', 'spritesheet, live flag')])
 
 
 def _handler(payload):

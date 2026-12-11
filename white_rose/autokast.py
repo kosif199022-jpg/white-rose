@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.autokast"
 
@@ -706,23 +707,7 @@ def autokast_coverage():
     chapters and crop manifest itself; the screencast
     host that inspired the shape and any MP4 render stay
     outside."""
-    return {"total": len(AUTOKAST_GUARANTEES),
-            "enforced": len(AUTOKAST_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in AUTOKAST_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, BSD-3-Clause licence"},
-                {"stage": "tracked", "status": "covered",
-                 "note": "cursor travel/speed measured"},
-                {"stage": "camera", "status": "covered",
-                 "note": "smoothed follow + zoom"},
-                {"stage": "spotlight", "status": "covered",
-                 "note": "disc, ripples, key overlays"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "coverage measured"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(AUTOKAST_GUARANTEES, [('declared', 'covered', 'board, BSD-3-Clause licence'), ('tracked', 'covered', 'cursor travel/speed measured'), ('camera', 'covered', 'smoothed follow + zoom'), ('spotlight', 'covered', 'disc, ripples, key overlays'), ('captioned', 'covered', 'coverage measured'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

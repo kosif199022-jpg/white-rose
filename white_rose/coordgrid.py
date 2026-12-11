@@ -43,6 +43,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.coordgrid"
 
@@ -643,29 +644,7 @@ def coordgrid_coverage():
     honest pipeline coverage: the grid is labelled and
     every pick measured here; the browser host that
     takes the screenshot stays outside."""
-    return {"total": len(COORDGRID_GUARANTEES),
-            "enforced": len(COORDGRID_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in COORDGRID_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "film, contract-only licence"},
-                {"stage": "gridded",
-                 "status": "covered",
-                 "note": "labelled coordinate grid"},
-                {"stage": "grounded",
-                 "status": "covered",
-                 "note": "hit, margin, centre distance"},
-                {"stage": "unambiguous",
-                 "status": "covered",
-                 "note": "overlap + claimed cell"},
-                {"stage": "covered",
-                 "status": "covered",
-                 "note": "every target picked once"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(COORDGRID_GUARANTEES, [('declared', 'covered', 'film, contract-only licence'), ('gridded', 'covered', 'labelled coordinate grid'), ('grounded', 'covered', 'hit, margin, centre distance'), ('unambiguous', 'covered', 'overlap + claimed cell'), ('covered', 'covered', 'every target picked once'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

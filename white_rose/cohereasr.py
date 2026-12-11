@@ -65,6 +65,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.cohere"
 
@@ -648,7 +649,7 @@ def cohere_coverage():
     بالحرفي حقًا ويقيس انحراف الشبكة وتوافق
     اللغة؛ أن النموذج سمع الكلمات صوابًا يبقى
     محصورًا بـWER المعلن وحكم الأذن."""
-    pipeline = [
+    return _gate_coverage(COHERE_GUARANTEES, [
         ("declared", "covered",
          "film, engine, licence, WER declared"),
         ("mode", "covered",
@@ -661,13 +662,7 @@ def cohere_coverage():
          "ordered, in-audio, gaps measured"),
         ("output", "covered", "transcript + VTT "
          "re-derived, sha pinned"),
-    ]
-    return {"total": len(COHERE_GUARANTEES),
-            "enforced": len(COHERE_GUARANTEES),
-            "guarantees": [g[0] for g in COHERE_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

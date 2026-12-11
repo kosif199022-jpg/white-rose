@@ -65,6 +65,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.activeregion"
 
@@ -911,32 +912,7 @@ def activeregion_coverage():
     manifest itself; the ai-screen-recorder host
     that inspired the shape and any MP4 render
     stay outside."""
-    return {"total": len(ACTIVEREGION_GUARANTEES),
-            "enforced": len(ACTIVEREGION_GUARANTEES),
-            "guarantees": [g[0] for g in
-                           ACTIVEREGION_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "sampled",
-                 "status": "covered",
-                 "note": "timestamped activity rects"},
-                {"stage": "unioned",
-                 "status": "covered",
-                 "note": "window union, padding, "
-                         "aspect"},
-                {"stage": "smoothed",
-                 "status": "covered",
-                 "note": "exponential ease, hold, "
-                         "idle"},
-                {"stage": "captioned",
-                 "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "sheet, SVG, chapters, "
-                         "manifest"}]}
+    return _gate_coverage(ACTIVEREGION_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('sampled', 'covered', 'timestamped activity rects'), ('unioned', 'covered', 'window union, padding, aspect'), ('smoothed', 'covered', 'exponential ease, hold, idle'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'sheet, SVG, chapters, manifest')])
 
 
 def _handler(payload):

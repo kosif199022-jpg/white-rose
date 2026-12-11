@@ -59,6 +59,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.codeswitch"
 
@@ -603,7 +604,7 @@ def codeswitch_coverage():
     codeswitch_spans تقطّع وتوقّت، وهذه البوابة تحكم على
     التبليط والكثافة والتوازن؛ غناء التبديل يبقى عند
     محرك الصوت ولا يحل محل صوت الدعاء المرجعي."""
-    pipeline = [
+    return _gate_coverage(CODESWITCH_GUARANTEES, [
         ("declared", "covered",
          "الفيلم والمصدر والنص واللهجة معلنة"),
         ("verbatim", "covered",
@@ -618,13 +619,7 @@ def codeswitch_coverage():
          "النطاقات معاد اشتقاقها والهاش مثبّت"),
         ("sing", "new",
          "غناء التبديل يبقى عند محرك الصوت"),
-    ]
-    return {"total": len(CODESWITCH_GUARANTEES),
-            "enforced": len(CODESWITCH_GUARANTEES),
-            "guarantees": [g[0] for g in CODESWITCH_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

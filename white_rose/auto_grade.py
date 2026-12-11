@@ -44,6 +44,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.auto_grade"
 
@@ -394,7 +395,7 @@ def auto_grade_text(plan):
 
 def auto_grade_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة."""
-    pipeline = [
+    return _gate_coverage(AUTO_GRADE_GUARANTEES, [
         ("declared", "covered", "الفيلم واللقطة مُعلنان"),
         ("measured", "covered", "مضيء shades-of-grey وإضاءة"),
         ("correction", "covered", "مكاسب/EV/تباين/تشبع محلولة"),
@@ -403,13 +404,7 @@ def auto_grade_coverage():
         ("output", "covered", "هاش الوصفة مثبّت"),
         ("bake", "covered", "الوصفة تُغذّي grade_lut_compile"),
         ("look", "new", "اللوك الإبداعي يبقى قرار المالك"),
-    ]
-    return {"total": len(AUTO_GRADE_GUARANTEES),
-            "enforced": len(AUTO_GRADE_GUARANTEES),
-            "guarantees": [g[0] for g in AUTO_GRADE_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

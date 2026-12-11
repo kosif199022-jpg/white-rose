@@ -34,6 +34,7 @@ import json
 import shutil
 import socket
 from .gate_report import gate_text as _gate_text
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.blendermcp"
 
@@ -246,14 +247,7 @@ def blendermcp_text(plan):
 
 
 def blendermcp_coverage():
-    return {"total": len(BLENDERMCP_GUARANTEES),
-            "enforced": len(BLENDERMCP_GUARANTEES),
-            "guarantees": [g[0] for g
-                           in BLENDERMCP_GUARANTEES],
-            "pipeline": [
-                {"stage": g[0], "status": "covered",
-                 "note": g[1]}
-                for g in BLENDERMCP_GUARANTEES]}
+    return _gate_coverage(BLENDERMCP_GUARANTEES, [(g[0], "covered", g[1]) for g in BLENDERMCP_GUARANTEES])
 
 
 def _handler(payload):

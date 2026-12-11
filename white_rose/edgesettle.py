@@ -63,6 +63,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.edgesettle"
 
@@ -920,32 +921,7 @@ def edgesettle_coverage():
     compiles chapters/manifest itself; the
     gpu-recorder-rs host that inspired the shape
     and any MP4 render stay outside."""
-    return {"total": len(EDGESETTLE_GUARANTEES),
-            "enforced": len(EDGESETTLE_GUARANTEES),
-            "guarantees": [g[0] for g in
-                           EDGESETTLE_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "logged",
-                 "status": "covered",
-                 "note": "timestamped point log"},
-                {"stage": "edge-triggered",
-                 "status": "covered",
-                 "note": "deadzone exit + settle, "
-                         "click/key"},
-                {"stage": "held",
-                 "status": "covered",
-                 "note": "hold, smoothing, "
-                         "containment"},
-                {"stage": "captioned",
-                 "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "sheet, SVG, chapters, "
-                         "manifest"}]}
+    return _gate_coverage(EDGESETTLE_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('logged', 'covered', 'timestamped point log'), ('edge-triggered', 'covered', 'deadzone exit + settle, click/key'), ('held', 'covered', 'hold, smoothing, containment'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'sheet, SVG, chapters, manifest')])
 
 
 def _handler(payload):

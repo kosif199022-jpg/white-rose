@@ -41,6 +41,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.deadcode"
 
@@ -342,23 +343,7 @@ def deadcode_coverage():
     source and counts references; dynamic dispatch through
     computed names stays invisible, which is why string and
     docstring mentions count as references."""
-    return {"total": len(DEADCODE_GUARANTEES),
-            "enforced": len(DEADCODE_GUARANTEES),
-            "guarantees": [g[0] for g in DEADCODE_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "film, module, source declared"},
-                {"stage": "parsed", "status": "covered",
-                 "note": "ast parse, syntax surfaced"},
-                {"stage": "private", "status": "covered",
-                 "note": "public API never judged"},
-                {"stage": "referenced", "status": "covered",
-                 "note": "strings/externals count, "
-                         "conservative"},
-                {"stage": "duplicates", "status": "covered",
-                 "note": "shadowing surfaced"},
-                {"stage": "output", "status": "covered",
-                 "note": "audit re-derived, sha pinned"}]}
+    return _gate_coverage(DEADCODE_GUARANTEES, [('declared', 'covered', 'film, module, source declared'), ('parsed', 'covered', 'ast parse, syntax surfaced'), ('private', 'covered', 'public API never judged'), ('referenced', 'covered', 'strings/externals count, conservative'), ('duplicates', 'covered', 'shadowing surfaced'), ('output', 'covered', 'audit re-derived, sha pinned')])
 
 
 def _handler(payload):

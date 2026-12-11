@@ -52,6 +52,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.cueseg"
 
@@ -571,7 +572,7 @@ def cueseg_coverage():
     cue_segment تقطع الكلمات المحاذاة لأرخص إشارات
     مقروءة بمعاملات معلنة؛ المحاذاة نفسها تبقى عند
     مصدر التوقيت ولا تُخترع هنا."""
-    pipeline = [
+    return _gate_coverage(CUESEG_GUARANTEES, [
         ("declared", "covered",
          "film, source, words, params"),
         ("segmented", "covered", "exact DP cheapest cut"),
@@ -579,13 +580,7 @@ def cueseg_coverage():
         ("timing", "covered", "duration + gap honoured"),
         ("verbatim", "covered", "words tile the input"),
         ("output", "covered", "cues re-derived, sha"),
-    ]
-    return {"total": len(CUESEG_GUARANTEES),
-            "enforced": len(CUESEG_GUARANTEES),
-            "guarantees": [g[0] for g in CUESEG_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

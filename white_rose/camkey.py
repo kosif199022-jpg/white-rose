@@ -64,6 +64,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.camkey"
 
@@ -908,31 +909,7 @@ def camkey_coverage():
     manifest itself; the tilo-motion-studio host
     that inspired the shape and any MP4 render
     stay outside."""
-    return {"total": len(CAMKEY_GUARANTEES),
-            "enforced": len(CAMKEY_GUARANTEES),
-            "guarantees": [g[0] for g in
-                           CAMKEY_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "keyframed",
-                 "status": "covered",
-                 "note": "declared spatial keyframes"},
-                {"stage": "interpolated",
-                 "status": "covered",
-                 "note": "per-segment easing, "
-                         "log-zoom"},
-                {"stage": "framed",
-                 "status": "covered",
-                 "note": "clamped crop, dwell, path"},
-                {"stage": "captioned",
-                 "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "sheet, SVG, chapters, "
-                         "manifest"}]}
+    return _gate_coverage(CAMKEY_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('keyframed', 'covered', 'declared spatial keyframes'), ('interpolated', 'covered', 'per-segment easing, log-zoom'), ('framed', 'covered', 'clamped crop, dwell, path'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'sheet, SVG, chapters, manifest')])
 
 
 def _handler(payload):

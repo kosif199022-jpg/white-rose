@@ -33,6 +33,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.caption_qa"
 
@@ -397,7 +398,7 @@ def caption_qa_coverage():
     """الضمانات الست كلها مُنفَّذة، مع تغطية خط إنتاج صادقة:
     القراءة تقيس الملف الحقيقي والبوابة تحكم ضد المنطوق،
     وحرق الترجمة في الصورة شغل العارض."""
-    pipeline = [
+    return _gate_coverage(CAPTION_QA_GUARANTEES, [
         ("declared", "covered", "الفيلم والمصدر مُعلنان"),
         ("timing", "covered", "الترتيب والتداخل ونهاية الفيلم محكوم عليها"),
         ("reading", "covered", "حرف/ثانية والمدد مقاسة"),
@@ -406,13 +407,7 @@ def caption_qa_coverage():
         ("output", "covered", "أخطاء القراءة واكتمال المهمة"),
         ("parse", "covered", "caption_qa_parse يقرأ srt/vtt"),
         ("render", "new", "حرق الترجمة شغل العارض"),
-    ]
-    return {"total": len(CAPTION_QA_GUARANTEES),
-            "enforced": len(CAPTION_QA_GUARANTEES),
-            "guarantees": [g[0] for g in CAPTION_QA_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

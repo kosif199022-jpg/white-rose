@@ -62,6 +62,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.caretzoom"
 
@@ -860,23 +861,7 @@ def caretzoom_coverage():
     chapters/manifest itself; the ScreenCraft
     host that inspired the shape and any
     recording or MP4 render stay outside."""
-    return {"total": len(CARETZOOM_GUARANTEES),
-            "enforced": len(CARETZOOM_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in CARETZOOM_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "regioned", "status": "covered",
-                 "note": "click/typing zoom regions"},
-                {"stage": "tracked", "status": "covered",
-                 "note": "caret containment per frame"},
-                {"stage": "eased", "status": "covered",
-                 "note": "scale ease, crop clamped"},
-                {"stage": "cursor", "status": "covered",
-                 "note": "hidden while typing"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(CARETZOOM_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('regioned', 'covered', 'click/typing zoom regions'), ('tracked', 'covered', 'caret containment per frame'), ('eased', 'covered', 'scale ease, crop clamped'), ('cursor', 'covered', 'hidden while typing'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

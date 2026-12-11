@@ -49,6 +49,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.doodla"
 
@@ -557,7 +558,7 @@ def doodla_coverage():
     """الضمانات الست، كلها منفذة، وتغطية خط إنتاج صريحة:
     sketch_render/proof يرسمان ويقيسان البكسلات الحقيقية؛
     جمال السكتش يبقى عملًا بشريًا."""
-    pipeline = [
+    return _gate_coverage(DOODLA_GUARANTEES, [
         ("declared", "covered",
          "film, source, props, seed, time"),
         ("deterministic", "covered",
@@ -567,13 +568,7 @@ def doodla_coverage():
         ("facts", "covered", "ink/bbox/length re-derived"),
         ("ink", "covered", "empty/flood/jitter checked"),
         ("output", "covered", "output re-derived, sha"),
-    ]
-    return {"total": len(DOODLA_GUARANTEES),
-            "enforced": len(DOODLA_GUARANTEES),
-            "guarantees": [g[0] for g in DOODLA_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

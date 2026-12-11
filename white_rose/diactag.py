@@ -54,6 +54,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.diactag"
 
@@ -489,7 +490,7 @@ def diactag_coverage():
     tashkeel_gate_apply تبوّب مقترحات مشكّل بالثقة؛
     إنتاج المقترحات (النموذج نفسه) يبقى خارج الوردة ولا
     يُخترع هنا."""
-    pipeline = [
+    return _gate_coverage(DIACTAG_GUARANTEES, [
         ("declared", "covered",
          "film, source, text, proposals"),
         ("gated", "covered", "threshold applied per word"),
@@ -498,13 +499,7 @@ def diactag_coverage():
          "verbatim letters, canonical marks"),
         ("abstain", "covered", "review list, share capped"),
         ("output", "covered", "output re-derived, sha"),
-    ]
-    return {"total": len(DIACTAG_GUARANTEES),
-            "enforced": len(DIACTAG_GUARANTEES),
-            "guarantees": [g[0] for g in DIACTAG_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

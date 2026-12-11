@@ -64,6 +64,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.a11ytarget"
 
@@ -971,30 +972,7 @@ def a11ytarget_coverage():
     and compiles chapters/manifest itself; the
     agentcut host that inspired the shape and
     any MP4 render stay outside."""
-    return {"total": len(A11YTARGET_GUARANTEES),
-            "enforced": len(A11YTARGET_GUARANTEES),
-            "guarantees": [g[0] for g in
-                           A11YTARGET_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "named",
-                 "status": "covered",
-                 "note": "accessibility tree declared"},
-                {"stage": "resolved",
-                 "status": "covered",
-                 "note": "exact name/role resolution"},
-                {"stage": "framed",
-                 "status": "covered",
-                 "note": "target+pad crop, containment"},
-                {"stage": "captioned",
-                 "status": "covered",
-                 "note": "coverage, reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "sheet, SVG, chapters, "
-                         "manifest"}]}
+    return _gate_coverage(A11YTARGET_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('named', 'covered', 'accessibility tree declared'), ('resolved', 'covered', 'exact name/role resolution'), ('framed', 'covered', 'target+pad crop, containment'), ('captioned', 'covered', 'coverage, reading speed'), ('rendered', 'covered', 'sheet, SVG, chapters, manifest')])
 
 
 def _handler(payload):

@@ -51,6 +51,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.animatic"
 
@@ -686,23 +687,7 @@ def animatic_coverage():
     seek index, camera interpolation, captions, chapters
     and manifest itself; the animatic host that inspired
     the shape and any video render stay outside."""
-    return {"total": len(ANIMATIC_GUARANTEES),
-            "enforced": len(ANIMATIC_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in ANIMATIC_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, contract-only licence"},
-                {"stage": "seekable", "status": "covered",
-                 "note": "frame-exact seek index + probes"},
-                {"stage": "camera", "status": "covered",
-                 "note": "pan/zoom measured + interpolated"},
-                {"stage": "transition", "status": "covered",
-                 "note": "fit vs both neighbours"},
-                {"stage": "voiced", "status": "covered",
-                 "note": "words drive/validate duration"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(ANIMATIC_GUARANTEES, [('declared', 'covered', 'board, contract-only licence'), ('seekable', 'covered', 'frame-exact seek index + probes'), ('camera', 'covered', 'pan/zoom measured + interpolated'), ('transition', 'covered', 'fit vs both neighbours'), ('voiced', 'covered', 'words drive/validate duration'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

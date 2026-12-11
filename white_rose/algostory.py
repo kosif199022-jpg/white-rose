@@ -43,6 +43,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.algostory"
 
@@ -503,29 +504,7 @@ def algostory_coverage():
     plus honest pipeline coverage: the steps are
     replayed and the strip rendered here; the atlas
     host that inspired the shape stays outside."""
-    return {"total": len(ALGOSTORY_GUARANTEES),
-            "enforced": len(ALGOSTORY_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in ALGOSTORY_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared",
-                 "status": "covered",
-                 "note": "film, MIT licence"},
-                {"stage": "replayed",
-                 "status": "covered",
-                 "note": "steps run on the real array"},
-                {"stage": "honest",
-                 "status": "covered",
-                 "note": "no-ops named"},
-                {"stage": "finished",
-                 "status": "covered",
-                 "note": "sorted ending enforced"},
-                {"stage": "narrated",
-                 "status": "covered",
-                 "note": "coverage + reading speed"},
-                {"stage": "rendered",
-                 "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(ALGOSTORY_GUARANTEES, [('declared', 'covered', 'film, MIT licence'), ('replayed', 'covered', 'steps run on the real array'), ('honest', 'covered', 'no-ops named'), ('finished', 'covered', 'sorted ending enforced'), ('narrated', 'covered', 'coverage + reading speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

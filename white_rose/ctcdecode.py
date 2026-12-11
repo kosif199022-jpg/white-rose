@@ -50,6 +50,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.ctc"
 
@@ -569,7 +570,7 @@ def ctc_coverage():
     الإطارات ويبقي ثقتي CTC/المفكّك منفصلتين؛ صدق
     الاحتمالات نفسها يبقى عمل المشفّر، محصورًا بـWER
     المعلن."""
-    pipeline = [
+    return _gate_coverage(CTC_GUARANTEES, [
         ("declared", "covered",
          "film, engine, licence, WER declared"),
         ("decode", "covered",
@@ -584,13 +585,7 @@ def ctc_coverage():
          "disagreement + fallback surfaced"),
         ("output", "covered", "decode re-derived, sha "
          "pinned"),
-    ]
-    return {"total": len(CTC_GUARANTEES),
-            "enforced": len(CTC_GUARANTEES),
-            "guarantees": [g[0] for g in CTC_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

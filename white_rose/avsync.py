@@ -53,6 +53,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.avsync"
 
@@ -504,7 +505,7 @@ def avsync_coverage():
     av_sync_measure تزوّج لحظات الضربة المعلنة وتقيس
     الإزاحة والانجراف؛ كشف البدايات وتغيرات الصورة من
     الوسائط يبقى خارج الوردة ولا يُخترع هنا."""
-    pipeline = [
+    return _gate_coverage(AVSYNC_GUARANTEES, [
         ("declared", "covered",
          "film, source, duration, events"),
         ("pairs", "covered",
@@ -517,13 +518,7 @@ def avsync_coverage():
          "both sides counted, capped"),
         ("output", "covered",
          "output re-derived, sha"),
-    ]
-    return {"total": len(AVSYNC_GUARANTEES),
-            "enforced": len(AVSYNC_GUARANTEES),
-            "guarantees": [g[0] for g in AVSYNC_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):

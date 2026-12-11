@@ -48,6 +48,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.demostudio"
 
@@ -684,23 +685,7 @@ def demostudio_coverage():
     compiles timing, layout, captions and manifest
     itself; the demo host that inspired the shape and
     any TTS/ffmpeg render stay outside."""
-    return {"total": len(DEMOSTUDIO_GUARANTEES),
-            "enforced": len(DEMOSTUDIO_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in DEMOSTUDIO_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "demo, contract-only licence"},
-                {"stage": "voice-led", "status": "covered",
-                 "note": "words drive/validate duration"},
-                {"stage": "diagram", "status": "covered",
-                 "note": "grid layout, edges measured"},
-                {"stage": "screenshot", "status": "covered",
-                 "note": "focus + letterbox measured"},
-                {"stage": "captioned", "status": "covered",
-                 "note": "SRT cues + coverage/speed"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(DEMOSTUDIO_GUARANTEES, [('declared', 'covered', 'demo, contract-only licence'), ('voice-led', 'covered', 'words drive/validate duration'), ('diagram', 'covered', 'grid layout, edges measured'), ('screenshot', 'covered', 'focus + letterbox measured'), ('captioned', 'covered', 'SRT cues + coverage/speed'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

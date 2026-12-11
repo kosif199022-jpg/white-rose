@@ -50,6 +50,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.demoreel"
 
@@ -693,23 +694,7 @@ def demoreel_coverage():
     edit timeline, marks, zoom interpolation, chapters
     and manifest itself; the recorder host that inspired
     the shape and any MP4 render stay outside."""
-    return {"total": len(DEMOREEL_GUARANTEES),
-            "enforced": len(DEMOREEL_GUARANTEES),
-            "guarantees": [g[0]
-                           for g in DEMOREEL_GUARANTEES],
-            "pipeline": [
-                {"stage": "declared", "status": "covered",
-                 "note": "board, MIT licence"},
-                {"stage": "edited", "status": "covered",
-                 "note": "trim/speed tile output"},
-                {"stage": "marked", "status": "covered",
-                 "note": "marks at output times"},
-                {"stage": "zoomed", "status": "covered",
-                 "note": "keyframes interpolated"},
-                {"stage": "called-out", "status": "covered",
-                 "note": "callouts + captions measured"},
-                {"stage": "rendered", "status": "covered",
-                 "note": "deterministic, hashed"}]}
+    return _gate_coverage(DEMOREEL_GUARANTEES, [('declared', 'covered', 'board, MIT licence'), ('edited', 'covered', 'trim/speed tile output'), ('marked', 'covered', 'marks at output times'), ('zoomed', 'covered', 'keyframes interpolated'), ('called-out', 'covered', 'callouts + captions measured'), ('rendered', 'covered', 'deterministic, hashed')])
 
 
 def _handler(payload):

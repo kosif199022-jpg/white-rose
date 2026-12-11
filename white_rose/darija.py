@@ -47,6 +47,7 @@ from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
     gate_evaluate as _gate_evaluate
+from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.darija"
 
@@ -549,7 +550,7 @@ def darija_coverage():
     لمُحاذي لغتها ويرفض النقحرة/الخط المختلط ويجمّع ترجمة
     حرفية؛ صحة اللغات والتوقيتات المعلنة تبقى عمل
     الـSTT/المُحاذيات."""
-    pipeline = [
+    return _gate_coverage(DARIJA_GUARANTEES, [
         ("declared", "covered",
          "film and router declared"),
         ("language", "covered",
@@ -560,13 +561,7 @@ def darija_coverage():
         ("captions", "covered",
          "every word verbatim, in order"),
         ("output", "covered", "routing re-derived, sha pinned"),
-    ]
-    return {"total": len(DARIJA_GUARANTEES),
-            "enforced": len(DARIJA_GUARANTEES),
-            "guarantees": [g[0] for g in DARIJA_GUARANTEES],
-            "pipeline": [{"stage": stage, "status": status,
-                          "note": note}
-                         for stage, status, note in pipeline]}
+    ])
 
 
 def _handler(payload):
