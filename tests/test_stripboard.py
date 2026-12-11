@@ -485,7 +485,7 @@ class StripboardRegistryTests(unittest.TestCase):
         self.assertIn("film.stripboard",
                       stripboard.INFO)
         if "film.stripboard" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 288)
+            self.assertEqual(len(core.HANDLERS), 289)
             plan = core.plan(
                 "لوحة شرائط جدول تصوير مشاهد أيام "
                 "stripboard schedule scenes days "
