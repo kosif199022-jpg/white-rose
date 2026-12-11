@@ -77,6 +77,13 @@
     "external_calls": false
   },
   {
+    "id": "film.scriptbreak",
+    "purpose": "بوابة تفكيك السيناريو: مشاهد معلنة بسطور موقع داخلي/خارجي وليل/نهار وصفحات وأثمان صفحة وتمثيل وعناصر بفئات وأدلة وشخصيات ومواقع وإكسسوارات بطلة بتغطية bible ولقطات تغطية من النص أو starter تُجمَّع إلى ممرات حضور وعدّات فئات ومشاهد كل عنصر وورقة تفكيك JSON وCSV، والمجهول والمكرر وبلا تغطية وخارج الخط يحظرون، وورقة مشاهد PNG ومخطط SVG وفصول وبيان قبل الشحن (scriptbreak screenplay breakdown slugline int ext day night pages eighths elements categories evidence presence lanes bible coverage starter hero prop breakdown sheet)",
+    "inputs": "breakdown{name}, licence, title, scenes, characters, locations, hero_props, coverage, duration_s, captions?, rendered? | title+scenes+characters+locations+hero_props+coverage+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.xsheet",
     "purpose": "بوابة ورقة التعريض متعددة الطبقات: طبقات معلنة بمخزون رسوم ومقاطع hold وsequence وcycle وboil وtween بخطوات ones/twos/threes ووضع loop/swing وجداول تباعد even/halves/thirds ومعدِّلات repeat وreverse وmirror وtime-stretch وpegbar تُوسَّع إلى خريطة رسم لكل إطار لكل طبقة وقائمة إطارات JSON وCSV، والمجهول والمكرر والسيئ وخارج الخط يحظرون، وورقة طبقات PNG ومخطط SVG وفصول وبيان قبل الشحن (xsheet exposure sheet layers segments drawings hold sequence cycle swing boil tween spacing modifiers pegbar frames)",
     "inputs": "sheet{name}, licence, title, layers, segments, duration_s, fps?, captions?, max_hold_frames?, rendered? | title+layers+segments+duration_s, accepted?",
