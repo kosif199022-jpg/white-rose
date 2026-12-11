@@ -98,6 +98,13 @@
     "external_calls": false
   },
   {
+    "id": "film.stepbill",
+    "purpose": "بوابة فاتورة خطوات الإنتاج: مراحل خط أنابيب بسقوف تكلفة وترتيب فريد وخطوات تُحاسَب محاولات في تكلفة وحدة وهدر إعادات مقاس وميزانية بباقٍ مجمَّع ومسودة قابلة للتحرير بمساراتها، وتجاوز الميزانية أو سقف مرحلة أو خطوة فاشلة في المسودة يحظرون، وورقة مراحل PNG ومخطط SVG وفصول وبيان ودفتر JSON وCSV قبل الشحن (stepbill production ledger stage cap step attempts unit cost retry waste budget remainder editable draft track auditable)",
+    "inputs": "ledger{name}, licence, title, stages, steps, tracks, duration_s, budget?, captions?, rendered? | title+stages+steps+tracks+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.xsheet",
     "purpose": "بوابة ورقة التعريض متعددة الطبقات: طبقات معلنة بمخزون رسوم ومقاطع hold وsequence وcycle وboil وtween بخطوات ones/twos/threes ووضع loop/swing وجداول تباعد even/halves/thirds ومعدِّلات repeat وreverse وmirror وtime-stretch وpegbar تُوسَّع إلى خريطة رسم لكل إطار لكل طبقة وقائمة إطارات JSON وCSV، والمجهول والمكرر والسيئ وخارج الخط يحظرون، وورقة طبقات PNG ومخطط SVG وفصول وبيان قبل الشحن (xsheet exposure sheet layers segments drawings hold sequence cycle swing boil tween spacing modifiers pegbar frames)",
     "inputs": "sheet{name}, licence, title, layers, segments, duration_s, fps?, captions?, max_hold_frames?, rendered? | title+layers+segments+duration_s, accepted?",
