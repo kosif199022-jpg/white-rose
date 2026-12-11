@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 287,
+ "count": 288,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 144,
+  "film": 145,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.scrubqa",
+   "group": "film",
+   "module": "white_rose.scrubqa",
+   "purpose": "بوابة ضمان جودة المسح الحتمي: عقد عينات تصيير عند زمن معلن ببذرة وهاش إطار وهاش تكرار متطابق وحكم pass وfail وpending لكل خلية في ورقة اتصال rows x cols مغطاة بالكامل وحالة pseudo محسوبة من البذرة والزمن ومجسّات أقرب عينة تُتحقق وتصدير fps وحجم وsupersample وفضاء لون محسوب، وورقة اتصال PNG ومخطط SVG وتقرير مجمع بالصف وبيان وتصدير JSON وCSV قبل الشحن (scrubqa deterministic scrub QA render-at-time seed repeat hash contact sheet grid verdict pass fail pending probe supersample bt709 ship auditable)",
+   "inputs": "board{name}, licence, title, samples, duration_s, probes?, captions?, rows?, cols?, fps?, width?, height?, supersample?, colour_space?, seed?, wall_clock?, random_unseeded?, rendered? | title+samples+duration_s, accepted?",
+   "doc": "حكم film.scrubqa على حزمة معلنة.\n\nبحمولة فيها title وsamples وduration_s بلا\nrendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_scrubqa.py",
+   "sample_output": "examples/scrubqa_demo.json"
   },
   {
    "id": "film.toontime",
