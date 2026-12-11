@@ -543,7 +543,7 @@ class ActlockRegistryTests(unittest.TestCase):
         self.assertIn("film.actlock", actlock.HANDLERS)
         self.assertIn("film.actlock", actlock.INFO)
         if "film.actlock" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 291)
+            self.assertEqual(len(core.HANDLERS), 292)
             plan = core.plan(
                 "قفل فصول مقطع مستودع قصة ألم حركة "
                 "انعطافة عائد أرقام مصدرية حرفية "

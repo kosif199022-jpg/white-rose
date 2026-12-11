@@ -569,7 +569,7 @@ class BoardtableRegistryTests(unittest.TestCase):
         self.assertIn("film.boardtable",
                       boardtable.INFO)
         if "film.boardtable" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 291)
+            self.assertEqual(len(core.HANDLERS), 292)
             plan = core.plan(
                 "جدول ستوري بورد صفوف لقطات وصف "
                 "حوار معدل نطق طريقة توليد حالة "
