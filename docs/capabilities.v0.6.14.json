@@ -1643,5 +1643,26 @@
   "inputs": "board{name}, licence, title, windows, duration_s, fps?, width?, height?, max_zoom?, padding_px?, transition_s?, captions?, rendered? | title+windows+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
+ },
+ {
+  "id": "film.silencecut",
+  "purpose": "بوابة قصّ الوقفات الصامتة: فترات الصمت معلنة بمعرّف وامتداد وذروة dB وعنوان أو مشتقة من عيّنات طاقة معلنة، والمتداخلة تندمج والوقفة عند العتبة تُقصّ إلى حشوة محفوظة والأقصر تبقى كاملة والمقاطع المحفوظة الصغيرة تندمج، وقائمة قرارات التحرير تربط المصدر بالخرج والتعليقات تُعاد خريطتها فتسقط داخل القصّ وتُحصر عبره، ونسبة القصّ وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, intervals, duration_s, fps?, threshold_s?, keep_pad_s?, min_kept_s?, max_cut_fraction?, captions?, speech?, energy_samples?, energy_step_s?, silence_db?, rendered? | title+intervals+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.talkingcut",
+  "purpose": "بوابة قاعدة الكلام في قصّ الشاشة: مقاطع تفريغ معلنة تُصنَّف كلامًا وكتابة وصمتًا وحشوًا وإعادة، فالكلام بسرعته الحقيقية والكتابة مسرّعة بالعامل المعلن والصمت والحشو والإعادات المستبدَلة ساقطة والأخذة الأخيرة باقية، وقائمة قرارات القصّ تربط المصدر بالخرج ونسبة الساقط مقابل سقفها، والتعليقات تُعاد خريطتها عبر سرعة الكتابة فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وتغطية التعليقات والرأس المتكلم تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, segments, duration_s, fps?, typing_speed?, max_drop_fraction?, drop_filler?, drop_retakes?, captions?, head?, rendered? | title+segments+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.undostack",
+  "purpose": "بوابة مكدّس التراجع في قصّ التخطي: عمليات تحرير معلنة (قصّ وتخطٍّ وتشذيب وتقسيم ودمج ونقل) تُعاد تشغيلها بترتيب سجلّ معلن عبر مكدّس تراجع/إعادة، فالتراجع يستعيد الخط الزمني السابق بالضبط والإعادة تطبّق من جديد وتطبيق جديد بعد التراجع يمسح مكدّس الإعادة معدودًا ومسمّى والتراجع أو الإعادة على فارغ يُرفضان ويُعدّان، وقائمة قرارات التحرير النهائية تربط المصدر بالخرج، والتعليقات تُعاد خريطتها فالساقط داخل قصّ يسقط والممتد يُقصّ وكلاهما معدود، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن",
+  "inputs": "board{name}, licence, title, ops, duration_s, fps?, history?, captions?, rendered? | title+ops+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
  }
 ]
