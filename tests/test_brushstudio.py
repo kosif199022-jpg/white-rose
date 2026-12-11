@@ -343,7 +343,7 @@ class BrushstudioGateTests(unittest.TestCase):
 class BrushstudioRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.brushstudio", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 276)
+        self.assertEqual(len(core.HANDLERS), 277)
 
     def test_measure_mode(self):
         payload = bundle()
