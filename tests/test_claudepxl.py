@@ -627,7 +627,7 @@ class ClaudepxlRegistryTests(unittest.TestCase):
                       claudepxl.HANDLERS)
         self.assertIn("film.claudepxl", claudepxl.INFO)
         if "film.claudepxl" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 287)
+            self.assertEqual(len(core.HANDLERS), 288)
             plan = core.plan(
                 "بكسل كود لوحة ألوان كانفس عمليات رسم "
                 "إطارات شبكة إعادة تشغيل claudepxl "
