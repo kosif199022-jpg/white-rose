@@ -1,86 +1,130 @@
 #!/usr/bin/env python3
 """Build one downloadable White Rose archive for people and AI tools.
 
-Writes dist/White-Rose-<version>.zip with every tracked file (old binaries in
-releases/ are left out), a freshly generated capabilities.json and
-RELEASE-MANIFEST.json holding a SHA-256 for each file. The archive is
-reproducible: same commit, same bytes. Nothing is downloaded or installed.
+Builds an allowlisted archive from one clean, verifiable Git checkout.
+Nothing is downloaded or installed.
 
     python tools/build_release.py [--out DIR] [--check]
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
+import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
 
-from white_rose import agent_index  # noqa: E402
-
-EXCLUDED_DIRS = {".git", "__pycache__", "dist", ".venv", "releases"}
 REQUIRED = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
             "docs/AI-AGENT-GUIDE.md", "README.md", "requirements.txt", "install.py",
             "start.py", "start_mcp.py", ".mcp.json", ".vscode/mcp.json",
             "gemini-extension.json", "white_rose/__main__.py", "white_rose/core.py")
 GENERATED = ("capabilities.json", "RELEASE-MANIFEST.json")
-EPOCH_FALLBACK = (2026, 1, 1, 0, 0, 0)
+EXTRAS = frozenset((
+    "requirements-optional.txt", "requirements/pyxel-3.0.6.lock",
+    "runtime_profiles/librosa/linux-cp312.lock",
+    "runtime_profiles/nadesiko/package.json",
+    "runtime_profiles/nadesiko/package-lock.json",
+    "web/capabilities.html", "web/creator-lab.html", "web/intake.html",
+    "examples/prompt.json",
+))
+CODE_SUFFIXES = frozenset((
+    ".py", ".java", ".ts", ".go", ".sh", ".rs", ".fnl", ".cjs", ".ps",
+    ".jq", ".rb", ".c", ".awk", ".mf", ".lua", ".nako3", ".scad",
+    ".pl", ".cpp", ".mp", ".tcl",
+))
 
 
 def _git(*args):
     try:
-        out = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
-                             text=True, check=True)
-    except (OSError, subprocess.CalledProcessError):
-        return None
-    return out.stdout
+        return subprocess.run(["git", "-C", str(ROOT), *args],
+                              capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise SystemExit("build requires a verifiable Git checkout") from exc
 
 
-def source_files():
-    """Tracked files when this is a git checkout, else the folder as it is."""
-    listed = _git("ls-files", "-z")
-    if listed is not None:
-        names = [n for n in listed.split("\0") if n]
-    else:
-        names = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file()]
-    keep = []
-    for name in names:
-        parts = name.split("/")
-        if set(parts[:-1]) & EXCLUDED_DIRS or parts[0] in EXCLUDED_DIRS:
+def _clean_commit():
+    repo = Path(_git("rev-parse", "--show-toplevel").decode("utf-8").strip())
+    if repo.resolve() != ROOT.resolve():
+        raise SystemExit("build requires the White Rose Git checkout root")
+    commit = _git("rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+    if _git("status", "--porcelain", "-z", "--untracked-files=all",
+            "--ignore-submodules=none"):
+        raise SystemExit("build requires a clean checkout: commit or remove local changes")
+    return commit
+
+
+def _included(name):
+    if name in REQUIRED or name in EXTRAS:
+        return True
+    return (name.startswith("white_rose/")
+            and all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
+                    for part in name.split("/"))
+            and Path(name).suffix in CODE_SUFFIXES)
+
+
+def _snapshot(commit):
+    files, modes = {}, {}
+    for record in _git("ls-tree", "-rz", commit).split(b"\0"):
+        if not record:
             continue
-        if name.endswith(".pyc") or name in GENERATED:
+        header, raw_name = record.split(b"\t", 1)
+        name = raw_name.decode("utf-8")
+        if not _included(name):
             continue
-        if (ROOT / name).is_file():
-            keep.append(name)
-    return sorted(keep)
+        mode, kind, blob = header.decode("ascii").split()
+        if kind != "blob" or mode not in {"100644", "100755"}:
+            raise SystemExit("non-regular file in runtime allowlist: " + name)
+        files[name] = _git("cat-file", "blob", blob)
+        modes[name] = int(mode, 8)
+    return files, modes
 
 
-def stamp():
-    raw = _git("log", "-1", "--format=%cI")
-    if raw:
-        d = raw.strip()
-        try:
-            return (int(d[0:4]), int(d[5:7]), int(d[8:10]),
-                    int(d[11:13]), int(d[14:16]), int(d[17:19]) // 2 * 2)
-        except ValueError:
-            pass
-    return EPOCH_FALLBACK
+def _generate_index(payloads):
+    # Generate from the exact runtime that will be shipped, not from the
+    # parent worktree or the older index committed by a parallel branch.
+    with TemporaryDirectory(prefix="white-rose-index-") as directory:
+        root = Path(directory)
+        for name, content in payloads.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-c",
+             "import sys; sys.path.insert(0, sys.argv[1]); "
+             "from white_rose import agent_index; "
+             "sys.stdout.buffer.write(agent_index.render().encode('utf-8'))",
+             str(root)],
+            cwd=root, check=True, capture_output=True, timeout=120,
+        )
+        return json.loads(result.stdout)
+
+
+def _index_bytes(index, bundled):
+    for row in index["capabilities"]:
+        for key in ("payload_examples", "sample_output"):
+            if row.get(key) not in bundled:
+                row[key] = None
+    return (json.dumps(index, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
 
 
 def build(out_dir):
-    files = source_files()
-    missing = [r for r in REQUIRED if r not in files]
+    commit = _clean_commit()
+    payloads, modes = _snapshot(commit)
+    missing = set(REQUIRED) - payloads.keys()
     if missing:
-        raise SystemExit("missing required files: " + ", ".join(missing))
-    version = agent_index.version()
-    index_text = agent_index.render().encode("utf-8")
-    payloads = {name: (ROOT / name).read_bytes() for name in files}
+        raise SystemExit("missing required files: " + ", ".join(sorted(missing)))
+    index = _generate_index(payloads)
+    version = index["version"]
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}(?:[-+][A-Za-z0-9.-]+)?", version):
+        raise SystemExit("invalid committed release version")
+    index_text = _index_bytes(index, payloads)
     payloads["capabilities.json"] = index_text
-    commit = (_git("rev-parse", "HEAD") or "").strip() or None
-    dirty = bool((_git("status", "--porcelain", "--untracked-files=no") or "").strip())
+    dirty = False
     manifest = {
         "name": "white-rose",
         "version": version,
@@ -90,9 +134,9 @@ def build(out_dir):
         "start_here": ["docs/AI-AGENT-GUIDE.md", "AGENTS.md", "capabilities.json"],
         "not_bundled": {
             "python_packages": "requirements.txt (Pillow is compiled per OS and Python version)",
-            "optional_programs": sorted(agent_index.OPTIONAL_PROGRAMS),
-            "optional_python": sorted(agent_index.OPTIONAL_PYTHON),
-            "left_out": "releases/ (older build outputs)",
+            "optional_programs": sorted(index["requirements"]["optional_programs"]),
+            "optional_python": sorted(index["requirements"]["optional_python"]),
+            "left_out": "anything outside the runtime allowlist, including old releases and source records",
         },
         "files": {name: hashlib.sha256(data).hexdigest()
                   for name, data in sorted(payloads.items())},
@@ -101,15 +145,15 @@ def build(out_dir):
                                          + "\n").encode("utf-8")
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"White-Rose-{version}.zip"
-    when = stamp()
+    timestamp = int(_git("show", "-s", "--format=%ct", commit).strip())
+    dt = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+    when = (max(dt.year, 1980), dt.month, dt.day, dt.hour, dt.minute, dt.second // 2 * 2)
     top = "white-rose/"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for name in sorted(payloads):
             info = zipfile.ZipInfo(top + name, date_time=when)
             info.compress_type = zipfile.ZIP_DEFLATED
-            executable = name.endswith((".py", ".sh")) and (ROOT / name).exists() \
-                and (ROOT / name).stat().st_mode & 0o111
-            info.external_attr = (0o100755 if executable else 0o100644) << 16
+            info.external_attr = modes.get(name, 0o100644) << 16
             zf.writestr(info, payloads[name])
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     return {"archive": str(target), "sha256": digest, "files": len(payloads),
@@ -124,6 +168,10 @@ def main(argv=None):
                    help="also fail when the committed capabilities.json is out of date")
     a = p.parse_args(argv)
     if a.check:
+        _clean_commit()
+        sys.path.insert(0, str(ROOT))
+        from white_rose import agent_index
+
         committed = ROOT / "capabilities.json"
         if not committed.is_file() or committed.read_text(encoding="utf-8") != agent_index.render():
             raise SystemExit("capabilities.json is out of date: run python -m white_rose index --write")
