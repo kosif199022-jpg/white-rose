@@ -63,65 +63,9 @@
   "external_calls": false
  },
  {
-  "id": "film.moviebarcode",
-  "purpose": "بوابة الباركود اللوني للفيلم: عينات معلنة بلون متوسط لكل لحظة ولون غالب بوزن تُجمَّع إلى شريط باركود متناسب مع المدة مع RGB وHSL وHSV وإضاءة Rec.709 وعائلة لون وحرارة ومدرّج لون 12 خانة ومتوسطات مرجحة بالمدة وعناقيد عائلات وحصص داكن/ساطع/دافئ ودلتا انتقالات وقطع مفاجئ وجريانات تشبع منخفض ومسار JSON وCSV، والمكرر والسيئ وخارج الخط يحظرون، وشريط PNG بقطبي HSV ومخطط SVG وفصول وبيان قبل الشحن (moviebarcode colour barcode samples average dominant hue histogram clusters transitions strip signature tiling)",
-  "inputs": "barcode{name}, licence, title, samples, duration_s, captions?, abrupt_delta?, low_saturation?, strip_width_px?, rendered? | title+samples+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.shootcal",
-  "purpose": "بوابة تقويم أيام التصوير: أيام معلنة بمعالم general_call وlunch وsnack وwrap وbasecamp ومشاهد بصفحات ودقائق مقدّرة وتمثيل بأيام غير متاحة وblackout تُجمَّع إلى مجاميع مفتش اليوم وتعارضات توافر وحجز مزدوج وترتيب معالم وطول يوم وفجوة غداء وboneyard بمجاميعه وجدول سطر-واحد JSON وCSV، والمجهول والمكرر والمتعارض وخارج الخط يحظرون، وأعمدة أيام PNG ومخطط SVG وفصول وبيان قبل الشحن (shootcal shoot calendar days scenes cast milestones general_call lunch snack wrap basecamp boneyard blackout unavailable call sheet one-line)",
-  "inputs": "calendar{name}, licence, title, days, scenes, cast, duration_s, captions?, max_day_minutes?, lunch_after_minutes?, rendered? | title+days+scenes+cast+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.scriptbreak",
-  "purpose": "بوابة تفكيك السيناريو: مشاهد معلنة بسطور موقع داخلي/خارجي وليل/نهار وصفحات وأثمان صفحة وتمثيل وعناصر بفئات وأدلة وشخصيات ومواقع وإكسسوارات بطلة بتغطية bible ولقطات تغطية من النص أو starter تُجمَّع إلى ممرات حضور وعدّات فئات ومشاهد كل عنصر وورقة تفكيك JSON وCSV، والمجهول والمكرر وبلا تغطية وخارج الخط يحظرون، وورقة مشاهد PNG ومخطط SVG وفصول وبيان قبل الشحن (scriptbreak screenplay breakdown slugline int ext day night pages eighths elements categories evidence presence lanes bible coverage starter hero prop breakdown sheet)",
-  "inputs": "breakdown{name}, licence, title, scenes, characters, locations, hero_props, coverage, duration_s, captions?, rendered? | title+scenes+characters+locations+hero_props+coverage+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.slatelog",
-  "purpose": "بوابة سجل الكلاكيت واللقطات: سطور سيناريو معلنة بحوار وحركة وأثمان صفحة وإعدادات master وcoverage بمديات سطور وخارج كادر ولقطات بتقييمات circle وkeep وhold وng وتقارير كاميرا لكل لقطة تُجمَّع إلى تغطية لكل سطر وتصدير ALE JSON وCSV ومصالحة wrap، والمجهول والمكرر وحوار بلا تغطية وإعداد بلا لقطة صالحة ودائرة بلا تقرير كاميرا يحظرون، وورقة إعدادات PNG ومخطط SVG وفصول وبيان قبل الشحن (slatelog lined script take log slate coverage spans off-camera circle keep hold ng camera report ale wrap reconciliation)",
-  "inputs": "log{name}, licence, title, lines, setups, takes, cameras, duration_s, captions?, rendered? | title+lines+setups+takes+cameras+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.contmem",
-  "purpose": "بوابة ذاكرة استمرارية الإنتاج: مراجع شخصيات بخصائص مؤكدة وقواعد استمرارية تنشط من ترتيب لقطة وتُطبَّق على مطالبات اللقطات التالية ومراقب يفحص الخصائص المرصودة لكل لقطة ضد القواعد النشطة ودرجة مطابقة لكل لقطة وموضوع وتصحيح مبدع يصبح قاعدة قابلة لإعادة الاستخدام في ذاكرة الإنتاج، وانتهاك وتصحيح غير مغلق وقاعدة نشطة غائبة من مطالبة يحظرون، وورقة لقطات PNG ومخطط SVG وفصول وبيان وقواعد JSON وCSV قبل الشحن (contmem continuity memory production reference confirmed attributes rule from-order prompt monitor match score correction reusable auditable)",
-  "inputs": "memory{name}, licence, title, references, rules, shots, corrections, duration_s, captions?, rendered? | title+references+rules+shots+corrections+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.stepbill",
-  "purpose": "بوابة فاتورة خطوات الإنتاج: مراحل خط أنابيب بسقوف تكلفة وترتيب فريد وخطوات تُحاسَب محاولات في تكلفة وحدة وهدر إعادات مقاس وميزانية بباقٍ مجمَّع ومسودة قابلة للتحرير بمساراتها، وتجاوز الميزانية أو سقف مرحلة أو خطوة فاشلة في المسودة يحظرون، وورقة مراحل PNG ومخطط SVG وفصول وبيان ودفتر JSON وCSV قبل الشحن (stepbill production ledger stage cap step attempts unit cost retry waste budget remainder editable draft track auditable)",
-  "inputs": "ledger{name}, licence, title, stages, steps, tracks, duration_s, budget?, captions?, rendered? | title+stages+steps+tracks+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.revdeck",
-  "purpose": "بوابة رزمة مراجعة بالتمرير: بطاقات لقطة وفيديو وقبل/بعد ورابط حي بمراجعات ثابتة ومراجع وسائط ومسندين ومشاريع، وقرارات موافقة وتغييرات ولاحقًا مربوطة بالمراجعة المراجعة بالضبط فالموافقة البائتة تحظر، وتنظيف وسائط مقررة أو مستبدلة، ودفعة تصدير جاهزة للمطالبة، وورقة بطاقات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (revdeck review deck swipe card verdict approve changes later revision binding stale approval cleanup export batch auditable)",
-  "inputs": "deck{name}, licence, title, cards, decisions, duration_s, current_revision?, captions?, rendered? | title+cards+decisions+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.boardclock",
-  "purpose": "بوابة الستوري بورد كساعة الفيلم: لقطات تفكيك ودوران ودفع وانفجار وتجميع وخلاصة بترتيب اللوحة تُبلّط المدة بفصول وقوالب، ووسوم مثبّتة بأجزاء ومراسٍ داخل لقطاتها، وتعليق بلقطة واحدة مقصوص على اللوحة، ورندرات مربوطة بمراجعة اللوحة المعتمدة فالبائت يحظر، وسكة فصول من اللوحة ودفعة تصدير، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (boardclock storyboard clock teardown orbit push_in explode assemble recap pinned labels one take approved revision stale render chapter rail export batch auditable)",
-  "inputs": "board{name}, licence, title, shots, labels, narration, renders, duration_s, approved_revision?, captions?, rendered? | title+shots+labels+narration+renders+duration_s, accepted?",
-  "status": "implemented_unverified",
-  "external_calls": false
- },
- {
-  "id": "film.axisline",
-  "purpose": "بوابة خط المحور وقاعدة 180 درجة: حجب معلن بالمتر بأشخاص ومحاور ولقطات بموضع كاميرا وبعد بؤري يُجمَّع إلى جانب كاميرا بإشارة حاصل الضرب الاتجاهي وعبور بلا محايدة أو إعادة تأسيس يحظر وكاميرا على المحور تحظر وترتيب شاشة لا ينقلب وخطوط نظر تطابق الشريك وعدسة تحوي طرفي المحور، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (axisline 180 degree rule axis crossing screen direction eyeline neutral reset on-axis camera side focal field of view blocking continuity auditable)",
-  "inputs": "board{name}, licence, title, subjects, axes, shots, duration_s, captions?, rendered? | title+subjects+axes+shots+duration_s, accepted?",
+  "id": "film.flabridge",
+  "purpose": "بوابة جسر FLA/XFL: تقرير توافق تبادل معلن بين fla أو xfl والصيغة الأصلية عناصر بأنواع واتجاهات وحالات مدعوم ومقرّب ومحذوف بوزن العدد، وActionScript يحظر والمحذوف العالي والمقرّب العالي بلا ملاحظة يحظران ورحلة العودة لا تتدهور صامتة، وورقة جسر PNG ومخطط SVG وتقرير توافق وبيان وتصدير JSON وCSV قبل الشحن (flabridge fla xfl bridge compatibility interchange supported approximated omitted actionscript round trip count weighted native storyboard ship auditable)",
+  "inputs": "board{name}, licence, title, items, duration_s, format?, native_format?, round_trip?, captions?, rendered? | title+items+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
@@ -143,6 +87,69 @@
   "id": "film.boardtable",
   "purpose": "بوابة جدول الستوري بورد: صفوف لقطات معلنة بوصف وحوار ومدة وطريقة توليد وحالة أصل وملاحظات تُبلّط الخط الزمني بالترتيب والتداخل يحظر ومعدل نطق الحوار فوق 4.5 كلمة/ثانية يحظر والأصل المفقود أو المسودة يحظر وانسكاب التعليق الصوتي خارج لقطته يحظر وغطاءان عمودي 9:16 وأفقي 16:9 ومجموعة تصدير كاملة، وورقة جدول PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (boardtable storyboard shot table rows dialogue speaking rate asset readiness voiceover alignment covers export set auditable)",
   "inputs": "board{name}, licence, title, rows, covers, exports, duration_s, captions?, rendered? | title+rows+covers+exports+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.axisline",
+  "purpose": "بوابة خط المحور وقاعدة 180 درجة: حجب معلن بالمتر بأشخاص ومحاور ولقطات بموضع كاميرا وبعد بؤري يُجمَّع إلى جانب كاميرا بإشارة حاصل الضرب الاتجاهي وعبور بلا محايدة أو إعادة تأسيس يحظر وكاميرا على المحور تحظر وترتيب شاشة لا ينقلب وخطوط نظر تطابق الشريك وعدسة تحوي طرفي المحور، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (axisline 180 degree rule axis crossing screen direction eyeline neutral reset on-axis camera side focal field of view blocking continuity auditable)",
+  "inputs": "board{name}, licence, title, subjects, axes, shots, duration_s, captions?, rendered? | title+subjects+axes+shots+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.boardclock",
+  "purpose": "بوابة الستوري بورد كساعة الفيلم: لقطات تفكيك ودوران ودفع وانفجار وتجميع وخلاصة بترتيب اللوحة تُبلّط المدة بفصول وقوالب، ووسوم مثبّتة بأجزاء ومراسٍ داخل لقطاتها، وتعليق بلقطة واحدة مقصوص على اللوحة، ورندرات مربوطة بمراجعة اللوحة المعتمدة فالبائت يحظر، وسكة فصول من اللوحة ودفعة تصدير، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (boardclock storyboard clock teardown orbit push_in explode assemble recap pinned labels one take approved revision stale render chapter rail export batch auditable)",
+  "inputs": "board{name}, licence, title, shots, labels, narration, renders, duration_s, approved_revision?, captions?, rendered? | title+shots+labels+narration+renders+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.revdeck",
+  "purpose": "بوابة رزمة مراجعة بالتمرير: بطاقات لقطة وفيديو وقبل/بعد ورابط حي بمراجعات ثابتة ومراجع وسائط ومسندين ومشاريع، وقرارات موافقة وتغييرات ولاحقًا مربوطة بالمراجعة المراجعة بالضبط فالموافقة البائتة تحظر، وتنظيف وسائط مقررة أو مستبدلة، ودفعة تصدير جاهزة للمطالبة، وورقة بطاقات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (revdeck review deck swipe card verdict approve changes later revision binding stale approval cleanup export batch auditable)",
+  "inputs": "deck{name}, licence, title, cards, decisions, duration_s, current_revision?, captions?, rendered? | title+cards+decisions+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.stepbill",
+  "purpose": "بوابة فاتورة خطوات الإنتاج: مراحل خط أنابيب بسقوف تكلفة وترتيب فريد وخطوات تُحاسَب محاولات في تكلفة وحدة وهدر إعادات مقاس وميزانية بباقٍ مجمَّع ومسودة قابلة للتحرير بمساراتها، وتجاوز الميزانية أو سقف مرحلة أو خطوة فاشلة في المسودة يحظرون، وورقة مراحل PNG ومخطط SVG وفصول وبيان ودفتر JSON وCSV قبل الشحن (stepbill production ledger stage cap step attempts unit cost retry waste budget remainder editable draft track auditable)",
+  "inputs": "ledger{name}, licence, title, stages, steps, tracks, duration_s, budget?, captions?, rendered? | title+stages+steps+tracks+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.contmem",
+  "purpose": "بوابة ذاكرة استمرارية الإنتاج: مراجع شخصيات بخصائص مؤكدة وقواعد استمرارية تنشط من ترتيب لقطة وتُطبَّق على مطالبات اللقطات التالية ومراقب يفحص الخصائص المرصودة لكل لقطة ضد القواعد النشطة ودرجة مطابقة لكل لقطة وموضوع وتصحيح مبدع يصبح قاعدة قابلة لإعادة الاستخدام في ذاكرة الإنتاج، وانتهاك وتصحيح غير مغلق وقاعدة نشطة غائبة من مطالبة يحظرون، وورقة لقطات PNG ومخطط SVG وفصول وبيان وقواعد JSON وCSV قبل الشحن (contmem continuity memory production reference confirmed attributes rule from-order prompt monitor match score correction reusable auditable)",
+  "inputs": "memory{name}, licence, title, references, rules, shots, corrections, duration_s, captions?, rendered? | title+references+rules+shots+corrections+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.slatelog",
+  "purpose": "بوابة سجل الكلاكيت واللقطات: سطور سيناريو معلنة بحوار وحركة وأثمان صفحة وإعدادات master وcoverage بمديات سطور وخارج كادر ولقطات بتقييمات circle وkeep وhold وng وتقارير كاميرا لكل لقطة تُجمَّع إلى تغطية لكل سطر وتصدير ALE JSON وCSV ومصالحة wrap، والمجهول والمكرر وحوار بلا تغطية وإعداد بلا لقطة صالحة ودائرة بلا تقرير كاميرا يحظرون، وورقة إعدادات PNG ومخطط SVG وفصول وبيان قبل الشحن (slatelog lined script take log slate coverage spans off-camera circle keep hold ng camera report ale wrap reconciliation)",
+  "inputs": "log{name}, licence, title, lines, setups, takes, cameras, duration_s, captions?, rendered? | title+lines+setups+takes+cameras+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.scriptbreak",
+  "purpose": "بوابة تفكيك السيناريو: مشاهد معلنة بسطور موقع داخلي/خارجي وليل/نهار وصفحات وأثمان صفحة وتمثيل وعناصر بفئات وأدلة وشخصيات ومواقع وإكسسوارات بطلة بتغطية bible ولقطات تغطية من النص أو starter تُجمَّع إلى ممرات حضور وعدّات فئات ومشاهد كل عنصر وورقة تفكيك JSON وCSV، والمجهول والمكرر وبلا تغطية وخارج الخط يحظرون، وورقة مشاهد PNG ومخطط SVG وفصول وبيان قبل الشحن (scriptbreak screenplay breakdown slugline int ext day night pages eighths elements categories evidence presence lanes bible coverage starter hero prop breakdown sheet)",
+  "inputs": "breakdown{name}, licence, title, scenes, characters, locations, hero_props, coverage, duration_s, captions?, rendered? | title+scenes+characters+locations+hero_props+coverage+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.moviebarcode",
+  "purpose": "بوابة الباركود اللوني للفيلم: عينات معلنة بلون متوسط لكل لحظة ولون غالب بوزن تُجمَّع إلى شريط باركود متناسب مع المدة مع RGB وHSL وHSV وإضاءة Rec.709 وعائلة لون وحرارة ومدرّج لون 12 خانة ومتوسطات مرجحة بالمدة وعناقيد عائلات وحصص داكن/ساطع/دافئ ودلتا انتقالات وقطع مفاجئ وجريانات تشبع منخفض ومسار JSON وCSV، والمكرر والسيئ وخارج الخط يحظرون، وشريط PNG بقطبي HSV ومخطط SVG وفصول وبيان قبل الشحن (moviebarcode colour barcode samples average dominant hue histogram clusters transitions strip signature tiling)",
+  "inputs": "barcode{name}, licence, title, samples, duration_s, captions?, abrupt_delta?, low_saturation?, strip_width_px?, rendered? | title+samples+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.shootcal",
+  "purpose": "بوابة تقويم أيام التصوير: أيام معلنة بمعالم general_call وlunch وsnack وwrap وbasecamp ومشاهد بصفحات ودقائق مقدّرة وتمثيل بأيام غير متاحة وblackout تُجمَّع إلى مجاميع مفتش اليوم وتعارضات توافر وحجز مزدوج وترتيب معالم وطول يوم وفجوة غداء وboneyard بمجاميعه وجدول سطر-واحد JSON وCSV، والمجهول والمكرر والمتعارض وخارج الخط يحظرون، وأعمدة أيام PNG ومخطط SVG وفصول وبيان قبل الشحن (shootcal shoot calendar days scenes cast milestones general_call lunch snack wrap basecamp boneyard blackout unavailable call sheet one-line)",
+  "inputs": "calendar{name}, licence, title, days, scenes, cast, duration_s, captions?, max_day_minutes?, lunch_after_minutes?, rendered? | title+days+scenes+cast+duration_s, accepted?",
   "status": "implemented_unverified",
   "external_calls": false
  },
