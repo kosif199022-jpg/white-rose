@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 291,
+ "count": 292,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 148,
+  "film": 149,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.isostory",
+   "group": "film",
+   "module": "white_rose.isostory",
+   "purpose": "بوابة قصة المخطط الأيزومتري: ممثلون على أرضية أيزومترية أو مسطحة بإسقاط محسوب وخطوات مرتبة رسائلها تسافر بين الممثلين بجانب سرد ومقاييس مصدرية، ومخطط story أو flowchart أو architecture أو sankey مع وصولية من أول ممثل وحفظ تدفق عند العقد الوسيطة، وتخطيط phone أو chat أو wide تتسع له الأرضية واحترام تقليل الحركة ومجسّات خطوة عند زمن تُتحقق ضد المحسوب، وورقة أرضية PNG ومعينات SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (isostory isometric diagram story actors floor projection steps travelling message narration flowchart architecture sankey reachable conservation layout reduced motion probe ship auditable)",
+   "inputs": "board{name}, licence, title, actors, steps, duration_s, diagram?, view?, layout?, reduced_motion?, flows?, probes?, captions?, rendered? | title+actors+steps+duration_s, accepted?",
+   "doc": "حكم film.isostory على حزمة معلنة.\n\nبحمولة فيها title وactors وsteps وduration_s\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_isostory.py",
+   "sample_output": "examples/isostory_demo.json"
   },
   {
    "id": "film.actlock",
