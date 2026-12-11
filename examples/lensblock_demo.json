@@ -1,0 +1,821 @@
+{
+ "capabilities": 258,
+ "lensblock_failure": {
+  "by_code": {
+   "lensblock-caption-coverage": 1,
+   "lensblock-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "scene",
+    "cameras",
+    "graph",
+    "framing",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "objects, kinds, positions, sizes",
+     "stage": "scene",
+     "status": "covered"
+    },
+    {
+     "note": "keyframed position/look_at/fov",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "typed nodes, cycle, reachability",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "frustum angle, distance, occlusion",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "cameras": 2,
+   "framed_shots": 3,
+   "nodes": 7,
+   "objects": 3,
+   "sha256": "09d10eb90e36a86be0b2dab2cdcc8a5751c9422250a7f947d7bdbd3e28cc4a61",
+   "shots": 3
+  },
+  "findings": [
+   {
+    "code": "lensblock-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (LensBlock MIT per comparison listing only, licence unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "lensblock-caption-coverage",
+    "guarantee": "captioned",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "lensblock_ready": false,
+  "lensblock_verified": true,
+  "ok": false,
+  "text": "lensblock: 2 error(s), 0 warning(s), lensblock_ready=False — BLOCKED\n[lensblock-licence] licence 'MIT' is not contract-only (LensBlock MIT per comparison listing only, licence unverified; host outside, no code copied)\n[lensblock-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "lensblock_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "scene",
+    "cameras",
+    "graph",
+    "framing",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "objects, kinds, positions, sizes",
+     "stage": "scene",
+     "status": "covered"
+    },
+    {
+     "note": "keyframed position/look_at/fov",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "typed nodes, cycle, reachability",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "frustum angle, distance, occlusion",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cameras": 2,
+   "framed_shots": 3,
+   "nodes": 7,
+   "objects": 3,
+   "sha256": "9d0281c35699920ff58c245785785ebf5764df9284f8ceadd7ece7eb9a4b9478",
+   "shots": 3
+  },
+  "findings": [],
+  "lensblock_ready": true,
+  "lensblock_verified": true,
+  "ok": true,
+  "text": "lensblock: 0 error(s), 0 warning(s), lensblock_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "lensblock_warnings": {
+  "by_code": {
+   "lensblock-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "scene",
+    "cameras",
+    "graph",
+    "framing",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "objects, kinds, positions, sizes",
+     "stage": "scene",
+     "status": "covered"
+    },
+    {
+     "note": "keyframed position/look_at/fov",
+     "stage": "cameras",
+     "status": "covered"
+    },
+    {
+     "note": "typed nodes, cycle, reachability",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "frustum angle, distance, occlusion",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cameras": 2,
+   "framed_shots": 3,
+   "nodes": 7,
+   "objects": 3,
+   "sha256": "40cab4a173b64a853be5dd16613ddafedea40729740fdb74d7a1f1aa513011d0",
+   "shots": 3
+  },
+  "findings": [
+   {
+    "code": "lensblock-unlabelled",
+    "guarantee": "scene",
+    "hint": "label every object, camera and node",
+    "message": "unlabelled id(s) ['hero', 'partner', 'lantern']",
+    "severity": "warning"
+   }
+  ],
+  "lensblock_ready": true,
+  "lensblock_verified": true,
+  "ok": true,
+  "text": "lensblock: 0 error(s), 1 warning(s), lensblock_ready=True — SHIPS\n[lensblock-unlabelled] unlabelled id(s) ['hero', 'partner', 'lantern']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "cameras": [
+   {
+    "id": "camA",
+    "index": 0,
+    "keys": [
+     {
+      "fov": 50.0,
+      "look_at": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "position": [
+       -6.0,
+       2.0,
+       8.0
+      ],
+      "t": 0.0
+     },
+     {
+      "fov": 46.0,
+      "look_at": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "position": [
+       -4.0,
+       2.0,
+       7.0
+      ],
+      "t": 3.0
+     }
+    ],
+    "label": "wide camera"
+   },
+   {
+    "id": "camB",
+    "index": 1,
+    "keys": [
+     {
+      "fov": 44.0,
+      "look_at": [
+       2.0,
+       1.0,
+       0.0
+      ],
+      "position": [
+       6.0,
+       2.0,
+       8.0
+      ],
+      "t": 3.0
+     },
+     {
+      "fov": 42.0,
+      "look_at": [
+       1.5,
+       0.8,
+       0.5
+      ],
+      "position": [
+       5.0,
+       1.8,
+       7.0
+      ],
+      "t": 6.0
+     }
+    ],
+    "label": "close camera"
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "hero waits by lantern",
+    "words_per_s": 1.333333
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "partner answers softly now",
+    "words_per_s": 1.333333
+   }
+  ],
+  "duration_s": 6.0,
+  "edges": [
+   {
+    "from": "start",
+    "index": 0,
+    "label": "",
+    "to": "shot1"
+   },
+   {
+    "from": "shot1",
+    "index": 1,
+    "label": "",
+    "to": "move1"
+   },
+   {
+    "from": "move1",
+    "index": 2,
+    "label": "",
+    "to": "shot2"
+   },
+   {
+    "from": "shot2",
+    "index": 3,
+    "label": "",
+    "to": "cut1"
+   },
+   {
+    "from": "cut1",
+    "index": 4,
+    "label": "",
+    "to": "shot3"
+   },
+   {
+    "from": "shot3",
+    "index": 5,
+    "label": "",
+    "to": "end"
+   }
+  ],
+  "framing": [
+   {
+    "camera": "camA",
+    "in_frustum": true,
+    "max_angle_deg": 0.0,
+    "min_distance": 8.749603,
+    "node": "shot1",
+    "occluded": false,
+    "samples": [
+     {
+      "angle_deg": 0.0,
+      "camera_position": [
+       -6.0,
+       2.0,
+       8.0
+      ],
+      "distance": 10.049876,
+      "fov": 50.0,
+      "half_fov_deg": 25.0,
+      "in_frustum": true,
+      "look_at": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 20.308779,
+      "t": 0.0
+     },
+     {
+      "angle_deg": 0.0,
+      "camera_position": [
+       -5.333333,
+       2.0,
+       7.666667
+      ],
+      "distance": 9.392669,
+      "fov": 48.666667,
+      "half_fov_deg": 24.333333,
+      "in_frustum": true,
+      "look_at": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 21.697132,
+      "t": 1.0
+     },
+     {
+      "angle_deg": 0.0,
+      "camera_position": [
+       -4.666667,
+       2.0,
+       7.333333
+      ],
+      "distance": 8.749603,
+      "fov": 47.333333,
+      "half_fov_deg": 23.666667,
+      "in_frustum": true,
+      "look_at": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 23.249817,
+      "t": 2.0
+     }
+    ],
+    "subject": "hero"
+   },
+   {
+    "camera": "camB",
+    "in_frustum": true,
+    "max_angle_deg": 3.355914,
+    "min_distance": 8.101851,
+    "node": "shot2",
+    "occluded": false,
+    "samples": [
+     {
+      "angle_deg": 0.0,
+      "camera_position": [
+       6.0,
+       2.0,
+       8.0
+      ],
+      "distance": 9.0,
+      "fov": 44.0,
+      "half_fov_deg": 22.0,
+      "in_frustum": true,
+      "look_at": [
+       2.0,
+       1.0,
+       0.0
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 22.619865,
+      "t": 3.0
+     },
+     {
+      "angle_deg": 1.584411,
+      "camera_position": [
+       5.666667,
+       1.933333,
+       7.666667
+      ],
+      "distance": 8.549464,
+      "fov": 43.333333,
+      "half_fov_deg": 21.666667,
+      "in_frustum": true,
+      "look_at": [
+       1.833333,
+       0.933333,
+       0.166667
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 23.778763,
+      "t": 4.0
+     },
+     {
+      "angle_deg": 3.355914,
+      "camera_position": [
+       5.333333,
+       1.866667,
+       7.333333
+      ],
+      "distance": 8.101851,
+      "fov": 42.666667,
+      "half_fov_deg": 21.333333,
+      "in_frustum": true,
+      "look_at": [
+       1.666667,
+       0.866667,
+       0.333333
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 25.052071,
+      "t": 5.0
+     }
+    ],
+    "subject": "partner"
+   },
+   {
+    "camera": "camB",
+    "in_frustum": true,
+    "max_angle_deg": 7.255435,
+    "min_distance": 7.327346,
+    "node": "shot3",
+    "occluded": false,
+    "samples": [
+     {
+      "angle_deg": 7.255435,
+      "camera_position": [
+       5.333333,
+       1.866667,
+       7.333333
+      ],
+      "distance": 7.794656,
+      "fov": 42.666667,
+      "half_fov_deg": 21.333333,
+      "in_frustum": true,
+      "look_at": [
+       1.666667,
+       0.866667,
+       0.333333
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 11.720001,
+      "t": 5.0
+     },
+     {
+      "angle_deg": 6.590693,
+      "camera_position": [
+       5.166667,
+       1.833333,
+       7.166667
+      ],
+      "distance": 7.560865,
+      "fov": 42.333333,
+      "half_fov_deg": 21.166667,
+      "in_frustum": true,
+      "look_at": [
+       1.583333,
+       0.833333,
+       0.416667
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 12.079759,
+      "t": 5.5
+     },
+     {
+      "angle_deg": 5.883011,
+      "camera_position": [
+       5.0,
+       1.8,
+       7.0
+      ],
+      "distance": 7.327346,
+      "fov": 42.0,
+      "half_fov_deg": 21.0,
+      "in_frustum": true,
+      "look_at": [
+       1.5,
+       0.8,
+       0.5
+      ],
+      "occluded_by": [],
+      "subject_angular_deg": 12.461753,
+      "t": 6.0
+     }
+    ],
+    "subject": "lantern"
+   }
+  ],
+  "nodes": [
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "id": "start",
+    "index": 0,
+    "kind": "start",
+    "label": "start node",
+    "subject": ""
+   },
+   {
+    "camera": "camA",
+    "duration_s": 2.0,
+    "id": "shot1",
+    "index": 1,
+    "kind": "shot",
+    "label": "hero wide",
+    "subject": "hero"
+   },
+   {
+    "camera": "camA",
+    "duration_s": 1.0,
+    "id": "move1",
+    "index": 2,
+    "kind": "camera-move",
+    "label": "push in",
+    "subject": ""
+   },
+   {
+    "camera": "camB",
+    "duration_s": 2.0,
+    "id": "shot2",
+    "index": 3,
+    "kind": "shot",
+    "label": "partner close",
+    "subject": "partner"
+   },
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "id": "cut1",
+    "index": 4,
+    "kind": "cut",
+    "label": "hard cut",
+    "subject": ""
+   },
+   {
+    "camera": "camB",
+    "duration_s": 1.0,
+    "id": "shot3",
+    "index": 5,
+    "kind": "shot",
+    "label": "lantern insert",
+    "subject": "lantern"
+   },
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "id": "end",
+    "index": 6,
+    "kind": "end",
+    "label": "end node",
+    "subject": ""
+   }
+  ],
+  "objects": [
+   {
+    "id": "hero",
+    "index": 0,
+    "kind": "actor",
+    "label": "hero actor",
+    "position": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "radius": 1.8
+   },
+   {
+    "id": "partner",
+    "index": 1,
+    "kind": "actor",
+    "label": "partner actor",
+    "position": [
+     2.0,
+     1.0,
+     0.0
+    ],
+    "radius": 1.8
+   },
+   {
+    "id": "lantern",
+    "index": 2,
+    "kind": "prop",
+    "label": "lantern prop",
+    "position": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "radius": 0.8
+   }
+  ],
+  "order": [
+   "start",
+   "shot1",
+   "move1",
+   "shot2",
+   "cut1",
+   "shot3",
+   "end"
+  ],
+  "sha256": "9d0281c35699920ff58c245785785ebf5764df9284f8ceadd7ece7eb9a4b9478",
+  "stats": {
+   "bad_cameras": [],
+   "bad_sizes": [],
+   "camera_moves": 1,
+   "cameras": 2,
+   "caption_coverage": 1.0,
+   "cuts": 1,
+   "cycle": [],
+   "dead_ends": [],
+   "duplicate_cameras": [],
+   "duplicate_labels": {},
+   "duplicate_nodes": [],
+   "duplicate_objects": [],
+   "edges": 6,
+   "fast_captions": [],
+   "framed_shots": 3,
+   "invalid_durations": [],
+   "no_cameras": false,
+   "no_edges": false,
+   "no_nodes": false,
+   "no_objects": false,
+   "nodes": 7,
+   "objects": 3,
+   "occluded_shots": [],
+   "order": [
+    "start",
+    "shot1",
+    "move1",
+    "shot2",
+    "cut1",
+    "shot3",
+    "end"
+   ],
+   "orphans": [],
+   "out_of_frame": [],
+   "self_loops": [],
+   "shots": 3,
+   "small_subjects": [],
+   "tight_framing": [],
+   "timeline_coverage": 1.0,
+   "timeline_outside": false,
+   "timeline_s": 6.0,
+   "unknown_endpoints": [],
+   "unknown_node_kinds": [],
+   "unknown_object_kinds": [],
+   "unknown_refs": [],
+   "unlabelled": [],
+   "unreachable": [],
+   "unused_cameras": [],
+   "unused_objects": []
+  },
+  "timeline": [
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "end_s": 0.0,
+    "kind": "start",
+    "label": "start node",
+    "node": "start",
+    "start_s": 0.0,
+    "subject": ""
+   },
+   {
+    "camera": "camA",
+    "duration_s": 2.0,
+    "end_s": 2.0,
+    "kind": "shot",
+    "label": "hero wide",
+    "node": "shot1",
+    "start_s": 0.0,
+    "subject": "hero"
+   },
+   {
+    "camera": "camA",
+    "duration_s": 1.0,
+    "end_s": 3.0,
+    "kind": "camera-move",
+    "label": "push in",
+    "node": "move1",
+    "start_s": 2.0,
+    "subject": ""
+   },
+   {
+    "camera": "camB",
+    "duration_s": 2.0,
+    "end_s": 5.0,
+    "kind": "shot",
+    "label": "partner close",
+    "node": "shot2",
+    "start_s": 3.0,
+    "subject": "partner"
+   },
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "end_s": 5.0,
+    "kind": "cut",
+    "label": "hard cut",
+    "node": "cut1",
+    "start_s": 5.0,
+    "subject": ""
+   },
+   {
+    "camera": "camB",
+    "duration_s": 1.0,
+    "end_s": 6.0,
+    "kind": "shot",
+    "label": "lantern insert",
+    "node": "shot3",
+    "start_s": 5.0,
+    "subject": "lantern"
+   },
+   {
+    "camera": "",
+    "duration_s": 0.0,
+    "end_s": 6.0,
+    "kind": "end",
+    "label": "end node",
+    "node": "end",
+    "start_s": 6.0,
+    "subject": ""
+   }
+  ],
+  "title": "lens-demo"
+ },
+ "sha256": "ec84f36ff45cdbbf69dc4ac22423eab81e5dde48531bc7eebb75aa4c92bf9a37"
+}
