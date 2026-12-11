@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.vecavatar",
+  "purpose": "بوابة الأفاتار المتجهي: هيكل أفاتار معلن بأجزاء ومحاور وآباء وفيزيمات وإيماءات بإطارات مفتاحية وخط إشارات كلام وإيماء يُجمَّعان إلى حالة لكل إطار بوضعيات مخففة وفيزيم مندمج تجاوريًا وفتح وعرض فم ورمشات وتمايل رأس وتحويلات عبر سلسلة الآباء، وقمة الإيماءة تُحاذى للمقطع المشدّد، والمجهول والدوري وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (vecavatar vector avatar rig viseme gesture blink apex lip sync)",
+  "inputs": "board{name}, licence, title, rig, cues, duration_s, captions?, fps?, blink_period_s?, max_blink_gap_s?, apex_tolerance_ms?, coarticulation_s?, rendered? | title+rig+cues+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.wordsync",
   "purpose": "بوابة السرد المتزامن كلمةً كلمة: كلمات نص معلنة بأزمنة هدف وكلمات مسموعة مقاسة بثقة تُحاذى بمسافة التحرير، وخطأ توقيت كل كلمة بالملي ثانية وتصنيفه مبكر/متأخر/في وقته والمفقود والزائد والمستبدل وانجراف إيقاع الكلام وميل الخطأ تُقاس، وجدول إبراز كاريوكي بالكلمة النشطة لكل مدى إطارات يُجمَّع، وناقص التوقيت وخارج الخط يحظران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (wordsync word sync script heard alignment error drift karaoke highlight)",
   "inputs": "board{name}, licence, title, script, heard, duration_s, captions?, tolerance_ms?, max_drift_ms?, fps?, rendered? | title+script+heard+duration_s, accepted?",
