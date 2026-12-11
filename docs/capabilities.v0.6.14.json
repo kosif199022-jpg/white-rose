@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.blockingroom",
+  "purpose": "بوابة غرفة الحجب والبريفيز: ممثلون بإطارات مفتاحية موقّتة تُستكمل خطيًا وتُقاس مساراتهم وسرعاتهم وكاميرات ببعد بؤري بالمليمتر تُشتق زاويتا رؤيتها من حساس 36x24 وطابور لقطات متسلسل يبلّط الخط الزمني بإطارات مرجعية عند fps معلن يُجمَّع إلى تأطير موضوع لكل لقطة ومسافة زوجية وتصادم معيّن وقائمة لقطات JSON وCSV، والتصادم وخارج الإطار وفجوة الطابور والمجهول وخارج الخط يحظرون، وورقة علوية PNG ومخطط SVG وفصول وبيان قبل الشحن (blockingroom previs blocking keyframes focal lens sensor fov shot queue shotlist framing collision camera)",
+  "inputs": "board{name}, licence, title, actors, cameras, shots, duration_s, fps?, captions?, rendered? | title+actors+cameras+shots+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.claudepxl",
   "purpose": "بوابة البكسل ككود DSL: كانفس محدود بخلفية ولوحة ألوان مفتاح/عنوان/حرف/hex وإطارات بعمليات fill/clear/rect/circle/line/point تُجمَّع إلى شبكات بكسل دقيقة لكل إطار وحساب عملية/لون مجهول وهندسة سيئة ومقصوص وإفراط رسم وحبر وبكسل متغير وإعادة تشغيل، والمجهول والسيئ وخارج الخط يحظرون، وورقة PNG وSVG وفصول وبيان قبل الشحن (claudepxl pixel dsl palette ops frames replay canvas grid ink)",
   "inputs": "board{name}, licence, title, canvas, palette, frames, duration_s, captions?, rendered? | title+canvas+palette+frames+duration_s, accepted?",
