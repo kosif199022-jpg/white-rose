@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 269,
+ "count": 272,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 126,
+  "film": 129,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,42 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.moviebarcode",
+   "group": "film",
+   "module": "white_rose.moviebarcode",
+   "purpose": "بوابة الباركود اللوني للفيلم: عينات معلنة بلون متوسط لكل لحظة ولون غالب بوزن تُجمَّع إلى شريط باركود متناسب مع المدة مع RGB وHSL وHSV وإضاءة Rec.709 وعائلة لون وحرارة ومدرّج لون 12 خانة ومتوسطات مرجحة بالمدة وعناقيد عائلات وحصص داكن/ساطع/دافئ ودلتا انتقالات وقطع مفاجئ وجريانات تشبع منخفض ومسار JSON وCSV، والمكرر والسيئ وخارج الخط يحظرون، وشريط PNG بقطبي HSV ومخطط SVG وفصول وبيان قبل الشحن (moviebarcode colour barcode samples average dominant hue histogram clusters transitions strip signature tiling)",
+   "inputs": "barcode{name}, licence, title, samples, duration_s, captions?, abrupt_delta?, low_saturation?, strip_width_px?, rendered? | title+samples+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {barcode, licence, title,\nsamples, duration_s} فيُجمَّع هنا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_moviebarcode.py",
+   "sample_output": "examples/moviebarcode_demo.json"
+  },
+  {
+   "id": "film.shootcal",
+   "group": "film",
+   "module": "white_rose.shootcal",
+   "purpose": "بوابة تقويم أيام التصوير: أيام معلنة بمعالم general_call وlunch وsnack وwrap وbasecamp ومشاهد بصفحات ودقائق مقدّرة وتمثيل بأيام غير متاحة وblackout تُجمَّع إلى مجاميع مفتش اليوم وتعارضات توافر وحجز مزدوج وترتيب معالم وطول يوم وفجوة غداء وboneyard بمجاميعه وجدول سطر-واحد JSON وCSV، والمجهول والمكرر والمتعارض وخارج الخط يحظرون، وأعمدة أيام PNG ومخطط SVG وفصول وبيان قبل الشحن (shootcal shoot calendar days scenes cast milestones general_call lunch snack wrap basecamp boneyard blackout unavailable call sheet one-line)",
+   "inputs": "calendar{name}, licence, title, days, scenes, cast, duration_s, captions?, max_day_minutes?, lunch_after_minutes?, rendered? | title+days+scenes+cast+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {calendar, licence, title,\ndays, scenes, cast, duration_s} فيُجمَّع هنا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة كما\nهي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_shootcal.py",
+   "sample_output": "examples/shootcal_demo.json"
+  },
+  {
+   "id": "film.xsheet",
+   "group": "film",
+   "module": "white_rose.xsheet",
+   "purpose": "بوابة ورقة التعريض متعددة الطبقات: طبقات معلنة بمخزون رسوم ومقاطع hold وsequence وcycle وboil وtween بخطوات ones/twos/threes ووضع loop/swing وجداول تباعد even/halves/thirds ومعدِّلات repeat وreverse وmirror وtime-stretch وpegbar تُوسَّع إلى خريطة رسم لكل إطار لكل طبقة وقائمة إطارات JSON وCSV، والمجهول والمكرر والسيئ وخارج الخط يحظرون، وورقة طبقات PNG ومخطط SVG وفصول وبيان قبل الشحن (xsheet exposure sheet layers segments drawings hold sequence cycle swing boil tween spacing modifiers pegbar frames)",
+   "inputs": "sheet{name}, licence, title, layers, segments, duration_s, fps?, captions?, max_hold_frames?, rendered? | title+layers+segments+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {sheet, licence, title, layers,\nsegments, duration_s} فيُجمَّع هنا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_xsheet.py",
+   "sample_output": "examples/xsheet_demo.json"
   },
   {
    "id": "film.gitboard",
