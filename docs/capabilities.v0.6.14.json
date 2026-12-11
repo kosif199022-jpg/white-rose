@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.actlock",
+    "purpose": "بوابة قفل فصول مقطع المستودع: عقد جملة قصة واحدة قبل الرسم وفصول pain وmove وtwist وpayoff مرتبة تُبلّط المدة وتُقرأ والتعليقات صامتة وأرقام شاشة مصدرية من المستودع تُعرض حرفيًا ومربوطة بفصولها وتجميد المقبول بهاش بعد فحص ورقة اتصال وحركة وحزمة HTML مع MP4 أو GIF وانحراف مدة عن هدف معلن ومجسّات فصل عند زمن تُتحقق ضد المحسوب، وورقة كتل PNG ومخطط SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (actlock repo trailer story sentence pain move twist payoff acts muted sourced numbers verbatim frozen hash contact motion exports drift probe ship auditable)",
+    "inputs": "board{name}, licence, title, acts, numbers, duration_s, story?, probes?, captions?, target_s?, exports?, rendered? | title+acts+numbers+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.keeplist",
     "purpose": "بوابة قائمة حفظ ورقة السبرايت: عقد علامات محفوظة بأنواع face وbody وprop وcolour وعلامات وجه أولًا وقائمة مؤكدة قبل الحكم وفقد محسوب لكل إطار وحصة فقد على خلايا إطار×علامة وفقد وجه مسمّى وإصلاح من أقرب إطار محتفظ بكل المفقود مع برهان بكسلات غير ملموسة وانزلاق قدم مؤرضة مقابل ميزانية بكسل وختم حلقة يغلق ومجسّات حضور علامة تُتحقق ضد أقرب إطار، وورقة شبكة PNG ومخطط SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (keeplist sprite sheet keep list marks face first confirmed loss repair nearest keeper untouched foot slide loop seam probe ship auditable)",
     "inputs": "board{name}, licence, title, marks, frames, duration_s, probes?, captions?, fps?, confirmed?, loop?, max_foot_slide_px?, min_untouched?, rendered? | title+marks+frames+duration_s, accepted?",
