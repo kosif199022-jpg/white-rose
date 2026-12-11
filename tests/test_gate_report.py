@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 86)
+        self.assertEqual(delegates, 87)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 92)
+        self.assertEqual(delegates, 93)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 82)
+        self.assertEqual(delegates, 83)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +183,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 84)
+        self.assertEqual(delegates, 85)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -293,7 +293,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_apply_accepted(")
-        self.assertEqual(delegates, 84)
+        self.assertEqual(delegates, 85)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -311,7 +311,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 84)
+        self.assertEqual(delegates, 85)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -331,11 +331,94 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_coverage(")
-        self.assertEqual(delegates, 97)
+        self.assertEqual(delegates, 98)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
             shared.count("def gate_coverage("), 1)
+
+    def test_gate_finding_adder_flavours(self):
+        # Run-114 fold: required-guarantee flavour
+        # and declared-default flavour are not
+        # interchangeable.
+        findings = []
+        add = gate_report.gate_finding_adder(findings)
+        add("x-code", "error", "msg", "hint", "tracked")
+        self.assertEqual(
+            findings,
+            [{"code": "x-code", "severity": "error",
+              "message": "msg", "hint": "hint",
+              "guarantee": "tracked"}])
+        with self.assertRaises(TypeError):
+            add("y-code", "error", "msg", "hint")
+        declared = []
+        add = gate_report.gate_finding_adder_declared(
+            declared)
+        add("x-code", "warning", "msg", "hint")
+        add("y-code", "error", "msg", "hint", "seamed")
+        self.assertEqual(
+            [f["guarantee"] for f in declared],
+            ["declared", "seamed"])
+
+    def test_gate_findings_single_implementation(self):
+        # Run-114 fold: 39 required + 46 declared
+        # copied add closures plus the cursorloop
+        # declared delegate; Arabic _finding-builder
+        # closures stay separate.
+        root = pathlib.Path("white_rose")
+        required = declared = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            required += src.count(
+                "add = _gate_finding_adder(findings)")
+            declared += src.count(
+                "add = _gate_finding_adder_declared"
+                "(findings)")
+        self.assertEqual(required, 39)
+        self.assertEqual(declared, 47)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_finding_adder("), 1)
+        self.assertEqual(
+            shared.count(
+                "def gate_finding_adder_declared("), 1)
+
+    def test_gate_normalise_synthetic(self):
+        out = gate_report.gate_normalise(
+            {"board": {"name": "dawn"},
+             "licence": "contract-only",
+             "fps": 10, "extra": "dropped",
+             "rendered": {"sha256": "x"}},
+            "demo", ("board", "licence"),
+            lambda d: {"fps": d.get("fps", 30)})
+        self.assertEqual(
+            out,
+            {"board": {"name": "dawn"},
+             "licence": "contract-only", "fps": 10,
+             "rendered": {"sha256": "x"},
+             "status": "completed", "accepted": []})
+        with self.assertRaises(ValueError) as ctx:
+            gate_report.gate_normalise(
+                None, "demo", (), lambda d: {})
+        self.assertEqual(str(ctx.exception),
+                         "demo bundle must be a dict")
+
+    def test_gate_normalise_single_implementation(self):
+        # Run-114 fold: 37 templated _normalise
+        # bodies plus the cursorloop delegate;
+        # differently-shaped bodies stay separate.
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count(
+                "return _gate_normalise(")
+        self.assertEqual(delegates, 38)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_normalise("), 1)
 
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
