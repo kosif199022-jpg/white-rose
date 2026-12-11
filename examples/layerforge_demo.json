@@ -1,0 +1,907 @@
+{
+ "capabilities": 250,
+ "layerforge_failure": {
+  "by_code": {
+   "layerforge-licence": 1,
+   "layerforge-outside": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "bound",
+    "posed",
+    "covered",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "roles, z-order, pivot, parent chain",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "parameters, bindings, magnitude",
+     "stage": "bound",
+     "status": "covered"
+    },
+    {
+     "note": "pose transforms, clamping named",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, symmetry, inpaint",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "canvas_coverage": 0.455,
+   "layers": 7,
+   "parameters": 7,
+   "poses": 3,
+   "sha256": "7f870cf424cff5a4412023d5e1c735aecf2a12122eed3401808ab702f37ef6cd"
+  },
+  "findings": [
+   {
+    "code": "layerforge-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (pengx17/live2d-forge MIT per listing only, unverified; host outside, no code copied)",
+    "severity": "error"
+   },
+   {
+    "code": "layerforge-outside",
+    "guarantee": "layered",
+    "hint": "keep layers/poses inside",
+    "message": "layer(s) ['body'] outside the canvas, pose(s) [] outside the timeline",
+    "severity": "error"
+   }
+  ],
+  "layerforge_ready": false,
+  "layerforge_verified": true,
+  "ok": false,
+  "text": "layerforge: 2 error(s), 0 warning(s), layerforge_ready=False — BLOCKED\n[layerforge-licence] licence 'MIT' is not contract-only (pengx17/live2d-forge MIT per listing only, unverified; host outside, no code copied)\n[layerforge-outside] layer(s) ['body'] outside the canvas, pose(s) [] outside the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "layerforge_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "bound",
+    "posed",
+    "covered",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "roles, z-order, pivot, parent chain",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "parameters, bindings, magnitude",
+     "stage": "bound",
+     "status": "covered"
+    },
+    {
+     "note": "pose transforms, clamping named",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, symmetry, inpaint",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "canvas_coverage": 0.508,
+   "layers": 7,
+   "parameters": 7,
+   "poses": 3,
+   "sha256": "864c19aee15cba912264d8093cdf34cb7dde852d3e32dc66f1d43090aa323eaf"
+  },
+  "findings": [],
+  "layerforge_ready": true,
+  "layerforge_verified": true,
+  "ok": true,
+  "text": "layerforge: 0 error(s), 0 warning(s), layerforge_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "layerforge_warnings": {
+  "by_code": {
+   "layerforge-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "layered",
+    "bound",
+    "posed",
+    "covered",
+    "captioned",
+    "rendered"
+   ],
+   "pipeline": [
+    {
+     "note": "board, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "roles, z-order, pivot, parent chain",
+     "stage": "layered",
+     "status": "covered"
+    },
+    {
+     "note": "parameters, bindings, magnitude",
+     "stage": "bound",
+     "status": "covered"
+    },
+    {
+     "note": "pose transforms, clamping named",
+     "stage": "posed",
+     "status": "covered"
+    },
+    {
+     "note": "union coverage, symmetry, inpaint",
+     "stage": "covered",
+     "status": "covered"
+    },
+    {
+     "note": "coverage, reading speed",
+     "stage": "captioned",
+     "status": "covered"
+    },
+    {
+     "note": "sheet, SVG, chapters, manifest",
+     "stage": "rendered",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "canvas_coverage": 0.508,
+   "layers": 7,
+   "parameters": 7,
+   "poses": 3,
+   "sha256": "9776bb41f90b5f2cf6fa735a5076f83fe567a71639666b19b5df69a3041cb54e"
+  },
+  "findings": [
+   {
+    "code": "layerforge-unlabelled",
+    "guarantee": "layered",
+    "hint": "label every layer",
+    "message": "unlabelled layer(s) ['hair-back', 'body', 'face', 'eye-left', 'eye-right', 'mouth', 'hair-front']",
+    "severity": "warning"
+   }
+  ],
+  "layerforge_ready": true,
+  "layerforge_verified": true,
+  "ok": true,
+  "text": "layerforge: 0 error(s), 1 warning(s), layerforge_ready=True — SHIPS\n[layerforge-unlabelled] unlabelled layer(s) ['hair-back', 'body', 'face', 'eye-left', 'eye-right', 'mouth', 'hair-front']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "canvas": {
+   "height": 1000,
+   "width": 1000
+  },
+  "captions": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "text": "one drawing learns to speak",
+    "words_per_s": 1.25
+   },
+   {
+    "end_s": 8.0,
+    "start_s": 4.0,
+    "text": "layers move with every word",
+    "words_per_s": 1.25
+   }
+  ],
+  "duration_s": 8.0,
+  "layers": [
+   {
+    "area": 420000.0,
+    "bbox": [
+     200.0,
+     80.0,
+     600.0,
+     700.0
+    ],
+    "bindings": {
+     "angle_x": [
+      -30.0,
+      0.0,
+      -2.0
+     ]
+    },
+    "centre": [
+     500.0,
+     430.0
+    ],
+    "confidence": 0.95,
+    "id": "hair-back",
+    "inpaint": true,
+    "label": "back hair",
+    "occluded": true,
+    "outside": false,
+    "parent": null,
+    "pivot": [
+     500.0,
+     150.0
+    ],
+    "pivot_outside": false,
+    "role": "hair_back",
+    "z": 0
+   },
+   {
+    "area": 140000.0,
+    "bbox": [
+     300.0,
+     650.0,
+     400.0,
+     350.0
+    ],
+    "bindings": {
+     "breath": [
+      0.0,
+      -6.0,
+      0.0
+     ]
+    },
+    "centre": [
+     500.0,
+     825.0
+    ],
+    "confidence": 0.97,
+    "id": "body",
+    "inpaint": false,
+    "label": "body",
+    "occluded": false,
+    "outside": false,
+    "parent": null,
+    "pivot": [
+     500.0,
+     700.0
+    ],
+    "pivot_outside": false,
+    "role": "body",
+    "z": 1
+   },
+   {
+    "area": 180000.0,
+    "bbox": [
+     300.0,
+     150.0,
+     400.0,
+     450.0
+    ],
+    "bindings": {
+     "angle_x": [
+      40.0,
+      0.0,
+      3.0
+     ],
+     "angle_y": [
+      0.0,
+      25.0,
+      0.0
+     ]
+    },
+    "centre": [
+     500.0,
+     375.0
+    ],
+    "confidence": 0.98,
+    "id": "face",
+    "inpaint": false,
+    "label": "face",
+    "occluded": false,
+    "outside": false,
+    "parent": "body",
+    "pivot": [
+     500.0,
+     600.0
+    ],
+    "pivot_outside": false,
+    "role": "face",
+    "z": 2
+   },
+   {
+    "area": 3200.0,
+    "bbox": [
+     360.0,
+     320.0,
+     80.0,
+     40.0
+    ],
+    "bindings": {
+     "eye_open": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "gaze_x": [
+      12.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": [
+     400.0,
+     340.0
+    ],
+    "confidence": 0.96,
+    "id": "eye-left",
+    "inpaint": false,
+    "label": "left eye",
+    "occluded": false,
+    "outside": false,
+    "parent": "face",
+    "pivot": [
+     400.0,
+     340.0
+    ],
+    "pivot_outside": false,
+    "role": "eye_left",
+    "z": 5
+   },
+   {
+    "area": 3200.0,
+    "bbox": [
+     560.0,
+     320.0,
+     80.0,
+     40.0
+    ],
+    "bindings": {
+     "eye_open": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "gaze_x": [
+      12.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": [
+     600.0,
+     340.0
+    ],
+    "confidence": 0.96,
+    "id": "eye-right",
+    "inpaint": false,
+    "label": "right eye",
+    "occluded": false,
+    "outside": false,
+    "parent": "face",
+    "pivot": [
+     600.0,
+     340.0
+    ],
+    "pivot_outside": false,
+    "role": "eye_right",
+    "z": 6
+   },
+   {
+    "area": 4000.0,
+    "bbox": [
+     450.0,
+     480.0,
+     100.0,
+     40.0
+    ],
+    "bindings": {
+     "mouth_open": [
+      0.0,
+      10.0,
+      0.0
+     ]
+    },
+    "centre": [
+     500.0,
+     500.0
+    ],
+    "confidence": 0.94,
+    "id": "mouth",
+    "inpaint": false,
+    "label": "mouth",
+    "occluded": false,
+    "outside": false,
+    "parent": "face",
+    "pivot": [
+     500.0,
+     500.0
+    ],
+    "pivot_outside": false,
+    "role": "mouth",
+    "z": 7
+   },
+   {
+    "area": 96800.0,
+    "bbox": [
+     280.0,
+     90.0,
+     440.0,
+     220.0
+    ],
+    "bindings": {
+     "angle_x": [
+      45.0,
+      0.0,
+      3.0
+     ],
+     "hair_sway": [
+      20.0,
+      0.0,
+      2.0
+     ]
+    },
+    "centre": [
+     500.0,
+     200.0
+    ],
+    "confidence": 0.93,
+    "id": "hair-front",
+    "inpaint": false,
+    "label": "front hair",
+    "occluded": false,
+    "outside": false,
+    "parent": "face",
+    "pivot": [
+     500.0,
+     140.0
+    ],
+    "pivot_outside": false,
+    "role": "hair_front",
+    "z": 8
+   }
+  ],
+  "max_binding_px": 120.0,
+  "min_confidence": 0.7,
+  "parameters": [
+   {
+    "default": 0.0,
+    "id": "angle_x",
+    "label": "head angle x",
+    "max": 30.0,
+    "min": -30.0
+   },
+   {
+    "default": 0.0,
+    "id": "angle_y",
+    "label": "head angle y",
+    "max": 20.0,
+    "min": -20.0
+   },
+   {
+    "default": 1.0,
+    "id": "eye_open",
+    "label": "eye open",
+    "max": 1.0,
+    "min": 0.0
+   },
+   {
+    "default": 0.0,
+    "id": "mouth_open",
+    "label": "mouth open",
+    "max": 1.0,
+    "min": 0.0
+   },
+   {
+    "default": 0.0,
+    "id": "hair_sway",
+    "label": "hair sway",
+    "max": 1.0,
+    "min": -1.0
+   },
+   {
+    "default": 0.0,
+    "id": "breath",
+    "label": "breath",
+    "max": 1.0,
+    "min": 0.0
+   },
+   {
+    "default": 0.0,
+    "id": "gaze_x",
+    "label": "gaze x",
+    "max": 1.0,
+    "min": -1.0
+   }
+  ],
+  "poses": [
+   {
+    "at_s": 0.0,
+    "id": "neutral",
+    "label": "neutral",
+    "outside": false,
+    "transforms": [
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "hair-back",
+      "pivot_moved": [
+       500.0,
+       150.0
+      ],
+      "role": "hair_back",
+      "rot_deg": 0.0,
+      "z": 0
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "body",
+      "pivot_moved": [
+       500.0,
+       700.0
+      ],
+      "role": "body",
+      "rot_deg": 0.0,
+      "z": 1
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "face",
+      "pivot_moved": [
+       500.0,
+       600.0
+      ],
+      "role": "face",
+      "rot_deg": 0.0,
+      "z": 2
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "eye-left",
+      "pivot_moved": [
+       400.0,
+       340.0
+      ],
+      "role": "eye_left",
+      "rot_deg": 0.0,
+      "z": 5
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "eye-right",
+      "pivot_moved": [
+       600.0,
+       340.0
+      ],
+      "role": "eye_right",
+      "rot_deg": 0.0,
+      "z": 6
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "mouth",
+      "pivot_moved": [
+       500.0,
+       500.0
+      ],
+      "role": "mouth",
+      "rot_deg": 0.0,
+      "z": 7
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "hair-front",
+      "pivot_moved": [
+       500.0,
+       140.0
+      ],
+      "role": "hair_front",
+      "rot_deg": 0.0,
+      "z": 8
+     }
+    ],
+    "values": {}
+   },
+   {
+    "at_s": 4.0,
+    "id": "speak",
+    "label": "speaking turn",
+    "outside": false,
+    "transforms": [
+     {
+      "dx": -15.0,
+      "dy": 0.0,
+      "id": "hair-back",
+      "pivot_moved": [
+       485.0,
+       150.0
+      ],
+      "role": "hair_back",
+      "rot_deg": -1.0,
+      "z": 0
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "body",
+      "pivot_moved": [
+       500.0,
+       700.0
+      ],
+      "role": "body",
+      "rot_deg": 0.0,
+      "z": 1
+     },
+     {
+      "dx": 20.0,
+      "dy": 0.0,
+      "id": "face",
+      "pivot_moved": [
+       520.0,
+       600.0
+      ],
+      "role": "face",
+      "rot_deg": 1.5,
+      "z": 2
+     },
+     {
+      "dx": 20.0,
+      "dy": 0.0,
+      "id": "eye-left",
+      "pivot_moved": [
+       420.0,
+       340.0
+      ],
+      "role": "eye_left",
+      "rot_deg": 1.5,
+      "z": 5
+     },
+     {
+      "dx": 20.0,
+      "dy": 0.0,
+      "id": "eye-right",
+      "pivot_moved": [
+       620.0,
+       340.0
+      ],
+      "role": "eye_right",
+      "rot_deg": 1.5,
+      "z": 6
+     },
+     {
+      "dx": 20.0,
+      "dy": 10.0,
+      "id": "mouth",
+      "pivot_moved": [
+       520.0,
+       510.0
+      ],
+      "role": "mouth",
+      "rot_deg": 1.5,
+      "z": 7
+     },
+     {
+      "dx": 52.5,
+      "dy": 0.0,
+      "id": "hair-front",
+      "pivot_moved": [
+       552.5,
+       140.0
+      ],
+      "role": "hair_front",
+      "rot_deg": 4.0,
+      "z": 8
+     }
+    ],
+    "values": {
+     "angle_x": 30.0,
+     "hair_sway": 1.0,
+     "mouth_open": 1.0
+    }
+   },
+   {
+    "at_s": 8.0,
+    "id": "rest",
+    "label": "rest",
+    "outside": false,
+    "transforms": [
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "hair-back",
+      "pivot_moved": [
+       500.0,
+       150.0
+      ],
+      "role": "hair_back",
+      "rot_deg": 0.0,
+      "z": 0
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "body",
+      "pivot_moved": [
+       500.0,
+       700.0
+      ],
+      "role": "body",
+      "rot_deg": 0.0,
+      "z": 1
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "face",
+      "pivot_moved": [
+       500.0,
+       600.0
+      ],
+      "role": "face",
+      "rot_deg": 0.0,
+      "z": 2
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "eye-left",
+      "pivot_moved": [
+       400.0,
+       340.0
+      ],
+      "role": "eye_left",
+      "rot_deg": 0.0,
+      "z": 5
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "eye-right",
+      "pivot_moved": [
+       600.0,
+       340.0
+      ],
+      "role": "eye_right",
+      "rot_deg": 0.0,
+      "z": 6
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "mouth",
+      "pivot_moved": [
+       500.0,
+       500.0
+      ],
+      "role": "mouth",
+      "rot_deg": 0.0,
+      "z": 7
+     },
+     {
+      "dx": 0.0,
+      "dy": 0.0,
+      "id": "hair-front",
+      "pivot_moved": [
+       500.0,
+       140.0
+      ],
+      "role": "hair_front",
+      "rot_deg": 0.0,
+      "z": 8
+     }
+    ],
+    "values": {}
+   }
+  ],
+  "sha256": "864c19aee15cba912264d8093cdf34cb7dde852d3e32dc66f1d43090aa323eaf",
+  "stats": {
+   "canvas_coverage": 0.508,
+   "caption_coverage": 1.0,
+   "clamped": [],
+   "duplicate_layers": [],
+   "duplicate_parameters": [],
+   "duplicate_pose_times": 0,
+   "duplicate_poses": [],
+   "duplicate_z": [],
+   "eye_area_ratio": 1.0,
+   "fast_captions": [],
+   "inpaint_layers": [
+    "hair-back"
+   ],
+   "large_bindings": [],
+   "layers": 7,
+   "low_confidence": [],
+   "min_confidence_seen": 0.93,
+   "missing_roles": [],
+   "mouth_offset_px": 0.0,
+   "no_layers": false,
+   "occluded_no_inpaint": [],
+   "outside": [],
+   "parameters": 7,
+   "parent_cycles": [],
+   "pivot_outside": [],
+   "pose_outside": [],
+   "poses": 3,
+   "poses_out_of_order": 0,
+   "roles": [
+    "body",
+    "eye_left",
+    "eye_right",
+    "face",
+    "hair_back",
+    "hair_front",
+    "mouth"
+   ],
+   "symmetry_error_px": 0.0,
+   "unbound": [],
+   "union_area": 508000.0,
+   "unknown_parameters": [],
+   "unknown_parents": [],
+   "unknown_roles": [],
+   "unlabelled": [],
+   "unused_parameters": []
+  },
+  "title": "dawn-demo"
+ },
+ "sha256": "eb5345701488b54fb825a7eccbbea2b849d7a3f9cabaa4b2afcff54a3cea6656"
+}
