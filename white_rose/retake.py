@@ -45,6 +45,9 @@ import math
 import struct
 import wave
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
@@ -496,11 +499,8 @@ def _normalise(bundle):
     film = bundle.get("film") \
         if isinstance(bundle.get("film"), dict) else {}
     rendered = dict(bundle.get("rendered") or {})
-    accepted = []
-    for entry in bundle.get("accepted", []) or []:
-        entry = entry if isinstance(entry, dict) else {}
-        accepted.append({"code": entry.get("code"),
-                         "reason": entry.get("reason")})
+    accepted = _gate_accepted_list(
+        bundle.get("accepted", []))
     return {"film": {"name": film.get("name")},
             "source": bundle.get("source"),
             "script": bundle.get("script"),

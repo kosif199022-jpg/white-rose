@@ -55,6 +55,9 @@ import unicodedata
 
 from . import font_qa
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_accepted_list as \
+    _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
@@ -534,11 +537,8 @@ def _normalise(d):
     font = d.get("font") if isinstance(d.get("font"), dict) \
         else {}
     measured = dict(d.get("measured") or {})
-    accepted = []
-    for a in d.get("accepted", []) or []:
-        a = a if isinstance(a, dict) else {}
-        accepted.append({"code": a.get("code"),
-                         "reason": a.get("reason")})
+    accepted = _gate_accepted_list(
+        d.get("accepted", []))
     return {"film": {"name": film.get("name")},
             "source": d.get("source"),
             "font": {"family": font.get("family"),
