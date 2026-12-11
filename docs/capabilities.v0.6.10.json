@@ -119,6 +119,13 @@
     "external_calls": false
   },
   {
+    "id": "film.axisline",
+    "purpose": "بوابة خط المحور وقاعدة 180 درجة: حجب معلن بالمتر بأشخاص ومحاور ولقطات بموضع كاميرا وبعد بؤري يُجمَّع إلى جانب كاميرا بإشارة حاصل الضرب الاتجاهي وعبور بلا محايدة أو إعادة تأسيس يحظر وكاميرا على المحور تحظر وترتيب شاشة لا ينقلب وخطوط نظر تطابق الشريك وعدسة تحوي طرفي المحور، وورقة لقطات PNG ومخطط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (axisline 180 degree rule axis crossing screen direction eyeline neutral reset on-axis camera side focal field of view blocking continuity auditable)",
+    "inputs": "board{name}, licence, title, subjects, axes, shots, duration_s, captions?, rendered? | title+subjects+axes+shots+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.xsheet",
     "purpose": "بوابة ورقة التعريض متعددة الطبقات: طبقات معلنة بمخزون رسوم ومقاطع hold وsequence وcycle وboil وtween بخطوات ones/twos/threes ووضع loop/swing وجداول تباعد even/halves/thirds ومعدِّلات repeat وreverse وmirror وtime-stretch وpegbar تُوسَّع إلى خريطة رسم لكل إطار لكل طبقة وقائمة إطارات JSON وCSV، والمجهول والمكرر والسيئ وخارج الخط يحظرون، وورقة طبقات PNG ومخطط SVG وفصول وبيان قبل الشحن (xsheet exposure sheet layers segments drawings hold sequence cycle swing boil tween spacing modifiers pegbar frames)",
     "inputs": "sheet{name}, licence, title, layers, segments, duration_s, fps?, captions?, max_hold_frames?, rendered? | title+layers+segments+duration_s, accepted?",
