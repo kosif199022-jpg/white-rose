@@ -668,7 +668,7 @@ class BonedryRegistryTests(unittest.TestCase):
         self.assertIn("film.bonedry", bonedry.HANDLERS)
         self.assertIn("film.bonedry", bonedry.INFO)
         if "film.bonedry" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 274)
+            self.assertEqual(len(core.HANDLERS), 275)
             plan = core.plan(
                 "هيكل عظام مفاصل سلسلة حركية إجرائية "
                 "تماس قدم bonedry skeleton IK chain")
