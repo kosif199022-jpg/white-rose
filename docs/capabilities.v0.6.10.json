@@ -63,6 +63,20 @@
   "external_calls": false
  },
  {
+  "id": "film.voiceprof",
+  "purpose": "بوابة اتساق ملفات الصوت: ملفات راوٍ معلنة بهدف حدة وسرعة كلام وعلو ولغة وسماحيات وسطور مقاسة، وانحراف كل سطر عن هدف ملفه بأنصاف النغمات والنسبة ووحدات LU واتساق كل ملف وانجراف النصفين والتبديلات وحصة المهيمن تُقاس، والمجهول ملفه وخارج الخط وناقص القياس يحظرون وخارج السماحية والانجراف يحذّران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (voiceprof voice profile pitch rate loudness tolerance consistency drift switches dominant)",
+  "inputs": "board{name}, licence, title, profiles, lines, duration_s, captions?, max_switches?, max_pitch_drift?, max_rate_drift_pct?, rendered? | title+profiles+lines+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
+  "id": "film.narrsync",
+  "purpose": "بوابة مزامنة السرد مع الصورة: سطور سرد معلنة بفتحة صورة ومشهد مرساة وصوت ولقطة توليف مقاسة وزمن مهمة تُوضَع بترتيب الإعلان لا قبل الفتحة ولا داخل اللقطة السابقة، والانجراف التراكمي ونسبة الملاءمة وعامل إعادة التوقيت وفيض المشهد وسرعة القراءة تُقاس، ومهام التوليف تُجدوَل على عمال متوازين بزمن إتمام وأحمال وتسريع، والمفقود لقطته والمجهول مشهده وخارج الخط يحظرون، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (narrsync narration sync slot take drift retime scene overflow worker makespan speedup)",
+  "inputs": "board{name}, licence, title, lines, scenes, duration_s, captions?, workers?, max_drift_s?, max_retime?, max_cps?, min_gap_s?, rendered? | title+lines+scenes+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.bisub",
   "purpose": "بوابة مراجعة الترجمة ثنائية اللغة: مسارا إشارات مصدر وهدف ومسرد مصطلحات، كل إشارة مصدر تُقرن بأكبر هدف تداخلًا، ونسبة التداخل والإزاحة والمدة والحروف وسرعتا القراءة تُقاس، ومطابقة الأرقام وضربات المسرد وغير المترجم تُراجع، وغير المقترن وخارج الخط يحظران، وتغطية التعليقات تُقاس، وورقة PNG وخريطة SVG وفصول وبيان قبل الشحن (bisub bilingual subtitle review pair overlap glossary numbers untranslated)",
   "inputs": "board{name}, licence, title, source_cues, target_cues, glossary, duration_s, source_lang?, target_lang?, max_cps?, max_offset_s?, min_char_ratio?, max_char_ratio?, captions?, rendered? | title+source_cues+target_cues+glossary+duration_s, accepted?",
