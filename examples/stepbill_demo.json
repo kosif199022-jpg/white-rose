@@ -1,0 +1,572 @@
+{
+  "capabilities": 276,
+  "sample_application": {
+    "budget": 200.0,
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "every step shows its bill",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "draft stays editable after export",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "sha256": "5c56ceb31d0d74d973994d8f34cc978ac39c1271472923d4e36c6eb143117c46",
+    "stages": [
+      {
+        "attempts": 1,
+        "cap": 20.0,
+        "cap_use": 0.25,
+        "cost": 5.0,
+        "failed": 0,
+        "id": "script",
+        "kind": "script",
+        "label": "script stage",
+        "order": 1,
+        "over_cap": false,
+        "retry_cost": 0.0,
+        "steps": [
+          "s1"
+        ]
+      },
+      {
+        "attempts": 3,
+        "cap": 40.0,
+        "cap_use": 0.6,
+        "cost": 24.0,
+        "failed": 0,
+        "id": "character",
+        "kind": "character",
+        "label": "character stage",
+        "order": 2,
+        "over_cap": false,
+        "retry_cost": 8.0,
+        "steps": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "attempts": 1,
+        "cap": 30.0,
+        "cap_use": 0.333333,
+        "cost": 10.0,
+        "failed": 0,
+        "id": "scene",
+        "kind": "scene",
+        "label": "scene stage",
+        "order": 3,
+        "over_cap": false,
+        "retry_cost": 0.0,
+        "steps": [
+          "sc1"
+        ]
+      },
+      {
+        "attempts": 5,
+        "cap": 60.0,
+        "cap_use": 0.333333,
+        "cost": 20.0,
+        "failed": 0,
+        "id": "frame",
+        "kind": "frame",
+        "label": "frame stage",
+        "order": 4,
+        "over_cap": false,
+        "retry_cost": 12.0,
+        "steps": [
+          "f1",
+          "f2"
+        ]
+      },
+      {
+        "attempts": 3,
+        "cap": 120.0,
+        "cap_use": 0.625,
+        "cost": 75.0,
+        "failed": 0,
+        "id": "clip",
+        "kind": "clip",
+        "label": "clip stage",
+        "order": 5,
+        "over_cap": false,
+        "retry_cost": 25.0,
+        "steps": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "attempts": 1,
+        "cap": 10.0,
+        "cap_use": 0.2,
+        "cost": 2.0,
+        "failed": 0,
+        "id": "export",
+        "kind": "export",
+        "label": "export stage",
+        "order": 6,
+        "over_cap": false,
+        "retry_cost": 0.0,
+        "steps": [
+          "e1"
+        ]
+      }
+    ],
+    "stats": {
+      "attempts": 14,
+      "bad_stages": [],
+      "bad_steps": [],
+      "bad_tracks": [],
+      "budget_remaining": 64.0,
+      "budget_use": 0.68,
+      "caption_coverage": 1.0,
+      "duplicate_labels": {},
+      "duplicate_orders": [],
+      "duplicate_stages": [],
+      "duplicate_steps": [],
+      "duplicate_tracks": [],
+      "empty_stages": [],
+      "failed_charged": [],
+      "failed_in_draft": [],
+      "failed_steps": [],
+      "fast_captions": [],
+      "high_retries": [],
+      "kind_mix": {
+        "character": 1,
+        "clip": 1,
+        "export": 1,
+        "frame": 1,
+        "scene": 1,
+        "script": 1
+      },
+      "no_budget": false,
+      "no_export_stage": false,
+      "no_stages": false,
+      "no_steps": false,
+      "no_tracks": false,
+      "not_editable": [],
+      "over_budget": false,
+      "retry_cost": 45.0,
+      "retry_share": 0.330882,
+      "stages": 6,
+      "stages_over_cap": [],
+      "status_mix": {
+        "completed": 9
+      },
+      "steps": 9,
+      "timeline_outside": [],
+      "total_cost": 136.0,
+      "track_mix": {
+        "audio": 1,
+        "caption": 1,
+        "video": 1
+      },
+      "tracks": 3,
+      "unknown_stages": [],
+      "unknown_steps": [],
+      "unlabelled": [],
+      "zero_cost_completed": []
+    },
+    "steps": [
+      {
+        "asset": "script",
+        "attempts": 1,
+        "cost": 5.0,
+        "id": "s1",
+        "label": "write script",
+        "retry_cost": 0.0,
+        "stage": "script",
+        "status": "completed",
+        "tracks": [],
+        "unit_cost": 5.0
+      },
+      {
+        "asset": "ana",
+        "attempts": 2,
+        "cost": 16.0,
+        "id": "c1",
+        "label": "cast ana",
+        "retry_cost": 8.0,
+        "stage": "character",
+        "status": "completed",
+        "tracks": [],
+        "unit_cost": 8.0
+      },
+      {
+        "asset": "omar",
+        "attempts": 1,
+        "cost": 8.0,
+        "id": "c2",
+        "label": "cast omar",
+        "retry_cost": 0.0,
+        "stage": "character",
+        "status": "completed",
+        "tracks": [],
+        "unit_cost": 8.0
+      },
+      {
+        "asset": "home",
+        "attempts": 1,
+        "cost": 10.0,
+        "id": "sc1",
+        "label": "build home",
+        "retry_cost": 0.0,
+        "stage": "scene",
+        "status": "completed",
+        "tracks": [],
+        "unit_cost": 10.0
+      },
+      {
+        "asset": "shot1",
+        "attempts": 3,
+        "cost": 12.0,
+        "id": "f1",
+        "label": "frame one",
+        "retry_cost": 8.0,
+        "stage": "frame",
+        "status": "completed",
+        "tracks": [
+          "t-caption"
+        ],
+        "unit_cost": 4.0
+      },
+      {
+        "asset": "shot2",
+        "attempts": 2,
+        "cost": 8.0,
+        "id": "f2",
+        "label": "frame two",
+        "retry_cost": 4.0,
+        "stage": "frame",
+        "status": "completed",
+        "tracks": [
+          "t-caption"
+        ],
+        "unit_cost": 4.0
+      },
+      {
+        "asset": "clip1",
+        "attempts": 2,
+        "cost": 50.0,
+        "id": "v1",
+        "label": "clip one",
+        "retry_cost": 25.0,
+        "stage": "clip",
+        "status": "completed",
+        "tracks": [
+          "t-video"
+        ],
+        "unit_cost": 25.0
+      },
+      {
+        "asset": "clip2",
+        "attempts": 1,
+        "cost": 25.0,
+        "id": "v2",
+        "label": "clip two",
+        "retry_cost": 0.0,
+        "stage": "clip",
+        "status": "completed",
+        "tracks": [
+          "t-video"
+        ],
+        "unit_cost": 25.0
+      },
+      {
+        "asset": "draft",
+        "attempts": 1,
+        "cost": 2.0,
+        "id": "e1",
+        "label": "export draft",
+        "retry_cost": 0.0,
+        "stage": "export",
+        "status": "completed",
+        "tracks": [
+          "t-audio"
+        ],
+        "unit_cost": 2.0
+      }
+    ],
+    "title": "stepbill-demo",
+    "tracks": [
+      {
+        "cost": 75.0,
+        "editable": true,
+        "id": "t-video",
+        "kind": "video",
+        "label": "video track",
+        "steps": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "cost": 2.0,
+        "editable": true,
+        "id": "t-audio",
+        "kind": "audio",
+        "label": "audio track",
+        "steps": [
+          "e1"
+        ]
+      },
+      {
+        "cost": 20.0,
+        "editable": true,
+        "id": "t-caption",
+        "kind": "caption",
+        "label": "caption track",
+        "steps": [
+          "f1",
+          "f2"
+        ]
+      }
+    ]
+  },
+  "sha256": "18cf18b2048949495f6e20d43f893e79a57ccb4ae9afb55616ffd569a08a6794",
+  "stepbill_failure": {
+    "by_code": {
+      "stepbill-caption-coverage": 1,
+      "stepbill-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stages",
+        "steps",
+        "budget",
+        "retries",
+        "draft",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production ledger, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, orders, caps",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "attempts x unit cost per step",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "total, remainder, over-budget block",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "retry waste, failed-but-charged",
+          "stage": "retries",
+          "status": "covered"
+        },
+        {
+          "note": "editable tracks, failed step blocks",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "budget_remaining": 64.0,
+      "sha256": "ea7f50a0bd18229e6cbb0a7a7f07e674f9c796123b6d71841a57ba5a2178992e",
+      "stages": 6,
+      "steps": 9,
+      "total_cost": 136.0,
+      "tracks": 3
+    },
+    "findings": [
+      {
+        "code": "stepbill-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (ArcReel/ArcReel, AGPL-3.0 per listing, copyleft record-only lead; house pattern keeps the host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "stepbill-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "stepbill_ready": false,
+    "stepbill_verified": true,
+    "text": "stepbill: 2 error(s), 0 warning(s), stepbill_ready=False — BLOCKED\n[stepbill-licence] licence 'MIT' is not contract-only (ArcReel/ArcReel, AGPL-3.0 per listing, copyleft record-only lead; house pattern keeps the host outside, no code or text copied)\n[stepbill-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "stepbill_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stages",
+        "steps",
+        "budget",
+        "retries",
+        "draft",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production ledger, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, orders, caps",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "attempts x unit cost per step",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "total, remainder, over-budget block",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "retry waste, failed-but-charged",
+          "stage": "retries",
+          "status": "covered"
+        },
+        {
+          "note": "editable tracks, failed step blocks",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "budget_remaining": 64.0,
+      "sha256": "5c56ceb31d0d74d973994d8f34cc978ac39c1271472923d4e36c6eb143117c46",
+      "stages": 6,
+      "steps": 9,
+      "total_cost": 136.0,
+      "tracks": 3
+    },
+    "findings": [],
+    "ok": true,
+    "stepbill_ready": true,
+    "stepbill_verified": true,
+    "text": "stepbill: 0 error(s), 0 warning(s), stepbill_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "stepbill_warnings": {
+    "by_code": {
+      "stepbill-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stages",
+        "steps",
+        "budget",
+        "retries",
+        "draft",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "production ledger, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, orders, caps",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "attempts x unit cost per step",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "total, remainder, over-budget block",
+          "stage": "budget",
+          "status": "covered"
+        },
+        {
+          "note": "retry waste, failed-but-charged",
+          "stage": "retries",
+          "status": "covered"
+        },
+        {
+          "note": "editable tracks, failed step blocks",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "budget_remaining": 64.0,
+      "sha256": "097730c6acfbe2936a84352b582d133a45703e11f3146d7fdc0d29edcba2e989",
+      "stages": 6,
+      "steps": 9,
+      "total_cost": 136.0,
+      "tracks": 3
+    },
+    "findings": [
+      {
+        "code": "stepbill-unlabelled",
+        "guarantee": "stages",
+        "hint": "label every stage/step/track",
+        "message": "unlabelled id(s) ['script', 'character', 'scene', 'frame', 'clip', 'export']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "stepbill_ready": true,
+    "stepbill_verified": true,
+    "text": "stepbill: 0 error(s), 1 warning(s), stepbill_ready=True — SHIPS\n[stepbill-unlabelled] unlabelled id(s) ['script', 'character', 'scene', 'frame', 'clip', 'export']",
+    "waived": [],
+    "warnings": 1
+  }
+}
