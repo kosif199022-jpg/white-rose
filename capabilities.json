@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 273,
+ "count": 274,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 130,
+  "film": 131,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.slatelog",
+   "group": "film",
+   "module": "white_rose.slatelog",
+   "purpose": "بوابة سجل الكلاكيت واللقطات: سطور سيناريو معلنة بحوار وحركة وأثمان صفحة وإعدادات master وcoverage بمديات سطور وخارج كادر ولقطات بتقييمات circle وkeep وhold وng وتقارير كاميرا لكل لقطة تُجمَّع إلى تغطية لكل سطر وتصدير ALE JSON وCSV ومصالحة wrap، والمجهول والمكرر وحوار بلا تغطية وإعداد بلا لقطة صالحة ودائرة بلا تقرير كاميرا يحظرون، وورقة إعدادات PNG ومخطط SVG وفصول وبيان قبل الشحن (slatelog lined script take log slate coverage spans off-camera circle keep hold ng camera report ale wrap reconciliation)",
+   "inputs": "log{name}, licence, title, lines, setups, takes, cameras, duration_s, captions?, rendered? | title+lines+setups+takes+cameras+duration_s, accepted?",
+   "doc": "حزمة كاملة، أو {log, licence, title, lines,\nsetups, takes, cameras, duration_s} فيُجمَّع\nهنا (mode: \"measure\")؛ بلا مخرج تُحكم الحزمة\nكما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_slatelog.py",
+   "sample_output": "examples/slatelog_demo.json"
   },
   {
    "id": "film.scriptbreak",
