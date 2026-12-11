@@ -1,0 +1,573 @@
+{
+  "capabilities": 272,
+  "moviebarcode_failure": {
+    "by_code": {
+      "moviebarcode-caption-coverage": 1,
+      "moviebarcode-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "barcode, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, spans, dominant weight measured",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "HSL/HSV, luminance, family, temperature",
+          "stage": "colour",
+          "status": "covered"
+        },
+        {
+          "note": "strip geometry, gaps, overlaps",
+          "stage": "barcode",
+          "status": "covered"
+        },
+        {
+          "note": "hue histogram, weighted means, clusters",
+          "stage": "signature",
+          "status": "covered"
+        },
+        {
+          "note": "deltas, abrupt cuts, low-sat runs",
+          "stage": "transitions",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "abrupt_cuts": 0,
+      "mean_saturation": 0.630854,
+      "samples": 6,
+      "sha256": "eafac00be37b07e3a08069e6957ca76d9fc2606d17e7f644fce3ad766c6f402a",
+      "tiling_coverage": 1.0
+    },
+    "findings": [
+      {
+        "code": "moviebarcode-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (shreyanbruh/moviesigdb, PyPI moviesigdb 0.1.0, licence UNVERIFIED; house pattern keeps the host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "moviebarcode-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "moviebarcode_ready": false,
+    "moviebarcode_verified": true,
+    "ok": false,
+    "text": "moviebarcode: 2 error(s), 0 warning(s), moviebarcode_ready=False — BLOCKED\n[moviebarcode-licence] licence 'MIT' is not contract-only (shreyanbruh/moviesigdb, PyPI moviesigdb 0.1.0, licence UNVERIFIED; house pattern keeps the host outside, no code copied)\n[moviebarcode-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "moviebarcode_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "barcode, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, spans, dominant weight measured",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "HSL/HSV, luminance, family, temperature",
+          "stage": "colour",
+          "status": "covered"
+        },
+        {
+          "note": "strip geometry, gaps, overlaps",
+          "stage": "barcode",
+          "status": "covered"
+        },
+        {
+          "note": "hue histogram, weighted means, clusters",
+          "stage": "signature",
+          "status": "covered"
+        },
+        {
+          "note": "deltas, abrupt cuts, low-sat runs",
+          "stage": "transitions",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "abrupt_cuts": 0,
+      "mean_saturation": 0.630854,
+      "samples": 6,
+      "sha256": "56da269f0da630ff6e827c427d229c06dce7c25000f9da7df668ee1bd48cf15c",
+      "tiling_coverage": 1.0
+    },
+    "findings": [],
+    "moviebarcode_ready": true,
+    "moviebarcode_verified": true,
+    "ok": true,
+    "text": "moviebarcode: 0 error(s), 0 warning(s), moviebarcode_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "moviebarcode_warnings": {
+    "by_code": {
+      "moviebarcode-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "barcode, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, spans, dominant weight measured",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "HSL/HSV, luminance, family, temperature",
+          "stage": "colour",
+          "status": "covered"
+        },
+        {
+          "note": "strip geometry, gaps, overlaps",
+          "stage": "barcode",
+          "status": "covered"
+        },
+        {
+          "note": "hue histogram, weighted means, clusters",
+          "stage": "signature",
+          "status": "covered"
+        },
+        {
+          "note": "deltas, abrupt cuts, low-sat runs",
+          "stage": "transitions",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "abrupt_cuts": 0,
+      "mean_saturation": 0.630854,
+      "samples": 6,
+      "sha256": "39f98d310bed5d716b256f1c321e13eccb7dad30ca92a8ee76a30c08bfc933f8",
+      "tiling_coverage": 1.0
+    },
+    "findings": [
+      {
+        "code": "moviebarcode-unlabelled",
+        "guarantee": "samples",
+        "hint": "label every sample",
+        "message": "unlabelled id(s) ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']",
+        "severity": "warning"
+      }
+    ],
+    "moviebarcode_ready": true,
+    "moviebarcode_verified": true,
+    "ok": true,
+    "text": "moviebarcode: 0 error(s), 1 warning(s), moviebarcode_ready=True — SHIPS\n[moviebarcode-unlabelled] unlabelled id(s) ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "abrupt_delta": 0.45,
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "night colours drift toward dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "gold light closes the piece",
+        "words_per_s": 0.833333
+      }
+    ],
+    "clusters": [
+      {
+        "duration_s": 4.0,
+        "family": "blue",
+        "mean_color": "#263E84",
+        "samples": 2,
+        "share": 0.333333
+      },
+      {
+        "duration_s": 4.0,
+        "family": "cyan",
+        "mean_color": "#32929A",
+        "samples": 2,
+        "share": 0.333333
+      },
+      {
+        "duration_s": 2.0,
+        "family": "orange",
+        "mean_color": "#E9C46A",
+        "samples": 1,
+        "share": 0.166667
+      },
+      {
+        "duration_s": 2.0,
+        "family": "yellow",
+        "mean_color": "#7FB069",
+        "samples": 1,
+        "share": 0.166667
+      }
+    ],
+    "duration_s": 12.0,
+    "low_saturation": 0.12,
+    "samples": [
+      {
+        "color": "#20306E",
+        "dominant": "#20306E",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 2.0,
+        "family": "blue",
+        "hsl": [
+          227.692308,
+          0.549296,
+          0.278431
+        ],
+        "hsv": [
+          227.692308,
+          0.709091,
+          0.431373
+        ],
+        "hue_deg": 227.692308,
+        "id": "m1",
+        "label": "night open",
+        "lightness": 0.278431,
+        "luminance": 0.19245,
+        "rgb": [
+          32,
+          48,
+          110
+        ],
+        "saturation": 0.709091,
+        "start_s": 0.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 0.0,
+        "temperature": "cool",
+        "value": 0.431373
+      },
+      {
+        "color": "#2B4C9B",
+        "dominant": "#2B4C9B",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 4.0,
+        "family": "blue",
+        "hsl": [
+          222.321429,
+          0.565657,
+          0.388235
+        ],
+        "hsv": [
+          222.321429,
+          0.722581,
+          0.607843
+        ],
+        "hue_deg": 222.321429,
+        "id": "m2",
+        "label": "street blue",
+        "lightness": 0.388235,
+        "luminance": 0.292894,
+        "rgb": [
+          43,
+          76,
+          155
+        ],
+        "saturation": 0.722581,
+        "start_s": 2.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 166.666667,
+        "temperature": "cool",
+        "value": 0.607843
+      },
+      {
+        "color": "#2E7FA8",
+        "dominant": "#2E7FA8",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 6.0,
+        "family": "cyan",
+        "hsl": [
+          200.163934,
+          0.570093,
+          0.419608
+        ],
+        "hsv": [
+          200.163934,
+          0.72619,
+          0.658824
+        ],
+        "hue_deg": 200.163934,
+        "id": "m3",
+        "label": "river teal",
+        "lightness": 0.419608,
+        "luminance": 0.442116,
+        "rgb": [
+          46,
+          127,
+          168
+        ],
+        "saturation": 0.72619,
+        "start_s": 4.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 333.333333,
+        "temperature": "cool",
+        "value": 0.658824
+      },
+      {
+        "color": "#35A58C",
+        "dominant": "#35A58C",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 8.0,
+        "family": "cyan",
+        "hsl": [
+          166.607143,
+          0.513761,
+          0.427451
+        ],
+        "hsv": [
+          166.607143,
+          0.678788,
+          0.647059
+        ],
+        "hue_deg": 166.607143,
+        "id": "m4",
+        "label": "market green",
+        "lightness": 0.427451,
+        "luminance": 0.546603,
+        "rgb": [
+          53,
+          165,
+          140
+        ],
+        "saturation": 0.678788,
+        "start_s": 6.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 500.0,
+        "temperature": "cool",
+        "value": 0.647059
+      },
+      {
+        "color": "#7FB069",
+        "dominant": "#7FB069",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 10.0,
+        "family": "yellow",
+        "hsl": [
+          101.408451,
+          0.310044,
+          0.55098
+        ],
+        "hsv": [
+          101.408451,
+          0.403409,
+          0.690196
+        ],
+        "hue_deg": 101.408451,
+        "id": "m5",
+        "label": "garden light",
+        "lightness": 0.55098,
+        "luminance": 0.629241,
+        "rgb": [
+          127,
+          176,
+          105
+        ],
+        "saturation": 0.403409,
+        "start_s": 8.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 666.666667,
+        "temperature": "warm",
+        "value": 0.690196
+      },
+      {
+        "color": "#E9C46A",
+        "dominant": "#E9C46A",
+        "dominant_weight": 0.6,
+        "duration_s": 2.0,
+        "end_s": 12.0,
+        "family": "orange",
+        "hsl": [
+          42.519685,
+          0.74269,
+          0.664706
+        ],
+        "hsv": [
+          42.519685,
+          0.545064,
+          0.913725
+        ],
+        "hue_deg": 42.519685,
+        "id": "m6",
+        "label": "sunset gold",
+        "lightness": 0.664706,
+        "luminance": 0.773993,
+        "rgb": [
+          233,
+          196,
+          106
+        ],
+        "saturation": 0.545064,
+        "start_s": 10.0,
+        "strip_width_px": 166.666667,
+        "strip_x_px": 833.333333,
+        "temperature": "warm",
+        "value": 0.913725
+      }
+    ],
+    "sha256": "56da269f0da630ff6e827c427d229c06dce7c25000f9da7df668ee1bd48cf15c",
+    "stats": {
+      "abrupt_cuts": [],
+      "bad_colours": [],
+      "bad_samples": [],
+      "bright_share": 0.166667,
+      "caption_coverage": 1.0,
+      "dark_share": 0.0,
+      "duplicate_labels": {},
+      "duplicate_samples": [],
+      "fast_captions": [],
+      "gaps": [],
+      "hue_histogram": [
+        0.0,
+        0.166667,
+        0.0,
+        0.166667,
+        0.0,
+        0.166667,
+        0.166667,
+        0.333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "low_saturation_runs": [],
+      "max_delta": 0.423039,
+      "mean_lightness": 0.454902,
+      "mean_luminance": 0.47955,
+      "mean_saturation": 0.630854,
+      "mean_value": 0.65817,
+      "no_samples": false,
+      "overlaps": [],
+      "samples": 6,
+      "tiling_coverage": 1.0,
+      "timeline_outside": [],
+      "unlabelled": [],
+      "warm_share": 0.333333
+    },
+    "strip_width_px": 1000,
+    "title": "barcode-demo",
+    "transitions": [
+      {
+        "abrupt": false,
+        "at_s": 2.0,
+        "delta": 0.212272,
+        "from": "m1",
+        "to": "m2"
+      },
+      {
+        "abrupt": false,
+        "at_s": 4.0,
+        "delta": 0.20673,
+        "from": "m2",
+        "to": "m3"
+      },
+      {
+        "abrupt": false,
+        "at_s": 6.0,
+        "delta": 0.187129,
+        "from": "m3",
+        "to": "m4"
+      },
+      {
+        "abrupt": false,
+        "at_s": 8.0,
+        "delta": 0.323904,
+        "from": "m4",
+        "to": "m5"
+      },
+      {
+        "abrupt": false,
+        "at_s": 10.0,
+        "delta": 0.423039,
+        "from": "m5",
+        "to": "m6"
+      }
+    ]
+  },
+  "sha256": "d17164e8affbd5fde2884b8914317fcab73c7b9c2309c1b3875507511eb57ede"
+}

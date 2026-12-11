@@ -1,0 +1,519 @@
+{
+  "capabilities": 272,
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "three shoot days on the calendar",
+        "words_per_s": 1.0
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "call sheets ready for wrap",
+        "words_per_s": 0.833333
+      }
+    ],
+    "cast": [
+      {
+        "blackout": [],
+        "id": "ana",
+        "label": "Ana lead",
+        "scene_ids": [
+          "s1",
+          "s2",
+          "s5",
+          "s6"
+        ],
+        "scheduled_days": [
+          "d1",
+          "d3"
+        ],
+        "unavailable": []
+      },
+      {
+        "blackout": [],
+        "id": "omar",
+        "label": "Omar second",
+        "scene_ids": [
+          "s1",
+          "s3"
+        ],
+        "scheduled_days": [
+          "d1",
+          "d2"
+        ],
+        "unavailable": [
+          "d3"
+        ]
+      },
+      {
+        "blackout": [
+          "d1"
+        ],
+        "id": "layla",
+        "label": "Layla third",
+        "scene_ids": [
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "scheduled_days": [
+          "d2",
+          "d3"
+        ],
+        "unavailable": []
+      }
+    ],
+    "days": [
+      {
+        "cast_ids": [
+          "ana",
+          "omar"
+        ],
+        "conflicts": [],
+        "date": "2026-12-14",
+        "day_length_minutes": 720.0,
+        "est_minutes": 270.0,
+        "id": "d1",
+        "label": "river bank",
+        "lunch_gap_minutes": 360.0,
+        "milestone_minutes": {
+          "basecamp": 330.0,
+          "general_call": 360.0,
+          "lunch": 720.0,
+          "snack": 900.0,
+          "wrap": 1080.0
+        },
+        "milestones": {
+          "basecamp": "05:30",
+          "general_call": "06:00",
+          "lunch": "12:00",
+          "snack": "15:00",
+          "wrap": "18:00"
+        },
+        "pages": 5.5,
+        "scene_count": 2,
+        "scene_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "cast_ids": [
+          "omar",
+          "layla"
+        ],
+        "conflicts": [],
+        "date": "2026-12-15",
+        "day_length_minutes": 720.0,
+        "est_minutes": 270.0,
+        "id": "d2",
+        "label": "market street",
+        "lunch_gap_minutes": 360.0,
+        "milestone_minutes": {
+          "basecamp": 390.0,
+          "general_call": 420.0,
+          "lunch": 780.0,
+          "snack": 960.0,
+          "wrap": 1140.0
+        },
+        "milestones": {
+          "basecamp": "06:30",
+          "general_call": "07:00",
+          "lunch": "13:00",
+          "snack": "16:00",
+          "wrap": "19:00"
+        },
+        "pages": 6.0,
+        "scene_count": 2,
+        "scene_ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "cast_ids": [
+          "ana",
+          "layla"
+        ],
+        "conflicts": [],
+        "date": "2026-12-16",
+        "day_length_minutes": 720.0,
+        "est_minutes": 250.0,
+        "id": "d3",
+        "label": "garden house",
+        "lunch_gap_minutes": 360.0,
+        "milestone_minutes": {
+          "basecamp": 360.0,
+          "general_call": 390.0,
+          "lunch": 750.0,
+          "snack": 930.0,
+          "wrap": 1110.0
+        },
+        "milestones": {
+          "basecamp": "06:00",
+          "general_call": "06:30",
+          "lunch": "12:30",
+          "snack": "15:30",
+          "wrap": "18:30"
+        },
+        "pages": 5.5,
+        "scene_count": 2,
+        "scene_ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "duration_s": 12.0,
+    "lunch_after_minutes": 360.0,
+    "max_day_minutes": 840.0,
+    "scenes": [
+      {
+        "boneyard": false,
+        "cast": [
+          "ana",
+          "omar"
+        ],
+        "day": "d1",
+        "est_minutes": 120.0,
+        "id": "s1",
+        "label": "dawn arrival",
+        "pages": 2.5
+      },
+      {
+        "boneyard": false,
+        "cast": [
+          "ana"
+        ],
+        "day": "d1",
+        "est_minutes": 150.0,
+        "id": "s2",
+        "label": "river crossing",
+        "pages": 3.0
+      },
+      {
+        "boneyard": false,
+        "cast": [
+          "omar",
+          "layla"
+        ],
+        "day": "d2",
+        "est_minutes": 180.0,
+        "id": "s3",
+        "label": "market chase",
+        "pages": 4.0
+      },
+      {
+        "boneyard": false,
+        "cast": [
+          "layla"
+        ],
+        "day": "d2",
+        "est_minutes": 90.0,
+        "id": "s4",
+        "label": "stall bargain",
+        "pages": 2.0
+      },
+      {
+        "boneyard": false,
+        "cast": [
+          "ana",
+          "layla"
+        ],
+        "day": "d3",
+        "est_minutes": 110.0,
+        "id": "s5",
+        "label": "garden tea",
+        "pages": 2.5
+      },
+      {
+        "boneyard": false,
+        "cast": [
+          "ana",
+          "layla"
+        ],
+        "day": "d3",
+        "est_minutes": 140.0,
+        "id": "s6",
+        "label": "sunset farewell",
+        "pages": 3.0
+      }
+    ],
+    "sha256": "bb186102383975caf42794258900777747e1fc38832ea32e56190a1c50289cee",
+    "stats": {
+      "bad_cast": [],
+      "bad_days": [],
+      "bad_scenes": [],
+      "boneyard_est_minutes": 0,
+      "boneyard_pages": 0,
+      "boneyard_scenes": [],
+      "caption_coverage": 1.0,
+      "cast": 3,
+      "conflicts": [],
+      "days": 3,
+      "double_booked": [],
+      "duplicate_cast": [],
+      "duplicate_days": [],
+      "duplicate_labels": {},
+      "duplicate_scenes": [],
+      "empty_days": [],
+      "fast_captions": [],
+      "late_lunch": [],
+      "long_days": [],
+      "milestone_order": [],
+      "no_days": false,
+      "no_scenes": false,
+      "overfull_days": [],
+      "scenes": 6,
+      "scheduled_pages": 17.0,
+      "scheduled_scenes": 6,
+      "timeline_outside": [],
+      "total_est_minutes": 790.0,
+      "total_pages": 17.0,
+      "unknown_cast": [],
+      "unknown_days": [],
+      "unlabelled": []
+    },
+    "title": "shootcal-demo"
+  },
+  "sha256": "d03db5c0fd4edc4a0dcbeeae6619da39bd9c4f79e9da8ae30e11c28bc15aa4e6",
+  "shootcal_failure": {
+    "by_code": {
+      "shootcal-caption-coverage": 1,
+      "shootcal-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "calendar, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, dates, unknown days measured",
+          "stage": "days",
+          "status": "covered"
+        },
+        {
+          "note": "pages, est minutes, cast lists",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "unavailable/blackout conflicts",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "call/lunch/snack/wrap/basecamp order",
+          "stage": "milestones",
+          "status": "covered"
+        },
+        {
+          "note": "unscheduled scenes, one-line export",
+          "stage": "boneyard",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "conflicts": 0,
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "sha256": "1ab3a4f10c8cba36778a875bdaa6618fbe9798029b5c6a6b7956aaab8fab24f2"
+    },
+    "findings": [
+      {
+        "code": "shootcal-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (ChrisTempel/cinesched, GPLv3, record-only lead; house pattern keeps the host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "shootcal-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "shootcal_ready": false,
+    "shootcal_verified": true,
+    "text": "shootcal: 2 error(s), 0 warning(s), shootcal_ready=False — BLOCKED\n[shootcal-licence] licence 'MIT' is not contract-only (ChrisTempel/cinesched, GPLv3, record-only lead; house pattern keeps the host outside, no code copied)\n[shootcal-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "shootcal_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "calendar, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, dates, unknown days measured",
+          "stage": "days",
+          "status": "covered"
+        },
+        {
+          "note": "pages, est minutes, cast lists",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "unavailable/blackout conflicts",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "call/lunch/snack/wrap/basecamp order",
+          "stage": "milestones",
+          "status": "covered"
+        },
+        {
+          "note": "unscheduled scenes, one-line export",
+          "stage": "boneyard",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "conflicts": 0,
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "sha256": "bb186102383975caf42794258900777747e1fc38832ea32e56190a1c50289cee"
+    },
+    "findings": [],
+    "ok": true,
+    "shootcal_ready": true,
+    "shootcal_verified": true,
+    "text": "shootcal: 0 error(s), 0 warning(s), shootcal_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "shootcal_warnings": {
+    "by_code": {
+      "shootcal-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "calendar, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ids, dates, unknown days measured",
+          "stage": "days",
+          "status": "covered"
+        },
+        {
+          "note": "pages, est minutes, cast lists",
+          "stage": "scenes",
+          "status": "covered"
+        },
+        {
+          "note": "unavailable/blackout conflicts",
+          "stage": "cast",
+          "status": "covered"
+        },
+        {
+          "note": "call/lunch/snack/wrap/basecamp order",
+          "stage": "milestones",
+          "status": "covered"
+        },
+        {
+          "note": "unscheduled scenes, one-line export",
+          "stage": "boneyard",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "conflicts": 0,
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "sha256": "5dce6d133f19579fa434e35239255300f9898cfa45e0b00f0db06b68b732cee6"
+    },
+    "findings": [
+      {
+        "code": "shootcal-unlabelled",
+        "guarantee": "days",
+        "hint": "label every day/scene/cast member",
+        "message": "unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "shootcal_ready": true,
+    "shootcal_verified": true,
+    "text": "shootcal: 0 error(s), 1 warning(s), shootcal_ready=True — SHIPS\n[shootcal-unlabelled] unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+    "waived": [],
+    "warnings": 1
+  }
+}
