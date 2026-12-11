@@ -1,0 +1,302 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "handtime_ready": true,
+    "complete": true,
+    "handtime_verified": true,
+    "facts": {
+      "word_count": 7,
+      "hand_ids": [
+        "w0004",
+        "w0007"
+      ],
+      "hand_count": 2,
+      "hand_share": 0.285714,
+      "retimed_count": 2,
+      "trimmed_count": 3,
+      "conflict_count": 0,
+      "sha256": "f6d6e49e19ed0fcc1a0f65c2462b0717f70aa022dd4a2826dd17eb3efcf216db"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "hand_kept",
+        "retimed",
+        "edges",
+        "conflicts",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, auto source, hand declared"
+        },
+        {
+          "stage": "hand_kept",
+          "status": "covered",
+          "note": "hand text/start/end identical"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "auto applied to non-hand only"
+        },
+        {
+          "stage": "edges",
+          "status": "covered",
+          "note": "auto-edge trims, order clean"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "squeezed auto words reported"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "merge re-derived, sha pinned"
+        },
+        {
+          "stage": "resolve",
+          "status": "new",
+          "note": "conflict resolution stays human"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "handtime: 0 error(s), 0 warning(s), handtime_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "handtime-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "handtime-source-undeclared",
+        "severity": "error",
+        "message": "auto timing source not declared",
+        "hint": "declare source.timings",
+        "guarantee": "declared"
+      },
+      {
+        "code": "handtime-hand-changed",
+        "severity": "error",
+        "message": "hand word(s) w0004 changed text/start/end",
+        "hint": "hand timing is never overwritten",
+        "guarantee": "hand_kept"
+      },
+      {
+        "code": "handtime-overlap",
+        "severity": "error",
+        "message": "1 shipped word(s) overlap or run zero-length",
+        "hint": "trim auto edges, never hand blocks",
+        "guarantee": "edges"
+      },
+      {
+        "code": "handtime-conflicts",
+        "severity": "error",
+        "message": "1 auto word(s) squeezed/swallowed by hand blocks: w0006",
+        "hint": "resolve by hand, then retime again",
+        "guarantee": "conflicts"
+      },
+      {
+        "code": "handtime-measured-mismatch",
+        "severity": "error",
+        "message": "shipped merged document is not the re-derived merge",
+        "hint": "ship caption_doc_retime(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "handtime-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin doc+audit+conflicts",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "handtime-output-failed",
+        "severity": "error",
+        "message": "the retime merge failed",
+        "hint": "fix the merge before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "handtime_ready": false,
+    "complete": false,
+    "handtime_verified": false,
+    "facts": {
+      "word_count": 7,
+      "hand_ids": [
+        "w0004",
+        "w0007"
+      ],
+      "hand_count": 2,
+      "hand_share": 0.285714,
+      "retimed_count": 2,
+      "trimmed_count": 2,
+      "conflict_count": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "hand_kept",
+        "retimed",
+        "edges",
+        "conflicts",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, auto source, hand declared"
+        },
+        {
+          "stage": "hand_kept",
+          "status": "covered",
+          "note": "hand text/start/end identical"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "auto applied to non-hand only"
+        },
+        {
+          "stage": "edges",
+          "status": "covered",
+          "note": "auto-edge trims, order clean"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "squeezed auto words reported"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "merge re-derived, sha pinned"
+        },
+        {
+          "stage": "resolve",
+          "status": "new",
+          "note": "conflict resolution stays human"
+        }
+      ]
+    },
+    "by_code": {
+      "handtime-film-undeclared": 1,
+      "handtime-source-undeclared": 1,
+      "handtime-hand-changed": 1,
+      "handtime-overlap": 1,
+      "handtime-conflicts": 1,
+      "handtime-measured-mismatch": 1,
+      "handtime-sha-mismatch": 1,
+      "handtime-output-failed": 1
+    },
+    "text": "handtime: 8 error(s), 0 warning(s), handtime_ready=False — BLOCKED\n[handtime-film-undeclared] film name not declared\n[handtime-source-undeclared] auto timing source not declared\n[handtime-hand-changed] hand word(s) w0004 changed text/start/end\n[handtime-overlap] 1 shipped word(s) overlap or run zero-length\n[handtime-conflicts] 1 auto word(s) squeezed/swallowed by hand blocks: w0006\n[handtime-measured-mismatch] shipped merged document is not the re-derived merge\n[handtime-sha-mismatch] sha256 does not pin doc+audit+conflicts\n[handtime-output-failed] the retime merge failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "handtime-many-hand",
+        "severity": "warning",
+        "message": "4 of 7 words hand-timed (57%)",
+        "hint": "mostly hand timing means fix the aligner",
+        "guarantee": "hand_kept"
+      }
+    ],
+    "waived": [],
+    "handtime_ready": false,
+    "complete": true,
+    "handtime_verified": false,
+    "facts": {
+      "word_count": 7,
+      "hand_ids": [
+        "w0001",
+        "w0004",
+        "w0005",
+        "w0007"
+      ],
+      "hand_count": 4,
+      "hand_share": 0.571429,
+      "retimed_count": 1,
+      "trimmed_count": 2,
+      "conflict_count": 0,
+      "sha256": "8202d04b590c9f0797b143aacefda85e03a85ed6d0e246b73d137bc52b48463a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "hand_kept",
+        "retimed",
+        "edges",
+        "conflicts",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, auto source, hand declared"
+        },
+        {
+          "stage": "hand_kept",
+          "status": "covered",
+          "note": "hand text/start/end identical"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "auto applied to non-hand only"
+        },
+        {
+          "stage": "edges",
+          "status": "covered",
+          "note": "auto-edge trims, order clean"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "squeezed auto words reported"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "merge re-derived, sha pinned"
+        },
+        {
+          "stage": "resolve",
+          "status": "new",
+          "note": "conflict resolution stays human"
+        }
+      ]
+    },
+    "by_code": {
+      "handtime-many-hand": 1
+    },
+    "text": "handtime: 0 error(s), 1 warning(s), handtime_ready=False — SHIPS\n[handtime-many-hand] 4 of 7 words hand-timed (57%)"
+  }
+}

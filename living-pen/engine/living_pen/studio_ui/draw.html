@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="living-pen-session" content="LOCAL_SESSION_TOKEN">
+<title>لوحة الرسم — القلم الحي برو</title>
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/draw.css">
+<script src="/draw.js" defer></script>
+</head>
+<body>
+<header><div class="brand" aria-hidden="true">✎</div><div><p class="kicker">LIVING PEN PRO</p><h1>لوحة الرسم</h1></div><a class="pill" href="/">استوديو المشاهد</a></header>
+<main class="draw">
+<section class="workspace" aria-labelledby="board-title">
+<div class="bar"><h2 id="board-title">اللوحة</h2>
+<button id="undo" title="تراجع (Ctrl+Z)">تراجع</button><button id="redo" title="إعادة (Ctrl+Y)">إعادة</button><button id="clear">امسح الطبقة</button></div>
+<div class="board" id="board"><img id="engine" alt="الرسم من محرك القلم الحي"><canvas id="live" width="800" height="600" aria-label="مساحة الرسم: ارسم بالقلم أو الماوس أو الإصبع"></canvas></div>
+<p id="status" role="status" aria-live="polite">جاري التحميل…</p>
+<div class="bar actions"><span>تنزيل</span><button data-export="png">PNG</button><button data-export="ora">طبقات ORA</button><button data-export="svg">SVG</button><button id="save">مشروع JSON</button><button id="open">افتح مشروع</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</section>
+<section class="editor" aria-labelledby="tools-title">
+<h2 id="tools-title">الأدوات</h2>
+<div class="grid">
+<label>الأداة <select id="tool"><option value="stroke">فرشة</option><option value="fill">تعبئة</option><option value="wash">غسلة مائية</option></select></label>
+<label>الفرشة <select id="brush"></select></label>
+<label>اللون <input id="color" type="color" value="#1c1a22"></label>
+<label>الحجم <input id="size" type="range" min="0.5" max="60" step="0.5" value="3"><output id="size-out" dir="ltr">3</output></label>
+<label>الشفافية <input id="opacity" type="range" min="0.05" max="1" step="0.05" value="1"><output id="opacity-out" dir="ltr">1</output></label>
+<label>تثبيت اليد <input id="stabilize" type="range" min="0" max="1" step="0.05" value="0.25"><output id="stabilize-out" dir="ltr">0.25</output></label>
+<label>التماثل <select id="symmetry"><option value="">بدون</option><option value="mirror_x">مرآة يمين/شمال</option><option value="mirror_y">مرآة فوق/تحت</option><option value="mirror_xy">أربع جهات</option><option value="radial">دوراني</option><option value="mandala">ماندالا</option></select></label>
+<label>عدد التكرار <input id="count" type="number" min="2" max="32" value="8" dir="ltr"></label>
+<label class="check"><input id="snap" type="checkbox"> صحّح الشكل (خط، دايرة، مستطيل، مثلث)</label>
+<label>الصبغة المائية <select id="pigment"><option value="french_ultramarine">أزرق ألترامارين</option><option value="quinacridone_rose">وردي</option><option value="cadmium_yellow">أصفر كادميوم</option><option value="hookers_green">أخضر</option><option value="cerulean_blue">أزرق سماوي</option><option value="burnt_umber">بني محروق</option><option value="indian_red">أحمر هندي</option><option value="sumi_ink">حبر سومي</option></select></label>
+</div>
+<h2>الطبقات</h2>
+<div class="bar"><button id="add-layer">طبقة جديدة</button><label>الدمج <select id="blend"><option value="normal">عادي</option><option value="multiply">ضرب</option><option value="screen">تفتيح</option><option value="overlay">تراكب</option><option value="darken">تغميق</option><option value="lighten">إضاءة</option></select></label></div>
+<ul id="layers" class="layers"></ul>
+<h2>الورق والإرشاد</h2>
+<div class="grid">
+<label>الورق <select id="paper"><option value="">أبيض سادة</option><option value="cold_press">ورق خشن</option><option value="hot_press">ورق ناعم</option><option value="rice">ورق أرز</option></select></label>
+<label>خطوط الإرشاد <select id="guides"><option value="">بدون</option><option value="thirds">أثلاث</option><option value="halves">أنصاف</option><option value="quarters">أرباع</option><option value="perspective">منظور نقطتين</option><option value="copperplate">ورقة خط مائل ٥٥°</option></select></label>
+</div>
+<h2>اسأل الكتب</h2>
+<form id="ask" class="bar"><input id="query" type="search" placeholder="مثال: التهشير بالحبر" aria-label="سؤال لقواعد الكتب"><button>ابحث</button></form>
+<ol id="rules" class="rules"></ol>
+</section>
+</main><footer>تشغيل محلي • الرسم النهائي من محرك القلم الحي • ملفاتك تفضل على الجهاز</footer>
+</body></html>

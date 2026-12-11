@@ -1,0 +1,6 @@
+# aidemo dawn-demo 1280x720 @30 fps, 14.500s, sha ab1d2f9d286041b7
+step open goto 0.000 3.000 https://example.com/app zoom 1.00
+step search click 3.000 3.000 #search zoom 1.60
+step type type 6.000 3.000 #search zoom 1.60
+step results assert 9.000 3.000 #results zoom 1.00
+step publish click 12.000 2.500 #publish zoom 1.80

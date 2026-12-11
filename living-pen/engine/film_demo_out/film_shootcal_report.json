@@ -1,0 +1,272 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "shootcal_ready": true,
+    "complete": true,
+    "shootcal_verified": true,
+    "facts": {
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "conflicts": 0,
+      "sha256": "bb186102383975caf42794258900777747e1fc38832ea32e56190a1c50289cee"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "calendar, contract-only licence"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "ids, dates, unknown days measured"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "pages, est minutes, cast lists"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "unavailable/blackout conflicts"
+        },
+        {
+          "stage": "milestones",
+          "status": "covered",
+          "note": "call/lunch/snack/wrap/basecamp order"
+        },
+        {
+          "stage": "boneyard",
+          "status": "covered",
+          "note": "unscheduled scenes, one-line export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "shootcal: 0 error(s), 0 warning(s), shootcal_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "shootcal-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (ChrisTempel/cinesched, GPLv3, record-only lead; house pattern keeps the host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "shootcal-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "shootcal_ready": false,
+    "complete": true,
+    "shootcal_verified": true,
+    "facts": {
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "conflicts": 0,
+      "sha256": "1ab3a4f10c8cba36778a875bdaa6618fbe9798029b5c6a6b7956aaab8fab24f2"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "calendar, contract-only licence"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "ids, dates, unknown days measured"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "pages, est minutes, cast lists"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "unavailable/blackout conflicts"
+        },
+        {
+          "stage": "milestones",
+          "status": "covered",
+          "note": "call/lunch/snack/wrap/basecamp order"
+        },
+        {
+          "stage": "boneyard",
+          "status": "covered",
+          "note": "unscheduled scenes, one-line export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "shootcal-licence": 1,
+      "shootcal-caption-coverage": 1
+    },
+    "text": "shootcal: 2 error(s), 0 warning(s), shootcal_ready=False — BLOCKED\n[shootcal-licence] licence 'MIT' is not contract-only (ChrisTempel/cinesched, GPLv3, record-only lead; house pattern keeps the host outside, no code copied)\n[shootcal-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "shootcal-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+        "hint": "label every day/scene/cast member",
+        "guarantee": "days"
+      }
+    ],
+    "waived": [],
+    "shootcal_ready": true,
+    "complete": true,
+    "shootcal_verified": true,
+    "facts": {
+      "days": 3,
+      "scenes": 6,
+      "scheduled_scenes": 6,
+      "conflicts": 0,
+      "sha256": "5dce6d133f19579fa434e35239255300f9898cfa45e0b00f0db06b68b732cee6"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "days",
+        "scenes",
+        "cast",
+        "milestones",
+        "boneyard",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "calendar, contract-only licence"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "ids, dates, unknown days measured"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "pages, est minutes, cast lists"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "unavailable/blackout conflicts"
+        },
+        {
+          "stage": "milestones",
+          "status": "covered",
+          "note": "call/lunch/snack/wrap/basecamp order"
+        },
+        {
+          "stage": "boneyard",
+          "status": "covered",
+          "note": "unscheduled scenes, one-line export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "shootcal-unlabelled": 1
+    },
+    "text": "shootcal: 0 error(s), 1 warning(s), shootcal_ready=True — SHIPS\n[shootcal-unlabelled] unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']"
+  },
+  "at_d2": {
+    "day": {
+      "id": "d2",
+      "label": "market street",
+      "date": "2026-12-15",
+      "milestones": {
+        "general_call": "07:00",
+        "lunch": "13:00",
+        "snack": "16:00",
+        "wrap": "19:00",
+        "basecamp": "06:30"
+      },
+      "milestone_minutes": {
+        "general_call": 420.0,
+        "lunch": 780.0,
+        "snack": 960.0,
+        "wrap": 1140.0,
+        "basecamp": 390.0
+      },
+      "day_length_minutes": 720.0,
+      "lunch_gap_minutes": 360.0,
+      "scene_ids": [
+        "s3",
+        "s4"
+      ],
+      "scene_count": 2,
+      "pages": 6.0,
+      "est_minutes": 270.0,
+      "cast_ids": [
+        "omar",
+        "layla"
+      ],
+      "conflicts": []
+    }
+  }
+}

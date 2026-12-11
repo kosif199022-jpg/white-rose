@@ -1,0 +1,375 @@
+{
+  "title": "sprite-demo",
+  "duration_s": 8.0,
+  "max_snap_error": 0.25,
+  "max_quantise_distance": 96.0,
+  "alpha_threshold": 128,
+  "dither": false,
+  "sprites": [
+    {
+      "id": "hero",
+      "label": "hero idle",
+      "snap": "majority",
+      "cell": 3,
+      "cell_detected": false,
+      "source_w": 18,
+      "source_h": 12,
+      "native_w": 6,
+      "native_h": 4,
+      "remainder_pixels": 0,
+      "start_s": 0.0,
+      "hold_s": 4.0,
+      "end_s": 4.0,
+      "native_rgb": [
+        [
+          null,
+          null,
+          [
+            176,
+            48,
+            64
+          ],
+          [
+            176,
+            48,
+            64
+          ],
+          null,
+          null
+        ],
+        [
+          null,
+          [
+            176,
+            48,
+            64
+          ],
+          [
+            242,
+            194,
+            48
+          ],
+          [
+            242,
+            194,
+            48
+          ],
+          [
+            176,
+            48,
+            64
+          ],
+          null
+        ],
+        [
+          null,
+          null,
+          [
+            135,
+            206,
+            235
+          ],
+          [
+            135,
+            206,
+            235
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            244,
+            234,
+            216
+          ],
+          [
+            244,
+            234,
+            216
+          ],
+          null,
+          null,
+          [
+            244,
+            234,
+            216
+          ],
+          [
+            244,
+            234,
+            216
+          ]
+        ]
+      ],
+      "quantised": [
+        [
+          null,
+          null,
+          "red",
+          "red",
+          null,
+          null
+        ],
+        [
+          null,
+          "red",
+          "gold",
+          "gold",
+          "red",
+          null
+        ],
+        [
+          null,
+          null,
+          "sky",
+          "sky",
+          null,
+          null
+        ],
+        [
+          "paper",
+          "paper",
+          null,
+          null,
+          "paper",
+          "paper"
+        ]
+      ],
+      "opaque_cells": 12,
+      "transparent_cells": 12,
+      "semi_pixels": 0,
+      "thresholded_cells": 0,
+      "dithered_cells": 0,
+      "snap_error": 0.013889,
+      "max_cell_error": 0.111111,
+      "mean_quantise_distance": 0.0,
+      "max_quantise_distance": 0.0
+    },
+    {
+      "id": "hero2",
+      "label": "hero blink",
+      "snap": "majority",
+      "cell": 3,
+      "cell_detected": false,
+      "source_w": 18,
+      "source_h": 12,
+      "native_w": 6,
+      "native_h": 4,
+      "remainder_pixels": 0,
+      "start_s": 4.0,
+      "hold_s": 4.0,
+      "end_s": 8.0,
+      "native_rgb": [
+        [
+          null,
+          null,
+          [
+            135,
+            206,
+            235
+          ],
+          [
+            135,
+            206,
+            235
+          ],
+          null,
+          null
+        ],
+        [
+          null,
+          [
+            135,
+            206,
+            235
+          ],
+          [
+            176,
+            48,
+            64
+          ],
+          [
+            176,
+            48,
+            64
+          ],
+          [
+            135,
+            206,
+            235
+          ],
+          null
+        ],
+        [
+          null,
+          null,
+          [
+            242,
+            194,
+            48
+          ],
+          [
+            242,
+            194,
+            48
+          ],
+          null,
+          null
+        ],
+        [
+          [
+            244,
+            234,
+            216
+          ],
+          null,
+          null,
+          null,
+          null,
+          [
+            244,
+            234,
+            216
+          ]
+        ]
+      ],
+      "quantised": [
+        [
+          null,
+          null,
+          "sky",
+          "sky",
+          null,
+          null
+        ],
+        [
+          null,
+          "sky",
+          "red",
+          "red",
+          "sky",
+          null
+        ],
+        [
+          null,
+          null,
+          "gold",
+          "gold",
+          null,
+          null
+        ],
+        [
+          "paper",
+          null,
+          null,
+          null,
+          null,
+          "paper"
+        ]
+      ],
+      "opaque_cells": 10,
+      "transparent_cells": 14,
+      "semi_pixels": 0,
+      "thresholded_cells": 0,
+      "dithered_cells": 0,
+      "snap_error": 0.013889,
+      "max_cell_error": 0.111111,
+      "mean_quantise_distance": 0.0,
+      "max_quantise_distance": 0.0
+    }
+  ],
+  "palette": [
+    {
+      "id": "red",
+      "label": "coat red",
+      "colour": "#b03040",
+      "rgb": [
+        176,
+        48,
+        64
+      ]
+    },
+    {
+      "id": "gold",
+      "label": "lamp gold",
+      "colour": "#f2c230",
+      "rgb": [
+        242,
+        194,
+        48
+      ]
+    },
+    {
+      "id": "sky",
+      "label": "dawn sky",
+      "colour": "#87ceeb",
+      "rgb": [
+        135,
+        206,
+        235
+      ]
+    },
+    {
+      "id": "paper",
+      "label": "warm paper",
+      "colour": "#f4ead8",
+      "rgb": [
+        244,
+        234,
+        216
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "text": "native grid snapped clean",
+      "words_per_s": 1.0
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "text": "palette locked and measured",
+      "words_per_s": 1.0
+    }
+  ],
+  "stats": {
+    "sprites": 2,
+    "palette_colours": 4,
+    "source_pixels": 432,
+    "native_cells": 48,
+    "opaque_cells": 22,
+    "transparent_cells": 26,
+    "cells": [
+      3
+    ],
+    "detected_cells": [],
+    "snap_error": 0.013889,
+    "off_grid_energy": 0.013889,
+    "max_cell_error": 0.111111,
+    "over_snap": false,
+    "mean_quantise_distance": 0.0,
+    "max_quantise_distance": 0.0,
+    "over_quantise": false,
+    "dithered_cells": 0,
+    "semi_pixels": 0,
+    "thresholded_cells": 0,
+    "timeline_s": 8.0,
+    "timeline_coverage": 1.0,
+    "timeline_outside": false,
+    "unknown_snaps": [],
+    "duplicate_sprites": [],
+    "duplicate_palette": [],
+    "unlabelled": [],
+    "empty_sprites": [],
+    "non_divisible": [],
+    "unused_palette": [],
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_sprites": false,
+    "no_palette": false
+  },
+  "sha256": "fc309a40497ba9c94294c70e5a5ab2a982ac881e9751635f922ead46349f0762"
+}

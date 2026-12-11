@@ -1,0 +1,23 @@
+# clickcluster dawn-demo 14.000s 420 frames 19 events 8 clicks 2 episodes 2 triggers suppressed 1 ignored 2 scroll-outs 1 contained 100% max 1.90x captions 100% sha 00fdf02159c4c961
+event ev-1 0.000s move 420,340 start
+event ev-2 0.800s click 420,340 open
+event ev-3 1.600s click 455,355 peek
+event ev-4 2.600s move 900,420 unlabelled
+event ev-5 3.200s click 1180,430 build
+event ev-6 3.900s click 1210,445 build
+event ev-7 4.600s click 1155,415 build
+event ev-8 6.000s move 1000,600 unlabelled
+event ev-9 7.600s click 700,700 again
+event ev-10 8.000s click 725,712 again
+event ev-11 8.400s click 680,688 again
+event ev-12 9.600s move 1200,720 unlabelled
+event ev-13 10.200s key 1350,720 type
+event ev-14 10.450s key 1350,720 type
+event ev-15 10.700s key 1350,720 type
+event ev-16 10.950s key 1350,720 type
+event ev-17 11.200s key 1350,720 type
+event ev-18 12.600s scroll 1350,720 scroll
+event ev-19 13.400s move 960,540 unlabelled
+episode ep-1 4.600..7.100 cluster build target 1181.67,430 cooldown-until 9.100
+episode ep-2 11.200..12.600 typing type target 1350,720 cooldown-until 14.000 scroll-out
+camera path 1343px peak 870px/s zoom-coverage 28% cooldown 3.40s clamped 0f duplicate-times 0 out-of-order 0

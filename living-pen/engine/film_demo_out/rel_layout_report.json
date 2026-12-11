@@ -1,0 +1,224 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "nodes": {
+      "idea": {
+        "id": "idea",
+        "label": "Idea",
+        "shape": "rectangle",
+        "x": 0.0,
+        "y": 0.0,
+        "w": 5,
+        "h": 4,
+        "x_px": 0.0,
+        "y_px": 0.0,
+        "w_px": 60,
+        "h_px": 48,
+        "line": 1
+      },
+      "words": {
+        "id": "words",
+        "label": "Words",
+        "shape": "rectangle",
+        "x": 7.0,
+        "y": 0.0,
+        "w": 6,
+        "h": 4,
+        "x_px": 84.0,
+        "y_px": 0.0,
+        "w_px": 72,
+        "h_px": 48,
+        "line": 2
+      },
+      "frames": {
+        "id": "frames",
+        "label": "Frames",
+        "shape": "rectangle",
+        "x": 17.0,
+        "y": 0.0,
+        "w": 7,
+        "h": 4,
+        "x_px": 204.0,
+        "y_px": 0.0,
+        "w_px": 84,
+        "h_px": 48,
+        "line": 3
+      },
+      "video": {
+        "id": "video",
+        "label": "Video",
+        "shape": "rectangle",
+        "x": 17.0,
+        "y": 12.0,
+        "w": 6,
+        "h": 4,
+        "x_px": 204.0,
+        "y_px": 144.0,
+        "w_px": 72,
+        "h_px": 48,
+        "line": 4
+      }
+    },
+    "edges": [
+      {
+        "from": "idea",
+        "to": "words",
+        "label": "reads",
+        "line": 5,
+        "x1": 2.5,
+        "y1": 2.0,
+        "x2": 10.0,
+        "y2": 2.0
+      },
+      {
+        "from": "words",
+        "to": "frames",
+        "label": "draws",
+        "line": 6,
+        "x1": 10.0,
+        "y1": 2.0,
+        "x2": 20.5,
+        "y2": 2.0
+      },
+      {
+        "from": "frames",
+        "to": "video",
+        "label": "renders",
+        "line": 7,
+        "x1": 20.5,
+        "y1": 2.0,
+        "x2": 20.0,
+        "y2": 14.0
+      }
+    ],
+    "canvas": [
+      60.0,
+      20.0
+    ],
+    "crossings": "off",
+    "unit_px": 12,
+    "findings": [],
+    "text": "4 nodes, 3 edges, 1 unit = 12 px, crossings off.\n  idea 'Idea' (rectangle) at (0, 0) units [0, 0 px], 5x4 units.\n  words 'Words' (rectangle) at (7, 0) units [84, 0 px], 6x4 units.\n  frames 'Frames' (rectangle) at (17, 0) units [204, 0 px], 7x4 units.\n  video 'Video' (rectangle) at (17, 12) units [204, 144 px], 6x4 units.\nNo findings: the diagram draws as written."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 3,
+    "warnings": 0,
+    "nodes": {
+      "a": {
+        "id": "a",
+        "label": "Alpha",
+        "shape": "rectangle",
+        "x": 0.0,
+        "y": 0.0,
+        "w": 6,
+        "h": 4,
+        "x_px": 0.0,
+        "y_px": 0.0,
+        "w_px": 72,
+        "h_px": 48,
+        "line": 1
+      },
+      "b": {
+        "id": "b",
+        "label": "Beta",
+        "shape": "rectangle",
+        "x": 6.0,
+        "y": 0.0,
+        "w": 5,
+        "h": 4,
+        "x_px": 72.0,
+        "y_px": 0.0,
+        "w_px": 60,
+        "h_px": 48,
+        "line": 2
+      },
+      "c": {
+        "id": "c",
+        "label": "Gamma",
+        "shape": "rectangle",
+        "x": 6.0,
+        "y": 0.0,
+        "w": 6,
+        "h": 4,
+        "x_px": 72.0,
+        "y_px": 0.0,
+        "w_px": 72,
+        "h_px": 48,
+        "line": 3
+      }
+    },
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "label": "",
+        "line": 4,
+        "x1": 3.0,
+        "y1": 2.0,
+        "x2": 8.5,
+        "y2": 2.0
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "label": "",
+        "line": 5,
+        "x1": 8.5,
+        "y1": 2.0,
+        "x2": 9.0,
+        "y2": 2.0
+      }
+    ],
+    "canvas": [
+      40.0,
+      20.0
+    ],
+    "crossings": "off",
+    "unit_px": 12,
+    "findings": [
+      {
+        "file": "diagram.reladraw",
+        "line": 3,
+        "kind": "node-overlap",
+        "severity": "error",
+        "where": "node c over node b",
+        "amount_units": 20.0,
+        "message": "diagram.reladraw:3: error(node-overlap): node 'c' overlaps node 'b'; the overlap is 5 units wide and 4 units tall",
+        "ways": [
+          "move c further from b with a wider gap",
+          "place c relative to a different node"
+        ]
+      },
+      {
+        "file": "diagram.reladraw",
+        "line": 3,
+        "kind": "text-overlap",
+        "severity": "error",
+        "where": "text 'Gamma' over node b",
+        "amount_units": 5.0,
+        "message": "diagram.reladraw:3: error(text-overlap): text 'Gamma' covers the top-left corner of node b; the overlap is 4 units wide and 1.25 units tall",
+        "ways": [
+          "move c further from b",
+          "shorten the label of c"
+        ]
+      },
+      {
+        "file": "diagram.reladraw",
+        "line": 4,
+        "kind": "edge-node-overlap",
+        "severity": "error",
+        "where": "edge a->b over node c",
+        "amount_units": null,
+        "message": "diagram.reladraw:4: error(edge-node-overlap): edge a->b passes through node c",
+        "ways": [
+          "route the edge around c",
+          "move c out of the edge's path"
+        ]
+      }
+    ],
+    "text": "3 nodes, 2 edges, 1 unit = 12 px, crossings off.\n  a 'Alpha' (rectangle) at (0, 0) units [0, 0 px], 6x4 units.\n  b 'Beta' (rectangle) at (6, 0) units [72, 0 px], 5x4 units.\n  c 'Gamma' (rectangle) at (6, 0) units [72, 0 px], 6x4 units.\n3 errors, 0 warnings:\n  diagram.reladraw:3: error(node-overlap): node 'c' overlaps node 'b'; the overlap is 5 units wide and 4 units tall\n  diagram.reladraw:3: error(text-overlap): text 'Gamma' covers the top-left corner of node b; the overlap is 4 units wide and 1.25 units tall\n  diagram.reladraw:4: error(edge-node-overlap): edge a->b passes through node c"
+  }
+}

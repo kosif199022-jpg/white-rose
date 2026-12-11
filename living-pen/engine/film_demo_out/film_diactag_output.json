@@ -1,0 +1,243 @@
+{
+  "good": {
+    "status": "completed",
+    "threshold": 0.85,
+    "input_text": "اللَّهُمَّ اشرح لي صدري ويسر لي أمري",
+    "output_text": "اللَّهُمَّ اِشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أمري",
+    "word_count": 7,
+    "decisions": [
+      {
+        "index": 0,
+        "word": "اللَّهُمَّ",
+        "proposal": "اللَّهُمَ",
+        "confidence": 0.99,
+        "decision": "hand",
+        "output": "اللَّهُمَّ",
+        "ignored": true,
+        "marks_added": 0
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "proposal": "اِشْرَحْ",
+        "confidence": 0.96,
+        "decision": "applied",
+        "output": "اِشْرَحْ",
+        "ignored": false,
+        "marks_added": 4
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "proposal": "لِي",
+        "confidence": 0.98,
+        "decision": "applied",
+        "output": "لِي",
+        "ignored": false,
+        "marks_added": 1
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "proposal": "صَدْرِي",
+        "confidence": 0.93,
+        "decision": "applied",
+        "output": "صَدْرِي",
+        "ignored": false,
+        "marks_added": 3
+      },
+      {
+        "index": 4,
+        "word": "ويسر",
+        "proposal": "وَيَسِّرْ",
+        "confidence": 0.91,
+        "decision": "applied",
+        "output": "وَيَسِّرْ",
+        "ignored": false,
+        "marks_added": 5
+      },
+      {
+        "index": 5,
+        "word": "لي",
+        "proposal": "لِي",
+        "confidence": 0.97,
+        "decision": "applied",
+        "output": "لِي",
+        "ignored": false,
+        "marks_added": 1
+      },
+      {
+        "index": 6,
+        "word": "أمري",
+        "proposal": "أَمْرِي",
+        "confidence": 0.62,
+        "decision": "abstained",
+        "output": "أمري",
+        "ignored": false,
+        "marks_added": 0
+      }
+    ],
+    "applied_count": 5,
+    "hand_count": 1,
+    "abstained_count": 1,
+    "rejected_count": 0,
+    "review_words": [
+      "أمري"
+    ],
+    "abstain_share": 0.142857,
+    "mean_applied_confidence": 0.95,
+    "min_applied_confidence": 0.91,
+    "sha256": "6135cecea4bc036685377c9005ab83f7f49b356ad504b1c09b95f250fe464d97"
+  },
+  "warn": {
+    "status": "completed",
+    "threshold": 0.8,
+    "input_text": "اللَّهُمَّ اشرح لي صدري ويسر لي أمري",
+    "output_text": "اللَّهُمَّ اِشْرَحْ لِي صَدْرِي ويسر لِي أمري",
+    "word_count": 7,
+    "decisions": [
+      {
+        "index": 0,
+        "word": "اللَّهُمَّ",
+        "proposal": "اللَّهُمَ",
+        "confidence": 0.99,
+        "decision": "hand",
+        "output": "اللَّهُمَّ",
+        "ignored": true,
+        "marks_added": 0
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "proposal": "اِشْرَحْ",
+        "confidence": 0.96,
+        "decision": "applied",
+        "output": "اِشْرَحْ",
+        "ignored": false,
+        "marks_added": 4
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "proposal": "لِي",
+        "confidence": 0.98,
+        "decision": "applied",
+        "output": "لِي",
+        "ignored": false,
+        "marks_added": 1
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "proposal": "صَدْرِي",
+        "confidence": 0.93,
+        "decision": "applied",
+        "output": "صَدْرِي",
+        "ignored": false,
+        "marks_added": 3
+      },
+      {
+        "index": 4,
+        "word": "ويسر",
+        "proposal": "وَيَسِّرْ",
+        "confidence": 0.78,
+        "decision": "abstained",
+        "output": "ويسر",
+        "ignored": false,
+        "marks_added": 0
+      },
+      {
+        "index": 5,
+        "word": "لي",
+        "proposal": "لِي",
+        "confidence": 0.97,
+        "decision": "applied",
+        "output": "لِي",
+        "ignored": false,
+        "marks_added": 1
+      },
+      {
+        "index": 6,
+        "word": "أمري",
+        "proposal": "أَمْرِي",
+        "confidence": 0.62,
+        "decision": "abstained",
+        "output": "أمري",
+        "ignored": false,
+        "marks_added": 0
+      }
+    ],
+    "applied_count": 4,
+    "hand_count": 1,
+    "abstained_count": 2,
+    "rejected_count": 0,
+    "review_words": [
+      "ويسر",
+      "أمري"
+    ],
+    "abstain_share": 0.285714,
+    "mean_applied_confidence": 0.96,
+    "min_applied_confidence": 0.93,
+    "sha256": "f67093a87b3f9901995cc4fc51334c2d14a99de063b00c116a39dee2c89f4012"
+  },
+  "bad": {
+    "status": "failed",
+    "threshold": 0.5,
+    "input_text": "اشرح لي صدري أمري",
+    "output_text": "مزيف",
+    "word_count": 4,
+    "decisions": [
+      {
+        "index": 0,
+        "word": "اشرح",
+        "proposal": "اِشْرَحْ",
+        "confidence": 0.96,
+        "decision": "applied",
+        "output": "اِشْرَحْ",
+        "ignored": false,
+        "marks_added": 4
+      },
+      {
+        "index": 1,
+        "word": "لي",
+        "proposal": "لِيَ",
+        "confidence": 0.4,
+        "decision": "applied",
+        "output": "لي",
+        "ignored": false,
+        "marks_added": 0
+      },
+      {
+        "index": 2,
+        "word": "صدري",
+        "proposal": "قلبي",
+        "confidence": 0.99,
+        "decision": "rejected-mismatch",
+        "output": "صدري",
+        "ignored": false,
+        "marks_added": 0
+      },
+      {
+        "index": 3,
+        "word": "أمري",
+        "proposal": "أَمْرِيَْ",
+        "confidence": 0.95,
+        "decision": "rejected-invalid",
+        "output": "أمري",
+        "ignored": false,
+        "marks_added": 0
+      }
+    ],
+    "applied_count": 1,
+    "hand_count": 0,
+    "abstained_count": 1,
+    "rejected_count": 2,
+    "review_words": [
+      "لي"
+    ],
+    "abstain_share": 0.25,
+    "mean_applied_confidence": 0.96,
+    "min_applied_confidence": 0.96,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

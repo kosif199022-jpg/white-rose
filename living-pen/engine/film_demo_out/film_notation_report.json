@@ -1,0 +1,285 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "notation_ready": true,
+    "complete": true,
+    "notation_verified": true,
+    "facts": {
+      "path": [
+        "arabic",
+        "buckwalter"
+      ],
+      "fidelity": 1.0,
+      "lossless": true,
+      "unknown_count": 0,
+      "reversible": true,
+      "roundtrip_exact": true,
+      "output": "Alla~huma~ A$oraHo liy Sadoriy",
+      "sha256": "e51b8a93d2dc130b0c83e3cc814df7652a11932167023fa68464026cfb62dd32"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converted",
+        "unknown",
+        "fidelity",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, notations"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "graph path re-derived"
+        },
+        {
+          "stage": "unknown",
+          "status": "covered",
+          "note": "listed, never invented"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "lossy measured, floor held"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "reversible routes exact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "conversion re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "notation: 0 error(s), 0 warning(s), notation_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "notation-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "notation-source-undeclared",
+        "severity": "error",
+        "message": "track source not declared",
+        "hint": "declare source (phoneme track)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "notation-measured-mismatch",
+        "severity": "error",
+        "message": "shipped conversion is not the declared text's conversion",
+        "hint": "ship notation_convert(...) verbatim",
+        "guarantee": "converted"
+      },
+      {
+        "code": "notation-unknown-tokens",
+        "severity": "error",
+        "message": "1 token(s) not in the ipa table: ☾",
+        "hint": "extend the table or fix the track; never ship invented conversions",
+        "guarantee": "unknown"
+      },
+      {
+        "code": "notation-lossy",
+        "severity": "warning",
+        "message": "lossy conversion (fidelity 0.900): ipa->xsampa",
+        "hint": "ship only where the loss is accepted",
+        "guarantee": "fidelity"
+      },
+      {
+        "code": "notation-lossless-claim",
+        "severity": "error",
+        "message": "shipped as lossless but the route loses information",
+        "hint": "label the conversion lossy",
+        "guarantee": "fidelity"
+      },
+      {
+        "code": "notation-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin text+conversion",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "notation-output-failed",
+        "severity": "error",
+        "message": "the notation conversion failed",
+        "hint": "fix the conversion before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "notation_ready": false,
+    "complete": false,
+    "notation_verified": false,
+    "facts": {
+      "path": [
+        "ipa",
+        "xsampa"
+      ],
+      "fidelity": 0.9,
+      "lossless": false,
+      "unknown_count": 1,
+      "reversible": true,
+      "roundtrip_exact": true,
+      "output": "allah ☾ SraX\\",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converted",
+        "unknown",
+        "fidelity",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, notations"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "graph path re-derived"
+        },
+        {
+          "stage": "unknown",
+          "status": "covered",
+          "note": "listed, never invented"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "lossy measured, floor held"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "reversible routes exact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "conversion re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "notation-film-undeclared": 1,
+      "notation-source-undeclared": 1,
+      "notation-measured-mismatch": 1,
+      "notation-unknown-tokens": 1,
+      "notation-lossy": 1,
+      "notation-lossless-claim": 1,
+      "notation-sha-mismatch": 1,
+      "notation-output-failed": 1
+    },
+    "text": "notation: 7 error(s), 1 warning(s), notation_ready=False — BLOCKED\n[notation-film-undeclared] film name not declared\n[notation-source-undeclared] track source not declared\n[notation-measured-mismatch] shipped conversion is not the declared text's conversion\n[notation-unknown-tokens] 1 token(s) not in the ipa table: ☾\n[notation-lossy] lossy conversion (fidelity 0.900): ipa->xsampa\n[notation-lossless-claim] shipped as lossless but the route loses information\n[notation-sha-mismatch] sha256 does not pin text+conversion\n[notation-output-failed] the notation conversion failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "notation-lossy",
+        "severity": "warning",
+        "message": "lossy conversion (fidelity 0.900): arabic->ipa",
+        "hint": "ship only where the loss is accepted",
+        "guarantee": "fidelity"
+      }
+    ],
+    "waived": [],
+    "notation_ready": false,
+    "complete": true,
+    "notation_verified": false,
+    "facts": {
+      "path": [
+        "arabic",
+        "ipa"
+      ],
+      "fidelity": 0.9,
+      "lossless": false,
+      "unknown_count": 0,
+      "reversible": false,
+      "roundtrip_exact": false,
+      "output": "allahumma ʃraħ liː sˤadriː",
+      "sha256": "3d1c8223d80378a39615a196faf86a152d2a2629624bc96a63f1cb38d55c711e"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converted",
+        "unknown",
+        "fidelity",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, notations"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "graph path re-derived"
+        },
+        {
+          "stage": "unknown",
+          "status": "covered",
+          "note": "listed, never invented"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "lossy measured, floor held"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "reversible routes exact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "conversion re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "notation-lossy": 1
+    },
+    "text": "notation: 0 error(s), 1 warning(s), notation_ready=False — SHIPS\n[notation-lossy] lossy conversion (fidelity 0.900): arabic->ipa"
+  }
+}

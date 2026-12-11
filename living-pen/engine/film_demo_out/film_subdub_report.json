@@ -1,0 +1,269 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "subdub_ready": true,
+    "complete": true,
+    "subdub_verified": true,
+    "facts": {
+      "segments": 3,
+      "cues": 3,
+      "takes": 3,
+      "shipped": 3,
+      "panel": {
+        "approve": 2,
+        "edit": 1,
+        "reject": 0,
+        "pending": 0
+      },
+      "sha256": "8378db1be57002c46e6833f5724e78581b9b2196cd0205adaafb8a47735a2901"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "subtitled",
+        "dubbed",
+        "panelled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "segments/cues declared"
+        },
+        {
+          "stage": "subtitled",
+          "status": "covered",
+          "note": "cps, wrap, timing fit"
+        },
+        {
+          "stage": "dubbed",
+          "status": "covered",
+          "note": "fit ratio, speed percent, tolerance"
+        },
+        {
+          "stage": "panelled",
+          "status": "covered",
+          "note": "approve/edit/reject/pending ship list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "subdub: 0 error(s), 0 warning(s), subdub_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "subdub-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (AIEVv2 licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "subdub-outside",
+        "severity": "error",
+        "message": "segment(s) [] cue(s) ['c3'] outside the timeline",
+        "hint": "keep spans inside the duration",
+        "guarantee": "subtitled"
+      }
+    ],
+    "waived": [],
+    "subdub_ready": false,
+    "complete": true,
+    "subdub_verified": true,
+    "facts": {
+      "segments": 3,
+      "cues": 3,
+      "takes": 3,
+      "shipped": 3,
+      "panel": {
+        "approve": 2,
+        "edit": 1,
+        "reject": 0,
+        "pending": 0
+      },
+      "sha256": "de407cc59f56a8d878c4a075bc61eec4cd1ae75df6f070611ae7c4acdc38e263"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "subtitled",
+        "dubbed",
+        "panelled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "segments/cues declared"
+        },
+        {
+          "stage": "subtitled",
+          "status": "covered",
+          "note": "cps, wrap, timing fit"
+        },
+        {
+          "stage": "dubbed",
+          "status": "covered",
+          "note": "fit ratio, speed percent, tolerance"
+        },
+        {
+          "stage": "panelled",
+          "status": "covered",
+          "note": "approve/edit/reject/pending ship list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "subdub-licence": 1,
+      "subdub-outside": 1
+    },
+    "text": "subdub: 2 error(s), 0 warning(s), subdub_ready=False — BLOCKED\n[subdub-licence] licence 'MIT' is not contract-only (AIEVv2 licence unverified; host outside, no code copied)\n[subdub-outside] segment(s) [] cue(s) ['c3'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "subdub-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled segment(s) ['s1', 's2', 's3'] cue(s) []",
+        "hint": "label every segment and cue",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "subdub_ready": true,
+    "complete": true,
+    "subdub_verified": true,
+    "facts": {
+      "segments": 3,
+      "cues": 3,
+      "takes": 3,
+      "shipped": 3,
+      "panel": {
+        "approve": 2,
+        "edit": 1,
+        "reject": 0,
+        "pending": 0
+      },
+      "sha256": "6da95fc3a68a17baf1ce34d0ea4ba15911e48c6de53795c39305d18304a63c74"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "subtitled",
+        "dubbed",
+        "panelled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "segments/cues declared"
+        },
+        {
+          "stage": "subtitled",
+          "status": "covered",
+          "note": "cps, wrap, timing fit"
+        },
+        {
+          "stage": "dubbed",
+          "status": "covered",
+          "note": "fit ratio, speed percent, tolerance"
+        },
+        {
+          "stage": "panelled",
+          "status": "covered",
+          "note": "approve/edit/reject/pending ship list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "subdub-unlabelled": 1
+    },
+    "text": "subdub: 0 error(s), 1 warning(s), subdub_ready=True — SHIPS\n[subdub-unlabelled] unlabelled segment(s) ['s1', 's2', 's3'] cue(s) []"
+  },
+  "at_4_0": {
+    "t": 4.0,
+    "cue": "c2",
+    "segment": "s2",
+    "text": "I will learn a lot today",
+    "decision": "edit",
+    "dub": {
+      "take": "t2",
+      "voice": "narrator",
+      "fit_ratio": 1.04,
+      "speed_pct": 4.0,
+      "out_of_tolerance": false
+    }
+  }
+}

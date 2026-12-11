@@ -1,0 +1,10 @@
+shot s1 0.00-4.00 frames 96 printed t1 best t1 candidates 2 opening
+shot s2 4.00-8.00 frames 96 printed t3 best t3 candidates 2 crossing
+shot s3 8.00-12.00 frames 96 printed t5 best t5 candidates 2 arrival
+job JOB-001 take t1 branch cell/s1/take-1 state printed score 0.92 cost 10.00
+job JOB-002 take t2 branch cell/s1/take-2 state open score 0.80 cost 6.00
+job JOB-003 take t3 branch cell/s2/take-1 state printed score 0.88 cost 12.00
+job JOB-004 take t4 branch cell/s2/take-2 state open score 0.75 cost 5.00
+job JOB-005 take t5 branch cell/s3/take-1 state printed score 0.95 cost 9.00
+job JOB-006 take t6 branch cell/s3/take-2 state open score 0.70 cost 4.00
+print-ready True printed-cost 31.00 total-cost 46.00

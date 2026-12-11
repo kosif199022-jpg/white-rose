@@ -1,0 +1,305 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "motion_ready": true,
+    "worst_bone": "ankle",
+    "worst_deg": 2.0,
+    "rms_deg": 1.5491933384829668,
+    "frames": 5.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "views",
+        "agreement",
+        "fit",
+        "worst-bone",
+        "regenerate",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "views",
+          "status": "covered",
+          "note": "both views are present with the same frame count and the same bone set"
+        },
+        {
+          "stage": "agreement",
+          "status": "covered",
+          "note": "every bone's worst per-frame disagreement between the views is at most 10 deg, warning above 5 deg"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "the whole-clip RMS disagreement over all bones and frames is at most 3 deg"
+        },
+        {
+          "stage": "worst-bone",
+          "status": "covered",
+          "note": "the worst bone is named with its worst disagreement"
+        },
+        {
+          "stage": "regenerate",
+          "status": "covered",
+          "note": "a motion that failed the check is accepted only after it was regenerated"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "the review film exists and a human approved it"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared joint readings; reading joints from the video itself is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the two views are declared readings; rendering both cameras from the same motion track is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "two-view agreement: 0 error(s), 0 warning(s), motion_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 9,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "two-view-frame-mismatch",
+        "severity": "error",
+        "message": "front has 5 frames but side has 4",
+        "hint": "read both views over the same frames",
+        "guarantee": "views"
+      },
+      {
+        "code": "two-view-bone-mismatch",
+        "severity": "error",
+        "message": "bones tail are not in both views",
+        "hint": "read the same bone set from both cameras",
+        "guarantee": "views"
+      },
+      {
+        "code": "two-view-bone-warning",
+        "severity": "warning",
+        "message": "bone 'ankle' disagrees by 6.0 deg between the views (warn above 5.0 deg)",
+        "hint": "watch this bone — it is close to the agreement limit",
+        "guarantee": "agreement"
+      },
+      {
+        "code": "two-view-bone-disagreement",
+        "severity": "error",
+        "message": "bone 'hip' disagrees by 12.0 deg between the views (max 10.0 deg)",
+        "hint": "re-render the motion so both views draw the same joint angles",
+        "guarantee": "agreement"
+      },
+      {
+        "code": "two-view-bone-disagreement",
+        "severity": "error",
+        "message": "bone 'knee' disagrees by 21.0 deg between the views (max 10.0 deg)",
+        "hint": "re-render the motion so both views draw the same joint angles",
+        "guarantee": "agreement"
+      },
+      {
+        "code": "two-view-rms-high",
+        "severity": "error",
+        "message": "whole-clip RMS disagreement is 14.3 deg (max 3.0 deg)",
+        "hint": "re-render the motion — the two views do not fit the same rig",
+        "guarantee": "fit"
+      },
+      {
+        "code": "two-view-no-review-film",
+        "severity": "error",
+        "message": "no review film is declared (video next to the fit, plus a three-quarter view)",
+        "hint": "render the review film before accepting the motion",
+        "guarantee": "review"
+      },
+      {
+        "code": "two-view-fail-not-regenerated",
+        "severity": "error",
+        "message": "the motion failed the two-view check and was not regenerated",
+        "hint": "generate the clip again — a failed take never ships as-is",
+        "guarantee": "regenerate"
+      },
+      {
+        "code": "two-view-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'two-view-bone-disagreement' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "two-view-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'two-view-nonexistent' matches no finding on this motion",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "motion_ready": false,
+    "worst_bone": "knee",
+    "worst_deg": 21.0,
+    "rms_deg": 14.256577429383253,
+    "frames": 5.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "views",
+        "agreement",
+        "fit",
+        "worst-bone",
+        "regenerate",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "views",
+          "status": "covered",
+          "note": "both views are present with the same frame count and the same bone set"
+        },
+        {
+          "stage": "agreement",
+          "status": "covered",
+          "note": "every bone's worst per-frame disagreement between the views is at most 10 deg, warning above 5 deg"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "the whole-clip RMS disagreement over all bones and frames is at most 3 deg"
+        },
+        {
+          "stage": "worst-bone",
+          "status": "covered",
+          "note": "the worst bone is named with its worst disagreement"
+        },
+        {
+          "stage": "regenerate",
+          "status": "covered",
+          "note": "a motion that failed the check is accepted only after it was regenerated"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "the review film exists and a human approved it"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared joint readings; reading joints from the video itself is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the two views are declared readings; rendering both cameras from the same motion track is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "two-view-frame-mismatch": 1,
+      "two-view-bone-mismatch": 1,
+      "two-view-bone-warning": 1,
+      "two-view-bone-disagreement": 2,
+      "two-view-rms-high": 1,
+      "two-view-no-review-film": 1,
+      "two-view-fail-not-regenerated": 1,
+      "two-view-accept-no-reason": 1,
+      "two-view-accept-unknown-code": 1
+    },
+    "text": "two-view agreement: 9 error(s), 1 warning(s), motion_ready=False — BLOCKED\n[two-view-frame-mismatch] front has 5 frames but side has 4\n[two-view-bone-mismatch] bones tail are not in both views\n[two-view-bone-warning] bone 'ankle' disagrees by 6.0 deg between the views (warn above 5.0 deg)\n[two-view-bone-disagreement] bone 'hip' disagrees by 12.0 deg between the views (max 10.0 deg)\n[two-view-bone-disagreement] bone 'knee' disagrees by 21.0 deg between the views (max 10.0 deg)\n[two-view-rms-high] whole-clip RMS disagreement is 14.3 deg (max 3.0 deg)\n[two-view-no-review-film] no review film is declared (video next to the fit, plus a three-quarter view)\n[two-view-fail-not-regenerated] the motion failed the two-view check and was not regenerated\n[two-view-accept-no-reason] finding 'two-view-bone-disagreement' is accepted with no reason\n[two-view-accept-unknown-code] accepted code 'two-view-nonexistent' matches no finding on this motion"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "two-view-bone-warning",
+        "severity": "warning",
+        "message": "bone 'hip' disagrees by 6.0 deg between the views (warn above 5.0 deg)",
+        "hint": "watch this bone — it is close to the agreement limit",
+        "guarantee": "agreement"
+      },
+      {
+        "code": "two-view-review-no-reviewer",
+        "severity": "warning",
+        "message": "the review film is approved but no reviewer is named",
+        "hint": "record who approved the review film",
+        "guarantee": "review"
+      }
+    ],
+    "waived": [],
+    "motion_ready": true,
+    "worst_bone": "hip",
+    "worst_deg": 6.0,
+    "rms_deg": 2.0330600909302543,
+    "frames": 5.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "views",
+        "agreement",
+        "fit",
+        "worst-bone",
+        "regenerate",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "views",
+          "status": "covered",
+          "note": "both views are present with the same frame count and the same bone set"
+        },
+        {
+          "stage": "agreement",
+          "status": "covered",
+          "note": "every bone's worst per-frame disagreement between the views is at most 10 deg, warning above 5 deg"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "the whole-clip RMS disagreement over all bones and frames is at most 3 deg"
+        },
+        {
+          "stage": "worst-bone",
+          "status": "covered",
+          "note": "the worst bone is named with its worst disagreement"
+        },
+        {
+          "stage": "regenerate",
+          "status": "covered",
+          "note": "a motion that failed the check is accepted only after it was regenerated"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "the review film exists and a human approved it"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared joint readings; reading joints from the video itself is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the two views are declared readings; rendering both cameras from the same motion track is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "two-view-bone-warning": 1,
+      "two-view-review-no-reviewer": 1
+    },
+    "text": "two-view agreement: 0 error(s), 2 warning(s), motion_ready=True — SHIPS\n[two-view-bone-warning] bone 'hip' disagrees by 6.0 deg between the views (warn above 5.0 deg)\n[two-view-review-no-reviewer] the review film is approved but no reviewer is named"
+  }
+}

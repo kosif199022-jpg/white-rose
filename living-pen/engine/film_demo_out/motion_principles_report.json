@@ -1,0 +1,119 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "principles": 12,
+    "moves": 3,
+    "beats": 2,
+    "by_code": {},
+    "text": "motion principles: 3 move(s) over 2 beat(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 13,
+    "warnings": 1,
+    "findings": [
+      {
+        "severity": "error",
+        "code": "principle-no-anticipation",
+        "message": "jump: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport",
+        "hint": "add a small counter-move (anticipation_s > 0) before it"
+      },
+      {
+        "severity": "error",
+        "code": "principle-no-method",
+        "message": "jump: no animation method declared (straight-ahead / pose-to-pose)",
+        "hint": "declare how the move was built so it can be re-drawn"
+      },
+      {
+        "severity": "error",
+        "code": "principle-linear-ease",
+        "message": "jump: a linear ease moves like a machine, not a body",
+        "hint": "ease in and out (ease-in-out, ease-out, or a spring)"
+      },
+      {
+        "severity": "error",
+        "code": "principle-straight-path",
+        "message": "jump: a spatial move on a straight line — living things move on arcs",
+        "hint": "bend the path into an arc"
+      },
+      {
+        "severity": "error",
+        "code": "principle-timing",
+        "message": "jump: duration 0.05 s is outside [0.08, 4.00] s",
+        "hint": "a move the eye cannot see, or one that outstays its beat"
+      },
+      {
+        "severity": "error",
+        "code": "principle-squash-volume",
+        "message": "land: squash (1.50, 1.50) changes the volume (sx*sy = 2.25, must stay within 0.05 of 1.0)",
+        "hint": "squash one axis and stretch the other by the same factor"
+      },
+      {
+        "severity": "error",
+        "code": "principle-no-method",
+        "message": "land: no animation method declared (straight-ahead / pose-to-pose)",
+        "hint": "declare how the move was built so it can be re-drawn"
+      },
+      {
+        "severity": "error",
+        "code": "principle-no-anticipation",
+        "message": "heavy: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport",
+        "hint": "add a small counter-move (anticipation_s > 0) before it"
+      },
+      {
+        "severity": "error",
+        "code": "principle-no-method",
+        "message": "heavy: no animation method declared (straight-ahead / pose-to-pose)",
+        "hint": "declare how the move was built so it can be re-drawn"
+      },
+      {
+        "severity": "error",
+        "code": "principle-no-anticipation",
+        "message": "light: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport",
+        "hint": "add a small counter-move (anticipation_s > 0) before it"
+      },
+      {
+        "severity": "error",
+        "code": "principle-staging",
+        "message": "beat 1: 2 focus move(s) — staging needs exactly one",
+        "hint": "pick the one thing the eye must follow in this beat"
+      },
+      {
+        "severity": "error",
+        "code": "principle-timing-mass",
+        "message": "jump (mass 1.0) is faster (0.05 s) than light (mass 0.5, 0.60 s) over the same distance — heavy things do not hurry past light ones",
+        "hint": "give the heavier move at least the lighter one's time"
+      },
+      {
+        "severity": "error",
+        "code": "principle-timing-mass",
+        "message": "heavy (mass 3.0) is faster (0.20 s) than light (mass 0.5, 0.60 s) over the same distance — heavy things do not hurry past light ones",
+        "hint": "give the heavier move at least the lighter one's time"
+      },
+      {
+        "severity": "warning",
+        "code": "principle-no-appeal",
+        "message": "no appeal note: nothing written down about what makes this shot lovable",
+        "hint": "write one line — the charm the shot must keep"
+      }
+    ],
+    "principles": 12,
+    "moves": 4,
+    "beats": 2,
+    "by_code": {
+      "principle-no-anticipation": 3,
+      "principle-no-method": 3,
+      "principle-linear-ease": 1,
+      "principle-straight-path": 1,
+      "principle-timing": 1,
+      "principle-squash-volume": 1,
+      "principle-staging": 1,
+      "principle-timing-mass": 2,
+      "principle-no-appeal": 1
+    },
+    "text": "motion principles: 4 move(s) over 2 beat(s), 13 error(s), 1 warning(s) — BLOCKED\n[principle-no-anticipation] jump: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport\n[principle-no-method] jump: no animation method declared (straight-ahead / pose-to-pose)\n[principle-linear-ease] jump: a linear ease moves like a machine, not a body\n[principle-straight-path] jump: a spatial move on a straight line — living things move on arcs\n[principle-timing] jump: duration 0.05 s is outside [0.08, 4.00] s\n[principle-squash-volume] land: squash (1.50, 1.50) changes the volume (sx*sy = 2.25, must stay within 0.05 of 1.0)\n[principle-no-method] land: no animation method declared (straight-ahead / pose-to-pose)\n[principle-no-anticipation] heavy: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport\n[principle-no-method] heavy: no animation method declared (straight-ahead / pose-to-pose)\n[principle-no-anticipation] light: a big move (dx 150, dy 0, drot 0) with no anticipation counter-move — it will read as a teleport\n[principle-staging] beat 1: 2 focus move(s) — staging needs exactly one\n[principle-timing-mass] jump (mass 1.0) is faster (0.05 s) than light (mass 0.5, 0.60 s) over the same distance — heavy things do not hurry past light ones\n[principle-timing-mass] heavy (mass 3.0) is faster (0.20 s) than light (mass 0.5, 0.60 s) over the same distance — heavy things do not hurry past light ones\n[principle-no-appeal] no appeal note: nothing written down about what makes this shot lovable"
+  }
+}

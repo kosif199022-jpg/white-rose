@@ -1,0 +1,251 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "edgesettle_ready": true,
+    "complete": true,
+    "edgesettle_verified": true,
+    "facts": {
+      "events": 21,
+      "triggers": 6,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "35d696b2c32637fc52ab495a5e22b1526cc6dd8c0482c1ad0d8da9ed2dbc77e7"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "logged",
+        "edge-triggered",
+        "held",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "logged",
+          "status": "covered",
+          "note": "timestamped point log"
+        },
+        {
+          "stage": "edge-triggered",
+          "status": "covered",
+          "note": "deadzone exit + settle, click/key"
+        },
+        {
+          "stage": "held",
+          "status": "covered",
+          "note": "hold, smoothing, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "edgesettle: 0 error(s), 0 warning(s), edgesettle_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "edgesettle-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the gpu-recorder-rs host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "edgesettle-event-outside",
+        "severity": "error",
+        "message": "event(s) outside the frame: ['ev-22']",
+        "hint": "keep events in frame",
+        "guarantee": "logged"
+      },
+      {
+        "code": "edgesettle-fast-camera",
+        "severity": "warning",
+        "message": "camera peak 2433px/s",
+        "hint": "raise smoothing tau; camera whips",
+        "guarantee": "held"
+      }
+    ],
+    "waived": [],
+    "edgesettle_ready": false,
+    "complete": true,
+    "edgesettle_verified": true,
+    "facts": {
+      "events": 22,
+      "triggers": 7,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "e5d6064b2c2f87f5d999df1ee71db833af95ef16ba49de8ef59fffb84c67c6ce"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "logged",
+        "edge-triggered",
+        "held",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "logged",
+          "status": "covered",
+          "note": "timestamped point log"
+        },
+        {
+          "stage": "edge-triggered",
+          "status": "covered",
+          "note": "deadzone exit + settle, click/key"
+        },
+        {
+          "stage": "held",
+          "status": "covered",
+          "note": "hold, smoothing, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "edgesettle-licence": 1,
+      "edgesettle-event-outside": 1,
+      "edgesettle-fast-camera": 1
+    },
+    "text": "edgesettle: 2 error(s), 1 warning(s), edgesettle_ready=False — BLOCKED\n[edgesettle-licence] licence 'GPL-3.0' is not MIT\n[edgesettle-event-outside] event(s) outside the frame: ['ev-22']\n[edgesettle-fast-camera] camera peak 2433px/s"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "edgesettle-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled click/key event(s): ['ev-4', 'ev-12', 'ev-19']",
+        "hint": "label edges for chapters",
+        "guarantee": "logged"
+      }
+    ],
+    "waived": [],
+    "edgesettle_ready": true,
+    "complete": true,
+    "edgesettle_verified": true,
+    "facts": {
+      "events": 21,
+      "triggers": 6,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "5e5b8354d35b8fd1c07a43854bc550c6e5700cf752d99ea33b6ed06bd07b97e9"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "logged",
+        "edge-triggered",
+        "held",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "logged",
+          "status": "covered",
+          "note": "timestamped point log"
+        },
+        {
+          "stage": "edge-triggered",
+          "status": "covered",
+          "note": "deadzone exit + settle, click/key"
+        },
+        {
+          "stage": "held",
+          "status": "covered",
+          "note": "hold, smoothing, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "edgesettle-unlabelled": 1
+    },
+    "text": "edgesettle: 0 error(s), 1 warning(s), edgesettle_ready=True — SHIPS\n[edgesettle-unlabelled] unlabelled click/key event(s): ['ev-4', 'ev-12', 'ev-19']"
+  },
+  "at_7_0": {
+    "time_s": 7.0,
+    "frame": 210,
+    "state": "hold",
+    "zoom": 1.8,
+    "centre": [
+      881.032,
+      406.9
+    ],
+    "crop": [
+      347.699,
+      106.9,
+      1066.667,
+      600.0
+    ],
+    "anchor": [
+      800.0,
+      320.0
+    ],
+    "cursor": [
+      800.0,
+      320.0
+    ]
+  }
+}

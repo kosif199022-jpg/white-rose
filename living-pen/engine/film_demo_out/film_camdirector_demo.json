@@ -1,0 +1,878 @@
+{
+  "title": "director-demo",
+  "duration_s": 6.0,
+  "fps": 24,
+  "frame_aspect": 1.777778,
+  "sensor_mm": [
+    36.0,
+    24.0
+  ],
+  "stage": [
+    {
+      "id": "hero",
+      "label": "hero on stage",
+      "position": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "height": 1.7,
+      "radius": 0.35
+    },
+    {
+      "id": "partner",
+      "label": "partner on stage",
+      "position": [
+        1.0,
+        0.0,
+        -0.5
+      ],
+      "height": 1.65,
+      "radius": 0.35
+    },
+    {
+      "id": "table",
+      "label": "table prop",
+      "position": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "height": 0.9,
+      "radius": 0.5
+    }
+  ],
+  "masks": [
+    {
+      "id": "wide",
+      "label": "2.39 wide mask",
+      "aspect": 2.39,
+      "inset": 0.05,
+      "rect": [
+        0.05,
+        0.165272,
+        0.95,
+        0.834728
+      ],
+      "area_fraction": 0.60251
+    },
+    {
+      "id": "vertical",
+      "label": "9:16 vertical mask",
+      "aspect": 0.5625,
+      "inset": 0.05,
+      "rect": [
+        0.357617,
+        0.05,
+        0.642383,
+        0.95
+      ],
+      "area_fraction": 0.256289
+    },
+    {
+      "id": "square",
+      "label": "1:1 square mask",
+      "aspect": 1.0,
+      "inset": 0.05,
+      "rect": [
+        0.246875,
+        0.05,
+        0.753125,
+        0.95
+      ],
+      "area_fraction": 0.455625
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "label": "wide push in",
+      "subjects": [
+        "hero",
+        "partner",
+        "table"
+      ],
+      "masks": [
+        "wide",
+        "vertical"
+      ],
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0,
+      "start_frame": 0,
+      "end_frame": 72,
+      "frames": 72,
+      "camera_keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            0.0,
+            1.6,
+            9.0
+          ],
+          "look_at": [
+            0.0,
+            0.9,
+            0.0
+          ],
+          "focal_mm": 24.0,
+          "easing": "smooth"
+        },
+        {
+          "t": 3.0,
+          "position": [
+            0.5,
+            1.6,
+            7.5
+          ],
+          "look_at": [
+            0.0,
+            0.9,
+            0.0
+          ],
+          "focal_mm": 28.0,
+          "easing": "linear"
+        }
+      ],
+      "camera_path": 1.581139,
+      "max_camera_speed": 0.790367,
+      "max_pan_deg_s": 1.299726,
+      "zoom_ratio": 1.166667,
+      "framing": [
+        {
+          "subject": "hero",
+          "samples": [
+            {
+              "t": 0.0,
+              "camera": [
+                0.0,
+                1.6,
+                9.0
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 24.0,
+              "x": 0.437715,
+              "y": 0.50552,
+              "extent": [
+                0.415915,
+                0.4114,
+                0.459515,
+                0.599639
+              ],
+              "distance": 9.086391,
+              "frame_fraction": 0.201177,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.235089
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.058298
+                }
+              }
+            },
+            {
+              "t": 1.5,
+              "camera": [
+                0.25,
+                1.6,
+                8.25
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 26.0,
+              "x": 0.426772,
+              "y": 0.506155,
+              "extent": [
+                0.401131,
+                0.395449,
+                0.452414,
+                0.616862
+              ],
+              "distance": 8.377798,
+              "frame_fraction": 0.233836,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.217866
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.043514
+                }
+              }
+            },
+            {
+              "t": 2.999999,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.414069,
+              "y": 0.506678,
+              "extent": [
+                0.383927,
+                0.376539,
+                0.444212,
+                0.636817
+              ],
+              "distance": 7.685213,
+              "frame_fraction": 0.272059,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.197911
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.02631
+                }
+              }
+            },
+            {
+              "t": 3.0,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.414069,
+              "y": 0.506678,
+              "extent": [
+                0.383927,
+                0.376539,
+                0.444212,
+                0.636817
+              ],
+              "distance": 7.685213,
+              "frame_fraction": 0.272059,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.197911
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.02631
+                }
+              }
+            }
+          ],
+          "in_frame": true,
+          "masks": {
+            "wide": true,
+            "vertical": true
+          },
+          "min_mask_margin": 0.02631,
+          "frame_fraction": 0.244783
+        },
+        {
+          "subject": "partner",
+          "samples": [
+            {
+              "t": 0.0,
+              "camera": [
+                0.0,
+                1.6,
+                9.0
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 24.0,
+              "x": 0.559015,
+              "y": 0.503777,
+              "extent": [
+                0.53836,
+                0.417222,
+                0.57967,
+                0.590332
+              ],
+              "distance": 9.583873,
+              "frame_fraction": 0.185206,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.244396
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.062713
+                }
+              }
+            },
+            {
+              "t": 1.5,
+              "camera": [
+                0.25,
+                1.6,
+                8.25
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 26.0,
+              "x": 0.570605,
+              "y": 0.504337,
+              "extent": [
+                0.546251,
+                0.402282,
+                0.594959,
+                0.606391
+              ],
+              "distance": 8.816214,
+              "frame_fraction": 0.215782,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.228337
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.047424
+                }
+              }
+            },
+            {
+              "t": 2.999999,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.584719,
+              "y": 0.505052,
+              "extent": [
+                0.55596,
+                0.384538,
+                0.613478,
+                0.625566
+              ],
+              "distance": 8.052989,
+              "frame_fraction": 0.252142,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.209162
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.028905
+                }
+              }
+            },
+            {
+              "t": 3.0,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.584719,
+              "y": 0.505052,
+              "extent": [
+                0.55596,
+                0.384538,
+                0.613478,
+                0.625566
+              ],
+              "distance": 8.052989,
+              "frame_fraction": 0.252142,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.209162
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.028905
+                }
+              }
+            }
+          ],
+          "in_frame": true,
+          "masks": {
+            "wide": true,
+            "vertical": true
+          },
+          "min_mask_margin": 0.028905,
+          "frame_fraction": 0.226318
+        },
+        {
+          "subject": "table",
+          "samples": [
+            {
+              "t": 0.0,
+              "camera": [
+                0.0,
+                1.6,
+                9.0
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 24.0,
+              "x": 0.5,
+              "y": 0.536892,
+              "extent": [
+                0.47204,
+                0.492156,
+                0.52796,
+                0.581628
+              ],
+              "distance": 10.065908,
+              "frame_fraction": 0.096357,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.2531
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.114423
+                }
+              }
+            },
+            {
+              "t": 1.5,
+              "camera": [
+                0.25,
+                1.6,
+                8.25
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 26.0,
+              "x": 0.501981,
+              "y": 0.542313,
+              "extent": [
+                0.46928,
+                0.489992,
+                0.534682,
+                0.594635
+              ],
+              "distance": 9.324564,
+              "frame_fraction": 0.11152,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.240093
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.107701
+                }
+              }
+            },
+            {
+              "t": 2.999999,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.505085,
+              "y": 0.54832,
+              "extent": [
+                0.466862,
+                0.487163,
+                0.543309,
+                0.609478
+              ],
+              "distance": 8.592002,
+              "frame_fraction": 0.129236,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.22525
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.099074
+                }
+              }
+            },
+            {
+              "t": 3.0,
+              "camera": [
+                0.5,
+                1.6,
+                7.5
+              ],
+              "look_at": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 28.0,
+              "x": 0.505085,
+              "y": 0.54832,
+              "extent": [
+                0.466862,
+                0.487163,
+                0.543309,
+                0.609478
+              ],
+              "distance": 8.592002,
+              "frame_fraction": 0.129236,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.22525
+                },
+                "vertical": {
+                  "inside": true,
+                  "margin": 0.099074
+                }
+              }
+            }
+          ],
+          "in_frame": true,
+          "masks": {
+            "wide": true,
+            "vertical": true
+          },
+          "min_mask_margin": 0.099074,
+          "frame_fraction": 0.116587
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "hero close move",
+      "subjects": [
+        "hero"
+      ],
+      "masks": [
+        "wide",
+        "square"
+      ],
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "duration_s": 3.0,
+      "start_frame": 72,
+      "end_frame": 144,
+      "frames": 72,
+      "camera_keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            2.2,
+            1.6,
+            6.5
+          ],
+          "look_at": [
+            -1.0,
+            0.9,
+            0.0
+          ],
+          "focal_mm": 32.0,
+          "easing": "ease_out"
+        },
+        {
+          "t": 1.5,
+          "position": [
+            1.9,
+            1.55,
+            6.2
+          ],
+          "look_at": [
+            -1.0,
+            0.9,
+            0.0
+          ],
+          "focal_mm": 36.0,
+          "easing": "smooth"
+        },
+        {
+          "t": 3.0,
+          "position": [
+            1.6,
+            1.6,
+            6.0
+          ],
+          "look_at": [
+            -1.0,
+            0.9,
+            0.0
+          ],
+          "focal_mm": 40.0,
+          "easing": "linear"
+        }
+      ],
+      "camera_path": 0.791206,
+      "max_camera_speed": 0.561682,
+      "max_pan_deg_s": 1.179106,
+      "zoom_ratio": 1.25,
+      "framing": [
+        {
+          "subject": "hero",
+          "samples": [
+            {
+              "t": 3.0,
+              "camera": [
+                2.2,
+                1.6,
+                6.5
+              ],
+              "look_at": [
+                -1.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 32.0,
+              "x": 0.5,
+              "y": 0.509111,
+              "extent": [
+                0.46396,
+                0.353509,
+                0.53604,
+                0.664713
+              ],
+              "distance": 7.283715,
+              "frame_fraction": 0.323809,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.170015
+                },
+                "square": {
+                  "inside": true,
+                  "margin": 0.217085
+                }
+              }
+            },
+            {
+              "t": 4.5,
+              "camera": [
+                1.9,
+                1.55,
+                6.2
+              ],
+              "look_at": [
+                -1.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 36.0,
+              "x": 0.5,
+              "y": 0.510852,
+              "extent": [
+                0.457078,
+                0.325538,
+                0.542922,
+                0.696166
+              ],
+              "distance": 6.880407,
+              "frame_fraction": 0.382024,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.138562
+                },
+                "square": {
+                  "inside": true,
+                  "margin": 0.210203
+                }
+              }
+            },
+            {
+              "t": 5.999999,
+              "camera": [
+                1.6,
+                1.6,
+                6.0
+              ],
+              "look_at": [
+                -1.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 40.0,
+              "x": 0.5,
+              "y": 0.512589,
+              "extent": [
+                0.450147,
+                0.297349,
+                0.549853,
+                0.727829
+              ],
+              "distance": 6.581983,
+              "frame_fraction": 0.440647,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.106899
+                },
+                "square": {
+                  "inside": true,
+                  "margin": 0.203272
+                }
+              }
+            },
+            {
+              "t": 6.0,
+              "camera": [
+                1.6,
+                1.6,
+                6.0
+              ],
+              "look_at": [
+                -1.0,
+                0.9,
+                0.0
+              ],
+              "focal_mm": 40.0,
+              "x": 0.5,
+              "y": 0.512589,
+              "extent": [
+                0.450147,
+                0.297349,
+                0.549853,
+                0.727829
+              ],
+              "distance": 6.581983,
+              "frame_fraction": 0.440647,
+              "in_frame": true,
+              "masks": {
+                "wide": {
+                  "inside": true,
+                  "margin": 0.106899
+                },
+                "square": {
+                  "inside": true,
+                  "margin": 0.203272
+                }
+              }
+            }
+          ],
+          "in_frame": true,
+          "masks": {
+            "wide": true,
+            "square": true
+          },
+          "min_mask_margin": 0.106899,
+          "frame_fraction": 0.396782
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "text": "they meet on stage",
+      "words_per_s": 1.333333
+    },
+    {
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "text": "camera moves closer now",
+      "words_per_s": 1.333333
+    }
+  ],
+  "stats": {
+    "stage": 3,
+    "masks": 3,
+    "shots": 2,
+    "keyframes": 5,
+    "total_frames": 144,
+    "shot_frames": 144,
+    "queue_s": 6.0,
+    "min_mask_margin": 0.02631,
+    "max_camera_speed": 0.790367,
+    "max_pan_deg_s": 1.299726,
+    "max_zoom_ratio": 1.25,
+    "bad_stage": [],
+    "bad_masks": [],
+    "bad_keyframes": [],
+    "bad_focal": [],
+    "duplicate_stage": [],
+    "duplicate_masks": [],
+    "duplicate_shots": [],
+    "unknown_subjects": [],
+    "unknown_masks": [],
+    "invalid_shots": [],
+    "queue_issues": [],
+    "out_of_frame": [],
+    "out_of_mask": [],
+    "timeline_outside": [],
+    "fast_camera": [],
+    "fast_pan": [],
+    "big_zoom": [],
+    "tight_mask": [],
+    "small_subjects": [],
+    "unused": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_stage": false,
+    "no_masks": false,
+    "no_shots": false
+  },
+  "sha256": "72110a7539276e1d0fa10171be346105205915c2ddf5d7bf652d3cf55069e23d"
+}

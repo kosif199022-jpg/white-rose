@@ -1,0 +1,268 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "clickcluster_ready": true,
+    "complete": true,
+    "clickcluster_verified": true,
+    "facts": {
+      "events": 19,
+      "clicks": 8,
+      "episodes": 2,
+      "triggers": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "00fdf02159c4c961a77e45f814f2d24d0ec9e86c57aa36319c01dfe522ca7a7b"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "clustered",
+        "cooldown",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "threshold-only zoom trigger"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, scroll zoom-out"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "clickcluster: 0 error(s), 0 warning(s), clickcluster_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "clickcluster-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT (Booya per post); host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "clickcluster-event-outside",
+        "severity": "error",
+        "message": "event(s) ['ev-19'] outside the frame",
+        "hint": "keep event positions in frame",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "clickcluster_ready": false,
+    "complete": true,
+    "clickcluster_verified": true,
+    "facts": {
+      "events": 20,
+      "clicks": 9,
+      "episodes": 2,
+      "triggers": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "5ddcbb92369fa201298684eee4d291e7be80f09f5334520622454ba2e8f748db"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "clustered",
+        "cooldown",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "threshold-only zoom trigger"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, scroll zoom-out"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "clickcluster-licence": 1,
+      "clickcluster-event-outside": 1
+    },
+    "text": "clickcluster: 2 error(s), 0 warning(s), clickcluster_ready=False — BLOCKED\n[clickcluster-licence] licence 'GPL-3.0' is not MIT\n[clickcluster-event-outside] event(s) ['ev-19'] outside the frame"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "clickcluster-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled action(s) ['ev-2', 'ev-3', 'ev-5', 'ev-6', 'ev-7', 'ev-9', 'ev-10', 'ev-11', 'ev-13', 'ev-14', 'ev-15', 'ev-16', 'ev-17']",
+        "hint": "label every click/key",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "clickcluster_ready": true,
+    "complete": true,
+    "clickcluster_verified": true,
+    "facts": {
+      "events": 19,
+      "clicks": 8,
+      "episodes": 2,
+      "triggers": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "0cc14f74cac444aa2c7905664e809c2c5a50a139dfca92f5cde8a56184ce476e"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "clustered",
+        "cooldown",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "threshold-only zoom trigger"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, scroll zoom-out"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "clickcluster-unlabelled": 1
+    },
+    "text": "clickcluster: 0 error(s), 1 warning(s), clickcluster_ready=True — SHIPS\n[clickcluster-unlabelled] unlabelled action(s) ['ev-2', 'ev-3', 'ev-5', 'ev-6', 'ev-7', 'ev-9', 'ev-10', 'ev-11', 'ev-13', 'ev-14', 'ev-15', 'ev-16', 'ev-17']"
+  },
+  "at_6_0": {
+    "time_s": 6.0,
+    "frame": 180,
+    "zoom": 1.886905,
+    "centre": [
+      1179.962,
+      430.846
+    ],
+    "crop": [
+      671.192,
+      144.663,
+      1017.539,
+      572.366
+    ],
+    "cursor": [
+      1000.0,
+      600.0
+    ],
+    "episode_id": "ep-1",
+    "target": [
+      1181.667,
+      430.0
+    ],
+    "in_episode": true
+  }
+}

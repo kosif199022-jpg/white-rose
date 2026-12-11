@@ -1,0 +1,306 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "arabic_spell_ready": true,
+    "complete": true,
+    "arabic_spell_verified": true,
+    "facts": {
+      "words": 22,
+      "changed": 2,
+      "uncertain": 0,
+      "protected_kept": 1,
+      "lexicon_size": 20,
+      "changed_share": 0.0909,
+      "max_cost_used": 0.6,
+      "min_margin": 1.4
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, lexicon declared"
+        },
+        {
+          "stage": "margin",
+          "status": "covered",
+          "note": "swap only past calibrated margin"
+        },
+        {
+          "stage": "protected",
+          "status": "covered",
+          "note": "dialect/name words untouched"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "changed share bounded"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "no unlisted change in output"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "uncertain words reported"
+        },
+        {
+          "stage": "correct",
+          "status": "covered",
+          "note": "arabic_spell_fix weighted edits"
+        },
+        {
+          "stage": "lexicon",
+          "status": "new",
+          "note": "a full MSA lexicon is data the owner supplies"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "arabic_spell: 0 error(s), 0 warning(s), arabic_spell_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "arabic-spell-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "arabic-spell-source-undeclared",
+        "severity": "error",
+        "message": "source text/lexicon size not declared",
+        "hint": "declare source.text and source.lexicon_size",
+        "guarantee": "declared"
+      },
+      {
+        "code": "arabic-spell-cost-over-budget",
+        "severity": "error",
+        "message": "كده -> هكذا costs 2.00 (max 1.20)",
+        "hint": "only swap inside the cost budget",
+        "guarantee": "margin"
+      },
+      {
+        "code": "arabic-spell-margin-too-thin",
+        "severity": "error",
+        "message": "كده -> هكذا margin 0.10 < 0.25",
+        "hint": "uncertain words stay verbatim",
+        "guarantee": "margin"
+      },
+      {
+        "code": "arabic-spell-protected-changed",
+        "severity": "error",
+        "message": "protected word 'كده' was changed",
+        "hint": "dialect/name words are never touched",
+        "guarantee": "protected"
+      },
+      {
+        "code": "arabic-spell-budget-blown",
+        "severity": "error",
+        "message": "50% of words changed (max 25%)",
+        "hint": "a rewrite is not a spelling fix",
+        "guarantee": "budget"
+      },
+      {
+        "code": "arabic-spell-unlisted-change",
+        "severity": "error",
+        "message": "corrected text differs beyond listed swaps",
+        "hint": "every change must be listed",
+        "guarantee": "faithful"
+      },
+      {
+        "code": "arabic-spell-output-failed",
+        "severity": "error",
+        "message": "the spelling fix job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "arabic_spell_ready": false,
+    "complete": false,
+    "arabic_spell_verified": false,
+    "facts": {
+      "words": 4,
+      "changed": 2,
+      "uncertain": 0,
+      "protected_kept": 0,
+      "lexicon_size": 20,
+      "changed_share": 0.5,
+      "max_cost_used": 2.0,
+      "min_margin": 0.1
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, lexicon declared"
+        },
+        {
+          "stage": "margin",
+          "status": "covered",
+          "note": "swap only past calibrated margin"
+        },
+        {
+          "stage": "protected",
+          "status": "covered",
+          "note": "dialect/name words untouched"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "changed share bounded"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "no unlisted change in output"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "uncertain words reported"
+        },
+        {
+          "stage": "correct",
+          "status": "covered",
+          "note": "arabic_spell_fix weighted edits"
+        },
+        {
+          "stage": "lexicon",
+          "status": "new",
+          "note": "a full MSA lexicon is data the owner supplies"
+        }
+      ]
+    },
+    "by_code": {
+      "arabic-spell-film-undeclared": 1,
+      "arabic-spell-source-undeclared": 1,
+      "arabic-spell-cost-over-budget": 1,
+      "arabic-spell-margin-too-thin": 1,
+      "arabic-spell-protected-changed": 1,
+      "arabic-spell-budget-blown": 1,
+      "arabic-spell-unlisted-change": 1,
+      "arabic-spell-output-failed": 1
+    },
+    "text": "arabic_spell: 8 error(s), 0 warning(s), arabic_spell_ready=False — BLOCKED\n[arabic-spell-film-undeclared] film name not declared\n[arabic-spell-source-undeclared] source text/lexicon size not declared\n[arabic-spell-cost-over-budget] كده -> هكذا costs 2.00 (max 1.20)\n[arabic-spell-margin-too-thin] كده -> هكذا margin 0.10 < 0.25\n[arabic-spell-protected-changed] protected word 'كده' was changed\n[arabic-spell-budget-blown] 50% of words changed (max 25%)\n[arabic-spell-unlisted-change] corrected text differs beyond listed swaps\n[arabic-spell-output-failed] the spelling fix job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "arabic-spell-uncertain-words",
+        "severity": "warning",
+        "message": "1 uncertain word(s) kept verbatim: زقزقة",
+        "hint": "owner decides uncertain words",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "arabic_spell_ready": false,
+    "complete": true,
+    "arabic_spell_verified": false,
+    "facts": {
+      "words": 23,
+      "changed": 2,
+      "uncertain": 1,
+      "protected_kept": 1,
+      "lexicon_size": 20,
+      "changed_share": 0.087,
+      "max_cost_used": 0.6,
+      "min_margin": 1.4
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "margin",
+        "protected",
+        "budget",
+        "faithful",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, lexicon declared"
+        },
+        {
+          "stage": "margin",
+          "status": "covered",
+          "note": "swap only past calibrated margin"
+        },
+        {
+          "stage": "protected",
+          "status": "covered",
+          "note": "dialect/name words untouched"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "changed share bounded"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "no unlisted change in output"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "uncertain words reported"
+        },
+        {
+          "stage": "correct",
+          "status": "covered",
+          "note": "arabic_spell_fix weighted edits"
+        },
+        {
+          "stage": "lexicon",
+          "status": "new",
+          "note": "a full MSA lexicon is data the owner supplies"
+        }
+      ]
+    },
+    "by_code": {
+      "arabic-spell-uncertain-words": 1
+    },
+    "text": "arabic_spell: 0 error(s), 1 warning(s), arabic_spell_ready=False — SHIPS\n[arabic-spell-uncertain-words] 1 uncertain word(s) kept verbatim: زقزقة"
+  }
+}

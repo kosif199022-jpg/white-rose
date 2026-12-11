@@ -1,0 +1,446 @@
+{
+  "good": {
+    "status": "completed",
+    "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "dialect": "msa",
+    "tier": "production",
+    "per_percent": 4.2,
+    "source": {
+      "engine": "pen-g2p-spec",
+      "licence": "Apache-2.0",
+      "tier": "production",
+      "per_percent": 4.2,
+      "use": "production"
+    },
+    "words": [
+      {
+        "text": "اللَّهُمَّ",
+        "candidates": [
+          {
+            "ipa": "allahumma",
+            "cost": 0.0,
+            "prob": 0.571258,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "allahumm",
+            "cost": 0.8,
+            "prob": 0.256683,
+            "rule": "pausal"
+          },
+          {
+            "ipa": "illahumm",
+            "cost": 1.2,
+            "prob": 0.17206,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "allahumma",
+        "entropy": 0.971733,
+        "margin": 0.8,
+        "ambiguous": false
+      },
+      {
+        "text": "اشْرَحْ",
+        "candidates": [
+          {
+            "ipa": "aʃraħ",
+            "cost": 0.0,
+            "prob": 0.768525,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "iʃraħ",
+            "cost": 1.2,
+            "prob": 0.231475,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "aʃraħ",
+        "entropy": 0.541052,
+        "margin": 1.2,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "صَدْرِي",
+        "candidates": [
+          {
+            "ipa": "sˤadriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "sˤadriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "وَيَسِّرْ",
+        "candidates": [
+          {
+            "ipa": "wajassir",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "wajassir",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "أَمْرِي",
+        "candidates": [
+          {
+            "ipa": "ʔamriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "ʔamriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      }
+    ],
+    "word_count": 7,
+    "best_ipa": "allahumma aʃraħ liː sˤadriː wajassir liː ʔamriː",
+    "ambiguous_words": 0,
+    "ambiguous_share": 0.0,
+    "mean_entropy": 0.216112,
+    "vocal_ratio": 1.0,
+    "unknown": [],
+    "production_allowed": true,
+    "sha256": "ba48209e7a0c77c5ec2c1119d6b276e75b0a5778f363748235def1cd58f519e9"
+  },
+  "warn": {
+    "status": "completed",
+    "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "dialect": "msa",
+    "tier": "beta",
+    "per_percent": 18.0,
+    "source": {
+      "engine": "pen-g2p-spec",
+      "licence": "Apache-2.0",
+      "tier": "beta",
+      "per_percent": 18.0,
+      "use": "production"
+    },
+    "words": [
+      {
+        "text": "اللَّهُمَّ",
+        "candidates": [
+          {
+            "ipa": "allahumma",
+            "cost": 0.0,
+            "prob": 0.571258,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "allahumm",
+            "cost": 0.8,
+            "prob": 0.256683,
+            "rule": "pausal"
+          },
+          {
+            "ipa": "illahumm",
+            "cost": 1.2,
+            "prob": 0.17206,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "allahumma",
+        "entropy": 0.971733,
+        "margin": 0.8,
+        "ambiguous": false
+      },
+      {
+        "text": "اشْرَحْ",
+        "candidates": [
+          {
+            "ipa": "aʃraħ",
+            "cost": 0.0,
+            "prob": 0.768525,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "iʃraħ",
+            "cost": 1.2,
+            "prob": 0.231475,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "aʃraħ",
+        "entropy": 0.541052,
+        "margin": 1.2,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "صَدْرِي",
+        "candidates": [
+          {
+            "ipa": "sˤadriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "sˤadriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "وَيَسِّرْ",
+        "candidates": [
+          {
+            "ipa": "wajassir",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "wajassir",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "أَمْرِي",
+        "candidates": [
+          {
+            "ipa": "ʔamriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "ʔamriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      }
+    ],
+    "word_count": 7,
+    "best_ipa": "allahumma aʃraħ liː sˤadriː wajassir liː ʔamriː",
+    "ambiguous_words": 0,
+    "ambiguous_share": 0.0,
+    "mean_entropy": 0.216112,
+    "vocal_ratio": 1.0,
+    "unknown": [],
+    "production_allowed": true,
+    "sha256": "d16e8021fb8bfe2785eb18e0895cc165aa745d9152018d3eea50c17725d1d4c3"
+  },
+  "bad": {
+    "status": "completed",
+    "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "dialect": "msa",
+    "tier": "skeleton",
+    "per_percent": 4.2,
+    "source": {
+      "engine": "pen-g2p-spec",
+      "licence": "Apache-2.0",
+      "tier": "skeleton",
+      "per_percent": 4.2,
+      "use": "production"
+    },
+    "words": [
+      {
+        "text": "اللَّهُمَّ",
+        "candidates": [
+          {
+            "ipa": "allahumma",
+            "cost": 0.0,
+            "prob": 0.571258,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "allahumm",
+            "cost": 0.8,
+            "prob": 0.256683,
+            "rule": "pausal"
+          },
+          {
+            "ipa": "illahumm",
+            "cost": 1.2,
+            "prob": 0.17206,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "allahumma",
+        "entropy": 0.971733,
+        "margin": 0.8,
+        "ambiguous": false
+      },
+      {
+        "text": "اشْرَحْ",
+        "candidates": [
+          {
+            "ipa": "aʃraħ",
+            "cost": 0.0,
+            "prob": 0.768525,
+            "rule": "declared-dialect"
+          },
+          {
+            "ipa": "iʃraħ",
+            "cost": 1.2,
+            "prob": 0.231475,
+            "rule": "other-dialect:egyptian"
+          }
+        ],
+        "best": "aʃraħ",
+        "entropy": 0.541052,
+        "margin": 1.2,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "صَدْرِي",
+        "candidates": [
+          {
+            "ipa": "sˤadriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "sˤadriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "وَيَسِّرْ",
+        "candidates": [
+          {
+            "ipa": "wajassir",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "wajassir",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "لِي",
+        "candidates": [
+          {
+            "ipa": "liː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "liː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      },
+      {
+        "text": "أَمْرِي",
+        "candidates": [
+          {
+            "ipa": "ʔamriː",
+            "cost": 0.0,
+            "prob": 1.0,
+            "rule": "declared-dialect"
+          }
+        ],
+        "best": "ʔamriː",
+        "entropy": 0.0,
+        "margin": null,
+        "ambiguous": false
+      }
+    ],
+    "word_count": 7,
+    "best_ipa": "allahumma aʃraħ liː sˤadriː wajassir liː ʔamriː",
+    "ambiguous_words": 0,
+    "ambiguous_share": 0.0,
+    "mean_entropy": 0.216112,
+    "vocal_ratio": 1.0,
+    "unknown": [],
+    "production_allowed": false,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

@@ -1,0 +1,43 @@
+# Living Pen (القلم الحي) — CI
+# Location in repo: .github/workflows/ci.yml
+# Runs on push and pull_request to main. No secrets are used.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-hosny-amiri libraqm0
+          pip install -r requirements.txt opencv-python-headless
+
+      - name: Compile-check engine
+        run: python3 -m compileall -q engine
+
+      - name: Run unit tests
+        run: PYTHONPATH=engine python3 -m unittest test_living_pen_scene test_living_pen_v74 test_living_pen_integration test_living_pen_exchange test_kosif_fusion_bridge test_native_wave2 test_living_pen_studio test_living_pen_song test_living_pen_media test_living_pen_materials test_living_pen_wetflow test_living_pen_stage3d test_living_pen_pro test_living_pen_pro_compat
+
+      - name: Run demo draw
+        run: python3 examples/demo_draw.py
+
+      - name: Run Living Pen Pro demo
+        run: python3 examples/pro_demo.py
+
+      - name: Install a fresh agent runtime and execute MCP smoke test
+        run: python scripts/install-living-pen.py

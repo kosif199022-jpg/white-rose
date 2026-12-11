@@ -1,0 +1,295 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "word_alignment_ready": true,
+    "complete": true,
+    "coverage_ok": true,
+    "mean_confidence": 0.96,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "ordered",
+        "confidence",
+        "gaps",
+        "span"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film, transcript, audio duration, language and aligner are declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every transcript word is aligned exactly once, in order, with the same text"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "every token sits inside the audio and never overlaps its neighbour"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "every token carries a confidence and the mean clears the publish line"
+        },
+        {
+          "stage": "gaps",
+          "status": "covered",
+          "note": "no silence gap inside the speech runs long"
+        },
+        {
+          "stage": "span",
+          "status": "covered",
+          "note": "the speech span covers the audio, not one corner"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "the gate trusts declared tokens; running a speech model is the aligner's job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the word-alignment contract only; turning timings into frames is the film_typography job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "word_alignment: 0 error(s), 0 warning(s), word_alignment_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "word-alignment-no-language",
+        "severity": "error",
+        "message": "no language is declared",
+        "hint": "declare the spoken language (ar, en, ...)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "word-alignment-bad-sample-rate",
+        "severity": "error",
+        "message": "aligner sample rate 8000 is not 16000, 44100 or 48000",
+        "hint": "align at 16000, 44100 or 48000 Hz",
+        "guarantee": "declared"
+      },
+      {
+        "code": "word-alignment-before-audio",
+        "severity": "error",
+        "message": "token 0 (اللهم) starts at -0.20 s, before the audio",
+        "hint": "clamp the token inside the audio",
+        "guarantee": "ordered"
+      },
+      {
+        "code": "word-alignment-low-confidence",
+        "severity": "warning",
+        "message": "token 0 (اللهم) confidence 0.42 is under the 0.50 guess line",
+        "hint": "listen to that word before shipping its timing",
+        "guarantee": "confidence"
+      },
+      {
+        "code": "word-alignment-bad-confidence",
+        "severity": "error",
+        "message": "token 3 (وهداية) confidence 1.4 is not in 0..1",
+        "hint": "every token carries a 0..1 confidence",
+        "guarantee": "confidence"
+      },
+      {
+        "code": "word-alignment-past-audio",
+        "severity": "error",
+        "message": "token 4 (وسكينة) ends at 9.14 s, past the 3.73 s audio",
+        "hint": "the alignment outruns its own audio",
+        "guarantee": "ordered"
+      },
+      {
+        "code": "word-alignment-coverage-text",
+        "severity": "error",
+        "message": "token 1 is 'اعطنا', transcript word is 'ارزقنا'",
+        "hint": "the tokens must be the transcript, word for word",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "word-alignment-overlap",
+        "severity": "error",
+        "message": "token 2 starts at 1.31 s, before token 1 ends at 1.41 s",
+        "hint": "words do not overlap; re-align the boundary",
+        "guarantee": "ordered"
+      },
+      {
+        "code": "word-alignment-long-gap",
+        "severity": "error",
+        "message": "a 6.0 s silence gap before token 4 is past the 5.0 s limit",
+        "hint": "cut the dead air or check for lost speech",
+        "guarantee": "gaps"
+      }
+    ],
+    "waived": [],
+    "word_alignment_ready": false,
+    "complete": false,
+    "coverage_ok": false,
+    "mean_confidence": 0.825,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "ordered",
+        "confidence",
+        "gaps",
+        "span"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film, transcript, audio duration, language and aligner are declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every transcript word is aligned exactly once, in order, with the same text"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "every token sits inside the audio and never overlaps its neighbour"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "every token carries a confidence and the mean clears the publish line"
+        },
+        {
+          "stage": "gaps",
+          "status": "covered",
+          "note": "no silence gap inside the speech runs long"
+        },
+        {
+          "stage": "span",
+          "status": "covered",
+          "note": "the speech span covers the audio, not one corner"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "the gate trusts declared tokens; running a speech model is the aligner's job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the word-alignment contract only; turning timings into frames is the film_typography job"
+        }
+      ]
+    },
+    "by_code": {
+      "word-alignment-no-language": 1,
+      "word-alignment-bad-sample-rate": 1,
+      "word-alignment-before-audio": 1,
+      "word-alignment-low-confidence": 1,
+      "word-alignment-bad-confidence": 1,
+      "word-alignment-past-audio": 1,
+      "word-alignment-coverage-text": 1,
+      "word-alignment-overlap": 1,
+      "word-alignment-long-gap": 1
+    },
+    "text": "word_alignment: 8 error(s), 1 warning(s), word_alignment_ready=False — BLOCKED\n[word-alignment-no-language] no language is declared\n[word-alignment-bad-sample-rate] aligner sample rate 8000 is not 16000, 44100 or 48000\n[word-alignment-before-audio] token 0 (اللهم) starts at -0.20 s, before the audio\n[word-alignment-low-confidence] token 0 (اللهم) confidence 0.42 is under the 0.50 guess line\n[word-alignment-bad-confidence] token 3 (وهداية) confidence 1.4 is not in 0..1\n[word-alignment-past-audio] token 4 (وسكينة) ends at 9.14 s, past the 3.73 s audio\n[word-alignment-coverage-text] token 1 is 'اعطنا', transcript word is 'ارزقنا'\n[word-alignment-overlap] token 2 starts at 1.31 s, before token 1 ends at 1.41 s\n[word-alignment-long-gap] a 6.0 s silence gap before token 4 is past the 5.0 s limit"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "word-alignment-low-confidence",
+        "severity": "warning",
+        "message": "token 1 (ارزقنا) confidence 0.45 is under the 0.50 guess line",
+        "hint": "listen to that word before shipping its timing",
+        "guarantee": "confidence"
+      },
+      {
+        "code": "word-alignment-gap",
+        "severity": "warning",
+        "message": "a 3.0 s silence gap before token 4 is past the 2.0 s warning line",
+        "hint": "check the gap is a real pause",
+        "guarantee": "gaps"
+      }
+    ],
+    "waived": [],
+    "word_alignment_ready": false,
+    "complete": true,
+    "coverage_ok": true,
+    "mean_confidence": 0.858,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "ordered",
+        "confidence",
+        "gaps",
+        "span"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film, transcript, audio duration, language and aligner are declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every transcript word is aligned exactly once, in order, with the same text"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "every token sits inside the audio and never overlaps its neighbour"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "every token carries a confidence and the mean clears the publish line"
+        },
+        {
+          "stage": "gaps",
+          "status": "covered",
+          "note": "no silence gap inside the speech runs long"
+        },
+        {
+          "stage": "span",
+          "status": "covered",
+          "note": "the speech span covers the audio, not one corner"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "the gate trusts declared tokens; running a speech model is the aligner's job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the word-alignment contract only; turning timings into frames is the film_typography job"
+        }
+      ]
+    },
+    "by_code": {
+      "word-alignment-low-confidence": 1,
+      "word-alignment-gap": 1
+    },
+    "text": "word_alignment: 0 error(s), 2 warning(s), word_alignment_ready=False — SHIPS\n[word-alignment-low-confidence] token 1 (ارزقنا) confidence 0.45 is under the 0.50 guess line\n[word-alignment-gap] a 3.0 s silence gap before token 4 is past the 2.0 s warning line"
+  }
+}

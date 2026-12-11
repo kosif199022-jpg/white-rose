@@ -1,0 +1,278 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "textzoom_ready": true,
+    "complete": true,
+    "textzoom_verified": true,
+    "facts": {
+      "blocks": 4,
+      "frames": 160,
+      "applied_zoom_max": 3.5,
+      "effective_after_min_px": 28.0,
+      "below_threshold_frames": 73,
+      "sha256": "6d97c0c96addfaab0cd8fc1ac3822ac1285949259fad85a6b8d9796cf7e7269f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "magnified",
+        "legible",
+        "read",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "text blocks declared"
+        },
+        {
+          "stage": "magnified",
+          "status": "covered",
+          "note": "required/capped/fit zoom per frame"
+        },
+        {
+          "stage": "legible",
+          "status": "covered",
+          "note": "effective px before/after, below frames"
+        },
+        {
+          "stage": "read",
+          "status": "covered",
+          "note": "reading order, dwell"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "textzoom: 0 error(s), 0 warning(s), textzoom_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "textzoom-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only (OhMyShot is GPL-3.0, record-only; contract only, host outside)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "textzoom-block-outside",
+        "severity": "error",
+        "message": "block(s) ['t4'] outside the timeline",
+        "hint": "keep blocks inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "textzoom_ready": false,
+    "complete": true,
+    "textzoom_verified": true,
+    "facts": {
+      "blocks": 4,
+      "frames": 160,
+      "applied_zoom_max": 3.5,
+      "effective_after_min_px": 28.0,
+      "below_threshold_frames": 68,
+      "sha256": "830f9d20a5dab673da39e5f68a4b39b9a75bdb86d5cac6d73928d5723dbba2cc"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "magnified",
+        "legible",
+        "read",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "text blocks declared"
+        },
+        {
+          "stage": "magnified",
+          "status": "covered",
+          "note": "required/capped/fit zoom per frame"
+        },
+        {
+          "stage": "legible",
+          "status": "covered",
+          "note": "effective px before/after, below frames"
+        },
+        {
+          "stage": "read",
+          "status": "covered",
+          "note": "reading order, dwell"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "textzoom-licence": 1,
+      "textzoom-block-outside": 1
+    },
+    "text": "textzoom: 2 error(s), 0 warning(s), textzoom_ready=False — BLOCKED\n[textzoom-licence] licence 'GPL-3.0' is not contract-only (OhMyShot is GPL-3.0, record-only; contract only, host outside)\n[textzoom-block-outside] block(s) ['t4'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "textzoom-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled block(s) ['t1', 't2', 't3', 't4']",
+        "hint": "label every block",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "textzoom_ready": true,
+    "complete": true,
+    "textzoom_verified": true,
+    "facts": {
+      "blocks": 4,
+      "frames": 160,
+      "applied_zoom_max": 3.5,
+      "effective_after_min_px": 28.0,
+      "below_threshold_frames": 73,
+      "sha256": "608419a5b940d3935e163977ef77787e23a070c87d408a86e0a78483b6a9010d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "magnified",
+        "legible",
+        "read",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "text blocks declared"
+        },
+        {
+          "stage": "magnified",
+          "status": "covered",
+          "note": "required/capped/fit zoom per frame"
+        },
+        {
+          "stage": "legible",
+          "status": "covered",
+          "note": "effective px before/after, below frames"
+        },
+        {
+          "stage": "read",
+          "status": "covered",
+          "note": "reading order, dwell"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "textzoom-unlabelled": 1
+    },
+    "text": "textzoom: 0 error(s), 1 warning(s), textzoom_ready=True — SHIPS\n[textzoom-unlabelled] unlabelled block(s) ['t1', 't2', 't3', 't4']"
+  },
+  "at_2_0": {
+    "t": 2.0,
+    "frame": 20,
+    "block": "t1",
+    "zoom": 3.5,
+    "centre": [
+      410.0,
+      195.0
+    ],
+    "crop": [
+      135.714286,
+      40.714286,
+      548.571429,
+      308.571429
+    ],
+    "effective_px": 28.0,
+    "readable": true,
+    "idle": false
+  },
+  "at_0_3_ease": {
+    "t": 0.3,
+    "frame": 3,
+    "block": "t1",
+    "zoom": 2.25,
+    "centre": [
+      685.0,
+      367.5
+    ],
+    "crop": [
+      258.333333,
+      127.5,
+      853.333333,
+      480.0
+    ],
+    "effective_px": 18.0,
+    "readable": false,
+    "idle": false
+  }
+}

@@ -1,0 +1,12 @@
+# spookygroup ghost-demo 6.000s @30 5 parts 5 groups 181 frames animated 5/5 conflicts 0 captions 100% sha fed6dca953e85b06
+part body parent root pivot 0,0 body
+part head parent body pivot 0,-40 head
+part arm-left parent body pivot -30,0 left arm
+part arm-right parent body pivot 30,0 right arm
+part scarf parent head pivot 0,10 scarf
+group g-sway sway amp 6 period 3.000s phase 0.000 0.000..6.000s sine -> body body sway
+group g-bob bob amp 10 period 2.000s phase 0.250 0.000..6.000s linear -> body,head gentle bob
+group g-wave sway amp 18 period 1.500s phase 0.500 0.000..6.000s smoothstep -> arm-left,arm-right arm wave
+group g-pulse pulse amp 0.06 period 2.000s phase 0.000 0.000..6.000s linear -> head head pulse
+group g-drift drift amp 14 period 4.000s phase 0.125 0.000..6.000s smoothstep -> scarf scarf drift
+static none unused none conflicts 0 window 100%

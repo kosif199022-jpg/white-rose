@@ -1,0 +1,486 @@
+{
+  "good": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen code-switch router (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 10,
+    "languages": [
+      "ar",
+      "en",
+      "fr"
+    ],
+    "language_counts": {
+      "ar": 7,
+      "fr": 2,
+      "en": 1
+    },
+    "language_shares": {
+      "ar": 0.7,
+      "en": 0.1,
+      "fr": 0.2
+    },
+    "latin_share": 0.3,
+    "switch_count": 3,
+    "runs": [
+      {
+        "lang": "ar",
+        "words": [
+          "اللهم",
+          "اشرح",
+          "لي",
+          "صدري"
+        ],
+        "start_s": 0.0,
+        "end_s": 1.52
+      },
+      {
+        "lang": "fr",
+        "words": [
+          "merci",
+          "beaucoup"
+        ],
+        "start_s": 1.6,
+        "end_s": 2.32
+      },
+      {
+        "lang": "ar",
+        "words": [
+          "ويسر",
+          "لي",
+          "أمري"
+        ],
+        "start_s": 2.4,
+        "end_s": 3.52
+      },
+      {
+        "lang": "en",
+        "words": [
+          "thanks"
+        ],
+        "start_s": 3.6,
+        "end_s": 3.92
+      }
+    ],
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.0,
+        "end_s": 0.32
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.4,
+        "end_s": 0.72
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.8,
+        "end_s": 1.12
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 1.2,
+        "end_s": 1.52
+      },
+      {
+        "index": 4,
+        "word": "merci",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 1.6,
+        "end_s": 1.92
+      },
+      {
+        "index": 5,
+        "word": "beaucoup",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 2.0,
+        "end_s": 2.32
+      },
+      {
+        "index": 6,
+        "word": "ويسر",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 2.4,
+        "end_s": 2.72
+      },
+      {
+        "index": 7,
+        "word": "لي",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 2.8,
+        "end_s": 3.12
+      },
+      {
+        "index": 8,
+        "word": "أمري",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 3.2,
+        "end_s": 3.52
+      },
+      {
+        "index": 9,
+        "word": "thanks",
+        "lang": "en",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-en",
+        "start_s": 3.6,
+        "end_s": 3.92
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> merci <00:00:02.000> beaucoup\n\n00:00:02.400 --> 00:00:03.920\nويسر <00:00:02.800> لي <00:00:03.200> أمري <00:00:03.600> thanks\n",
+    "caption_word_count": 10,
+    "sha256": "ef3f50312d9ef31dfd44fc9b71e4d789c2cddb94c6fe7112f31e4b4a46700e13"
+  },
+  "warn": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen code-switch router (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 8,
+    "languages": [
+      "ar",
+      "en",
+      "fr"
+    ],
+    "language_counts": {
+      "ar": 2,
+      "fr": 3,
+      "en": 3
+    },
+    "language_shares": {
+      "ar": 0.25,
+      "en": 0.375,
+      "fr": 0.375
+    },
+    "latin_share": 0.75,
+    "switch_count": 2,
+    "runs": [
+      {
+        "lang": "ar",
+        "words": [
+          "اللهم",
+          "اشرح"
+        ],
+        "start_s": 0.0,
+        "end_s": 0.72
+      },
+      {
+        "lang": "fr",
+        "words": [
+          "merci",
+          "beaucoup",
+          "pour"
+        ],
+        "start_s": 0.8,
+        "end_s": 1.92
+      },
+      {
+        "lang": "en",
+        "words": [
+          "thank",
+          "you",
+          "friend"
+        ],
+        "start_s": 2.0,
+        "end_s": 3.12
+      }
+    ],
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.0,
+        "end_s": 0.32
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.4,
+        "end_s": 0.72
+      },
+      {
+        "index": 2,
+        "word": "merci",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 0.8,
+        "end_s": 1.12
+      },
+      {
+        "index": 3,
+        "word": "beaucoup",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 1.2,
+        "end_s": 1.52
+      },
+      {
+        "index": 4,
+        "word": "pour",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 1.6,
+        "end_s": 1.92
+      },
+      {
+        "index": 5,
+        "word": "thank",
+        "lang": "en",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-en",
+        "start_s": 2.0,
+        "end_s": 2.32
+      },
+      {
+        "index": 6,
+        "word": "you",
+        "lang": "en",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-en",
+        "start_s": 2.4,
+        "end_s": 2.72
+      },
+      {
+        "index": 7,
+        "word": "friend",
+        "lang": "en",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-en",
+        "start_s": 2.8,
+        "end_s": 3.12
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> merci <00:00:01.200> beaucoup <00:00:01.600> pour <00:00:02.000> thank\n\n00:00:02.400 --> 00:00:03.120\nyou <00:00:02.800> friend\n",
+    "caption_word_count": 8,
+    "sha256": "3daa26c587d7820e371bf03558792337ec2af325943a569f7f46162d89d6925c"
+  },
+  "bad": {
+    "status": "failed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen code-switch router (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 10,
+    "languages": [
+      "ar",
+      "en",
+      "fr"
+    ],
+    "language_counts": {
+      "ar": 7,
+      "fr": 2,
+      "en": 1
+    },
+    "language_shares": {
+      "ar": 0.7,
+      "en": 0.1,
+      "fr": 0.2
+    },
+    "latin_share": 0.3,
+    "switch_count": 3,
+    "runs": [
+      {
+        "lang": "ar",
+        "words": [
+          "اللهم",
+          "اشرح",
+          "لي",
+          "صدري"
+        ],
+        "start_s": 0.0,
+        "end_s": 1.52
+      },
+      {
+        "lang": "fr",
+        "words": [
+          "merci",
+          "beaucoup"
+        ],
+        "start_s": 1.6,
+        "end_s": 2.32
+      },
+      {
+        "lang": "ar",
+        "words": [
+          "ويسر",
+          "لي",
+          "أمري"
+        ],
+        "start_s": 2.4,
+        "end_s": 3.52
+      },
+      {
+        "lang": "en",
+        "words": [
+          "thanks"
+        ],
+        "start_s": 3.6,
+        "end_s": 3.92
+      }
+    ],
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.0,
+        "end_s": 0.32
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.4,
+        "end_s": 0.72
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 0.8,
+        "end_s": 1.12
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 1.2,
+        "end_s": 1.52
+      },
+      {
+        "index": 4,
+        "word": "merci",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 1.6,
+        "end_s": 1.92
+      },
+      {
+        "index": 5,
+        "word": "beaucoup",
+        "lang": "fr",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-fr",
+        "start_s": 2.0,
+        "end_s": 2.32
+      },
+      {
+        "index": 6,
+        "word": "ويسر",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 2.4,
+        "end_s": 2.72
+      },
+      {
+        "index": 7,
+        "word": "لي",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 2.8,
+        "end_s": 3.12
+      },
+      {
+        "index": 8,
+        "word": "أمري",
+        "lang": "ar",
+        "lang_inferred": true,
+        "script": "arabic",
+        "aligner": "wav2vec2-ar",
+        "start_s": 3.2,
+        "end_s": 3.52
+      },
+      {
+        "index": 9,
+        "word": "thanks",
+        "lang": "en",
+        "lang_inferred": false,
+        "script": "latin",
+        "aligner": "wav2vec2-en",
+        "start_s": 3.6,
+        "end_s": 3.92
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> merci <00:00:02.000> beaucoup\n\n00:00:02.400 --> 00:00:03.920\nويسر <00:00:02.800> لي <00:00:03.200> أمري <00:00:03.600> thanks\n",
+    "caption_word_count": 10,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "egwhisper_ready": true,
+    "complete": true,
+    "egwhisper_verified": true,
+    "facts": {
+      "word_count": 12,
+      "timed_count": 11,
+      "dropped_count": 1,
+      "dropped_share": 0.0833,
+      "cue_count": 2,
+      "off_grid_share": 0.0,
+      "tashkeel_marks": 0,
+      "digit_tokens": [],
+      "sha256": "4523d9a2f58c8183de6ba6b495c4bff63ee3540a3b98614910d2b77029ee5749"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence, WER"
+        },
+        {
+          "stage": "routing",
+          "status": "covered",
+          "note": "flag on, mix declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "20ms grid measured"
+        },
+        {
+          "stage": "dropped",
+          "status": "covered",
+          "note": "text kept, estimate marked"
+        },
+        {
+          "stage": "grouping",
+          "status": "covered",
+          "note": "cues from words, segments ignored"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "Imla'i measured, VTT, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "egwhisper: 0 error(s), 0 warning(s), egwhisper_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 3,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "egwhisper-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared Apache-2.0",
+        "hint": "declare the model licence; weights stay outside the Pen",
+        "guarantee": "declared"
+      },
+      {
+        "code": "egwhisper-wer-high",
+        "severity": "error",
+        "message": "WER 40.00 over 30.0",
+        "hint": "pick a stronger backend",
+        "guarantee": "declared"
+      },
+      {
+        "code": "egwhisper-invalid-input",
+        "severity": "error",
+        "message": "predict_timestamps routing flag must be True; off erases word timestamps",
+        "hint": "supply word timestamps with the routing flag on, one speaker, navigation purpose",
+        "guarantee": "words"
+      }
+    ],
+    "waived": [],
+    "egwhisper_ready": false,
+    "complete": true,
+    "egwhisper_verified": false,
+    "facts": {},
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence, WER"
+        },
+        {
+          "stage": "routing",
+          "status": "covered",
+          "note": "flag on, mix declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "20ms grid measured"
+        },
+        {
+          "stage": "dropped",
+          "status": "covered",
+          "note": "text kept, estimate marked"
+        },
+        {
+          "stage": "grouping",
+          "status": "covered",
+          "note": "cues from words, segments ignored"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "Imla'i measured, VTT, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "egwhisper-licence": 1,
+      "egwhisper-wer-high": 1,
+      "egwhisper-invalid-input": 1
+    },
+    "text": "egwhisper: 3 error(s), 0 warning(s), egwhisper_ready=False — BLOCKED\n[egwhisper-licence] licence 'GPL-3.0' is not the declared Apache-2.0\n[egwhisper-wer-high] WER 40.00 over 30.0\n[egwhisper-invalid-input] predict_timestamps routing flag must be True; off erases word timestamps"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "egwhisper-wer-undeclared",
+        "severity": "warning",
+        "message": "backend WER not declared",
+        "hint": "declare the Egyptian test WER",
+        "guarantee": "declared"
+      },
+      {
+        "code": "egwhisper-tashkeel",
+        "severity": "warning",
+        "message": "5 tashkeel mark(s) in 1 word(s); Imla'i without tashkeel expected",
+        "hint": "strip tashkeel or check the source",
+        "guarantee": "output"
+      },
+      {
+        "code": "egwhisper-digits",
+        "severity": "warning",
+        "message": "digit token(s) ['3مرات']; numerals as Arabic words expected",
+        "hint": "expand numerals to Arabic words",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "egwhisper_ready": true,
+    "complete": true,
+    "egwhisper_verified": true,
+    "facts": {
+      "word_count": 12,
+      "timed_count": 11,
+      "dropped_count": 1,
+      "dropped_share": 0.0833,
+      "cue_count": 2,
+      "off_grid_share": 0.0,
+      "tashkeel_marks": 5,
+      "digit_tokens": [
+        "3مرات"
+      ],
+      "sha256": "d98209b0377ed363343e46c058fe1ce241633f91a9f2166809c2528c9ea4b8d6"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "routing",
+        "words",
+        "dropped",
+        "grouping",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence, WER"
+        },
+        {
+          "stage": "routing",
+          "status": "covered",
+          "note": "flag on, mix declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "20ms grid measured"
+        },
+        {
+          "stage": "dropped",
+          "status": "covered",
+          "note": "text kept, estimate marked"
+        },
+        {
+          "stage": "grouping",
+          "status": "covered",
+          "note": "cues from words, segments ignored"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "Imla'i measured, VTT, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "egwhisper-wer-undeclared": 1,
+      "egwhisper-tashkeel": 1,
+      "egwhisper-digits": 1
+    },
+    "text": "egwhisper: 0 error(s), 3 warning(s), egwhisper_ready=True — SHIPS\n[egwhisper-wer-undeclared] backend WER not declared\n[egwhisper-tashkeel] 5 tashkeel mark(s) in 1 word(s); Imla'i without tashkeel expected\n[egwhisper-digits] digit token(s) ['3مرات']; numerals as Arabic words expected"
+  }
+}

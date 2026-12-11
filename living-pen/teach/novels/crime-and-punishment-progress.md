@@ -1,0 +1,107 @@
+# Crime and Punishment — W6-24 reading progress (Scribd doc 830187088, Gutenberg Garnett text, 21,594 lines)
+- Window 1: lines 0–417 — Translator's Preface; PART I, CHAPTER I begins (Raskolnikov leaves garret, 730 steps, pawnbroker rehearsal).
+- Window 2: lines 417–839 — Ch I pawnbroker rehearsal (Alyona, watch, keys, strong-box); Ch II begins (tavern, Marmeladov introduced).
+- Window 3: lines 839–1229 — Ch II Marmeladov's confession (poverty vs beggary, Katerina, Sonia).
+- Window 4: lines 1229–1617 — Ch II continued (Sonia's 30 roubles, yellow ticket, job regained, 30 copecks, Last Judgment speech).
+- Window 5: lines 1617–2011 — End Ch II (Marmeladov home, Katerina beating him, coppers left on window); Ch III begins (garret, Nastasya).
+- Window 6: lines 2011–2413 — Ch III mother's letter (Dounia at Svidrigaïlovs, scandal, Marfa's vindication).
+- Window 7: lines 2413–2787 — Letter continued (Luzhin proposal, journey plans).
+- Window 8: lines 2787–3173 — Letter ends; Ch IV Raskolnikov refuses marriage, Dounia=Sonia parallel.
+- Window 9: lines 3173–3577 — Ch IV continued (drunken girl on boulevard, "percentage").
+- Window 10: lines 3577–3966 — Ch IV end (Razumihin introduced); Ch V ("after It", islands, mare dream begins).
+- Window 11: lines 3966–4381 — Mare dream (killing, boy kissing dead horse); renunciation; Hay Market: Lizaveta away tomorrow 7pm, old woman alone.
+- Window 12: lines 4381–4791 — Ch VI tavern student/officer "arithmetic" of murder; preparations (noose, wooden pledge).
+- Window 13: lines 4791–5181 — Noose/pledge/axe from porter's room; walk to house; bell; door opens.
+- Window 14: lines 5181–5575 — Ch VII: murder of Alyona, search, purse, box; Lizaveta returns unexpectedly and is killed.
+- Window 15: lines 5575–5993 — Ch VII end: washing axe, open door, Koch + young man, escape via painted flat.
+- Window 16: lines 5993–6415 — Escape home, axe returned; PART II Ch I: fever, hiding loot, police summons.
+- Window 17: lines 6415–6827 — Police station: I.O.U. 115 roubles (landlady), relief; Luise Ivanovna scene.
+- Window 18: lines 6827–7229 — Luise Ivanovna; Nikodim Fomitch; overhears murder talk (Koch/Pestryakov); faints.
+- Window 19: lines 7229–7641 — Ch II: loot hidden under stone; "why didn't I look in the purse?"; Razumihin visit.
+- Window 20: lines 7641–8046 — Ch II end: translation job refused, 20 copecks thrown in Neva, hallucinated beating of landlady; Ch III: delirium, recovery.
+- Window 21: lines 8046–8479 — Ch III: Razumihin, 35-rouble remittance, Zossimov, I.O.U. story.
+- Window 22: lines 8479–8885 — I.O.U. redeemed; delirium ravings (bulldog, earrings, sock); Razumihin buys clothes.
+- Window 23: lines 8885–9303 — Ch IV: Zossimov; Porfiry named; painter Nikolay / Dushkin earrings story.
+- Window 24: lines 9303–9698 — Ch IV end: Nikolay confession, Razumihin's psychological defence; Ch V begins: Luzhin arrives.
+- Window 25: lines 9698–10107 — Ch V: Luzhin visit, his finery, "love yourself" economic theory.
+- Window 26: lines 10107–10521 — Ch V end: Luzhin expelled; Ch VI: Raskolnikov dresses, goes out, street singer.
+- Window 27: lines 10521–10949 — Ch VI: Duclida, "live on a square yard", Palais de Cristal, Zametov teasing ("I was reading about the murder").
+- Window 28: lines 10949–11353 — Ch VI end: false-coiners, stone hiding-place told to Zametov, "what if it was I?", Razumihin quarrel.
+- Window 29: lines 11353–11769 — Bridge, drowning woman; return to murder flat (re-papering, bell, "come to the police station").
+- Window 30: lines 11769–12165 — Ch VII: Marmeladov run over, carried home, Katerina, Polenka sent for Sonia.
+- Window 31: lines 12165–12567 — Marmeladov's death: priest, "barefoot", Sonia arrives, "Forgive!", dies in her arms.
+- Window 32: lines 12567–12972 — 20 roubles; Polenka's kiss; "Life is real!"; Razumihin house-warming; Zossimov madness theory.
+- Window 33: lines 12972–13371 — Mother & sister arrive, Raskolnikov faints; PART III Ch I: refuse Luzhin, "It's me or Luzhin!".
+- Window 34: lines 13371–13759 — Ch I: Razumihin's drunken speech, Dounia portrait, Zossimov reassures mother.
+- Window 35: lines 13759–14152 — Zossimov diagnosis (fixed idea); Ch II: Razumihin's morning shame, Zossimov on monomania.
+- Window 36: lines 14152–14546 — Ch II: Razumihin's portrait of Raskolnikov; Luzhin's note begins.
+- Window 37: lines 14546–14945 — Luzhin's letter (Rodya barred from interview; 25 roubles to "notorious" girl); Marfa Petrovna dead; Ch III family visit.
+- Window 38: lines 14945–15359 — Ch III: reconciliation, "blood" slip, Marfa's death, "never speak freely".
+- Window 39: lines 15359–15757 — Ch III end: landlady's daughter, letter dissection, Dounia invites Rodya 8pm; Ch IV: Sonia enters.
+- Window 40: lines 15757–16181 — Ch IV: Sonia's portrait, funeral invite, decision to go to Porfiry.
+- Window 41: lines 16181–16592 — Svidrigaïlov follows Sonia; Porfiry sketch; Ch V: forced laughter at Porfiry's.
+- Window 42: lines 16592–16999 — Ch V: Porfiry portrait, "expecting you", wink, cat-and-mouse.
+- Window 43: lines 16999–17393 — Ch V: article debate — ordinary vs extraordinary, environment, New Jerusalem, Lazarus.
+- Window 44: lines 17393–17803 — Ch V end: "future Napoleon", painters trap; Ch VI begins.
+- Window 45: lines 17803–18209 — Ch VI: Razumihin's defence, trap explained, artisan says "Murderer!".
+- Window 46: lines 18209–18595 — "aesthetic louse" monologue; dream of laughing old woman; Svidrigaïlov arrives; PART IV Ch I.
+- Window 47: lines 18595–19005 — Part IV Ch I: Svidrigaïlov's self-defence, IOU, ghosts of Marfa Petrovna.
+- Window 48: lines 19005–19415 — Ch I end: ghosts' visits, eternity as bath-house, 10,000 roubles offer.
+- Window 49: lines 19415–19819 — Ch II: Marfa's 3,000 roubles to Dounia; Luzhin interview, Svidrigaïlov dossier.
+- Window 50: lines 19819–20225 — Ch II: Dounia's ultimatum, Luzhin expelled.
+- Window 51: lines 20225–20621 — Ch III: Luzhin's inner portrait; Razumihin's publishing plan.
+- Window 51: lines 20225–20621 — Ch III: Luzhin's inner portrait; Razumihin's publishing plan.
+- Window 52: lines 20621–21049 — Ch III end: farewell to mother/sister; Ch IV: Sonia's room.
+- NOTE: only 545 lines remain (21049–21594) yet Parts V–VI + Epilogue are unread — tail must be checked carefully for truncation.
+- Window 53: lines 21049–21455 — Ch IV: Sonia defends Katerina; "three ways"; foot-kiss.
+- Window 54 (FINAL of doc 830187088): lines 21455–21594 — text ENDS mid-sentence at L21587 ("She will see G...") in Part IV Ch IV, before the Lazarus reading; L21588–21594 are "Additional Details" metadata only. DOC 830187088 IS TRUNCATED — Parts IV Ch V–VI, V, VI, Epilogue NOT served. Lesson CANNOT be completed from this copy alone.
+- Next: checking other Scribd copies — doc 385767836 (Oxford/Coulson) and doc 643845832 (879 pp Garnett) — for a complete readable text.
+- Doc 385767836 (Oxford/Coulson, 47,494 lines) VERIFIED COMPLETE: EPILOGUE heading at L45532; Explanatory Notes run to L47494. Lazarus reading at L28348–28660.
+- RESUME PLAN: read doc 385767836 from ~L28280 (seam: just before the Lazarus question, where Garnett broke off) through the end of the novel text (~L46500). Parts I–III + Part IV Ch I–IV already read in Garnett doc 830187088 (L0–21587); remainder read in Coulson. Honesty Note will state both copies and the seam exactly.
+- COULSON RESUME W1: lines 28280–28757 — seam confirmed ("She will see God" = Garnett's truncated "She will see G..."); Lazarus reading (John 11) in full; "we are both alike accursed, let us go together".
+- COULSON W2: lines 28757–29187 — Ch IV end (Svidrigaïlov eavesdropping with chair); Ch V: 11 o'clock Porfiry interview begins.
+- COULSON W3: lines 29187–29605 — Ch V: Porfiry's method (siege metaphor, "mathematical proof", nerves).
+- COULSON W4: lines 29605–30033 — Ch V: moth and candle, "Nature is a mirror", outburst, Porfiry knows the flat.
+- COULSON W5: lines 30033–30467 — Ch V: false-confessor case, "little surprise" behind the locked door.
+- COULSON W6: lines 30467–30939 — Ch VI: Nikolay's false confession; "we shall see each other again".
+- COULSON W7: lines 30939–31383 — Ch VI end: artisan's apology; PART V Ch I: Luzhin's morning after, funeral-dinner plot.
+- COULSON W8: lines 31383–31807 — Part V Ch I: Lebezyatnikov portrait, commune, woman question.
+- COULSON W9: lines 31807–32255 — Part V Ch I: "useful" doctrine, cess-pits; Luzhin summons Sonia.
+- COULSON W10: lines 32255–32698 — Part V Ch I end: Luzhin's 10-rouble gift; Ch II begins: funeral dinner, "pride of the poor".
+- COULSON W11: lines 32698–33113 — Ch II: Katerina's dinner, mismatched guests, manic laughter.
+- COULSON W12: lines 33113–33541 — Ch II: dinner descends (gingerbread cock, Certificate of Merit).
+- COULSON W13: lines 33541–33964 — Ch II end: Vater fight; Ch III: Luzhin accuses Sonia of the 100-rouble theft.
+- COULSON W14: lines 33964–34412 — Ch III: search, note found, Lebezyatnikov exposes Luzhin.
+- COULSON W15: lines 34412–34841 — Ch III: Lebezyatnikov's testimony; Raskolnikov unravels Luzhin's motive; Luzhin expelled.
+- COULSON W15: lines 34412–34841 — Ch III: Luzhin exposed and expelled.
+- COULSON W16: lines 34841–35291 — Ch III end: Katerina evicted, "is there no justice?"; Ch IV: confession scene approaches.
+- COULSON W17: lines 35291–35769 — Ch IV: THE confession ("Guess", "I will follow you to prison", Napoleon).
+- COULSON W18: lines 35769–36221 — Ch IV: confession's second half — "to dare", "I killed myself", "What to do?".
+- COULSON W18: lines 35769–36221 — Ch IV: Napoleon test, "to dare", "I killed myself".
+- COULSON W19: lines 36221–36673 — Ch IV end: "kiss the earth", cross exchange; Ch V: Katerina's barrel-organ madness; Dounia visits.
+- COULSON W20: lines 36673–37105 — Ch V: Dounia's farewell; Katerina's street performance.
+- COULSON W21: lines 37105–37571 — Ch V end: Katerina's death ("The ball is over"); Svidrigailov's bequest.
+- COULSON W22: lines 37571–37993 — Ch V end: Svidrigailov heard all; PART VI Ch I: the mist, requiem, Razumikhin visit.
+- COULSON W23: lines 37993–38441 — Ch I end: Dounia's letter, Nikolay confesses; Porfiry arrives — Ch II begins.
+- COULSON W24: lines 38441–38857 — Ch II: Porfiry lays bare his method — suspicions vs proof, the article.
+- COULSON W25: lines 38857–39281 — Ch II: door-bells as the little fact; Nikolay's suffering; the whispered accusation; invitation to confess.
+- COULSON W26: lines 39281–39725 — Ch II end: "Become a sun"; two days' liberty; Ch III begins.
+- COULSON W27: lines 39725–40159 — Ch III: the tavern meeting, "town of half-crazy people", threat over Dounia.
+- COULSON W28: lines 40159–40603 — Ch III end: Svidrigailov self-portrait; Ch IV: Marfa's bargain.
+- COULSON W29: lines 40603–41025 — Ch IV: the saviour trap, flattery, the 30,000 offer.
+- COULSON W30: lines 41025–41461 — Ch IV end: child-fiancée, cancan girl; Ch V begins.
+- COULSON W31: lines 41461–41899 — Ch V: pursuit, "run away to America", Dounia at the bridge, the chair.
+- COULSON W32: lines 41899–42353 — Ch V: Svidrigailov tells Dounia the theory; locked door.
+- COULSON W33: lines 42353–42801 — Ch V end: the revolver, "Never!"; Ch VI: Svidrigailov's last evening.
+- COULSON W34: lines 42801–43233 — Ch VI: farewell to Sonia; midnight visit to fiancée; Adrianople hotel.
+- COULSON W35: lines 43233–43651 — Ch VI: the mouse; dream of the drowned girl; the five-year-old in the corridor.
+- COULSON W36: lines 43651–44101 — Ch VI end: Svidrigailov's suicide; Ch VII: farewell to mother.
+- COULSON W37: lines 44101–44563 — Ch VII: mother's blessing; farewell to Dounia, "my whole life will be snapped in two".
+- COULSON W38: lines 44563–44991 — Ch VII end; Ch VIII: the crosses, the green shawl, the Haymarket.
+- COULSON W39: lines 44991–45451 — Ch VIII: kneeling in the square; Sonia following; police office; Svidrigailov's suicide reported.
+- COULSON W40: lines 45451–45881 — Ch VIII end: THE confession; EPILOGUE Ch I: Siberia, 8 years, purse 370r 60k, mother's derangement.
+- COULSON W41: lines 45881–46299 — Epilogue Ch I end: mother's death, Sonia's factual letters; Ch II: pride wounded, no remorse.
+- COULSON W42: lines 46299–46721 — Epilogue Ch II: "my crime was only that I failed", plague dream, Sonia "little mother", riverbank.
+- COULSON W43 (FINAL): lines 46721–46876 — Epilogue Ch II end: "Love had raised them from the dead", seven more years, "our present one is ended" (L46876). NOVEL COMPLETE. Lines 46878–47173 are back matter (Characters list, Explanatory Notes), read incidentally, not part of the narrative.
+- FULL READ COMPLETE: Garnett doc 830187088 L0–21587 (truncated Part IV Ch IV) + Coulson doc 385767836 L28280–46876 (narrative end). No 429 encountered in either document.
+- DELIVERED: lesson file crime-and-punishment-dostoevsky.md (35 rules, 10 exercises, verified by grep: rules on lines 63–239, exercises 10); demo crime_and_punishment_demo.py exit 0, ALL CHECKS PASSED; figure crime_and_punishment_arc.png (148 KB) on disk.

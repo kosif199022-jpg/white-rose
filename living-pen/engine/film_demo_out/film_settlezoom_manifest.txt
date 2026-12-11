@@ -1,0 +1,8 @@
+# settlezoom dawn-demo 14.000s 420 frames 3 settlements 1 bursts 1 clusters 3 keyframes (merged 2) zoom 66% max 2.41x contained 100% captions 100% sha 792828fcbcd6f8e2
+settlement settle-1 1.000..2.200 search centre 707,307 spread 24 events 6
+settlement settle-2 5.000..6.200 caption centre 789,680 spread 29 events 5
+settlement settle-3 9.500..11.000 export centre 1407,807 spread 24 events 5
+keyframe key-1 t=1.600 1.000..2.200 settlement+clicks search scale 2.42x hold 2.40s
+keyframe key-2 t=5.600 5.000..6.200 settlement+typing caption scale 2.36x hold 2.40s
+keyframe key-3 t=10.250 9.500..11.000 settlement export scale 2.41x hold 2.70s
+camera travel 2159px peak 800px/s idle gaps 2 longest 1.50s settlement frames 120 zoom frames 386

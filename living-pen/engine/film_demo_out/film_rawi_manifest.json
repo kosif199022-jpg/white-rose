@@ -1,0 +1,70 @@
+{
+  "manifest": [
+    {
+      "id": "tts-eg",
+      "task": "tts",
+      "dialect": "egyptian",
+      "source": "example/tts-eg",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "size_mb": 84.0,
+      "licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "runtime": "onnx",
+      "voice": "eg-f1",
+      "isolated": false
+    },
+    {
+      "id": "stt-msa",
+      "task": "stt",
+      "dialect": "msa",
+      "source": "example/stt-msa",
+      "revision": "cccccccccccccccccccccccccccccccccccccccc",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "size_mb": 145.0,
+      "licence": "MIT",
+      "licence_class": "permissive",
+      "runtime": "ctranslate2",
+      "voice": "",
+      "isolated": false
+    }
+  ],
+  "requests": [
+    {
+      "id": "dua-voice",
+      "task": "tts",
+      "dialect": "egyptian",
+      "model_id": "tts-eg",
+      "model_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "/v1/audio/speech",
+      "payload": {
+        "model": "tts-eg",
+        "input": "اللهم اشرح لي صدري ويسر لي أمري",
+        "voice": "eg-f1",
+        "response_format": "wav"
+      },
+      "word_count": 7,
+      "estimated_duration_s": 3.256,
+      "disclosure": "صوت اصطناعي بالذكاء الاصطناعي"
+    },
+    {
+      "id": "ref-transcribe",
+      "task": "stt",
+      "dialect": "msa",
+      "model_id": "stt-msa",
+      "model_revision": "cccccccccccccccccccccccccccccccccccccccc",
+      "endpoint": "/v1/audio/transcriptions",
+      "payload": {
+        "model": "stt-msa",
+        "file": "ref.wav",
+        "language": "ar",
+        "response_format": "verbose_json"
+      },
+      "word_count": null,
+      "estimated_duration_s": 6.3,
+      "disclosure": ""
+    }
+  ],
+  "download_mb": 229.0,
+  "sha256": "f5ceed2693312bfcf102aac7c60370ea90fde1d24937a69e2e4c7914ce16d265"
+}

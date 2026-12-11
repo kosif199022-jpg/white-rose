@@ -1,0 +1,67 @@
+{
+  "study": "Midjourney: Prompt Tricks field study: 62 posts, 81 comments, 2023-04-18 to 2026-12-05",
+  "sheet_sha256": "b57564134194b46a0f0a4d683c1b644b7b37430af6de863fc286c74892a20073",
+  "prompts": [
+    {
+      "name": "good",
+      "prompt": "a blacksmith at his forge, soot on his forearms, a glowing horseshoe, in a stone workshop at night, orange firelight from the coals, in the style of an old illustration, 50mm lens, shallow depth of field --ar 4:5 --v 8.2 --profile 8c4agcu --stylize 400",
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "findings": [],
+      "wired_findings": 0,
+      "wired_passed": true
+    },
+    {
+      "name": "bad",
+      "prompt": "a lighthouse keeper, not photorealistic, use the reference photo for the jacket color --stylize 1500",
+      "ok": false,
+      "errors": 5,
+      "warnings": 0,
+      "findings": [
+        {
+          "rule": "mj_ar_present",
+          "severity": "error",
+          "message": "no --ar aspect ratio in the prompt",
+          "hint": "add --ar first among the parameters"
+        },
+        {
+          "rule": "mj_version_present",
+          "severity": "error",
+          "message": "no --v version in the prompt",
+          "hint": "name the Midjourney version"
+        },
+        {
+          "rule": "mj_no_negation",
+          "severity": "error",
+          "message": "text carries a negation word",
+          "hint": "move the negated word into --no"
+        },
+        {
+          "rule": "mj_no_procedural",
+          "severity": "error",
+          "message": "procedural instruction 'use the' in the text",
+          "hint": "describe the picture; split the job into separate images"
+        },
+        {
+          "rule": "mj_stylize_range",
+          "severity": "error",
+          "message": "--stylize 1500 is outside 0-1000",
+          "hint": "400 is the safe middle, 700-1000 is dreamy"
+        }
+      ],
+      "wired_findings": 5,
+      "wired_passed": false
+    },
+    {
+      "name": "short",
+      "prompt": "happy thanksgiving --ar 9:16 --v 8.2 --profile yn5ks8p",
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "findings": [],
+      "wired_findings": 0,
+      "wired_passed": true
+    }
+  ]
+}

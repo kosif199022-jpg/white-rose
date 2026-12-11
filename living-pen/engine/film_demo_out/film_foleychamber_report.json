@@ -1,0 +1,268 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "foleychamber_ready": true,
+    "complete": true,
+    "foleychamber_verified": true,
+    "facts": {
+      "sources": 3,
+      "cues": 3,
+      "total_frames": 144,
+      "sha256": "ff665e60c3650c2f6942644b6ad3ede3cf4194b62b635d614d69632b69d35ae9"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "chamber",
+        "movement",
+        "stereo",
+        "mix",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "declared kinds, base gains"
+        },
+        {
+          "stage": "chamber",
+          "status": "covered",
+          "note": "size, door, echo, containment"
+        },
+        {
+          "stage": "movement",
+          "status": "covered",
+          "note": "keyframe interpolation, path, speed"
+        },
+        {
+          "stage": "stereo",
+          "status": "covered",
+          "note": "distance gain, pan, brightness, echo"
+        },
+        {
+          "stage": "mix",
+          "status": "covered",
+          "note": "per-frame peak, clipping, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "foleychamber: 0 error(s), 0 warning(s), foleychamber_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "foleychamber-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (josepha-mayo/foley-seance licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "foleychamber-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "foleychamber_ready": false,
+    "complete": true,
+    "foleychamber_verified": true,
+    "facts": {
+      "sources": 3,
+      "cues": 3,
+      "total_frames": 144,
+      "sha256": "96a46050c02abb7db3f9cc2ef7a772ece7658858d21974dc94ae108fe7c17126"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "chamber",
+        "movement",
+        "stereo",
+        "mix",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "declared kinds, base gains"
+        },
+        {
+          "stage": "chamber",
+          "status": "covered",
+          "note": "size, door, echo, containment"
+        },
+        {
+          "stage": "movement",
+          "status": "covered",
+          "note": "keyframe interpolation, path, speed"
+        },
+        {
+          "stage": "stereo",
+          "status": "covered",
+          "note": "distance gain, pan, brightness, echo"
+        },
+        {
+          "stage": "mix",
+          "status": "covered",
+          "note": "per-frame peak, clipping, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "foleychamber-licence": 1,
+      "foleychamber-caption-coverage": 1
+    },
+    "text": "foleychamber: 2 error(s), 0 warning(s), foleychamber_ready=False — BLOCKED\n[foleychamber-licence] licence 'MIT' is not contract-only (josepha-mayo/foley-seance licence unverified; host outside, no code copied)\n[foleychamber-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "foleychamber-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['squeak', 'steps', 'bell']",
+        "hint": "label every source and cue",
+        "guarantee": "sources"
+      }
+    ],
+    "waived": [],
+    "foleychamber_ready": true,
+    "complete": true,
+    "foleychamber_verified": true,
+    "facts": {
+      "sources": 3,
+      "cues": 3,
+      "total_frames": 144,
+      "sha256": "8f3f3ebf7b2644f051bf1289e53d1e43ad9756649b827e4ab01b1af95567f9b8"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "chamber",
+        "movement",
+        "stereo",
+        "mix",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "declared kinds, base gains"
+        },
+        {
+          "stage": "chamber",
+          "status": "covered",
+          "note": "size, door, echo, containment"
+        },
+        {
+          "stage": "movement",
+          "status": "covered",
+          "note": "keyframe interpolation, path, speed"
+        },
+        {
+          "stage": "stereo",
+          "status": "covered",
+          "note": "distance gain, pan, brightness, echo"
+        },
+        {
+          "stage": "mix",
+          "status": "covered",
+          "note": "per-frame peak, clipping, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "foleychamber-unlabelled": 1
+    },
+    "text": "foleychamber: 0 error(s), 1 warning(s), foleychamber_ready=True — SHIPS\n[foleychamber-unlabelled] unlabelled id(s) ['squeak', 'steps', 'bell']"
+  },
+  "at_2_5s": {
+    "t": 2.5,
+    "active": [
+      {
+        "cue": "c1",
+        "source": "squeak",
+        "progress": 0.833333,
+        "x": 3.5,
+        "y": 3.5,
+        "door": 0.866667,
+        "pan": 0.166667,
+        "left": 0.17395,
+        "right": 0.226696,
+        "level": 0.285744,
+        "brightness": 0.913333,
+        "peak": 0.406152
+      },
+      {
+        "cue": "c2",
+        "source": "steps",
+        "progress": 0.166667,
+        "x": 4.733333,
+        "y": 6.166667,
+        "door": 0.583333,
+        "pan": 0.577778,
+        "left": 0.043935,
+        "right": 0.127596,
+        "level": 0.134949,
+        "brightness": 0.729167,
+        "peak": 0.206031
+      }
+    ],
+    "frame": 60
+  }
+}

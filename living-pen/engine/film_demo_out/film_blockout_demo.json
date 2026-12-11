@@ -1,0 +1,953 @@
+{
+  "title": "block-demo",
+  "duration_s": 6.0,
+  "axis": [
+    "hero",
+    "partner"
+  ],
+  "pieces": [
+    {
+      "index": 0,
+      "id": "table",
+      "label": "table set",
+      "kind": "set",
+      "position": [
+        0.0,
+        0.5,
+        -1.5
+      ],
+      "radius": 1.6
+    },
+    {
+      "index": 1,
+      "id": "door",
+      "label": "door piece",
+      "kind": "door",
+      "position": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "radius": 1.2
+    }
+  ],
+  "actors": [
+    {
+      "index": 0,
+      "id": "hero",
+      "label": "hero actor",
+      "height": 1.7,
+      "radius": 0.35
+    },
+    {
+      "index": 1,
+      "id": "partner",
+      "label": "partner actor",
+      "height": 1.65,
+      "radius": 0.35
+    }
+  ],
+  "marks": [
+    {
+      "index": 0,
+      "id": "hero_start",
+      "label": "hero start mark",
+      "position": [
+        -1.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "id": "hero_mid",
+      "label": "hero mid mark",
+      "position": [
+        -0.6,
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "index": 2,
+      "id": "hero_end",
+      "label": "hero end mark",
+      "position": [
+        -0.2,
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "index": 3,
+      "id": "partner_start",
+      "label": "partner start mark",
+      "position": [
+        1.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "id": "partner_mid",
+      "label": "partner mid mark",
+      "position": [
+        0.9,
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "index": 5,
+      "id": "partner_end",
+      "label": "partner end mark",
+      "position": [
+        0.7,
+        0.0,
+        0.7
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "index": 0,
+      "id": "beat1",
+      "label": "meet wide",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "camera": "camA",
+      "placements": {
+        "hero": {
+          "from": "hero_start",
+          "to": "hero_mid"
+        },
+        "partner": {
+          "from": "partner_start",
+          "to": "partner_mid"
+        }
+      },
+      "eyelines": {
+        "hero": "partner",
+        "partner": "hero"
+      }
+    },
+    {
+      "index": 1,
+      "id": "beat2",
+      "label": "hero crosses",
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "camera": "camB",
+      "placements": {
+        "hero": {
+          "from": "hero_mid",
+          "to": "hero_end"
+        },
+        "partner": {
+          "from": "partner_mid",
+          "to": "partner_end"
+        }
+      },
+      "eyelines": {
+        "hero": "partner",
+        "partner": "hero"
+      }
+    },
+    {
+      "index": 2,
+      "id": "beat3",
+      "label": "partner answers",
+      "start_s": 4.0,
+      "end_s": 6.0,
+      "camera": "camC",
+      "placements": {
+        "hero": {
+          "from": "hero_end",
+          "to": "hero_mid"
+        },
+        "partner": {
+          "from": "partner_end",
+          "to": "partner_mid"
+        }
+      },
+      "eyelines": {
+        "hero": "partner",
+        "partner": "hero"
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "index": 0,
+      "id": "camA",
+      "label": "wide camera",
+      "position": [
+        0.0,
+        1.6,
+        8.0
+      ],
+      "look_at": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "fov": 50.0
+    },
+    {
+      "index": 1,
+      "id": "camB",
+      "label": "hero camera",
+      "position": [
+        -3.0,
+        1.7,
+        6.0
+      ],
+      "look_at": [
+        -0.2,
+        1.0,
+        0.2
+      ],
+      "fov": 50.0
+    },
+    {
+      "index": 2,
+      "id": "camC",
+      "label": "partner camera",
+      "position": [
+        3.0,
+        1.8,
+        6.0
+      ],
+      "look_at": [
+        0.25,
+        1.0,
+        0.65
+      ],
+      "fov": 50.0
+    }
+  ],
+  "timeline": [
+    {
+      "beat": "beat1",
+      "label": "meet wide",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "camera": "camA",
+      "moves": [
+        {
+          "actor": "hero",
+          "from_mark": "hero_start",
+          "to_mark": "hero_mid",
+          "from_position": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "to_position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "distance": 0.921954,
+          "speed_mps": 0.460977
+        },
+        {
+          "actor": "partner",
+          "from_mark": "partner_start",
+          "to_mark": "partner_mid",
+          "from_position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "to_position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "distance": 0.608276,
+          "speed_mps": 0.304138
+        }
+      ],
+      "samples": [
+        {
+          "actor": "hero",
+          "frac": 0.0,
+          "t": 0.0,
+          "position": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "distance": 8.173891,
+          "height_delta": 0.75,
+          "angle_deg": 10.627394,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 11.873657
+        },
+        {
+          "actor": "hero",
+          "frac": 0.5,
+          "t": 1.0,
+          "position": [
+            -1.05,
+            0.0,
+            0.1
+          ],
+          "distance": 8.004686,
+          "height_delta": 0.75,
+          "angle_deg": 7.62174,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 12.122797
+        },
+        {
+          "actor": "hero",
+          "frac": 1.0,
+          "t": 2.0,
+          "position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "distance": 7.858912,
+          "height_delta": 0.75,
+          "angle_deg": 4.540578,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 12.34594
+        },
+        {
+          "actor": "partner",
+          "frac": 0.0,
+          "t": 0.0,
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "distance": 8.176223,
+          "height_delta": 0.775,
+          "angle_deg": 10.643419,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 11.523553
+        },
+        {
+          "actor": "partner",
+          "frac": 0.5,
+          "t": 1.0,
+          "position": [
+            1.2,
+            0.0,
+            0.05
+          ],
+          "distance": 8.077322,
+          "height_delta": 0.775,
+          "angle_deg": 8.638178,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 11.663685
+        },
+        {
+          "actor": "partner",
+          "frac": 1.0,
+          "t": 2.0,
+          "position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "distance": 7.988781,
+          "height_delta": 0.775,
+          "angle_deg": 6.600057,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 11.792049
+        }
+      ],
+      "depth_order": [
+        "hero",
+        "partner",
+        "table",
+        "door"
+      ]
+    },
+    {
+      "beat": "beat2",
+      "label": "hero crosses",
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "camera": "camB",
+      "moves": [
+        {
+          "actor": "hero",
+          "from_mark": "hero_mid",
+          "to_mark": "hero_end",
+          "from_position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "to_position": [
+            -0.2,
+            0.0,
+            0.6
+          ],
+          "distance": 0.565685,
+          "speed_mps": 0.282843
+        },
+        {
+          "actor": "partner",
+          "from_mark": "partner_mid",
+          "to_mark": "partner_end",
+          "from_position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "to_position": [
+            0.7,
+            0.0,
+            0.7
+          ],
+          "distance": 0.632456,
+          "speed_mps": 0.316228
+        }
+      ],
+      "samples": [
+        {
+          "actor": "hero",
+          "frac": 0.0,
+          "t": 2.0,
+          "position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "distance": 6.334232,
+          "height_delta": 0.85,
+          "angle_deg": 3.597314,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 15.285894
+        },
+        {
+          "actor": "hero",
+          "frac": 0.5,
+          "t": 3.0,
+          "position": [
+            -0.4,
+            0.0,
+            0.4
+          ],
+          "distance": 6.232375,
+          "height_delta": 0.85,
+          "angle_deg": 1.847111,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 15.532691
+        },
+        {
+          "actor": "hero",
+          "frac": 1.0,
+          "t": 4.0,
+          "position": [
+            -0.2,
+            0.0,
+            0.6
+          ],
+          "distance": 6.141865,
+          "height_delta": 0.85,
+          "angle_deg": 2.390043,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 15.758736
+        },
+        {
+          "actor": "partner",
+          "frac": 0.0,
+          "t": 2.0,
+          "position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "distance": 7.126403,
+          "height_delta": 0.875,
+          "angle_deg": 7.691553,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 13.207093
+        },
+        {
+          "actor": "partner",
+          "frac": 0.5,
+          "t": 3.0,
+          "position": [
+            0.8,
+            0.0,
+            0.4
+          ],
+          "distance": 6.823901,
+          "height_delta": 0.875,
+          "angle_deg": 8.412285,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 13.787045
+        },
+        {
+          "actor": "partner",
+          "frac": 1.0,
+          "t": 4.0,
+          "position": [
+            0.7,
+            0.0,
+            0.7
+          ],
+          "distance": 6.522701,
+          "height_delta": 0.875,
+          "angle_deg": 9.206372,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 14.417141
+        }
+      ],
+      "depth_order": [
+        "hero",
+        "partner",
+        "table",
+        "door"
+      ]
+    },
+    {
+      "beat": "beat3",
+      "label": "partner answers",
+      "start_s": 4.0,
+      "end_s": 6.0,
+      "camera": "camC",
+      "moves": [
+        {
+          "actor": "hero",
+          "from_mark": "hero_end",
+          "to_mark": "hero_mid",
+          "from_position": [
+            -0.2,
+            0.0,
+            0.6
+          ],
+          "to_position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "distance": 0.565685,
+          "speed_mps": 0.282843
+        },
+        {
+          "actor": "partner",
+          "from_mark": "partner_end",
+          "to_mark": "partner_mid",
+          "from_position": [
+            0.7,
+            0.0,
+            0.7
+          ],
+          "to_position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "distance": 0.632456,
+          "speed_mps": 0.316228
+        }
+      ],
+      "samples": [
+        {
+          "actor": "hero",
+          "frac": 0.0,
+          "t": 4.0,
+          "position": [
+            -0.2,
+            0.0,
+            0.6
+          ],
+          "distance": 6.348425,
+          "height_delta": 0.95,
+          "angle_deg": 3.564595,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 15.252124
+        },
+        {
+          "actor": "hero",
+          "frac": 0.5,
+          "t": 5.0,
+          "position": [
+            -0.4,
+            0.0,
+            0.4
+          ],
+          "distance": 6.619856,
+          "height_delta": 0.95,
+          "angle_deg": 4.077357,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 14.633666
+        },
+        {
+          "actor": "hero",
+          "frac": 1.0,
+          "t": 6.0,
+          "position": [
+            -0.6,
+            0.0,
+            0.2
+          ],
+          "distance": 6.892206,
+          "height_delta": 0.95,
+          "angle_deg": 4.594328,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 14.061313
+        },
+        {
+          "actor": "partner",
+          "frac": 0.0,
+          "t": 4.0,
+          "position": [
+            0.7,
+            0.0,
+            0.7
+          ],
+          "distance": 5.859234,
+          "height_delta": 0.975,
+          "angle_deg": 4.210093,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 16.029502
+        },
+        {
+          "actor": "partner",
+          "frac": 0.5,
+          "t": 5.0,
+          "position": [
+            0.8,
+            0.0,
+            0.4
+          ],
+          "distance": 6.095131,
+          "height_delta": 0.975,
+          "angle_deg": 5.922935,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 15.416726
+        },
+        {
+          "actor": "partner",
+          "frac": 1.0,
+          "t": 6.0,
+          "position": [
+            0.9,
+            0.0,
+            0.1
+          ],
+          "distance": 6.33803,
+          "height_delta": 0.975,
+          "angle_deg": 7.640315,
+          "half_fov_deg": 25.0,
+          "in_frustum": true,
+          "angular_height_deg": 14.832601
+        }
+      ],
+      "depth_order": [
+        "partner",
+        "hero",
+        "door",
+        "table"
+      ]
+    }
+  ],
+  "axis_sides": [
+    {
+      "beat": "beat1",
+      "camera": "camA",
+      "side": "right",
+      "sine": -0.993965
+    },
+    {
+      "beat": "beat2",
+      "camera": "camB",
+      "side": "right",
+      "sine": -0.907009
+    },
+    {
+      "beat": "beat3",
+      "camera": "camC",
+      "side": "right",
+      "sine": -0.854788
+    }
+  ],
+  "eyelines": [
+    {
+      "beat": "beat1",
+      "actor": "hero",
+      "target": "partner",
+      "screen_direction": "right",
+      "dot": 0.999753
+    },
+    {
+      "beat": "beat1",
+      "actor": "partner",
+      "target": "hero",
+      "screen_direction": "left",
+      "dot": -0.999753
+    },
+    {
+      "beat": "beat2",
+      "actor": "hero",
+      "target": "partner",
+      "screen_direction": "right",
+      "dot": 0.900552
+    },
+    {
+      "beat": "beat2",
+      "actor": "partner",
+      "target": "hero",
+      "screen_direction": "left",
+      "dot": -0.900552
+    },
+    {
+      "beat": "beat3",
+      "actor": "hero",
+      "target": "partner",
+      "screen_direction": "right",
+      "dot": 0.889384
+    },
+    {
+      "beat": "beat3",
+      "actor": "partner",
+      "target": "hero",
+      "screen_direction": "left",
+      "dot": -0.889384
+    }
+  ],
+  "depth": [
+    {
+      "beat": "beat1",
+      "order": [
+        {
+          "id": "hero",
+          "kind": "actor",
+          "distance": 8.128499,
+          "radius": 0.35,
+          "position": [
+            -1.05,
+            0.0,
+            0.1
+          ]
+        },
+        {
+          "id": "partner",
+          "kind": "actor",
+          "distance": 8.197713,
+          "radius": 0.35,
+          "position": [
+            1.2,
+            0.0,
+            0.05
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "set",
+          "distance": 9.563472,
+          "radius": 1.6,
+          "position": [
+            0.0,
+            0.5,
+            -1.5
+          ]
+        },
+        {
+          "id": "door",
+          "kind": "door",
+          "distance": 10.457533,
+          "radius": 1.2,
+          "position": [
+            3.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "beat2",
+      "order": [
+        {
+          "id": "hero",
+          "kind": "actor",
+          "distance": 6.403905,
+          "radius": 0.35,
+          "position": [
+            -0.4,
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "id": "partner",
+          "kind": "actor",
+          "distance": 6.977822,
+          "radius": 0.35,
+          "position": [
+            0.8,
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "set",
+          "distance": 8.166395,
+          "radius": 1.6,
+          "position": [
+            0.0,
+            0.5,
+            -1.5
+          ]
+        },
+        {
+          "id": "door",
+          "kind": "door",
+          "distance": 10.02447,
+          "radius": 1.2,
+          "position": [
+            3.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "beat3",
+      "order": [
+        {
+          "id": "partner",
+          "kind": "actor",
+          "distance": 6.280127,
+          "radius": 0.35,
+          "position": [
+            0.8,
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "id": "hero",
+          "kind": "actor",
+          "distance": 6.794115,
+          "radius": 0.35,
+          "position": [
+            -0.4,
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "id": "door",
+          "kind": "door",
+          "distance": 8.0399,
+          "radius": 1.2,
+          "position": [
+            3.0,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "set",
+          "distance": 8.181687,
+          "radius": 1.6,
+          "position": [
+            0.0,
+            0.5,
+            -1.5
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "text": "hero crosses to partner",
+      "words_per_s": 1.333333
+    },
+    {
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "text": "partner answers softly now",
+      "words_per_s": 1.333333
+    }
+  ],
+  "stats": {
+    "pieces": 2,
+    "actors": 2,
+    "marks": 6,
+    "beats": 3,
+    "cameras": 3,
+    "placements": 6,
+    "unknown_piece_kinds": [],
+    "bad_sizes": [],
+    "bad_cameras": [],
+    "duplicate_pieces": [],
+    "duplicate_actors": [],
+    "duplicate_marks": [],
+    "duplicate_beats": [],
+    "duplicate_cameras": [],
+    "unknown_refs": [],
+    "unknown_axis": [],
+    "invalid_beats": [],
+    "overlapping_beats": [],
+    "timeline_outside": false,
+    "beat_coverage": 1.0,
+    "axis_side": "right",
+    "axis_crossed": [],
+    "axis_near": [],
+    "eyeline_mismatch": [],
+    "eyeline_centre": [],
+    "screen_flips": [],
+    "occlusions": [],
+    "overlaps": [],
+    "out_of_frame": [],
+    "tight_framing": [],
+    "small_actors": [],
+    "collisions": [],
+    "fast_moves": [],
+    "static_actors": [],
+    "total_move": {
+      "hero": 2.053325,
+      "partner": 1.873187
+    },
+    "unused_marks": [],
+    "unused_cameras": [],
+    "unplaced_actors": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_pieces": false,
+    "no_actors": false,
+    "no_marks": false,
+    "no_beats": false,
+    "no_cameras": false
+  },
+  "sha256": "be742d2632f83d280e3f446416e4b3ca84f667734e67be39da7d0a2c94c360ba"
+}

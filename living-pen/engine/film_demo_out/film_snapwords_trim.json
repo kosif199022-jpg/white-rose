@@ -1,0 +1,134 @@
+{
+  "good": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen snap-to-words trim (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 10,
+    "requested_start_s": 1.7,
+    "requested_end_s": 3.0,
+    "snapped_start_s": 1.56,
+    "snapped_end_s": 3.16,
+    "trim_duration_s": 1.6,
+    "start_shift_s": -0.14,
+    "end_shift_s": 0.16,
+    "max_abs_shift_s": 0.16,
+    "pad_s": 0.04,
+    "max_snap_s": 0.6,
+    "lead_margin_s": 0.04,
+    "tail_margin_s": 0.04,
+    "cut_through_start": true,
+    "cut_through_end": true,
+    "kept_count": 4,
+    "kept_share": 0.4,
+    "kept_words": [
+      "ويسر",
+      "لي",
+      "أمري",
+      "واحلل"
+    ],
+    "kept_text": "ويسر لي أمري واحلل",
+    "dropped_before": [
+      "اللهم",
+      "اشرح",
+      "لي",
+      "صدري"
+    ],
+    "dropped_after": [
+      "عقدة",
+      "لساني"
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.040 --> 00:00:01.560\nويسر <00:00:00.440> لي <00:00:00.840> أمري <00:00:01.240> واحلل\n",
+    "sha256": "fc99a0f971f5a3b4466e3aa04117c6d8490fa7670dbb1d6f50b671500b6b343e"
+  },
+  "warn": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen snap-to-words trim (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 10,
+    "requested_start_s": 1.7,
+    "requested_end_s": 2.6,
+    "snapped_start_s": 1.56,
+    "snapped_end_s": 2.76,
+    "trim_duration_s": 1.2,
+    "start_shift_s": -0.14,
+    "end_shift_s": 0.16,
+    "max_abs_shift_s": 0.16,
+    "pad_s": 0.04,
+    "max_snap_s": 0.6,
+    "lead_margin_s": 0.04,
+    "tail_margin_s": 0.04,
+    "cut_through_start": true,
+    "cut_through_end": true,
+    "kept_count": 3,
+    "kept_share": 0.3,
+    "kept_words": [
+      "ويسر",
+      "لي",
+      "أمري"
+    ],
+    "kept_text": "ويسر لي أمري",
+    "dropped_before": [
+      "اللهم",
+      "اشرح",
+      "لي",
+      "صدري"
+    ],
+    "dropped_after": [
+      "واحلل",
+      "عقدة",
+      "لساني"
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.040 --> 00:00:01.160\nويسر <00:00:00.440> لي <00:00:00.840> أمري\n",
+    "sha256": "3854a01d44ced091fdc51a38a247a59b5d8e991c6a185b58bd6011b6663374d5"
+  },
+  "bad": {
+    "status": "failed",
+    "duration_s": 4.2,
+    "source": {
+      "engine": "living-pen snap-to-words trim (own code)",
+      "licence": "MIT"
+    },
+    "word_count": 10,
+    "requested_start_s": 1.7,
+    "requested_end_s": 3.0,
+    "snapped_start_s": 1.56,
+    "snapped_end_s": 3.16,
+    "trim_duration_s": 1.6,
+    "start_shift_s": -0.14,
+    "end_shift_s": 0.16,
+    "max_abs_shift_s": 0.16,
+    "pad_s": 0.04,
+    "max_snap_s": 0.6,
+    "lead_margin_s": 0.04,
+    "tail_margin_s": 0.04,
+    "cut_through_start": true,
+    "cut_through_end": true,
+    "kept_count": 4,
+    "kept_share": 0.4,
+    "kept_words": [
+      "ويسر",
+      "لي",
+      "أمري",
+      "واحلل"
+    ],
+    "kept_text": "ويسر لي أمري واحلل",
+    "dropped_before": [
+      "اللهم",
+      "اشرح",
+      "لي",
+      "صدري"
+    ],
+    "dropped_after": [
+      "عقدة",
+      "لساني"
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.040 --> 00:00:01.560\nويسر <00:00:00.440> لي <00:00:00.840> أمري <00:00:01.240> واحلل\n",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "arabic_fold_ready": true,
+    "complete": true,
+    "arabic_fold_verified": true,
+    "facts": {
+      "original_len": 86,
+      "folded_len": 53,
+      "dropped_count": 33,
+      "match_count": 1,
+      "match_ratio": 0.2642,
+      "presentation_count": 0,
+      "counts": {
+        "harakat": 33,
+        "tatweel": 0,
+        "invisibles": 0,
+        "alef": 4,
+        "taa_marbuta": 2,
+        "alef_maqsura": 0,
+        "persian": 0,
+        "digits": 4
+      },
+      "sha256": "1a1919bac55d2464f5a496322505b4c20d6ee0b9d1e7e21951e485241f2452ca"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text and query declared"
+        },
+        {
+          "stage": "fold",
+          "status": "covered",
+          "note": "switchable rules, presentation forms blocked"
+        },
+        {
+          "stage": "offsets",
+          "status": "covered",
+          "note": "offset map tiles and round-trips"
+        },
+        {
+          "stage": "search",
+          "status": "covered",
+          "note": "spans fold back to the query"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "display is the original only"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "fold sha256 pinned"
+        },
+        {
+          "stage": "highlight",
+          "status": "new",
+          "note": "span highlight in caption QA"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "arabic_fold: 0 error(s), 0 warning(s), arabic_fold_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "arabic-fold-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "arabic-fold-folded-bad",
+        "severity": "error",
+        "message": "folded text empty, longer than the original, or not the fold of source.text",
+        "hint": "ship arabic_fold(source.text) verbatim",
+        "guarantee": "fold"
+      },
+      {
+        "code": "arabic-fold-presentation-forms",
+        "severity": "error",
+        "message": "1 presentation-form codepoint(s), first U+FDF2 at 87 — detected, never folded",
+        "hint": "retype with standard Arabic codepoints",
+        "guarantee": "fold"
+      },
+      {
+        "code": "arabic-fold-offsets-bad",
+        "severity": "error",
+        "message": "offset map not strictly increasing/in range, does not tile with dropped, or does not round-trip to the folded text",
+        "hint": "ship the offset_map/dropped from arabic_fold",
+        "guarantee": "offsets"
+      },
+      {
+        "code": "arabic-fold-search-bad",
+        "severity": "error",
+        "message": "no matches, a span does not fold to the query, or matches differ from arabic_fold_search",
+        "hint": "ship arabic_fold_search(text, query) verbatim",
+        "guarantee": "search"
+      },
+      {
+        "code": "arabic-fold-display-folded",
+        "severity": "error",
+        "message": "display text is not the verbatim original",
+        "hint": "display the original; folded is matching-only",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "arabic-fold-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the fold",
+        "hint": "pin the exact fold shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "arabic-fold-output-failed",
+        "severity": "error",
+        "message": "the fold/search job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "arabic_fold_ready": false,
+    "complete": false,
+    "arabic_fold_verified": false,
+    "facts": {
+      "original_len": 88,
+      "folded_len": 200,
+      "dropped_count": 0,
+      "match_count": 0,
+      "match_ratio": 0.0,
+      "presentation_count": 1,
+      "counts": {
+        "harakat": 33,
+        "tatweel": 0,
+        "invisibles": 0,
+        "alef": 4,
+        "taa_marbuta": 2,
+        "alef_maqsura": 0,
+        "persian": 0,
+        "digits": 4
+      },
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text and query declared"
+        },
+        {
+          "stage": "fold",
+          "status": "covered",
+          "note": "switchable rules, presentation forms blocked"
+        },
+        {
+          "stage": "offsets",
+          "status": "covered",
+          "note": "offset map tiles and round-trips"
+        },
+        {
+          "stage": "search",
+          "status": "covered",
+          "note": "spans fold back to the query"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "display is the original only"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "fold sha256 pinned"
+        },
+        {
+          "stage": "highlight",
+          "status": "new",
+          "note": "span highlight in caption QA"
+        }
+      ]
+    },
+    "by_code": {
+      "arabic-fold-film-undeclared": 1,
+      "arabic-fold-folded-bad": 1,
+      "arabic-fold-presentation-forms": 1,
+      "arabic-fold-offsets-bad": 1,
+      "arabic-fold-search-bad": 1,
+      "arabic-fold-display-folded": 1,
+      "arabic-fold-sha-mismatch": 1,
+      "arabic-fold-output-failed": 1
+    },
+    "text": "arabic_fold: 8 error(s), 0 warning(s), arabic_fold_ready=False — BLOCKED\n[arabic-fold-film-undeclared] film name not declared\n[arabic-fold-folded-bad] folded text empty, longer than the original, or not the fold of source.text\n[arabic-fold-presentation-forms] 1 presentation-form codepoint(s), first U+FDF2 at 87 — detected, never folded\n[arabic-fold-offsets-bad] offset map not strictly increasing/in range, does not tile with dropped, or does not round-trip to the folded text\n[arabic-fold-search-bad] no matches, a span does not fold to the query, or matches differ from arabic_fold_search\n[arabic-fold-display-folded] display text is not the verbatim original\n[arabic-fold-sha-mismatch] sha256 does not pin the fold\n[arabic-fold-output-failed] the fold/search job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "arabic-fold-match-thin",
+        "severity": "warning",
+        "message": "matches cover 7.5% of the folded text",
+        "hint": "check the query is not a stray fragment",
+        "guarantee": "search"
+      }
+    ],
+    "waived": [],
+    "arabic_fold_ready": false,
+    "complete": true,
+    "arabic_fold_verified": false,
+    "facts": {
+      "original_len": 86,
+      "folded_len": 53,
+      "dropped_count": 33,
+      "match_count": 2,
+      "match_ratio": 0.0755,
+      "presentation_count": 0,
+      "counts": {
+        "harakat": 33,
+        "tatweel": 0,
+        "invisibles": 0,
+        "alef": 4,
+        "taa_marbuta": 2,
+        "alef_maqsura": 0,
+        "persian": 0,
+        "digits": 4
+      },
+      "sha256": "1a1919bac55d2464f5a496322505b4c20d6ee0b9d1e7e21951e485241f2452ca"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fold",
+        "offsets",
+        "search",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text and query declared"
+        },
+        {
+          "stage": "fold",
+          "status": "covered",
+          "note": "switchable rules, presentation forms blocked"
+        },
+        {
+          "stage": "offsets",
+          "status": "covered",
+          "note": "offset map tiles and round-trips"
+        },
+        {
+          "stage": "search",
+          "status": "covered",
+          "note": "spans fold back to the query"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "display is the original only"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "fold sha256 pinned"
+        },
+        {
+          "stage": "highlight",
+          "status": "new",
+          "note": "span highlight in caption QA"
+        }
+      ]
+    },
+    "by_code": {
+      "arabic-fold-match-thin": 1
+    },
+    "text": "arabic_fold: 0 error(s), 1 warning(s), arabic_fold_ready=False — SHIPS\n[arabic-fold-match-thin] matches cover 7.5% of the folded text"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "springseg_ready": true,
+    "complete": true,
+    "springseg_verified": true,
+    "facts": {
+      "segments": 3,
+      "raw_segments": 5,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "c9192f93fecd43d220aa958766835cba73692a8df036544e0c865d171bdb7385"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "merged",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "click-keyframe segments"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "space/scale/spring merge"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring, overshoot, settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "springseg: 0 error(s), 0 warning(s), springseg_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "springseg-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the velvet-cast recorder host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "springseg-segment-outside",
+        "severity": "error",
+        "message": "segment centre(s) outside the frame: ['seg-4']",
+        "hint": "keep segment centres in frame",
+        "guarantee": "segmented"
+      },
+      {
+        "code": "springseg-unsettled",
+        "severity": "warning",
+        "message": "segment(s) never settle: ['seg-4']",
+        "hint": "lengthen segments or stiffen the spring",
+        "guarantee": "sprung"
+      },
+      {
+        "code": "springseg-fast-camera",
+        "severity": "warning",
+        "message": "camera peak 5190px/s",
+        "hint": "spread segments; camera whips",
+        "guarantee": "sprung"
+      }
+    ],
+    "waived": [],
+    "springseg_ready": false,
+    "complete": true,
+    "springseg_verified": true,
+    "facts": {
+      "segments": 4,
+      "raw_segments": 6,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "4fb746aa6df4093623640a81eadc9339986eee3f690525d9a3e869bfe364cb41"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "merged",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "click-keyframe segments"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "space/scale/spring merge"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring, overshoot, settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "springseg-licence": 1,
+      "springseg-segment-outside": 1,
+      "springseg-unsettled": 1,
+      "springseg-fast-camera": 1
+    },
+    "text": "springseg: 2 error(s), 2 warning(s), springseg_ready=False — BLOCKED\n[springseg-licence] licence 'GPL-3.0' is not MIT\n[springseg-segment-outside] segment centre(s) outside the frame: ['seg-4']\n[springseg-unsettled] segment(s) never settle: ['seg-4']\n[springseg-fast-camera] camera peak 5190px/s"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "springseg-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled segment(s): ['seg-1', 'seg-2', 'seg-3']",
+        "hint": "label segments for chapters",
+        "guarantee": "segmented"
+      }
+    ],
+    "waived": [],
+    "springseg_ready": true,
+    "complete": true,
+    "springseg_verified": true,
+    "facts": {
+      "segments": 3,
+      "raw_segments": 5,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "4ed7c2c8db4d05366446870e6edf7bd028b75305a55cf0356d9a2d50a9eabdbe"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "merged",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "click-keyframe segments"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "space/scale/spring merge"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring, overshoot, settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "springseg-unlabelled": 1
+    },
+    "text": "springseg: 0 error(s), 1 warning(s), springseg_ready=True — SHIPS\n[springseg-unlabelled] unlabelled segment(s): ['seg-1', 'seg-2', 'seg-3']"
+  },
+  "at_7_0": {
+    "time_s": 7.0,
+    "frame": 210,
+    "scale": 2.195755,
+    "centre": [
+      785.428,
+      679.655
+    ],
+    "velocity": [
+      -2.849,
+      2.296
+    ],
+    "crop": [
+      348.221,
+      433.726,
+      874.415,
+      491.858
+    ],
+    "segment": "seg-2",
+    "labels": [
+      "caption"
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cursorloop_ready": true,
+    "complete": true,
+    "cursorloop_verified": true,
+    "facts": {
+      "segments": 4,
+      "frames": 160,
+      "closure_error_px": 0.0,
+      "bounce_count": 3,
+      "sway_max_px": 11.086554,
+      "path_length_px": 6495.187339,
+      "peak_speed_px_s": 888.0,
+      "sha256": "900bbc417f27881465b522233b68a42d7d5c2e0e15eac2659957d638d522eb62"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "looped",
+        "seamed",
+        "measured",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor segments declared"
+        },
+        {
+          "stage": "looped",
+          "status": "covered",
+          "note": "repeat/pingpong/bounce/sway per-frame"
+        },
+        {
+          "stage": "seamed",
+          "status": "covered",
+          "note": "closure error + seam velocity measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "bounces, sway, path, peak speed, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cursorloop: 0 error(s), 0 warning(s), cursorloop_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "cursorloop-licence",
+        "severity": "error",
+        "message": "licence 'AGPL-3.0' is not contract-only (Recordly is AGPL, record-only; contract only, host outside)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cursorloop-segment-outside",
+        "severity": "error",
+        "message": "segment(s) ['s4'] outside the timeline",
+        "hint": "keep segments inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "cursorloop_ready": false,
+    "complete": true,
+    "cursorloop_verified": true,
+    "facts": {
+      "segments": 4,
+      "frames": 160,
+      "closure_error_px": 0.0,
+      "bounce_count": 3,
+      "sway_max_px": 12.0,
+      "path_length_px": 6495.457856,
+      "peak_speed_px_s": 888.0,
+      "sha256": "6b5780fe96ec8fb0a9d802711c36c8284f45317f37139451dd346181e5c00845"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "looped",
+        "seamed",
+        "measured",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor segments declared"
+        },
+        {
+          "stage": "looped",
+          "status": "covered",
+          "note": "repeat/pingpong/bounce/sway per-frame"
+        },
+        {
+          "stage": "seamed",
+          "status": "covered",
+          "note": "closure error + seam velocity measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "bounces, sway, path, peak speed, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "cursorloop-licence": 1,
+      "cursorloop-segment-outside": 1
+    },
+    "text": "cursorloop: 2 error(s), 0 warning(s), cursorloop_ready=False — BLOCKED\n[cursorloop-licence] licence 'AGPL-3.0' is not contract-only (Recordly is AGPL, record-only; contract only, host outside)\n[cursorloop-segment-outside] segment(s) ['s4'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "cursorloop-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled segment(s) ['s1', 's2', 's3', 's4']",
+        "hint": "label every segment",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "cursorloop_ready": true,
+    "complete": true,
+    "cursorloop_verified": true,
+    "facts": {
+      "segments": 4,
+      "frames": 160,
+      "closure_error_px": 0.0,
+      "bounce_count": 3,
+      "sway_max_px": 11.086554,
+      "path_length_px": 6495.187339,
+      "peak_speed_px_s": 888.0,
+      "sha256": "a7b3c1beb20bfdc363acd667d8b4a68587eb8cb12acdace1e6a57a1ac42e6b70"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "looped",
+        "seamed",
+        "measured",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor segments declared"
+        },
+        {
+          "stage": "looped",
+          "status": "covered",
+          "note": "repeat/pingpong/bounce/sway per-frame"
+        },
+        {
+          "stage": "seamed",
+          "status": "covered",
+          "note": "closure error + seam velocity measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "bounces, sway, path, peak speed, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "cursorloop-unlabelled": 1
+    },
+    "text": "cursorloop: 0 error(s), 1 warning(s), cursorloop_ready=True — SHIPS\n[cursorloop-unlabelled] unlabelled segment(s) ['s1', 's2', 's3', 's4']"
+  },
+  "at_6_0": {
+    "t": 6.0,
+    "frame": 60,
+    "segment": "s2",
+    "mode": "pingpong",
+    "x": 800.0,
+    "y": 500.0,
+    "phase": 1.0,
+    "sway_px": 0.0,
+    "idle": false
+  },
+  "at_13_0_sway": {
+    "t": 13.0,
+    "frame": 130,
+    "segment": "s4",
+    "mode": "sway",
+    "x": 700.0,
+    "y": 600.0,
+    "phase": 0.25,
+    "sway_px": 0.0,
+    "idle": false
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "expression_sheet_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "complete",
+        "aligned",
+        "distinct",
+        "vowel_shape",
+        "blink",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "complete",
+          "status": "covered",
+          "note": "all seven sheets are present, each once, with no unknown sheet"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "the eye and mouth anchors sit at the same place on every sheet"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "every vowel mouth differs from the closed mouth and from every other vowel mouth"
+        },
+        {
+          "stage": "vowel_shape",
+          "status": "covered",
+          "note": "each vowel mouth falls inside its vowel's (open, width) box and the closed mouth is shut"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "the eyes-closed sheet's eyes are shut and every other sheet's eyes are open"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every vowel the track needs has a sheet and every sheet is used"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared sheet measurements; measuring mouth geometry from artwork is the film_character / characters_v23 job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the expression-sheet contract only; drawing the seven sheets is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "expression_sheet: 0 error(s), 0 warning(s), expression_sheet_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "expression-sheet-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "complete"
+      },
+      {
+        "code": "expression-sheet-missing",
+        "severity": "error",
+        "message": "the mouth_o sheet is missing",
+        "hint": "draw all seven sheets: eyes-closed, mouth-closed and one mouth per vowel",
+        "guarantee": "complete"
+      },
+      {
+        "code": "expression-sheet-unknown",
+        "severity": "error",
+        "message": "sheet 'mouth_smile' is not one of the seven expression sheets",
+        "hint": "name sheets eyes_closed, mouth_closed, mouth_a, mouth_i, mouth_u, mouth_e, mouth_o",
+        "guarantee": "complete"
+      },
+      {
+        "code": "expression-sheet-anchor-drift",
+        "severity": "error",
+        "message": "the mouth_e sheet's anchors drift 0.040 from the eyes-closed sheet — past the 0.02 limit",
+        "hint": "draw every sheet on the same anchors",
+        "guarantee": "aligned"
+      },
+      {
+        "code": "expression-sheet-not-distinct",
+        "severity": "error",
+        "message": "the mouth_i and mouth_e mouths sit 0.00 apart in (open, width) — under the 0.15 minimum",
+        "hint": "draw each vowel mouth visibly different from the closed mouth and from every other vowel",
+        "guarantee": "distinct"
+      },
+      {
+        "code": "expression-sheet-vowel-shape",
+        "severity": "error",
+        "message": "the mouth_a mouth is (open 0.50, width 0.55), outside the a box (open 0.70-1.00, width 0.50-0.90)",
+        "hint": "draw the a mouth inside its vowel box",
+        "guarantee": "vowel_shape"
+      },
+      {
+        "code": "expression-sheet-vowel-shape",
+        "severity": "error",
+        "message": "the mouth_u mouth is (open 0.20, width 0.85), outside the u box (open 0.05-0.35, width 0.30-0.60)",
+        "hint": "draw the u mouth inside its vowel box",
+        "guarantee": "vowel_shape"
+      },
+      {
+        "code": "expression-sheet-mouth-not-closed",
+        "severity": "error",
+        "message": "the mouth-closed sheet's mouth is open 0.30 — past the 0.10 limit",
+        "hint": "shut the mouth on the mouth-closed sheet",
+        "guarantee": "vowel_shape"
+      },
+      {
+        "code": "expression-sheet-eyes-not-closed",
+        "severity": "error",
+        "message": "the eyes-closed sheet's eyes are open 0.60 — past the 0.10 limit",
+        "hint": "shut the eyes on the eyes-closed sheet",
+        "guarantee": "blink"
+      },
+      {
+        "code": "expression-sheet-eyes-not-open",
+        "severity": "error",
+        "message": "the mouth_a sheet's eyes are open 0.40 — under the 0.70 minimum",
+        "hint": "keep the eyes open on every sheet but eyes-closed",
+        "guarantee": "blink"
+      },
+      {
+        "code": "expression-sheet-vowel-uncovered",
+        "severity": "error",
+        "message": "the track needs the o vowel but the mouth_o sheet is missing",
+        "hint": "draw the mouth_o sheet",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "expression-sheet-unknown-vowel",
+        "severity": "error",
+        "message": "the track needs vowel 'x', which is not a vowel (a, e, i, o, u)",
+        "hint": "declare only the five vowels",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "expression-sheet-unused",
+        "severity": "warning",
+        "message": "the mouth_u sheet is never used by the track",
+        "hint": "use every sheet, or drop it from the set",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "expression_sheet_ready": false,
+    "complete": false,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "complete",
+        "aligned",
+        "distinct",
+        "vowel_shape",
+        "blink",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "complete",
+          "status": "covered",
+          "note": "all seven sheets are present, each once, with no unknown sheet"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "the eye and mouth anchors sit at the same place on every sheet"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "every vowel mouth differs from the closed mouth and from every other vowel mouth"
+        },
+        {
+          "stage": "vowel_shape",
+          "status": "covered",
+          "note": "each vowel mouth falls inside its vowel's (open, width) box and the closed mouth is shut"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "the eyes-closed sheet's eyes are shut and every other sheet's eyes are open"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every vowel the track needs has a sheet and every sheet is used"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared sheet measurements; measuring mouth geometry from artwork is the film_character / characters_v23 job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the expression-sheet contract only; drawing the seven sheets is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "expression-sheet-no-film": 1,
+      "expression-sheet-missing": 1,
+      "expression-sheet-unknown": 1,
+      "expression-sheet-anchor-drift": 1,
+      "expression-sheet-not-distinct": 1,
+      "expression-sheet-vowel-shape": 2,
+      "expression-sheet-mouth-not-closed": 1,
+      "expression-sheet-eyes-not-closed": 1,
+      "expression-sheet-eyes-not-open": 1,
+      "expression-sheet-vowel-uncovered": 1,
+      "expression-sheet-unknown-vowel": 1,
+      "expression-sheet-unused": 1
+    },
+    "text": "expression_sheet: 12 error(s), 1 warning(s), expression_sheet_ready=False — BLOCKED\n[expression-sheet-no-film] no film name is declared\n[expression-sheet-missing] the mouth_o sheet is missing\n[expression-sheet-unknown] sheet 'mouth_smile' is not one of the seven expression sheets\n[expression-sheet-anchor-drift] the mouth_e sheet's anchors drift 0.040 from the eyes-closed sheet — past the 0.02 limit\n[expression-sheet-not-distinct] the mouth_i and mouth_e mouths sit 0.00 apart in (open, width) — under the 0.15 minimum\n[expression-sheet-vowel-shape] the mouth_a mouth is (open 0.50, width 0.55), outside the a box (open 0.70-1.00, width 0.50-0.90)\n[expression-sheet-vowel-shape] the mouth_u mouth is (open 0.20, width 0.85), outside the u box (open 0.05-0.35, width 0.30-0.60)\n[expression-sheet-mouth-not-closed] the mouth-closed sheet's mouth is open 0.30 — past the 0.10 limit\n[expression-sheet-eyes-not-closed] the eyes-closed sheet's eyes are open 0.60 — past the 0.10 limit\n[expression-sheet-eyes-not-open] the mouth_a sheet's eyes are open 0.40 — under the 0.70 minimum\n[expression-sheet-vowel-uncovered] the track needs the o vowel but the mouth_o sheet is missing\n[expression-sheet-unknown-vowel] the track needs vowel 'x', which is not a vowel (a, e, i, o, u)\n[expression-sheet-unused] the mouth_u sheet is never used by the track"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "expression-sheet-vowel-edge",
+        "severity": "warning",
+        "message": "the mouth_o mouth sits within 0.05 of its vowel box edge",
+        "hint": "keep vowel mouths clear of their box edges",
+        "guarantee": "vowel_shape"
+      },
+      {
+        "code": "expression-sheet-unused",
+        "severity": "warning",
+        "message": "the mouth_u sheet is never used by the track",
+        "hint": "use every sheet, or drop it from the set",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "expression_sheet_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "complete",
+        "aligned",
+        "distinct",
+        "vowel_shape",
+        "blink",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "complete",
+          "status": "covered",
+          "note": "all seven sheets are present, each once, with no unknown sheet"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "the eye and mouth anchors sit at the same place on every sheet"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "every vowel mouth differs from the closed mouth and from every other vowel mouth"
+        },
+        {
+          "stage": "vowel_shape",
+          "status": "covered",
+          "note": "each vowel mouth falls inside its vowel's (open, width) box and the closed mouth is shut"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "the eyes-closed sheet's eyes are shut and every other sheet's eyes are open"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every vowel the track needs has a sheet and every sheet is used"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared sheet measurements; measuring mouth geometry from artwork is the film_character / characters_v23 job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the expression-sheet contract only; drawing the seven sheets is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "expression-sheet-vowel-edge": 1,
+      "expression-sheet-unused": 1
+    },
+    "text": "expression_sheet: 0 error(s), 2 warning(s), expression_sheet_ready=True — SHIPS\n[expression-sheet-vowel-edge] the mouth_o mouth sits within 0.05 of its vowel box edge\n[expression-sheet-unused] the mouth_u sheet is never used by the track"
+  }
+}

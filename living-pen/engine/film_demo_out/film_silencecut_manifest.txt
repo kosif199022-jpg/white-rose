@@ -1,0 +1,14 @@
+# silencecut dawn-demo 20.000s -> 14.450s removed 5.550s (28%) 3 cuts 4 kept captions 89% sha 437d2f06f87078c1
+cut cut-1 src 3.175..4.825 saved 1.650s thinking
+cut cut-2 src 8.175..9.425 saved 1.250s breath
+cut cut-3 src 15.175..17.825 saved 2.650s loading
+keep keep-1 src 0.000..3.175 out 0.000..3.175
+keep keep-2 src 4.825..8.175 out 3.175..6.525
+keep keep-3 src 9.425..15.175 out 6.525..12.275
+keep keep-4 src 17.825..20.000 out 12.275..14.450
+caption out 0.000..3.000 dawn over the harbour
+caption out 3.350..6.350 we open the editor
+caption out 6.700..9.100 the build starts
+caption out 9.600..12.100 tests go green
+caption out 12.450..14.450 ship the film
+dropped 0 clamped 0 merged-tiny 0 speedup 1.38x

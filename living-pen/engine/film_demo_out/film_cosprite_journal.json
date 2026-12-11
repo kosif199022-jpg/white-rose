@@ -1,0 +1,239 @@
+{
+  "width": 8,
+  "height": 8,
+  "layer_count": 2,
+  "human_layer_count": 1,
+  "frame_count": 2,
+  "tag_count": 1,
+  "op_count": 5,
+  "changed_pixels": 14,
+  "human_ink_pixels": 18,
+  "changed_ratio": 0.7778,
+  "duration_ms_total": 250.0,
+  "snapshot_sha256": "77764775ac726af35ac700854c3db7138c04db1d602621a0915c82ff5f140657",
+  "human_sha256": "a9dc433bbbbc39277eb078de1829d988eb950a12c6de728712f1a2c7762f59eb",
+  "human_preserved": true,
+  "human_frame_count": 1,
+  "live_review": true,
+  "ctrl_z_steps": 5,
+  "undo_receipt": [
+    {
+      "step": 5,
+      "action": "undo",
+      "name": "agent holds frame 0"
+    },
+    {
+      "step": 4,
+      "action": "undo",
+      "name": "agent tags flicker"
+    },
+    {
+      "step": 3,
+      "action": "undo",
+      "name": "agent shifts flame"
+    },
+    {
+      "step": 2,
+      "action": "undo",
+      "name": "agent adds flicker frame"
+    },
+    {
+      "step": 1,
+      "action": "undo",
+      "name": "agent draws flame"
+    }
+  ],
+  "journal": [
+    {
+      "step": 1,
+      "name": "agent draws flame",
+      "op": "set_pixels",
+      "changed_pixels": 6,
+      "before_sha256": "77764775ac726af35ac700854c3db7138c04db1d602621a0915c82ff5f140657",
+      "after_sha256": "e5cf0c5c0f5db9475d166acaac989c86e8a218d8d59c8a7998e65ada3148dd09",
+      "inverse": {
+        "op": "set_pixels",
+        "layer": "flame",
+        "frame": 0,
+        "pixels": [
+          [
+            3,
+            4,
+            "."
+          ],
+          [
+            4,
+            4,
+            "."
+          ],
+          [
+            3,
+            3,
+            "."
+          ],
+          [
+            4,
+            3,
+            "."
+          ],
+          [
+            3,
+            5,
+            "."
+          ],
+          [
+            4,
+            5,
+            "."
+          ]
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "agent adds flicker frame",
+      "op": "add_frame",
+      "changed_pixels": 6,
+      "before_sha256": "e5cf0c5c0f5db9475d166acaac989c86e8a218d8d59c8a7998e65ada3148dd09",
+      "after_sha256": "bf7e7a16772f2ccf81932d0645998b136b83b8f6898ec0bf9c78181381fd8b52",
+      "inverse": {
+        "op": "_remove_frame",
+        "frame": 1
+      }
+    },
+    {
+      "step": 3,
+      "name": "agent shifts flame",
+      "op": "set_pixels",
+      "changed_pixels": 2,
+      "before_sha256": "bf7e7a16772f2ccf81932d0645998b136b83b8f6898ec0bf9c78181381fd8b52",
+      "after_sha256": "f1773cfa282e05d843075acbcd399e0ee2bca889b767d447c4a0c6d88bf1497f",
+      "inverse": {
+        "op": "set_pixels",
+        "layer": "flame",
+        "frame": 1,
+        "pixels": [
+          [
+            3,
+            3,
+            "Y"
+          ],
+          [
+            4,
+            2,
+            "."
+          ]
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "agent tags flicker",
+      "op": "set_tag",
+      "changed_pixels": 0,
+      "before_sha256": "f1773cfa282e05d843075acbcd399e0ee2bca889b767d447c4a0c6d88bf1497f",
+      "after_sha256": "57995b5230f8d7b47db836a5948f1a592ac6aba44cd5d897e99b415506ae488f",
+      "inverse": {
+        "op": "set_tag",
+        "tag": "idle",
+        "from": 0,
+        "to": 0
+      }
+    },
+    {
+      "step": 5,
+      "name": "agent holds frame 0",
+      "op": "set_duration",
+      "changed_pixels": 0,
+      "before_sha256": "57995b5230f8d7b47db836a5948f1a592ac6aba44cd5d897e99b415506ae488f",
+      "after_sha256": "8b9967ebaaa803f18fe03f15700b32c353e530f727bb7cd406fc525ee4eada01",
+      "inverse": {
+        "op": "set_duration",
+        "frame": 0,
+        "duration_ms": 120.0
+      }
+    }
+  ],
+  "project": {
+    "width": 8,
+    "height": 8,
+    "palette": {
+      "G": "#C9A227",
+      "F": "#E4572E",
+      "Y": "#F2C14E"
+    },
+    "layers": [
+      {
+        "name": "outline",
+        "author": "human",
+        "locked": false
+      },
+      {
+        "name": "flame",
+        "author": "agent",
+        "locked": false
+      }
+    ],
+    "frames": [
+      {
+        "duration_ms": 160.0,
+        "cels": {
+          "outline": [
+            "..GGGG..",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            "..GGGG..",
+            "........"
+          ],
+          "flame": [
+            "........",
+            "........",
+            "........",
+            "...YF...",
+            "...FF...",
+            "...FF...",
+            "........",
+            "........"
+          ]
+        }
+      },
+      {
+        "duration_ms": 90.0,
+        "cels": {
+          "outline": [
+            "..GGGG..",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            ".G....G.",
+            "..GGGG..",
+            "........"
+          ],
+          "flame": [
+            "........",
+            "........",
+            "....Y...",
+            "....F...",
+            "...FF...",
+            "...FF...",
+            "........",
+            "........"
+          ]
+        }
+      }
+    ],
+    "tags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 1
+      }
+    ]
+  },
+  "host_written": false,
+  "sha256": "e0d2507894f913fe2bec517c02e7ffb4bf6cf1deb13d868717c940b380641744"
+}

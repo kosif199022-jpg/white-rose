@@ -1,0 +1,300 @@
+{
+  "good": {
+    "status": "completed",
+    "near_threshold": 0.9,
+    "item_count": 8,
+    "unique_count": 6,
+    "duplicate_count": 2,
+    "duplicate_share": 0.25,
+    "multi_group_count": 2,
+    "largest_group": 2,
+    "near_pair_count": 0,
+    "entries": [
+      {
+        "id": "dua-001",
+        "display": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-002",
+        "display": "اللهم اشرح لي صدري ويسر لي امري",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-003",
+        "display": "يا رب ارزقني راحة البال وطمأنينة القلب",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-004",
+        "display": "يا رب ارزقنى راحه البال وطمأنينه القلب!",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-005",
+        "display": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "representative_id": "dua-005",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-006",
+        "display": "سبحان الله وبحمده سبحان الله العظيم",
+        "key": "سبحان الله وبحمده سبحان الله العظيم",
+        "representative_id": "dua-006",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-007",
+        "display": "حسبي الله لا إله إلا هو عليه توكلت",
+        "key": "حسبي الله لا اله الا هو عليه توكلت",
+        "representative_id": "dua-007",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-008",
+        "display": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+        "key": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره",
+        "representative_id": "dua-008",
+        "is_duplicate": false
+      }
+    ],
+    "groups": [
+      {
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "member_ids": [
+          "dua-001",
+          "dua-002"
+        ]
+      },
+      {
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "member_ids": [
+          "dua-003",
+          "dua-004"
+        ]
+      },
+      {
+        "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "representative_id": "dua-005",
+        "member_ids": [
+          "dua-005"
+        ]
+      },
+      {
+        "key": "سبحان الله وبحمده سبحان الله العظيم",
+        "representative_id": "dua-006",
+        "member_ids": [
+          "dua-006"
+        ]
+      },
+      {
+        "key": "حسبي الله لا اله الا هو عليه توكلت",
+        "representative_id": "dua-007",
+        "member_ids": [
+          "dua-007"
+        ]
+      },
+      {
+        "key": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره",
+        "representative_id": "dua-008",
+        "member_ids": [
+          "dua-008"
+        ]
+      }
+    ],
+    "near_pairs": [],
+    "sha256": "545b9b60f7027069bd8fdab00fa96c5f563def20b539a2f289d8565af48ec958"
+  },
+  "warn": {
+    "status": "completed",
+    "near_threshold": 0.75,
+    "item_count": 7,
+    "unique_count": 5,
+    "duplicate_count": 2,
+    "duplicate_share": 0.285714,
+    "multi_group_count": 2,
+    "largest_group": 2,
+    "near_pair_count": 1,
+    "entries": [
+      {
+        "id": "dua-001",
+        "display": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-002",
+        "display": "اللهم اشرح لي صدري ويسر لي امري",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-003",
+        "display": "يا رب ارزقني راحة البال وطمأنينة القلب",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-004",
+        "display": "يا رب ارزقنى راحه البال وطمأنينه القلب!",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-005",
+        "display": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "representative_id": "dua-005",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-006",
+        "display": "سبحان الله وبحمده سبحان الله العظيم",
+        "key": "سبحان الله وبحمده سبحان الله العظيم",
+        "representative_id": "dua-006",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-009",
+        "display": "اللهم اشرح لي صدري ويسر لي امري دائما",
+        "key": "اللهم اشرح لي صدري ويسر لي امري دائما",
+        "representative_id": "dua-009",
+        "is_duplicate": false
+      }
+    ],
+    "groups": [
+      {
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "member_ids": [
+          "dua-001",
+          "dua-002"
+        ]
+      },
+      {
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "member_ids": [
+          "dua-003",
+          "dua-004"
+        ]
+      },
+      {
+        "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "representative_id": "dua-005",
+        "member_ids": [
+          "dua-005"
+        ]
+      },
+      {
+        "key": "سبحان الله وبحمده سبحان الله العظيم",
+        "representative_id": "dua-006",
+        "member_ids": [
+          "dua-006"
+        ]
+      },
+      {
+        "key": "اللهم اشرح لي صدري ويسر لي امري دائما",
+        "representative_id": "dua-009",
+        "member_ids": [
+          "dua-009"
+        ]
+      }
+    ],
+    "near_pairs": [
+      {
+        "a": "dua-001",
+        "b": "dua-009",
+        "jaccard": 0.857143
+      }
+    ],
+    "sha256": "606af92c6717f40ed210de5ab08ed0431cc8aa4d7650e8c8c5e9cc6283b9f831"
+  },
+  "bad": {
+    "status": "failed",
+    "near_threshold": 0.6,
+    "item_count": 8,
+    "unique_count": 6,
+    "duplicate_count": 2,
+    "duplicate_share": 0.25,
+    "multi_group_count": 2,
+    "largest_group": 2,
+    "near_pair_count": 0,
+    "entries": [
+      {
+        "id": "dua-001",
+        "display": "edited",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-002",
+        "display": "اللهم اشرح لي صدري ويسر لي امري",
+        "key": "اللهم اشرح لي صدري ويسر لي امري",
+        "representative_id": "dua-001",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-003",
+        "display": "يا رب ارزقني راحة البال وطمأنينة القلب",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-004",
+        "display": "يا رب ارزقنى راحه البال وطمأنينه القلب!",
+        "key": "يا رب ارزقني راحه البال وطمانينه القلب",
+        "representative_id": "dua-003",
+        "is_duplicate": true
+      },
+      {
+        "id": "dua-005",
+        "display": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "key": "اللهم اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب",
+        "representative_id": "dua-005",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-006",
+        "display": "سبحان الله وبحمده سبحان الله العظيم",
+        "key": "سبحان الله وبحمده سبحان الله العظيم",
+        "representative_id": "dua-006",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-007",
+        "display": "حسبي الله لا إله إلا هو عليه توكلت",
+        "key": "حسبي الله لا اله الا هو عليه توكلت",
+        "representative_id": "dua-007",
+        "is_duplicate": false
+      },
+      {
+        "id": "dua-008",
+        "display": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+        "key": "اللهم اني اسالك العفو والعافيه في الدنيا والاخره",
+        "representative_id": "dua-008",
+        "is_duplicate": false
+      }
+    ],
+    "groups": [],
+    "near_pairs": [],
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

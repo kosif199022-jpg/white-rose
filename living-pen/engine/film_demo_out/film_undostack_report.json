@@ -1,0 +1,265 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "undostack_ready": true,
+    "complete": true,
+    "undostack_verified": true,
+    "facts": {
+      "ops": 4,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 5.0,
+      "output_duration_s": 19.0,
+      "undos": 1,
+      "redos": 1,
+      "sha256": "4c0309ccb24409aae3507ad44135127d5b80c30594ec714ff2bb8cc4130a16be"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "edited",
+        "stacked",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "edit operations declared"
+        },
+        {
+          "stage": "edited",
+          "status": "covered",
+          "note": "cut/skip/trim/split/merge/move, EDL"
+        },
+        {
+          "stage": "stacked",
+          "status": "covered",
+          "note": "undo exact, redo, redo-clear counted"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "undostack: 0 error(s), 0 warning(s), undostack_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "undostack-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (ScreenGlow licence unverified; contract only, host outside)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "undostack-op-outside",
+        "severity": "error",
+        "message": "op(s) ['o3'] outside the clip",
+        "hint": "keep ops inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "undostack_ready": false,
+    "complete": true,
+    "undostack_verified": true,
+    "facts": {
+      "ops": 4,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 5.0,
+      "output_duration_s": 19.0,
+      "undos": 1,
+      "redos": 1,
+      "sha256": "1f132185dd72b23e67c247fa7bdfa9b7ee5047c6ae2f2cdb1bfd5eeec4c45daf"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "edited",
+        "stacked",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "edit operations declared"
+        },
+        {
+          "stage": "edited",
+          "status": "covered",
+          "note": "cut/skip/trim/split/merge/move, EDL"
+        },
+        {
+          "stage": "stacked",
+          "status": "covered",
+          "note": "undo exact, redo, redo-clear counted"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "undostack-licence": 1,
+      "undostack-op-outside": 1
+    },
+    "text": "undostack: 2 error(s), 0 warning(s), undostack_ready=False — BLOCKED\n[undostack-licence] licence 'MIT' is not contract-only (ScreenGlow licence unverified; contract only, host outside)\n[undostack-op-outside] op(s) ['o3'] outside the clip"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "undostack-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled op(s) ['o1', 'o2', 'o3', 'o4']",
+        "hint": "label every op",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "undostack_ready": true,
+    "complete": true,
+    "undostack_verified": true,
+    "facts": {
+      "ops": 4,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 5.0,
+      "output_duration_s": 19.0,
+      "undos": 1,
+      "redos": 1,
+      "sha256": "b4bbb73a526494983806b309f8bd8bf34b8d0d5ddc889d62ec8e625a16b67815"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "edited",
+        "stacked",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "edit operations declared"
+        },
+        {
+          "stage": "edited",
+          "status": "covered",
+          "note": "cut/skip/trim/split/merge/move, EDL"
+        },
+        {
+          "stage": "stacked",
+          "status": "covered",
+          "note": "undo exact, redo, redo-clear counted"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "undostack-unlabelled": 1
+    },
+    "text": "undostack: 0 error(s), 1 warning(s), undostack_ready=True — SHIPS\n[undostack-unlabelled] unlabelled op(s) ['o1', 'o2', 'o3', 'o4']"
+  },
+  "at_7_0": {
+    "direction": "source",
+    "source_s": 7.0,
+    "output_s": 5.0,
+    "kept": true,
+    "keep_id": "keep-2",
+    "drop_id": null,
+    "label": ""
+  },
+  "at_5_0_drop": {
+    "direction": "source",
+    "source_s": 5.0,
+    "output_s": 4.0,
+    "kept": false,
+    "keep_id": null,
+    "drop_id": "drop-1",
+    "op_id": "o1",
+    "reason": "cut"
+  }
+}

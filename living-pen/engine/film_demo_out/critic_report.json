@@ -1,0 +1,105 @@
+{
+  "good": {
+    "ok": true,
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "worst3": [
+      "safe_zones",
+      "readability",
+      "collision"
+    ],
+    "min_score": 8.0,
+    "ship": true,
+    "round_no": 1,
+    "text": "Critic round 1: 8 criteria, worst 3 are safe_zones 8.0/10, readability 9.0/10, collision 9.0/10; min 8.0/10 — SHIPS",
+    "scores": {
+      "readability": 9.0,
+      "collision": 9.0,
+      "label_alignment": 10.0,
+      "text_contrast": 9.0,
+      "safe_zones": 8.0,
+      "edge_cuts": 10.0,
+      "seam_continuity": 9.0,
+      "motion_alive": 9.0
+    }
+  },
+  "bad": {
+    "ok": false,
+    "findings": [
+      {
+        "file": "critic",
+        "line": 2,
+        "kind": "critic-below-ship",
+        "severity": "error",
+        "where": "collision",
+        "amount_units": 3.0,
+        "message": "critic:2: error(critic-below-ship): Nothing collides scored 5.0/10 (< 8 to ship): logo overlaps the ticket on the contact sheet",
+        "ways": [
+          "fix nothing collides to >= 8/10 before shipping",
+          "re-score nothing collides from the contact sheet / phone frame after the fix round"
+        ]
+      },
+      {
+        "file": "critic",
+        "line": 5,
+        "kind": "critic-below-ship",
+        "severity": "error",
+        "where": "safe_zones",
+        "amount_units": 1.0,
+        "message": "critic:5: error(critic-below-ship): Safe zones scored 7.0/10 (< 8 to ship): no evidence recorded",
+        "ways": [
+          "fix safe zones to >= 8/10 before shipping",
+          "re-score safe zones from the contact sheet / phone frame after the fix round"
+        ]
+      },
+      {
+        "file": "critic",
+        "line": 6,
+        "kind": "critic-below-ship",
+        "severity": "error",
+        "where": "edge_cuts",
+        "amount_units": 2.0,
+        "message": "critic:6: error(critic-below-ship): No edge cuts scored 6.0/10 (< 8 to ship): no evidence recorded",
+        "ways": [
+          "fix no edge cuts to >= 8/10 before shipping",
+          "re-score no edge cuts from the contact sheet / phone frame after the fix round"
+        ]
+      },
+      {
+        "file": "critic",
+        "line": 8,
+        "kind": "critic-below-ship",
+        "severity": "error",
+        "where": "motion_alive",
+        "amount_units": 4.0,
+        "message": "critic:8: error(critic-below-ship): Motion alive scored 4.0/10 (< 8 to ship): 2.1 s frozen stretch at 4.0 s",
+        "ways": [
+          "fix motion alive to >= 8/10 before shipping",
+          "re-score motion alive from the contact sheet / phone frame after the fix round"
+        ]
+      }
+    ],
+    "errors": 4,
+    "warnings": 0,
+    "worst3": [
+      "motion_alive",
+      "collision",
+      "edge_cuts"
+    ],
+    "min_score": 4.0,
+    "ship": false,
+    "round_no": 2,
+    "text": "Critic round 2: 8 criteria, worst 3 are motion_alive 4.0/10, collision 5.0/10, edge_cuts 6.0/10; min 4.0/10 — DOES NOT SHIP",
+    "scores": {
+      "readability": 9.0,
+      "collision": 5.0,
+      "label_alignment": 8.0,
+      "text_contrast": 9.0,
+      "safe_zones": 7.0,
+      "edge_cuts": 6.0,
+      "seam_continuity": 10.0,
+      "motion_alive": 4.0
+    }
+  }
+}

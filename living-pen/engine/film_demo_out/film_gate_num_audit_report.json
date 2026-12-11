@@ -1,0 +1,401 @@
+{
+ "audit": "run66 duplicate _*_num collapse",
+ "helpers_removed": 27,
+ "helpers_added": 5,
+ "kept_distinct": [
+  "_strokeir_num",
+  "_cinema_num"
+ ],
+ "call_sites_rewritten": 313,
+ "lines_before": 47044,
+ "lines_after": 46881,
+ "equivalence_cases": 55,
+ "all_equal": true,
+ "rows": [
+  {
+   "fn": "loose",
+   "input": "3",
+   "old": "3.0",
+   "new": "3.0",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "3",
+   "old": "3.0",
+   "new": "3.0",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "3",
+   "old": "True",
+   "new": "True",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "3",
+   "result": "3.0",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "3",
+   "result": "3.0",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "3.5",
+   "old": "3.5",
+   "new": "3.5",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "3.5",
+   "old": "3.5",
+   "new": "3.5",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "3.5",
+   "old": "True",
+   "new": "True",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "3.5",
+   "result": "3.5",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "3.5",
+   "result": "3.5",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "'3.5'",
+   "old": "3.5",
+   "new": "3.5",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "'3.5'",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "'3.5'",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "'3.5'",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "'3.5'",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "'x'",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "'x'",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "'x'",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "'x'",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "'x'",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "None",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "None",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "None",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "None",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "None",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "True",
+   "old": "1.0",
+   "new": "1.0",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "True",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "True",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "True",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "True",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "False",
+   "old": "0.0",
+   "new": "0.0",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "False",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "False",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "False",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "False",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "inf",
+   "old": "inf",
+   "new": "inf",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "inf",
+   "old": "inf",
+   "new": "inf",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "inf",
+   "old": "True",
+   "new": "True",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "inf",
+   "result": "inf",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "inf",
+   "result": null,
+   "error": "x must be finite",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "nan",
+   "old": "nan",
+   "new": "nan",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "nan",
+   "old": "nan",
+   "new": "nan",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "nan",
+   "old": "True",
+   "new": "True",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "nan",
+   "result": "nan",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "nan",
+   "result": null,
+   "error": "x must be finite",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "[]",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "[]",
+   "old": "None",
+   "new": "None",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "[]",
+   "old": "False",
+   "new": "False",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "[]",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "[]",
+   "result": null,
+   "error": "x must be a number",
+   "equal": true
+  },
+  {
+   "fn": "loose",
+   "input": "0",
+   "old": "0.0",
+   "new": "0.0",
+   "equal": true
+  },
+  {
+   "fn": "strict",
+   "input": "0",
+   "old": "0.0",
+   "new": "0.0",
+   "equal": true
+  },
+  {
+   "fn": "is_num",
+   "input": "0",
+   "old": "True",
+   "new": "True",
+   "equal": true
+  },
+  {
+   "fn": "required",
+   "input": "0",
+   "result": "0.0",
+   "error": null,
+   "equal": true
+  },
+  {
+   "fn": "finite",
+   "input": "0",
+   "result": "0.0",
+   "error": null,
+   "equal": true
+  }
+ ]
+}

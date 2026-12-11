@@ -1,0 +1,323 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "avatar_package_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "manifest",
+        "expressions",
+        "canvas",
+        "hair",
+        "settings",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "manifest",
+          "status": "covered",
+          "note": "the package declares a name, a supported version and the purupuru format"
+        },
+        {
+          "stage": "expressions",
+          "status": "covered",
+          "note": "all six expression PNGs are present, each once, with no unknown expression"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "every PNG shares the declared canvas size"
+        },
+        {
+          "stage": "hair",
+          "status": "covered",
+          "note": "front-hair and back-hair are present with files declared"
+        },
+        {
+          "stage": "settings",
+          "status": "covered",
+          "note": "every face landmark is declared inside the canvas and in face order"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every declared expression is used, every used expression is declared, and the package references no file outside itself"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared package measurements; reading PNG dimensions and pixels is the film_character / delivery job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the avatar-package contract only; drawing the avatar from the package is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "avatar_package: 0 error(s), 0 warning(s), avatar_package_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "avatar-package-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "manifest"
+      },
+      {
+        "code": "avatar-package-missing",
+        "severity": "error",
+        "message": "the eyes-closed-mouth-open expression PNG is missing",
+        "hint": "draw all six expressions: eyes-open/closed x mouth-closed/half/open",
+        "guarantee": "expressions"
+      },
+      {
+        "code": "avatar-package-unknown",
+        "severity": "error",
+        "message": "expression 'eyes-open-mouth-smile' is not one of the six expression PNGs",
+        "hint": "name expressions eyes-open/closed-mouth-closed/half/open",
+        "guarantee": "expressions"
+      },
+      {
+        "code": "avatar-package-duplicate",
+        "severity": "error",
+        "message": "the eyes-open-mouth-closed expression is declared 2 times",
+        "hint": "declare each expression once",
+        "guarantee": "expressions"
+      },
+      {
+        "code": "avatar-package-no-file",
+        "severity": "error",
+        "message": "the front-hair PNG declares no file",
+        "hint": "give every hair PNG a file",
+        "guarantee": "hair"
+      },
+      {
+        "code": "avatar-package-canvas-mismatch",
+        "severity": "error",
+        "message": "the eyes-open-mouth-half expression is 500 x 768, not the 512 x 768 canvas",
+        "hint": "draw every PNG on the same canvas",
+        "guarantee": "canvas"
+      },
+      {
+        "code": "avatar-package-canvas-mismatch",
+        "severity": "error",
+        "message": "the back-hair PNG is 512 x 700, not the 512 x 768 canvas",
+        "hint": "draw every PNG on the same canvas",
+        "guarantee": "canvas"
+      },
+      {
+        "code": "avatar-package-no-landmark",
+        "severity": "error",
+        "message": "the nose landmark is not declared",
+        "hint": "declare every face landmark in the settings",
+        "guarantee": "settings"
+      },
+      {
+        "code": "avatar-package-landmark-range",
+        "severity": "error",
+        "message": "the eye_left landmark sits at (0.38, 1.20) — outside the 0..1 canvas",
+        "hint": "keep every landmark inside the canvas",
+        "guarantee": "settings"
+      },
+      {
+        "code": "avatar-package-neck-order",
+        "severity": "error",
+        "message": "the neck pivot (y 0.70) does not sit below the chin (y 0.80)",
+        "hint": "put the neck pivot below the chin",
+        "guarantee": "settings"
+      },
+      {
+        "code": "avatar-package-used-unknown",
+        "severity": "error",
+        "message": "the film uses expression 'eyes-open-mouth-grin', which is not one of the six expression PNGs",
+        "hint": "use only the six expression PNGs",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "avatar-package-unused",
+        "severity": "warning",
+        "message": "the eyes-closed-mouth-half expression is never used by the film",
+        "hint": "use every expression, or drop it from the package",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "avatar-package-external",
+        "severity": "error",
+        "message": "the package references 'C:/avatars/other.png' outside itself",
+        "hint": "keep every file the package needs inside the package",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "avatar_package_ready": false,
+    "complete": false,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "manifest",
+        "expressions",
+        "canvas",
+        "hair",
+        "settings",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "manifest",
+          "status": "covered",
+          "note": "the package declares a name, a supported version and the purupuru format"
+        },
+        {
+          "stage": "expressions",
+          "status": "covered",
+          "note": "all six expression PNGs are present, each once, with no unknown expression"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "every PNG shares the declared canvas size"
+        },
+        {
+          "stage": "hair",
+          "status": "covered",
+          "note": "front-hair and back-hair are present with files declared"
+        },
+        {
+          "stage": "settings",
+          "status": "covered",
+          "note": "every face landmark is declared inside the canvas and in face order"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every declared expression is used, every used expression is declared, and the package references no file outside itself"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared package measurements; reading PNG dimensions and pixels is the film_character / delivery job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the avatar-package contract only; drawing the avatar from the package is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "avatar-package-no-film": 1,
+      "avatar-package-missing": 1,
+      "avatar-package-unknown": 1,
+      "avatar-package-duplicate": 1,
+      "avatar-package-no-file": 1,
+      "avatar-package-canvas-mismatch": 2,
+      "avatar-package-no-landmark": 1,
+      "avatar-package-landmark-range": 1,
+      "avatar-package-neck-order": 1,
+      "avatar-package-used-unknown": 1,
+      "avatar-package-unused": 1,
+      "avatar-package-external": 1
+    },
+    "text": "avatar_package: 12 error(s), 1 warning(s), avatar_package_ready=False — BLOCKED\n[avatar-package-no-film] no film name is declared\n[avatar-package-missing] the eyes-closed-mouth-open expression PNG is missing\n[avatar-package-unknown] expression 'eyes-open-mouth-smile' is not one of the six expression PNGs\n[avatar-package-duplicate] the eyes-open-mouth-closed expression is declared 2 times\n[avatar-package-no-file] the front-hair PNG declares no file\n[avatar-package-canvas-mismatch] the eyes-open-mouth-half expression is 500 x 768, not the 512 x 768 canvas\n[avatar-package-canvas-mismatch] the back-hair PNG is 512 x 700, not the 512 x 768 canvas\n[avatar-package-no-landmark] the nose landmark is not declared\n[avatar-package-landmark-range] the eye_left landmark sits at (0.38, 1.20) — outside the 0..1 canvas\n[avatar-package-neck-order] the neck pivot (y 0.70) does not sit below the chin (y 0.80)\n[avatar-package-used-unknown] the film uses expression 'eyes-open-mouth-grin', which is not one of the six expression PNGs\n[avatar-package-unused] the eyes-closed-mouth-half expression is never used by the film\n[avatar-package-external] the package references 'C:/avatars/other.png' outside itself"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "avatar-package-item-no-file",
+        "severity": "warning",
+        "message": "the ribbon item declares no file — it is skipped",
+        "hint": "give every item a file, or drop it",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "avatar-package-unused",
+        "severity": "warning",
+        "message": "the eyes-closed-mouth-half expression is never used by the film",
+        "hint": "use every expression, or drop it from the package",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "avatar_package_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "manifest",
+        "expressions",
+        "canvas",
+        "hair",
+        "settings",
+        "coverage"
+      ],
+      "pipeline": [
+        {
+          "stage": "manifest",
+          "status": "covered",
+          "note": "the package declares a name, a supported version and the purupuru format"
+        },
+        {
+          "stage": "expressions",
+          "status": "covered",
+          "note": "all six expression PNGs are present, each once, with no unknown expression"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "every PNG shares the declared canvas size"
+        },
+        {
+          "stage": "hair",
+          "status": "covered",
+          "note": "front-hair and back-hair are present with files declared"
+        },
+        {
+          "stage": "settings",
+          "status": "covered",
+          "note": "every face landmark is declared inside the canvas and in face order"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every declared expression is used, every used expression is declared, and the package references no file outside itself"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared package measurements; reading PNG dimensions and pixels is the film_character / delivery job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the avatar-package contract only; drawing the avatar from the package is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "avatar-package-item-no-file": 1,
+      "avatar-package-unused": 1
+    },
+    "text": "avatar_package: 0 error(s), 2 warning(s), avatar_package_ready=True — SHIPS\n[avatar-package-item-no-file] the ribbon item declares no file — it is skipped\n[avatar-package-unused] the eyes-closed-mouth-half expression is never used by the film"
+  }
+}

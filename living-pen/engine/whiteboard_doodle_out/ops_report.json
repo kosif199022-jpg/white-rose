@@ -1,0 +1,46 @@
+{
+  "format": "living-pen-wb-ops/1",
+  "good": {
+    "duration_s": 5.7,
+    "check": {
+      "findings": [],
+      "passed": true
+    },
+    "png": "ops_good.png",
+    "png_sha256": "05e4316d551532e5cc7f0bf2cf2bcdb26ba171cc55b3ffecc5a8c4729c46b760",
+    "ink_coverage": 0.0228
+  },
+  "bad": {
+    "duration_s": 6.2,
+    "check": {
+      "findings": [
+        {
+          "severity": "warning",
+          "kind": "label-off-figure",
+          "step": 0,
+          "op_id": "label-near",
+          "message": "label-off-figure: label 'label-near' marks (810, 473) 25.1 px off line 'supply' (pass <= 20 px, fail > 35 px)",
+          "distance_px": 25.1,
+          "ways": [
+            "move the anchor point onto 'supply', or move 'supply' under the label"
+          ]
+        },
+        {
+          "severity": "error",
+          "kind": "label-off-figure",
+          "step": 0,
+          "op_id": "label-far",
+          "message": "label-off-figure: label 'label-far' marks (900, 550) 130.8 px off line 'supply' (pass <= 20 px, fail > 35 px)",
+          "distance_px": 130.8,
+          "ways": [
+            "move the anchor point onto 'supply', or move 'supply' under the label"
+          ]
+        }
+      ],
+      "passed": false
+    },
+    "png": "ops_bad.png",
+    "png_sha256": "4ed70ff4152c894b2f611f1f508660396ce040035f6a3111be11d3c9bbf0c8d8",
+    "ink_coverage": 0.0232
+  }
+}

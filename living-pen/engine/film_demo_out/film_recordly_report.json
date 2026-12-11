@@ -1,0 +1,265 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "recordly_ready": true,
+    "complete": true,
+    "recordly_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 360,
+      "duration_s": 12.0,
+      "webcam_scenes": 3,
+      "sha256": "9922e223a6b1f43f1e2007fa5d648a2c89f2e23f11cf3c412efc61c522b36e31"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "framed",
+        "webcam",
+        "focus",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "canvas/pad/content measured"
+        },
+        {
+          "stage": "webcam",
+          "status": "covered",
+          "note": "PiP rects, travel, easing"
+        },
+        {
+          "stage": "focus",
+          "status": "covered",
+          "note": "focus occlusion measured"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "safe-zone blockage measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "recordly: 0 error(s), 0 warning(s), recordly_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "recordly-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only",
+        "hint": "declare contract-only; the Recordly host stays outside until its licence is verified",
+        "guarantee": "declared"
+      },
+      {
+        "code": "recordly-webcam-occludes-focus",
+        "severity": "error",
+        "message": "webcam covers over 25% of the focus rect: ['intro', 'ship']",
+        "hint": "move or shrink the webcam PiP",
+        "guarantee": "focus"
+      },
+      {
+        "code": "recordly-webcam-occludes-some",
+        "severity": "warning",
+        "message": "webcam covers over 5% of the focus rect: ['build']",
+        "hint": "nudge the PiP off the focus rect",
+        "guarantee": "focus"
+      }
+    ],
+    "waived": [],
+    "recordly_ready": false,
+    "complete": true,
+    "recordly_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 360,
+      "duration_s": 12.0,
+      "webcam_scenes": 3,
+      "sha256": "1b1c8d5906ebef5206c600188368905ec4cf244848edd9725e381c8f564ac4d2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "framed",
+        "webcam",
+        "focus",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "canvas/pad/content measured"
+        },
+        {
+          "stage": "webcam",
+          "status": "covered",
+          "note": "PiP rects, travel, easing"
+        },
+        {
+          "stage": "focus",
+          "status": "covered",
+          "note": "focus occlusion measured"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "safe-zone blockage measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "recordly-licence": 1,
+      "recordly-webcam-occludes-focus": 1,
+      "recordly-webcam-occludes-some": 1
+    },
+    "text": "recordly: 2 error(s), 1 warning(s), recordly_ready=False — BLOCKED\n[recordly-licence] licence 'GPL-3.0' is not contract-only\n[recordly-webcam-occludes-focus] webcam covers over 25% of the focus rect: ['intro', 'ship']\n[recordly-webcam-occludes-some] webcam covers over 5% of the focus rect: ['build']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "recordly-unlabelled-scene",
+        "severity": "warning",
+        "message": "scene(s) with no label: ['intro']",
+        "hint": "label every scene for chapters",
+        "guarantee": "framed"
+      }
+    ],
+    "waived": [],
+    "recordly_ready": true,
+    "complete": true,
+    "recordly_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 360,
+      "duration_s": 12.0,
+      "webcam_scenes": 3,
+      "sha256": "fcfaf1f3cacae19b7dce4b986ff71bbd71496fbb9a0fde41c91668b78a2e2a7d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "framed",
+        "webcam",
+        "focus",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "canvas/pad/content measured"
+        },
+        {
+          "stage": "webcam",
+          "status": "covered",
+          "note": "PiP rects, travel, easing"
+        },
+        {
+          "stage": "focus",
+          "status": "covered",
+          "note": "focus occlusion measured"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "safe-zone blockage measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "recordly-unlabelled-scene": 1
+    },
+    "text": "recordly: 0 error(s), 1 warning(s), recordly_ready=True — SHIPS\n[recordly-unlabelled-scene] scene(s) with no label: ['intro']"
+  },
+  "at_4_3": {
+    "time_s": 4.3,
+    "frame": 129,
+    "scene": "build",
+    "label": "Build",
+    "local_s": 0.3,
+    "content_rect": {
+      "x": 64.0,
+      "y": 64.0,
+      "w": 1792.0,
+      "h": 952.0,
+      "corner_radius": 32.0
+    },
+    "caption_zone": {
+      "x": 64.0,
+      "y": 901.76,
+      "w": 1792.0,
+      "h": 114.24
+    },
+    "focus_rect": {
+      "x": 691.2,
+      "y": 206.8,
+      "w": 985.6,
+      "h": 523.6
+    },
+    "webcam_rect": {
+      "x": 798.72,
+      "y": 88.0,
+      "w": 340.48,
+      "h": 262.08
+    },
+    "webcam_shape": "rounded",
+    "transition_factor": 0.5,
+    "focus_occlusion": 0.094532,
+    "caption_occlusion": 0.0,
+    "background": "#10141f",
+    "caption": "build the framed project layout"
+  }
+}

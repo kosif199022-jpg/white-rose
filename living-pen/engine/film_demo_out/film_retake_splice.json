@@ -1,0 +1,284 @@
+{
+  "script": [
+    "اللهم",
+    "اشرح",
+    "لي",
+    "صدري"
+  ],
+  "good": {
+    "sample_rate": 8000,
+    "crossfade_ms": 12.0,
+    "words": 4,
+    "takes_used": [
+      "take-1",
+      "take-2"
+    ],
+    "segments": [
+      {
+        "word": "اللهم",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.95,
+        "word_start": 0.05,
+        "word_end": 0.35,
+        "cut_start": 0.02,
+        "cut_end": 0.425,
+        "gain": 0.9487,
+        "rms": 0.1491
+      },
+      {
+        "word": "اشرح",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.96,
+        "word_start": 0.5,
+        "word_end": 0.8,
+        "cut_start": 0.425,
+        "cut_end": 0.875,
+        "gain": 1.6,
+        "rms": 0.0884
+      },
+      {
+        "word": "لي",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.93,
+        "word_start": 0.95,
+        "word_end": 1.25,
+        "cut_start": 0.875,
+        "cut_end": 1.325,
+        "gain": 1.0,
+        "rms": 0.1414
+      },
+      {
+        "word": "صدري",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.94,
+        "word_start": 1.4,
+        "word_end": 1.7,
+        "cut_start": 1.325,
+        "cut_end": 1.73,
+        "gain": 1.5179,
+        "rms": 0.0932
+      }
+    ],
+    "joins": [
+      {
+        "after_word": "اللهم",
+        "before_word": "اشرح",
+        "at_s": 0.393,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "اشرح",
+        "before_word": "لي",
+        "at_s": 0.831,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "لي",
+        "before_word": "صدري",
+        "at_s": 1.269,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      }
+    ],
+    "duration_s": 1.674,
+    "samples": 13392,
+    "peak": 0.4,
+    "rms": 0.1429,
+    "clipped_samples": 0,
+    "min_confidence": 0.93,
+    "max_join_jump": 0.0,
+    "pcm_sha256": "cee763a8027057aea7ce7e66962c15a0de4ce6ea441a90ac7c9513d5a9b8bbde",
+    "status": "completed",
+    "sha256": "6551e5f3edc5b2ca76e204cb47eae1f8f250dcb2604abb50c0a3aa6714613f94"
+  },
+  "warn": {
+    "sample_rate": 8000,
+    "crossfade_ms": 12.0,
+    "words": 4,
+    "takes_used": [
+      "take-1",
+      "take-2"
+    ],
+    "segments": [
+      {
+        "word": "اللهم",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.7,
+        "word_start": 0.05,
+        "word_end": 0.35,
+        "cut_start": 0.02,
+        "cut_end": 0.425,
+        "gain": 0.9487,
+        "rms": 0.1491
+      },
+      {
+        "word": "اشرح",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.96,
+        "word_start": 0.5,
+        "word_end": 0.8,
+        "cut_start": 0.425,
+        "cut_end": 0.875,
+        "gain": 1.6,
+        "rms": 0.0884
+      },
+      {
+        "word": "لي",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.93,
+        "word_start": 0.95,
+        "word_end": 1.25,
+        "cut_start": 0.875,
+        "cut_end": 1.325,
+        "gain": 1.0,
+        "rms": 0.1414
+      },
+      {
+        "word": "صدري",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.94,
+        "word_start": 1.4,
+        "word_end": 1.7,
+        "cut_start": 1.325,
+        "cut_end": 1.73,
+        "gain": 1.5179,
+        "rms": 0.0932
+      }
+    ],
+    "joins": [
+      {
+        "after_word": "اللهم",
+        "before_word": "اشرح",
+        "at_s": 0.393,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "اشرح",
+        "before_word": "لي",
+        "at_s": 0.831,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "لي",
+        "before_word": "صدري",
+        "at_s": 1.269,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      }
+    ],
+    "duration_s": 1.674,
+    "samples": 13392,
+    "peak": 0.4,
+    "rms": 0.1429,
+    "clipped_samples": 0,
+    "min_confidence": 0.7,
+    "max_join_jump": 0.0,
+    "pcm_sha256": "cee763a8027057aea7ce7e66962c15a0de4ce6ea441a90ac7c9513d5a9b8bbde",
+    "status": "completed",
+    "sha256": "cab7332b6597cbb623223e912bed16243518d3ca2cf87ee75b4d32aa8b495d74"
+  },
+  "bad": {
+    "sample_rate": 8000,
+    "crossfade_ms": 12.0,
+    "words": 4,
+    "takes_used": [
+      "take-1",
+      "take-2"
+    ],
+    "segments": [
+      {
+        "word": "اللهم",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.95,
+        "word_start": 0.05,
+        "word_end": 0.35,
+        "cut_start": 0.02,
+        "cut_end": 0.425,
+        "gain": 0.9487,
+        "rms": 0.1491
+      },
+      {
+        "word": "اشرح",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.96,
+        "word_start": 0.5,
+        "word_end": 0.8,
+        "cut_start": 0.425,
+        "cut_end": 0.875,
+        "gain": 1.6,
+        "rms": 0.0884
+      },
+      {
+        "word": "لي",
+        "missing": false,
+        "take": "take-1",
+        "confidence": 0.93,
+        "word_start": 0.95,
+        "word_end": 1.25,
+        "cut_start": 0.875,
+        "cut_end": 1.325,
+        "gain": 1.0,
+        "rms": 0.1414
+      },
+      {
+        "word": "صدري",
+        "missing": false,
+        "take": "take-2",
+        "confidence": 0.94,
+        "word_start": 1.4,
+        "word_end": 1.7,
+        "cut_start": 1.325,
+        "cut_end": 1.73,
+        "gain": 1.5179,
+        "rms": 0.0932
+      }
+    ],
+    "joins": [
+      {
+        "after_word": "اللهم",
+        "before_word": "اشرح",
+        "at_s": 0.393,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "اشرح",
+        "before_word": "لي",
+        "at_s": 0.831,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      },
+      {
+        "after_word": "لي",
+        "before_word": "صدري",
+        "at_s": 1.269,
+        "jump": 0.0,
+        "crossfade_ms": 12.0
+      }
+    ],
+    "duration_s": 1.674,
+    "samples": 13392,
+    "peak": 0.4,
+    "rms": 0.1429,
+    "clipped_samples": 0,
+    "min_confidence": 0.93,
+    "max_join_jump": 0.0,
+    "pcm_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "failed",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

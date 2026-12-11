@@ -1,0 +1,297 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "kinetic_text_ready": true,
+    "complete": true,
+    "kinetic_text_verified": true,
+    "facts": {
+      "word_count": 7,
+      "fps": 30,
+      "frame_count": 133,
+      "duration_s": 4.4,
+      "shaped_once": true,
+      "max_dy_jump_px": 7.87,
+      "max_opacity_jump": 0.2811,
+      "max_scale": 1.12,
+      "active_frames": 119,
+      "sha256": "204aac331f084dc40aaea113b08a2d0a153620746eb2a368d6d2d116c8b0fa3b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "shaped",
+        "motion",
+        "emphasis",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and timings declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered transcript word timings"
+        },
+        {
+          "stage": "shaped",
+          "status": "covered",
+          "note": "whole words, joining intact"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "per-frame jump bounds measured"
+        },
+        {
+          "stage": "emphasis",
+          "status": "covered",
+          "note": "active word scale, then settle"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frame sampling sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "word sprites composited downstream"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "kinetic_text: 0 error(s), 0 warning(s), kinetic_text_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "kinetic-text-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "kinetic-text-timings-undeclared",
+        "severity": "error",
+        "message": "timing source not declared",
+        "hint": "declare source.timings",
+        "guarantee": "declared"
+      },
+      {
+        "code": "kinetic-text-timing-bad",
+        "severity": "error",
+        "message": "word timings unordered/short or fps 120 insane",
+        "hint": "ordered transcript timings, fps 12-60",
+        "guarantee": "timing"
+      },
+      {
+        "code": "kinetic-text-shaped-broken",
+        "severity": "error",
+        "message": "a frame splits or alters a declared word",
+        "hint": "animate whole shaped words only",
+        "guarantee": "shaped"
+      },
+      {
+        "code": "kinetic-text-dy-pop",
+        "severity": "error",
+        "message": "max rise jump 30.0 px/frame pops",
+        "hint": "lengthen enter_s or shrink rise_px",
+        "guarantee": "motion"
+      },
+      {
+        "code": "kinetic-text-emphasis-bad",
+        "severity": "error",
+        "message": "active scale 1.6 or no active frames",
+        "hint": "highlight_scale 1.05-1.25 while spoken",
+        "guarantee": "emphasis"
+      },
+      {
+        "code": "kinetic-text-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the frames",
+        "hint": "pin the exact sampling shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "kinetic-text-output-failed",
+        "severity": "error",
+        "message": "the kinetic sampling failed",
+        "hint": "fix the sampling before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "kinetic_text_ready": false,
+    "complete": false,
+    "kinetic_text_verified": false,
+    "facts": {
+      "word_count": 7,
+      "fps": 120,
+      "frame_count": 10,
+      "duration_s": 4.4,
+      "shaped_once": false,
+      "max_dy_jump_px": 30.0,
+      "max_opacity_jump": 0.2,
+      "max_scale": 1.6,
+      "active_frames": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "shaped",
+        "motion",
+        "emphasis",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and timings declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered transcript word timings"
+        },
+        {
+          "stage": "shaped",
+          "status": "covered",
+          "note": "whole words, joining intact"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "per-frame jump bounds measured"
+        },
+        {
+          "stage": "emphasis",
+          "status": "covered",
+          "note": "active word scale, then settle"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frame sampling sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "word sprites composited downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "kinetic-text-film-undeclared": 1,
+      "kinetic-text-timings-undeclared": 1,
+      "kinetic-text-timing-bad": 1,
+      "kinetic-text-shaped-broken": 1,
+      "kinetic-text-dy-pop": 1,
+      "kinetic-text-emphasis-bad": 1,
+      "kinetic-text-sha-mismatch": 1,
+      "kinetic-text-output-failed": 1
+    },
+    "text": "kinetic_text: 8 error(s), 0 warning(s), kinetic_text_ready=False — BLOCKED\n[kinetic-text-film-undeclared] film name not declared\n[kinetic-text-timings-undeclared] timing source not declared\n[kinetic-text-timing-bad] word timings unordered/short or fps 120 insane\n[kinetic-text-shaped-broken] a frame splits or alters a declared word\n[kinetic-text-dy-pop] max rise jump 30.0 px/frame pops\n[kinetic-text-emphasis-bad] active scale 1.6 or no active frames\n[kinetic-text-sha-mismatch] sha256 does not pin the frames\n[kinetic-text-output-failed] the kinetic sampling failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "kinetic-text-dy-jump",
+        "severity": "warning",
+        "message": "max rise jump 11.2 px/frame",
+        "hint": "check the entrance on the sheet",
+        "guarantee": "motion"
+      }
+    ],
+    "waived": [],
+    "kinetic_text_ready": false,
+    "complete": true,
+    "kinetic_text_verified": false,
+    "facts": {
+      "word_count": 7,
+      "fps": 30,
+      "frame_count": 133,
+      "duration_s": 4.4,
+      "shaped_once": true,
+      "max_dy_jump_px": 11.243,
+      "max_opacity_jump": 0.2811,
+      "max_scale": 1.12,
+      "active_frames": 119,
+      "sha256": "b9f25a35860de99da67b516f81ac871387e4af15b5e02476fdd43ac1707db697"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "shaped",
+        "motion",
+        "emphasis",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and timings declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered transcript word timings"
+        },
+        {
+          "stage": "shaped",
+          "status": "covered",
+          "note": "whole words, joining intact"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "per-frame jump bounds measured"
+        },
+        {
+          "stage": "emphasis",
+          "status": "covered",
+          "note": "active word scale, then settle"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frame sampling sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "word sprites composited downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "kinetic-text-dy-jump": 1
+    },
+    "text": "kinetic_text: 0 error(s), 1 warning(s), kinetic_text_ready=False — SHIPS\n[kinetic-text-dy-jump] max rise jump 11.2 px/frame"
+  }
+}

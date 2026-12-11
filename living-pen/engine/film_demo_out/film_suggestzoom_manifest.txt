@@ -1,0 +1,23 @@
+# suggestzoom dawn-demo 14.000s 420 frames 15 events 5 suggestions accepted 3 edited 1 rejected 1 pending 0 preset 16:9 canvas 1920x1080 background gradient 17% contained 100% max 2.20x captions 100% sha 93b3095b1741b7a4
+event ev-1 0.000s move 700,420 start
+event ev-2 1.200s click 700,420 open
+event ev-3 2.600s move 1000,430 unlabelled
+event ev-4 4.200s click 1180,430 build
+event ev-5 5.600s move 900,560 unlabelled
+event ev-6 7.000s click 760,640 again
+event ev-7 8.400s move 1100,700 unlabelled
+event ev-8 9.600s key 1350,720 type
+event ev-9 9.850s key 1350,720 type
+event ev-10 10.100s key 1350,720 type
+event ev-11 10.350s key 1350,720 type
+event ev-12 10.600s key 1350,720 type
+event ev-13 11.800s move 900,500 unlabelled
+event ev-14 12.600s click 500,300 skip
+event ev-15 13.600s move 960,540 unlabelled
+suggestion sg-1 0.800..3.400 click open accepted zoom 1.80x target 700,420 members ev-2
+suggestion sg-2 3.800..6.400 click build edited zoom 2.20x target 1150,450 members ev-4
+suggestion sg-3 6.600..9.200 click again accepted zoom 1.80x target 760,640 members ev-6
+suggestion sg-4 9.200..11.800 typing type accepted zoom 1.80x target 1350,720 members ev-8,ev-9,ev-10,ev-11,ev-12
+suggestion sg-5 12.200..14.000 click skip rejected zoom 1.80x target 500,300 members ev-14
+framing preset 16:9 canvas 1920x1080 content 85.333,48 1749.33x984 padding 48px background gradient #1b2a4a,#5fd1c9
+camera path 2299px peak 1831px/s zoom-coverage 74% acceptance 80% clamped 0f duplicate-times 0 out-of-order 0

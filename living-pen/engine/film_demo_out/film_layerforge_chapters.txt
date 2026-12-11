@@ -1,0 +1,7 @@
+layer z0 hair-back hair_back bbox [200.0, 80.0, 600.0, 700.0] pivot [500.0, 150.0] parent - conf 0.95 bindings angle_x
+layer z1 body body bbox [300.0, 650.0, 400.0, 350.0] pivot [500.0, 700.0] parent - conf 0.97 bindings breath
+layer z2 face face bbox [300.0, 150.0, 400.0, 450.0] pivot [500.0, 600.0] parent body conf 0.98 bindings angle_x,angle_y
+layer z5 eye-left eye_left bbox [360.0, 320.0, 80.0, 40.0] pivot [400.0, 340.0] parent face conf 0.96 bindings eye_open,gaze_x
+layer z6 eye-right eye_right bbox [560.0, 320.0, 80.0, 40.0] pivot [600.0, 340.0] parent face conf 0.96 bindings eye_open,gaze_x
+layer z7 mouth mouth bbox [450.0, 480.0, 100.0, 40.0] pivot [500.0, 500.0] parent face conf 0.94 bindings mouth_open
+layer z8 hair-front hair_front bbox [280.0, 90.0, 440.0, 220.0] pivot [500.0, 140.0] parent face conf 0.93 bindings angle_x,hair_sway

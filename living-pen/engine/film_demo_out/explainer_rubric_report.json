@@ -1,0 +1,85 @@
+{
+  "good": {
+    "ships": true,
+    "scores": {
+      "facts": 3,
+      "metaphor": 3,
+      "cueing": 3,
+      "motion": 3,
+      "character": 3,
+      "accents": 3,
+      "layout": 3,
+      "subtitles": 3,
+      "sound": 3
+    },
+    "levels": {
+      "facts": "reference",
+      "metaphor": "reference",
+      "cueing": "reference",
+      "motion": "reference",
+      "character": "reference",
+      "accents": "reference",
+      "layout": "reference",
+      "subtitles": "reference",
+      "sound": "reference"
+    },
+    "blockers": [],
+    "loudness_ok": true,
+    "true_peak_ok": true,
+    "text": "Explainer rubric (9 dimensions, pass >= 2/5, reference 3/5):\n  Facts: 3/5 reference\n  Metaphor / material: 3/5 reference\n  Cueing: 3/5 reference\n  Continuous motion: 3/5 reference\n  Character: 3/5 reference\n  Accents: 3/5 reference\n  Layout: 3/5 reference\n  Subtitles: 3/5 reference\n  Sound: 3/5 reference\n  mix: -14.0 LUFS (in band)\n  true peak: -1.5 dB (ok)\nSHIPS"
+  },
+  "bad": {
+    "ships": false,
+    "scores": {
+      "facts": 1,
+      "metaphor": 3,
+      "cueing": 0,
+      "motion": 3,
+      "character": 3,
+      "accents": 3,
+      "layout": 3,
+      "subtitles": 3,
+      "sound": 3
+    },
+    "levels": {
+      "facts": "partial",
+      "metaphor": "reference",
+      "cueing": "absent",
+      "motion": "reference",
+      "character": "reference",
+      "accents": "reference",
+      "layout": "reference",
+      "subtitles": "reference",
+      "sound": "reference"
+    },
+    "blockers": [
+      {
+        "dimension": "facts",
+        "title": "Facts",
+        "score": 1,
+        "level": "partial",
+        "message": "Facts scored 1/5 (partial): does not ship — the 40% claim has no source or date — add it or cut the number",
+        "hint": "Raise Facts to at least 2/5: every number sourced"
+      },
+      {
+        "dimension": "cueing",
+        "title": "Cueing",
+        "score": 0,
+        "level": "absent",
+        "message": "Cueing scored 0/5 (absent): does not ship — the first 1.5 s the frame is empty — the title must appear at the scene start",
+        "hint": "Raise Cueing to at least 2/5: main elements land on keywords"
+      },
+      {
+        "dimension": "sound",
+        "title": "Sound",
+        "score": 3,
+        "level": "reference",
+        "message": "mix loudness -10.0 LUFS is outside the -16 to -14 LUFS pass band",
+        "hint": "Re-mix to -16 to -14 LUFS (target -14) and re-measure with ebur128, not mean volume."
+      }
+    ],
+    "loudness_ok": false,
+    "true_peak_ok": true,
+    "text": "Explainer rubric (9 dimensions, pass >= 2/5, reference 3/5):\n  Facts: 1/5 partial\n  Metaphor / material: 3/5 reference\n  Cueing: 0/5 absent\n  Continuous motion: 3/5 reference\n  Character: 3/5 reference\n  Accents: 3/5 reference\n  Layout: 3/5 reference\n  Subtitles: 3/5 reference\n  Sound: 3/5 reference\n  mix: -10.0 LUFS (OUT OF BAND)\n  true peak: -1.5 dB (ok)\nDOES NOT SHIP — 3 blocker(s)"
+  }
+}

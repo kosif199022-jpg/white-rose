@@ -1,0 +1,10 @@
+# voiceprof dawn-demo 8.000s 2 profiles 4 lines switches 2 dominant narrator 75% min-consistency 1.0 captions 100% sha 229fca8f9cba9893
+profile narrator main voice lang en target 120.0Hz 150.0wpm -16.0LUFS lines 3 share 0.75 consistency 1.0 drift pitch 0.0 rate 0.0
+profile guest guest voice lang en target 200.0Hz 160.0wpm -16.0LUFS lines 1 share 0.25 consistency 1.0 drift pitch None rate None
+line l1 [narrator] 0.000..2.000 pitch 121.0 dev 0.143672 rate 152.0 dev 1.333333 loud -15.8 dev 0.2 in-tolerance True Good morning friend
+line l2 [narrator] 2.000..4.000 pitch 119.0 dev -0.144874 rate 148.0 dev -1.333333 loud -16.2 dev -0.2 in-tolerance True Learn three steps
+line l3 [guest] 4.000..6.000 pitch 202.0 dev 0.172264 rate 158.0 dev -1.25 loud -16.1 dev -0.1 in-tolerance True A guest adds one tip
+line l4 [narrator] 6.000..8.000 pitch 120.0 dev 0.0 rate 150.0 dev 0.0 loud -16.0 dev 0.0 in-tolerance True See you tomorrow
+caption 0.000..4.000 good morning friend
+caption 4.000..8.000 guest tip see you
+out-of-tolerance [] drift [] unknown-profile [] missing []

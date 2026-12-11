@@ -1,0 +1,263 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "reelcue_ready": true,
+    "complete": true,
+    "reelcue_verified": true,
+    "facts": {
+      "cues": 5,
+      "hit_points": 6,
+      "headroom_db": 7.105307,
+      "sha256": "b1da90d6bb9fe0dfe9e034eb0470de0d9475db1a0196fb49a5c8cb85fe205643"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cues",
+        "grid",
+        "overlap",
+        "ducking",
+        "headroom",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "kinds, spans, gain, fades, key/mode"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "tempo, bars/beats, hit offsets"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "same-kind clashes, score gaps"
+        },
+        {
+          "stage": "ducking",
+          "status": "covered",
+          "note": "dialogue windows, duck depth/timing"
+        },
+        {
+          "stage": "headroom",
+          "status": "covered",
+          "note": "peak estimate, cue-sheet JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "reelcue: 0 error(s), 0 warning(s), reelcue_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "reelcue-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (bmz404/ReelCue MIT per listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "reelcue-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "reelcue_ready": false,
+    "complete": true,
+    "reelcue_verified": true,
+    "facts": {
+      "cues": 5,
+      "hit_points": 6,
+      "headroom_db": 7.105307,
+      "sha256": "0a51e9a5b49e76caa46d487672c9583198736ee23b6b2a51f3acb8b33cd3b881"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cues",
+        "grid",
+        "overlap",
+        "ducking",
+        "headroom",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "kinds, spans, gain, fades, key/mode"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "tempo, bars/beats, hit offsets"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "same-kind clashes, score gaps"
+        },
+        {
+          "stage": "ducking",
+          "status": "covered",
+          "note": "dialogue windows, duck depth/timing"
+        },
+        {
+          "stage": "headroom",
+          "status": "covered",
+          "note": "peak estimate, cue-sheet JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "reelcue-licence": 1,
+      "reelcue-caption-coverage": 1
+    },
+    "text": "reelcue: 2 error(s), 0 warning(s), reelcue_ready=False — BLOCKED\n[reelcue-licence] licence 'MIT' is not contract-only (bmz404/ReelCue MIT per listing only, licence unverified; host outside, no code copied)\n[reelcue-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "reelcue-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['amb1', 'score1', 'sfx1', 'score2', 'sting1']",
+        "hint": "label every cue and dialogue window",
+        "guarantee": "cues"
+      }
+    ],
+    "waived": [],
+    "reelcue_ready": true,
+    "complete": true,
+    "reelcue_verified": true,
+    "facts": {
+      "cues": 5,
+      "hit_points": 6,
+      "headroom_db": 7.105307,
+      "sha256": "5cc6d1b5ff53d3a76649a46b3730246e8615b597df0169f8611c0abf87367168"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cues",
+        "grid",
+        "overlap",
+        "ducking",
+        "headroom",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "kinds, spans, gain, fades, key/mode"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "tempo, bars/beats, hit offsets"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "same-kind clashes, score gaps"
+        },
+        {
+          "stage": "ducking",
+          "status": "covered",
+          "note": "dialogue windows, duck depth/timing"
+        },
+        {
+          "stage": "headroom",
+          "status": "covered",
+          "note": "peak estimate, cue-sheet JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "reelcue-unlabelled": 1
+    },
+    "text": "reelcue: 0 error(s), 1 warning(s), reelcue_ready=True — SHIPS\n[reelcue-unlabelled] unlabelled id(s) ['amb1', 'score1', 'sfx1', 'score2', 'sting1']"
+  },
+  "at_2s": {
+    "t": 2.0,
+    "frame": 48,
+    "active": [
+      "amb1",
+      "score1",
+      "sfx1"
+    ],
+    "kinds": [
+      "ambience",
+      "score",
+      "sfx"
+    ],
+    "dialogue": [
+      "dlg1"
+    ],
+    "ducked": [
+      "score1"
+    ],
+    "effective_gain_db": {
+      "amb1": -30.0,
+      "score1": -26.0,
+      "sfx1": -18.0
+    },
+    "next_hit": {
+      "time_s": 2.0,
+      "cue": "score1"
+    }
+  }
+}

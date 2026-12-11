@@ -1,0 +1,5 @@
+# foleychamber foley-demo 6.000s 24fps 144 frames 3 sources 3 cues chamber 6.0x8.0m echo 0.18s/0.45 captions 100% sha ff665e60c3650c2f
+cue c1 0.000..3.000s source squeak pan -0.67..0.33 peak 0.456 frames 72 squeak crosses
+cue c2 2.000..5.000s source steps pan 0.13..0.67 peak 0.480 frames 72 steps approach
+cue c3 4.200..5.200s source bell pan -0.13..0.00 peak 0.209 frames 24 bell by door
+mix-peak 0.688 max-active 2 clipping none out-of-chamber none

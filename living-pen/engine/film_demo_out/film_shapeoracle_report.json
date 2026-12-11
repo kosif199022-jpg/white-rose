@@ -1,0 +1,271 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "shapeoracle_ready": true,
+    "complete": true,
+    "shapeoracle_verified": true,
+    "facts": {
+      "case_count": 4,
+      "total_clusters": 78,
+      "total_segments": 39,
+      "total_ligatures": 2,
+      "missing_count": 0,
+      "engine": "pillow-raqm",
+      "family": "Amiri",
+      "diff_count": 0,
+      "sha256": "60e0c290db6031dd546a21302cdaa2bd60b8629ce08daa2648b139779090596d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "structure",
+        "coverage",
+        "measure",
+        "diff",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, font, cases"
+        },
+        {
+          "stage": "structure",
+          "status": "covered",
+          "note": "clusters/joining re-derived"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "cmap missing + presentation"
+        },
+        {
+          "stage": "measure",
+          "status": "covered",
+          "note": "RAQM advance/ink/scale"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "candidate diffs need reasons"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "shapeoracle: 0 error(s), 0 warning(s), shapeoracle_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "shapeoracle-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "shapeoracle-source-undeclared",
+        "severity": "error",
+        "message": "case source not declared",
+        "hint": "declare source (corpus + date)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "shapeoracle-font-undeclared",
+        "severity": "error",
+        "message": "font family/path not declared",
+        "hint": "declare font.family and font.path",
+        "guarantee": "declared"
+      },
+      {
+        "code": "shapeoracle-measured-mismatch",
+        "severity": "error",
+        "message": "shipped structure is not the re-derived clusters/joining of the declared cases: dua-1",
+        "hint": "ship shaping_oracle_measure(...) verbatim",
+        "guarantee": "structure"
+      },
+      {
+        "code": "shapeoracle-diff-unexplained",
+        "severity": "error",
+        "message": "1 candidate diff(s) with no reason: dua-1.advance_px",
+        "hint": "explain every shaper diff or fix it",
+        "guarantee": "diff"
+      },
+      {
+        "code": "shapeoracle-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin cases+measurements",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "shapeoracle-output-failed",
+        "severity": "error",
+        "message": "the shaping-oracle job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "shapeoracle_ready": false,
+    "complete": false,
+    "shapeoracle_verified": false,
+    "facts": {
+      "case_count": 4,
+      "total_clusters": 78,
+      "total_segments": 39,
+      "total_ligatures": 2,
+      "missing_count": 0,
+      "engine": "pillow-raqm",
+      "family": "Amiri",
+      "diff_count": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "structure",
+        "coverage",
+        "measure",
+        "diff",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, font, cases"
+        },
+        {
+          "stage": "structure",
+          "status": "covered",
+          "note": "clusters/joining re-derived"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "cmap missing + presentation"
+        },
+        {
+          "stage": "measure",
+          "status": "covered",
+          "note": "RAQM advance/ink/scale"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "candidate diffs need reasons"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "shapeoracle-film-undeclared": 1,
+      "shapeoracle-source-undeclared": 1,
+      "shapeoracle-font-undeclared": 1,
+      "shapeoracle-measured-mismatch": 1,
+      "shapeoracle-diff-unexplained": 1,
+      "shapeoracle-sha-mismatch": 1,
+      "shapeoracle-output-failed": 1
+    },
+    "text": "shapeoracle: 7 error(s), 0 warning(s), shapeoracle_ready=False — BLOCKED\n[shapeoracle-film-undeclared] film not declared\n[shapeoracle-source-undeclared] case source not declared\n[shapeoracle-font-undeclared] font family/path not declared\n[shapeoracle-measured-mismatch] shipped structure is not the re-derived clusters/joining of the declared cases: dua-1\n[shapeoracle-diff-unexplained] 1 candidate diff(s) with no reason: dua-1.advance_px\n[shapeoracle-sha-mismatch] sha256 does not pin cases+measurements\n[shapeoracle-output-failed] the shaping-oracle job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "shapeoracle-diff-explained",
+        "severity": "warning",
+        "message": "1 candidate diff(s) explained: dua-1.advance_px",
+        "hint": "keep the reason with the bundle",
+        "guarantee": "diff"
+      }
+    ],
+    "waived": [],
+    "shapeoracle_ready": false,
+    "complete": true,
+    "shapeoracle_verified": false,
+    "facts": {
+      "case_count": 4,
+      "total_clusters": 78,
+      "total_segments": 39,
+      "total_ligatures": 2,
+      "missing_count": 0,
+      "engine": "pillow-raqm",
+      "family": "Amiri",
+      "diff_count": 1,
+      "sha256": "60e0c290db6031dd546a21302cdaa2bd60b8629ce08daa2648b139779090596d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "structure",
+        "coverage",
+        "measure",
+        "diff",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, font, cases"
+        },
+        {
+          "stage": "structure",
+          "status": "covered",
+          "note": "clusters/joining re-derived"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "cmap missing + presentation"
+        },
+        {
+          "stage": "measure",
+          "status": "covered",
+          "note": "RAQM advance/ink/scale"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "candidate diffs need reasons"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "shapeoracle-diff-explained": 1
+    },
+    "text": "shapeoracle: 0 error(s), 1 warning(s), shapeoracle_ready=False — SHIPS\n[shapeoracle-diff-explained] 1 candidate diff(s) explained: dua-1.advance_px"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "tooncraft_ready": true,
+    "complete": true,
+    "tooncraft_verified": true,
+    "facts": {
+      "symbols": 2,
+      "bones": 3,
+      "poses": 3,
+      "frames": 48,
+      "max_depth": 2,
+      "sha256": "1dafd625136bc5111dc5b9eb90c49f375d055cccfaae059d85ab5eb63e011224"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "rigged",
+        "posed",
+        "limited",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "symbols/bones declared"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "roots, depth, orphan/cycle/unknown"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose interpolation, forward kinematics"
+        },
+        {
+          "stage": "limited",
+          "status": "covered",
+          "note": "joint limits, angle ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "tooncraft: 0 error(s), 0 warning(s), tooncraft_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "tooncraft-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not Apache-2.0 (tooncraft per listing; contract only, host outside)",
+        "hint": "declare Apache-2.0; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "tooncraft-pose-outside",
+        "severity": "error",
+        "message": "pose(s) at [9.0] outside the timeline",
+        "hint": "keep poses inside the duration",
+        "guarantee": "posed"
+      }
+    ],
+    "waived": [],
+    "tooncraft_ready": false,
+    "complete": true,
+    "tooncraft_verified": true,
+    "facts": {
+      "symbols": 2,
+      "bones": 3,
+      "poses": 3,
+      "frames": 48,
+      "max_depth": 2,
+      "sha256": "c6ef2b02142ef433136b0e9dbb076f908f1e164ea851eb1b3bb8bfc22f46f2a8"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "rigged",
+        "posed",
+        "limited",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "symbols/bones declared"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "roots, depth, orphan/cycle/unknown"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose interpolation, forward kinematics"
+        },
+        {
+          "stage": "limited",
+          "status": "covered",
+          "note": "joint limits, angle ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "tooncraft-licence": 1,
+      "tooncraft-pose-outside": 1
+    },
+    "text": "tooncraft: 2 error(s), 0 warning(s), tooncraft_ready=False — BLOCKED\n[tooncraft-licence] licence 'GPL-3.0' is not Apache-2.0 (tooncraft per listing; contract only, host outside)\n[tooncraft-pose-outside] pose(s) at [9.0] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "tooncraft-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled symbol(s) ['torso', 'arm'] pose(s) []",
+        "hint": "label every symbol and pose",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "tooncraft_ready": true,
+    "complete": true,
+    "tooncraft_verified": true,
+    "facts": {
+      "symbols": 2,
+      "bones": 3,
+      "poses": 3,
+      "frames": 48,
+      "max_depth": 2,
+      "sha256": "bc7e694c65354d25c3fdba64b2b8e033c10bda59dd01943bdb7edc10601b8039"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "rigged",
+        "posed",
+        "limited",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "symbols/bones declared"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "roots, depth, orphan/cycle/unknown"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose interpolation, forward kinematics"
+        },
+        {
+          "stage": "limited",
+          "status": "covered",
+          "note": "joint limits, angle ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "tooncraft-unlabelled": 1
+    },
+    "text": "tooncraft: 0 error(s), 1 warning(s), tooncraft_ready=True — SHIPS\n[tooncraft-unlabelled] unlabelled symbol(s) ['torso', 'arm'] pose(s) []"
+  },
+  "at_1_0": {
+    "t": 1.0,
+    "frame": 12,
+    "bones": {
+      "spine": {
+        "x": 960.0,
+        "y": 540.0,
+        "end_x": 977.431149,
+        "end_y": 340.76106,
+        "local_angle_deg": -85.0,
+        "world_angle_deg": -85.0,
+        "symbol": "torso",
+        "depth": 0
+      },
+      "upper": {
+        "x": 977.431149,
+        "y": 340.76106,
+        "end_x": 1092.337815,
+        "end_y": 244.342919,
+        "local_angle_deg": 45.0,
+        "world_angle_deg": -40.0,
+        "symbol": "arm",
+        "depth": 1
+      },
+      "fore": {
+        "x": 1092.337815,
+        "y": 244.342919,
+        "end_x": 1222.337815,
+        "end_y": 244.342919,
+        "local_angle_deg": 40.0,
+        "world_angle_deg": 0.0,
+        "symbol": "arm",
+        "depth": 2
+      }
+    },
+    "end_effectors": {
+      "fore": [
+        1222.337815,
+        244.342919
+      ]
+    }
+  }
+}

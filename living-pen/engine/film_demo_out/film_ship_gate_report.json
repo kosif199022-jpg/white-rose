@@ -1,0 +1,303 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "ship_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "measured",
+        "loudness",
+        "narration",
+        "frames",
+        "versions",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "the delivered file is measured from the actual MP4: duration, canvas, fps and audio match the declaration"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS"
+        },
+        {
+          "stage": "narration",
+          "status": "covered",
+          "note": "every narration cue is covered and the measured narration coverage is at least 0.95"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frames are returned from the actual MP4 and a human looked at them before shipping"
+        },
+        {
+          "stage": "versions",
+          "status": "covered",
+          "note": "the delivery is a new immutable version built after the latest change; earlier deliveries are never overwritten"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a remaining finding is accepted only with its exact code and a reason; every other error still blocks"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "frames are declared returned from the actual MP4; extracting them is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "ship gate: 0 error(s), 0 warning(s), ship_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "ship-declared-mismatch",
+        "severity": "error",
+        "message": "declared duration 8.0 does not match measured 7.5",
+        "hint": "re-measure the file or fix the declaration",
+        "guarantee": "measured"
+      },
+      {
+        "code": "ship-declared-mismatch",
+        "severity": "error",
+        "message": "declared width 1080.0 does not match measured 720.0",
+        "hint": "re-measure the file or fix the declaration",
+        "guarantee": "measured"
+      },
+      {
+        "code": "ship-no-audio",
+        "severity": "error",
+        "message": "the measured file has no audio track",
+        "hint": "render the mix into the delivered MP4",
+        "guarantee": "measured"
+      },
+      {
+        "code": "ship-narration-uncovered",
+        "severity": "error",
+        "message": "narration cue 'اللهم' is not covered in the delivered file",
+        "hint": "voice the cue or drop it from the narration",
+        "guarantee": "narration"
+      },
+      {
+        "code": "ship-narration-coverage-low",
+        "severity": "error",
+        "message": "measured narration coverage 0.50 is below 0.95",
+        "hint": "cover the missing narration before shipping",
+        "guarantee": "narration"
+      },
+      {
+        "code": "ship-frames-not-returned",
+        "severity": "error",
+        "message": "no frames were returned from the actual MP4",
+        "hint": "pull frames from the delivered file for review",
+        "guarantee": "frames"
+      },
+      {
+        "code": "ship-visual-not-checked",
+        "severity": "error",
+        "message": "shipping requested with no visual review of the frames from the actual MP4",
+        "hint": "look at the frames from the delivered file and approve them before shipping",
+        "guarantee": "frames"
+      },
+      {
+        "code": "ship-stale-render",
+        "severity": "error",
+        "message": "render version 3 predates the latest change version 5 — the delivered file is stale",
+        "hint": "re-render after the latest change before shipping",
+        "guarantee": "versions"
+      },
+      {
+        "code": "ship-version-not-increased",
+        "severity": "error",
+        "message": "delivery version 2 does not exceed previous version 2 — every delivery is a new immutable version",
+        "hint": "bump the delivery version above the previous one",
+        "guarantee": "versions"
+      },
+      {
+        "code": "ship-overwrites-previous",
+        "severity": "error",
+        "message": "this delivery overwrites an earlier delivery",
+        "hint": "deliver as a new immutable version instead",
+        "guarantee": "versions"
+      },
+      {
+        "code": "ship-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'ship-stale-render' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "ship-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'ship-nonexistent' matches no finding on this delivery",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "ship_ready": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "measured",
+        "loudness",
+        "narration",
+        "frames",
+        "versions",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "the delivered file is measured from the actual MP4: duration, canvas, fps and audio match the declaration"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS"
+        },
+        {
+          "stage": "narration",
+          "status": "covered",
+          "note": "every narration cue is covered and the measured narration coverage is at least 0.95"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frames are returned from the actual MP4 and a human looked at them before shipping"
+        },
+        {
+          "stage": "versions",
+          "status": "covered",
+          "note": "the delivery is a new immutable version built after the latest change; earlier deliveries are never overwritten"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a remaining finding is accepted only with its exact code and a reason; every other error still blocks"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "frames are declared returned from the actual MP4; extracting them is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "ship-declared-mismatch": 2,
+      "ship-no-audio": 1,
+      "ship-narration-uncovered": 1,
+      "ship-narration-coverage-low": 1,
+      "ship-frames-not-returned": 1,
+      "ship-visual-not-checked": 1,
+      "ship-stale-render": 1,
+      "ship-version-not-increased": 1,
+      "ship-overwrites-previous": 1,
+      "ship-accept-no-reason": 1,
+      "ship-accept-unknown-code": 1
+    },
+    "text": "ship gate: 12 error(s), 0 warning(s), ship_ready=False — BLOCKED\n[ship-declared-mismatch] declared duration 8.0 does not match measured 7.5\n[ship-declared-mismatch] declared width 1080.0 does not match measured 720.0\n[ship-no-audio] the measured file has no audio track\n[ship-narration-uncovered] narration cue 'اللهم' is not covered in the delivered file\n[ship-narration-coverage-low] measured narration coverage 0.50 is below 0.95\n[ship-frames-not-returned] no frames were returned from the actual MP4\n[ship-visual-not-checked] shipping requested with no visual review of the frames from the actual MP4\n[ship-stale-render] render version 3 predates the latest change version 5 — the delivered file is stale\n[ship-version-not-increased] delivery version 2 does not exceed previous version 2 — every delivery is a new immutable version\n[ship-overwrites-previous] this delivery overwrites an earlier delivery\n[ship-accept-no-reason] finding 'ship-stale-render' is accepted with no reason\n[ship-accept-unknown-code] accepted code 'ship-nonexistent' matches no finding on this delivery"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "ship-visual-no-reviewer",
+        "severity": "warning",
+        "message": "visual review approved but names no reviewer",
+        "hint": "record who looked at the frames",
+        "guarantee": "frames"
+      }
+    ],
+    "waived": [
+      "ship-loudness-out-of-range"
+    ],
+    "ship_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "measured",
+        "loudness",
+        "narration",
+        "frames",
+        "versions",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "the delivered file is measured from the actual MP4: duration, canvas, fps and audio match the declaration"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS"
+        },
+        {
+          "stage": "narration",
+          "status": "covered",
+          "note": "every narration cue is covered and the measured narration coverage is at least 0.95"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frames are returned from the actual MP4 and a human looked at them before shipping"
+        },
+        {
+          "stage": "versions",
+          "status": "covered",
+          "note": "the delivery is a new immutable version built after the latest change; earlier deliveries are never overwritten"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a remaining finding is accepted only with its exact code and a reason; every other error still blocks"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "frames are declared returned from the actual MP4; extracting them is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "ship-visual-no-reviewer": 1
+    },
+    "text": "ship gate: 0 error(s), 1 warning(s), ship_ready=True — SHIPS\n[ship-visual-no-reviewer] visual review approved but names no reviewer"
+  }
+}

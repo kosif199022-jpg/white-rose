@@ -1,0 +1,248 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "wordsync_ready": true,
+    "complete": true,
+    "wordsync_verified": true,
+    "facts": {
+      "script_words": 8,
+      "heard_words": 8,
+      "matched": 8,
+      "mean_abs_error_ms": 50.0,
+      "drift_ms": 0.0,
+      "sha256": "75401a77bf63ecf56ba6a1961599a19102b5187ee3496d90b27cf0a2c9db6b9d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "aligned",
+        "timed",
+        "highlighted",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "script/heard declared"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "edit-distance missed/extra/substituted"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "error ms, early/late, pace drift"
+        },
+        {
+          "stage": "highlighted",
+          "status": "covered",
+          "note": "active-word frame runs, coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "wordsync: 0 error(s), 0 warning(s), wordsync_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "wordsync-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (Dancan254/voiceover-video-skill MIT per listing, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "wordsync-outside",
+        "severity": "error",
+        "message": "word(s) ['h8'] outside the timeline",
+        "hint": "keep spans inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "wordsync_ready": false,
+    "complete": true,
+    "wordsync_verified": true,
+    "facts": {
+      "script_words": 8,
+      "heard_words": 8,
+      "matched": 8,
+      "mean_abs_error_ms": 50.0,
+      "drift_ms": 0.0,
+      "sha256": "90d89b951c7a3784841786bec769b2775f7beac8fd3e94cc38e6bf3ff226b41e"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "aligned",
+        "timed",
+        "highlighted",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "script/heard declared"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "edit-distance missed/extra/substituted"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "error ms, early/late, pace drift"
+        },
+        {
+          "stage": "highlighted",
+          "status": "covered",
+          "note": "active-word frame runs, coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "wordsync-licence": 1,
+      "wordsync-outside": 1
+    },
+    "text": "wordsync: 2 error(s), 0 warning(s), wordsync_ready=False — BLOCKED\n[wordsync-licence] licence 'MIT' is not contract-only (Dancan254/voiceover-video-skill MIT per listing, licence unverified; host outside, no code copied)\n[wordsync-outside] word(s) ['h8'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "wordsync-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled word(s) ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']",
+        "hint": "label every word",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "wordsync_ready": true,
+    "complete": true,
+    "wordsync_verified": true,
+    "facts": {
+      "script_words": 8,
+      "heard_words": 8,
+      "matched": 8,
+      "mean_abs_error_ms": 50.0,
+      "drift_ms": 0.0,
+      "sha256": "e9fd67f16cad57f820dd89c8336e35545e55cac4cd136c444d8db9424c6c12cc"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "aligned",
+        "timed",
+        "highlighted",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "script/heard declared"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "edit-distance missed/extra/substituted"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "error ms, early/late, pace drift"
+        },
+        {
+          "stage": "highlighted",
+          "status": "covered",
+          "note": "active-word frame runs, coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "wordsync-unlabelled": 1
+    },
+    "text": "wordsync: 0 error(s), 1 warning(s), wordsync_ready=True — SHIPS\n[wordsync-unlabelled] unlabelled word(s) ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']"
+  },
+  "at_5_2s": {
+    "t": 5.2,
+    "frame": 156,
+    "word_id": "w6",
+    "word": "steps",
+    "error_ms": 50.0,
+    "class": "on_time"
+  }
+}

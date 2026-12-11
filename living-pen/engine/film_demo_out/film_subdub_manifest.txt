@@ -1,0 +1,13 @@
+# subdub dawn-demo 8.000s ar->en 3 segments 3 cues 3 takes shipped 3 panel {'approve': 2, 'edit': 1, 'reject': 0, 'pending': 0} source 100% captions 100% sha 8378db1be57002c4
+segment s1 0.000..3.000 greeting sabah al-khayr
+segment s2 3.000..5.500 promise sa-ataallam al-yawm
+segment s3 5.500..8.000 close ila al-liqa
+cue c1 segment s1 0.000..3.000 cps 6.7 lines 1 longest 20 decision approve ships True dub {'take': 't1', 'voice': 'narrator', 'fit_ratio': 0.966667, 'speed_pct': -3.333333, 'out_of_tolerance': False} final Good morning, friend
+cue c2 segment s2 3.000..5.500 cps 9.6 lines 1 longest 24 decision edit ships True dub {'take': 't2', 'voice': 'narrator', 'fit_ratio': 1.04, 'speed_pct': 4.0, 'out_of_tolerance': False} final I will learn a lot today
+cue c3 segment s3 5.500..8.000 cps 4.8 lines 1 longest 12 decision approve ships True dub {'take': 't3', 'voice': 'narrator', 'fit_ratio': 0.96, 'speed_pct': -4.0, 'out_of_tolerance': False} final See you soon
+take t1 cue c1 voice narrator 2.900s slot 3.0 ratio 0.966667 speed -3.333333% stretch False
+take t2 cue c2 voice narrator 2.600s slot 2.5 ratio 1.04 speed 4.0% stretch False
+take t3 cue c3 voice narrator 2.400s slot 2.5 ratio 0.96 speed -4.0% stretch False
+caption 0.000..4.000 good morning friend
+caption 4.000..8.000 learn today see you
+uncovered [] pending [] rejected [] fast-reading [] dub-stretch [] overlaps []

@@ -1,0 +1,274 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "lookspring_ready": true,
+    "complete": true,
+    "lookspring_verified": true,
+    "facts": {
+      "events": 9,
+      "clicks": 3,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "422015fba68861adb7bb01f7fbe8ce9344d1c18f86d9ab2fd1b5245a3deeeabe"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "lookahead",
+        "deadzone",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor telemetry declared"
+        },
+        {
+          "stage": "lookahead",
+          "status": "covered",
+          "note": "predicted cursor target"
+        },
+        {
+          "stage": "deadzone",
+          "status": "covered",
+          "note": "anchor hold, jitter suppressed"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "lookspring: 0 error(s), 0 warning(s), lookspring_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "lookspring-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT (EdSimz per post); host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "lookspring-event-outside",
+        "severity": "error",
+        "message": "event(s) ['ev-9'] outside the frame",
+        "hint": "keep cursor positions in frame",
+        "guarantee": "tracked"
+      },
+      {
+        "code": "lookspring-clamped-centre",
+        "severity": "warning",
+        "message": "crop clamped off camera centre on 62 frame(s)",
+        "hint": "keep the cursor in from the edges",
+        "guarantee": "sprung"
+      }
+    ],
+    "waived": [],
+    "lookspring_ready": false,
+    "complete": true,
+    "lookspring_verified": true,
+    "facts": {
+      "events": 10,
+      "clicks": 4,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "5b415fe2b2f5e52a6820da1f57f13b6768884b781b3ec8accba9fa518a6a61fa"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "lookahead",
+        "deadzone",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor telemetry declared"
+        },
+        {
+          "stage": "lookahead",
+          "status": "covered",
+          "note": "predicted cursor target"
+        },
+        {
+          "stage": "deadzone",
+          "status": "covered",
+          "note": "anchor hold, jitter suppressed"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "lookspring-licence": 1,
+      "lookspring-event-outside": 1,
+      "lookspring-clamped-centre": 1
+    },
+    "text": "lookspring: 2 error(s), 1 warning(s), lookspring_ready=False — BLOCKED\n[lookspring-licence] licence 'GPL-3.0' is not MIT\n[lookspring-event-outside] event(s) ['ev-9'] outside the frame\n[lookspring-clamped-centre] crop clamped off camera centre on 62 frame(s)"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "lookspring-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled action(s) ['ev-3', 'ev-5', 'ev-6', 'ev-9']",
+        "hint": "label every click/key",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "lookspring_ready": true,
+    "complete": true,
+    "lookspring_verified": true,
+    "facts": {
+      "events": 9,
+      "clicks": 3,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "ef004bf6a3626def2e9f0b5c93bd98f5b797a2c068d9bc9b4fe7a09b136edede"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "lookahead",
+        "deadzone",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cursor telemetry declared"
+        },
+        {
+          "stage": "lookahead",
+          "status": "covered",
+          "note": "predicted cursor target"
+        },
+        {
+          "stage": "deadzone",
+          "status": "covered",
+          "note": "anchor hold, jitter suppressed"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring centre, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "lookspring-unlabelled": 1
+    },
+    "text": "lookspring: 0 error(s), 1 warning(s), lookspring_ready=True — SHIPS\n[lookspring-unlabelled] unlabelled action(s) ['ev-3', 'ev-5', 'ev-6', 'ev-9']"
+  },
+  "at_6_0": {
+    "time_s": 6.0,
+    "frame": 180,
+    "zoom": 1.8,
+    "centre": [
+      909.603,
+      517.322
+    ],
+    "crop": [
+      376.27,
+      217.322,
+      1066.667,
+      600.0
+    ],
+    "cursor": [
+      970.0,
+      545.333
+    ],
+    "predicted": [
+      973.5,
+      547.2
+    ],
+    "anchor": [
+      910.0,
+      517.5
+    ],
+    "in_deadzone": true,
+    "lead_px": 3.967
+  }
+}

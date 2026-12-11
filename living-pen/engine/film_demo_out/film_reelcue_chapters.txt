@@ -1,0 +1,13 @@
+cue amb1 ambience 0.00-12.00 tempo None key none none gain -30.0 duck off room tone
+cue score1 score 0.00-6.00 tempo 120.0 key C major gain -14.0 duck -12.0 opening theme
+hit score1 0.000 bar 1 beat 1 offset 0.0ms downbeat
+hit score1 2.000 bar 2 beat 1 offset 0.0ms door opens
+hit score1 4.000 bar 3 beat 1 offset 0.0ms reveal
+cue sfx1 sfx 2.00-2.50 tempo None key none none gain -18.0 duck off door creak
+cue score2 score 6.00-12.00 tempo 120.0 key G major gain -16.0 duck -12.0 closing theme
+hit score2 8.000 bar 2 beat 1 offset 0.0ms turn
+hit score2 10.000 bar 3 beat 1 offset 0.0ms farewell
+cue sting1 sting 10.00-11.00 tempo 120.0 key C major gain -12.0 duck off final sting
+hit sting1 10.000 bar 1 beat 1 offset 0.0ms hit
+dialogue dlg1 1.00-3.00 greeting
+dialogue dlg2 7.00-9.00 farewell line

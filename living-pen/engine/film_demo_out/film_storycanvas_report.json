@@ -1,0 +1,270 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "storycanvas_ready": true,
+    "complete": true,
+    "storycanvas_verified": true,
+    "facts": {
+      "nodes": 6,
+      "edges": 6,
+      "order": [
+        "start",
+        "opening",
+        "choice",
+        "left",
+        "right",
+        "finale"
+      ],
+      "longest_path_s": 5.0,
+      "timeline_s": 7.0,
+      "sha256": "99e7c1bf9faa487db3bf261749d45829c5c95e721dcef115d74f95c07fed5346"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "placed",
+        "wired",
+        "ordered",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "node kinds, bounds, overlaps"
+        },
+        {
+          "stage": "wired",
+          "status": "covered",
+          "note": "edge kinds, endpoints, branches"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "topo order, cycles, reachability"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "timeline tiling, longest path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "storycanvas: 0 error(s), 0 warning(s), storycanvas_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "storycanvas-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (ganbo-gab/open-storyboard-canvas licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "storycanvas-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "storycanvas_ready": false,
+    "complete": true,
+    "storycanvas_verified": true,
+    "facts": {
+      "nodes": 6,
+      "edges": 6,
+      "order": [
+        "start",
+        "opening",
+        "choice",
+        "left",
+        "right",
+        "finale"
+      ],
+      "longest_path_s": 5.0,
+      "timeline_s": 7.0,
+      "sha256": "3f5e66006807f89e08ba1d87ea86f56e6419bad0fbb32716cdefd42cb5551788"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "placed",
+        "wired",
+        "ordered",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "node kinds, bounds, overlaps"
+        },
+        {
+          "stage": "wired",
+          "status": "covered",
+          "note": "edge kinds, endpoints, branches"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "topo order, cycles, reachability"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "timeline tiling, longest path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "storycanvas-licence": 1,
+      "storycanvas-caption-coverage": 1
+    },
+    "text": "storycanvas: 2 error(s), 0 warning(s), storycanvas_ready=False — BLOCKED\n[storycanvas-licence] licence 'MIT' is not contract-only (ganbo-gab/open-storyboard-canvas licence unverified; host outside, no code copied)\n[storycanvas-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "storycanvas-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled node id(s) ['start', 'opening', 'choice', 'left', 'right', 'finale']",
+        "hint": "label every node",
+        "guarantee": "placed"
+      }
+    ],
+    "waived": [],
+    "storycanvas_ready": true,
+    "complete": true,
+    "storycanvas_verified": true,
+    "facts": {
+      "nodes": 6,
+      "edges": 6,
+      "order": [
+        "start",
+        "opening",
+        "choice",
+        "left",
+        "right",
+        "finale"
+      ],
+      "longest_path_s": 5.0,
+      "timeline_s": 7.0,
+      "sha256": "b309abbbc1722a4fd0e4e74ab463b210b70e247f20edcc112ca5126793dd8706"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "placed",
+        "wired",
+        "ordered",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "node kinds, bounds, overlaps"
+        },
+        {
+          "stage": "wired",
+          "status": "covered",
+          "note": "edge kinds, endpoints, branches"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "topo order, cycles, reachability"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "timeline tiling, longest path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "storycanvas-unlabelled": 1
+    },
+    "text": "storycanvas: 0 error(s), 1 warning(s), storycanvas_ready=True — SHIPS\n[storycanvas-unlabelled] unlabelled node id(s) ['start', 'opening', 'choice', 'left', 'right', 'finale']"
+  },
+  "at_2_5s": {
+    "t": 2.5,
+    "node": "choice",
+    "kind": "decision",
+    "label": "choose path",
+    "step": 2,
+    "depth": 2,
+    "progress": 0.5
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "extraction": "film_pov_shot.py (POV-shot cluster + safe_area_grip_plan, extracted from film_pipeline.py 2026-12-10, dev-10min run 6, audit/refactor run)",
+  "before": {
+    "tag": "BEFORE",
+    "plan_ok": true,
+    "frame_hashes": {
+      "0.25": "2394917a9c012037c7b3c6e587ebf0e5116befacffcbfcbf3d16e66a67b1c5f4",
+      "1.5": "8b645eec6fd1baee4358e79ef39d0813989645f2591e818e23d4f2b0f005d7b9",
+      "3.5": "4f14750acb26f44a282407f0a5748e31e927ac40747048e638743a0508952ba3",
+      "5.5": "d79060ea91bcaacd178747f0507b87c496e1187cf57371c732bbbd15af28f697"
+    },
+    "grip_ok": true,
+    "grip_checked": null,
+    "frames": 144,
+    "mp4_sha256": "e3fcce91c8be0f4d5c95ebfe0a99cae027d53339a892667fdf6dd32147f8656c",
+    "mp4_bytes": 166639,
+    "fingerprint": "f9b27dc252f68f4a48f38b1eb0740cc95d715fb7a3aa20f0d42d9986fe470278",
+    "out_mp4": "/tmp/pov_before/pov_shot.mp4"
+  },
+  "after": {
+    "tag": "AFTER-FIX",
+    "plan_ok": true,
+    "frame_hashes": {
+      "0.25": "2394917a9c012037c7b3c6e587ebf0e5116befacffcbfcbf3d16e66a67b1c5f4",
+      "1.5": "8b645eec6fd1baee4358e79ef39d0813989645f2591e818e23d4f2b0f005d7b9",
+      "3.5": "4f14750acb26f44a282407f0a5748e31e927ac40747048e638743a0508952ba3",
+      "5.5": "d79060ea91bcaacd178747f0507b87c496e1187cf57371c732bbbd15af28f697"
+    },
+    "grip_ok": true,
+    "grip_checked": null,
+    "frames": 144,
+    "mp4_sha256": "e3fcce91c8be0f4d5c95ebfe0a99cae027d53339a892667fdf6dd32147f8656c",
+    "mp4_bytes": 166639,
+    "fingerprint": "f9b27dc252f68f4a48f38b1eb0740cc95d715fb7a3aa20f0d42d9986fe470278",
+    "out_mp4": "/tmp/pov_after2/pov_shot.mp4"
+  },
+  "identical": {
+    "frame_hashes": true,
+    "mp4_sha256": true,
+    "mp4_bytes": true,
+    "frames": true,
+    "fingerprint": true,
+    "grip_ok": true
+  },
+  "verdict": "byte-identical"
+}

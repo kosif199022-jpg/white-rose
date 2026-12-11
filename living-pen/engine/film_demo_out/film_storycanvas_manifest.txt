@@ -1,0 +1,14 @@
+# storycanvas board-demo 7.000s 6 nodes 6 edges order start,opening,choice,left,right,finale longest 5.000s timeline 7.000s captions 100% sha 99e7c1bf9faa487d
+node start start 20,300 140x90 0.000s begin
+node opening shot 220,290 220x140 2.000s opening shot
+node choice decision 500,300 180x120 1.000s choose path
+node left shot 740,140 220x140 2.000s left path
+node right shot 740,460 220x140 2.000s right path
+node finale end 1020,300 140x90 0.000s finale
+edge e1 start->opening flow open
+edge e2 opening->choice flow decide
+edge e3 choice->left branch go left
+edge e4 choice->right branch go right
+edge e5 left->finale merge join left
+edge e6 right->finale merge join right
+orphans none dead-ends none unreachable none overlaps 0 crossings 0

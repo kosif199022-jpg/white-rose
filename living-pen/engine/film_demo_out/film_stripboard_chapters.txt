@@ -1,0 +1,12 @@
+day d1 scenes sc1+sc2+sc3 pages 6.000 hours 9.00/10.00 moves 1 cast lead+partner+support day one
+day d2 scenes sc4+sc5 pages 4.000 hours 7.00/10.00 moves 1 cast lead+partner+support day two
+day d3 scenes sc6 pages 2.000 hours 3.00/8.00 moves 0 cast lead+partner day three
+scene sc1 INT house DAY pages 2.000 hours 3.00 day d1 cast lead+partner kitchen arrival
+scene sc2 INT house DAY pages 1.500 hours 2.00 day d1 cast lead house search
+scene sc3 EXT street DAY pages 2.500 hours 4.00 day d1 cast lead+support street chase
+scene sc4 EXT street NIGHT pages 1.000 hours 2.00 day d2 cast partner+support street meeting
+scene sc5 INT office DAY pages 3.000 hours 5.00 day d2 cast lead+partner+support office reveal
+scene sc6 INT office NIGHT pages 2.000 hours 3.00 day d3 cast lead+partner office farewell
+cast lead work 3 hold 0 span 3 d1..d3 lead role
+cast partner work 3 hold 0 span 3 d1..d3 partner role
+cast support work 2 hold 0 span 2 d1..d2 support role

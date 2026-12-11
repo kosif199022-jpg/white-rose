@@ -1,0 +1,10 @@
+group g-sway 0.000..6.000s sway body sway amp 6 period 3.000s phase 0.000 sine targets body
+group g-bob 0.000..6.000s bob gentle bob amp 10 period 2.000s phase 0.250 linear targets body,head
+group g-wave 0.000..6.000s sway arm wave amp 18 period 1.500s phase 0.500 smoothstep targets arm-left,arm-right
+group g-pulse 0.000..6.000s pulse head pulse amp 0.06 period 2.000s phase 0.000 linear targets head
+group g-drift 0.000..6.000s drift scarf drift amp 14 period 4.000s phase 0.125 smoothstep targets scarf
+  part body parent root peak rot 6.000 dx 0.000 dy 10.000 scale-dev 0.000
+  part head parent body peak rot 0.000 dx 0.000 dy 10.000 scale-dev 0.060
+  part arm-left parent body peak rot 17.990 dx 0.000 dy 0.000 scale-dev 0.000
+  part arm-right parent body peak rot 17.990 dx 0.000 dy 0.000 scale-dev 0.000
+  part scarf parent head peak rot 0.000 dx 13.999 dy 0.000 scale-dev 0.000

@@ -1,0 +1,253 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "xsheet_ready": true,
+    "complete": true,
+    "xsheet_verified": true,
+    "facts": {
+      "layers": 3,
+      "segments": 9,
+      "total_frames": 288,
+      "drawings_used": 12,
+      "sha256": "8213231641bc4b889aada812ab94268ad6233c200d3944537a5e21c3c2f7abff"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "segments",
+        "expansion",
+        "modifiers",
+        "frames",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "sheet, contract-only licence"
+        },
+        {
+          "stage": "layers",
+          "status": "covered",
+          "note": "drawing pools, unknown refs measured"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "kind/mode/spacing/step validation"
+        },
+        {
+          "stage": "expansion",
+          "status": "covered",
+          "note": "holds, steps, cycle, boil, tween charts"
+        },
+        {
+          "stage": "modifiers",
+          "status": "covered",
+          "note": "repeat/reverse/mirror/stretch/pegbar"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "per-frame map, holds, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "xsheet: 0 error(s), 0 warning(s), xsheet_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "xsheet-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (bestrroi.media xsheet MIT per project post 2026-12-08, licence not LICENSE-audited; house pattern keeps the host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "xsheet-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "xsheet_ready": false,
+    "complete": true,
+    "xsheet_verified": true,
+    "facts": {
+      "layers": 3,
+      "segments": 9,
+      "total_frames": 288,
+      "drawings_used": 12,
+      "sha256": "9de21d5ca0c2e39f2a0bf31282cfad8b570ef8572cd7c55c228e5cffded86993"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "segments",
+        "expansion",
+        "modifiers",
+        "frames",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "sheet, contract-only licence"
+        },
+        {
+          "stage": "layers",
+          "status": "covered",
+          "note": "drawing pools, unknown refs measured"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "kind/mode/spacing/step validation"
+        },
+        {
+          "stage": "expansion",
+          "status": "covered",
+          "note": "holds, steps, cycle, boil, tween charts"
+        },
+        {
+          "stage": "modifiers",
+          "status": "covered",
+          "note": "repeat/reverse/mirror/stretch/pegbar"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "per-frame map, holds, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "xsheet-licence": 1,
+      "xsheet-caption-coverage": 1
+    },
+    "text": "xsheet: 2 error(s), 0 warning(s), xsheet_ready=False — BLOCKED\n[xsheet-licence] licence 'MIT' is not contract-only (bestrroi.media xsheet MIT per project post 2026-12-08, licence not LICENSE-audited; house pattern keeps the host outside, no code copied)\n[xsheet-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "xsheet-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['hero', 'bg', 'fx']",
+        "hint": "label every layer and segment",
+        "guarantee": "layers"
+      }
+    ],
+    "waived": [],
+    "xsheet_ready": true,
+    "complete": true,
+    "xsheet_verified": true,
+    "facts": {
+      "layers": 3,
+      "segments": 9,
+      "total_frames": 288,
+      "drawings_used": 12,
+      "sha256": "962f777d2b08b413c73a25c99fb28c64fd3e33cabfcfc69cfe3ae2d96c529c18"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "segments",
+        "expansion",
+        "modifiers",
+        "frames",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "sheet, contract-only licence"
+        },
+        {
+          "stage": "layers",
+          "status": "covered",
+          "note": "drawing pools, unknown refs measured"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "kind/mode/spacing/step validation"
+        },
+        {
+          "stage": "expansion",
+          "status": "covered",
+          "note": "holds, steps, cycle, boil, tween charts"
+        },
+        {
+          "stage": "modifiers",
+          "status": "covered",
+          "note": "repeat/reverse/mirror/stretch/pegbar"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "per-frame map, holds, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "xsheet-unlabelled": 1
+    },
+    "text": "xsheet: 0 error(s), 1 warning(s), xsheet_ready=True — SHIPS\n[xsheet-unlabelled] unlabelled id(s) ['hero', 'bg', 'fx']"
+  },
+  "at_5s": {
+    "t": 5.0,
+    "frame": 120,
+    "layers": {
+      "hero": "h3",
+      "bg": "b3",
+      "fx": "f1"
+    },
+    "pegbar": {
+      "bg": [
+        10.06993,
+        0.0
+      ]
+    },
+    "blend": {}
+  }
+}

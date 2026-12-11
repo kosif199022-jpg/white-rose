@@ -1,0 +1,338 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "caption_qa_ready": true,
+    "complete": true,
+    "caption_qa_verified": true,
+    "facts": {
+      "format": "srt",
+      "cue_count": 3,
+      "parse_errors": 0,
+      "max_cps": 9.2,
+      "mean_cps": 6.27,
+      "first_start": 0.5,
+      "last_end": 8.4,
+      "film_duration_s": 9.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "order/overlap/film-end judged"
+        },
+        {
+          "stage": "reading",
+          "status": "covered",
+          "note": "cps and durations measured"
+        },
+        {
+          "stage": "layout",
+          "status": "covered",
+          "note": "lines and length bounded"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "exact transcript match"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "parse errors, job completed"
+        },
+        {
+          "stage": "parse",
+          "status": "covered",
+          "note": "caption_qa_parse reads srt/vtt"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "burning captions in is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "caption_qa: 0 error(s), 0 warning(s), caption_qa_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 11,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "caption-qa-film-undeclared",
+        "severity": "error",
+        "message": "film name/duration not declared",
+        "hint": "declare film.name and film.duration_s",
+        "guarantee": "declared"
+      },
+      {
+        "code": "caption-qa-source-undeclared",
+        "severity": "error",
+        "message": "caption source format/path not declared",
+        "hint": "declare source.format (srt/vtt) and source.path",
+        "guarantee": "declared"
+      },
+      {
+        "code": "caption-qa-cue-too-short",
+        "severity": "error",
+        "message": "cue 1 shows only 0.40s",
+        "hint": "hold each cue at least 0.6s",
+        "guarantee": "reading"
+      },
+      {
+        "code": "caption-qa-reading-too-fast",
+        "severity": "error",
+        "message": "cue 1 reads at 125.0 chars/s (max 20)",
+        "hint": "give the words more time or fewer chars",
+        "guarantee": "reading"
+      },
+      {
+        "code": "caption-qa-line-too-long",
+        "severity": "error",
+        "message": "cue 1 line is 63 chars (max 42)",
+        "hint": "break the line",
+        "guarantee": "layout"
+      },
+      {
+        "code": "caption-qa-cue-overlap",
+        "severity": "error",
+        "message": "cue 2 starts 0.100s before previous cue ends",
+        "hint": "cues must not overlap",
+        "guarantee": "timing"
+      },
+      {
+        "code": "caption-qa-past-film-end",
+        "severity": "error",
+        "message": "cue 2 ends 12.00s, past film end 9.00s",
+        "hint": "retime captions inside the film",
+        "guarantee": "timing"
+      },
+      {
+        "code": "caption-qa-cue-too-long",
+        "severity": "error",
+        "message": "cue 2 holds 11.70s",
+        "hint": "split cues longer than 10s",
+        "guarantee": "reading"
+      },
+      {
+        "code": "caption-qa-too-many-lines",
+        "severity": "error",
+        "message": "cue 2 has 3 lines",
+        "hint": "at most two lines per cue",
+        "guarantee": "layout"
+      },
+      {
+        "code": "caption-qa-not-verbatim",
+        "severity": "error",
+        "message": "cue text differs from transcript (88 vs 14 chars)",
+        "hint": "captions must carry the words verbatim",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "caption-qa-parse-errors",
+        "severity": "error",
+        "message": "1 parse error(s): block without timing: 'garbage block'",
+        "hint": "fix the caption file syntax",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "caption_qa_ready": false,
+    "complete": false,
+    "caption_qa_verified": false,
+    "facts": {
+      "format": "srt",
+      "cue_count": 2,
+      "parse_errors": 1,
+      "max_cps": 125.0,
+      "mean_cps": 63.31,
+      "first_start": 0.0,
+      "last_end": 12.0,
+      "film_duration_s": 9.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "order/overlap/film-end judged"
+        },
+        {
+          "stage": "reading",
+          "status": "covered",
+          "note": "cps and durations measured"
+        },
+        {
+          "stage": "layout",
+          "status": "covered",
+          "note": "lines and length bounded"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "exact transcript match"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "parse errors, job completed"
+        },
+        {
+          "stage": "parse",
+          "status": "covered",
+          "note": "caption_qa_parse reads srt/vtt"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "burning captions in is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "caption-qa-film-undeclared": 1,
+      "caption-qa-source-undeclared": 1,
+      "caption-qa-cue-too-short": 1,
+      "caption-qa-reading-too-fast": 1,
+      "caption-qa-line-too-long": 1,
+      "caption-qa-cue-overlap": 1,
+      "caption-qa-past-film-end": 1,
+      "caption-qa-cue-too-long": 1,
+      "caption-qa-too-many-lines": 1,
+      "caption-qa-not-verbatim": 1,
+      "caption-qa-parse-errors": 1
+    },
+    "text": "caption_qa: 11 error(s), 0 warning(s), caption_qa_ready=False — BLOCKED\n[caption-qa-film-undeclared] film name/duration not declared\n[caption-qa-source-undeclared] caption source format/path not declared\n[caption-qa-cue-too-short] cue 1 shows only 0.40s\n[caption-qa-reading-too-fast] cue 1 reads at 125.0 chars/s (max 20)\n[caption-qa-line-too-long] cue 1 line is 63 chars (max 42)\n[caption-qa-cue-overlap] cue 2 starts 0.100s before previous cue ends\n[caption-qa-past-film-end] cue 2 ends 12.00s, past film end 9.00s\n[caption-qa-cue-too-long] cue 2 holds 11.70s\n[caption-qa-too-many-lines] cue 2 has 3 lines\n[caption-qa-not-verbatim] cue text differs from transcript (88 vs 14 chars)\n[caption-qa-parse-errors] 1 parse error(s): block without timing: 'garbage block'"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "caption-qa-reading-fast",
+        "severity": "warning",
+        "message": "cue 1 reads at 19.2 chars/s",
+        "hint": "dua/lyric captions read best under 17 cps",
+        "guarantee": "reading"
+      },
+      {
+        "code": "caption-qa-gap-flash",
+        "severity": "warning",
+        "message": "cue 2 follows previous cue after only 0.040s",
+        "hint": "leave a visible gap between cues",
+        "guarantee": "timing"
+      }
+    ],
+    "waived": [],
+    "caption_qa_ready": false,
+    "complete": true,
+    "caption_qa_verified": false,
+    "facts": {
+      "format": "srt",
+      "cue_count": 3,
+      "parse_errors": 0,
+      "max_cps": 19.17,
+      "mean_cps": 9.59,
+      "first_start": 0.5,
+      "last_end": 6.94,
+      "film_duration_s": 9.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "timing",
+        "reading",
+        "layout",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "order/overlap/film-end judged"
+        },
+        {
+          "stage": "reading",
+          "status": "covered",
+          "note": "cps and durations measured"
+        },
+        {
+          "stage": "layout",
+          "status": "covered",
+          "note": "lines and length bounded"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "exact transcript match"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "parse errors, job completed"
+        },
+        {
+          "stage": "parse",
+          "status": "covered",
+          "note": "caption_qa_parse reads srt/vtt"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "burning captions in is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "caption-qa-reading-fast": 1,
+      "caption-qa-gap-flash": 1
+    },
+    "text": "caption_qa: 0 error(s), 2 warning(s), caption_qa_ready=False — SHIPS\n[caption-qa-reading-fast] cue 1 reads at 19.2 chars/s\n[caption-qa-gap-flash] cue 2 follows previous cue after only 0.040s"
+  }
+}

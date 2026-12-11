@@ -1,0 +1,130 @@
+{
+  "study": "AI Gemini Prompts field study: 64 posts, 143 comments, 2026-11-02 to 2026-12-08",
+  "sheet_sha256": "063c0b443d51bc1f3db1ec0f7dea04664effbd776166f8a6c927e26ca46565d2",
+  "posts": [
+    {
+      "name": "good",
+      "title": "Try this rainy cafe 👇",
+      "gate": "comment",
+      "gate_keyword": "RAIN",
+      "hashtags": [
+        "#aiphotography",
+        "#coffeetime"
+      ],
+      "seasonal_tie": null,
+      "has_image": true,
+      "body": "Try this rainy cafe 👇\nRain on the window, a warm cup on wood.\nComment RAIN for the prompt 👇\n#aiphotography #coffeetime",
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "findings": [],
+      "wired_findings": 0,
+      "wired_passed": true
+    },
+    {
+      "name": "bad",
+      "title": "This title keeps going and going past the hook and past the cap",
+      "gate": "comment",
+      "gate_keyword": "snow fall",
+      "hashtags": [
+        "#everyone"
+      ],
+      "seasonal_tie": null,
+      "has_image": false,
+      "body": "This title keeps going and going past the hook and past the cap\nComment SNOW FALL for the prompt 👇\nthe whole prompt pasted here in the body\nmore details in the #flash post, see https://example.invalid for $9 today, and the full text goes on and on with no image at all to carry it, line after line after line\n#everyone",
+      "ok": false,
+      "errors": 9,
+      "warnings": 2,
+      "findings": [
+        {
+          "rule": "promo_title_short",
+          "severity": "error",
+          "message": "title is 63 characters (cap 60) or spans lines",
+          "hint": "cut the title to one short line"
+        },
+        {
+          "rule": "promo_one_ask",
+          "severity": "error",
+          "message": "post asks for comment + follow + share — one ask only",
+          "hint": "keep the comment-gate or the follow-gate, not both"
+        },
+        {
+          "rule": "promo_gate_keyword",
+          "severity": "error",
+          "message": "gate keyword 'snow fall' is not one easy word",
+          "hint": "one word, letters only, at most 12 characters"
+        },
+        {
+          "rule": "promo_value_hidden",
+          "severity": "error",
+          "message": "value is placed in the body instead of the comments",
+          "hint": "move the value to a comment and keep the body a gate"
+        },
+        {
+          "rule": "promo_hashtags_end",
+          "severity": "error",
+          "message": "hashtags #flash appear before the end block",
+          "hint": "move every hashtag into the trailing block"
+        },
+        {
+          "rule": "promo_no_link_price",
+          "severity": "error",
+          "message": "body contains a link while the value is gated",
+          "hint": "drop the link; the comments carry the value"
+        },
+        {
+          "rule": "promo_no_link_price",
+          "severity": "error",
+          "message": "body contains a price or a buy/course word",
+          "hint": "this group shape sells attention, not a price"
+        },
+        {
+          "rule": "promo_long_text_image",
+          "severity": "error",
+          "message": "body is 318 characters with no image",
+          "hint": "attach the image first, or cut the body to a line"
+        },
+        {
+          "rule": "promo_no_verbatim_repost",
+          "severity": "error",
+          "message": "post repeats last week's cabin post verbatim",
+          "hint": "rewrite the post; never repost it word for word"
+        },
+        {
+          "rule": "promo_no_everyone",
+          "severity": "warning",
+          "message": "reach hashtag #everyone reads as spam",
+          "hint": "drop #everyone-style tags except rarely"
+        },
+        {
+          "rule": "promo_scene_line",
+          "severity": "warning",
+          "message": "no scene line describes the image",
+          "hint": "add one short sensory line before the ask"
+        }
+      ],
+      "wired_findings": 11,
+      "wired_passed": false
+    },
+    {
+      "name": "christmas",
+      "title": "Try this Christmas cabin 👇",
+      "gate": "comment",
+      "gate_keyword": "SNOW",
+      "hashtags": [
+        "#aiphotography",
+        "#christmas",
+        "#winterlight"
+      ],
+      "seasonal_tie": "Christmas",
+      "has_image": true,
+      "body": "Try this Christmas cabin 👇\nA wooden cabin glows amber on Christmas night.\nComment SNOW for the prompt 👇\n#aiphotography #christmas #winterlight",
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "findings": [],
+      "wired_findings": 0,
+      "wired_passed": true
+    }
+  ]
+}

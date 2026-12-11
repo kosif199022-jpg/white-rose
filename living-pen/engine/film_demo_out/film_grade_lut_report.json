@@ -1,0 +1,312 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "grade_lut_ready": true,
+    "complete": true,
+    "grade_lut_verified": true,
+    "facts": {
+      "size": 33,
+      "entry_count": 35937,
+      "samples": 100,
+      "mean_apply_error": 6.7e-05,
+      "max_apply_error": 0.004852,
+      "clipped_share": 0.0,
+      "mean_shift": 0.052915,
+      "max_step": 0.046252,
+      "grey_worst_drop": 0.0,
+      "sha256": "eea52af366c45628fdc5ae458ae5db5ff5af5a2d9c1891b93b0a098aefd742ab"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, look, still declared"
+        },
+        {
+          "stage": "recipe",
+          "status": "covered",
+          "note": "knobs and CDL in sane ranges"
+        },
+        {
+          "stage": "lattice",
+          "status": "covered",
+          "note": "size^3 entries, cube re-parsed"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "apply error vs direct grade"
+        },
+        {
+          "stage": "safety",
+          "status": "covered",
+          "note": "clipping + monotonic greys"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "sha256 pinned, job completed"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "grade_lut_compile writes .cube"
+        },
+        {
+          "stage": "apply",
+          "status": "new",
+          "note": "ffmpeg lut3d applies it per frame"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "grade_lut: 0 error(s), 0 warning(s), grade_lut_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "grade-lut-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "grade-lut-source-undeclared",
+        "severity": "error",
+        "message": "look name / test still not declared",
+        "hint": "declare source.look and source.still",
+        "guarantee": "declared"
+      },
+      {
+        "code": "grade-lut-recipe-out-of-range",
+        "severity": "error",
+        "message": "exposure_ev 3.000 outside -2.00..2.00",
+        "hint": "keep grade knobs in the sane range",
+        "guarantee": "recipe"
+      },
+      {
+        "code": "grade-lut-entry-count",
+        "severity": "error",
+        "message": "entries 100 != 33^3",
+        "hint": "the lattice must be complete",
+        "guarantee": "lattice"
+      },
+      {
+        "code": "grade-lut-parse-errors",
+        "severity": "error",
+        "message": ".cube re-parse raised 1 error(s): entries 100 != 33^3",
+        "hint": "ship a .cube ffmpeg can read",
+        "guarantee": "lattice"
+      },
+      {
+        "code": "grade-lut-clipping-high",
+        "severity": "error",
+        "message": "40.0% of still pixels clip (max 12%)",
+        "hint": "pull exposure/contrast back",
+        "guarantee": "safety"
+      },
+      {
+        "code": "grade-lut-grey-nonmonotonic",
+        "severity": "error",
+        "message": "grey ramp drops 0.0500 (tones would invert)",
+        "hint": "fix slope/power so greys stay ordered",
+        "guarantee": "safety"
+      },
+      {
+        "code": "grade-lut-output-failed",
+        "severity": "error",
+        "message": "the LUT compile job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "grade_lut_ready": false,
+    "complete": false,
+    "grade_lut_verified": false,
+    "facts": {
+      "size": 33,
+      "entry_count": 100,
+      "samples": 100,
+      "mean_apply_error": 0.0001,
+      "max_apply_error": 0.001,
+      "clipped_share": 0.4,
+      "mean_shift": 0.2,
+      "max_step": 0.05,
+      "grey_worst_drop": 0.05,
+      "sha256": "deadbeef"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, look, still declared"
+        },
+        {
+          "stage": "recipe",
+          "status": "covered",
+          "note": "knobs and CDL in sane ranges"
+        },
+        {
+          "stage": "lattice",
+          "status": "covered",
+          "note": "size^3 entries, cube re-parsed"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "apply error vs direct grade"
+        },
+        {
+          "stage": "safety",
+          "status": "covered",
+          "note": "clipping + monotonic greys"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "sha256 pinned, job completed"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "grade_lut_compile writes .cube"
+        },
+        {
+          "stage": "apply",
+          "status": "new",
+          "note": "ffmpeg lut3d applies it per frame"
+        }
+      ]
+    },
+    "by_code": {
+      "grade-lut-film-undeclared": 1,
+      "grade-lut-source-undeclared": 1,
+      "grade-lut-recipe-out-of-range": 1,
+      "grade-lut-entry-count": 1,
+      "grade-lut-parse-errors": 1,
+      "grade-lut-clipping-high": 1,
+      "grade-lut-grey-nonmonotonic": 1,
+      "grade-lut-output-failed": 1
+    },
+    "text": "grade_lut: 8 error(s), 0 warning(s), grade_lut_ready=False — BLOCKED\n[grade-lut-film-undeclared] film name not declared\n[grade-lut-source-undeclared] look name / test still not declared\n[grade-lut-recipe-out-of-range] exposure_ev 3.000 outside -2.00..2.00\n[grade-lut-entry-count] entries 100 != 33^3\n[grade-lut-parse-errors] .cube re-parse raised 1 error(s): entries 100 != 33^3\n[grade-lut-clipping-high] 40.0% of still pixels clip (max 12%)\n[grade-lut-grey-nonmonotonic] grey ramp drops 0.0500 (tones would invert)\n[grade-lut-output-failed] the LUT compile job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "grade-lut-clipping-warn",
+        "severity": "warning",
+        "message": "5.0% of still pixels clip",
+        "hint": "check highlights/shadows on the still",
+        "guarantee": "safety"
+      }
+    ],
+    "waived": [],
+    "grade_lut_ready": false,
+    "complete": true,
+    "grade_lut_verified": false,
+    "facts": {
+      "size": 33,
+      "entry_count": 35937,
+      "samples": 100,
+      "mean_apply_error": 7.8e-05,
+      "max_apply_error": 0.002527,
+      "clipped_share": 0.05,
+      "mean_shift": 0.070571,
+      "max_step": 0.048794,
+      "grey_worst_drop": 0.0,
+      "sha256": "d534c001d4bf0f63b69267bb810948719b14c65844d51f4b103c0cd1d584c5a5"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "recipe",
+        "lattice",
+        "fidelity",
+        "safety",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, look, still declared"
+        },
+        {
+          "stage": "recipe",
+          "status": "covered",
+          "note": "knobs and CDL in sane ranges"
+        },
+        {
+          "stage": "lattice",
+          "status": "covered",
+          "note": "size^3 entries, cube re-parsed"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "apply error vs direct grade"
+        },
+        {
+          "stage": "safety",
+          "status": "covered",
+          "note": "clipping + monotonic greys"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "sha256 pinned, job completed"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "grade_lut_compile writes .cube"
+        },
+        {
+          "stage": "apply",
+          "status": "new",
+          "note": "ffmpeg lut3d applies it per frame"
+        }
+      ]
+    },
+    "by_code": {
+      "grade-lut-clipping-warn": 1
+    },
+    "text": "grade_lut: 0 error(s), 1 warning(s), grade_lut_ready=False — SHIPS\n[grade-lut-clipping-warn] 5.0% of still pixels clip"
+  }
+}

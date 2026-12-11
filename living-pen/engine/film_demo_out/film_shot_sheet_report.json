@@ -1,0 +1,300 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "shot_sheet_ready": true,
+    "complete": true,
+    "shot_sheet_verified": true,
+    "facts": {
+      "shots": 4,
+      "total_seconds": 12.0,
+      "hero_shots": 1,
+      "hero_share": 0.333333,
+      "palette_size": 4,
+      "outside_hexes": [],
+      "max_nonhero_drawings": 3,
+      "measured_total": 12.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "runtime",
+        "hero",
+        "palette",
+        "drawings",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and logline declared"
+        },
+        {
+          "stage": "runtime",
+          "status": "covered",
+          "note": "allowed total, contiguous tiling"
+        },
+        {
+          "stage": "hero",
+          "status": "covered",
+          "note": "exactly one sakuga shot"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "rendered hexes inside the sheet"
+        },
+        {
+          "stage": "drawings",
+          "status": "covered",
+          "note": "non-hero drawing budget measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "dialogue verbatim, job completed"
+        },
+        {
+          "stage": "schedule",
+          "status": "covered",
+          "note": "shot_sheet_schedule expands frames"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "drawing the frames is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "shot_sheet: 0 error(s), 0 warning(s), shot_sheet_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "shot-sheet-film-unnamed",
+        "severity": "error",
+        "message": "the film is not named",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "shot-sheet-runtime-total",
+        "severity": "error",
+        "message": "shots sum to 10.000s, sheet total 10.0s; allowed totals are 8/12/20s",
+        "hint": "retime the shots to an allowed total",
+        "guarantee": "runtime"
+      },
+      {
+        "code": "shot-sheet-hero-count",
+        "severity": "error",
+        "message": "2 sakuga shots declared, exactly one allowed",
+        "hint": "spend the budget on the logline's verb only",
+        "guarantee": "hero"
+      },
+      {
+        "code": "shot-sheet-drawings-budget",
+        "severity": "error",
+        "message": "non-hero shot 'c' used 9 drawings, budget is 3",
+        "hint": "only the hero shot may exceed the budget",
+        "guarantee": "drawings"
+      },
+      {
+        "code": "shot-sheet-palette-outside",
+        "severity": "error",
+        "message": "render used hexes off the sheet: #ff0000",
+        "hint": "closed colour script: no invented colours",
+        "guarantee": "palette"
+      },
+      {
+        "code": "shot-sheet-dialogue-verbatim",
+        "severity": "error",
+        "message": "spoken dialogue is not the sheet's line verbatim",
+        "hint": "dialogue verbatim or none",
+        "guarantee": "output"
+      },
+      {
+        "code": "shot-sheet-output-failed",
+        "severity": "error",
+        "message": "the render job failed",
+        "hint": "fix the render before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "shot_sheet_ready": false,
+    "complete": false,
+    "shot_sheet_verified": false,
+    "facts": {
+      "shots": 3,
+      "total_seconds": 10.0,
+      "hero_shots": 2,
+      "hero_share": null,
+      "palette_size": 3,
+      "outside_hexes": [
+        "#ff0000"
+      ],
+      "max_nonhero_drawings": 9,
+      "measured_total": 10.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "runtime",
+        "hero",
+        "palette",
+        "drawings",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and logline declared"
+        },
+        {
+          "stage": "runtime",
+          "status": "covered",
+          "note": "allowed total, contiguous tiling"
+        },
+        {
+          "stage": "hero",
+          "status": "covered",
+          "note": "exactly one sakuga shot"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "rendered hexes inside the sheet"
+        },
+        {
+          "stage": "drawings",
+          "status": "covered",
+          "note": "non-hero drawing budget measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "dialogue verbatim, job completed"
+        },
+        {
+          "stage": "schedule",
+          "status": "covered",
+          "note": "shot_sheet_schedule expands frames"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "drawing the frames is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "shot-sheet-film-unnamed": 1,
+      "shot-sheet-runtime-total": 1,
+      "shot-sheet-hero-count": 1,
+      "shot-sheet-drawings-budget": 1,
+      "shot-sheet-palette-outside": 1,
+      "shot-sheet-dialogue-verbatim": 1,
+      "shot-sheet-output-failed": 1
+    },
+    "text": "shot_sheet: 7 error(s), 0 warning(s), shot_sheet_ready=False — BLOCKED\n[shot-sheet-film-unnamed] the film is not named\n[shot-sheet-runtime-total] shots sum to 10.000s, sheet total 10.0s; allowed totals are 8/12/20s\n[shot-sheet-hero-count] 2 sakuga shots declared, exactly one allowed\n[shot-sheet-drawings-budget] non-hero shot 'c' used 9 drawings, budget is 3\n[shot-sheet-palette-outside] render used hexes off the sheet: #ff0000\n[shot-sheet-dialogue-verbatim] spoken dialogue is not the sheet's line verbatim\n[shot-sheet-output-failed] the render job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "shot-sheet-palette-unused",
+        "severity": "warning",
+        "message": "sheet hexes never rendered: #123456",
+        "hint": "drop them from the sheet or use them",
+        "guarantee": "palette"
+      }
+    ],
+    "waived": [],
+    "shot_sheet_ready": false,
+    "complete": true,
+    "shot_sheet_verified": false,
+    "facts": {
+      "shots": 4,
+      "total_seconds": 12.0,
+      "hero_shots": 1,
+      "hero_share": 0.333333,
+      "palette_size": 5,
+      "outside_hexes": [],
+      "max_nonhero_drawings": 3,
+      "measured_total": 12.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "runtime",
+        "hero",
+        "palette",
+        "drawings",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and logline declared"
+        },
+        {
+          "stage": "runtime",
+          "status": "covered",
+          "note": "allowed total, contiguous tiling"
+        },
+        {
+          "stage": "hero",
+          "status": "covered",
+          "note": "exactly one sakuga shot"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "rendered hexes inside the sheet"
+        },
+        {
+          "stage": "drawings",
+          "status": "covered",
+          "note": "non-hero drawing budget measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "dialogue verbatim, job completed"
+        },
+        {
+          "stage": "schedule",
+          "status": "covered",
+          "note": "shot_sheet_schedule expands frames"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "drawing the frames is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "shot-sheet-palette-unused": 1
+    },
+    "text": "shot_sheet: 0 error(s), 1 warning(s), shot_sheet_ready=False — SHIPS\n[shot-sheet-palette-unused] sheet hexes never rendered: #123456"
+  }
+}

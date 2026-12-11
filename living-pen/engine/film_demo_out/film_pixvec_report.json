@@ -1,0 +1,261 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "pixvec_ready": true,
+    "complete": true,
+    "pixvec_verified": true,
+    "facts": {
+      "layers": 3,
+      "frames": 3,
+      "ink_cells": 270,
+      "rects": 18,
+      "merge_ratio": 15.0,
+      "sha256": "3b14d6a9e54e4a0db3ec64e892c16f253feb175da65321886cd022446febb531"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "merged",
+        "vector",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "layers, z-order, one canvas size"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "maximal rects, exact area proof"
+        },
+        {
+          "stage": "vector",
+          "status": "covered",
+          "note": "one path per layer/colour, saving"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frames, offsets, coverage, gaps"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "pixvec: 0 error(s), 0 warning(s), pixvec_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "pixvec-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (baipix/baipix MIT per listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "pixvec-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "pixvec_ready": false,
+    "complete": true,
+    "pixvec_verified": true,
+    "facts": {
+      "layers": 3,
+      "frames": 3,
+      "ink_cells": 270,
+      "rects": 18,
+      "merge_ratio": 15.0,
+      "sha256": "0f98f39340a787aed40b9cf91085b9499b22b2afe04009cb6ec6a2ca138fcdc9"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "merged",
+        "vector",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "layers, z-order, one canvas size"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "maximal rects, exact area proof"
+        },
+        {
+          "stage": "vector",
+          "status": "covered",
+          "note": "one path per layer/colour, saving"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frames, offsets, coverage, gaps"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "pixvec-licence": 1,
+      "pixvec-caption-coverage": 1
+    },
+    "text": "pixvec: 2 error(s), 0 warning(s), pixvec_ready=False — BLOCKED\n[pixvec-licence] licence 'MIT' is not contract-only (baipix/baipix MIT per listing only, unverified; host outside, no code copied)\n[pixvec-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "pixvec-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled layer(s) ['backdrop', 'hero', 'sparkles']",
+        "hint": "label every layer",
+        "guarantee": "layered"
+      }
+    ],
+    "waived": [],
+    "pixvec_ready": true,
+    "complete": true,
+    "pixvec_verified": true,
+    "facts": {
+      "layers": 3,
+      "frames": 3,
+      "ink_cells": 270,
+      "rects": 18,
+      "merge_ratio": 15.0,
+      "sha256": "7a783cafac22c37f23d77393b78f044c9c99abdd43ce1ee02168bba4eb3df38a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "merged",
+        "vector",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "layers, z-order, one canvas size"
+        },
+        {
+          "stage": "merged",
+          "status": "covered",
+          "note": "maximal rects, exact area proof"
+        },
+        {
+          "stage": "vector",
+          "status": "covered",
+          "note": "one path per layer/colour, saving"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frames, offsets, coverage, gaps"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "pixvec-unlabelled": 1
+    },
+    "text": "pixvec: 0 error(s), 1 warning(s), pixvec_ready=True — SHIPS\n[pixvec-unlabelled] unlabelled layer(s) ['backdrop', 'hero', 'sparkles']"
+  },
+  "at_4_0s": {
+    "t": 4.0,
+    "frame": "hop",
+    "offsets": {
+      "hero": [
+        0,
+        -1
+      ],
+      "sparkles": [
+        1,
+        0
+      ]
+    },
+    "ink_bbox": [
+      0,
+      0,
+      15,
+      11
+    ],
+    "ink_cells": 270
+  }
+}

@@ -1,0 +1,5 @@
+# demoreel dawn-reel 1280x720 @30 fps, 15.000s out of 20.000s source, sha 1311234d24946408
+segment open trim 0.000 4.000 setpts 1.000 mark Open
+segment search trim 4.000 10.000 setpts 0.500 mark Search
+segment results trim 10.000 16.000 setpts 0.667 mark Results
+segment publish trim 16.000 20.000 setpts 1.000 mark Publish

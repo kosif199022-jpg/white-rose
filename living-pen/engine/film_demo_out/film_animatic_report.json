@@ -1,0 +1,233 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "animatic_ready": true,
+    "complete": true,
+    "animatic_verified": true,
+    "facts": {
+      "panels": 4,
+      "frames": 348,
+      "duration_s": 14.5,
+      "words": 20,
+      "sha256": "963603cec47a0e476fc3a8ba54ab792de2e5ce6a24f20de0e44f90730cd1e670"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "seekable",
+        "camera",
+        "transition",
+        "voiced",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "seekable",
+          "status": "covered",
+          "note": "frame-exact seek index + probes"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "pan/zoom measured + interpolated"
+        },
+        {
+          "stage": "transition",
+          "status": "covered",
+          "note": "fit vs both neighbours"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "words drive/validate duration"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "animatic: 0 error(s), 0 warning(s), animatic_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "animatic-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only",
+        "hint": "declare contract-only; the animatic host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "animatic-transition-too-long",
+        "severity": "error",
+        "message": "transition does not fit its panels: ['dawn']",
+        "hint": "shorten the dissolve/fade",
+        "guarantee": "transition"
+      }
+    ],
+    "waived": [],
+    "animatic_ready": false,
+    "complete": true,
+    "animatic_verified": true,
+    "facts": {
+      "panels": 4,
+      "frames": 348,
+      "duration_s": 14.5,
+      "words": 20,
+      "sha256": "c73b71c7ed0a1b1d91f7bb4bb5a32f85e8f723c6785f1ce970b00745e3daa91d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "seekable",
+        "camera",
+        "transition",
+        "voiced",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "seekable",
+          "status": "covered",
+          "note": "frame-exact seek index + probes"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "pan/zoom measured + interpolated"
+        },
+        {
+          "stage": "transition",
+          "status": "covered",
+          "note": "fit vs both neighbours"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "words drive/validate duration"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "animatic-licence": 1,
+      "animatic-transition-too-long": 1
+    },
+    "text": "animatic: 2 error(s), 0 warning(s), animatic_ready=False — BLOCKED\n[animatic-licence] licence 'GPL-3.0' is not contract-only\n[animatic-transition-too-long] transition does not fit its panels: ['dawn']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "animatic-silent-panel",
+        "severity": "warning",
+        "message": "panel(s) with no dialogue: ['light']",
+        "hint": "voice every panel or accept silence",
+        "guarantee": "voiced"
+      }
+    ],
+    "waived": [],
+    "animatic_ready": true,
+    "complete": true,
+    "animatic_verified": true,
+    "facts": {
+      "panels": 4,
+      "frames": 348,
+      "duration_s": 14.5,
+      "words": 15,
+      "sha256": "dc800b572b41f6b17862ef8b411c57d524a5af398ecdf301f5d71b88a3db4381"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "seekable",
+        "camera",
+        "transition",
+        "voiced",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "seekable",
+          "status": "covered",
+          "note": "frame-exact seek index + probes"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "pan/zoom measured + interpolated"
+        },
+        {
+          "stage": "transition",
+          "status": "covered",
+          "note": "fit vs both neighbours"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "words drive/validate duration"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "animatic-silent-panel": 1
+    },
+    "text": "animatic: 0 error(s), 1 warning(s), animatic_ready=True — SHIPS\n[animatic-silent-panel] panel(s) with no dialogue: ['light']"
+  },
+  "seek_4_5": {
+    "time_s": 4.5,
+    "resolved": true,
+    "panel": "street",
+    "offset_s": 1.5,
+    "frame": 108,
+    "progress": 0.375,
+    "camera": {
+      "x": 0.5,
+      "y": 0.5,
+      "scale": 1.1875
+    },
+    "transition_blend": 0.0
+  }
+}

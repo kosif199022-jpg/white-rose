@@ -1,0 +1,358 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "beats": 5,
+    "total_s": 8.1,
+    "aspect": "9:16",
+    "world": "city-night",
+    "story": {
+      "who": "a tired commuter",
+      "wants": "one tap to book",
+      "turn": "the button becomes the trip",
+      "payoff": "home by dinner"
+    },
+    "motion_passes": 2,
+    "polish_passes": 2,
+    "sheet_frames": 36,
+    "sheet_times": [
+      0.112,
+      0.337,
+      0.562,
+      0.787,
+      1.012,
+      1.237,
+      1.462,
+      1.688,
+      1.912,
+      2.138,
+      2.362,
+      2.587,
+      2.812,
+      3.037,
+      3.262,
+      3.487,
+      3.713,
+      3.938,
+      4.162,
+      4.387,
+      4.612,
+      4.838,
+      5.062,
+      5.287,
+      5.512,
+      5.737,
+      5.962,
+      6.188,
+      6.412,
+      6.637,
+      6.862,
+      7.087,
+      7.312,
+      7.537,
+      7.762,
+      7.988
+    ],
+    "timeline": [
+      {
+        "id": "b1",
+        "start_s": 0.0,
+        "end_s": 1.2,
+        "duration_s": 1.2,
+        "subject": "phone",
+        "job": "reveal",
+        "carries": "phone"
+      },
+      {
+        "id": "b2",
+        "start_s": 1.2,
+        "end_s": 3.0,
+        "duration_s": 1.8,
+        "subject": "phone",
+        "job": "type",
+        "carries": "button"
+      },
+      {
+        "id": "b3",
+        "start_s": 3.0,
+        "end_s": 4.5,
+        "duration_s": 1.5,
+        "subject": "button",
+        "job": "morph",
+        "carries": "progress bar"
+      },
+      {
+        "id": "b4",
+        "start_s": 4.5,
+        "end_s": 6.5,
+        "duration_s": 2.0,
+        "subject": "progress bar",
+        "job": "zoom",
+        "carries": "ticket"
+      },
+      {
+        "id": "b5",
+        "start_s": 6.5,
+        "end_s": 8.1,
+        "duration_s": 1.6,
+        "subject": "ticket",
+        "job": "turn",
+        "carries": ""
+      }
+    ],
+    "joins": [
+      {
+        "from": "b1",
+        "to": "b2",
+        "carries": "phone",
+        "subject": "phone",
+        "carried": true
+      },
+      {
+        "from": "b2",
+        "to": "b3",
+        "carries": "button",
+        "subject": "button",
+        "carried": true
+      },
+      {
+        "from": "b3",
+        "to": "b4",
+        "carries": "progress bar",
+        "subject": "progress bar",
+        "carried": true
+      },
+      {
+        "from": "b4",
+        "to": "b5",
+        "carries": "ticket",
+        "subject": "ticket",
+        "carried": true
+      }
+    ],
+    "findings": [],
+    "text": "5 beats, 8.1 s, one world city-night -- a tired commuter wants one tap to book, the turn is the button becomes the trip, the payoff is home by dinner. 2 motion passes, 2 polish passes, 36-frame sheet.\n  b1: 1.20 s [reveal] 'phone' -> phone\n  b2: 1.80 s [type] 'phone' -> button\n  b3: 1.50 s [morph] 'button' -> progress bar\n  b4: 2.00 s [zoom] 'progress bar' -> ticket\n  b5: 1.60 s [turn] 'ticket' -> (end)\nNo findings: a new beat every 0.8-2.2 s and every join carries the thing being watched."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 3,
+    "warnings": 3,
+    "beats": 3,
+    "total_s": 4.5,
+    "aspect": "9:16",
+    "world": "",
+    "story": {
+      "who": "a tired commuter",
+      "wants": "one tap to book",
+      "turn": "the button becomes the trip",
+      "payoff": "home by dinner"
+    },
+    "motion_passes": 1,
+    "polish_passes": 1,
+    "sheet_frames": 36,
+    "sheet_times": [
+      0.062,
+      0.188,
+      0.312,
+      0.438,
+      0.562,
+      0.688,
+      0.812,
+      0.938,
+      1.062,
+      1.188,
+      1.312,
+      1.438,
+      1.562,
+      1.688,
+      1.812,
+      1.938,
+      2.062,
+      2.188,
+      2.312,
+      2.438,
+      2.562,
+      2.688,
+      2.812,
+      2.938,
+      3.062,
+      3.188,
+      3.312,
+      3.438,
+      3.562,
+      3.688,
+      3.812,
+      3.938,
+      4.062,
+      4.188,
+      4.312,
+      4.438
+    ],
+    "timeline": [
+      {
+        "id": "b1",
+        "start_s": 0.0,
+        "end_s": 0.5,
+        "duration_s": 0.5,
+        "subject": "phone",
+        "job": "reveal",
+        "carries": "phone"
+      },
+      {
+        "id": "b2",
+        "start_s": 0.5,
+        "end_s": 3.1,
+        "duration_s": 2.6,
+        "subject": "phone",
+        "job": "hold",
+        "carries": "logo"
+      },
+      {
+        "id": "b3",
+        "start_s": 3.1,
+        "end_s": 4.5,
+        "duration_s": 1.4,
+        "subject": "ticket",
+        "job": "zoom",
+        "carries": ""
+      }
+    ],
+    "joins": [
+      {
+        "from": "b1",
+        "to": "b2",
+        "carries": "phone",
+        "subject": "phone",
+        "carried": true
+      },
+      {
+        "from": "b2",
+        "to": "b3",
+        "carries": "logo",
+        "subject": "ticket",
+        "carried": false
+      }
+    ],
+    "findings": [
+      {
+        "file": "director.beats",
+        "line": 1,
+        "kind": "beat-too-short",
+        "severity": "error",
+        "where": "beat b1",
+        "amount_units": 0.30000000000000004,
+        "message": "director.beats:1: error(beat-too-short): beat 'b1' is 0.50 s -- a new beat every 0.8-2.2 s, or the pace is lost",
+        "ways": [
+          "hold beat 'b1' to at least 0.8 s",
+          "fold beat 'b1' into its neighbour"
+        ]
+      },
+      {
+        "file": "director.beats",
+        "line": 2,
+        "kind": "beat-too-long",
+        "severity": "error",
+        "where": "beat b2",
+        "amount_units": 0.3999999999999999,
+        "message": "director.beats:2: error(beat-too-long): beat 'b2' is 2.60 s -- a new beat every 0.8-2.2 s, or the pace is lost",
+        "ways": [
+          "cut beat 'b2' to at most 2.2 s",
+          "split beat 'b2' into two beats"
+        ]
+      },
+      {
+        "file": "director.beats",
+        "line": 2,
+        "kind": "dead-hold",
+        "severity": "warning",
+        "where": "beat b2",
+        "amount_units": 2.6,
+        "message": "director.beats:2: warning(dead-hold): beat 'b2' holds for 2.60 s -- no dead holds, always in motion",
+        "ways": [
+          "give beat 'b2' a motion job (zoom, pan, turn, morph)",
+          "cut the hold out of beat 'b2'"
+        ]
+      },
+      {
+        "file": "director.beats",
+        "line": 2,
+        "kind": "join-drops-subject",
+        "severity": "error",
+        "where": "join b2->b3",
+        "amount_units": null,
+        "message": "director.beats:2: error(join-drops-subject): join 'b2' -> 'b3' drops 'logo' -- every join carries the thing being watched, but the next beat shows 'ticket'",
+        "ways": [
+          "carry 'logo' into beat 'b3'",
+          "re-cut the join so 'ticket' grows out of 'logo'"
+        ]
+      },
+      {
+        "file": "director.beats",
+        "line": 0,
+        "kind": "few-passes",
+        "severity": "warning",
+        "where": "motion passes",
+        "amount_units": null,
+        "message": "director.beats:0: warning(few-passes): only 1 motion pass(es) -- at least 2 motion passes before the final",
+        "ways": [
+          "run another motion pass over the beats",
+          "record the pass count in the plan"
+        ]
+      },
+      {
+        "file": "director.beats",
+        "line": 0,
+        "kind": "few-passes",
+        "severity": "warning",
+        "where": "polish passes",
+        "amount_units": null,
+        "message": "director.beats:0: warning(few-passes): only 1 polish pass(es) -- at least 2 polish passes before the final",
+        "ways": [
+          "run another polish pass over the beats",
+          "record the pass count in the plan"
+        ]
+      }
+    ],
+    "text": "3 beats, 4.5 s, one world (unnamed) -- a tired commuter wants one tap to book, the turn is the button becomes the trip, the payoff is home by dinner. 1 motion passes, 1 polish passes, 36-frame sheet.\n  b1: 0.50 s [reveal] 'phone' -> phone\n  b2: 2.60 s [hold] 'phone' -> logo\n  b3: 1.40 s [zoom] 'ticket' -> (end)\n3 errors, 3 warnings:\n  director.beats:1: error(beat-too-short): beat 'b1' is 0.50 s -- a new beat every 0.8-2.2 s, or the pace is lost\n  director.beats:2: error(beat-too-long): beat 'b2' is 2.60 s -- a new beat every 0.8-2.2 s, or the pace is lost\n  director.beats:2: warning(dead-hold): beat 'b2' holds for 2.60 s -- no dead holds, always in motion\n  director.beats:2: error(join-drops-subject): join 'b2' -> 'b3' drops 'logo' -- every join carries the thing being watched, but the next beat shows 'ticket'\n  director.beats:0: warning(few-passes): only 1 motion pass(es) -- at least 2 motion passes before the final\n  director.beats:0: warning(few-passes): only 1 polish pass(es) -- at least 2 polish passes before the final"
+  },
+  "frames": {
+    "first_beat": {
+      "t": 0.0,
+      "beat": "b1",
+      "subject": "phone",
+      "job": "reveal",
+      "moment_s": 0.0,
+      "join": null
+    },
+    "join_beat": {
+      "t": 1.25,
+      "beat": "b2",
+      "subject": "phone",
+      "job": "type",
+      "moment_s": 0.05,
+      "join": {
+        "from": "b1",
+        "to": "b2",
+        "carries": "phone",
+        "carried": true
+      }
+    },
+    "mid_beat": {
+      "t": 4.0,
+      "beat": "b3",
+      "subject": "button",
+      "job": "morph",
+      "moment_s": 1.0,
+      "join": null
+    },
+    "last_beat": {
+      "t": 13.1,
+      "beat": "b5",
+      "subject": "ticket",
+      "job": "turn",
+      "moment_s": 6.6,
+      "join": null
+    }
+  }
+}

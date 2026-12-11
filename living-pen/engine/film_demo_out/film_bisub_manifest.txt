@@ -1,0 +1,13 @@
+# bisub dawn-demo 8.000s ar->en 3 source 3 target 3 pairs glossary 1 paired 100%/100% captions 100% sha 6dd9ed575da28342
+source s1 0.000..3.000 greeting cps 8.3 sabah al-khayr, ya sadiqi
+source s2 3.000..5.500 promise cps 13.2 sa-ataallam 3 khutuwat bi-l-qalam
+source s3 5.500..8.000 close cps 7.2 ila al-liqa ghadan
+target t1 0.000..3.000 greeting cps 7.7 Good morning, my friend
+target t2 3.000..5.500 promise cps 13.2 I will learn 3 steps with the pen
+target t3 5.500..8.000 close cps 6.4 See you tomorrow
+pair s1->t1 overlap 3.000s ratio 1.00 offset +0.000/+0.000s duration 1.00x chars 0.92 numbers []/[] glossary hits [] misses []
+pair s2->t2 overlap 2.500s ratio 1.00 offset +0.000/+0.000s duration 1.00x chars 1.0 numbers ['3']/['3'] glossary hits ['qalam'] misses []
+pair s3->t3 overlap 2.500s ratio 1.00 offset +0.000/+0.000s duration 1.00x chars 0.888889 numbers []/[] glossary hits [] misses []
+caption 0.000..4.000 good morning friend
+caption 4.000..8.000 learn steps see you
+unpaired []/[] empty-target [] untranslated [] number-mismatch [] glossary-misses []

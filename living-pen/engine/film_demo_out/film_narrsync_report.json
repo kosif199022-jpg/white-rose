@@ -1,0 +1,256 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "narrsync_ready": true,
+    "complete": true,
+    "narrsync_verified": true,
+    "facts": {
+      "lines": 3,
+      "scenes": 2,
+      "max_drift_s": 0.0,
+      "makespan_s": 6.0,
+      "speedup": 2.0,
+      "sha256": "5dfaa7e08862d6b8ce33710ae0215087f73e94516106bb1f56ceca9690e99716"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "voiced",
+        "aligned",
+        "scheduled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "lines/scenes declared"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "take fit ratio, retime factor"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "placement, drift, scene overflow"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "worker makespan, loads, speedup"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "narrsync: 0 error(s), 0 warning(s), narrsync_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "narrsync-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (narrator-studio licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "narrsync-outside",
+        "severity": "error",
+        "message": "line(s) ['l3'] scene(s) [] outside the timeline",
+        "hint": "keep spans inside the duration",
+        "guarantee": "aligned"
+      },
+      {
+        "code": "narrsync-retime",
+        "severity": "warning",
+        "message": "line(s) ['l3'] need retime past 15% to fit their slot",
+        "hint": "re-voice at slot pace or move the slot",
+        "guarantee": "voiced"
+      }
+    ],
+    "waived": [],
+    "narrsync_ready": false,
+    "complete": true,
+    "narrsync_verified": true,
+    "facts": {
+      "lines": 3,
+      "scenes": 2,
+      "max_drift_s": 0.0,
+      "makespan_s": 6.0,
+      "speedup": 2.0,
+      "sha256": "4877670117952bad01c28476603b30af04fd835416117a820d01b0d2dd1de957"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "voiced",
+        "aligned",
+        "scheduled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "lines/scenes declared"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "take fit ratio, retime factor"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "placement, drift, scene overflow"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "worker makespan, loads, speedup"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "narrsync-licence": 1,
+      "narrsync-outside": 1,
+      "narrsync-retime": 1
+    },
+    "text": "narrsync: 2 error(s), 1 warning(s), narrsync_ready=False — BLOCKED\n[narrsync-licence] licence 'MIT' is not contract-only (narrator-studio licence unverified; host outside, no code copied)\n[narrsync-outside] line(s) ['l3'] scene(s) [] outside the timeline\n[narrsync-retime] line(s) ['l3'] need retime past 15% to fit their slot"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "narrsync-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled line(s) ['l1', 'l2', 'l3'] scene(s) []",
+        "hint": "label every line and scene",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "narrsync_ready": true,
+    "complete": true,
+    "narrsync_verified": true,
+    "facts": {
+      "lines": 3,
+      "scenes": 2,
+      "max_drift_s": 0.0,
+      "makespan_s": 6.0,
+      "speedup": 2.0,
+      "sha256": "ca49b6fe779e506fc18fb16db78c0f32de7899a27b6ad475a84dececb44606ae"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "voiced",
+        "aligned",
+        "scheduled",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "lines/scenes declared"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "take fit ratio, retime factor"
+        },
+        {
+          "stage": "aligned",
+          "status": "covered",
+          "note": "placement, drift, scene overflow"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "worker makespan, loads, speedup"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "narrsync-unlabelled": 1
+    },
+    "text": "narrsync: 0 error(s), 1 warning(s), narrsync_ready=True — SHIPS\n[narrsync-unlabelled] unlabelled line(s) ['l1', 'l2', 'l3'] scene(s) []"
+  },
+  "at_4s": {
+    "t": 4.0,
+    "line": "l2",
+    "scene": "sc1",
+    "text": "Learn three steps",
+    "drift_s": 0.0,
+    "fit_ratio": 0.96
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "good": {
+    "status": "completed",
+    "input": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+    "output": "Alla~huma~ A$oraHo liy Sadoriy",
+    "source": "arabic",
+    "target": "buckwalter",
+    "dialect": "msa",
+    "path": [
+      "arabic",
+      "buckwalter"
+    ],
+    "edges": [
+      {
+        "from": "arabic",
+        "to": "buckwalter",
+        "fidelity": 1.0,
+        "mapped": 27,
+        "unknown": 0
+      }
+    ],
+    "unknown": [],
+    "unknown_count": 0,
+    "fidelity": 1.0,
+    "lossless": true,
+    "reversible": true,
+    "roundtrip": {
+      "exact": true,
+      "back": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+      "diff_chars": 0
+    },
+    "sha256": "e51b8a93d2dc130b0c83e3cc814df7652a11932167023fa68464026cfb62dd32"
+  },
+  "warn": {
+    "status": "completed",
+    "input": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+    "output": "allahumma ʃraħ liː sˤadriː",
+    "source": "arabic",
+    "target": "ipa",
+    "dialect": "msa",
+    "path": [
+      "arabic",
+      "ipa"
+    ],
+    "edges": [
+      {
+        "from": "arabic",
+        "to": "ipa",
+        "fidelity": 0.9,
+        "mapped": 15,
+        "unknown": 0
+      }
+    ],
+    "unknown": [],
+    "unknown_count": 0,
+    "fidelity": 0.9,
+    "lossless": false,
+    "reversible": false,
+    "roundtrip": null,
+    "sha256": "3d1c8223d80378a39615a196faf86a152d2a2629624bc96a63f1cb38d55c711e"
+  },
+  "bad": {
+    "status": "failed",
+    "input": "allah ☾ ʃraħ",
+    "output": "allah SraX",
+    "source": "ipa",
+    "target": "xsampa",
+    "dialect": "msa",
+    "path": [
+      "ipa",
+      "xsampa"
+    ],
+    "edges": [
+      {
+        "from": "ipa",
+        "to": "xsampa",
+        "fidelity": 1.0,
+        "mapped": 9,
+        "unknown": 1
+      }
+    ],
+    "unknown": [
+      {
+        "token": "☾",
+        "at": 6,
+        "edge": "ipa->xsampa"
+      }
+    ],
+    "unknown_count": 1,
+    "fidelity": 0.9,
+    "lossless": true,
+    "reversible": true,
+    "roundtrip": {
+      "exact": true,
+      "back": "allah ☾ ʃraħ",
+      "diff_chars": 0
+    },
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

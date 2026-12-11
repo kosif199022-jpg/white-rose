@@ -1,0 +1,294 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "vad_ready": true,
+    "complete": true,
+    "vad_verified": true,
+    "facts": {
+      "duration_s": 6.2,
+      "segment_count": 3,
+      "speech_ratio": 0.6903,
+      "max_gap_s": 0.64,
+      "min_segment_s": 1.16,
+      "peak_dbfs": -7.2,
+      "noise_floor_dbfs": -60.23,
+      "threshold_dbfs": -48.23,
+      "sha256": "0eb1230a303dd87b802ceb2e4571795c0b2fd7af27c058621ad6b17a5130ec0b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and audio declared"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "adaptive-threshold frame VAD"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "speech ratio and gap bounds"
+        },
+        {
+          "stage": "bounds",
+          "status": "covered",
+          "note": "ordered, inside, min length"
+        },
+        {
+          "stage": "levels",
+          "status": "covered",
+          "note": "peak and noise-floor honesty"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "segment sha256 pinned"
+        },
+        {
+          "stage": "cut",
+          "status": "new",
+          "note": "ffmpeg cutting stays downstream"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "vad: 0 error(s), 0 warning(s), vad_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "vad-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "vad-source-undeclared",
+        "severity": "error",
+        "message": "audio source not declared",
+        "hint": "declare source.audio",
+        "guarantee": "declared"
+      },
+      {
+        "code": "vad-no-segments",
+        "severity": "error",
+        "message": "only 0 speech segments detected",
+        "hint": "segment real speech audio",
+        "guarantee": "segments"
+      },
+      {
+        "code": "vad-speech-too-little",
+        "severity": "error",
+        "message": "speech ratio 0.0 under 0.03",
+        "hint": "mostly silence is not a dua track",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "vad-peak-clipping",
+        "severity": "error",
+        "message": "peak 2.5 dBFS clips",
+        "hint": "normalise before segmenting",
+        "guarantee": "levels"
+      },
+      {
+        "code": "vad-noise-floor-high",
+        "severity": "error",
+        "message": "noise floor -10.0 dBFS too high to trust VAD",
+        "hint": "denoise or re-record",
+        "guarantee": "levels"
+      },
+      {
+        "code": "vad-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the segment list",
+        "hint": "pin the exact segments shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "vad-output-failed",
+        "severity": "error",
+        "message": "the VAD segmentation failed",
+        "hint": "fix the segmentation before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "vad_ready": false,
+    "complete": false,
+    "vad_verified": false,
+    "facts": {
+      "duration_s": 6.2,
+      "segment_count": 0,
+      "speech_ratio": 0.0,
+      "max_gap_s": 0.0,
+      "min_segment_s": 0.0,
+      "peak_dbfs": 2.5,
+      "noise_floor_dbfs": -10.0,
+      "threshold_dbfs": -30.0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and audio declared"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "adaptive-threshold frame VAD"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "speech ratio and gap bounds"
+        },
+        {
+          "stage": "bounds",
+          "status": "covered",
+          "note": "ordered, inside, min length"
+        },
+        {
+          "stage": "levels",
+          "status": "covered",
+          "note": "peak and noise-floor honesty"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "segment sha256 pinned"
+        },
+        {
+          "stage": "cut",
+          "status": "new",
+          "note": "ffmpeg cutting stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "vad-film-undeclared": 1,
+      "vad-source-undeclared": 1,
+      "vad-no-segments": 1,
+      "vad-speech-too-little": 1,
+      "vad-peak-clipping": 1,
+      "vad-noise-floor-high": 1,
+      "vad-sha-mismatch": 1,
+      "vad-output-failed": 1
+    },
+    "text": "vad: 8 error(s), 0 warning(s), vad_ready=False — BLOCKED\n[vad-film-undeclared] film name not declared\n[vad-source-undeclared] audio source not declared\n[vad-no-segments] only 0 speech segments detected\n[vad-speech-too-little] speech ratio 0.0 under 0.03\n[vad-peak-clipping] peak 2.5 dBFS clips\n[vad-noise-floor-high] noise floor -10.0 dBFS too high to trust VAD\n[vad-sha-mismatch] sha256 does not pin the segment list\n[vad-output-failed] the VAD segmentation failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "vad-gap-long",
+        "severity": "warning",
+        "message": "longest silence gap 4.84s",
+        "hint": "a long gap may be a missed phrase",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "vad_ready": false,
+    "complete": true,
+    "vad_verified": false,
+    "facts": {
+      "duration_s": 8.4,
+      "segment_count": 2,
+      "speech_ratio": 0.3238,
+      "max_gap_s": 4.84,
+      "min_segment_s": 1.36,
+      "peak_dbfs": -7.2,
+      "noise_floor_dbfs": -60.36,
+      "threshold_dbfs": -48.36,
+      "sha256": "a9b527663825ac31ac1e57f96bb0356d3dc0ce3c78f426bb9940955dcc33fa39"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segments",
+        "coverage",
+        "bounds",
+        "levels",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and audio declared"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "adaptive-threshold frame VAD"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "speech ratio and gap bounds"
+        },
+        {
+          "stage": "bounds",
+          "status": "covered",
+          "note": "ordered, inside, min length"
+        },
+        {
+          "stage": "levels",
+          "status": "covered",
+          "note": "peak and noise-floor honesty"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "segment sha256 pinned"
+        },
+        {
+          "stage": "cut",
+          "status": "new",
+          "note": "ffmpeg cutting stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "vad-gap-long": 1
+    },
+    "text": "vad: 0 error(s), 1 warning(s), vad_ready=False — SHIPS\n[vad-gap-long] longest silence gap 4.84s"
+  }
+}

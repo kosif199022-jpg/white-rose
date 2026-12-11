@@ -1,0 +1,235 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "snapwords_ready": true,
+    "complete": true,
+    "snapwords_verified": true,
+    "facts": {
+      "kept_count": 4,
+      "snapped_start_s": 1.56,
+      "snapped_end_s": 3.16,
+      "max_abs_shift_s": 0.16,
+      "sha256": "fc99a0f971f5a3b4466e3aa04117c6d8490fa7670dbb1d6f50b671500b6b343e"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "snap",
+        "margins",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and trimmer declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "ordered timings inside audio"
+        },
+        {
+          "stage": "snap",
+          "status": "covered",
+          "note": "whole words, far snaps refused"
+        },
+        {
+          "stage": "margins",
+          "status": "covered",
+          "note": "pad into pause only"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "kept words verbatim, rebased"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "trim re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "snapwords: 0 error(s), 0 warning(s), snapwords_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "snapwords-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "snapwords-licence-unknown",
+        "severity": "error",
+        "message": "trim licence 'unknown' unknown/unlicensed",
+        "hint": "declare a known licence for the trimmer",
+        "guarantee": "declared"
+      },
+      {
+        "code": "snapwords-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped trim is not the re-derived snap-to-words trim",
+        "hint": "ship trim_snap_to_words(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "snapwords-output-failed",
+        "severity": "error",
+        "message": "the snap-to-words trim job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "snapwords_ready": false,
+    "complete": false,
+    "snapwords_verified": false,
+    "facts": {
+      "kept_count": 4,
+      "snapped_start_s": 1.56,
+      "snapped_end_s": 3.16,
+      "max_abs_shift_s": 0.16,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "snap",
+        "margins",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and trimmer declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "ordered timings inside audio"
+        },
+        {
+          "stage": "snap",
+          "status": "covered",
+          "note": "whole words, far snaps refused"
+        },
+        {
+          "stage": "margins",
+          "status": "covered",
+          "note": "pad into pause only"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "kept words verbatim, rebased"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "trim re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "snapwords-film-undeclared": 1,
+      "snapwords-licence-unknown": 1,
+      "snapwords-rendered-mismatch": 1,
+      "snapwords-output-failed": 1
+    },
+    "text": "snapwords: 4 error(s), 0 warning(s), snapwords_ready=False — BLOCKED\n[snapwords-film-undeclared] film not declared\n[snapwords-licence-unknown] trim licence 'unknown' unknown/unlicensed\n[snapwords-rendered-mismatch] shipped trim is not the re-derived snap-to-words trim\n[snapwords-output-failed] the snap-to-words trim job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "snapwords-mostly-dropped",
+        "severity": "warning",
+        "message": "trim keeps only 30% of the words",
+        "hint": "check most of the take is really meant to go",
+        "guarantee": "snap"
+      }
+    ],
+    "waived": [],
+    "snapwords_ready": false,
+    "complete": true,
+    "snapwords_verified": false,
+    "facts": {
+      "kept_count": 3,
+      "snapped_start_s": 1.56,
+      "snapped_end_s": 2.76,
+      "max_abs_shift_s": 0.16,
+      "sha256": "3854a01d44ced091fdc51a38a247a59b5d8e991c6a185b58bd6011b6663374d5"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "snap",
+        "margins",
+        "captions",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and trimmer declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "ordered timings inside audio"
+        },
+        {
+          "stage": "snap",
+          "status": "covered",
+          "note": "whole words, far snaps refused"
+        },
+        {
+          "stage": "margins",
+          "status": "covered",
+          "note": "pad into pause only"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "kept words verbatim, rebased"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "trim re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "snapwords-mostly-dropped": 1
+    },
+    "text": "snapwords: 0 error(s), 1 warning(s), snapwords_ready=False — SHIPS\n[snapwords-mostly-dropped] trim keeps only 30% of the words"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "good": {
+    "ships": true,
+    "verdict": "ship",
+    "blockers": [],
+    "decisions": {
+      "fix": 0,
+      "approve": 0,
+      "re-render": 0
+    },
+    "checklist": {
+      "subject_in_frame": "pass",
+      "safe_margins": "pass",
+      "subject_big_enough": "pass",
+      "no_cropped_text": "pass",
+      "text_readable": "pass",
+      "subtitle_long_enough": "pass",
+      "hook_text_visible": "pass",
+      "no_text_clash": "pass",
+      "nothing_frozen": "pass",
+      "no_flash": "pass",
+      "motion_continuous": "pass",
+      "mix_in_band": "pass",
+      "words_audible": "pass",
+      "one_idea_per_shot": "pass",
+      "hook_first_3s": "pass",
+      "message_clear": "pass",
+      "ending_lands": "pass",
+      "light_consistent": "pass",
+      "character_consistent": "pass",
+      "palette_consistent": "pass"
+    },
+    "fresh": {
+      "first_impression": {
+        "score": 4,
+        "level": "reference"
+      },
+      "message_clear": {
+        "score": 4,
+        "level": "reference"
+      },
+      "pacing": {
+        "score": 4,
+        "level": "reference"
+      },
+      "text_readable": {
+        "score": 4,
+        "level": "reference"
+      },
+      "sound_clean": {
+        "score": 4,
+        "level": "reference"
+      },
+      "motion_alive": {
+        "score": 4,
+        "level": "reference"
+      },
+      "ending_memorable": {
+        "score": 4,
+        "level": "reference"
+      },
+      "would_share": {
+        "score": 4,
+        "level": "reference"
+      }
+    },
+    "vh_failures": [],
+    "loudness_ok": true,
+    "true_peak_ok": true,
+    "notes": [],
+    "duration_s": 8.0,
+    "text": "Studio review (20-point contact sheet, 8-point fresh context): verdict SHIP\n  contact sheet: 20/20 pass, 0 failed\n  fresh context: 4.0/5 average (pass >= 3)\n  notes: 0 fix, 0 approve, 0 re-render\n  machine check: 0 failure(s)\nSHIPS",
+    "review_md": "# REVIEW\n\nVerdict: **SHIP**\n\n## Contact sheet (20-point checklist)\n\n| Check | Result | Fix |\n| --- | --- | --- |\n| Subject in frame | pass |  |\n| Safe margins | pass |  |\n| Subject big enough | pass |  |\n| No cropped text | pass |  |\n| Text readable | pass |  |\n| Subtitles long enough | pass |  |\n| Hook text visible | pass |  |\n| No text clash | pass |  |\n| Nothing frozen | pass |  |\n| No flash | pass |  |\n| Motion continuous | pass |  |\n| Mix in band | pass |  |\n| Words audible | pass |  |\n| One idea per shot | pass |  |\n| Hook in 3 s | pass |  |\n| Message clear | pass |  |\n| Ending lands | pass |  |\n| Light consistent | pass |  |\n| Character consistent | pass |  |\n| Palette consistent | pass |  |\n\n## Fresh-context review (8 points, pass >= 3/5)\n\n| Point | Score | Level | Fix |\n| --- | --- | --- | --- |\n| First impression | 4/5 | reference |  |\n| Message clear | 4/5 | reference |  |\n| Pacing | 4/5 | reference |  |\n| Text readable | 4/5 | reference |  |\n| Sound clean | 4/5 | reference |  |\n| Motion alive | 4/5 | reference |  |\n| Ending memorable | 4/5 | reference |  |\n| Would share | 4/5 | reference |  |\n\n## Notes (point at a second)\n\nNo notes.\n\n## Machine check (vh catalogue)\n\nNo machine-check failures.\n\n## Decisions (batched)\n\n- fix: 0\n- approve: 0\n- re-render: 0\n"
+  },
+  "bad": {
+    "ships": false,
+    "verdict": "re-render",
+    "blockers": [
+      {
+        "kind": "note",
+        "title": "Review note",
+        "time_s": 2.5,
+        "message": "2.5 s [blocker] the label drifts off frame — decided re-render",
+        "hint": "Apply the note, then re-review that second."
+      },
+      {
+        "kind": "checklist",
+        "title": "Hook in 3 s",
+        "time_s": 0.0,
+        "message": "contact sheet: Hook in 3 s failed — the title appears at 4 s — move it to 0.5 s",
+        "hint": "Fix it: the title appears at 4 s — move it to 0.5 s"
+      },
+      {
+        "kind": "fresh",
+        "title": "Pacing",
+        "time_s": 0.0,
+        "message": "fresh context: Pacing scored 1/5 (below pass) — the middle shot drags for 2 s — cut it to 1 s",
+        "hint": "Raise Pacing to at least 3/5: the middle shot drags for 2 s — cut it to 1 s"
+      },
+      {
+        "kind": "vh",
+        "title": "Frozen frame",
+        "time_s": 4.0,
+        "message": "frozen 4.0-5.5 s: a run of identical frames — dead picture",
+        "hint": "Re-render that span with motion, or cut it."
+      },
+      {
+        "kind": "vh",
+        "title": "Flash",
+        "time_s": 3.0,
+        "message": "flash at 3.0 s: a hard luminance jump between frames",
+        "hint": "Soften the cut with a crossfade or lower the peak frame."
+      },
+      {
+        "kind": "vh",
+        "title": "Subtitle too short",
+        "time_s": 1.0,
+        "message": "subtitle 'short' on screen 0.40 s, needs 0.50 s: a subtitle on screen less than its reading time",
+        "hint": "Extend it to at least 0.5 s + 1 s per 15 characters."
+      },
+      {
+        "kind": "vh",
+        "title": "Wrong colour tag",
+        "time_s": 0.0,
+        "message": "colour tag 'accent' is #ff0000: a colour tag outside the approved palette",
+        "hint": "Re-tag it to the nearest approved palette colour."
+      }
+    ],
+    "decisions": {
+      "fix": 0,
+      "approve": 0,
+      "re-render": 1
+    },
+    "checklist": {
+      "subject_in_frame": "pass",
+      "safe_margins": "pass",
+      "subject_big_enough": "pass",
+      "no_cropped_text": "pass",
+      "text_readable": "pass",
+      "subtitle_long_enough": "pass",
+      "hook_text_visible": "pass",
+      "no_text_clash": "pass",
+      "nothing_frozen": "pass",
+      "no_flash": "pass",
+      "motion_continuous": "pass",
+      "mix_in_band": "pass",
+      "words_audible": "pass",
+      "one_idea_per_shot": "pass",
+      "hook_first_3s": "fail",
+      "message_clear": "pass",
+      "ending_lands": "pass",
+      "light_consistent": "pass",
+      "character_consistent": "pass",
+      "palette_consistent": "pass"
+    },
+    "fresh": {
+      "first_impression": {
+        "score": 4,
+        "level": "reference"
+      },
+      "message_clear": {
+        "score": 4,
+        "level": "reference"
+      },
+      "pacing": {
+        "score": 1,
+        "level": "below pass"
+      },
+      "text_readable": {
+        "score": 4,
+        "level": "reference"
+      },
+      "sound_clean": {
+        "score": 4,
+        "level": "reference"
+      },
+      "motion_alive": {
+        "score": 4,
+        "level": "reference"
+      },
+      "ending_memorable": {
+        "score": 4,
+        "level": "reference"
+      },
+      "would_share": {
+        "score": 4,
+        "level": "reference"
+      }
+    },
+    "vh_failures": [
+      {
+        "kind": "frozen_frame",
+        "title": "Frozen frame",
+        "time_s": 4.0,
+        "message": "frozen 4.0-5.5 s: a run of identical frames — dead picture",
+        "hint": "Re-render that span with motion, or cut it."
+      },
+      {
+        "kind": "flash",
+        "title": "Flash",
+        "time_s": 3.0,
+        "message": "flash at 3.0 s: a hard luminance jump between frames",
+        "hint": "Soften the cut with a crossfade or lower the peak frame."
+      },
+      {
+        "kind": "subtitle_too_short",
+        "title": "Subtitle too short",
+        "time_s": 1.0,
+        "message": "subtitle 'short' on screen 0.40 s, needs 0.50 s: a subtitle on screen less than its reading time",
+        "hint": "Extend it to at least 0.5 s + 1 s per 15 characters."
+      },
+      {
+        "kind": "wrong_colour_tag",
+        "title": "Wrong colour tag",
+        "time_s": 0.0,
+        "message": "colour tag 'accent' is #ff0000: a colour tag outside the approved palette",
+        "hint": "Re-tag it to the nearest approved palette colour."
+      }
+    ],
+    "loudness_ok": true,
+    "true_peak_ok": true,
+    "notes": [
+      {
+        "time_s": 2.5,
+        "shot": "s1",
+        "text": "the label drifts off frame",
+        "severity": "blocker",
+        "decision": "re-render"
+      }
+    ],
+    "duration_s": 8.0,
+    "text": "Studio review (20-point contact sheet, 8-point fresh context): verdict RE-RENDER\n  contact sheet: 19/20 pass, 1 failed\n  fresh context: 3.6/5 average (pass >= 3)\n  notes: 0 fix, 0 approve, 1 re-render\n  machine check: 4 failure(s)\nRE-RENDER — 7 blocker(s)",
+    "review_md": "# REVIEW\n\nVerdict: **RE-RENDER**\n\n## Contact sheet (20-point checklist)\n\n| Check | Result | Fix |\n| --- | --- | --- |\n| Subject in frame | pass |  |\n| Safe margins | pass |  |\n| Subject big enough | pass |  |\n| No cropped text | pass |  |\n| Text readable | pass |  |\n| Subtitles long enough | pass |  |\n| Hook text visible | pass |  |\n| No text clash | pass |  |\n| Nothing frozen | pass |  |\n| No flash | pass |  |\n| Motion continuous | pass |  |\n| Mix in band | pass |  |\n| Words audible | pass |  |\n| One idea per shot | pass |  |\n| Hook in 3 s | fail | the title appears at 4 s — move it to 0.5 s |\n| Message clear | pass |  |\n| Ending lands | pass |  |\n| Light consistent | pass |  |\n| Character consistent | pass |  |\n| Palette consistent | pass |  |\n\n## Fresh-context review (8 points, pass >= 3/5)\n\n| Point | Score | Level | Fix |\n| --- | --- | --- | --- |\n| First impression | 4/5 | reference |  |\n| Message clear | 4/5 | reference |  |\n| Pacing | 1/5 | below pass | the middle shot drags for 2 s — cut it to 1 s |\n| Text readable | 4/5 | reference |  |\n| Sound clean | 4/5 | reference |  |\n| Motion alive | 4/5 | reference |  |\n| Ending memorable | 4/5 | reference |  |\n| Would share | 4/5 | reference |  |\n\n## Notes (point at a second)\n\n| Time | Shot | Severity | Decision | Note |\n| --- | --- | --- | --- | --- |\n| 2.5 s | s1 | blocker | re-render | the label drifts off frame |\n\n## Machine check (vh catalogue)\n\n- Frozen frame: frozen 4.0-5.5 s: a run of identical frames — dead picture — Re-render that span with motion, or cut it.\n- Flash: flash at 3.0 s: a hard luminance jump between frames — Soften the cut with a crossfade or lower the peak frame.\n- Subtitle too short: subtitle 'short' on screen 0.40 s, needs 0.50 s: a subtitle on screen less than its reading time — Extend it to at least 0.5 s + 1 s per 15 characters.\n- Wrong colour tag: colour tag 'accent' is #ff0000: a colour tag outside the approved palette — Re-tag it to the nearest approved palette colour.\n\n## Decisions (batched)\n\n- fix: 0\n- approve: 0\n- re-render: 1\n"
+  }
+}

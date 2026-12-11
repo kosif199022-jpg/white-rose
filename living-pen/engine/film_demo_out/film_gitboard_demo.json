@@ -1,0 +1,293 @@
+{
+  "title": "board-demo",
+  "duration_s": 12.0,
+  "fps": 24,
+  "min_score": 0.5,
+  "min_continuity": 0.5,
+  "shots": [
+    {
+      "id": "s1",
+      "label": "opening",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "duration_s": 4.0,
+      "frames": 96
+    },
+    {
+      "id": "s2",
+      "label": "crossing",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "duration_s": 4.0,
+      "frames": 96
+    },
+    {
+      "id": "s3",
+      "label": "arrival",
+      "start_s": 8.0,
+      "end_s": 12.0,
+      "duration_s": 4.0,
+      "frames": 96
+    }
+  ],
+  "takes": [
+    {
+      "id": "t1",
+      "label": "s1 hero",
+      "shot": "s1",
+      "branch": "cell/s1/take-1",
+      "score": 0.92,
+      "continuity": 0.95,
+      "continuity_ok": true,
+      "status": "printed",
+      "cost": 10.0
+    },
+    {
+      "id": "t2",
+      "label": "s1 alt",
+      "shot": "s1",
+      "branch": "cell/s1/take-2",
+      "score": 0.8,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "status": "candidate",
+      "cost": 6.0
+    },
+    {
+      "id": "t3",
+      "label": "s2 hero",
+      "shot": "s2",
+      "branch": "cell/s2/take-1",
+      "score": 0.88,
+      "continuity": 0.9,
+      "continuity_ok": true,
+      "status": "printed",
+      "cost": 12.0
+    },
+    {
+      "id": "t4",
+      "label": "s2 alt",
+      "shot": "s2",
+      "branch": "cell/s2/take-2",
+      "score": 0.75,
+      "continuity": 0.8,
+      "continuity_ok": true,
+      "status": "candidate",
+      "cost": 5.0
+    },
+    {
+      "id": "t5",
+      "label": "s3 hero",
+      "shot": "s3",
+      "branch": "cell/s3/take-1",
+      "score": 0.95,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "status": "printed",
+      "cost": 9.0
+    },
+    {
+      "id": "t6",
+      "label": "s3 alt",
+      "shot": "s3",
+      "branch": "cell/s3/take-2",
+      "score": 0.7,
+      "continuity": 0.6,
+      "continuity_ok": true,
+      "status": "candidate",
+      "cost": 4.0
+    }
+  ],
+  "board": [
+    {
+      "shot": "s1",
+      "label": "opening",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "frames": 96,
+      "candidates": [
+        "t1",
+        "t2"
+      ],
+      "best_take": "t1",
+      "best_score": 0.92,
+      "printed_takes": [
+        "t1"
+      ],
+      "printed_take": "t1",
+      "print_ready": true
+    },
+    {
+      "shot": "s2",
+      "label": "crossing",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "frames": 96,
+      "candidates": [
+        "t3",
+        "t4"
+      ],
+      "best_take": "t3",
+      "best_score": 0.88,
+      "printed_takes": [
+        "t3"
+      ],
+      "printed_take": "t3",
+      "print_ready": true
+    },
+    {
+      "shot": "s3",
+      "label": "arrival",
+      "start_s": 8.0,
+      "end_s": 12.0,
+      "frames": 96,
+      "candidates": [
+        "t5",
+        "t6"
+      ],
+      "best_take": "t5",
+      "best_score": 0.95,
+      "printed_takes": [
+        "t5"
+      ],
+      "printed_take": "t5",
+      "print_ready": true
+    }
+  ],
+  "ledger": [
+    {
+      "job": "JOB-001",
+      "take": "t1",
+      "shot": "s1",
+      "branch": "cell/s1/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.92,
+      "continuity": 0.95,
+      "continuity_ok": true,
+      "cost": 10.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-002",
+      "take": "t2",
+      "shot": "s1",
+      "branch": "cell/s1/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.8,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "cost": 6.0,
+      "is_best": false,
+      "is_printed": false
+    },
+    {
+      "job": "JOB-003",
+      "take": "t3",
+      "shot": "s2",
+      "branch": "cell/s2/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.88,
+      "continuity": 0.9,
+      "continuity_ok": true,
+      "cost": 12.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-004",
+      "take": "t4",
+      "shot": "s2",
+      "branch": "cell/s2/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.75,
+      "continuity": 0.8,
+      "continuity_ok": true,
+      "cost": 5.0,
+      "is_best": false,
+      "is_printed": false
+    },
+    {
+      "job": "JOB-005",
+      "take": "t5",
+      "shot": "s3",
+      "branch": "cell/s3/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.95,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "cost": 9.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-006",
+      "take": "t6",
+      "shot": "s3",
+      "branch": "cell/s3/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.7,
+      "continuity": 0.6,
+      "continuity_ok": true,
+      "cost": 4.0,
+      "is_best": false,
+      "is_printed": false
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "text": "hero crosses the quiet square",
+      "words_per_s": 0.833333
+    },
+    {
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "text": "lantern light follows them home",
+      "words_per_s": 0.833333
+    }
+  ],
+  "stats": {
+    "shots": 3,
+    "takes": 6,
+    "total_frames": 288,
+    "printed": 3,
+    "candidates": 3,
+    "rejected": 0,
+    "print_ready": true,
+    "printed_cost": 31.0,
+    "total_cost": 46.0,
+    "mean_printed_score": 0.916667,
+    "bad_shots": [],
+    "bad_takes": [],
+    "duplicate_shots": [],
+    "duplicate_takes": [],
+    "duplicate_branches": [],
+    "unknown_shot_takes": [],
+    "double_printed": [],
+    "unprinted_shots": [],
+    "printed_not_best": [],
+    "printed_continuity_fail": [],
+    "printed_below_min": [],
+    "rejected_best_shots": [],
+    "branch_name_bad": [],
+    "tiling_gaps": [],
+    "tiling_overlaps": [],
+    "timeline_outside": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "unused_takes": [],
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_shots": false,
+    "no_takes": false
+  },
+  "sha256": "19d03d6210540776a070362d947f6ce68f111a266f7a27769e6f3fd6909c6a4a"
+}

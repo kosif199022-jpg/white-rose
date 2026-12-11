@@ -1,0 +1,291 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "lyric_anchor_ready": true,
+    "complete": true,
+    "lyric_anchor_verified": true,
+    "facts": {
+      "word_count": 10,
+      "anchored_count": 8,
+      "anchor_ratio": 0.8,
+      "interpolated_count": 2,
+      "max_unanchored_run": 2,
+      "mean_anchor_sim": 0.9792,
+      "duration_s": 6.0,
+      "sha256": "97da04dd82fe55d1b4922d9ee573cabedb70d638c43b89ff2013f21f6cd92c7b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and known words declared"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "sequence alignment to ASR timings"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "unanchored-run bounds"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, inside, sane lengths"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "owner words, never ASR mishearings"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "timing sha256 pinned"
+        },
+        {
+          "stage": "caption",
+          "status": "covered",
+          "note": "feeds word_caption_compile"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "lyric_anchor: 0 error(s), 0 warning(s), lyric_anchor_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "lyric-anchor-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "lyric-anchor-audio-undeclared",
+        "severity": "error",
+        "message": "audio source not declared",
+        "hint": "declare source.audio",
+        "guarantee": "declared"
+      },
+      {
+        "code": "lyric-anchor-anchors-insufficient",
+        "severity": "error",
+        "message": "only 1 anchored (ratio 0.1); need >= 3 and >= 0.50",
+        "hint": "ASR must hear most of the known words",
+        "guarantee": "anchors"
+      },
+      {
+        "code": "lyric-anchor-run-long",
+        "severity": "error",
+        "message": "6 known words in a row unanchored",
+        "hint": "a long gap is a guess, not a timing",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "lyric-anchor-timing-invalid",
+        "severity": "error",
+        "message": "timing 'شيء' 2.0..1.0 is unordered/outside/sane-length",
+        "hint": "timings must tile in order inside the audio",
+        "guarantee": "timing"
+      },
+      {
+        "code": "lyric-anchor-verbatim-mismatch",
+        "severity": "error",
+        "message": "timed words are not the known words exactly",
+        "hint": "ship the owner's words, never the ASR mishearing",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "lyric-anchor-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the timing list",
+        "hint": "pin the exact timings shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "lyric-anchor-output-failed",
+        "severity": "error",
+        "message": "the lyric-anchor alignment failed",
+        "hint": "fix the alignment before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "lyric_anchor_ready": false,
+    "complete": false,
+    "lyric_anchor_verified": false,
+    "facts": {
+      "word_count": 10,
+      "anchored_count": 1,
+      "anchor_ratio": 0.1,
+      "interpolated_count": 9,
+      "max_unanchored_run": 6,
+      "mean_anchor_sim": 0.4,
+      "duration_s": 6.0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and known words declared"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "sequence alignment to ASR timings"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "unanchored-run bounds"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, inside, sane lengths"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "owner words, never ASR mishearings"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "timing sha256 pinned"
+        },
+        {
+          "stage": "caption",
+          "status": "covered",
+          "note": "feeds word_caption_compile"
+        }
+      ]
+    },
+    "by_code": {
+      "lyric-anchor-film-undeclared": 1,
+      "lyric-anchor-audio-undeclared": 1,
+      "lyric-anchor-anchors-insufficient": 1,
+      "lyric-anchor-run-long": 1,
+      "lyric-anchor-timing-invalid": 1,
+      "lyric-anchor-verbatim-mismatch": 1,
+      "lyric-anchor-sha-mismatch": 1,
+      "lyric-anchor-output-failed": 1
+    },
+    "text": "lyric_anchor: 8 error(s), 0 warning(s), lyric_anchor_ready=False — BLOCKED\n[lyric-anchor-film-undeclared] film name not declared\n[lyric-anchor-audio-undeclared] audio source not declared\n[lyric-anchor-anchors-insufficient] only 1 anchored (ratio 0.1); need >= 3 and >= 0.50\n[lyric-anchor-run-long] 6 known words in a row unanchored\n[lyric-anchor-timing-invalid] timing 'شيء' 2.0..1.0 is unordered/outside/sane-length\n[lyric-anchor-verbatim-mismatch] timed words are not the known words exactly\n[lyric-anchor-sha-mismatch] sha256 does not pin the timing list\n[lyric-anchor-output-failed] the lyric-anchor alignment failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "lyric-anchor-ratio-low",
+        "severity": "warning",
+        "message": "anchor ratio 0.700 is low",
+        "hint": "check the interpolated words by ear",
+        "guarantee": "anchors"
+      }
+    ],
+    "waived": [],
+    "lyric_anchor_ready": false,
+    "complete": true,
+    "lyric_anchor_verified": false,
+    "facts": {
+      "word_count": 10,
+      "anchored_count": 7,
+      "anchor_ratio": 0.7,
+      "interpolated_count": 3,
+      "max_unanchored_run": 1,
+      "mean_anchor_sim": 1.0,
+      "duration_s": 6.0,
+      "sha256": "b0ff145c4a7081c877d607e69b9d415dc460372fcf8e56ede24e0c1738e36a2a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "anchors",
+        "coverage",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and known words declared"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "sequence alignment to ASR timings"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "unanchored-run bounds"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, inside, sane lengths"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "owner words, never ASR mishearings"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "timing sha256 pinned"
+        },
+        {
+          "stage": "caption",
+          "status": "covered",
+          "note": "feeds word_caption_compile"
+        }
+      ]
+    },
+    "by_code": {
+      "lyric-anchor-ratio-low": 1
+    },
+    "text": "lyric_anchor: 0 error(s), 1 warning(s), lyric_anchor_ready=False — SHIPS\n[lyric-anchor-ratio-low] anchor ratio 0.700 is low"
+  }
+}

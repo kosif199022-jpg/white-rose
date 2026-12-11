@@ -1,0 +1,213 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "liveboard_ready": true,
+    "complete": true,
+    "liveboard_verified": true,
+    "facts": {
+      "elements": 3,
+      "ops_applied": 5,
+      "sha256": "3680cb919e44fee3637ad4e22c30b37b352ec4c44cc42a184b5c8934d3c1b254"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converged",
+        "idempotent",
+        "conflicts",
+        "presence",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "converged",
+          "status": "covered",
+          "note": "lamport-ordered replay"
+        },
+        {
+          "stage": "idempotent",
+          "status": "covered",
+          "note": "duplicate op ids applied once"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "stale/post-delete measured"
+        },
+        {
+          "stage": "presence",
+          "status": "covered",
+          "note": "activity + cursors measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "liveboard: 0 error(s), 0 warning(s), liveboard_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "liveboard-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the board host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "liveboard-empty-board",
+        "severity": "error",
+        "message": "board converges to no elements",
+        "hint": "keep at least one element on the board",
+        "guarantee": "converged"
+      }
+    ],
+    "waived": [],
+    "liveboard_ready": false,
+    "complete": true,
+    "liveboard_verified": true,
+    "facts": {
+      "elements": 0,
+      "ops_applied": 8,
+      "sha256": "e7b5697dbf8e728035e99474c6c65bf6333450cf044b9ea8b7281e8578224ee2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converged",
+        "idempotent",
+        "conflicts",
+        "presence",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "converged",
+          "status": "covered",
+          "note": "lamport-ordered replay"
+        },
+        {
+          "stage": "idempotent",
+          "status": "covered",
+          "note": "duplicate op ids applied once"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "stale/post-delete measured"
+        },
+        {
+          "stage": "presence",
+          "status": "covered",
+          "note": "activity + cursors measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "liveboard-licence": 1,
+      "liveboard-empty-board": 1
+    },
+    "text": "liveboard: 2 error(s), 0 warning(s), liveboard_ready=False — BLOCKED\n[liveboard-licence] licence 'GPL-3.0' is not MIT\n[liveboard-empty-board] board converges to no elements"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "liveboard-idle",
+        "severity": "warning",
+        "message": "participant(s) made no ops: ['guest']",
+        "hint": "drop idle seats or give them a task",
+        "guarantee": "presence"
+      }
+    ],
+    "waived": [],
+    "liveboard_ready": true,
+    "complete": true,
+    "liveboard_verified": true,
+    "facts": {
+      "elements": 3,
+      "ops_applied": 5,
+      "sha256": "5c2d2e0cbbc6cccf78247c064207881aa22f46cb081811fe09e05da0099724af"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "converged",
+        "idempotent",
+        "conflicts",
+        "presence",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "converged",
+          "status": "covered",
+          "note": "lamport-ordered replay"
+        },
+        {
+          "stage": "idempotent",
+          "status": "covered",
+          "note": "duplicate op ids applied once"
+        },
+        {
+          "stage": "conflicts",
+          "status": "covered",
+          "note": "stale/post-delete measured"
+        },
+        {
+          "stage": "presence",
+          "status": "covered",
+          "note": "activity + cursors measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "liveboard-idle": 1
+    },
+    "text": "liveboard: 0 error(s), 1 warning(s), liveboard_ready=True — SHIPS\n[liveboard-idle] participant(s) made no ops: ['guest']"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "vecavatar_ready": true,
+    "complete": true,
+    "vecavatar_verified": true,
+    "facts": {
+      "parts": 5,
+      "visemes": 4,
+      "gestures": 2,
+      "cues": 10,
+      "total_frames": 240,
+      "blink_count": 3,
+      "max_apex_offset_ms": 0.0,
+      "sha256": "bd48efb2c815f0586669731b56148744c80c9eae035605dfb7cc3d1a790e54a3"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "rigged",
+        "voiced",
+        "gestured",
+        "alive",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "parts/pivots, visemes, gesture keyframes"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "per-frame viseme + coarticulation blend"
+        },
+        {
+          "stage": "gestured",
+          "status": "covered",
+          "note": "eased poses, apex vs stressed syllable"
+        },
+        {
+          "stage": "alive",
+          "status": "covered",
+          "note": "blinks, head bob/sway, transforms"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "vecavatar: 0 error(s), 0 warning(s), vecavatar_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "vecavatar-licence",
+        "severity": "error",
+        "message": "licence 'Other' is not contract-only (grmchn/vector-avatar licence Other/NOASSERTION per listing, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "vecavatar-outside",
+        "severity": "error",
+        "message": "cue(s) ['s8'] outside the timeline",
+        "hint": "keep cues inside the duration",
+        "guarantee": "rigged"
+      }
+    ],
+    "waived": [],
+    "vecavatar_ready": false,
+    "complete": true,
+    "vecavatar_verified": true,
+    "facts": {
+      "parts": 5,
+      "visemes": 4,
+      "gestures": 2,
+      "cues": 10,
+      "total_frames": 240,
+      "blink_count": 3,
+      "max_apex_offset_ms": 0.0,
+      "sha256": "aea8d73ff6bccf5e435f6b56906fd62975b8506ee77e8def9b73d2cd1093ba78"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "rigged",
+        "voiced",
+        "gestured",
+        "alive",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "parts/pivots, visemes, gesture keyframes"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "per-frame viseme + coarticulation blend"
+        },
+        {
+          "stage": "gestured",
+          "status": "covered",
+          "note": "eased poses, apex vs stressed syllable"
+        },
+        {
+          "stage": "alive",
+          "status": "covered",
+          "note": "blinks, head bob/sway, transforms"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "vecavatar-licence": 1,
+      "vecavatar-outside": 1
+    },
+    "text": "vecavatar: 2 error(s), 0 warning(s), vecavatar_ready=False — BLOCKED\n[vecavatar-licence] licence 'Other' is not contract-only (grmchn/vector-avatar licence Other/NOASSERTION per listing, unverified; host outside, no code copied)\n[vecavatar-outside] cue(s) ['s8'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "vecavatar-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled item(s) ['torso', 'head', 'mouth', 'arm_l', 'arm_r', 'rest', 'open', 'wide', 'round', 'wave', 'point', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'g1', 'g2']",
+        "hint": "label every part/viseme/gesture/cue",
+        "guarantee": "rigged"
+      }
+    ],
+    "waived": [],
+    "vecavatar_ready": true,
+    "complete": true,
+    "vecavatar_verified": true,
+    "facts": {
+      "parts": 5,
+      "visemes": 4,
+      "gestures": 2,
+      "cues": 10,
+      "total_frames": 240,
+      "blink_count": 3,
+      "max_apex_offset_ms": 0.0,
+      "sha256": "5fa7a39d65aee820d5c3b5fb29a9b9c72270830b1c8cb1f8a9a1007c262931f1"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "rigged",
+        "voiced",
+        "gestured",
+        "alive",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "rigged",
+          "status": "covered",
+          "note": "parts/pivots, visemes, gesture keyframes"
+        },
+        {
+          "stage": "voiced",
+          "status": "covered",
+          "note": "per-frame viseme + coarticulation blend"
+        },
+        {
+          "stage": "gestured",
+          "status": "covered",
+          "note": "eased poses, apex vs stressed syllable"
+        },
+        {
+          "stage": "alive",
+          "status": "covered",
+          "note": "blinks, head bob/sway, transforms"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "vecavatar-unlabelled": 1
+    },
+    "text": "vecavatar: 0 error(s), 1 warning(s), vecavatar_ready=True — SHIPS\n[vecavatar-unlabelled] unlabelled item(s) ['torso', 'head', 'mouth', 'arm_l', 'arm_r', 'rest', 'open', 'wide', 'round', 'wave', 'point', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'g1', 'g2']"
+  },
+  "at_1_0s": {
+    "frame": 30,
+    "t": 1.0,
+    "viseme": "wide",
+    "blend": {
+      "open": 0.5,
+      "wide": 0.5
+    },
+    "mouth_open": 0.6,
+    "mouth_width": 0.75,
+    "gesture": "wave",
+    "angles": {
+      "arm_l": 10.0,
+      "arm_r": -140.0,
+      "head": 1.5,
+      "mouth": 0.0,
+      "torso": 0.0
+    },
+    "transforms": {
+      "arm_l": [
+        360.0,
+        680.0,
+        10.0
+      ],
+      "arm_r": [
+        720.0,
+        680.0,
+        -140.0
+      ],
+      "head": [
+        540.0,
+        580.0,
+        1.5
+      ],
+      "mouth": [
+        538.429383,
+        639.979439,
+        1.5
+      ],
+      "torso": [
+        540.0,
+        900.0,
+        0.0
+      ]
+    },
+    "blink": 0.0,
+    "head_bob_px": 0.0,
+    "head_sway_deg": 1.5
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "vertfilm_ready": true,
+    "complete": true,
+    "vertfilm_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 144,
+      "duration_s": 6.0,
+      "peak": 0.5,
+      "sha256": "c349329b20dea5f25e58d509ce133f6c3a49e26a55974f8e1f45cfa7bbd0ca2a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "asset-free",
+        "timed",
+        "sounding",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "asset-free",
+          "status": "covered",
+          "note": "code shapes, synth cues"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "scenes tile, frames counted"
+        },
+        {
+          "stage": "sounding",
+          "status": "covered",
+          "note": "peak/RMS measured on samples"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "vertfilm: 0 error(s), 0 warning(s), vertfilm_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "vertfilm-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the film host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "vertfilm-out-of-frame",
+        "severity": "error",
+        "message": "shape(s) leave the vertical frame: ['sun']",
+        "hint": "keep every shape inside the frame",
+        "guarantee": "asset-free"
+      }
+    ],
+    "waived": [],
+    "vertfilm_ready": false,
+    "complete": true,
+    "vertfilm_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 144,
+      "duration_s": 6.0,
+      "peak": 0.5,
+      "sha256": "024c97a37c53d332eb398fb28b6f884c494ef1c19ffab0be2d68732aa800159a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "asset-free",
+        "timed",
+        "sounding",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "asset-free",
+          "status": "covered",
+          "note": "code shapes, synth cues"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "scenes tile, frames counted"
+        },
+        {
+          "stage": "sounding",
+          "status": "covered",
+          "note": "peak/RMS measured on samples"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "vertfilm-licence": 1,
+      "vertfilm-out-of-frame": 1
+    },
+    "text": "vertfilm: 2 error(s), 0 warning(s), vertfilm_ready=False — BLOCKED\n[vertfilm-licence] licence 'GPL-3.0' is not MIT\n[vertfilm-out-of-frame] shape(s) leave the vertical frame: ['sun']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "vertfilm-silent-scene",
+        "severity": "warning",
+        "message": "scene(s) with no audio cue: ['flight']",
+        "hint": "give every scene a sound or accept silence",
+        "guarantee": "sounding"
+      }
+    ],
+    "waived": [],
+    "vertfilm_ready": true,
+    "complete": true,
+    "vertfilm_verified": true,
+    "facts": {
+      "scenes": 3,
+      "frames": 144,
+      "duration_s": 6.0,
+      "peak": 0.5,
+      "sha256": "e6522a5815a6a51e25c1a9cc883b25b1e780d733434032c02336058cca347d4e"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "asset-free",
+        "timed",
+        "sounding",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "asset-free",
+          "status": "covered",
+          "note": "code shapes, synth cues"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "scenes tile, frames counted"
+        },
+        {
+          "stage": "sounding",
+          "status": "covered",
+          "note": "peak/RMS measured on samples"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "vertfilm-silent-scene": 1
+    },
+    "text": "vertfilm: 0 error(s), 1 warning(s), vertfilm_ready=True — SHIPS\n[vertfilm-silent-scene] scene(s) with no audio cue: ['flight']"
+  }
+}

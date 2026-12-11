@@ -1,0 +1,12 @@
+# narrsync dawn-demo 8.000s 3 lines 2 scenes workers 2 makespan 6.000s speedup 2.00x max-drift 0.000s captions 100% sha 5dfaa7e08862d6b8
+scene sc1 0.000..5.500 desk
+scene sc2 5.500..8.000 door
+line l1 slot 0.000..3.000 placed 0.000..2.800 take 2.8 fit 0.933333 retime 0.071429 drift +0.000s overflow 0.0 Good morning friend
+line l2 slot 3.000..5.500 placed 3.000..5.400 take 2.4 fit 0.96 retime 0.041667 drift +0.000s overflow 0.0 Learn three steps
+line l3 slot 5.500..8.000 placed 5.500..7.800 take 2.3 fit 0.92 retime 0.086957 drift +0.000s overflow 0.0 See you tomorrow
+job l1 worker 0 0.000..4.000s
+job l2 worker 1 0.000..6.000s
+job l3 worker 0 4.000..6.000s
+caption 0.000..4.000 good morning friend
+caption 4.000..8.000 learn steps see you
+drift-over [] retime-over [] overflow [] missing-take []

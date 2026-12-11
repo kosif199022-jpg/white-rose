@@ -1,0 +1,371 @@
+{
+  "title": "cue-demo",
+  "duration_s": 12.0,
+  "fps": 24,
+  "cues": [
+    {
+      "id": "amb1",
+      "label": "room tone",
+      "kind": "ambience",
+      "start_s": 0.0,
+      "end_s": 12.0,
+      "duration_s": 12.0,
+      "tempo_bpm": null,
+      "beats_per_bar": 4,
+      "beat_s": null,
+      "bar_s": null,
+      "bars": null,
+      "start_offset_ms": 0.0,
+      "key": "",
+      "mode": "",
+      "gain_db": -30.0,
+      "fade_in_s": 0.5,
+      "fade_out_s": 0.5,
+      "duck_under_dialogue": false,
+      "duck_db": -12.0,
+      "hit_points": []
+    },
+    {
+      "id": "score1",
+      "label": "opening theme",
+      "kind": "score",
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "duration_s": 6.0,
+      "tempo_bpm": 120.0,
+      "beats_per_bar": 4,
+      "beat_s": 0.5,
+      "bar_s": 2.0,
+      "bars": 3.0,
+      "start_offset_ms": 0.0,
+      "key": "C",
+      "mode": "major",
+      "gain_db": -14.0,
+      "fade_in_s": 0.25,
+      "fade_out_s": 0.25,
+      "duck_under_dialogue": true,
+      "duck_db": -12.0,
+      "hit_points": [
+        {
+          "time_s": 0.0,
+          "label": "downbeat",
+          "snapped_s": 0.0,
+          "offset_ms": 0.0,
+          "bar": 1,
+          "beat": 1,
+          "off_grid": false
+        },
+        {
+          "time_s": 2.0,
+          "label": "door opens",
+          "snapped_s": 2.0,
+          "offset_ms": 0.0,
+          "bar": 2,
+          "beat": 1,
+          "off_grid": false
+        },
+        {
+          "time_s": 4.0,
+          "label": "reveal",
+          "snapped_s": 4.0,
+          "offset_ms": 0.0,
+          "bar": 3,
+          "beat": 1,
+          "off_grid": false
+        }
+      ]
+    },
+    {
+      "id": "sfx1",
+      "label": "door creak",
+      "kind": "sfx",
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "duration_s": 0.5,
+      "tempo_bpm": null,
+      "beats_per_bar": 4,
+      "beat_s": null,
+      "bar_s": null,
+      "bars": null,
+      "start_offset_ms": 0.0,
+      "key": "",
+      "mode": "",
+      "gain_db": -18.0,
+      "fade_in_s": 0.0,
+      "fade_out_s": 0.0,
+      "duck_under_dialogue": false,
+      "duck_db": -12.0,
+      "hit_points": []
+    },
+    {
+      "id": "score2",
+      "label": "closing theme",
+      "kind": "score",
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "duration_s": 6.0,
+      "tempo_bpm": 120.0,
+      "beats_per_bar": 4,
+      "beat_s": 0.5,
+      "bar_s": 2.0,
+      "bars": 3.0,
+      "start_offset_ms": 0.0,
+      "key": "G",
+      "mode": "major",
+      "gain_db": -16.0,
+      "fade_in_s": 0.25,
+      "fade_out_s": 0.5,
+      "duck_under_dialogue": true,
+      "duck_db": -12.0,
+      "hit_points": [
+        {
+          "time_s": 8.0,
+          "label": "turn",
+          "snapped_s": 8.0,
+          "offset_ms": 0.0,
+          "bar": 2,
+          "beat": 1,
+          "off_grid": false
+        },
+        {
+          "time_s": 10.0,
+          "label": "farewell",
+          "snapped_s": 10.0,
+          "offset_ms": 0.0,
+          "bar": 3,
+          "beat": 1,
+          "off_grid": false
+        }
+      ]
+    },
+    {
+      "id": "sting1",
+      "label": "final sting",
+      "kind": "sting",
+      "start_s": 10.0,
+      "end_s": 11.0,
+      "duration_s": 1.0,
+      "tempo_bpm": 120.0,
+      "beats_per_bar": 4,
+      "beat_s": 0.5,
+      "bar_s": 2.0,
+      "bars": 0.5,
+      "start_offset_ms": 0.0,
+      "key": "C",
+      "mode": "major",
+      "gain_db": -12.0,
+      "fade_in_s": 0.0,
+      "fade_out_s": 0.0,
+      "duck_under_dialogue": false,
+      "duck_db": -12.0,
+      "hit_points": [
+        {
+          "time_s": 10.0,
+          "label": "hit",
+          "snapped_s": 10.0,
+          "offset_ms": 0.0,
+          "bar": 1,
+          "beat": 1,
+          "off_grid": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "dlg1",
+      "label": "greeting",
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "duration_s": 2.0
+    },
+    {
+      "id": "dlg2",
+      "label": "farewell line",
+      "start_s": 7.0,
+      "end_s": 9.0,
+      "duration_s": 2.0
+    }
+  ],
+  "overlaps": [
+    {
+      "a": "amb1",
+      "b": "score1",
+      "kinds": [
+        "ambience",
+        "score"
+      ],
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "overlap_s": 6.0,
+      "clash": false
+    },
+    {
+      "a": "amb1",
+      "b": "sfx1",
+      "kinds": [
+        "ambience",
+        "sfx"
+      ],
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "overlap_s": 0.5,
+      "clash": false
+    },
+    {
+      "a": "amb1",
+      "b": "score2",
+      "kinds": [
+        "ambience",
+        "score"
+      ],
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "overlap_s": 6.0,
+      "clash": false
+    },
+    {
+      "a": "amb1",
+      "b": "sting1",
+      "kinds": [
+        "ambience",
+        "sting"
+      ],
+      "start_s": 10.0,
+      "end_s": 11.0,
+      "overlap_s": 1.0,
+      "clash": false
+    },
+    {
+      "a": "score1",
+      "b": "sfx1",
+      "kinds": [
+        "score",
+        "sfx"
+      ],
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "overlap_s": 0.5,
+      "clash": false
+    },
+    {
+      "a": "score2",
+      "b": "sting1",
+      "kinds": [
+        "score",
+        "sting"
+      ],
+      "start_s": 10.0,
+      "end_s": 11.0,
+      "overlap_s": 1.0,
+      "clash": false
+    }
+  ],
+  "ducking": [
+    {
+      "cue": "amb1",
+      "dialogue": "dlg1",
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "overlap_s": 2.0,
+      "ducked": false,
+      "duck_db": 0.0,
+      "effective_gain_db": -30.0
+    },
+    {
+      "cue": "amb1",
+      "dialogue": "dlg2",
+      "start_s": 7.0,
+      "end_s": 9.0,
+      "overlap_s": 2.0,
+      "ducked": false,
+      "duck_db": 0.0,
+      "effective_gain_db": -30.0
+    },
+    {
+      "cue": "score1",
+      "dialogue": "dlg1",
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "overlap_s": 2.0,
+      "ducked": true,
+      "duck_db": -12.0,
+      "effective_gain_db": -26.0
+    },
+    {
+      "cue": "sfx1",
+      "dialogue": "dlg1",
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "overlap_s": 0.5,
+      "ducked": false,
+      "duck_db": 0.0,
+      "effective_gain_db": -18.0
+    },
+    {
+      "cue": "score2",
+      "dialogue": "dlg2",
+      "start_s": 7.0,
+      "end_s": 9.0,
+      "overlap_s": 2.0,
+      "ducked": true,
+      "duck_db": -12.0,
+      "effective_gain_db": -28.0
+    }
+  ],
+  "score_gaps": [],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "text": "the theme opens over dialogue",
+      "words_per_s": 0.833333
+    },
+    {
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "text": "then closing sting lands",
+      "words_per_s": 0.666667
+    }
+  ],
+  "stats": {
+    "cues": 5,
+    "kinds": {
+      "score": 2,
+      "sfx": 1,
+      "sting": 1,
+      "ambience": 1
+    },
+    "dialogue_windows": 2,
+    "total_frames": 288,
+    "hit_points": 6,
+    "max_hit_offset_ms": 0.0,
+    "overlaps": 6,
+    "clashes": [],
+    "masking": [],
+    "ducked_windows": 2,
+    "peak_linear": 0.441301,
+    "peak_at_s": 10.0,
+    "headroom_db": 7.105307,
+    "score_coverage": 1.0,
+    "score_gap_s": 0,
+    "bad_cues": [],
+    "bad_tempos": [],
+    "bad_dialogue": [],
+    "duplicate_cues": [],
+    "hit_off_grid": [],
+    "timeline_outside": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "gap_cues": [],
+    "long_cues": [],
+    "fast_tempos": [],
+    "tight_headroom": false,
+    "unused_dialogue": [],
+    "out_of_order": false,
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_cues": false
+  },
+  "sha256": "b1da90d6bb9fe0dfe9e034eb0470de0d9475db1a0196fb49a5c8cb85fe205643"
+}

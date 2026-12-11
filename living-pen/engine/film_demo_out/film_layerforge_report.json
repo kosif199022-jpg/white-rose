@@ -1,0 +1,336 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "layerforge_ready": true,
+    "complete": true,
+    "layerforge_verified": true,
+    "facts": {
+      "layers": 7,
+      "parameters": 7,
+      "poses": 3,
+      "canvas_coverage": 0.508,
+      "sha256": "864c19aee15cba912264d8093cdf34cb7dde852d3e32dc66f1d43090aa323eaf"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "bound",
+        "posed",
+        "covered",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "roles, z-order, pivot, parent chain"
+        },
+        {
+          "stage": "bound",
+          "status": "covered",
+          "note": "parameters, bindings, magnitude"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose transforms, clamping named"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "union coverage, symmetry, inpaint"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "layerforge: 0 error(s), 0 warning(s), layerforge_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "layerforge-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (pengx17/live2d-forge MIT per listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "layerforge-outside",
+        "severity": "error",
+        "message": "layer(s) ['body'] outside the canvas, pose(s) [] outside the timeline",
+        "hint": "keep layers/poses inside",
+        "guarantee": "layered"
+      }
+    ],
+    "waived": [],
+    "layerforge_ready": false,
+    "complete": true,
+    "layerforge_verified": true,
+    "facts": {
+      "layers": 7,
+      "parameters": 7,
+      "poses": 3,
+      "canvas_coverage": 0.455,
+      "sha256": "7f870cf424cff5a4412023d5e1c735aecf2a12122eed3401808ab702f37ef6cd"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "bound",
+        "posed",
+        "covered",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "roles, z-order, pivot, parent chain"
+        },
+        {
+          "stage": "bound",
+          "status": "covered",
+          "note": "parameters, bindings, magnitude"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose transforms, clamping named"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "union coverage, symmetry, inpaint"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "layerforge-licence": 1,
+      "layerforge-outside": 1
+    },
+    "text": "layerforge: 2 error(s), 0 warning(s), layerforge_ready=False — BLOCKED\n[layerforge-licence] licence 'MIT' is not contract-only (pengx17/live2d-forge MIT per listing only, unverified; host outside, no code copied)\n[layerforge-outside] layer(s) ['body'] outside the canvas, pose(s) [] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "layerforge-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled layer(s) ['hair-back', 'body', 'face', 'eye-left', 'eye-right', 'mouth', 'hair-front']",
+        "hint": "label every layer",
+        "guarantee": "layered"
+      }
+    ],
+    "waived": [],
+    "layerforge_ready": true,
+    "complete": true,
+    "layerforge_verified": true,
+    "facts": {
+      "layers": 7,
+      "parameters": 7,
+      "poses": 3,
+      "canvas_coverage": 0.508,
+      "sha256": "9776bb41f90b5f2cf6fa735a5076f83fe567a71639666b19b5df69a3041cb54e"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layered",
+        "bound",
+        "posed",
+        "covered",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "layered",
+          "status": "covered",
+          "note": "roles, z-order, pivot, parent chain"
+        },
+        {
+          "stage": "bound",
+          "status": "covered",
+          "note": "parameters, bindings, magnitude"
+        },
+        {
+          "stage": "posed",
+          "status": "covered",
+          "note": "pose transforms, clamping named"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "union coverage, symmetry, inpaint"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "layerforge-unlabelled": 1
+    },
+    "text": "layerforge: 0 error(s), 1 warning(s), layerforge_ready=True — SHIPS\n[layerforge-unlabelled] unlabelled layer(s) ['hair-back', 'body', 'face', 'eye-left', 'eye-right', 'mouth', 'hair-front']"
+  },
+  "at_2_0s": {
+    "t": 2.0,
+    "blend": "neutral->speak",
+    "values": {
+      "angle_x": 15.0,
+      "angle_y": 0.0,
+      "eye_open": 1.0,
+      "mouth_open": 0.5,
+      "hair_sway": 0.5,
+      "breath": 0.0,
+      "gaze_x": 0.0
+    },
+    "transforms": [
+      {
+        "id": "hair-back",
+        "role": "hair_back",
+        "z": 0,
+        "dx": -7.5,
+        "dy": 0.0,
+        "rot_deg": -0.5,
+        "pivot_moved": [
+          492.5,
+          150.0
+        ]
+      },
+      {
+        "id": "body",
+        "role": "body",
+        "z": 1,
+        "dx": 0.0,
+        "dy": 0.0,
+        "rot_deg": 0.0,
+        "pivot_moved": [
+          500.0,
+          700.0
+        ]
+      },
+      {
+        "id": "face",
+        "role": "face",
+        "z": 2,
+        "dx": 10.0,
+        "dy": 0.0,
+        "rot_deg": 0.75,
+        "pivot_moved": [
+          510.0,
+          600.0
+        ]
+      },
+      {
+        "id": "eye-left",
+        "role": "eye_left",
+        "z": 5,
+        "dx": 10.0,
+        "dy": 0.0,
+        "rot_deg": 0.75,
+        "pivot_moved": [
+          410.0,
+          340.0
+        ]
+      },
+      {
+        "id": "eye-right",
+        "role": "eye_right",
+        "z": 6,
+        "dx": 10.0,
+        "dy": 0.0,
+        "rot_deg": 0.75,
+        "pivot_moved": [
+          610.0,
+          340.0
+        ]
+      },
+      {
+        "id": "mouth",
+        "role": "mouth",
+        "z": 7,
+        "dx": 10.0,
+        "dy": 5.0,
+        "rot_deg": 0.75,
+        "pivot_moved": [
+          510.0,
+          505.0
+        ]
+      },
+      {
+        "id": "hair-front",
+        "role": "hair_front",
+        "z": 8,
+        "dx": 26.25,
+        "dy": 0.0,
+        "rot_deg": 2.0,
+        "pivot_moved": [
+          526.25,
+          140.0
+        ]
+      }
+    ]
+  }
+}

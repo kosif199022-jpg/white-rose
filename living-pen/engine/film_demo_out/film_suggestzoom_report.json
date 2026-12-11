@@ -1,0 +1,300 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "suggestzoom_ready": true,
+    "complete": true,
+    "suggestzoom_verified": true,
+    "facts": {
+      "events": 15,
+      "suggestions": 5,
+      "accepted": 3,
+      "edited": 1,
+      "rejected": 1,
+      "pending": 0,
+      "preset": "16:9",
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "93b3095b1741b7a4255880deda533d1808273f45a3a8214df4845e4de1195af7"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "suggested",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "suggested",
+          "status": "covered",
+          "note": "accept/reject/edit decisions"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "preset canvas, padding, background"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep camera, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "suggestzoom: 0 error(s), 0 warning(s), suggestzoom_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "suggestzoom-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT (OpenTape per listing); host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "suggestzoom-event-outside",
+        "severity": "error",
+        "message": "event(s) ['ev-14'] outside the frame",
+        "hint": "keep event positions in frame",
+        "guarantee": "tracked"
+      },
+      {
+        "code": "suggestzoom-out-of-order",
+        "severity": "warning",
+        "message": "1 event(s) out of time order",
+        "hint": "sort the event list",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "suggestzoom_ready": false,
+    "complete": true,
+    "suggestzoom_verified": true,
+    "facts": {
+      "events": 16,
+      "suggestions": 5,
+      "accepted": 3,
+      "edited": 1,
+      "rejected": 1,
+      "pending": 0,
+      "preset": "16:9",
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "ff334f910e24f99c2c8f35783a5f4bfb9c9b404b576aa9595a1d062f94538e52"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "suggested",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "suggested",
+          "status": "covered",
+          "note": "accept/reject/edit decisions"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "preset canvas, padding, background"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep camera, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "suggestzoom-licence": 1,
+      "suggestzoom-event-outside": 1,
+      "suggestzoom-out-of-order": 1
+    },
+    "text": "suggestzoom: 2 error(s), 1 warning(s), suggestzoom_ready=False — BLOCKED\n[suggestzoom-licence] licence 'GPL-3.0' is not MIT\n[suggestzoom-event-outside] event(s) ['ev-14'] outside the frame\n[suggestzoom-out-of-order] 1 event(s) out of time order"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "suggestzoom-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled action(s) ['ev-2', 'ev-4', 'ev-6', 'ev-8', 'ev-9', 'ev-10', 'ev-11', 'ev-12', 'ev-14']",
+        "hint": "label every click/key",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "suggestzoom_ready": true,
+    "complete": true,
+    "suggestzoom_verified": true,
+    "facts": {
+      "events": 15,
+      "suggestions": 5,
+      "accepted": 3,
+      "edited": 1,
+      "rejected": 1,
+      "pending": 0,
+      "preset": "16:9",
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "808c371edf28d757827da61af877a6ef6d7f7f735734bcf7846b1135e0f1faee"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "suggested",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "event log declared"
+        },
+        {
+          "stage": "suggested",
+          "status": "covered",
+          "note": "accept/reject/edit decisions"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "preset canvas, padding, background"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep camera, clamped crop"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "suggestzoom-unlabelled": 1
+    },
+    "text": "suggestzoom: 0 error(s), 1 warning(s), suggestzoom_ready=True — SHIPS\n[suggestzoom-unlabelled] unlabelled action(s) ['ev-2', 'ev-4', 'ev-6', 'ev-8', 'ev-9', 'ev-10', 'ev-11', 'ev-12', 'ev-14']"
+  },
+  "at_6_0": {
+    "time_s": 6.0,
+    "frame": 180,
+    "zoom": 2.2,
+    "centre": [
+      1150.0,
+      450.0
+    ],
+    "crop": [
+      713.636,
+      204.545,
+      872.727,
+      490.909
+    ],
+    "cursor": [
+      860.0,
+      582.857
+    ],
+    "segment_id": "sg-2",
+    "status": "edited",
+    "preset": "16:9",
+    "canvas": [
+      1920,
+      1080
+    ],
+    "content_rect": [
+      85.333,
+      48.0,
+      1749.333,
+      984.0
+    ],
+    "background": {
+      "kind": "gradient",
+      "colours": [
+        "#1b2a4a",
+        "#5fd1c9"
+      ],
+      "image": ""
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "style_kit_ready": true,
+    "style": "riso",
+    "unknown_colours": 0,
+    "measured_colours": 4,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "kit",
+        "palette",
+        "type",
+        "motion",
+        "critique",
+        "learning"
+      ],
+      "pipeline": [
+        {
+          "stage": "kit",
+          "status": "covered",
+          "note": "a known Pen style kit is declared with typography and motion rules"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "every colour measured in the render is in the kit palette within 12 RGB units"
+        },
+        {
+          "stage": "type",
+          "status": "covered",
+          "note": "every text role uses the kit font for that role"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "the measured motion follows the kit motion rules (easing, max speed, line weight)"
+        },
+        {
+          "stage": "critique",
+          "status": "covered",
+          "note": "the critique names what to change per rule, every unfixed note is retried, and a human approved it"
+        },
+        {
+          "stage": "learning",
+          "status": "covered",
+          "note": "the learning loop records what changed and a failed kit was regenerated"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring colours, fonts and motion from the rendered frames is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the kit plan is validated, not drawn; rendering the kit's frames is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "style-kit review: 0 error(s), 0 warning(s), style_kit_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "style-kit-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "kit"
+      },
+      {
+        "code": "style-kit-unknown-colour",
+        "severity": "error",
+        "message": "measured colour (255, 0, 0) is 112.8 RGB units from the nearest kit colour (max 12.0)",
+        "hint": "re-render with the kit palette, or add the colour to the kit",
+        "guarantee": "palette"
+      },
+      {
+        "code": "style-kit-unknown-colour",
+        "severity": "error",
+        "message": "measured colour (0, 255, 0) is 194.5 RGB units from the nearest kit colour (max 12.0)",
+        "hint": "re-render with the kit palette, or add the colour to the kit",
+        "guarantee": "palette"
+      },
+      {
+        "code": "style-kit-wrong-font",
+        "severity": "error",
+        "message": "text role 'body' is rendered in 'Arial', kit says 'Noto Naskh Arabic'",
+        "hint": "render the role in the kit font",
+        "guarantee": "type"
+      },
+      {
+        "code": "style-kit-wrong-easing",
+        "severity": "error",
+        "message": "measured easing is 'linear', kit says 'ease-in-out'",
+        "hint": "render with the kit easing",
+        "guarantee": "motion"
+      },
+      {
+        "code": "style-kit-too-fast",
+        "severity": "error",
+        "message": "measured max speed 1.60 is above the kit max 1.00",
+        "hint": "slow the motion to the kit max speed",
+        "guarantee": "motion"
+      },
+      {
+        "code": "style-kit-wrong-line-weight",
+        "severity": "error",
+        "message": "measured line weight 5 is not the kit line weight 3",
+        "hint": "draw with the kit line weight",
+        "guarantee": "motion"
+      },
+      {
+        "code": "style-kit-no-critique",
+        "severity": "error",
+        "message": "no review critique exists for this style kit",
+        "hint": "write the critique: what to change per rule",
+        "guarantee": "critique"
+      },
+      {
+        "code": "style-kit-no-learning",
+        "severity": "error",
+        "message": "no learning loop record exists for this style kit",
+        "hint": "record what changed since the previous kit",
+        "guarantee": "learning"
+      },
+      {
+        "code": "style-kit-fail-not-regenerated",
+        "severity": "error",
+        "message": "the style kit failed the review and was not regenerated",
+        "hint": "render the kit again — a failed kit never ships as-is",
+        "guarantee": "learning"
+      },
+      {
+        "code": "style-kit-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'style-kit-wrong-font' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "style-kit-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'style-kit-nonexistent' matches no finding on this style kit",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "style_kit_ready": false,
+    "style": "riso",
+    "unknown_colours": 2,
+    "measured_colours": 3,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "kit",
+        "palette",
+        "type",
+        "motion",
+        "critique",
+        "learning"
+      ],
+      "pipeline": [
+        {
+          "stage": "kit",
+          "status": "covered",
+          "note": "a known Pen style kit is declared with typography and motion rules"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "every colour measured in the render is in the kit palette within 12 RGB units"
+        },
+        {
+          "stage": "type",
+          "status": "covered",
+          "note": "every text role uses the kit font for that role"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "the measured motion follows the kit motion rules (easing, max speed, line weight)"
+        },
+        {
+          "stage": "critique",
+          "status": "covered",
+          "note": "the critique names what to change per rule, every unfixed note is retried, and a human approved it"
+        },
+        {
+          "stage": "learning",
+          "status": "covered",
+          "note": "the learning loop records what changed and a failed kit was regenerated"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring colours, fonts and motion from the rendered frames is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the kit plan is validated, not drawn; rendering the kit's frames is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "style-kit-no-film": 1,
+      "style-kit-unknown-colour": 2,
+      "style-kit-wrong-font": 1,
+      "style-kit-wrong-easing": 1,
+      "style-kit-too-fast": 1,
+      "style-kit-wrong-line-weight": 1,
+      "style-kit-no-critique": 1,
+      "style-kit-no-learning": 1,
+      "style-kit-fail-not-regenerated": 1,
+      "style-kit-accept-no-reason": 1,
+      "style-kit-accept-unknown-code": 1
+    },
+    "text": "style-kit review: 12 error(s), 0 warning(s), style_kit_ready=False — BLOCKED\n[style-kit-no-film] no film name is declared\n[style-kit-unknown-colour] measured colour (255, 0, 0) is 112.8 RGB units from the nearest kit colour (max 12.0)\n[style-kit-unknown-colour] measured colour (0, 255, 0) is 194.5 RGB units from the nearest kit colour (max 12.0)\n[style-kit-wrong-font] text role 'body' is rendered in 'Arial', kit says 'Noto Naskh Arabic'\n[style-kit-wrong-easing] measured easing is 'linear', kit says 'ease-in-out'\n[style-kit-too-fast] measured max speed 1.60 is above the kit max 1.00\n[style-kit-wrong-line-weight] measured line weight 5 is not the kit line weight 3\n[style-kit-no-critique] no review critique exists for this style kit\n[style-kit-no-learning] no learning loop record exists for this style kit\n[style-kit-fail-not-regenerated] the style kit failed the review and was not regenerated\n[style-kit-accept-no-reason] finding 'style-kit-wrong-font' is accepted with no reason\n[style-kit-accept-unknown-code] accepted code 'style-kit-nonexistent' matches no finding on this style kit"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "style-kit-critique-no-reviewer",
+        "severity": "warning",
+        "message": "the critique is approved but no reviewer is named",
+        "hint": "record who approved the critique",
+        "guarantee": "critique"
+      },
+      {
+        "code": "style-kit-no-changes-noted",
+        "severity": "warning",
+        "message": "the learning loop records no changes since the previous kit",
+        "hint": "record what changed, or mark this the first kit",
+        "guarantee": "learning"
+      }
+    ],
+    "waived": [],
+    "style_kit_ready": true,
+    "style": "riso",
+    "unknown_colours": 0,
+    "measured_colours": 4,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "kit",
+        "palette",
+        "type",
+        "motion",
+        "critique",
+        "learning"
+      ],
+      "pipeline": [
+        {
+          "stage": "kit",
+          "status": "covered",
+          "note": "a known Pen style kit is declared with typography and motion rules"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "every colour measured in the render is in the kit palette within 12 RGB units"
+        },
+        {
+          "stage": "type",
+          "status": "covered",
+          "note": "every text role uses the kit font for that role"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "the measured motion follows the kit motion rules (easing, max speed, line weight)"
+        },
+        {
+          "stage": "critique",
+          "status": "covered",
+          "note": "the critique names what to change per rule, every unfixed note is retried, and a human approved it"
+        },
+        {
+          "stage": "learning",
+          "status": "covered",
+          "note": "the learning loop records what changed and a failed kit was regenerated"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring colours, fonts and motion from the rendered frames is not in the Pen yet"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the kit plan is validated, not drawn; rendering the kit's frames is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "style-kit-critique-no-reviewer": 1,
+      "style-kit-no-changes-noted": 1
+    },
+    "text": "style-kit review: 0 error(s), 2 warning(s), style_kit_ready=True — SHIPS\n[style-kit-critique-no-reviewer] the critique is approved but no reviewer is named\n[style-kit-no-changes-noted] the learning loop records no changes since the previous kit"
+  }
+}

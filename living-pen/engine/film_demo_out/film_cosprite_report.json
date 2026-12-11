@@ -1,0 +1,223 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cosprite_ready": true,
+    "complete": true,
+    "cosprite_verified": true,
+    "facts": {
+      "layer_count": 2,
+      "human_layer_count": 1,
+      "frame_count": 2,
+      "tag_count": 1,
+      "op_count": 5,
+      "changed_pixels": 14,
+      "changed_ratio": 0.7778,
+      "human_preserved": true,
+      "ctrl_z_steps": 5,
+      "sha256": "e0d2507894f913fe2bec517c02e7ffb4bf6cf1deb13d868717c940b380641744"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-project",
+          "status": "covered",
+          "note": "palette/layers/frames/tags"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "journalled",
+          "status": "covered",
+          "note": "named steps, sha chain"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "inverses, rollback hash"
+        },
+        {
+          "stage": "live-export",
+          "status": "covered",
+          "note": "spritesheet, live flag"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cosprite: 0 error(s), 0 warning(s), cosprite_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "cosprite-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the editor host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cosprite-invalid-input",
+        "severity": "error",
+        "message": "set_pixels on human layer 'outline' refused; human precise edits are never overwritten",
+        "hint": "read the whole project; write only agent layers with named ops",
+        "guarantee": "human-locked"
+      }
+    ],
+    "waived": [],
+    "cosprite_ready": false,
+    "complete": true,
+    "cosprite_verified": false,
+    "facts": {},
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-project",
+          "status": "covered",
+          "note": "palette/layers/frames/tags"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "journalled",
+          "status": "covered",
+          "note": "named steps, sha chain"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "inverses, rollback hash"
+        },
+        {
+          "stage": "live-export",
+          "status": "covered",
+          "note": "spritesheet, live flag"
+        }
+      ]
+    },
+    "by_code": {
+      "cosprite-licence": 1,
+      "cosprite-invalid-input": 1
+    },
+    "text": "cosprite: 2 error(s), 0 warning(s), cosprite_ready=False — BLOCKED\n[cosprite-licence] licence 'GPL-3.0' is not the declared MIT\n[cosprite-invalid-input] set_pixels on human layer 'outline' refused; human precise edits are never overwritten"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "cosprite-no-live-review",
+        "severity": "warning",
+        "message": "live review off; writes will not show in the open editor for undo review",
+        "hint": "enable live review or review the journal before saving",
+        "guarantee": "live-export"
+      }
+    ],
+    "waived": [],
+    "cosprite_ready": true,
+    "complete": true,
+    "cosprite_verified": true,
+    "facts": {
+      "layer_count": 2,
+      "human_layer_count": 1,
+      "frame_count": 2,
+      "tag_count": 1,
+      "op_count": 5,
+      "changed_pixels": 14,
+      "changed_ratio": 0.7778,
+      "human_preserved": true,
+      "ctrl_z_steps": 5,
+      "sha256": "599af799e615d9a135b5cc7d62e4b9a1e35c8dd9c65a6912ecae45258e76be4c"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-project",
+        "human-locked",
+        "journalled",
+        "undoable",
+        "live-export"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-project",
+          "status": "covered",
+          "note": "palette/layers/frames/tags"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "journalled",
+          "status": "covered",
+          "note": "named steps, sha chain"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "inverses, rollback hash"
+        },
+        {
+          "stage": "live-export",
+          "status": "covered",
+          "note": "spritesheet, live flag"
+        }
+      ]
+    },
+    "by_code": {
+      "cosprite-no-live-review": 1
+    },
+    "text": "cosprite: 0 error(s), 1 warning(s), cosprite_ready=True — SHIPS\n[cosprite-no-live-review] live review off; writes will not show in the open editor for undo review"
+  }
+}

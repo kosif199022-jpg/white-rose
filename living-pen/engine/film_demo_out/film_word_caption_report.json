@@ -1,0 +1,297 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "word_caption_ready": true,
+    "complete": true,
+    "word_caption_verified": true,
+    "facts": {
+      "word_count": 10,
+      "cue_count": 2,
+      "max_words_per_cue": 6,
+      "max_cue_s": 2.35,
+      "max_cps": 16.129032,
+      "min_word_s": 0.35,
+      "max_word_s": 0.35,
+      "max_drift_s": 0.0,
+      "verbatim": true,
+      "sha256": "1b86abadcf12747318db65df963adb8a148fb6eb974f302ea4de42754be27f75"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timings declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "karaoke_cues groups real timings"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "cue size/duration/reading speed"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "word duration bounds"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "VTT re-parsed, drift + verbatim"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "VTT sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "player highlight stays downstream"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "word_caption: 0 error(s), 0 warning(s), word_caption_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "word-caption-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "word-caption-source-undeclared",
+        "severity": "error",
+        "message": "word-timing source not declared",
+        "hint": "declare source.timings",
+        "guarantee": "declared"
+      },
+      {
+        "code": "word-caption-too-few-words",
+        "severity": "error",
+        "message": "only 2 words compiled (min 3)",
+        "hint": "compile real word timings",
+        "guarantee": "words"
+      },
+      {
+        "code": "word-caption-no-cues",
+        "severity": "error",
+        "message": "no caption cues compiled",
+        "hint": "group words into cues",
+        "guarantee": "cues"
+      },
+      {
+        "code": "word-caption-reading-too-fast",
+        "severity": "error",
+        "message": "40.0 chars/s (max 25)",
+        "hint": "slow the cue or shorten the line",
+        "guarantee": "cues"
+      },
+      {
+        "code": "word-caption-drift-high",
+        "severity": "error",
+        "message": "round-trip drift 0.2 s (max 0.005)",
+        "hint": "export must not move word times",
+        "guarantee": "roundtrip"
+      },
+      {
+        "code": "word-caption-not-verbatim",
+        "severity": "error",
+        "message": "re-parsed text differs from the source words",
+        "hint": "captions must carry the exact words",
+        "guarantee": "roundtrip"
+      },
+      {
+        "code": "word-caption-output-failed",
+        "severity": "error",
+        "message": "the word-caption compile failed",
+        "hint": "fix the compile before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "word_caption_ready": false,
+    "complete": false,
+    "word_caption_verified": false,
+    "facts": {
+      "word_count": 2,
+      "cue_count": 0,
+      "max_words_per_cue": 2,
+      "max_cue_s": 1.0,
+      "max_cps": 40.0,
+      "min_word_s": 0.3,
+      "max_word_s": 0.4,
+      "max_drift_s": 0.2,
+      "verbatim": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timings declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "karaoke_cues groups real timings"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "cue size/duration/reading speed"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "word duration bounds"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "VTT re-parsed, drift + verbatim"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "VTT sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "player highlight stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "word-caption-film-undeclared": 1,
+      "word-caption-source-undeclared": 1,
+      "word-caption-too-few-words": 1,
+      "word-caption-no-cues": 1,
+      "word-caption-reading-too-fast": 1,
+      "word-caption-drift-high": 1,
+      "word-caption-not-verbatim": 1,
+      "word-caption-output-failed": 1
+    },
+    "text": "word_caption: 8 error(s), 0 warning(s), word_caption_ready=False — BLOCKED\n[word-caption-film-undeclared] film name not declared\n[word-caption-source-undeclared] word-timing source not declared\n[word-caption-too-few-words] only 2 words compiled (min 3)\n[word-caption-no-cues] no caption cues compiled\n[word-caption-reading-too-fast] 40.0 chars/s (max 25)\n[word-caption-drift-high] round-trip drift 0.2 s (max 0.005)\n[word-caption-not-verbatim] re-parsed text differs from the source words\n[word-caption-output-failed] the word-caption compile failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "word-caption-reading-fast",
+        "severity": "warning",
+        "message": "23.6 chars/s is fast to read",
+        "hint": "check the line on a phone",
+        "guarantee": "cues"
+      }
+    ],
+    "waived": [],
+    "word_caption_ready": false,
+    "complete": true,
+    "word_caption_verified": false,
+    "facts": {
+      "word_count": 10,
+      "cue_count": 2,
+      "max_words_per_cue": 6,
+      "max_cue_s": 1.6,
+      "max_cps": 23.584906,
+      "min_word_s": 0.25,
+      "max_word_s": 0.25,
+      "max_drift_s": 0.0,
+      "verbatim": true,
+      "sha256": "318ac6d4d19c84c5e1802a7b277a3cb0829e4892e6657f6f3c9e25e8c1c5dc43"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "cues",
+        "timing",
+        "roundtrip",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timings declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "karaoke_cues groups real timings"
+        },
+        {
+          "stage": "cues",
+          "status": "covered",
+          "note": "cue size/duration/reading speed"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "word duration bounds"
+        },
+        {
+          "stage": "roundtrip",
+          "status": "covered",
+          "note": "VTT re-parsed, drift + verbatim"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "VTT sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "player highlight stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "word-caption-reading-fast": 1
+    },
+    "text": "word_caption: 0 error(s), 1 warning(s), word_caption_ready=False — SHIPS\n[word-caption-reading-fast] 23.6 chars/s is fast to read"
+  }
+}

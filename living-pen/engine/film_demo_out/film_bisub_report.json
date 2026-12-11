@@ -1,0 +1,254 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "bisub_ready": true,
+    "complete": true,
+    "bisub_verified": true,
+    "facts": {
+      "source_cues": 3,
+      "target_cues": 3,
+      "pairs": 3,
+      "glossary_hits": 1,
+      "sha256": "6dd9ed575da28342eb795385d05fccbcbcd704707bf5e4cb01b940cf8ab39f63"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "paired",
+        "faithful",
+        "readable",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "two cue tracks declared"
+        },
+        {
+          "stage": "paired",
+          "status": "covered",
+          "note": "overlap pairing, offset, duration ratio"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "numbers, glossary, untranslated"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "cps both languages, char ratio"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "bisub: 0 error(s), 0 warning(s), bisub_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "bisub-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (qiaomu-screen2video licence unverified, MIT per article only; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "bisub-outside",
+        "severity": "error",
+        "message": "source cue(s) [] target cue(s) ['t3'] outside the timeline",
+        "hint": "keep spans inside the duration",
+        "guarantee": "paired"
+      },
+      {
+        "code": "bisub-offset",
+        "severity": "warning",
+        "message": "pair(s) ['s3'] offset over 0.500s",
+        "hint": "retime targets onto sources",
+        "guarantee": "paired"
+      }
+    ],
+    "waived": [],
+    "bisub_ready": false,
+    "complete": true,
+    "bisub_verified": true,
+    "facts": {
+      "source_cues": 3,
+      "target_cues": 3,
+      "pairs": 3,
+      "glossary_hits": 1,
+      "sha256": "83ee0cee793cef5c9b6c659d9bc301644ddf0ab85a3638c21ec41fefd9ab84ac"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "paired",
+        "faithful",
+        "readable",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "two cue tracks declared"
+        },
+        {
+          "stage": "paired",
+          "status": "covered",
+          "note": "overlap pairing, offset, duration ratio"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "numbers, glossary, untranslated"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "cps both languages, char ratio"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "bisub-licence": 1,
+      "bisub-outside": 1,
+      "bisub-offset": 1
+    },
+    "text": "bisub: 2 error(s), 1 warning(s), bisub_ready=False — BLOCKED\n[bisub-licence] licence 'MIT' is not contract-only (qiaomu-screen2video licence unverified, MIT per article only; host outside, no code copied)\n[bisub-outside] source cue(s) [] target cue(s) ['t3'] outside the timeline\n[bisub-offset] pair(s) ['s3'] offset over 0.500s"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "bisub-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled source cue(s) ['s1', 's2', 's3'] target cue(s) []",
+        "hint": "label every cue",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "bisub_ready": true,
+    "complete": true,
+    "bisub_verified": true,
+    "facts": {
+      "source_cues": 3,
+      "target_cues": 3,
+      "pairs": 3,
+      "glossary_hits": 1,
+      "sha256": "8b4fa40ef66a454b6a13050b49bbdc9b9674d0d46658e756d7a8f8a7528fca0f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "paired",
+        "faithful",
+        "readable",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "two cue tracks declared"
+        },
+        {
+          "stage": "paired",
+          "status": "covered",
+          "note": "overlap pairing, offset, duration ratio"
+        },
+        {
+          "stage": "faithful",
+          "status": "covered",
+          "note": "numbers, glossary, untranslated"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "cps both languages, char ratio"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "bisub-unlabelled": 1
+    },
+    "text": "bisub: 0 error(s), 1 warning(s), bisub_ready=True — SHIPS\n[bisub-unlabelled] unlabelled source cue(s) ['s1', 's2', 's3'] target cue(s) []"
+  },
+  "at_4s": {
+    "t": 4.0,
+    "source": "s2",
+    "target": "t2",
+    "source_text": "sa-ataallam 3 khutuwat bi-l-qalam",
+    "target_text": "I will learn 3 steps with the pen",
+    "start_offset_s": 0.0,
+    "char_ratio": 1.0
+  }
+}

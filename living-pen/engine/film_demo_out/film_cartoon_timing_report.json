@@ -1,0 +1,321 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cartoon_timing_ready": true,
+    "keys_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "grid",
+        "keys",
+        "holds",
+        "smears",
+        "spacing",
+        "anticipation"
+      ],
+      "pipeline": [
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "a timing grid is declared with fps, duration and a frame count equal to duration x fps"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "every key pose time lands on a grid step"
+        },
+        {
+          "stage": "holds",
+          "status": "covered",
+          "note": "every hold lasts a whole number of grid steps and at least one step"
+        },
+        {
+          "stage": "smears",
+          "status": "covered",
+          "note": "every smear lasts exactly one step and sits strictly between two keys"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "every consecutive key pair declares a spacing with a valid ease"
+        },
+        {
+          "stage": "anticipation",
+          "status": "covered",
+          "note": "every move travelling at least 0.4 of the frame declares an anticipation beat"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared key, hold, smear and spacing times; measuring when a pose actually changes on the rendered frames is the probe/render job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the timing contract only; drawing the poses, smears and moving holds is the motion-tracks / film_motion job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cartoon_timing: 0 error(s), 0 warning(s), cartoon_timing_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "cartoon-timing-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "grid"
+      },
+      {
+        "code": "cartoon-timing-frame-count",
+        "severity": "error",
+        "message": "the frame count is 95, not 96 (duration 4.00 s x 24.00 fps)",
+        "hint": "declare the frame count that duration x fps gives",
+        "guarantee": "grid"
+      },
+      {
+        "code": "cartoon-timing-key-off-grid",
+        "severity": "error",
+        "message": "the key at 0.54 s is not on the twos grid (step 0.083 s)",
+        "hint": "move the key onto a grid step, or declare the grid it sits on",
+        "guarantee": "keys"
+      },
+      {
+        "code": "cartoon-timing-hold-not-whole",
+        "severity": "error",
+        "message": "the hold at 0.50 s lasts 0.100 s — not a whole number of twos steps",
+        "hint": "hold for a whole number of grid steps",
+        "guarantee": "holds"
+      },
+      {
+        "code": "cartoon-timing-hold-short",
+        "severity": "error",
+        "message": "the hold at 1.00 s lasts 0.040 s — shorter than one twos step (0.083 s)",
+        "hint": "a hold lasts at least one whole grid step",
+        "guarantee": "holds"
+      },
+      {
+        "code": "cartoon-timing-smear-length",
+        "severity": "error",
+        "message": "the smear at 0.75 s lasts 0.167 s — a smear is exactly one step (0.083 s)",
+        "hint": "a smear replaces one in-between: one step, no more",
+        "guarantee": "smears"
+      },
+      {
+        "code": "cartoon-timing-time-outside",
+        "severity": "error",
+        "message": "the smear at 4.50 s lies outside the scene (0 to 4.00 s)",
+        "hint": "declare smears only inside the scene",
+        "guarantee": "grid"
+      },
+      {
+        "code": "cartoon-timing-bad-ease",
+        "severity": "error",
+        "message": "the spacing from 0.50 s to 0.54 s declares ease 'bounce' — use one of linear, ease-in, ease-out, ease-in-out, snap",
+        "hint": "declare a valid ease (linear, ease-in, ease-out, ease-in-out or snap)",
+        "guarantee": "spacing"
+      },
+      {
+        "code": "cartoon-timing-no-spacing",
+        "severity": "error",
+        "message": "no spacing is declared between the keys at 0.54 s and 1.00 s",
+        "hint": "declare the spacing and its ease for every key pair",
+        "guarantee": "spacing"
+      },
+      {
+        "code": "cartoon-timing-no-anticipation",
+        "severity": "error",
+        "message": "the move from 0.00 s to 0.50 s travels 0.70 of the frame with no anticipation beat",
+        "hint": "declare an anticipation beat before a move this large, or shorten the move",
+        "guarantee": "anticipation"
+      },
+      {
+        "code": "cartoon-timing-anticipation-no-time",
+        "severity": "warning",
+        "message": "the move from 0.50 s to 1.00 s declares an anticipation beat with no time",
+        "hint": "record when the anticipation beat lands",
+        "guarantee": "anticipation"
+      },
+      {
+        "code": "cartoon-timing-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'cartoon-timing-wrong-code' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "cartoon-timing-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'cartoon-timing-nonexistent' matches no finding on this render",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "cartoon_timing_ready": false,
+    "keys_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "grid",
+        "keys",
+        "holds",
+        "smears",
+        "spacing",
+        "anticipation"
+      ],
+      "pipeline": [
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "a timing grid is declared with fps, duration and a frame count equal to duration x fps"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "every key pose time lands on a grid step"
+        },
+        {
+          "stage": "holds",
+          "status": "covered",
+          "note": "every hold lasts a whole number of grid steps and at least one step"
+        },
+        {
+          "stage": "smears",
+          "status": "covered",
+          "note": "every smear lasts exactly one step and sits strictly between two keys"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "every consecutive key pair declares a spacing with a valid ease"
+        },
+        {
+          "stage": "anticipation",
+          "status": "covered",
+          "note": "every move travelling at least 0.4 of the frame declares an anticipation beat"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared key, hold, smear and spacing times; measuring when a pose actually changes on the rendered frames is the probe/render job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the timing contract only; drawing the poses, smears and moving holds is the motion-tracks / film_motion job"
+        }
+      ]
+    },
+    "by_code": {
+      "cartoon-timing-no-film": 1,
+      "cartoon-timing-frame-count": 1,
+      "cartoon-timing-key-off-grid": 1,
+      "cartoon-timing-hold-not-whole": 1,
+      "cartoon-timing-hold-short": 1,
+      "cartoon-timing-smear-length": 1,
+      "cartoon-timing-time-outside": 1,
+      "cartoon-timing-bad-ease": 1,
+      "cartoon-timing-no-spacing": 1,
+      "cartoon-timing-no-anticipation": 1,
+      "cartoon-timing-anticipation-no-time": 1,
+      "cartoon-timing-accept-no-reason": 1,
+      "cartoon-timing-accept-unknown-code": 1
+    },
+    "text": "cartoon_timing: 12 error(s), 1 warning(s), cartoon_timing_ready=False — BLOCKED\n[cartoon-timing-no-film] no film name is declared\n[cartoon-timing-frame-count] the frame count is 95, not 96 (duration 4.00 s x 24.00 fps)\n[cartoon-timing-key-off-grid] the key at 0.54 s is not on the twos grid (step 0.083 s)\n[cartoon-timing-hold-not-whole] the hold at 0.50 s lasts 0.100 s — not a whole number of twos steps\n[cartoon-timing-hold-short] the hold at 1.00 s lasts 0.040 s — shorter than one twos step (0.083 s)\n[cartoon-timing-smear-length] the smear at 0.75 s lasts 0.167 s — a smear is exactly one step (0.083 s)\n[cartoon-timing-time-outside] the smear at 4.50 s lies outside the scene (0 to 4.00 s)\n[cartoon-timing-bad-ease] the spacing from 0.50 s to 0.54 s declares ease 'bounce' — use one of linear, ease-in, ease-out, ease-in-out, snap\n[cartoon-timing-no-spacing] no spacing is declared between the keys at 0.54 s and 1.00 s\n[cartoon-timing-no-anticipation] the move from 0.00 s to 0.50 s travels 0.70 of the frame with no anticipation beat\n[cartoon-timing-anticipation-no-time] the move from 0.50 s to 1.00 s declares an anticipation beat with no time\n[cartoon-timing-accept-no-reason] finding 'cartoon-timing-wrong-code' is accepted with no reason\n[cartoon-timing-accept-unknown-code] accepted code 'cartoon-timing-nonexistent' matches no finding on this render"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "cartoon-timing-still-hold",
+        "severity": "warning",
+        "message": "the hold at 1.00 s is still for 2.5 s — a moving hold (breathing, line boil) keeps it alive",
+        "hint": "give a long hold a moving hold, or cut it shorter",
+        "guarantee": "holds"
+      },
+      {
+        "code": "cartoon-timing-anticipation-no-time",
+        "severity": "warning",
+        "message": "the move from 0.50 s to 1.00 s declares an anticipation beat with no time",
+        "hint": "record when the anticipation beat lands",
+        "guarantee": "anticipation"
+      }
+    ],
+    "waived": [],
+    "cartoon_timing_ready": true,
+    "keys_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "grid",
+        "keys",
+        "holds",
+        "smears",
+        "spacing",
+        "anticipation"
+      ],
+      "pipeline": [
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "a timing grid is declared with fps, duration and a frame count equal to duration x fps"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "every key pose time lands on a grid step"
+        },
+        {
+          "stage": "holds",
+          "status": "covered",
+          "note": "every hold lasts a whole number of grid steps and at least one step"
+        },
+        {
+          "stage": "smears",
+          "status": "covered",
+          "note": "every smear lasts exactly one step and sits strictly between two keys"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "every consecutive key pair declares a spacing with a valid ease"
+        },
+        {
+          "stage": "anticipation",
+          "status": "covered",
+          "note": "every move travelling at least 0.4 of the frame declares an anticipation beat"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared key, hold, smear and spacing times; measuring when a pose actually changes on the rendered frames is the probe/render job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the timing contract only; drawing the poses, smears and moving holds is the motion-tracks / film_motion job"
+        }
+      ]
+    },
+    "by_code": {
+      "cartoon-timing-still-hold": 1,
+      "cartoon-timing-anticipation-no-time": 1
+    },
+    "text": "cartoon_timing: 0 error(s), 2 warning(s), cartoon_timing_ready=True — SHIPS\n[cartoon-timing-still-hold] the hold at 1.00 s is still for 2.5 s — a moving hold (breathing, line boil) keeps it alive\n[cartoon-timing-anticipation-no-time] the move from 0.50 s to 1.00 s declares an anticipation beat with no time"
+  }
+}

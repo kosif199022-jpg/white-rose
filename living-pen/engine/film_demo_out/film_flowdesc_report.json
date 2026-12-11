@@ -1,0 +1,245 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "flowdesc_ready": true,
+    "complete": true,
+    "flowdesc_verified": true,
+    "facts": {
+      "nodes": 6,
+      "edges": 6,
+      "numbered": 6,
+      "longest_path": [
+        "brief",
+        "shots",
+        "ok",
+        "render",
+        "publish"
+      ],
+      "sha256": "3db037d03a250f207fb6996f576ad77c142f886e567d6919d0e039000a81767d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roled",
+        "numbered",
+        "gapped",
+        "described",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "roled",
+          "status": "covered",
+          "note": "logic role per node"
+        },
+        {
+          "stage": "numbered",
+          "status": "covered",
+          "note": "topological steps, cycles named"
+        },
+        {
+          "stage": "gapped",
+          "status": "covered",
+          "note": "branches/orphans/dead ends"
+        },
+        {
+          "stage": "described",
+          "status": "covered",
+          "note": "flow text + SVG + PNG sheet"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "flowdesc: 0 error(s), 0 warning(s), flowdesc_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "flowdesc-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the canvas host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "flowdesc-decision-gap",
+        "severity": "error",
+        "message": "decision(s) without two labelled branches: ['ok']",
+        "hint": "give every decision labelled branches",
+        "guarantee": "gapped"
+      },
+      {
+        "code": "flowdesc-unreachable",
+        "severity": "warning",
+        "message": "node(s) unreachable from start: ['revise']",
+        "hint": "connect them to the flow",
+        "guarantee": "gapped"
+      }
+    ],
+    "waived": [],
+    "flowdesc_ready": false,
+    "complete": true,
+    "flowdesc_verified": true,
+    "facts": {
+      "nodes": 6,
+      "edges": 5,
+      "numbered": 6,
+      "longest_path": [
+        "brief",
+        "shots",
+        "ok",
+        "render",
+        "publish"
+      ],
+      "sha256": "db53afbd376093eb8be544567f30271841097a527ccaac4f8088546266d9a5c3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roled",
+        "numbered",
+        "gapped",
+        "described",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "roled",
+          "status": "covered",
+          "note": "logic role per node"
+        },
+        {
+          "stage": "numbered",
+          "status": "covered",
+          "note": "topological steps, cycles named"
+        },
+        {
+          "stage": "gapped",
+          "status": "covered",
+          "note": "branches/orphans/dead ends"
+        },
+        {
+          "stage": "described",
+          "status": "covered",
+          "note": "flow text + SVG + PNG sheet"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "flowdesc-licence": 1,
+      "flowdesc-decision-gap": 1,
+      "flowdesc-unreachable": 1
+    },
+    "text": "flowdesc: 2 error(s), 1 warning(s), flowdesc_ready=False — BLOCKED\n[flowdesc-licence] licence 'GPL-3.0' is not MIT\n[flowdesc-decision-gap] decision(s) without two labelled branches: ['ok']\n[flowdesc-unreachable] node(s) unreachable from start: ['revise']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "flowdesc-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled node(s): ['blank']",
+        "hint": "label every node",
+        "guarantee": "described"
+      }
+    ],
+    "waived": [],
+    "flowdesc_ready": true,
+    "complete": true,
+    "flowdesc_verified": true,
+    "facts": {
+      "nodes": 7,
+      "edges": 6,
+      "numbered": 7,
+      "longest_path": [
+        "brief",
+        "shots",
+        "ok",
+        "render",
+        "publish"
+      ],
+      "sha256": "122773bff24f2126f27b873be04b8edd8f61d37ddafdc8e844bb94fe1d69b9e4"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roled",
+        "numbered",
+        "gapped",
+        "described",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "roled",
+          "status": "covered",
+          "note": "logic role per node"
+        },
+        {
+          "stage": "numbered",
+          "status": "covered",
+          "note": "topological steps, cycles named"
+        },
+        {
+          "stage": "gapped",
+          "status": "covered",
+          "note": "branches/orphans/dead ends"
+        },
+        {
+          "stage": "described",
+          "status": "covered",
+          "note": "flow text + SVG + PNG sheet"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "flowdesc-unlabelled": 1
+    },
+    "text": "flowdesc: 0 error(s), 1 warning(s), flowdesc_ready=True — SHIPS\n[flowdesc-unlabelled] unlabelled node(s): ['blank']"
+  }
+}

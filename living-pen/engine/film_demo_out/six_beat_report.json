@@ -1,0 +1,79 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "beats": 6,
+    "duration": 6.0,
+    "by_code": {},
+    "text": "six-beat story: 6 beat(s) over 6.0 s, 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 1,
+    "findings": [
+      {
+        "severity": "error",
+        "code": "six-beat-unknown-beat",
+        "message": "unknown beat 'twist' (one of come-in, get-ready, main-action, result-grows, finish-leave, aftermath)",
+        "hint": "rename it to one of the six beats or drop it"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-missing-beat",
+        "message": "beat 'aftermath' is missing",
+        "hint": "add the aftermath beat with its action and window"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-no-action",
+        "message": "beat 'get-ready' names no action",
+        "hint": "write one line saying what happens in this beat"
+      },
+      {
+        "severity": "warning",
+        "code": "six-beat-short-beat",
+        "message": "beat 'twist' lasts 0.10 s, under 0.3 s",
+        "hint": "a beat shorter than 0.3 s flashes past; give it room or fold it into its neighbour"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-gap",
+        "message": "the film starts at 0.200 s, but come-in must start at 0.0 s",
+        "hint": "start come-in at 0.0 s so nothing precedes the story"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-gap",
+        "message": "finish-leave starts at 2.000 s, 0.100 s after main-action ends (dead time between beats)",
+        "hint": "start finish-leave when main-action ends so the story never stalls"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-no-overlap",
+        "message": "result-grows 2.500..3.000 s never overlaps main-action 1.400..1.900 s",
+        "hint": "let the result start growing while the action is still running"
+      },
+      {
+        "severity": "error",
+        "code": "six-beat-main-action-short",
+        "message": "main-action lasts 0.50 s, shorter than come-in (0.60 s)",
+        "hint": "the main action is the heart of the film; give it at least as long as its lead-in"
+      }
+    ],
+    "beats": 6,
+    "duration": 5.0,
+    "by_code": {
+      "six-beat-unknown-beat": 1,
+      "six-beat-missing-beat": 1,
+      "six-beat-no-action": 1,
+      "six-beat-short-beat": 1,
+      "six-beat-gap": 2,
+      "six-beat-no-overlap": 1,
+      "six-beat-main-action-short": 1
+    },
+    "text": "six-beat story: 6 beat(s) over 5.0 s, 7 error(s), 1 warning(s) — BLOCKED\n[six-beat-unknown-beat] unknown beat 'twist' (one of come-in, get-ready, main-action, result-grows, finish-leave, aftermath)\n[six-beat-missing-beat] beat 'aftermath' is missing\n[six-beat-no-action] beat 'get-ready' names no action\n[six-beat-short-beat] beat 'twist' lasts 0.10 s, under 0.3 s\n[six-beat-gap] the film starts at 0.200 s, but come-in must start at 0.0 s\n[six-beat-gap] finish-leave starts at 2.000 s, 0.100 s after main-action ends (dead time between beats)\n[six-beat-no-overlap] result-grows 2.500..3.000 s never overlaps main-action 1.400..1.900 s\n[six-beat-main-action-short] main-action lasts 0.50 s, shorter than come-in (0.60 s)"
+  }
+}

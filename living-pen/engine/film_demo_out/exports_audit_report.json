@@ -1,0 +1,225 @@
+{
+  "before": {
+    "beat_sync": {
+      "exported_names": 77,
+      "missing_from_all": [
+        "score_beats",
+        "score_hit_times"
+      ],
+      "public_functions": 49,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 47
+    },
+    "film_audio": {
+      "exported_names": 78,
+      "missing_from_all": [],
+      "public_functions": 45,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 45
+    },
+    "film_camera": {
+      "exported_names": 30,
+      "missing_from_all": [
+        "camera_solve_plan",
+        "control_bundle_plan"
+      ],
+      "public_functions": 22,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 20
+    },
+    "film_character": {
+      "exported_names": 51,
+      "missing_from_all": [
+        "avatar_idle_pose",
+        "avatar_output_plan",
+        "avatar_part_plan",
+        "blend1d_weights",
+        "coedit_conflict_plan",
+        "coordinate_accuracy_check",
+        "duplicate_frame_plan",
+        "editable_scene_plan",
+        "face_anchor_check",
+        "history_stack_plan",
+        "illustration_layer_plan",
+        "inbetween_plan",
+        "layer_state_at",
+        "layer_timeline_plan",
+        "mesh_weight_plan",
+        "nine_slice_plan",
+        "pose_review_plan",
+        "shared_timeline_plan",
+        "shot_cache_plan",
+        "silhouette_iou",
+        "solo_visibility_plan",
+        "state_machine_plan",
+        "symbol_swap_plan",
+        "timeline_motion_value"
+      ],
+      "public_functions": 59,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 35
+    },
+    "film_check": {
+      "exported_names": 94,
+      "missing_from_all": [
+        "beat_frame_plan",
+        "cue_mark_audit",
+        "explainer_rubric_check",
+        "explainer_rubric_level",
+        "explainer_rubric_plan",
+        "explainer_rubric_report",
+        "explainer_rubric_text",
+        "flash_audit",
+        "karaoke_active",
+        "karaoke_cues",
+        "rerender_plan",
+        "shutter_subframe_plan",
+        "what_if_stills_check"
+      ],
+      "public_functions": 57,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 44
+    },
+    "film_composite": {
+      "exported_names": 44,
+      "missing_from_all": [],
+      "public_functions": 35,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 35
+    },
+    "film_export": {
+      "exported_names": 41,
+      "missing_from_all": [],
+      "public_functions": 22,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 22
+    },
+    "film_lighting": {
+      "exported_names": 19,
+      "missing_from_all": [],
+      "public_functions": 14,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 14
+    },
+    "film_pipeline": {
+      "exported_names": 474,
+      "missing_from_all": [],
+      "public_functions": 404,
+      "stale_in_all": [
+        "LAUNCH_PACKS"
+      ],
+      "star_import_error": "AttributeError: module 'film_pipeline' has no attribute 'LAUNCH_PACKS'",
+      "star_import_exposes": 233
+    },
+    "film_typography": {
+      "exported_names": 83,
+      "missing_from_all": [
+        "arabic_shaping_conformance_check",
+        "arabic_shaping_conformance_plan",
+        "arabic_shaping_conformance_report",
+        "arabic_shaping_conformance_text",
+        "caption_qc_plan",
+        "kinetic_phrase_check",
+        "subtitle_format_loss_plan"
+      ],
+      "public_functions": 38,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 31
+    }
+  },
+  "before_total_missing": 48,
+  "before_total_stale": 1,
+  "modules": {
+    "beat_sync": {
+      "exported_names": 79,
+      "missing_from_all": [],
+      "public_functions": 49,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 49
+    },
+    "film_audio": {
+      "exported_names": 78,
+      "missing_from_all": [],
+      "public_functions": 45,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 45
+    },
+    "film_camera": {
+      "exported_names": 32,
+      "missing_from_all": [],
+      "public_functions": 22,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 22
+    },
+    "film_character": {
+      "exported_names": 75,
+      "missing_from_all": [],
+      "public_functions": 59,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 59
+    },
+    "film_check": {
+      "exported_names": 107,
+      "missing_from_all": [],
+      "public_functions": 57,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 57
+    },
+    "film_composite": {
+      "exported_names": 44,
+      "missing_from_all": [],
+      "public_functions": 35,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 35
+    },
+    "film_export": {
+      "exported_names": 41,
+      "missing_from_all": [],
+      "public_functions": 22,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 22
+    },
+    "film_lighting": {
+      "exported_names": 19,
+      "missing_from_all": [],
+      "public_functions": 14,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 14
+    },
+    "film_pipeline": {
+      "exported_names": 474,
+      "missing_from_all": [],
+      "public_functions": 404,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 404
+    },
+    "film_typography": {
+      "exported_names": 90,
+      "missing_from_all": [],
+      "public_functions": 38,
+      "stale_in_all": [],
+      "star_import_error": null,
+      "star_import_exposes": 38
+    }
+  },
+  "total_missing": 0,
+  "total_stale": 0
+}

@@ -1,0 +1,162 @@
+{
+  "duration_seconds": 40.0,
+  "lines": [
+    {
+      "text": "وحبك قد عنيا",
+      "start_seconds": 2.0,
+      "end_seconds": 5.0
+    },
+    {
+      "text": "حتى أكتر منها شوية",
+      "start_seconds": 5.8,
+      "end_seconds": 8.8
+    },
+    {
+      "text": "واسألها انت وحلفها",
+      "start_seconds": 10.8,
+      "end_seconds": 13.8
+    },
+    {
+      "text": "على طول هتقولك هي",
+      "start_seconds": 23.8,
+      "end_seconds": 26.8
+    },
+    {
+      "text": "انت وبس اللي حبيبي",
+      "start_seconds": 29.8,
+      "end_seconds": 32.8
+    },
+    {
+      "text": "من وجودك",
+      "start_seconds": 35.8,
+      "end_seconds": 38.8
+    }
+  ],
+  "treatments": [
+    {
+      "gap_index": 0,
+      "kind": "intro",
+      "start_seconds": 0.0,
+      "end_seconds": 2.0,
+      "duration_seconds": 2.0,
+      "class": "compact-answer",
+      "new_scene": false,
+      "phases": [
+        "compact-answer",
+        "causal-setup"
+      ]
+    },
+    {
+      "gap_index": 1,
+      "kind": "interlude",
+      "start_seconds": 5.0,
+      "end_seconds": 5.8,
+      "duration_seconds": 0.8,
+      "class": "finish-in-shot",
+      "new_scene": false,
+      "phases": []
+    },
+    {
+      "gap_index": 2,
+      "kind": "interlude",
+      "start_seconds": 8.8,
+      "end_seconds": 10.8,
+      "duration_seconds": 2.0,
+      "class": "compact-answer",
+      "new_scene": false,
+      "phases": [
+        "compact-answer",
+        "causal-setup"
+      ]
+    },
+    {
+      "gap_index": 3,
+      "kind": "interlude",
+      "start_seconds": 13.8,
+      "end_seconds": 23.8,
+      "duration_seconds": 10.0,
+      "class": "multi-shot",
+      "new_scene": true,
+      "phases": [
+        "inherited-question",
+        "setup",
+        "development",
+        "payoff",
+        "handoff",
+        "layout-refresh"
+      ]
+    },
+    {
+      "gap_index": 4,
+      "kind": "interlude",
+      "start_seconds": 26.8,
+      "end_seconds": 29.8,
+      "duration_seconds": 3.0,
+      "class": "mini-shot",
+      "new_scene": true,
+      "phases": [
+        "inherited-question",
+        "setup",
+        "development",
+        "payoff",
+        "handoff"
+      ]
+    },
+    {
+      "gap_index": 5,
+      "kind": "interlude",
+      "start_seconds": 32.8,
+      "end_seconds": 35.8,
+      "duration_seconds": 3.0,
+      "class": "mini-shot",
+      "new_scene": true,
+      "phases": [
+        "inherited-question",
+        "setup",
+        "development",
+        "payoff",
+        "handoff"
+      ]
+    },
+    {
+      "gap_index": 6,
+      "kind": "outro",
+      "start_seconds": 38.8,
+      "end_seconds": 40.0,
+      "duration_seconds": 1.2,
+      "class": "closure",
+      "new_scene": false,
+      "phases": [
+        "hold",
+        "resolve",
+        "fade"
+      ]
+    }
+  ],
+  "coverage": 1.0,
+  "plan_ok": true,
+  "check_good_passed": true,
+  "check_bad_passed": false,
+  "check_bad_findings": [
+    {
+      "rule": "dead_time",
+      "severity": "warning",
+      "start_s": 0.0,
+      "end_s": 40.0,
+      "node": "s1",
+      "message": "shot lasts 40.0s with no camera move, layer or note",
+      "hint": "Add a camera move, a text layer, or cut the shot shorter."
+    },
+    {
+      "rule": "lyric_gap_treatment",
+      "severity": "error",
+      "start_s": 13.8,
+      "end_s": 23.8,
+      "node": "",
+      "message": "gap 3: gap is missing required field 'motif_reuse' for class 'multi-shot'",
+      "hint": "fix the gap treatment plan in film_pipeline"
+    }
+  ],
+  "sheet": "gap_treatment_sheet.png",
+  "sheet_sha256": "ec824f2807a5e68d74ac9cb44104bcd48b16e96b4c40f9af33e2e8901b759242"
+}

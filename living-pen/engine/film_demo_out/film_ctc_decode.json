@@ -1,0 +1,467 @@
+{
+  "good": {
+    "status": "completed",
+    "frame_count": 28,
+    "frame_seconds": 0.08,
+    "duration_s": 2.24,
+    "blank": "<blank>",
+    "token_kind": "word",
+    "blank_frames": 7,
+    "blank_share": 0.25,
+    "emitted_tokens": [
+      {
+        "token": "اللهم",
+        "start_frame": 0,
+        "end_frame": 2,
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "اشرح",
+        "start_frame": 4,
+        "end_frame": 6,
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 8,
+        "end_frame": 10,
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "صدري",
+        "start_frame": 12,
+        "end_frame": 14,
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "ويسر",
+        "start_frame": 16,
+        "end_frame": 18,
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 20,
+        "end_frame": 22,
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "أمري",
+        "start_frame": 24,
+        "end_frame": 26,
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "prob": 0.9,
+        "min_margin": 0.85
+      }
+    ],
+    "words": [
+      {
+        "word": "اللهم",
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "اشرح",
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "صدري",
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "ويسر",
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "أمري",
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      }
+    ],
+    "word_count": 7,
+    "text": "اللهم اشرح لي صدري ويسر لي أمري",
+    "mean_ctc_score": 0.9,
+    "low_confidence_words": 0,
+    "low_confidence_share": 0.0,
+    "mean_entropy": 0.285652,
+    "decoder_word_count": 7,
+    "decoder_agreement": 1.0,
+    "source": {
+      "engine": "pen-ctc-head",
+      "licence": "Apache-2.0",
+      "wer_percent": 14.7,
+      "fallback_share": 0.0
+    },
+    "sha256": "1c037cdcde789f194fbfd0a52bac5f0634ff70b85da088c68170877bcc7f6ee0"
+  },
+  "warn": {
+    "status": "completed",
+    "frame_count": 28,
+    "frame_seconds": 0.08,
+    "duration_s": 2.24,
+    "blank": "<blank>",
+    "token_kind": "word",
+    "blank_frames": 7,
+    "blank_share": 0.25,
+    "emitted_tokens": [
+      {
+        "token": "اللهم",
+        "start_frame": 0,
+        "end_frame": 2,
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "اشرح",
+        "start_frame": 4,
+        "end_frame": 6,
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 8,
+        "end_frame": 10,
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "صدري",
+        "start_frame": 12,
+        "end_frame": 14,
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "ويسر",
+        "start_frame": 16,
+        "end_frame": 18,
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 20,
+        "end_frame": 22,
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "أمري",
+        "start_frame": 24,
+        "end_frame": 26,
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "prob": 0.9,
+        "min_margin": 0.85
+      }
+    ],
+    "words": [
+      {
+        "word": "اللهم",
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "اشرح",
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "صدري",
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "ويسر",
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "أمري",
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      }
+    ],
+    "word_count": 7,
+    "text": "اللهم اشرح لي صدري ويسر لي أمري",
+    "mean_ctc_score": 0.9,
+    "low_confidence_words": 0,
+    "low_confidence_share": 0.0,
+    "mean_entropy": 0.285652,
+    "decoder_word_count": 7,
+    "decoder_agreement": 1.0,
+    "source": {
+      "engine": "pen-ctc-head",
+      "licence": "Apache-2.0",
+      "wer_percent": 24.0,
+      "fallback_share": 0.1
+    },
+    "sha256": "7d96ae799d983616c27dd77fa2c49c358d2e56629a91ffd291fdea22a92be2cc"
+  },
+  "bad": {
+    "status": "completed",
+    "frame_count": 28,
+    "frame_seconds": 0.08,
+    "duration_s": 2.24,
+    "blank": "<blank>",
+    "token_kind": "word",
+    "blank_frames": 7,
+    "blank_share": 0.25,
+    "emitted_tokens": [
+      {
+        "token": "اللهم",
+        "start_frame": 0,
+        "end_frame": 2,
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "اشرح",
+        "start_frame": 4,
+        "end_frame": 6,
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 8,
+        "end_frame": 10,
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "صدري",
+        "start_frame": 12,
+        "end_frame": 14,
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "ويسر",
+        "start_frame": 16,
+        "end_frame": 18,
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "لي",
+        "start_frame": 20,
+        "end_frame": 22,
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "prob": 0.9,
+        "min_margin": 0.85
+      },
+      {
+        "token": "أمري",
+        "start_frame": 24,
+        "end_frame": 26,
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "prob": 0.9,
+        "min_margin": 0.85
+      }
+    ],
+    "words": [
+      {
+        "word": "اللهم",
+        "start_s": 0.0,
+        "end_s": 0.24,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "اشرح",
+        "start_s": 0.32,
+        "end_s": 0.56,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 0.64,
+        "end_s": 0.88,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "صدري",
+        "start_s": 0.96,
+        "end_s": 1.2,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "ويسر",
+        "start_s": 1.28,
+        "end_s": 1.52,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "لي",
+        "start_s": 1.6,
+        "end_s": 1.84,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      },
+      {
+        "word": "أمري",
+        "start_s": 1.92,
+        "end_s": 2.16,
+        "token_count": 1,
+        "ctc_score": 0.9,
+        "decoder_prob": 0.95,
+        "low_confidence": false
+      }
+    ],
+    "word_count": 7,
+    "text": "اللهم اشرح لي صدري ويسر لي أمري",
+    "mean_ctc_score": 0.9,
+    "low_confidence_words": 0,
+    "low_confidence_share": 0.0,
+    "mean_entropy": 0.285652,
+    "decoder_word_count": 7,
+    "decoder_agreement": 1.0,
+    "source": {
+      "engine": "pen-ctc-head",
+      "licence": "Apache-2.0",
+      "wer_percent": 38.0,
+      "fallback_share": 0.0
+    },
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

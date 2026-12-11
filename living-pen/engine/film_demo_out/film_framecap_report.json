@@ -1,0 +1,262 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "framecap_ready": true,
+    "complete": true,
+    "framecap_verified": true,
+    "facts": {
+      "jobs": 3,
+      "total_frames": 240,
+      "captured_frames": 240,
+      "missed_count": 0,
+      "est_total_bytes": 470292480,
+      "sha256": "26cb3a1df4085654b425c9a7bfe2fa59ab6bfa84504233594f10dadcf2a668f5"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scheduled",
+        "quantised",
+        "named",
+        "sized",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "jobs, per-frame capture schedule"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "grid quantise, dedupe, missed named"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "filename pattern, collisions, unsafe"
+        },
+        {
+          "stage": "sized",
+          "status": "covered",
+          "note": "scaled pixels, format size estimate"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "framecap: 0 error(s), 0 warning(s), framecap_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "framecap-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (givemotion/givemotion MIT per listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "framecap-outside",
+        "severity": "error",
+        "message": "job(s) ['outro'] outside the timeline",
+        "hint": "keep jobs inside the duration",
+        "guarantee": "scheduled"
+      }
+    ],
+    "waived": [],
+    "framecap_ready": false,
+    "complete": true,
+    "framecap_verified": true,
+    "facts": {
+      "jobs": 3,
+      "total_frames": 240,
+      "captured_frames": 285,
+      "missed_count": 0,
+      "est_total_bytes": 487088640,
+      "sha256": "566c791b42cedbefad9126676d408d5d849b9d6857f22393b3bc20e066d3dc49"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scheduled",
+        "quantised",
+        "named",
+        "sized",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "jobs, per-frame capture schedule"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "grid quantise, dedupe, missed named"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "filename pattern, collisions, unsafe"
+        },
+        {
+          "stage": "sized",
+          "status": "covered",
+          "note": "scaled pixels, format size estimate"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "framecap-licence": 1,
+      "framecap-outside": 1
+    },
+    "text": "framecap: 2 error(s), 0 warning(s), framecap_ready=False — BLOCKED\n[framecap-licence] licence 'MIT' is not contract-only (givemotion/givemotion MIT per listing only, unverified; host outside, no code copied)\n[framecap-outside] job(s) ['outro'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "framecap-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled job(s) ['intro', 'demo', 'outro']",
+        "hint": "label every capture job",
+        "guarantee": "scheduled"
+      }
+    ],
+    "waived": [],
+    "framecap_ready": true,
+    "complete": true,
+    "framecap_verified": true,
+    "facts": {
+      "jobs": 3,
+      "total_frames": 240,
+      "captured_frames": 240,
+      "missed_count": 0,
+      "est_total_bytes": 470292480,
+      "sha256": "35d5e49501e04d1dac7113a33b2f7f1c80eb6a72e37a03c9f550699c642ec582"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scheduled",
+        "quantised",
+        "named",
+        "sized",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scheduled",
+          "status": "covered",
+          "note": "jobs, per-frame capture schedule"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "grid quantise, dedupe, missed named"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "filename pattern, collisions, unsafe"
+        },
+        {
+          "stage": "sized",
+          "status": "covered",
+          "note": "scaled pixels, format size estimate"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "framecap-unlabelled": 1
+    },
+    "text": "framecap: 0 error(s), 1 warning(s), framecap_ready=True — SHIPS\n[framecap-unlabelled] unlabelled job(s) ['intro', 'demo', 'outro']"
+  },
+  "at_4_0s": {
+    "t": 4.0,
+    "frame": 120,
+    "covering_jobs": [
+      "demo"
+    ],
+    "captured": true,
+    "entries": [
+      {
+        "frame": 120,
+        "t": 4.0,
+        "job_id": "demo",
+        "filename": "demo_000120.png",
+        "format": "png",
+        "width_px": 1080,
+        "height_px": 1920,
+        "est_bytes": 2488320,
+        "requested_t": 4.0,
+        "quantise_error_ms": 0.0
+      }
+    ]
+  }
+}

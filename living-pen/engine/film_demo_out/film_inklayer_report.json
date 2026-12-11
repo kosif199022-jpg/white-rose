@@ -1,0 +1,231 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "inklayer_ready": true,
+    "complete": true,
+    "inklayer_verified": true,
+    "facts": {
+      "existing_count": 3,
+      "human_count": 3,
+      "agent_count": 3,
+      "merged_count": 6,
+      "human_arc": 1931.905,
+      "agent_arc": 683.795,
+      "agent_arc_ratio": 0.3539,
+      "human_preserved": true,
+      "ctrl_z_steps": 3,
+      "sha256": "0ff25065d73c10ddc7dbc122ff6d1fc2eb54d0126bb7e0144af94adac172f70e"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-all",
+          "status": "covered",
+          "note": "all strokes, unique ids"
+        },
+        {
+          "stage": "add-only",
+          "status": "covered",
+          "note": "fresh ids, append only"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "snapshot",
+          "status": "covered",
+          "note": "hash pinned, rollback"
+        },
+        {
+          "stage": "undo",
+          "status": "covered",
+          "note": "named receipt, Ctrl+Z"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "inklayer: 0 error(s), 0 warning(s), inklayer_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "inklayer-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the host application stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "inklayer-invalid-input",
+        "severity": "error",
+        "message": "snapshot-before-edit is required; refusing to draw on a shared layer without rollback",
+        "hint": "read all existing strokes, append agent strokes with fresh ids, snapshot on",
+        "guarantee": "add-only"
+      }
+    ],
+    "waived": [],
+    "inklayer_ready": false,
+    "complete": true,
+    "inklayer_verified": false,
+    "facts": {},
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-all",
+          "status": "covered",
+          "note": "all strokes, unique ids"
+        },
+        {
+          "stage": "add-only",
+          "status": "covered",
+          "note": "fresh ids, append only"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "snapshot",
+          "status": "covered",
+          "note": "hash pinned, rollback"
+        },
+        {
+          "stage": "undo",
+          "status": "covered",
+          "note": "named receipt, Ctrl+Z"
+        }
+      ]
+    },
+    "by_code": {
+      "inklayer-licence": 1,
+      "inklayer-invalid-input": 1
+    },
+    "text": "inklayer: 2 error(s), 0 warning(s), inklayer_ready=False — BLOCKED\n[inklayer-licence] licence 'GPL-3.0' is not the declared MIT\n[inklayer-invalid-input] snapshot-before-edit is required; refusing to draw on a shared layer without rollback"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "inklayer-pressure-missing",
+        "severity": "warning",
+        "message": "2 agent point(s) without pressure; 0.5 assumed",
+        "hint": "send [x, y, pressure] brush points",
+        "guarantee": "add-only"
+      },
+      {
+        "code": "inklayer-no-live-bridge",
+        "severity": "warning",
+        "message": "live bridge off; strokes will not show in the open window for Ctrl+Z review",
+        "hint": "enable the live bridge or review the merged layer before saving",
+        "guarantee": "undo"
+      }
+    ],
+    "waived": [],
+    "inklayer_ready": true,
+    "complete": true,
+    "inklayer_verified": true,
+    "facts": {
+      "existing_count": 3,
+      "human_count": 3,
+      "agent_count": 3,
+      "merged_count": 6,
+      "human_arc": 1931.905,
+      "agent_arc": 683.795,
+      "agent_arc_ratio": 0.3539,
+      "human_preserved": true,
+      "ctrl_z_steps": 3,
+      "sha256": "ff55b04fa7bb83d70e8ca63ea2060bd647b0a9c2702bd69a7e52879b60964b4f"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "read-all",
+        "add-only",
+        "preserved",
+        "snapshot",
+        "undo"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "read-all",
+          "status": "covered",
+          "note": "all strokes, unique ids"
+        },
+        {
+          "stage": "add-only",
+          "status": "covered",
+          "note": "fresh ids, append only"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "human sha before/after"
+        },
+        {
+          "stage": "snapshot",
+          "status": "covered",
+          "note": "hash pinned, rollback"
+        },
+        {
+          "stage": "undo",
+          "status": "covered",
+          "note": "named receipt, Ctrl+Z"
+        }
+      ]
+    },
+    "by_code": {
+      "inklayer-pressure-missing": 1,
+      "inklayer-no-live-bridge": 1
+    },
+    "text": "inklayer: 0 error(s), 2 warning(s), inklayer_ready=True — SHIPS\n[inklayer-pressure-missing] 2 agent point(s) without pressure; 0.5 assumed\n[inklayer-no-live-bridge] live bridge off; strokes will not show in the open window for Ctrl+Z review"
+  }
+}

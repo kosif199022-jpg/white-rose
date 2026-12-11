@@ -1,0 +1,162 @@
+{
+  "title": "dawn-demo",
+  "duration_s": 8.0,
+  "workers": 2,
+  "max_drift_s": 0.5,
+  "max_retime": 0.15,
+  "max_cps": 20.0,
+  "min_gap_s": 0.08,
+  "lines": [
+    {
+      "id": "l1",
+      "label": "greet",
+      "text": "Good morning friend",
+      "scene": "sc1",
+      "voice": "narrator",
+      "slot_start_s": 0.0,
+      "slot_end_s": 3.0,
+      "slot_s": 3.0,
+      "take_s": 2.8,
+      "job_s": 4.0,
+      "fit_ratio": 0.933333,
+      "retime": 0.071429,
+      "placed_start_s": 0.0,
+      "placed_end_s": 2.8,
+      "drift_s": 0.0,
+      "scene_overflow_s": 0.0,
+      "cps": 6.333333,
+      "outside": false
+    },
+    {
+      "id": "l2",
+      "label": "steps",
+      "text": "Learn three steps",
+      "scene": "sc1",
+      "voice": "narrator",
+      "slot_start_s": 3.0,
+      "slot_end_s": 5.5,
+      "slot_s": 2.5,
+      "take_s": 2.4,
+      "job_s": 6.0,
+      "fit_ratio": 0.96,
+      "retime": 0.041667,
+      "placed_start_s": 3.0,
+      "placed_end_s": 5.4,
+      "drift_s": 0.0,
+      "scene_overflow_s": 0.0,
+      "cps": 6.8,
+      "outside": false
+    },
+    {
+      "id": "l3",
+      "label": "close",
+      "text": "See you tomorrow",
+      "scene": "sc2",
+      "voice": "narrator",
+      "slot_start_s": 5.5,
+      "slot_end_s": 8.0,
+      "slot_s": 2.5,
+      "take_s": 2.3,
+      "job_s": 2.0,
+      "fit_ratio": 0.92,
+      "retime": 0.086957,
+      "placed_start_s": 5.5,
+      "placed_end_s": 7.8,
+      "drift_s": 0.0,
+      "scene_overflow_s": 0.0,
+      "cps": 6.4,
+      "outside": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc1",
+      "start_s": 0.0,
+      "end_s": 5.5,
+      "label": "desk",
+      "outside": false
+    },
+    {
+      "id": "sc2",
+      "start_s": 5.5,
+      "end_s": 8.0,
+      "label": "door",
+      "outside": false
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "text": "good morning friend",
+      "words_per_s": 0.75
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "text": "learn steps see you",
+      "words_per_s": 1.0
+    }
+  ],
+  "schedule": [
+    {
+      "line": "l1",
+      "worker": 0,
+      "start_s": 0.0,
+      "end_s": 4.0
+    },
+    {
+      "line": "l2",
+      "worker": 1,
+      "start_s": 0.0,
+      "end_s": 6.0
+    },
+    {
+      "line": "l3",
+      "worker": 0,
+      "start_s": 4.0,
+      "end_s": 6.0
+    }
+  ],
+  "stats": {
+    "lines": 3,
+    "scenes": 2,
+    "captions": 2,
+    "voices": [
+      "narrator"
+    ],
+    "missing_take": [],
+    "unknown_scene": [],
+    "duplicate_lines": [],
+    "duplicate_scenes": [],
+    "outside_lines": [],
+    "outside_scenes": [],
+    "unlabelled_lines": [],
+    "unlabelled_scenes": [],
+    "empty_text": [],
+    "drift_over": [],
+    "max_drift_s": 0.0,
+    "final_drift_s": 0.0,
+    "retime_over": [],
+    "scene_overflow": [],
+    "fast_reading": [],
+    "max_cps": 6.8,
+    "slot_coverage": 1.0,
+    "placed_coverage": 0.9375,
+    "serial_job_s": 12.0,
+    "makespan_s": 6.0,
+    "speedup": 2.0,
+    "worker_loads_s": [
+      6.0,
+      6.0
+    ],
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "overlaps": [],
+    "out_of_order": 0,
+    "duplicate_starts": 0,
+    "no_lines": false,
+    "no_scenes": false
+  },
+  "sha256": "5dfaa7e08862d6b8ce33710ae0215087f73e94516106bb1f56ceca9690e99716"
+}

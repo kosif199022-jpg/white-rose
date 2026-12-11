@@ -1,0 +1,130 @@
+{
+  "good": {
+    "format": "living-pen-wb-paint/1",
+    "board": [
+      1600,
+      900
+    ],
+    "regions": 6,
+    "groups": 4,
+    "duration_s": 10.0,
+    "draw_s": 7.0,
+    "hold_s": 3.0,
+    "travel_px": 2978.6,
+    "travel_unrefined_px": 3724.8,
+    "travel_saved_px": 746.1,
+    "paint_order": [
+      "face",
+      "braid",
+      "scarf",
+      "book",
+      "sky",
+      "grass"
+    ],
+    "group_kinds": [
+      "character",
+      "prop",
+      "background",
+      "background"
+    ],
+    "check": {
+      "findings": [],
+      "errors": 0,
+      "warnings": 0,
+      "ok": true
+    },
+    "passed": true
+  },
+  "bad": {
+    "format": "living-pen-wb-paint/1",
+    "board": [
+      1600,
+      900
+    ],
+    "regions": 6,
+    "groups": 4,
+    "duration_s": 10.0,
+    "draw_s": 7.0,
+    "hold_s": 3.0,
+    "travel_px": 2978.6,
+    "travel_unrefined_px": 3724.8,
+    "travel_saved_px": 746.1,
+    "paint_order": [
+      "face",
+      "braid",
+      "scarf",
+      "book",
+      "sky",
+      "grass"
+    ],
+    "group_kinds": [
+      "background",
+      "character",
+      "prop",
+      "background"
+    ],
+    "check": {
+      "findings": [
+        {
+          "severity": "error",
+          "code": "paint-order",
+          "message": "group 'g0' (character) is painted before an earlier-kind group",
+          "hint": "paint characters first, then props, then background"
+        },
+        {
+          "severity": "error",
+          "code": "ink-split",
+          "message": "group 'g0' mixes ink-boundary and open regions",
+          "hint": "split the group on its ink lines: one group per side of the ink"
+        },
+        {
+          "severity": "warning",
+          "code": "background-order",
+          "message": "background groups are not left-to-right",
+          "hint": "paint background clusters left to right"
+        }
+      ],
+      "errors": 2,
+      "warnings": 1,
+      "ok": false
+    },
+    "passed": false
+  },
+  "frames": {
+    "mid": {
+      "t": 3.5,
+      "duration_s": 10.0,
+      "phase": "ink",
+      "group": "g2",
+      "region": "sky",
+      "progress": 0.35,
+      "hand": [
+        433.3,
+        611.1
+      ],
+      "painted": [
+        "face",
+        "braid",
+        "scarf",
+        "book"
+      ]
+    },
+    "end": {
+      "t": 10.0,
+      "duration_s": 10.0,
+      "phase": "done",
+      "group": null,
+      "region": null,
+      "progress": 1.0,
+      "hand": null,
+      "painted": [
+        "face",
+        "braid",
+        "scarf",
+        "book",
+        "sky",
+        "grass"
+      ]
+    }
+  }
+}

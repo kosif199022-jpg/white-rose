@@ -1,0 +1,19 @@
+# springcam dawn-demo source 14.000s -> output 7.550s (saved 6.450s, 1.85x) idle>1.2s @4x spring k=30 zeta=0.9 zoom 1.80x sha 85e63f0943919aec
+segment source 0.000..0.500 -> output 0.000..0.500 idle 0.000s saved 0.000s
+segment source 0.500..1.000 -> output 0.500..1.000 idle 0.000s saved 0.000s
+segment source 1.000..6.000 -> output 1.000..3.150 idle 3.800s saved 2.850s
+segment source 6.000..6.800 -> output 3.150..3.950 idle 0.000s saved 0.000s
+segment source 6.800..12.000 -> output 3.950..6.150 idle 4.000s saved 3.000s
+segment source 12.000..14.000 -> output 6.150..7.550 idle 0.800s saved 0.600s
+target target-1 t=0.500 centre 340,275 scale 1.80x clicks event-1,event-2 open
+target target-2 t=3.950 centre 1250,420 scale 1.80x clicks event-4 export
+target target-3 t=6.150 centre 1500,800 scale 1.80x clicks event-5 publish
+key event-3 t=3.150 Cmd+K
+t 0.000 source 0.000 target None scale 1.00x speed 0px/s
+t 1.000 source 1.000 target target-1 scale 1.68x speed 524px/s
+t 2.000 source 2.000 target target-1 scale 1.80x speed 3px/s
+t 3.000 source 5.400 target target-1 scale 1.80x speed 0px/s
+t 4.000 source 6.850 target target-2 scale 1.80x speed 1509px/s
+t 5.000 source 7.850 target target-2 scale 1.80x speed 53px/s
+t 6.000 source 11.400 target target-2 scale 1.80x speed 0px/s
+t 7.000 source 12.850 target target-3 scale 1.80x speed 74px/s

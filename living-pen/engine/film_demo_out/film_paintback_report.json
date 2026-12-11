@@ -1,0 +1,234 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "paintback_ready": true,
+    "complete": true,
+    "paintback_verified": true,
+    "facts": {
+      "step_count": 7,
+      "blind_steps": 0,
+      "seen_steps": 7,
+      "blind_ratio": 0.0,
+      "undo_count": 1,
+      "noop_steps": 2,
+      "final_ink_coverage": 0.5556,
+      "human_layer_count": 1,
+      "final_picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+      "sha256": "66ed0499ad453cca13707cf4cca3e59e5c57f42011b0f327edf631641bb446d2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "picture-back",
+        "seen-before-next",
+        "human-locked",
+        "undoable",
+        "live-local"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "picture-back",
+          "status": "covered",
+          "note": "PNG sha + changed + coverage"
+        },
+        {
+          "stage": "seen-before-next",
+          "status": "covered",
+          "note": "seen_sha chain, blind counted"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human/locked refuse writes"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "exact layer-stack restore"
+        },
+        {
+          "stage": "live-local",
+          "status": "covered",
+          "note": "localhost only"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "paintback: 0 error(s), 0 warning(s), paintback_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "paintback-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the paint host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "paintback-blind-batch",
+        "severity": "error",
+        "message": "100% of steps never saw the returned picture",
+        "hint": "look at each returned picture before the next tool call",
+        "guarantee": "seen-before-next"
+      }
+    ],
+    "waived": [],
+    "paintback_ready": false,
+    "complete": true,
+    "paintback_verified": true,
+    "facts": {
+      "step_count": 7,
+      "blind_steps": 6,
+      "seen_steps": 0,
+      "blind_ratio": 1.0,
+      "undo_count": 1,
+      "noop_steps": 2,
+      "final_ink_coverage": 0.5556,
+      "human_layer_count": 1,
+      "final_picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+      "sha256": "e39bca845184130c7c5fc86bda2e7429fed98a3d275ceac6cc6d54403451e8d6"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "picture-back",
+        "seen-before-next",
+        "human-locked",
+        "undoable",
+        "live-local"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "picture-back",
+          "status": "covered",
+          "note": "PNG sha + changed + coverage"
+        },
+        {
+          "stage": "seen-before-next",
+          "status": "covered",
+          "note": "seen_sha chain, blind counted"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human/locked refuse writes"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "exact layer-stack restore"
+        },
+        {
+          "stage": "live-local",
+          "status": "covered",
+          "note": "localhost only"
+        }
+      ]
+    },
+    "by_code": {
+      "paintback-licence": 1,
+      "paintback-blind-batch": 1
+    },
+    "text": "paintback: 2 error(s), 0 warning(s), paintback_ready=False — BLOCKED\n[paintback-licence] licence 'GPL-3.0' is not the declared MIT\n[paintback-blind-batch] 100% of steps never saw the returned picture"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "paintback-no-live-view",
+        "severity": "warning",
+        "message": "no live localhost view; the human cannot watch the canvas",
+        "hint": "declare the localhost live view or review the journal",
+        "guarantee": "live-local"
+      }
+    ],
+    "waived": [],
+    "paintback_ready": true,
+    "complete": true,
+    "paintback_verified": true,
+    "facts": {
+      "step_count": 7,
+      "blind_steps": 0,
+      "seen_steps": 7,
+      "blind_ratio": 0.0,
+      "undo_count": 1,
+      "noop_steps": 2,
+      "final_ink_coverage": 0.5556,
+      "human_layer_count": 1,
+      "final_picture_sha256": "7fe03cd4b6870248e0798678ca51dddb6943f11301a3f4ea7bca8ec6ca09909a",
+      "sha256": "a85ae77b42cdf9535ea6f5e240d2e734839ebc373b38ba7ad667b056dbf61dcc"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "picture-back",
+        "seen-before-next",
+        "human-locked",
+        "undoable",
+        "live-local"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "picture-back",
+          "status": "covered",
+          "note": "PNG sha + changed + coverage"
+        },
+        {
+          "stage": "seen-before-next",
+          "status": "covered",
+          "note": "seen_sha chain, blind counted"
+        },
+        {
+          "stage": "human-locked",
+          "status": "covered",
+          "note": "human/locked refuse writes"
+        },
+        {
+          "stage": "undoable",
+          "status": "covered",
+          "note": "exact layer-stack restore"
+        },
+        {
+          "stage": "live-local",
+          "status": "covered",
+          "note": "localhost only"
+        }
+      ]
+    },
+    "by_code": {
+      "paintback-no-live-view": 1
+    },
+    "text": "paintback: 0 error(s), 1 warning(s), paintback_ready=True — SHIPS\n[paintback-no-live-view] no live localhost view; the human cannot watch the canvas"
+  }
+}

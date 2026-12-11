@@ -1,0 +1,274 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "moviebarcode_ready": true,
+    "complete": true,
+    "moviebarcode_verified": true,
+    "facts": {
+      "samples": 6,
+      "tiling_coverage": 1.0,
+      "mean_saturation": 0.630854,
+      "abrupt_cuts": 0,
+      "sha256": "56da269f0da630ff6e827c427d229c06dce7c25000f9da7df668ee1bd48cf15c"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "barcode, contract-only licence"
+        },
+        {
+          "stage": "samples",
+          "status": "covered",
+          "note": "ids, spans, dominant weight measured"
+        },
+        {
+          "stage": "colour",
+          "status": "covered",
+          "note": "HSL/HSV, luminance, family, temperature"
+        },
+        {
+          "stage": "barcode",
+          "status": "covered",
+          "note": "strip geometry, gaps, overlaps"
+        },
+        {
+          "stage": "signature",
+          "status": "covered",
+          "note": "hue histogram, weighted means, clusters"
+        },
+        {
+          "stage": "transitions",
+          "status": "covered",
+          "note": "deltas, abrupt cuts, low-sat runs"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "moviebarcode: 0 error(s), 0 warning(s), moviebarcode_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "moviebarcode-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (shreyanbruh/moviesigdb, PyPI moviesigdb 0.1.0, licence UNVERIFIED; house pattern keeps the host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "moviebarcode-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "moviebarcode_ready": false,
+    "complete": true,
+    "moviebarcode_verified": true,
+    "facts": {
+      "samples": 6,
+      "tiling_coverage": 1.0,
+      "mean_saturation": 0.630854,
+      "abrupt_cuts": 0,
+      "sha256": "eafac00be37b07e3a08069e6957ca76d9fc2606d17e7f644fce3ad766c6f402a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "barcode, contract-only licence"
+        },
+        {
+          "stage": "samples",
+          "status": "covered",
+          "note": "ids, spans, dominant weight measured"
+        },
+        {
+          "stage": "colour",
+          "status": "covered",
+          "note": "HSL/HSV, luminance, family, temperature"
+        },
+        {
+          "stage": "barcode",
+          "status": "covered",
+          "note": "strip geometry, gaps, overlaps"
+        },
+        {
+          "stage": "signature",
+          "status": "covered",
+          "note": "hue histogram, weighted means, clusters"
+        },
+        {
+          "stage": "transitions",
+          "status": "covered",
+          "note": "deltas, abrupt cuts, low-sat runs"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "moviebarcode-licence": 1,
+      "moviebarcode-caption-coverage": 1
+    },
+    "text": "moviebarcode: 2 error(s), 0 warning(s), moviebarcode_ready=False — BLOCKED\n[moviebarcode-licence] licence 'MIT' is not contract-only (shreyanbruh/moviesigdb, PyPI moviesigdb 0.1.0, licence UNVERIFIED; house pattern keeps the host outside, no code copied)\n[moviebarcode-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "moviebarcode-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']",
+        "hint": "label every sample",
+        "guarantee": "samples"
+      }
+    ],
+    "waived": [],
+    "moviebarcode_ready": true,
+    "complete": true,
+    "moviebarcode_verified": true,
+    "facts": {
+      "samples": 6,
+      "tiling_coverage": 1.0,
+      "mean_saturation": 0.630854,
+      "abrupt_cuts": 0,
+      "sha256": "39f98d310bed5d716b256f1c321e13eccb7dad30ca92a8ee76a30c08bfc933f8"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "colour",
+        "barcode",
+        "signature",
+        "transitions",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "barcode, contract-only licence"
+        },
+        {
+          "stage": "samples",
+          "status": "covered",
+          "note": "ids, spans, dominant weight measured"
+        },
+        {
+          "stage": "colour",
+          "status": "covered",
+          "note": "HSL/HSV, luminance, family, temperature"
+        },
+        {
+          "stage": "barcode",
+          "status": "covered",
+          "note": "strip geometry, gaps, overlaps"
+        },
+        {
+          "stage": "signature",
+          "status": "covered",
+          "note": "hue histogram, weighted means, clusters"
+        },
+        {
+          "stage": "transitions",
+          "status": "covered",
+          "note": "deltas, abrupt cuts, low-sat runs"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "moviebarcode-unlabelled": 1
+    },
+    "text": "moviebarcode: 0 error(s), 1 warning(s), moviebarcode_ready=True — SHIPS\n[moviebarcode-unlabelled] unlabelled id(s) ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']"
+  },
+  "at_5s": {
+    "t": 5.0,
+    "sample": {
+      "id": "m3",
+      "label": "river teal",
+      "start_s": 4.0,
+      "end_s": 6.0,
+      "duration_s": 2.0,
+      "color": "#2E7FA8",
+      "rgb": [
+        46,
+        127,
+        168
+      ],
+      "dominant": "#2E7FA8",
+      "dominant_weight": 0.6,
+      "hue_deg": 200.163934,
+      "hsl": [
+        200.163934,
+        0.570093,
+        0.419608
+      ],
+      "hsv": [
+        200.163934,
+        0.72619,
+        0.658824
+      ],
+      "saturation": 0.72619,
+      "lightness": 0.419608,
+      "value": 0.658824,
+      "luminance": 0.442116,
+      "family": "cyan",
+      "temperature": "cool",
+      "strip_x_px": 333.333333,
+      "strip_width_px": 166.666667
+    }
+  }
+}

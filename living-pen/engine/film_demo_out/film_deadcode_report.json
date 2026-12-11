@@ -1,0 +1,251 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "deadcode_ready": true,
+    "complete": true,
+    "deadcode_verified": true,
+    "facts": {
+      "module": "sample",
+      "source_lines": 9,
+      "top_level_defs": 3,
+      "private_defs": 2,
+      "dead_count": 0,
+      "dead_lines": 0,
+      "duplicate_count": 0,
+      "sha256": "53175b239087740ee3ed769c45d5d67e5df1774de101a4965bf809e00e720460"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "parsed",
+        "private",
+        "referenced",
+        "duplicates",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, module, source declared"
+        },
+        {
+          "stage": "parsed",
+          "status": "covered",
+          "note": "ast parse, syntax surfaced"
+        },
+        {
+          "stage": "private",
+          "status": "covered",
+          "note": "public API never judged"
+        },
+        {
+          "stage": "referenced",
+          "status": "covered",
+          "note": "strings/externals count, conservative"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "shadowing surfaced"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "audit re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "deadcode: 0 error(s), 0 warning(s), deadcode_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "deadcode-dead-private",
+        "severity": "error",
+        "message": "dead private function(s): _orphan",
+        "hint": "delete them or wire them in; declare allow only with a reason",
+        "guarantee": "declared"
+      },
+      {
+        "code": "deadcode-duplicate-defs",
+        "severity": "error",
+        "message": "top-level name(s) defined twice: public_api",
+        "hint": "keep one definition; the later shadows the earlier",
+        "guarantee": "declared"
+      }
+    ],
+    "waived": [],
+    "deadcode_ready": false,
+    "complete": true,
+    "deadcode_verified": true,
+    "facts": {
+      "module": "sample",
+      "source_lines": 15,
+      "top_level_defs": 5,
+      "private_defs": 3,
+      "dead_count": 1,
+      "dead_lines": 2,
+      "duplicate_count": 1,
+      "sha256": "245b45eee25e8414a74aee9dfee244269ca059c36a95c251f01b17f42b76e860"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "parsed",
+        "private",
+        "referenced",
+        "duplicates",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, module, source declared"
+        },
+        {
+          "stage": "parsed",
+          "status": "covered",
+          "note": "ast parse, syntax surfaced"
+        },
+        {
+          "stage": "private",
+          "status": "covered",
+          "note": "public API never judged"
+        },
+        {
+          "stage": "referenced",
+          "status": "covered",
+          "note": "strings/externals count, conservative"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "shadowing surfaced"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "audit re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "deadcode-dead-private": 1,
+      "deadcode-duplicate-defs": 1
+    },
+    "text": "deadcode: 2 error(s), 0 warning(s), deadcode_ready=False — BLOCKED\n[deadcode-dead-private] dead private function(s): _orphan\n[deadcode-duplicate-defs] top-level name(s) defined twice: public_api"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "deadcode-allowed-dead",
+        "severity": "warning",
+        "message": "allowed dead function(s): _orphan",
+        "hint": "delete when the reason expires",
+        "guarantee": "declared"
+      },
+      {
+        "code": "deadcode-stale-allow",
+        "severity": "warning",
+        "message": "allow entr(ies) not dead: _ghost",
+        "hint": "prune the allow list",
+        "guarantee": "declared"
+      }
+    ],
+    "waived": [],
+    "deadcode_ready": true,
+    "complete": true,
+    "deadcode_verified": true,
+    "facts": {
+      "module": "sample",
+      "source_lines": 12,
+      "top_level_defs": 4,
+      "private_defs": 3,
+      "dead_count": 0,
+      "dead_lines": 0,
+      "duplicate_count": 0,
+      "sha256": "bf145b0c6147d3496e6827d97f5ef1b0bdeed834bfe6dc83bb7e744a8bde0ac3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "parsed",
+        "private",
+        "referenced",
+        "duplicates",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, module, source declared"
+        },
+        {
+          "stage": "parsed",
+          "status": "covered",
+          "note": "ast parse, syntax surfaced"
+        },
+        {
+          "stage": "private",
+          "status": "covered",
+          "note": "public API never judged"
+        },
+        {
+          "stage": "referenced",
+          "status": "covered",
+          "note": "strings/externals count, conservative"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "shadowing surfaced"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "audit re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "deadcode-allowed-dead": 1,
+      "deadcode-stale-allow": 1
+    },
+    "text": "deadcode: 0 error(s), 2 warning(s), deadcode_ready=True — SHIPS\n[deadcode-allowed-dead] allowed dead function(s): _orphan\n[deadcode-stale-allow] allow entr(ies) not dead: _ghost"
+  },
+  "real_film_check": {
+    "module": "film_check",
+    "source_chars": 4362966,
+    "source_lines": 106349,
+    "top_level_defs": 2308,
+    "private_defs": 973,
+    "dead": [],
+    "dead_count": 0,
+    "dead_lines": 0,
+    "allowed_dead": [],
+    "stale_allow": [],
+    "duplicates": [],
+    "duplicate_count": 0,
+    "sha256": "327f4906baa9287d50b05bba658daf6fbb513b7d86d93612f97896cca7fcfd9b"
+  }
+}

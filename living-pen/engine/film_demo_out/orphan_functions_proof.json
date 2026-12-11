@@ -1,0 +1,59 @@
+{
+  "analyse_reference": {
+    "missing_file": {
+      "backend": "fallback",
+      "beats": [
+        0.0,
+        0.6,
+        1.2,
+        1.8,
+        2.4,
+        3.0,
+        3.6,
+        4.2,
+        4.8,
+        5.4,
+        6.0,
+        6.6,
+        7.2,
+        7.8,
+        8.4,
+        9.0,
+        9.6
+      ],
+      "bpm": 100.0
+    },
+    "reference": {
+      "backend": "pure",
+      "beats": [
+        0.4876,
+        0.9868,
+        1.4977,
+        1.9969,
+        2.4961,
+        2.9954,
+        3.4946,
+        3.9869
+      ],
+      "bpm": 120.03
+    }
+  },
+  "apply_move": {
+    "png": "apply_move_proof.png",
+    "sha256": "f42f37b0f1753eb1ff09e5b1ec29f35b76fd397cec16b4a98a37e6e2b19c4f21"
+  },
+  "audit": "2026-12-08 run 6/6: 4 orphaned public functions wired into tests+demos; _finding single-sourced",
+  "finding_single_source": "mj_prompt._finding is promo_writing._finding",
+  "mux_audio": {
+    "audio": "audio_demo.wav",
+    "mp4": "mux_audio_demo.mp4",
+    "report": "mux_audio_report.json",
+    "report_sha256": "c9458a1543236caa93725ed6e8f93c90eac3d26694e4f7042101a35ca9aa6e8e",
+    "sha256": "75a83f5eb52a93a862ef67067baefd32a41202d418551c21f027e1283d7cf332",
+    "video": "export_demo.mp4"
+  },
+  "pixelate": {
+    "png": "pixelated.png",
+    "sha256": "fc526df392c19a341d4caba8ac6577b96bf4d7f5472a0194242ca00a3b41f1fa"
+  }
+}

@@ -1,0 +1,20 @@
+# tracklay dawn-demo 14.000s 420 frames 6 tracks 9 clips video 100% captions 100% audio peak 0.627 sha 5cc921f590836279
+track V1 video lane y=0 coverage 100% clips 2
+clip intro 0.000..6.000 rect 0,0 360x44 intro
+clip build 6.000..14.000 rect 360,0 480x44 build
+track Z1 zoom lane y=44 coverage 18% clips 1
+clip zoom-search 5.500..8.000 rect 330,44 150x44 zoom search
+track A1 audio lane y=88 coverage 100% clips 1
+clip voice 0.000..14.000 rect 0,88 840x44 voice
+track A2 audio lane y=132 coverage 100% clips 1
+clip music 0.000..14.000 rect 0,132 840x44 music
+track C1 caption lane y=176 coverage 100% clips 3
+clip cap1 0.000..4.500 rect 0,176 270x44 cap 1
+clip cap2 4.500..9.000 rect 270,176 270x44 cap 2
+clip cap3 9.000..14.000 rect 540,176 300x44 cap 3
+track K1 keys lane y=220 coverage 7% clips 1
+clip cmd-k 6.000..7.000 rect 360,220 60x44 Cmd+K
+gap Z1 0.000..5.500 (5.500s)
+gap Z1 8.000..14.000 (6.000s)
+gap K1 0.000..6.000 (6.000s)
+gap K1 7.000..14.000 (7.000s)

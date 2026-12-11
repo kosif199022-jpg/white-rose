@@ -1,0 +1,59 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "shot": "two-characters",
+    "surfaces": 6,
+    "checked": 6,
+    "drifts": {
+      "girl-coat": 0.0,
+      "girl-boots": 0.0,
+      "girl-braid": 0.0,
+      "boy-coat": 0.0,
+      "boy-scarf": 0.0,
+      "boy-glasses": 0.0
+    },
+    "findings": [],
+    "text": "shot 'two-characters': surface detail bible 6 surfaces, 6 swatches checked, 0 error(s), 0 warning(s) -- SHIPS\nNo findings: every surface base, texture and edge as bibled, colours on target."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 2,
+    "warnings": 1,
+    "shot": "two-characters",
+    "surfaces": 6,
+    "checked": 6,
+    "drifts": {
+      "girl-coat": 0.0,
+      "girl-braid": 0.0,
+      "boy-coat": 0.0,
+      "boy-scarf": 127.0,
+      "boy-glasses": 0.0
+    },
+    "findings": [
+      {
+        "code": "surface-not-rendered",
+        "severity": "error",
+        "surface": "girl-boots",
+        "message": "surface 'girl-boots' is in the bible but was not rendered (no swatch sampled)",
+        "hint": "render every bible surface, or remove it from the bible"
+      },
+      {
+        "code": "surface-colour-drift",
+        "severity": "error",
+        "surface": "boy-scarf",
+        "message": "surface 'boy-scarf' drifted 127.0 from its base (128, 0, 0) to (255, 0, 0) (tolerance 32.0) -- a different colour than the bible promised",
+        "hint": "re-render the surface from its bible base colour, or change the bible"
+      },
+      {
+        "code": "surface-unlisted",
+        "severity": "warning",
+        "surface": "background",
+        "message": "surface 'background' was rendered but is not in the bible",
+        "hint": "add the surface to the bible (base, texture, edge) or stop drawing it"
+      }
+    ],
+    "text": "shot 'two-characters': surface detail bible 6 surfaces, 6 swatches checked, 2 error(s), 1 warning(s) -- BLOCKED\n  [surface-not-rendered] surface 'girl-boots' is in the bible but was not rendered (no swatch sampled)\n  [surface-colour-drift] surface 'boy-scarf' drifted 127.0 from its base (128, 0, 0) to (255, 0, 0) (tolerance 32.0) -- a different colour than the bible promised\n  [surface-unlisted] surface 'background' was rendered but is not in the bible"
+  }
+}

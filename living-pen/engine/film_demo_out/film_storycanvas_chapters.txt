@@ -1,0 +1,12 @@
+step 0 0.000..0.000s node start start begin
+step 1 0.000..2.000s node opening shot opening shot
+step 2 2.000..3.000s node choice decision choose path
+step 3 3.000..5.000s node left shot left path
+step 4 5.000..7.000s node right shot right path
+step 5 7.000..7.000s node finale end finale
+  edge e1 start->opening flow open
+  edge e2 opening->choice flow decide
+  edge e3 choice->left branch go left
+  edge e4 choice->right branch go right
+  edge e5 left->finale merge join left
+  edge e6 right->finale merge join right

@@ -1,0 +1,475 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "sprite_manifest_ready": true,
+    "complete": true,
+    "sprite_manifest_verified": true,
+    "facts": {
+      "frames": 8,
+      "animations": 2,
+      "atlas_size": [
+        1024.0,
+        512.0
+      ],
+      "unused_frames": [],
+      "max_pivot_drift": 0.0,
+      "totals": {
+        "braid_sway": 0.333332,
+        "scarf_wave": 1.0
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "animations",
+        "timing",
+        "pivot",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and atlas image declared"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "rects inside, non-overlapping"
+        },
+        {
+          "stage": "animations",
+          "status": "covered",
+          "note": "refs real, frames used"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "fps and totals honest"
+        },
+        {
+          "stage": "pivot",
+          "status": "covered",
+          "note": "pivot drift measured per animation"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "measured image/frames match"
+        },
+        {
+          "stage": "compile",
+          "status": "covered",
+          "note": "sprite_manifest_compile timelines"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "playing the atlas is the player's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "sprite_manifest: 0 error(s), 0 warning(s), sprite_manifest_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "sprite-manifest-film-unnamed",
+        "severity": "error",
+        "message": "the film is not named",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "sprite-manifest-rect-outside",
+        "severity": "error",
+        "message": "frame 'c' rect [480.0, 0.0, 100.0, 100.0] escapes the 512.0x512.0 atlas",
+        "hint": "repack or grow the atlas",
+        "guarantee": "frames"
+      },
+      {
+        "code": "sprite-manifest-pivot-outside",
+        "severity": "error",
+        "message": "frame 'd' pivot [1.4, 0.5] outside 0..1",
+        "hint": "pivot is normalised inside the frame",
+        "guarantee": "pivot"
+      },
+      {
+        "code": "sprite-manifest-rect-overlap",
+        "severity": "error",
+        "message": "frames 'a' and 'b' overlap in the atlas",
+        "hint": "repack with padding",
+        "guarantee": "frames"
+      },
+      {
+        "code": "sprite-manifest-fps-invalid",
+        "severity": "error",
+        "message": "animation 'walk' fps 0 outside 1..60.0",
+        "hint": "declare a playable fps",
+        "guarantee": "timing"
+      },
+      {
+        "code": "sprite-manifest-frame-ref-missing",
+        "severity": "error",
+        "message": "animation 'walk' references missing frame 'missing'",
+        "hint": "reference packed frames only",
+        "guarantee": "animations"
+      },
+      {
+        "code": "sprite-manifest-output-failed",
+        "severity": "error",
+        "message": "the atlas job failed",
+        "hint": "fix the pack before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "sprite_manifest_ready": false,
+    "complete": false,
+    "sprite_manifest_verified": false,
+    "facts": {
+      "frames": 4,
+      "animations": 1,
+      "atlas_size": [
+        512.0,
+        512.0
+      ],
+      "unused_frames": [],
+      "max_pivot_drift": 0.0,
+      "totals": {
+        "walk": 0.4
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "animations",
+        "timing",
+        "pivot",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and atlas image declared"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "rects inside, non-overlapping"
+        },
+        {
+          "stage": "animations",
+          "status": "covered",
+          "note": "refs real, frames used"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "fps and totals honest"
+        },
+        {
+          "stage": "pivot",
+          "status": "covered",
+          "note": "pivot drift measured per animation"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "measured image/frames match"
+        },
+        {
+          "stage": "compile",
+          "status": "covered",
+          "note": "sprite_manifest_compile timelines"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "playing the atlas is the player's job"
+        }
+      ]
+    },
+    "by_code": {
+      "sprite-manifest-film-unnamed": 1,
+      "sprite-manifest-rect-outside": 1,
+      "sprite-manifest-pivot-outside": 1,
+      "sprite-manifest-rect-overlap": 1,
+      "sprite-manifest-fps-invalid": 1,
+      "sprite-manifest-frame-ref-missing": 1,
+      "sprite-manifest-output-failed": 1
+    },
+    "text": "sprite_manifest: 7 error(s), 0 warning(s), sprite_manifest_ready=False — BLOCKED\n[sprite-manifest-film-unnamed] the film is not named\n[sprite-manifest-rect-outside] frame 'c' rect [480.0, 0.0, 100.0, 100.0] escapes the 512.0x512.0 atlas\n[sprite-manifest-pivot-outside] frame 'd' pivot [1.4, 0.5] outside 0..1\n[sprite-manifest-rect-overlap] frames 'a' and 'b' overlap in the atlas\n[sprite-manifest-fps-invalid] animation 'walk' fps 0 outside 1..60.0\n[sprite-manifest-frame-ref-missing] animation 'walk' references missing frame 'missing'\n[sprite-manifest-output-failed] the atlas job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "sprite-manifest-frames-unused",
+        "severity": "warning",
+        "message": "packed frame(s) never animated: spare_00",
+        "hint": "animate them or drop them from the atlas",
+        "guarantee": "animations"
+      }
+    ],
+    "waived": [],
+    "sprite_manifest_ready": false,
+    "complete": true,
+    "sprite_manifest_verified": false,
+    "facts": {
+      "frames": 9,
+      "animations": 2,
+      "atlas_size": [
+        1024.0,
+        512.0
+      ],
+      "unused_frames": [
+        "spare_00"
+      ],
+      "max_pivot_drift": 0.0,
+      "totals": {
+        "braid_sway": 0.333332,
+        "scarf_wave": 1.0
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "frames",
+        "animations",
+        "timing",
+        "pivot",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and atlas image declared"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "rects inside, non-overlapping"
+        },
+        {
+          "stage": "animations",
+          "status": "covered",
+          "note": "refs real, frames used"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "fps and totals honest"
+        },
+        {
+          "stage": "pivot",
+          "status": "covered",
+          "note": "pivot drift measured per animation"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "measured image/frames match"
+        },
+        {
+          "stage": "compile",
+          "status": "covered",
+          "note": "sprite_manifest_compile timelines"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "playing the atlas is the player's job"
+        }
+      ]
+    },
+    "by_code": {
+      "sprite-manifest-frames-unused": 1
+    },
+    "text": "sprite_manifest: 0 error(s), 1 warning(s), sprite_manifest_ready=False — SHIPS\n[sprite-manifest-frames-unused] packed frame(s) never animated: spare_00"
+  },
+  "manifest": {
+    "version": 1,
+    "meta": {
+      "image": "dua_atlas.png",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "frames": {
+      "braid_sway_00": {
+        "rect": [
+          140,
+          4,
+          120,
+          180
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "braid_sway_01": {
+        "rect": [
+          136,
+          188,
+          124,
+          180
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "braid_sway_02": {
+        "rect": [
+          4,
+          188,
+          128,
+          180
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "braid_sway_03": {
+        "rect": [
+          4,
+          4,
+          132,
+          180
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "scarf_wave_00": {
+        "rect": [
+          408,
+          174,
+          140,
+          160
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "scarf_wave_01": {
+        "rect": [
+          408,
+          4,
+          140,
+          166
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "scarf_wave_02": {
+        "rect": [
+          264,
+          186,
+          140,
+          172
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      },
+      "scarf_wave_03": {
+        "rect": [
+          264,
+          4,
+          140,
+          178
+        ],
+        "pivot": [
+          0.5,
+          0.92
+        ]
+      }
+    },
+    "animations": {
+      "braid_sway": {
+        "fps": 12.0,
+        "loop": true,
+        "total_seconds": 0.333333,
+        "timeline": [
+          {
+            "frame": "braid_sway_00",
+            "start": 0.0,
+            "duration": 0.083333
+          },
+          {
+            "frame": "braid_sway_01",
+            "start": 0.083333,
+            "duration": 0.083333
+          },
+          {
+            "frame": "braid_sway_02",
+            "start": 0.166667,
+            "duration": 0.083333
+          },
+          {
+            "frame": "braid_sway_03",
+            "start": 0.25,
+            "duration": 0.083333
+          }
+        ]
+      },
+      "scarf_wave": {
+        "fps": 8.0,
+        "loop": true,
+        "total_seconds": 1.0,
+        "timeline": [
+          {
+            "frame": "scarf_wave_00",
+            "start": 0.0,
+            "duration": 0.25
+          },
+          {
+            "frame": "scarf_wave_01",
+            "start": 0.25,
+            "duration": 0.25
+          },
+          {
+            "frame": "scarf_wave_02",
+            "start": 0.5,
+            "duration": 0.25
+          },
+          {
+            "frame": "scarf_wave_03",
+            "start": 0.75,
+            "duration": 0.25
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "living-pen.e2e-scene.v1",
+  "steps": [
+    {
+      "step": "draw",
+      "tool": "AnimCJK",
+      "executed": "AnimCJK",
+      "version": "AnimCJK@5bcfadee2ecd (svgsJa/27704 永) in Chromium 156.0.8078.4",
+      "backend": "upstream SVG + CSS stroke animation in headless Chromium",
+      "native": true,
+      "fallback": false,
+      "source_commit": "5bcfadee2ecdea8f87bea22fef6985017b116191",
+      "strokes": 5,
+      "stroke_delays_s": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "median_hits": "15/15",
+      "source_sha256": "0669a25227770193b98e10145983883e007f41973fbbd46eeea6e2bfead3816e",
+      "late_frame_sha256": "2d8d4d303f04e681039ccd9d27e9505c4bdd5563bf5d8fbb09a49cd252e54255"
+    },
+    {
+      "step": "motion",
+      "tool": "PyMO",
+      "executed": "Pymo",
+      "version": "PyMO@ba24f5f8d891 (pandas 3.1.0, numpy 2.5.4)",
+      "backend": "upstream BVHParser + MocapParameterizer('position')",
+      "native": true,
+      "fallback": false,
+      "source_commit": "ba24f5f8d8911173f41e2ea1a367fa7955a6da9f",
+      "frames": 1064,
+      "framerate": 0.008333,
+      "strokes": 30,
+      "bone_length": 8.4968,
+      "geometry_sha256": "63c3381dd073222bdbe1a828e7daf29e6d9004a7b9ece817b839c6c6115a0a31"
+    },
+    {
+      "step": "beat-timing",
+      "tool": "Librosa",
+      "version": "0.11.0",
+      "estimated_bpm": 120.185,
+      "beat_frames": [
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102,
+        115,
+        127,
+        138
+      ],
+      "kanji_reveals": {
+        "ei_1": [
+          18,
+          30
+        ],
+        "ei_2": [
+          30,
+          42
+        ],
+        "ei_3": [
+          42,
+          54
+        ],
+        "ei_4": [
+          54,
+          66
+        ],
+        "ei_5": [
+          66,
+          78
+        ]
+      }
+    },
+    {
+      "step": "blender-export",
+      "tool": "Blender",
+      "version": "5.2.3 LTS",
+      "native_reopened": true,
+      "sha256": "4e80083681dc71974cb463350e40f9a1917ef80f8947c77af88eda190511c18a",
+      "editable_objects": 35
+    },
+    {
+      "step": "mp4",
+      "tool": "FFmpeg",
+      "frames": 144,
+      "size": "480x480",
+      "audio": "aac",
+      "duration": "6.000000",
+      "fully_decoded": true,
+      "marks": 106262
+    }
+  ],
+  "artifacts": {
+    "scene_untimed.json": "7f365920f4bd985e928d10fe363d1559411ab448286311b88d174d86b2edebae",
+    "scene_timed.json": "fbfe04599c537a90a4759c048ce691cbe1e108b6fef7afd436ddde698a152ce9",
+    "click_120bpm.wav": "4b5b9cce955a03ddfae7eb235ea5589fb7cbe4fe64b84b89ed0fa87fc3665296",
+    "beats.json": "22a9e4d3ad5fb635e1fb192bd90c0431b8e830c74cc3fb1eefa7dd442fb00604",
+    "scene_last_frame.blend": "4e80083681dc71974cb463350e40f9a1917ef80f8947c77af88eda190511c18a",
+    "scene.mp4": "23a009347b7aca9b43d6443d6ca26e5ea50dc91cb6bcac9618dd92c743135191"
+  },
+  "platform": "win32"
+}

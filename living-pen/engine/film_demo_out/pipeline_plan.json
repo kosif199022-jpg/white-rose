@@ -1,0 +1,68 @@
+{
+  "board": {
+    "title": "Sunrise walk",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "plan": [
+    {
+      "shot_id": "s1",
+      "description": "Sunrise over layered hills",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "start_frame": 0,
+      "end_frame": 72,
+      "frames": 72,
+      "transition_out": "crossfade",
+      "camera": {
+        "kind": "push-in",
+        "zoom": 0.12
+      }
+    },
+    {
+      "shot_id": "s2",
+      "description": "Walker crosses the hill",
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "start_frame": 72,
+      "end_frame": 144,
+      "frames": 72,
+      "transition_out": "fade-black",
+      "camera": {
+        "kind": "pan",
+        "dx": 0.15
+      }
+    }
+  ],
+  "report": {
+    "ok": true,
+    "stages": [
+      {
+        "stage": "storyboard",
+        "status": "done",
+        "elapsed_s": 0.0,
+        "detail": {
+          "shots": 2,
+          "frames": 144
+        }
+      },
+      {
+        "stage": "animatic",
+        "status": "done",
+        "elapsed_s": 0.0,
+        "detail": {
+          "frames": 144
+        }
+      },
+      {
+        "stage": "export",
+        "status": "done",
+        "elapsed_s": 0.0,
+        "detail": {
+          "format": "1080x1920 24fps"
+        }
+      }
+    ]
+  }
+}

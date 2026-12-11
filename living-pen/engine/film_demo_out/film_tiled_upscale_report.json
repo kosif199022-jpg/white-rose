@@ -1,0 +1,291 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "tiled_upscale_ready": true,
+    "complete": true,
+    "output_verified": true,
+    "expected_tiles": 12,
+    "expected_output": [
+      360,
+      480
+    ],
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "tiling",
+        "overlap",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source frame and model declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "output is exactly source x scale"
+        },
+        {
+          "stage": "tiling",
+          "status": "covered",
+          "note": "measured tiles = ceil-division count"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "tile_pad present, under half the tile"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam measured against whole-frame upscale"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "no uncovered pixels, job completed"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running a model is the upscaler's job"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "whether the upscale looks good is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "tiled_upscale: 0 error(s), 0 warning(s), tiled_upscale_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "tiled-upscale-no-model",
+        "severity": "error",
+        "message": "no upscale model is declared",
+        "hint": "name the model (or the local resampler) that ran",
+        "guarantee": "declared"
+      },
+      {
+        "code": "tiled-upscale-output-size",
+        "severity": "error",
+        "message": "output 300x480 is not source x scale 360x480",
+        "hint": "the shipped frame must be exactly source times scale",
+        "guarantee": "geometry"
+      },
+      {
+        "code": "tiled-upscale-tile-count",
+        "severity": "error",
+        "message": "measured 9 tiles, the frame needs 12",
+        "hint": "every ceil-division tile must actually run",
+        "guarantee": "tiling"
+      },
+      {
+        "code": "tiled-upscale-bad-pad",
+        "severity": "error",
+        "message": "tile_pad 40 / pre_pad 0 is not a sane overlap for tile 64",
+        "hint": "pad at least 0 and under half the tile; pre_pad at most 64",
+        "guarantee": "overlap"
+      },
+      {
+        "code": "tiled-upscale-seam-broken",
+        "severity": "error",
+        "message": "seam difference 24.00 is past 8.0: the tile grid shows",
+        "hint": "more pad, or a model that respects its borders",
+        "guarantee": "seams"
+      },
+      {
+        "code": "tiled-upscale-uncovered-pixels",
+        "severity": "error",
+        "message": "120 output pixels were written by no tile",
+        "hint": "the tiles must tile: no gaps, no leftovers",
+        "guarantee": "output"
+      },
+      {
+        "code": "tiled-upscale-not-completed",
+        "severity": "error",
+        "message": "the upscale job did not complete",
+        "hint": "a failed job ships nothing",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "tiled_upscale_ready": false,
+    "complete": false,
+    "output_verified": false,
+    "expected_tiles": 12,
+    "expected_output": [
+      360,
+      480
+    ],
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "tiling",
+        "overlap",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source frame and model declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "output is exactly source x scale"
+        },
+        {
+          "stage": "tiling",
+          "status": "covered",
+          "note": "measured tiles = ceil-division count"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "tile_pad present, under half the tile"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam measured against whole-frame upscale"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "no uncovered pixels, job completed"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running a model is the upscaler's job"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "whether the upscale looks good is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {
+      "tiled-upscale-no-model": 1,
+      "tiled-upscale-output-size": 1,
+      "tiled-upscale-tile-count": 1,
+      "tiled-upscale-bad-pad": 1,
+      "tiled-upscale-seam-broken": 1,
+      "tiled-upscale-uncovered-pixels": 1,
+      "tiled-upscale-not-completed": 1
+    },
+    "text": "tiled_upscale: 7 error(s), 0 warning(s), tiled_upscale_ready=False — BLOCKED\n[tiled-upscale-no-model] no upscale model is declared\n[tiled-upscale-output-size] output 300x480 is not source x scale 360x480\n[tiled-upscale-tile-count] measured 9 tiles, the frame needs 12\n[tiled-upscale-bad-pad] tile_pad 40 / pre_pad 0 is not a sane overlap for tile 64\n[tiled-upscale-seam-broken] seam difference 24.00 is past 8.0: the tile grid shows\n[tiled-upscale-uncovered-pixels] 120 output pixels were written by no tile\n[tiled-upscale-not-completed] the upscale job did not complete"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "tiled-upscale-small-pad",
+        "severity": "warning",
+        "message": "tile_pad 4 leaves the seam almost nothing to blend with",
+        "hint": "pad 8 or more hides the seam",
+        "guarantee": "overlap"
+      },
+      {
+        "code": "tiled-upscale-seam-visible",
+        "severity": "warning",
+        "message": "seam difference 4.00 is past the invisible line 2.0",
+        "hint": "more pad usually closes the seam",
+        "guarantee": "seams"
+      }
+    ],
+    "waived": [],
+    "tiled_upscale_ready": false,
+    "complete": true,
+    "output_verified": false,
+    "expected_tiles": 12,
+    "expected_output": [
+      360,
+      480
+    ],
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "tiling",
+        "overlap",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source frame and model declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "output is exactly source x scale"
+        },
+        {
+          "stage": "tiling",
+          "status": "covered",
+          "note": "measured tiles = ceil-division count"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "tile_pad present, under half the tile"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam measured against whole-frame upscale"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "no uncovered pixels, job completed"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running a model is the upscaler's job"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "whether the upscale looks good is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {
+      "tiled-upscale-small-pad": 1,
+      "tiled-upscale-seam-visible": 1
+    },
+    "text": "tiled_upscale: 0 error(s), 2 warning(s), tiled_upscale_ready=False — SHIPS\n[tiled-upscale-small-pad] tile_pad 4 leaves the seam almost nothing to blend with\n[tiled-upscale-seam-visible] seam difference 4.00 is past the invisible line 2.0"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "svg_export_ready": true,
+    "complete": true,
+    "svg_export_verified": true,
+    "facts": {
+      "savings_fraction": 0.36894824707846413,
+      "bytes_saved": 442.0,
+      "element_drop_fraction": 0.2222222222222222,
+      "render_diff": 0.0,
+      "missing_referenced_ids": [],
+      "plugin_count": 5
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "plugins",
+        "savings",
+        "preserved",
+        "fidelity",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, SVG and viewBox declared"
+        },
+        {
+          "stage": "plugins",
+          "status": "covered",
+          "note": "named once, unknown/risky warn"
+        },
+        {
+          "stage": "savings",
+          "status": "covered",
+          "note": "savings fraction computed"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "viewBox/ids/texts/elements judged"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "rendered difference judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "optimise",
+          "status": "new",
+          "note": "running plugins is the optimiser's job"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rendering before/after is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "svg_export: 0 error(s), 0 warning(s), svg_export_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "svg-export-no-name",
+        "severity": "error",
+        "message": "no SVG name is declared",
+        "hint": "name the asset so shots can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "svg-export-no-plugins",
+        "severity": "error",
+        "message": "no optimisation plugins are named",
+        "hint": "name the plugins that ran, in order",
+        "guarantee": "plugins"
+      },
+      {
+        "code": "svg-export-no-savings",
+        "severity": "error",
+        "message": "optimised file is 1248 bytes vs 1198 before: nothing saved",
+        "hint": "an export that grows is not an optimisation",
+        "guarantee": "savings"
+      },
+      {
+        "code": "svg-export-view-box-lost",
+        "severity": "error",
+        "message": "viewBox 0 0 200 200 became 0 0 100 100: the asset no longer scales as declared",
+        "hint": "keep the viewBox (drop removeViewBox)",
+        "guarantee": "preserved"
+      },
+      {
+        "code": "svg-export-referenced-id-lost",
+        "severity": "error",
+        "message": "referenced id(s) ['gold'] are gone after optimisation",
+        "hint": "keep ids other elements point at (drop cleanupIDs)",
+        "guarantee": "preserved"
+      },
+      {
+        "code": "svg-export-text-lost",
+        "severity": "error",
+        "message": "texts ['dua'] became []",
+        "hint": "optimisation must not eat the words",
+        "guarantee": "preserved"
+      },
+      {
+        "code": "svg-export-render-diff-high",
+        "severity": "error",
+        "message": "rendered difference 9.00, past 4.0: the optimised asset draws differently",
+        "hint": "find the plugin that moved the drawing",
+        "guarantee": "fidelity"
+      }
+    ],
+    "waived": [],
+    "svg_export_ready": false,
+    "complete": false,
+    "svg_export_verified": false,
+    "facts": {
+      "savings_fraction": -0.041736227045075125,
+      "bytes_saved": -50.0,
+      "element_drop_fraction": 0.2222222222222222,
+      "render_diff": 9.0,
+      "missing_referenced_ids": [
+        "gold"
+      ],
+      "plugin_count": 0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "plugins",
+        "savings",
+        "preserved",
+        "fidelity",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, SVG and viewBox declared"
+        },
+        {
+          "stage": "plugins",
+          "status": "covered",
+          "note": "named once, unknown/risky warn"
+        },
+        {
+          "stage": "savings",
+          "status": "covered",
+          "note": "savings fraction computed"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "viewBox/ids/texts/elements judged"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "rendered difference judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "optimise",
+          "status": "new",
+          "note": "running plugins is the optimiser's job"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rendering before/after is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {
+      "svg-export-no-name": 1,
+      "svg-export-no-plugins": 1,
+      "svg-export-no-savings": 1,
+      "svg-export-view-box-lost": 1,
+      "svg-export-referenced-id-lost": 1,
+      "svg-export-text-lost": 1,
+      "svg-export-render-diff-high": 1
+    },
+    "text": "svg_export: 7 error(s), 0 warning(s), svg_export_ready=False — BLOCKED\n[svg-export-no-name] no SVG name is declared\n[svg-export-no-plugins] no optimisation plugins are named\n[svg-export-no-savings] optimised file is 1248 bytes vs 1198 before: nothing saved\n[svg-export-view-box-lost] viewBox 0 0 200 200 became 0 0 100 100: the asset no longer scales as declared\n[svg-export-referenced-id-lost] referenced id(s) ['gold'] are gone after optimisation\n[svg-export-text-lost] texts ['dua'] became []\n[svg-export-render-diff-high] rendered difference 9.00, past 4.0: the optimised asset draws differently"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "svg-export-thin-savings",
+        "severity": "warning",
+        "message": "only 7.0% saved (1198 -> 1114 bytes)",
+        "hint": "10% or more is worth the risk",
+        "guarantee": "savings"
+      },
+      {
+        "code": "svg-export-render-diff-soft",
+        "severity": "warning",
+        "message": "rendered difference 2.00",
+        "hint": "1.0 or less is invisible",
+        "guarantee": "fidelity"
+      }
+    ],
+    "waived": [],
+    "svg_export_ready": false,
+    "complete": true,
+    "svg_export_verified": false,
+    "facts": {
+      "savings_fraction": 0.07011686143572621,
+      "bytes_saved": 84.0,
+      "element_drop_fraction": 0.2222222222222222,
+      "render_diff": 2.0,
+      "missing_referenced_ids": [],
+      "plugin_count": 5
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "plugins",
+        "savings",
+        "preserved",
+        "fidelity",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, SVG and viewBox declared"
+        },
+        {
+          "stage": "plugins",
+          "status": "covered",
+          "note": "named once, unknown/risky warn"
+        },
+        {
+          "stage": "savings",
+          "status": "covered",
+          "note": "savings fraction computed"
+        },
+        {
+          "stage": "preserved",
+          "status": "covered",
+          "note": "viewBox/ids/texts/elements judged"
+        },
+        {
+          "stage": "fidelity",
+          "status": "covered",
+          "note": "rendered difference judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "optimise",
+          "status": "new",
+          "note": "running plugins is the optimiser's job"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rendering before/after is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {
+      "svg-export-thin-savings": 1,
+      "svg-export-render-diff-soft": 1
+    },
+    "text": "svg_export: 0 error(s), 2 warning(s), svg_export_ready=False — SHIPS\n[svg-export-thin-savings] only 7.0% saved (1198 -> 1114 bytes)\n[svg-export-render-diff-soft] rendered difference 2.00"
+  }
+}
