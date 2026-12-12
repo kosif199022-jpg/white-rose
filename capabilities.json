@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 345,
+ "count": 347,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 181,
+  "film": 183,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -537,6 +537,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_shortpack.py",
    "sample_output": "examples/shortpack_demo.json"
+  },
+  {
+   "id": "film.flipbook",
+   "group": "film",
+   "module": "white_rose.flipbook",
+   "purpose": "بوابة عقد استيراد دفتر الإطارات المرقّمة محليًا: مجلد إطارات مرقّمة يُمسح مقاسًا بالبصمة واللوحة، والأرقام فريدة بلا فجوات من الأول إلى الأخير، وكل الإطارات بلوحة واحدة وبصمة sha256 حقيقية لبايتاتها، وكل رسم يمسك 1-12 إطار خط زمني فيبلط الخط الممدّد اللقطة تمامًا، ونمط الحلقة none/loop/pingpong وطول الدورة محسوب لا مدّعى، وشبكة ورقة سبرايت تسع كل إطار مرة بترتيب الصفوف داخل الحجم المعلن، وتصديرات mp4 وgif وsprite حاضرة ومبصومة، ومجسّات تطابق الإطارات والمدة المجمّعة، وورقة PNG وخط SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (flipbook formmorpheus numbered frames ingest sequence gaps holds pingpong sprite sheet ship auditable)",
+   "inputs": "board{name}, licence, title, frames, fps?, loop?, exports?, probes?, rendered? | title+frames, accepted?",
+   "doc": "حكم film.flipbook على حزمة معلنة.\n\nبحمولة فيها title وframes بلا rendered يُجمَّع\nالعقد هنا أولًا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_flipbook.py",
+   "sample_output": "examples/flipbook_demo.json"
+  },
+  {
+   "id": "film.sourcecarry",
+   "group": "film",
+   "module": "white_rose.sourcecarry",
+   "purpose": "بوابة عقد ما فقده المخرج من مصدره محليًا: مصدر ومخرج جسّا ffprobe حقيقيان ببصمة sha256 لبايتات الملف لا ادعاءات مجردة، وكل نوع/لغة مجرى مصدر محمول أو سقوطه معلن بسبب، والدقة ومعدل الإطارات لا يهبطان بلا إعلان، وقنوات الصوت ومعدل العينة لا يهبطان بلا إعلان، وبيانات فضاء/نقل/أوليات اللون محمولة أو فقدها معلن، وعلامات الفصول محمولة أو فقدها معلن، والمدة تثبت ضمن السماحية ولا فقد معلن وهمي، ومخطط PNG وSVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (sourcecarry ffmpeg-skill source_carry loss dropped stream subtitle colour chapters ship auditable)",
+   "inputs": "board{name}, licence, title, source, output, declared_losses?, tolerance_s?, rendered? | title+source+output, accepted?",
+   "doc": "حكم film.sourcecarry على حزمة معلنة.\n\nبحمولة فيها title وsource وoutput بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_sourcecarry.py",
+   "sample_output": "examples/sourcecarry_demo.json"
   },
   {
    "id": "film.adplan",
