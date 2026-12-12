@@ -1,0 +1,302 @@
+{
+ "capability": "audit.acctree",
+ "rendered": {
+  "accounts": [
+   {
+    "active": true,
+    "balance": "1500",
+    "code": "1000",
+    "credit": "0",
+    "debit": "1500",
+    "depth": 0,
+    "leaf": false,
+    "normal": "debit",
+    "parent": null,
+    "type": "asset"
+   },
+   {
+    "active": true,
+    "balance": "1500",
+    "code": "1100",
+    "credit": "0",
+    "debit": "1500",
+    "depth": 1,
+    "leaf": false,
+    "normal": "debit",
+    "parent": "1000",
+    "type": "asset"
+   },
+   {
+    "active": true,
+    "balance": "1000",
+    "code": "1110",
+    "credit": "0",
+    "debit": "1000",
+    "depth": 2,
+    "leaf": true,
+    "normal": "debit",
+    "parent": "1100",
+    "type": "asset"
+   },
+   {
+    "active": true,
+    "balance": "500",
+    "code": "1120",
+    "credit": "0",
+    "debit": "500",
+    "depth": 2,
+    "leaf": true,
+    "normal": "debit",
+    "parent": "1100",
+    "type": "asset"
+   },
+   {
+    "active": true,
+    "balance": "300",
+    "code": "2000",
+    "credit": "300",
+    "debit": "0",
+    "depth": 0,
+    "leaf": false,
+    "normal": "credit",
+    "parent": null,
+    "type": "liability"
+   },
+   {
+    "active": true,
+    "balance": "300",
+    "code": "2100",
+    "credit": "300",
+    "debit": "0",
+    "depth": 1,
+    "leaf": true,
+    "normal": "credit",
+    "parent": "2000",
+    "type": "liability"
+   },
+   {
+    "active": true,
+    "balance": "800",
+    "code": "3000",
+    "credit": "800",
+    "debit": "0",
+    "depth": 0,
+    "leaf": false,
+    "normal": "credit",
+    "parent": null,
+    "type": "equity"
+   },
+   {
+    "active": true,
+    "balance": "800",
+    "code": "3100",
+    "credit": "800",
+    "debit": "0",
+    "depth": 1,
+    "leaf": true,
+    "normal": "credit",
+    "parent": "3000",
+    "type": "equity"
+   },
+   {
+    "active": true,
+    "balance": "900",
+    "code": "4000",
+    "credit": "900",
+    "debit": "0",
+    "depth": 0,
+    "leaf": false,
+    "normal": "credit",
+    "parent": null,
+    "type": "revenue"
+   },
+   {
+    "active": true,
+    "balance": "900",
+    "code": "4100",
+    "credit": "900",
+    "debit": "0",
+    "depth": 1,
+    "leaf": true,
+    "normal": "credit",
+    "parent": "4000",
+    "type": "revenue"
+   },
+   {
+    "active": true,
+    "balance": "500",
+    "code": "5000",
+    "credit": "0",
+    "debit": "500",
+    "depth": 0,
+    "leaf": false,
+    "normal": "debit",
+    "parent": null,
+    "type": "expense"
+   },
+   {
+    "active": true,
+    "balance": "400",
+    "code": "5100",
+    "credit": "0",
+    "debit": "400",
+    "depth": 1,
+    "leaf": true,
+    "normal": "debit",
+    "parent": "5000",
+    "type": "expense"
+   },
+   {
+    "active": true,
+    "balance": "100",
+    "code": "5200",
+    "credit": "0",
+    "debit": "100",
+    "depth": 1,
+    "leaf": true,
+    "normal": "debit",
+    "parent": "5000",
+    "type": "expense"
+   }
+  ],
+  "sha256": "44be704a370d0b9a32a8e77c7ba7f869a879f9c4ea6b1079bc26dbea3d64740b",
+  "stats": {
+   "accounts": 13,
+   "bad_accounts": [],
+   "bad_postings": [],
+   "balanced": true,
+   "cycles": [],
+   "duplicate_accounts": [],
+   "inactive_postings": [],
+   "leaves": 7,
+   "max_depth": 2,
+   "non_leaf_postings": [],
+   "orphans": [],
+   "posted_leaves": 7,
+   "roots": [
+    "1000",
+    "2000",
+    "3000",
+    "4000",
+    "5000"
+   ],
+   "total_credit": "2000",
+   "total_debit": "2000",
+   "type_mismatch": [],
+   "unknown_postings": []
+  }
+ },
+ "report": {
+  "accttree_ready": true,
+  "errors": 0,
+  "facts": {
+   "accounts": 13,
+   "balanced": true,
+   "leaves": 7,
+   "max_depth": 2,
+   "roots": 5,
+   "sha256": "44be704a370d0b9a32a8e77c7ba7f869a879f9c4ea6b1079bc26dbea3d64740b"
+  },
+  "ok": true,
+  "warnings": 0
+ },
+ "sample_application": {
+  "accounts": [
+   {
+    "code": "1000",
+    "type": "asset"
+   },
+   {
+    "code": "1100",
+    "parent": "1000",
+    "type": "asset"
+   },
+   {
+    "code": "1110",
+    "parent": "1100",
+    "type": "asset"
+   },
+   {
+    "code": "1120",
+    "parent": "1100",
+    "type": "asset"
+   },
+   {
+    "code": "2000",
+    "type": "liability"
+   },
+   {
+    "code": "2100",
+    "parent": "2000",
+    "type": "liability"
+   },
+   {
+    "code": "3000",
+    "type": "equity"
+   },
+   {
+    "code": "3100",
+    "parent": "3000",
+    "type": "equity"
+   },
+   {
+    "code": "4000",
+    "type": "revenue"
+   },
+   {
+    "code": "4100",
+    "parent": "4000",
+    "type": "revenue"
+   },
+   {
+    "code": "5000",
+    "type": "expense"
+   },
+   {
+    "code": "5100",
+    "parent": "5000",
+    "type": "expense"
+   },
+   {
+    "code": "5200",
+    "parent": "5000",
+    "type": "expense"
+   }
+  ],
+  "board": {
+   "name": "accttree-demo"
+  },
+  "licence": "contract-only",
+  "postings": [
+   {
+    "code": "1110",
+    "debit": "1000.00"
+   },
+   {
+    "code": "1120",
+    "debit": "500"
+   },
+   {
+    "code": "2100",
+    "credit": "300"
+   },
+   {
+    "code": "3100",
+    "credit": "800"
+   },
+   {
+    "code": "4100",
+    "credit": "900"
+   },
+   {
+    "code": "5100",
+    "debit": "400"
+   },
+   {
+    "code": "5200",
+    "debit": "100"
+   }
+  ]
+ },
+ "sha256": "44be704a370d0b9a32a8e77c7ba7f869a879f9c4ea6b1079bc26dbea3d64740b"
+}

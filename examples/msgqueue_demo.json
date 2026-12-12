@@ -1,0 +1,114 @@
+{
+  "bundle": {
+    "approvers": [
+      "owner"
+    ],
+    "board": {
+      "name": "msgqueue-demo"
+    },
+    "licence": "contract-only",
+    "messages": [
+      {
+        "approved_at": "2026-12-12T08:05:00+03:00",
+        "approved_by": "owner",
+        "body_chars": 42,
+        "body_sha256": "85316b1d8ccfedc2fa38c3ec9cc3deb3bec633178e31f7c86af433cd9593ad32",
+        "channel": "whatsapp",
+        "created_at": "2026-12-12T08:00:00+03:00",
+        "expires_at": "2026-12-12T20:00:00+03:00",
+        "id": "m1",
+        "idempotency_key": "k1",
+        "recipient_label": "family-group",
+        "status": "approved"
+      },
+      {
+        "body_chars": 17,
+        "body_sha256": "9392684867789a5a45bce5851e1270ef1a26a35c4b5ea37e91d6d714a95653b0",
+        "channel": "whatsapp",
+        "created_at": "2026-12-12T08:00:00+03:00",
+        "expires_at": "2026-12-12T20:00:00+03:00",
+        "id": "m2",
+        "idempotency_key": "k2",
+        "recipient_label": "work-group",
+        "status": "draft"
+      }
+    ],
+    "now": "2026-12-12T09:00:00+03:00",
+    "probes": [
+      {
+        "expect_status": "approved",
+        "message": "m1"
+      }
+    ],
+    "rendered": {
+      "approvers": [
+        "owner"
+      ],
+      "messages": [
+        {
+          "approved_at": "2026-12-12T08:05:00+03:00",
+          "approved_by": "owner",
+          "body_chars": 42,
+          "body_sha256": "85316b1d8ccfedc2fa38c3ec9cc3deb3bec633178e31f7c86af433cd9593ad32",
+          "channel": "whatsapp",
+          "created_at": "2026-12-12T08:00:00+03:00",
+          "expires_at": "2026-12-12T20:00:00+03:00",
+          "id": "m1",
+          "idempotency_key": "k1",
+          "reason": "",
+          "recipient_label": "family-group",
+          "send_enabled": false,
+          "status": "approved"
+        },
+        {
+          "approved_at": null,
+          "approved_by": "",
+          "body_chars": 17,
+          "body_sha256": "9392684867789a5a45bce5851e1270ef1a26a35c4b5ea37e91d6d714a95653b0",
+          "channel": "whatsapp",
+          "created_at": "2026-12-12T08:00:00+03:00",
+          "expires_at": "2026-12-12T20:00:00+03:00",
+          "id": "m2",
+          "idempotency_key": "k2",
+          "reason": "",
+          "recipient_label": "work-group",
+          "send_enabled": false,
+          "status": "draft"
+        }
+      ],
+      "now": "2026-12-12T09:00:00+03:00",
+      "probes": [
+        {
+          "expect_status": "approved",
+          "message": "m1",
+          "passed": true,
+          "status": "approved"
+        }
+      ],
+      "sha256": "b75a30cb90140cf71603659de7b03c1610d98507fda740e8ea1db3e246fc7710",
+      "stats": {
+        "approval_bad": [],
+        "approvers": [
+          "owner"
+        ],
+        "bad_messages": [],
+        "counts": {
+          "approved": 1,
+          "draft": 1,
+          "expired": 0,
+          "rejected": 0
+        },
+        "duplicate_ids": [],
+        "duplicate_keys": [],
+        "expiry_bad": [],
+        "messages": 2,
+        "no_approvers": false,
+        "pii_bad": [],
+        "probe_mismatches": [],
+        "send_enabled_bad": [],
+        "ship_ready": true
+      }
+    }
+  },
+  "compile_sha256": "b75a30cb90140cf71603659de7b03c1610d98507fda740e8ea1db3e246fc7710"
+}

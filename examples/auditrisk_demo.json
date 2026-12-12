@@ -1,0 +1,123 @@
+{
+ "capability": "audit.riskmodel",
+ "rendered": {
+  "areas": [
+   {
+    "achieved_audit_risk": null,
+    "assertion": "completeness",
+    "assurance_units": 0.587787,
+    "control": 0.3,
+    "id": "cash-completeness",
+    "inherent": 0.3,
+    "planned_detection": null,
+    "procedures": [
+     "substantive"
+    ],
+    "required_detection": 0.555556,
+    "rmm": 0.09
+   },
+   {
+    "achieved_audit_risk": null,
+    "assertion": "valuation",
+    "assurance_units": 2.549445,
+    "control": 0.8,
+    "id": "inventory-valuation",
+    "inherent": 0.8,
+    "planned_detection": null,
+    "procedures": [
+     "substantive",
+     "controls"
+    ],
+    "required_detection": 0.078125,
+    "rmm": 0.64
+   },
+   {
+    "achieved_audit_risk": 0.0486,
+    "assertion": "existence",
+    "assurance_units": 2.379546,
+    "control": 0.6,
+    "id": "revenue-existence",
+    "inherent": 0.9,
+    "planned_detection": 0.09,
+    "procedures": [
+     "substantive",
+     "analytical"
+    ],
+    "required_detection": 0.092593,
+    "rmm": 0.54
+   }
+  ],
+  "sha256": "bd87d732b44832ad0419b1dddcb5d7c542673fba25870fc040831408595ce745",
+  "stats": {
+   "areas": 3,
+   "bad_areas": [],
+   "bad_target": false,
+   "duplicate_areas": [],
+   "high_rmm_areas": 1,
+   "high_without_substantive": [],
+   "max_rmm": 0.64,
+   "min_required_detection": 0.078125,
+   "over_target": [],
+   "total_assurance_units": 5.516778,
+   "unanswered": []
+  },
+  "target_audit_risk": 0.05
+ },
+ "report": {
+  "auditrisk_ready": true,
+  "errors": 0,
+  "facts": {
+   "areas": 3,
+   "max_rmm": 0.64,
+   "min_required_detection": 0.078125,
+   "sha256": "bd87d732b44832ad0419b1dddcb5d7c542673fba25870fc040831408595ce745",
+   "total_assurance_units": 5.516778
+  },
+  "ok": true,
+  "warnings": 0
+ },
+ "sample_application": {
+  "areas": [
+   {
+    "assertion": "existence",
+    "control": "medium",
+    "id": "revenue-existence",
+    "inherent": "high",
+    "planned_detection": 0.09,
+    "procedures": [
+     {
+      "kind": "substantive"
+     },
+     {
+      "kind": "analytical"
+     }
+    ]
+   },
+   {
+    "assertion": "completeness",
+    "control": "low",
+    "id": "cash-completeness",
+    "inherent": "low",
+    "procedures": [
+     "substantive"
+    ]
+   },
+   {
+    "assertion": "valuation",
+    "control": 0.8,
+    "id": "inventory-valuation",
+    "inherent": 0.8,
+    "procedures": [
+     "substantive",
+     "controls"
+    ]
+   }
+  ],
+  "board": {
+   "name": "auditrisk-demo"
+  },
+  "licence": "contract-only",
+  "target_audit_risk": 0.05
+ },
+ "sha256": "bd87d732b44832ad0419b1dddcb5d7c542673fba25870fc040831408595ce745"
+}

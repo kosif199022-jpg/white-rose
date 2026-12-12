@@ -1,0 +1,206 @@
+{
+  "bundle": {
+    "board": {
+      "name": "workforceprobe-demo"
+    },
+    "licence": "contract-only",
+    "probes": [
+      {
+        "expect_verification": "verified_png",
+        "tool": "NodeBox"
+      }
+    ],
+    "receipts": [
+      {
+        "artifact": "cindyscript.png",
+        "artifact_sha256": "07169f41a6f14b3f82b9589892d70040e7d61ad8bc0735833697b901e857b6af",
+        "engine_sha256": "1f832774ae36b201be5b3ebce348e49f99ed7160fed7bad83d371355d81a6a1f",
+        "execution_route": "fixed-probe",
+        "fallback": false,
+        "geometry_sha256": "c2ab231620dbeede911c582f01642beb3ced3d5a8f0ea1d1101be64abb00293f",
+        "height": 256,
+        "licence": "Apache-2.0",
+        "native": true,
+        "points": 49,
+        "registered_probe": true,
+        "scope": "fixed bezier probe only",
+        "tool": "CindyScript",
+        "verification": "verified_png",
+        "version": "CindyJS 0.0.5",
+        "width": 256
+      },
+      {
+        "artifact": "nodebox.png",
+        "artifact_sha256": "a13543fd0cebdfa2807f1048a5bea8a25bb580f679a322aeab4641028619d2cc",
+        "execution_route": "fixed-probe",
+        "fallback": false,
+        "height": 256,
+        "licence": "GPL-2.0",
+        "native": true,
+        "points": 33,
+        "registered_probe": true,
+        "scope": "graphics Path only, no editor",
+        "tool": "NodeBox",
+        "verification": "verified_png",
+        "version": "NodeBox 3.2.0",
+        "width": 256
+      },
+      {
+        "artifact": "physx.png",
+        "artifact_sha256": "f4d3fc6fbc9e4fc8dde448f5d6f0b363ab5c578c620134a76b567bd70244fe48",
+        "execution_route": "fixed-probe",
+        "fallback": false,
+        "height": 256,
+        "licence": "declared-in-receipt",
+        "native": true,
+        "points": 145,
+        "registered_probe": true,
+        "scope": "CPU rigid-body trajectory only",
+        "tool": "PhysX",
+        "verification": "verified_png",
+        "version": "PhysX 5.12.0",
+        "width": 256
+      },
+      {
+        "licence": "declared-in-receipt",
+        "reason": "native library not prepared on this host",
+        "scope": "implicit slice probe only",
+        "tool": "libfive",
+        "verification": "unavailable",
+        "version": "918387a9220d"
+      }
+    ],
+    "rendered": {
+      "probes": [
+        {
+          "expect_verification": "verified_png",
+          "passed": true,
+          "tool": "NodeBox",
+          "verification": "verified_png"
+        }
+      ],
+      "receipts": [
+        {
+          "artifact": "cindyscript.png",
+          "artifact_sha256": "07169f41a6f14b3f82b9589892d70040e7d61ad8bc0735833697b901e857b6af",
+          "batch": "dec8",
+          "embedded": false,
+          "engine_sha256": "1f832774ae36b201be5b3ebce348e49f99ed7160fed7bad83d371355d81a6a1f",
+          "execution_route": "fixed-probe",
+          "fallback": false,
+          "geometry_sha256": "c2ab231620dbeede911c582f01642beb3ced3d5a8f0ea1d1101be64abb00293f",
+          "height": 256,
+          "licence": "Apache-2.0",
+          "native": true,
+          "points": 49,
+          "reason": "",
+          "registered_probe": true,
+          "scope": "fixed bezier probe only",
+          "tool": "CindyScript",
+          "verification": "verified_png",
+          "version": "CindyJS 0.0.5",
+          "width": 256
+        },
+        {
+          "artifact": "nodebox.png",
+          "artifact_sha256": "a13543fd0cebdfa2807f1048a5bea8a25bb580f679a322aeab4641028619d2cc",
+          "batch": "dec09",
+          "embedded": false,
+          "engine_sha256": "",
+          "execution_route": "fixed-probe",
+          "fallback": false,
+          "geometry_sha256": "",
+          "height": 256,
+          "licence": "GPL-2.0",
+          "native": true,
+          "points": 33,
+          "reason": "",
+          "registered_probe": true,
+          "scope": "graphics Path only, no editor",
+          "tool": "NodeBox",
+          "verification": "verified_png",
+          "version": "NodeBox 3.2.0",
+          "width": 256
+        },
+        {
+          "artifact": "physx.png",
+          "artifact_sha256": "f4d3fc6fbc9e4fc8dde448f5d6f0b363ab5c578c620134a76b567bd70244fe48",
+          "batch": "dec11",
+          "embedded": false,
+          "engine_sha256": "",
+          "execution_route": "fixed-probe",
+          "fallback": false,
+          "geometry_sha256": "",
+          "height": 256,
+          "licence": "declared-in-receipt",
+          "native": true,
+          "points": 145,
+          "reason": "",
+          "registered_probe": true,
+          "scope": "CPU rigid-body trajectory only",
+          "tool": "PhysX",
+          "verification": "verified_png",
+          "version": "PhysX 5.12.0",
+          "width": 256
+        },
+        {
+          "artifact": "",
+          "artifact_sha256": "",
+          "batch": "dec11",
+          "embedded": false,
+          "engine_sha256": "",
+          "execution_route": "",
+          "fallback": false,
+          "geometry_sha256": "",
+          "height": null,
+          "licence": "declared-in-receipt",
+          "native": false,
+          "points": null,
+          "reason": "native library not prepared on this host",
+          "registered_probe": false,
+          "scope": "implicit slice probe only",
+          "tool": "libfive",
+          "verification": "unavailable",
+          "version": "918387a9220d",
+          "width": null
+        }
+      ],
+      "sha256": "e157215dc9a9e03116865b260032ed5c409f71891afb1477c9ed5d1665c31a98",
+      "stats": {
+        "bad_hashes": [],
+        "bad_receipts": [],
+        "bad_totals": [],
+        "batches": [
+          "dec09",
+          "dec11",
+          "dec8"
+        ],
+        "copyleft_embedded": [],
+        "dishonest_states": [],
+        "duplicate_tools": [],
+        "fallback_claims": [],
+        "no_scope": [],
+        "points_total": 227,
+        "probe_mismatches": [],
+        "receipts": 4,
+        "ship_ready": true,
+        "unmeasured": [],
+        "unregistered_probes": [],
+        "verified": 3
+      },
+      "totals": {
+        "catalog": 173,
+        "research_only": 4,
+        "unqualified": 70,
+        "verified": 99
+      }
+    },
+    "totals": {
+      "catalog": 173,
+      "research_only": 4,
+      "unqualified": 70,
+      "verified": 99
+    }
+  },
+  "compile_sha256": "e157215dc9a9e03116865b260032ed5c409f71891afb1477c9ed5d1665c31a98"
+}

@@ -1,0 +1,506 @@
+{
+ "capabilities": 313,
+ "sample_application": {
+  "beats": [
+   {
+    "end_s": 3.0,
+    "id": "open",
+    "narration": "Why did it ring?",
+    "role": "question",
+    "source_ids": [
+     "letter"
+    ],
+    "start_s": 0.0
+   },
+   {
+    "end_s": 6.0,
+    "id": "look",
+    "narration": "Read the margin note.",
+    "role": "detail",
+    "source_ids": [
+     "letter"
+    ],
+    "start_s": 3.0
+   },
+   {
+    "end_s": 9.0,
+    "id": "proof",
+    "narration": "Ledger meets gauge.",
+    "role": "evidence",
+    "source_ids": [
+     "ledger",
+     "gauge"
+    ],
+    "start_s": 6.0
+   },
+   {
+    "end_s": 11.0,
+    "id": "answer",
+    "narration": "The tide turned early.",
+    "role": "answer",
+    "source_ids": [
+     "ledger"
+    ],
+    "start_s": 9.0
+   },
+   {
+    "end_s": 12.0,
+    "id": "credits",
+    "narration": "Sources credited.",
+    "role": "credit",
+    "source_ids": [
+     "letter",
+     "ledger",
+     "gauge"
+    ],
+    "start_s": 11.0
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "Why did it ring"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "Read the margin note"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "Ledger meets the gauge"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "The tide turned early"
+   }
+  ],
+  "claims": [
+   {
+    "beat_id": "look",
+    "id": "c1",
+    "source_ids": [
+     "letter"
+    ],
+    "text": "Note dated that morning"
+   },
+   {
+    "beat_id": "proof",
+    "id": "c2",
+    "source_ids": [
+     "ledger",
+     "gauge"
+    ],
+    "text": "Ledger matches gauge"
+   },
+   {
+    "beat_id": "answer",
+    "id": "c3",
+    "source_ids": [
+     "ledger"
+    ],
+    "text": "Tide turned early"
+   }
+  ],
+  "credits": [
+   "letter",
+   "ledger",
+   "gauge"
+  ],
+  "detail": {
+   "box": [
+    0.1,
+    0.2,
+    0.5,
+    0.3
+   ],
+   "description": "dated margin note",
+   "end_s": 6.0,
+   "source_id": "letter",
+   "start_s": 3.0
+  },
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "contents": [],
+    "fps": 24.0,
+    "hash": "e-mp4",
+    "height": 1920.0,
+    "id": "film",
+    "kind": "mp4",
+    "width": 1080.0
+   },
+   {
+    "contents": [
+     "captions",
+     "script",
+     "sources"
+    ],
+    "fps": 24.0,
+    "hash": "e-pack",
+    "height": 1920.0,
+    "id": "pack",
+    "kind": "zip",
+    "width": 1080.0
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "probes": [
+   {
+    "beat": "open",
+    "expect_beat": "open",
+    "expect_source": "letter",
+    "passed": true,
+    "sources": [
+     "letter"
+    ],
+    "t_s": 1.5
+   },
+   {
+    "beat": "look",
+    "expect_beat": "look",
+    "expect_source": "letter",
+    "passed": true,
+    "sources": [
+     "letter"
+    ],
+    "t_s": 4.5
+   }
+  ],
+  "question": "Why did the harbour bell ring?",
+  "review": {
+   "caption_cues": 4.0,
+   "frames": 288.0,
+   "height": 1920.0,
+   "srt_hash": "srt1",
+   "width": 1080.0
+  },
+  "sha256": "83c12e2bce29344146566a423004e3a1f037f82722e27a850f835a6d8a1e78dd",
+  "sources": [
+   {
+    "credit": "City archive",
+    "hash": "src-letter",
+    "id": "letter",
+    "kind": "primary",
+    "label": "Harbour letter",
+    "locator": "archive/letter-1911",
+    "rights": "public domain"
+   },
+   {
+    "credit": "Port museum",
+    "hash": "src-ledger",
+    "id": "ledger",
+    "kind": "archive",
+    "label": "Tide ledger",
+    "locator": "archive/tide-ledger",
+    "rights": "CC BY 4.0"
+   },
+   {
+    "credit": "Gauge service",
+    "hash": "src-gauge",
+    "id": "gauge",
+    "kind": "data",
+    "label": "Gauge data",
+    "locator": "data/tide-gauge.csv",
+    "rights": "CC0"
+   }
+  ],
+  "stats": {
+   "answer_after_detail": true,
+   "bad_beats": [],
+   "bad_claims": [],
+   "bad_detail": [],
+   "bad_exports": [],
+   "bad_format": [],
+   "bad_question": [],
+   "bad_review": [],
+   "bad_sources": [],
+   "beats": 5,
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "claims": 3,
+   "detail_window_s": 3.0,
+   "duplicate_beats": [],
+   "duplicate_claims": [],
+   "duplicate_sources": [],
+   "duration_s": 12.0,
+   "exports": 2,
+   "fast_captions": [],
+   "missing_exports": [],
+   "no_beats": false,
+   "no_claims": false,
+   "no_primary": false,
+   "no_sources": false,
+   "primary_sources": 2,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "question_first": true,
+   "rights_missing": [],
+   "ship_ready": true,
+   "short_detail": false,
+   "sourced_claims": 3,
+   "sourced_share": 1.0,
+   "sources": 3,
+   "tiling": [],
+   "timeline_outside": [],
+   "uncredited": [],
+   "unlabelled": [],
+   "unsourced_claims": [],
+   "unused_sources": []
+  },
+  "title": "truedoc-demo"
+ },
+ "sha256": "625bf871364032d3a4d650e7d5114cccc41f0effb40f128eae8029fec946e058",
+ "truedoc_failure": {
+  "by_code": {
+   "truedoc-caption-coverage": 1,
+   "truedoc-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "sources",
+    "detail",
+    "beats",
+    "claims",
+    "review",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "opening question, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "primary-first, reuse rights, credit",
+     "stage": "sources",
+     "status": "covered"
+    },
+    {
+     "note": "inspectable detail in frame box",
+     "stage": "detail",
+     "status": "covered"
+    },
+    {
+     "note": "tiling beats, credited sources",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "every claim sourced",
+     "stage": "claims",
+     "status": "covered"
+    },
+    {
+     "note": "frames/size/cues/SRT, MP4 plus pack",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "beats": 5,
+   "caption_coverage": 0.0,
+   "claims": 3,
+   "primary_sources": 2,
+   "probes_passed": 2,
+   "sha256": "a2e4d8ec9c1723d4a3358030b2f28da8cb2165d2ec1f9e23afb19dccc017cff4",
+   "ship_ready": false,
+   "sourced_share": 1.0,
+   "sources": 3
+  },
+  "findings": [
+   {
+    "code": "truedoc-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (EH-bitcoin/true-story-video, MIT; primary-source documentary contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "truedoc-caption-coverage",
+    "guarantee": "totals",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "truedoc: 2 error(s), 0 warning(s), truedoc_ready=False — BLOCKED\n[truedoc-licence] licence 'MIT' is not contract-only (EH-bitcoin/true-story-video, MIT; primary-source documentary contract; house pattern contract-only, host outside, no code or text copied)\n[truedoc-caption-coverage] captions cover only 0% of the piece",
+  "truedoc_ready": false,
+  "truedoc_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "truedoc_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "sources",
+    "detail",
+    "beats",
+    "claims",
+    "review",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "opening question, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "primary-first, reuse rights, credit",
+     "stage": "sources",
+     "status": "covered"
+    },
+    {
+     "note": "inspectable detail in frame box",
+     "stage": "detail",
+     "status": "covered"
+    },
+    {
+     "note": "tiling beats, credited sources",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "every claim sourced",
+     "stage": "claims",
+     "status": "covered"
+    },
+    {
+     "note": "frames/size/cues/SRT, MP4 plus pack",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 5,
+   "caption_coverage": 1.0,
+   "claims": 3,
+   "primary_sources": 2,
+   "probes_passed": 2,
+   "sha256": "83c12e2bce29344146566a423004e3a1f037f82722e27a850f835a6d8a1e78dd",
+   "ship_ready": true,
+   "sourced_share": 1.0,
+   "sources": 3
+  },
+  "findings": [],
+  "ok": true,
+  "text": "truedoc: 0 error(s), 0 warning(s), truedoc_ready=True — SHIPS",
+  "truedoc_ready": true,
+  "truedoc_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "truedoc_warnings": {
+  "by_code": {
+   "truedoc-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "sources",
+    "detail",
+    "beats",
+    "claims",
+    "review",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "opening question, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "primary-first, reuse rights, credit",
+     "stage": "sources",
+     "status": "covered"
+    },
+    {
+     "note": "inspectable detail in frame box",
+     "stage": "detail",
+     "status": "covered"
+    },
+    {
+     "note": "tiling beats, credited sources",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "every claim sourced",
+     "stage": "claims",
+     "status": "covered"
+    },
+    {
+     "note": "frames/size/cues/SRT, MP4 plus pack",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 5,
+   "caption_coverage": 1.0,
+   "claims": 3,
+   "primary_sources": 2,
+   "probes_passed": 2,
+   "sha256": "b4f03c1b6ed978b744e586176df8665626f602fefb106edb5d3fc315cc4ca582",
+   "ship_ready": true,
+   "sourced_share": 1.0,
+   "sources": 3
+  },
+  "findings": [
+   {
+    "code": "truedoc-unlabelled",
+    "guarantee": "sources",
+    "hint": "label every source",
+    "message": "unlabelled source ['letter']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "truedoc: 0 error(s), 1 warning(s), truedoc_ready=True — SHIPS\n[truedoc-unlabelled] unlabelled source ['letter']",
+  "truedoc_ready": true,
+  "truedoc_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}
