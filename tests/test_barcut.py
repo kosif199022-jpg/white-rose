@@ -416,7 +416,7 @@ class BarcutRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.barcut", barcut.HANDLERS)
         self.assertIn("film.barcut", barcut.INFO)
-        self.assertEqual(len(core.HANDLERS), 371)
+        self.assertEqual(len(core.HANDLERS), 375)
         plan_dict = core.plan(
             "إيقاع بارات barcut motion video beat cut")
         ids = [s["id"] for s in plan_dict["steps"]]
