@@ -462,7 +462,7 @@ class HtmltlCompileTests(unittest.TestCase):
         with open("examples/htmltl_demo.json",
                   encoding="utf-8") as fh:
             demo = json.load(fh)
-        self.assertEqual(demo["capabilities"], 311)
+        self.assertEqual(demo["capabilities"], 313)
         body = {k: v for k, v in demo.items()
                 if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
@@ -485,7 +485,7 @@ class HtmltlRegistryTests(unittest.TestCase):
         self.assertIn("film.htmltl", htmltl.HANDLERS)
         self.assertIn("film.htmltl", htmltl.INFO)
         if "film.htmltl" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 311)
+            self.assertEqual(len(core.HANDLERS), 323)
             plan_dict = core.plan(
                 "خط زمني صفحة مشاهد عناصر موقتة "
                 "أصول محلية حتمي htmltl OpenMotion")
