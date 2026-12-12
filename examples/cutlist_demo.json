@@ -1,0 +1,520 @@
+{
+  "capabilities": 298,
+  "cutlist_failure": {
+    "by_code": {
+      "cutlist-caption-coverage": 1,
+      "cutlist-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "segments",
+        "removed",
+        "incremental",
+        "framing",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched, hashed sources",
+          "stage": "sources",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, mapping, probes",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "classified removed seconds",
+          "stage": "removed",
+          "status": "covered"
+        },
+        {
+          "note": "changed ranges only render",
+          "stage": "incremental",
+          "status": "covered"
+        },
+        {
+          "note": "workflow and framing modes",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "cutlist_ready": false,
+    "cutlist_verified": true,
+    "errors": 2,
+    "facts": {
+      "frames": 360,
+      "output_duration_s": 12.0,
+      "probes_passed": 3,
+      "render_seconds": 3.0,
+      "segments": 3,
+      "sha256": "c208b96d42817b1ef24b227b9fbba0ff5bf97e27055cb5d4e6e0d4e65224b917",
+      "ship_ready": true,
+      "sources": 2
+    },
+    "findings": [
+      {
+        "code": "cutlist-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Forward-Future/scarlet, MIT, non-destructive cut-list contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "cutlist-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the output",
+        "message": "captions cover only 0% of the output",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "cutlist: 2 error(s), 0 warning(s), cutlist_ready=False — BLOCKED\n[cutlist-licence] licence 'MIT' is not contract-only (Forward-Future/scarlet, MIT, non-destructive cut-list contract; house pattern contract-only, host outside, no code or text copied)\n[cutlist-caption-coverage] captions cover only 0% of the output",
+    "waived": [],
+    "warnings": 0
+  },
+  "cutlist_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "segments",
+        "removed",
+        "incremental",
+        "framing",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched, hashed sources",
+          "stage": "sources",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, mapping, probes",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "classified removed seconds",
+          "stage": "removed",
+          "status": "covered"
+        },
+        {
+          "note": "changed ranges only render",
+          "stage": "incremental",
+          "status": "covered"
+        },
+        {
+          "note": "workflow and framing modes",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "cutlist_ready": true,
+    "cutlist_verified": true,
+    "errors": 0,
+    "facts": {
+      "frames": 360,
+      "output_duration_s": 12.0,
+      "probes_passed": 3,
+      "render_seconds": 3.0,
+      "segments": 3,
+      "sha256": "558864bced84097ee35156230cdbb551b491af166de03fde7d1ff7839310d2a7",
+      "ship_ready": true,
+      "sources": 2
+    },
+    "findings": [],
+    "ok": true,
+    "text": "cutlist: 0 error(s), 0 warning(s), cutlist_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "cutlist_warnings": {
+    "by_code": {
+      "cutlist-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "sources",
+        "segments",
+        "removed",
+        "incremental",
+        "framing",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched, hashed sources",
+          "stage": "sources",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, mapping, probes",
+          "stage": "segments",
+          "status": "covered"
+        },
+        {
+          "note": "classified removed seconds",
+          "stage": "removed",
+          "status": "covered"
+        },
+        {
+          "note": "changed ranges only render",
+          "stage": "incremental",
+          "status": "covered"
+        },
+        {
+          "note": "workflow and framing modes",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "cutlist_ready": true,
+    "cutlist_verified": true,
+    "errors": 0,
+    "facts": {
+      "frames": 360,
+      "output_duration_s": 12.0,
+      "probes_passed": 3,
+      "render_seconds": 3.0,
+      "segments": 3,
+      "sha256": "84acf2aa02560ef227138cb23bc6d97061f0dbfb72b5ca222db52c5c019b0f2e",
+      "ship_ready": true,
+      "sources": 2
+    },
+    "findings": [
+      {
+        "code": "cutlist-unlabelled",
+        "guarantee": "segments",
+        "hint": "label sources, segments and removals",
+        "message": "unlabelled row(s) ['s3']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "cutlist: 0 error(s), 1 warning(s), cutlist_ready=True — SHIPS\n[cutlist-unlabelled] unlabelled row(s) ['s3']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "a paper boat outruns the tide",
+        "words": [
+          "a",
+          "paper",
+          "boat",
+          "outruns",
+          "the",
+          "tide"
+        ]
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "the harbour gate opens home",
+        "words": [
+          "the",
+          "harbour",
+          "gate",
+          "opens",
+          "home"
+        ]
+      }
+    ],
+    "changed_ranges": [
+      [
+        4.0,
+        7.0
+      ]
+    ],
+    "declared_duration_s": 12.0,
+    "fps": 30.0,
+    "frames": 360,
+    "framing": [
+      {
+        "aspect": "16:9",
+        "mode": "wide",
+        "segment_id": "s1"
+      },
+      {
+        "aspect": "16:9",
+        "mode": "punch_in",
+        "segment_id": "s2"
+      },
+      {
+        "aspect": "16:9",
+        "mode": "face_track",
+        "segment_id": "s3"
+      }
+    ],
+    "output_duration_s": 12.0,
+    "previous_segments": [
+      {
+        "declared_start_s": 0.0,
+        "end_s": 4.0,
+        "id": "s1",
+        "in_s": 2.0,
+        "label": "Boat leaves",
+        "order": 1.0,
+        "out_s": 6.0,
+        "source": "src1",
+        "start_s": 0.0
+      },
+      {
+        "declared_start_s": 4.0,
+        "end_s": 6.5,
+        "id": "s2",
+        "in_s": 9.0,
+        "label": "Tide close-up",
+        "order": 2.0,
+        "out_s": 11.5,
+        "source": "src1",
+        "start_s": 4.0
+      },
+      {
+        "declared_start_s": 6.5,
+        "end_s": 11.5,
+        "id": "s3",
+        "in_s": 3.0,
+        "label": "Gate opens",
+        "order": 3.0,
+        "out_s": 8.0,
+        "source": "src2",
+        "start_s": 6.5
+      }
+    ],
+    "probes": [
+      {
+        "expect_segment": "s1",
+        "expect_source": "",
+        "expect_source_t": 3.0,
+        "passed": true,
+        "segment": "s1",
+        "source": "src1",
+        "source_t": 3.0,
+        "t_s": 1.0
+      },
+      {
+        "expect_segment": "s2",
+        "expect_source": "",
+        "expect_source_t": 10.0,
+        "passed": true,
+        "segment": "s2",
+        "source": "src1",
+        "source_t": 10.0,
+        "t_s": 5.0
+      },
+      {
+        "expect_segment": "s3",
+        "expect_source": "",
+        "expect_source_t": 4.5,
+        "passed": true,
+        "segment": "s3",
+        "source": "src2",
+        "source_t": 4.5,
+        "t_s": 8.5
+      }
+    ],
+    "removed": [
+      {
+        "id": "r1",
+        "in_s": 6.0,
+        "kind": "filler",
+        "label": "Um before tide",
+        "out_s": 7.5,
+        "source": "src1"
+      },
+      {
+        "id": "r2",
+        "in_s": 7.5,
+        "kind": "dead_air",
+        "label": "Long pause",
+        "out_s": 9.0,
+        "source": "src1"
+      },
+      {
+        "id": "r3",
+        "in_s": 0.0,
+        "kind": "false_start",
+        "label": "False start",
+        "out_s": 3.0,
+        "source": "src2"
+      },
+      {
+        "id": "r4",
+        "in_s": 8.0,
+        "kind": "retake",
+        "label": "Retake of gate",
+        "out_s": 11.0,
+        "source": "src2"
+      }
+    ],
+    "render_claim": {
+      "mode": "incremental",
+      "ranges": [
+        [
+          4.0,
+          7.0
+        ]
+      ],
+      "render_seconds": 3.0
+    },
+    "render_seconds": 3.0,
+    "segments": [
+      {
+        "declared_start_s": 0.0,
+        "end_s": 4.0,
+        "id": "s1",
+        "in_s": 2.0,
+        "label": "Boat leaves",
+        "order": 1.0,
+        "out_s": 6.0,
+        "source": "src1",
+        "start_s": 0.0
+      },
+      {
+        "declared_start_s": 4.0,
+        "end_s": 7.0,
+        "id": "s2",
+        "in_s": 9.0,
+        "label": "Tide close-up",
+        "order": 2.0,
+        "out_s": 12.0,
+        "source": "src1",
+        "start_s": 4.0
+      },
+      {
+        "declared_start_s": 7.0,
+        "end_s": 12.0,
+        "id": "s3",
+        "in_s": 3.0,
+        "label": "Gate opens",
+        "order": 3.0,
+        "out_s": 8.0,
+        "source": "src2",
+        "start_s": 7.0
+      }
+    ],
+    "sha256": "558864bced84097ee35156230cdbb551b491af166de03fde7d1ff7839310d2a7",
+    "sources": [
+      {
+        "duration_s": 20.0,
+        "hash": "a1b2c3",
+        "id": "src1",
+        "label": "Harbour take",
+        "untouched": true
+      },
+      {
+        "duration_s": 16.0,
+        "hash": "d4e5f6",
+        "id": "src2",
+        "label": "Gate take",
+        "untouched": true
+      }
+    ],
+    "stats": {
+      "bad_format": [],
+      "bad_framing": [],
+      "bad_previous": [],
+      "bad_removed": [],
+      "bad_segments": [],
+      "bad_sources": [],
+      "caption_coverage": 1.0,
+      "changed_ranges": 1,
+      "changed_share": 0.25,
+      "claim_bad": false,
+      "compression_ratio": 0.333333,
+      "duplicate_removed": [],
+      "duplicate_segments": [],
+      "duplicate_sources": [],
+      "duration_mismatch": false,
+      "fast_captions": [],
+      "framing": 3,
+      "full_claim_small": false,
+      "gaps": [],
+      "no_segments": false,
+      "output_duration_s": 12.0,
+      "overlaps": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "removed": 4,
+      "removed_by_kind": {
+        "dead_air": 1.5,
+        "false_start": 3.0,
+        "filler": 1.5,
+        "other": 0.0,
+        "retake": 3.0
+      },
+      "removed_overlap": [],
+      "removed_total_s": 9.0,
+      "render_missing": [],
+      "render_seconds": 3.0,
+      "render_seconds_bad": false,
+      "render_unchanged": [],
+      "segments": 3,
+      "ship_ready": true,
+      "source_total_s": 36.0,
+      "sources": 2,
+      "timeline_outside": [],
+      "unclassified": [],
+      "unframed": [],
+      "unlabelled": [],
+      "workflow_bad": false
+    },
+    "title": "cutlist-demo",
+    "workflow": "talking_head"
+  },
+  "sha256": "bd691bf6475dffb883c67f053c1f752ae5a38a78c212170ed33a1eefc8e00880"
+}
