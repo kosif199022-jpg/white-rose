@@ -36,6 +36,9 @@ import json
 import math
 
 from .gate_report import gate_report as _gate_report
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text as _gate_text
@@ -74,16 +77,7 @@ ALGOSTORY_MAX_STEPS = 512
 ALGOSTORY_MAX_CHARS_PER_S = 18.0
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _inversions(state):

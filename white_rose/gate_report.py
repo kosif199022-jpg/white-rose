@@ -163,7 +163,36 @@ collapse`` حتى ``1087a0b``): في القلم كان
 واحدة، فتُعلن البوابة الجديدة مرة وتصل
 التقرير تلقائيًا. لا قدرة جديدة — إعادة
 تنظيم داخلية بمخرجات مطابقة.
+
+تدقيق run 180 (2026-12-12، مقابل شريحة القلم
+``audit collapse 77 duplicate _num helpers into
+_gate_num_finite_named`` حتى ``84744fd``): أجسام
+``_num`` المطابقة (77 جسمًا؛ رقم JSON منتهٍ
+كـfloat وbool/str/None/NaN/inf تُرفض برسالة
+``%s must be a finite number``) طُويت في
+:func:`gate_num_finite_named` أدناه، وكل وحدة
+تحتفظ باسمها alias. الأجسام ذات الصياغة أو
+الدلالة المختلفة (بادئة بوابة، قيم افتراضية،
+حدود) بقيت منفصلة في وحداتها كما في القلم.
+لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
+مطابقة حرفيًا.
 """
+
+import math as _math
+
+
+def gate_num_finite_named(value, what):
+    """A finite JSON number as float; bool/str/
+    None/NaN/inf refuse naming *what*."""
+    if isinstance(value, bool) \
+            or not isinstance(value, (int, float)):
+        raise ValueError(
+            "%s must be a finite number" % what)
+    number = float(value)
+    if not _math.isfinite(number):
+        raise ValueError(
+            "%s must be a finite number" % what)
+    return number
 
 
 def gate_report(check, text, plan):
