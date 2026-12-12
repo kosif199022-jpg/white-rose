@@ -43,7 +43,7 @@ def advise(d):
     prompt["lesson_review"] = lessons
     result={"prompt_bundle":prompt,"selection":mix,"rules_retrieved_for_review":rules["matches"],
             "rule_application_proven":False,
-            "requires_review":bool(mix["missing_roles"]) or (rules["no_match"] and not lessons["references"]),
+            "requires_review":bool(mix["missing_roles"]) or rules["no_match"] or bool(lessons["references"]),
             "status":"creative_brief_only"}
     if "words" in d:
         duration=d.get("duration_ms")
