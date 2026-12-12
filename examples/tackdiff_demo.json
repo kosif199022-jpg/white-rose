@@ -1,0 +1,460 @@
+{
+  "capabilities": 296,
+  "sample_application": {
+    "affected_ranges": [
+      [
+        0.0,
+        3.0
+      ],
+      [
+        4.0,
+        12.0
+      ]
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "a paper boat outruns the tide",
+        "words": [
+          "a",
+          "paper",
+          "boat",
+          "outruns",
+          "the",
+          "tide"
+        ]
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "the harbour gate opens home",
+        "words": [
+          "the",
+          "harbour",
+          "gate",
+          "opens",
+          "home"
+        ]
+      }
+    ],
+    "checkpoint": {
+      "created_before_session": true,
+      "id": "cp1",
+      "label": "before agent session",
+      "restorable": true
+    },
+    "decision": "approve_all",
+    "duration_s": 12.0,
+    "edits": [
+      {
+        "after": "title card fades in",
+        "before": "",
+        "clip_id": "title",
+        "end_s": 3.0,
+        "id": "e1",
+        "kind": "added",
+        "label": "Title card in",
+        "start_s": 0.0,
+        "undoable": true
+      },
+      {
+        "after": "close tide shot",
+        "before": "wide tide shot",
+        "clip_id": "tide",
+        "end_s": 8.0,
+        "id": "e2",
+        "kind": "modified",
+        "label": "Tide close-up",
+        "start_s": 4.0,
+        "undoable": true
+      },
+      {
+        "after": "",
+        "before": "old outro card",
+        "clip_id": "outro",
+        "end_s": 10.0,
+        "id": "e3",
+        "kind": "removed",
+        "label": "Old outro out",
+        "start_s": 7.0,
+        "undoable": true
+      },
+      {
+        "after": "warm home shot",
+        "before": "flat home shot",
+        "clip_id": "home",
+        "end_s": 12.0,
+        "id": "e4",
+        "kind": "modified",
+        "label": "Home grade",
+        "start_s": 10.0,
+        "undoable": true
+      }
+    ],
+    "export_claimed": false,
+    "fps": 30.0,
+    "frames": 360,
+    "motifs": [
+      {
+        "deterministic": true,
+        "id": "m1",
+        "label": "Lower third"
+      },
+      {
+        "deterministic": true,
+        "id": "m2",
+        "label": "Harbour stamp"
+      }
+    ],
+    "probes": [
+      {
+        "edits": [
+          "e2"
+        ],
+        "expect_edit": "e2",
+        "expect_tack": "",
+        "passed": true,
+        "t_s": 5.0,
+        "tacks": [
+          "t2"
+        ]
+      },
+      {
+        "edits": [
+          "e3"
+        ],
+        "expect_edit": "",
+        "expect_tack": "t3",
+        "passed": true,
+        "t_s": 8.5,
+        "tacks": [
+          "t3"
+        ]
+      },
+      {
+        "edits": [
+          "e4"
+        ],
+        "expect_edit": "e4",
+        "expect_tack": "",
+        "passed": true,
+        "t_s": 11.0,
+        "tacks": []
+      }
+    ],
+    "sha256": "f594a192e438bdaf3d6c38d4312b89a9f16f0af3a2e8565613bafd347dc56935",
+    "stats": {
+      "added": 1,
+      "affected_ranges": 2,
+      "bad_edits": [],
+      "bad_format": [],
+      "bad_motifs": [],
+      "bad_tacks": [],
+      "caption_coverage": 1.0,
+      "checkpoint_bad": false,
+      "decision_bad": false,
+      "decision_pending": false,
+      "diff_coverage": 0.916667,
+      "duplicate_edits": [],
+      "duplicate_motifs": [],
+      "duplicate_tacks": [],
+      "edits": 4,
+      "fast_captions": [],
+      "issue_open": [],
+      "modified": 2,
+      "motif_nondet": [],
+      "motifs": 2,
+      "no_edits": false,
+      "not_undoable": [],
+      "outside": [],
+      "overlaps": [
+        "e2/e3"
+      ],
+      "pending_export": false,
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "question_open": [],
+      "removed": 1,
+      "revert_unrestorable": false,
+      "ship_ready": true,
+      "tack_orphan": [],
+      "tacks": 3,
+      "timeline_outside": [],
+      "unlabelled": []
+    },
+    "tacks": [
+      {
+        "end_s": 2.0,
+        "id": "t1",
+        "kind": "note",
+        "label": "Title timing note",
+        "resolved": true,
+        "start_s": 1.0
+      },
+      {
+        "end_s": 6.0,
+        "id": "t2",
+        "kind": "question",
+        "label": "Close enough?",
+        "resolved": true,
+        "start_s": 5.0
+      },
+      {
+        "end_s": 9.0,
+        "id": "t3",
+        "kind": "issue",
+        "label": "Outro gap checked",
+        "resolved": true,
+        "start_s": 8.0
+      }
+    ],
+    "title": "tackdiff-demo"
+  },
+  "sha256": "91b2ea052a53d9a18b361cbdc431d578246e6c4d50378da6253dbdd60fdc3100",
+  "tackdiff_failure": {
+    "by_code": {
+      "tackdiff-caption-coverage": 1,
+      "tackdiff-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "checkpoint",
+        "diff",
+        "decision",
+        "tacks",
+        "motifs",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "before session, restorable",
+          "stage": "checkpoint",
+          "status": "covered"
+        },
+        {
+          "note": "before/after, ranges, undo",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "approve all or revert all",
+          "stage": "decision",
+          "status": "covered"
+        },
+        {
+          "note": "note/question/issue stretches",
+          "stage": "tacks",
+          "status": "covered"
+        },
+        {
+          "note": "deterministic, probes",
+          "stage": "motifs",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "decision": "approve_all",
+      "diff_coverage": 0.916667,
+      "edits": 4,
+      "frames": 360,
+      "probes_passed": 3,
+      "sha256": "efc336b8b6a5b4458c1245cef384e4222b2edd812a79af05fcfe12d7bdb04423",
+      "ship_ready": true,
+      "tacks": 3
+    },
+    "findings": [
+      {
+        "code": "tackdiff-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (WeftCut/WeftCut, MIT per GitHub listing, agent-edit diff contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "tackdiff-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the film",
+        "message": "captions cover only 0% of the film",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "tackdiff_ready": false,
+    "tackdiff_verified": true,
+    "text": "tackdiff: 2 error(s), 0 warning(s), tackdiff_ready=False — BLOCKED\n[tackdiff-licence] licence 'MIT' is not contract-only (WeftCut/WeftCut, MIT per GitHub listing, agent-edit diff contract; house pattern contract-only, host outside, no code or text copied)\n[tackdiff-caption-coverage] captions cover only 0% of the film",
+    "waived": [],
+    "warnings": 0
+  },
+  "tackdiff_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "checkpoint",
+        "diff",
+        "decision",
+        "tacks",
+        "motifs",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "before session, restorable",
+          "stage": "checkpoint",
+          "status": "covered"
+        },
+        {
+          "note": "before/after, ranges, undo",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "approve all or revert all",
+          "stage": "decision",
+          "status": "covered"
+        },
+        {
+          "note": "note/question/issue stretches",
+          "stage": "tacks",
+          "status": "covered"
+        },
+        {
+          "note": "deterministic, probes",
+          "stage": "motifs",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "decision": "approve_all",
+      "diff_coverage": 0.916667,
+      "edits": 4,
+      "frames": 360,
+      "probes_passed": 3,
+      "sha256": "f594a192e438bdaf3d6c38d4312b89a9f16f0af3a2e8565613bafd347dc56935",
+      "ship_ready": true,
+      "tacks": 3
+    },
+    "findings": [],
+    "ok": true,
+    "tackdiff_ready": true,
+    "tackdiff_verified": true,
+    "text": "tackdiff: 0 error(s), 0 warning(s), tackdiff_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "tackdiff_warnings": {
+    "by_code": {
+      "tackdiff-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "checkpoint",
+        "diff",
+        "decision",
+        "tacks",
+        "motifs",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "before session, restorable",
+          "stage": "checkpoint",
+          "status": "covered"
+        },
+        {
+          "note": "before/after, ranges, undo",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "approve all or revert all",
+          "stage": "decision",
+          "status": "covered"
+        },
+        {
+          "note": "note/question/issue stretches",
+          "stage": "tacks",
+          "status": "covered"
+        },
+        {
+          "note": "deterministic, probes",
+          "stage": "motifs",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "decision": "approve_all",
+      "diff_coverage": 0.916667,
+      "edits": 4,
+      "frames": 360,
+      "probes_passed": 3,
+      "sha256": "1d5f7b13957f5c7c5c80930883a261120324a2720302170927ecd3b5e67c6bcb",
+      "ship_ready": true,
+      "tacks": 3
+    },
+    "findings": [
+      {
+        "code": "tackdiff-unlabelled",
+        "guarantee": "diff",
+        "hint": "label checkpoint, edits, tacks and motifs",
+        "message": "unlabelled row(s) ['e4']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "tackdiff_ready": true,
+    "tackdiff_verified": true,
+    "text": "tackdiff: 0 error(s), 1 warning(s), tackdiff_ready=True — SHIPS\n[tackdiff-unlabelled] unlabelled row(s) ['e4']",
+    "waived": [],
+    "warnings": 1
+  }
+}
