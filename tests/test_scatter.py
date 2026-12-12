@@ -282,7 +282,7 @@ class ScatterGateTests(unittest.TestCase):
 class ScatterRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.scatter", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 352)
+        self.assertEqual(len(core.HANDLERS), 355)
 
     def test_measure_mode(self):
         payload = bundle()
