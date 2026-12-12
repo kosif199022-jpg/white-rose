@@ -448,7 +448,7 @@ class ScrubqaRegistryTests(unittest.TestCase):
         self.assertIn("film.scrubqa",
                       scrubqa.INFO)
         if "film.scrubqa" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 343)
+            self.assertEqual(len(core.HANDLERS), 345)
             plan = core.plan(
                 "مسح حتمي عينات تصيير زمن بذرة هاش "
                 "تكرار ورقة اتصال خلايا أحكام مجس "
