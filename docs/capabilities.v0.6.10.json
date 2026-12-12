@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.threegate",
+  "purpose": "بوابة بوابات المخرج الثلاث: بطاقات مفهوم 2-3 باختيار واحد يحسم الفكرة والشكل والخطّاف قبل الكود، وستوري بورد بإطار مفتاحي ومأخذ لكل لقطة وبوابة ثانية شرطية فوق 90 ثانية أو 3D ثقيل أو خدمة مدفوعة، وصوت أولًا تعلَّق عليه بدايات اللقطات بتعليق مقاس، وفحص ذاتي 20 نقطة بإصلاح مسمّى ومراجعة سياق جديد 8 محاور، وبوابة مسودة بورقة اتصال وأقل ما يعجب أو 2-3 نسخ، ومجسّات لقطة نشطة عند زمن تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (threegate three director gates concept cards storyboard sound first self-check review draft ship auditable)",
+  "inputs": "board{name}, licence, title, cards, shots, duration_s, fps?, cues?, sound_first?, heavy_3d?, paid_service?, gate2_approved?, checks?, review?, draft?, probes?, captions?, rendered? | title+cards+shots+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.beatgrid",
   "purpose": "بوابة شبكة إيقاع ريل بمحركين: لقطات محلية المصدر فقط تُقطع على شبكة BPM معلنة بانحراف مقاس، وطبقات مربوطة بلقطات بلا تشارك مستوى z وطبقة مرسومة شفافة بألفا، وموسيقى مخفّضة تحت الصوت بتغطية مقاسة، وتعليقات كلمة-كلمة بكلمة مفتاحية تظهر فعلًا، وإطار غلاف ومجسّات لقطة نشطة عند زمن تُتحقق ضد المحسوب، وورقة ريل PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (beatgrid two-engine local reel bpm grid cuts ducking key word cover alpha layers ship auditable)",
   "inputs": "board{name}, licence, title, shots, layers, duration_s, fps?, bpm?, beat_offset_s?, aspect?, width?, height?, voice?, music?, cover_s?, probes?, captions?, rendered? | title+shots+layers+duration_s, accepted?",
