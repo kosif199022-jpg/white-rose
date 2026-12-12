@@ -366,7 +366,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.shapeoracle", core.HANDLERS)
         self.assertIn("film.shapeoracle", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 299)
+        self.assertEqual(len(core.HANDLERS), 301)
 
     def test_handler_measure_mode(self):
         path = amiri_path()

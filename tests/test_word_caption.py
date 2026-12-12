@@ -296,7 +296,7 @@ class HandlerTests(unittest.TestCase):
                          {"film": {"name": "x"}})
 
     def test_registered_and_planned(self):
-        self.assertEqual(len(core.HANDLERS), 299)
+        self.assertEqual(len(core.HANDLERS), 301)
         self.assertIn("film.word_caption", core.HANDLERS)
         plan = core.plan("ترجمة كلمات مؤقتة karaoke")
         ids = [s["id"] for s in plan["steps"]]
