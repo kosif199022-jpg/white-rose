@@ -64,7 +64,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1148,11 +1148,9 @@ def cutlist_check(plan):
                        cutlist_coverage, plan)
 
 
-def cutlist_report(plan):
-    """Gate result + per-code counts for one cut
-    list."""
-    return _gate_report(cutlist_check, cutlist_text,
-                        plan)
+cutlist_report = _gate_report_fn(
+    "cutlist", cutlist_check,
+    doc="Gate result + per-code counts for one cut\n    list.")
 
 
 cutlist_text = _gate_text_fn("cutlist", cutlist_check)

@@ -59,7 +59,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1104,10 +1104,9 @@ def editrun_check(plan):
                        editrun_coverage, plan)
 
 
-def editrun_report(plan):
-    """Gate result + per-code counts for one film."""
-    return _gate_report(editrun_check, editrun_text,
-                        plan)
+editrun_report = _gate_report_fn(
+    "editrun", editrun_check,
+    doc="Gate result + per-code counts for one film.")
 
 
 editrun_text = _gate_text_fn("editrun", editrun_check)

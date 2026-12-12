@@ -35,7 +35,7 @@ import io
 import json
 import math
 
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -619,10 +619,7 @@ def coordgrid_check(plan):
                        coordgrid_coverage, plan)
 
 
-def coordgrid_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(coordgrid_check,
-                        coordgrid_text, plan)
+coordgrid_report = _gate_report_fn("coordgrid", coordgrid_check)
 
 
 coordgrid_text = _gate_text_fn("coordgrid", coordgrid_check)

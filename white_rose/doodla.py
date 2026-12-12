@@ -41,7 +41,7 @@ import io
 import json
 import math
 import random
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -541,9 +541,9 @@ def doodla_check(plan):
                        doodla_coverage, plan)
 
 
-def doodla_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    return _gate_report(doodla_check, doodla_text, plan)
+doodla_report = _gate_report_fn(
+    "doodla", doodla_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتشكيل واحد.")
 
 
 doodla_text = _gate_text_fn("doodla",

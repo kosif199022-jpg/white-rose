@@ -34,7 +34,7 @@ import io
 import json
 import math
 
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -539,10 +539,7 @@ def flowdesc_check(plan):
                        flowdesc_coverage, plan)
 
 
-def flowdesc_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(flowdesc_check,
-                        flowdesc_text, plan)
+flowdesc_report = _gate_report_fn("flowdesc", flowdesc_check)
 
 
 flowdesc_text = _gate_text_fn("flowdesc", flowdesc_check)

@@ -61,7 +61,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1039,10 +1039,9 @@ def coedit_check(plan):
                        coedit_coverage, plan)
 
 
-def coedit_report(plan):
-    """نتيجة البوابة + عدّات لكل كود لقطعة واحدة."""
-    return _gate_report(coedit_check, coedit_text,
-                        plan)
+coedit_report = _gate_report_fn(
+    "coedit", coedit_check,
+    doc="نتيجة البوابة + عدّات لكل كود لقطعة واحدة.")
 
 
 coedit_text = _gate_text_fn("coedit",

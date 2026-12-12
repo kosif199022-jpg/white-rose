@@ -38,7 +38,7 @@ import re
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -514,9 +514,9 @@ def exactredraw_check(plan):
                        exactredraw_coverage, plan)
 
 
-def exactredraw_report(plan):
-    return _gate_report(exactredraw_check,
-                        exactredraw_text, plan)
+exactredraw_report = _gate_report_fn(
+    "exactredraw", exactredraw_check,
+    doc=None)
 
 
 exactredraw_text = _gate_text_fn(

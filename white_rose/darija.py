@@ -39,7 +39,7 @@ import json
 
 from .codeswitch import _char_class
 from .word_caption import word_caption_compile
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -533,9 +533,9 @@ def darija_check(plan):
                        darija_coverage, plan)
 
 
-def darija_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(darija_check, darija_text, plan)
+darija_report = _gate_report_fn(
+    "darija", darija_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 darija_text = _gate_text_fn("darija",
