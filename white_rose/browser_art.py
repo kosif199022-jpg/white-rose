@@ -1,4 +1,4 @@
-"""Offline editable-SVG proofs using Pencil Code and DXOpal."""
+"""Offline editable-SVG proofs using Pencil Code, DXOpal and Punctual."""
 import argparse
 import base64
 import hashlib
@@ -18,6 +18,7 @@ from zipfile import ZipFile
 from .physx_art import render_svg
 
 FILES = {
+    "punctual.js": (1_048_576, "9c66299d748f0b84fd76cb2427aa09757c95e9d68d48457f60c0b930f2db8b2d"),
     "shell.zip": (140_000_000, "eedea32429230ac7be812a57b6a067db8cd582bc3f8815b106e1d3a57e050056"),
     "playwright.tgz": (12_000_000, "fc7544a2dbc24341dfc63c4a67c62ce593bc2e7e3257690f2d12d2f7d2b2d636"),
     "turtlebits.js": (900_000, "3f76539f4dcfbbd4c124e4e23172ccac6732728a8b1ed9954228ac2c7e13f409"),
@@ -168,10 +169,8 @@ def _stage(profile, work, name):
     return dst
 
 
-def _assets(profile, work, engine):
-    bundle = _stage(profile, work, "turtlebits.js" if engine == "pencil" else "dxopal.min.js")
+def _browser(profile, work):
     browser = _stage(profile, work, "shell.zip")
-    node_package = _stage(profile, work, "playwright.tgz")
     # Verified archives are unpacked into a fresh temporary directory.
     with ZipFile(browser) as archive:
         for row in archive.infolist():
@@ -179,6 +178,15 @@ def _assets(profile, work, engine):
             if member.is_absolute() or ".." in member.parts or stat.S_ISLNK(row.external_attr >> 16):
                 raise ValueError("unsafe browser archive member")
         archive.extractall(work)
+    executable = work / "chrome-headless-shell-linux64" / "chrome-headless-shell"
+    executable.chmod(0o700)
+    return executable
+
+
+def _assets(profile, work, engine):
+    bundle = _stage(profile, work, "turtlebits.js" if engine == "pencil" else "dxopal.min.js")
+    node_package = _stage(profile, work, "playwright.tgz")
+    executable = _browser(profile, work)
     with tarfile.open(node_package) as archive:
         for row in archive:
             member = Path(row.name)
@@ -191,12 +199,13 @@ def _assets(profile, work, engine):
             dst.parent.mkdir(parents=True, exist_ok=True)
             with archive.extractfile(row) as src, dst.open("xb") as stream:
                 shutil.copyfileobj(src, stream)
-    executable = work / "chrome-headless-shell-linux64" / "chrome-headless-shell"
-    executable.chmod(0o700)
     return work / "package", executable, bundle
 
 
 def render_art(engine, profile, output):
+    if engine == "punctual":
+        from .punctual_art import render
+        return render(profile, output)
     if engine not in ("pencil", "dxopal") or output.suffix.lower() != ".svg":
         raise ValueError("select pencil or dxopal and a new .svg output")
     if output.exists():
@@ -237,7 +246,7 @@ def render_art(engine, profile, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=("pencil", "dxopal"))
+    parser.add_argument("engine", choices=("pencil", "dxopal", "punctual"))
     parser.add_argument("profile", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args(argv)
