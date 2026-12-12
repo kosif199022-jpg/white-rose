@@ -61,6 +61,9 @@ def _clean_commit():
 def _included(name):
     if name in REQUIRED or name in EXTRAS:
         return True
+    if name.startswith("knowledge/") and Path(name).suffix in (".jsonl", ".json", ".md"):
+        return all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
+                   for part in name.split("/"))
     return (name.startswith("white_rose/")
             and all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
                     for part in name.split("/"))
