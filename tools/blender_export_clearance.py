@@ -25,6 +25,12 @@ def main(argv):
     if (type(first) is not int or type(count) is not int or not 1 <= count <= 10_000
             or first < max(0, scene.frame_start) or first + count - 1 > scene.frame_end):
         raise ValueError("sample range must be inside the Blender timeline")
+    steps = job.get("steps_per_frame", 1)
+    if type(steps) is not int or steps not in (1, 2, 4, 8):
+        raise ValueError("steps_per_frame must be 1, 2, 4 or 8")
+    sample_count = (count - 1) * steps + 1
+    if sample_count > 10_000:
+        raise ValueError("too many clearance samples")
     spheres = job.get("spheres")
     if not isinstance(spheres, dict) or not 2 <= len(spheres) <= 64:
         raise ValueError("name 2–64 scene objects as sphere centers")
@@ -39,10 +45,11 @@ def main(argv):
     old_frame, old_subframe = scene.frame_current, scene.frame_subframe
     frames = []
     try:
-        for i in range(first, first + count):
-            scene.frame_set(i)
+        for sample in range(sample_count):
+            frame, substep = first + sample // steps, sample % steps
+            scene.frame_set(frame, subframe=substep / steps)
             graph = bpy.context.evaluated_depsgraph_get()
-            frames.append({"frame": i, "positions": {
+            frames.append({"frame": frame, **({"substep": substep} if steps > 1 else {}), "positions": {
                 name: list(obj.evaluated_get(graph).matrix_world.translation)
                 for name, obj in objects.items()
             }})
