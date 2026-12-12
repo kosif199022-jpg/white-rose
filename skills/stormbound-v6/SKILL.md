@@ -20,3 +20,7 @@ Work from the directory containing this file. Use a fresh writable copy per prod
 - Use seconds for physical motion. Use frame indices for cuts. Align contacts, reflections, spray, emissive light and sound on a shared clock. Review at normal speed and frame by frame.
 - Export H.264 yuv420p with AAC and faststart. Check the new example with `python3 scripts/check.py StarParcel-V3.mp4 312 24`. Adjust the expected dimensions in a project copy for other formats.
 - Report what was generated, inherited, tested and blocked. Deliver MP4, reproducible inputs and QA. Append results to White Rose MEMORY.md when operating inside that project with write access.
+
+## Operator references
+
+Read TOOLS_AR.md for the production inventory, provenance and runtime profiles. Use `python3 scripts/doctor.py` before rendering. Consult ROADMAP_AR.md for future work and acceptance tests. Never present proposed capabilities as delivered. The Git source snapshot omits private media. The complete owner ZIP provides example/ and references/.
