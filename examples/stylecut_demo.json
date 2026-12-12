@@ -1,0 +1,635 @@
+{
+ "capabilities": 359,
+ "sample_application": {
+  "captions": [
+   {
+    "end": 2.0,
+    "segment": "s1",
+    "start": 1.5,
+    "text": "hello"
+   },
+   {
+    "end": 2.5,
+    "segment": "s1",
+    "start": 2.0,
+    "text": "world"
+   },
+   {
+    "end": 4.0,
+    "segment": "s3",
+    "start": 3.5,
+    "text": "first"
+   },
+   {
+    "end": 4.5,
+    "segment": "s3",
+    "start": 4.0,
+    "text": "point"
+   },
+   {
+    "end": 6.5,
+    "segment": "s4",
+    "start": 5.9,
+    "text": "thanks"
+   },
+   {
+    "end": 8.0,
+    "segment": "s4",
+    "start": 7.5,
+    "text": "follow"
+   }
+  ],
+  "edit": {
+   "bookends": {
+    "opening": {
+     "duration": 1.5,
+     "title": "My Reel"
+    },
+    "outro": {
+     "cta": "like+follow",
+     "duration": 2.0
+    }
+   },
+   "caption_style": "clean",
+   "captions": [
+    {
+     "end": 2.0,
+     "segment": "s1",
+     "start": 1.5,
+     "text": "hello"
+    },
+    {
+     "end": 2.5,
+     "segment": "s1",
+     "start": 2.0,
+     "text": "world"
+    },
+    {
+     "end": 4.0,
+     "segment": "s3",
+     "start": 3.5,
+     "text": "first"
+    },
+    {
+     "end": 4.5,
+     "segment": "s3",
+     "start": 4.0,
+     "text": "point"
+    },
+    {
+     "end": 6.5,
+     "segment": "s4",
+     "start": 5.9,
+     "text": "thanks"
+    },
+    {
+     "end": 8.0,
+     "segment": "s4",
+     "start": 7.5,
+     "text": "follow"
+    }
+   ],
+   "cards": [
+    {
+     "at_word": 0,
+     "label": "intro"
+    },
+    {
+     "at_word": 2,
+     "label": "point"
+    },
+    {
+     "at_word": 4,
+     "label": "thanks"
+    }
+   ],
+   "history": [
+    {
+     "caption_style": "clean",
+     "min_zoom_gap": 4.0,
+     "silence_min": 0.6,
+     "zoom_scale": 1.25
+    },
+    {
+     "caption_style": "clean",
+     "min_zoom_gap": 6.0,
+     "silence_min": 0.8,
+     "zoom_scale": 1.35
+    },
+    {
+     "caption_style": "bounce",
+     "min_zoom_gap": 5.0,
+     "silence_min": 0.7,
+     "zoom_scale": 1.3
+    }
+   ],
+   "kept": [
+    "s1",
+    "s3",
+    "sil2",
+    "s4"
+   ],
+   "output_duration": 10.5,
+   "profile": {
+    "caption_style": "clean",
+    "min_zoom_gap": 5.0,
+    "silence_min": 0.7,
+    "zoom_scale": 1.3
+   },
+   "tools": [
+    {
+     "licence": "Apache-2.0",
+     "local": true,
+     "name": "renderer",
+     "paid": false
+    },
+    {
+     "licence": "MIT",
+     "local": true,
+     "name": "transcriber",
+     "paid": false
+    }
+   ],
+   "zooms": [
+    {
+     "end": 3.0,
+     "scale": 1.3,
+     "start": 2.0
+    },
+    {
+     "end": 8.0,
+     "scale": 1.3,
+     "start": 7.0
+    }
+   ]
+  },
+  "height": 960,
+  "kind": "stylecut-compile",
+  "render_sha256": "72d3a3e28154857ca4b4dba314758a2cc08a531772c50447df3f2369498f4efa",
+  "segments": [
+   {
+    "end": 2.0,
+    "id": "s1",
+    "kind": "speech",
+    "line": "intro",
+    "start": 0.0
+   },
+   {
+    "end": 3.0,
+    "id": "sil1",
+    "kind": "silence",
+    "line": "",
+    "start": 2.0
+   },
+   {
+    "end": 5.0,
+    "id": "s2",
+    "kind": "speech",
+    "line": "point1",
+    "start": 3.0
+   },
+   {
+    "end": 7.0,
+    "id": "s3",
+    "kind": "speech",
+    "line": "point1",
+    "start": 5.0
+   },
+   {
+    "end": 7.4,
+    "id": "sil2",
+    "kind": "silence",
+    "line": "",
+    "start": 7.0
+   },
+   {
+    "end": 10.0,
+    "id": "s4",
+    "kind": "speech",
+    "line": "close",
+    "start": 7.4
+   }
+  ],
+  "sha256": "157def0388b27658a5d38eab0eae29c34dcebb65664e7c8cc6609b2c7697b6ff",
+  "stats": {
+   "captions": 6,
+   "cards": 3,
+   "dropped": [
+    "sil1",
+    "s2"
+   ],
+   "edit_ready": true,
+   "kept": [
+    "s1",
+    "s3",
+    "sil2",
+    "s4"
+   ],
+   "output_duration": 10.5,
+   "problems": {
+    "bookends": [],
+    "captions": [],
+    "cards": [],
+    "cuts": [],
+    "local": [],
+    "style": [],
+    "zooms": []
+   },
+   "profile": {
+    "caption_style": "clean",
+    "min_zoom_gap": 5.0,
+    "silence_min": 0.7,
+    "zoom_scale": 1.3
+   },
+   "segments": 6,
+   "zooms": 2
+  },
+  "title": "stylecut-demo",
+  "width": 540,
+  "words": [
+   {
+    "end": 0.5,
+    "segment": "s1",
+    "start": 0.0,
+    "text": "hello"
+   },
+   {
+    "end": 1.0,
+    "segment": "s1",
+    "start": 0.5,
+    "text": "world"
+   },
+   {
+    "end": 3.5,
+    "segment": "s2",
+    "start": 3.0,
+    "text": "um"
+   },
+   {
+    "end": 5.5,
+    "segment": "s3",
+    "start": 5.0,
+    "text": "first"
+   },
+   {
+    "end": 6.0,
+    "segment": "s3",
+    "start": 5.5,
+    "text": "point"
+   },
+   {
+    "end": 8.0,
+    "segment": "s4",
+    "start": 7.4,
+    "text": "thanks"
+   },
+   {
+    "end": 9.5,
+    "segment": "s4",
+    "start": 9.0,
+    "text": "follow"
+   }
+  ]
+ },
+ "sha256": "f8ae46730fe590dd38c5505ffa270a29ce7e9b41149529280135d38fdb8ece36",
+ "stylecut_failure": {
+  "by_code": {
+   "stylecut-cuts": 1,
+   "stylecut-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "cuts",
+    "captions",
+    "zooms",
+    "cards",
+    "bookends",
+    "style",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kept segments recomputed: silence at/over the learned thresh",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "every word of every kept segment is captioned exactly once, ",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "zoom-ins sit inside the kept content, scale in range, non-ov",
+     "stage": "zooms",
+     "status": "covered"
+    },
+    {
+     "note": "checklist cards check off in order, each anchored to a later",
+     "stage": "cards",
+     "status": "covered"
+    },
+    {
+     "note": "animated opening carries the title first; like + follow outr",
+     "stage": "bookends",
+     "status": "covered"
+    },
+    {
+     "note": "the style profile is recomputed from edit history (medians +",
+     "stage": "style",
+     "status": "covered"
+    },
+    {
+     "note": "every tool is local, unpaid and permissively licensed; nothi",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the edit board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "captions": 6,
+   "cards": 3,
+   "dropped": [
+    "sil1",
+    "s2"
+   ],
+   "edit_ready": false,
+   "kept": [
+    "s1",
+    "s3",
+    "sil2",
+    "s4"
+   ],
+   "output_duration": 10.5,
+   "profile": {
+    "caption_style": "clean",
+    "min_zoom_gap": 5.0,
+    "silence_min": 0.7,
+    "zoom_scale": 1.3
+   },
+   "segments": 6,
+   "zooms": 2
+  },
+  "findings": [
+   {
+    "code": "stylecut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ginxx009/spaghetticode-editor, MIT; personal learned-style raw-take editor, dead air and retakes cut, word captions, zooms, checklist cards, opening/outro bookends, free local tools; house pattern contract-only, host agents outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "stylecut-cuts",
+    "guarantee": "cuts",
+    "hint": "kept segments and output duration equal the recomputation",
+    "message": "cuts problems ['kept-mismatch']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "stylecut_ready": false,
+  "stylecut_verified": true,
+  "text": "stylecut: 2 error(s), 0 warning(s), stylecut_ready=False — BLOCKED\nstylecut-licence [error] licence 'MIT' is not contract-only (ginxx009/spaghetticode-editor, MIT; personal learned-style raw-take editor, dead air and retakes cut, word captions, zooms, checklist cards, opening/outro bookends, free local tools; house pattern contract-only, host agents outside, no code or text copied)\nstylecut-cuts [error] cuts problems ['kept-mismatch']",
+  "waived": [],
+  "warnings": 0
+ },
+ "stylecut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "cuts",
+    "captions",
+    "zooms",
+    "cards",
+    "bookends",
+    "style",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kept segments recomputed: silence at/over the learned thresh",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "every word of every kept segment is captioned exactly once, ",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "zoom-ins sit inside the kept content, scale in range, non-ov",
+     "stage": "zooms",
+     "status": "covered"
+    },
+    {
+     "note": "checklist cards check off in order, each anchored to a later",
+     "stage": "cards",
+     "status": "covered"
+    },
+    {
+     "note": "animated opening carries the title first; like + follow outr",
+     "stage": "bookends",
+     "status": "covered"
+    },
+    {
+     "note": "the style profile is recomputed from edit history (medians +",
+     "stage": "style",
+     "status": "covered"
+    },
+    {
+     "note": "every tool is local, unpaid and permissively licensed; nothi",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the edit board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "captions": 6,
+   "cards": 3,
+   "dropped": [
+    "sil1",
+    "s2"
+   ],
+   "edit_ready": true,
+   "kept": [
+    "s1",
+    "s3",
+    "sil2",
+    "s4"
+   ],
+   "output_duration": 10.5,
+   "profile": {
+    "caption_style": "clean",
+    "min_zoom_gap": 5.0,
+    "silence_min": 0.7,
+    "zoom_scale": 1.3
+   },
+   "segments": 6,
+   "zooms": 2
+  },
+  "findings": [],
+  "ok": true,
+  "stylecut_ready": true,
+  "stylecut_verified": true,
+  "text": "stylecut: 0 error(s), 0 warning(s), stylecut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "stylecut_warnings": {
+  "by_code": {
+   "stylecut-no-zooms": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "cuts",
+    "captions",
+    "zooms",
+    "cards",
+    "bookends",
+    "style",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "kept segments recomputed: silence at/over the learned thresh",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "every word of every kept segment is captioned exactly once, ",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "zoom-ins sit inside the kept content, scale in range, non-ov",
+     "stage": "zooms",
+     "status": "covered"
+    },
+    {
+     "note": "checklist cards check off in order, each anchored to a later",
+     "stage": "cards",
+     "status": "covered"
+    },
+    {
+     "note": "animated opening carries the title first; like + follow outr",
+     "stage": "bookends",
+     "status": "covered"
+    },
+    {
+     "note": "the style profile is recomputed from edit history (medians +",
+     "stage": "style",
+     "status": "covered"
+    },
+    {
+     "note": "every tool is local, unpaid and permissively licensed; nothi",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the edit board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "captions": 6,
+   "cards": 3,
+   "dropped": [
+    "sil1",
+    "s2"
+   ],
+   "edit_ready": true,
+   "kept": [
+    "s1",
+    "s3",
+    "sil2",
+    "s4"
+   ],
+   "output_duration": 10.5,
+   "profile": {
+    "caption_style": "clean",
+    "min_zoom_gap": 5.0,
+    "silence_min": 0.7,
+    "zoom_scale": 1.3
+   },
+   "segments": 6,
+   "zooms": 0
+  },
+  "findings": [
+   {
+    "code": "stylecut-no-zooms",
+    "guarantee": "zooms",
+    "hint": "add a zoom-in or accept the flat edit",
+    "message": "edit declares no zoom-ins; the learned zoom scale and gap are untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "stylecut_ready": true,
+  "stylecut_verified": true,
+  "text": "stylecut: 0 error(s), 1 warning(s), stylecut_ready=True — SHIPS\nstylecut-no-zooms [warning] edit declares no zoom-ins; the learned zoom scale and gap are untested",
+  "waived": [],
+  "warnings": 1
+ }
+}

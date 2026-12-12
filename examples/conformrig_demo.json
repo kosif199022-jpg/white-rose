@@ -1,0 +1,767 @@
+{
+ "capabilities": 362,
+ "conformrig_failure": {
+  "by_code": {
+   "conformrig-licence": 1,
+   "conformrig-parity": 1
+  },
+  "complete": true,
+  "conformrig_ready": false,
+  "conformrig_verified": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "constraints",
+    "inputs",
+    "golden",
+    "runtimes",
+    "parity",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted acyclic hierarchy with known inherit m",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "IK/transform/path/physics/slider constraints target existing",
+     "stage": "constraints",
+     "status": "covered"
+    },
+    {
+     "note": "state-machine inputs are typed number/bool/trigger/string an",
+     "stage": "inputs",
+     "status": "covered"
+    },
+    {
+     "note": "golden cases carry fps and frames whose pose/draw/events/aud",
+     "stage": "golden",
+     "status": "covered"
+    },
+    {
+     "note": "at least three runtimes on distinct platforms, each local, u",
+     "stage": "runtimes",
+     "status": "covered"
+    },
+    {
+     "note": "every runtime runs every golden case and its frame hashes ma",
+     "stage": "parity",
+     "status": "covered"
+    },
+    {
+     "note": "the format is open with json/binary/atlas exports, no vendor",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the parity board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "bones": 5,
+   "cases": 2,
+   "frames": 7,
+   "mismatches": 1,
+   "parity_ready": false,
+   "runs": 8,
+   "runtimes": 4
+  },
+  "findings": [
+   {
+    "code": "conformrig-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (UXCentury/open-bone, MIT verified; skeletal rig + state machines played identically by every runtime against one conformance suite; house pattern contract-only, host editor and runtimes outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "conformrig-parity",
+    "guarantee": "parity",
+    "hint": "every runtime matches every golden case frame for frame",
+    "message": "parity problems ['parity-mismatch:web/walk@1']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "conformrig: 2 error(s), 0 warning(s), conformrig_ready=False — BLOCKED\nconformrig-licence [error] licence 'MIT' is not contract-only (UXCentury/open-bone, MIT verified; skeletal rig + state machines played identically by every runtime against one conformance suite; house pattern contract-only, host editor and runtimes outside, no code or text copied)\nconformrig-parity [error] parity problems ['parity-mismatch:web/walk@1']",
+  "waived": [],
+  "warnings": 0
+ },
+ "conformrig_success": {
+  "by_code": {},
+  "complete": true,
+  "conformrig_ready": true,
+  "conformrig_verified": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "constraints",
+    "inputs",
+    "golden",
+    "runtimes",
+    "parity",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted acyclic hierarchy with known inherit m",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "IK/transform/path/physics/slider constraints target existing",
+     "stage": "constraints",
+     "status": "covered"
+    },
+    {
+     "note": "state-machine inputs are typed number/bool/trigger/string an",
+     "stage": "inputs",
+     "status": "covered"
+    },
+    {
+     "note": "golden cases carry fps and frames whose pose/draw/events/aud",
+     "stage": "golden",
+     "status": "covered"
+    },
+    {
+     "note": "at least three runtimes on distinct platforms, each local, u",
+     "stage": "runtimes",
+     "status": "covered"
+    },
+    {
+     "note": "every runtime runs every golden case and its frame hashes ma",
+     "stage": "parity",
+     "status": "covered"
+    },
+    {
+     "note": "the format is open with json/binary/atlas exports, no vendor",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the parity board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 5,
+   "cases": 2,
+   "frames": 7,
+   "mismatches": 0,
+   "parity_ready": true,
+   "runs": 8,
+   "runtimes": 4
+  },
+  "findings": [],
+  "ok": true,
+  "text": "conformrig: 0 error(s), 0 warning(s), conformrig_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "conformrig_warnings": {
+  "by_code": {
+   "conformrig-single-skin": 1
+  },
+  "complete": true,
+  "conformrig_ready": true,
+  "conformrig_verified": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "skeleton",
+    "constraints",
+    "inputs",
+    "golden",
+    "runtimes",
+    "parity",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted acyclic hierarchy with known inherit m",
+     "stage": "skeleton",
+     "status": "covered"
+    },
+    {
+     "note": "IK/transform/path/physics/slider constraints target existing",
+     "stage": "constraints",
+     "status": "covered"
+    },
+    {
+     "note": "state-machine inputs are typed number/bool/trigger/string an",
+     "stage": "inputs",
+     "status": "covered"
+    },
+    {
+     "note": "golden cases carry fps and frames whose pose/draw/events/aud",
+     "stage": "golden",
+     "status": "covered"
+    },
+    {
+     "note": "at least three runtimes on distinct platforms, each local, u",
+     "stage": "runtimes",
+     "status": "covered"
+    },
+    {
+     "note": "every runtime runs every golden case and its frame hashes ma",
+     "stage": "parity",
+     "status": "covered"
+    },
+    {
+     "note": "the format is open with json/binary/atlas exports, no vendor",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the parity board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "bones": 5,
+   "cases": 2,
+   "frames": 7,
+   "mismatches": 0,
+   "parity_ready": true,
+   "runs": 8,
+   "runtimes": 4
+  },
+  "findings": [
+   {
+    "code": "conformrig-single-skin",
+    "guarantee": "constraints",
+    "hint": "declare a second skin or accept the single-skin rig",
+    "message": "rig declares a single skin; skin switching is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "conformrig: 0 error(s), 1 warning(s), conformrig_ready=True — SHIPS\nconformrig-single-skin [warning] rig declares a single skin; skin switching is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "case_rows": [
+   {
+    "animation": "walk-cycle",
+    "fps": 24,
+    "frame_hashes": [
+     "ea5969c9f8314cbe20769892ebb49aac554dde40060997f6bc81db8b507b3cc6",
+     "d8ec6ee44ceca0d40978a90def7f583e6d400faf135d12bf09788b8a509e07f5",
+     "d1bd5a38e335e92103cd2a1284158f71a8f9a8e7900fcb35cebb3acaab66f9b8",
+     "38ba7f985bce2cf7264747110418ac2317744beaca5db5436da4a63e61570f4a"
+    ],
+    "frames": 4,
+    "hash": "800e5c6704c03ce2df518471047086ece80c61803d2388744f81a396e767357d",
+    "id": "walk"
+   },
+   {
+    "animation": "jump",
+    "fps": 24,
+    "frame_hashes": [
+     "db6ad52d4abfa4c93c59dd6dc7bc276e7a1506bfe3d2ecb63b14fa898a70b9e8",
+     "bd4d225e5014f753f5ac6137ee73a51b8a7c62cc905d7a2f8dca5ad67cb825ad",
+     "f999d53f03d057d3dfbce4cd64bd6d2905305064a6dc744e18d9eecce1ed5fc0"
+    ],
+    "frames": 3,
+    "hash": "2f5ee641c175d88992ff94d54d27166afe9f1cd98e0b8cd778508b38e23b1928",
+    "id": "jump"
+   }
+  ],
+  "cases": [
+   {
+    "animation": "walk-cycle",
+    "fps": 24,
+    "frames": [
+     {
+      "audio": [],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [],
+      "pose": [
+       0.0,
+       1.0
+      ],
+      "state": "walk"
+     },
+     {
+      "audio": [
+       "footstep"
+      ],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [
+       "step"
+      ],
+      "pose": [
+       0.1,
+       0.95
+      ],
+      "state": "walk"
+     },
+     {
+      "audio": [],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [],
+      "pose": [
+       0.2,
+       0.9
+      ],
+      "state": "walk"
+     },
+     {
+      "audio": [
+       "footstep"
+      ],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [
+       "step"
+      ],
+      "pose": [
+       0.3,
+       0.85
+      ],
+      "state": "walk"
+     }
+    ],
+    "id": "walk"
+   },
+   {
+    "animation": "jump",
+    "fps": 24,
+    "frames": [
+     {
+      "audio": [],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [],
+      "pose": [
+       0.0,
+       1.0
+      ],
+      "state": "air"
+     },
+     {
+      "audio": [
+       "footstep"
+      ],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [
+       "step"
+      ],
+      "pose": [
+       0.1,
+       0.95
+      ],
+      "state": "air"
+     },
+     {
+      "audio": [],
+      "draw": [
+       "body",
+       "scarf",
+       "head"
+      ],
+      "events": [],
+      "pose": [
+       0.2,
+       0.9
+      ],
+      "state": "air"
+     }
+    ],
+    "id": "jump"
+   }
+  ],
+  "height": 960,
+  "kind": "conformrig-compile",
+  "parity_rows": [
+   {
+    "case": "walk",
+    "first_mismatch": -1,
+    "frames": 4,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "web"
+   },
+   {
+    "case": "jump",
+    "first_mismatch": -1,
+    "frames": 3,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "web"
+   },
+   {
+    "case": "walk",
+    "first_mismatch": -1,
+    "frames": 4,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "unity"
+   },
+   {
+    "case": "jump",
+    "first_mismatch": -1,
+    "frames": 3,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "unity"
+   },
+   {
+    "case": "walk",
+    "first_mismatch": -1,
+    "frames": 4,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "godot"
+   },
+   {
+    "case": "jump",
+    "first_mismatch": -1,
+    "frames": 3,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "godot"
+   },
+   {
+    "case": "walk",
+    "first_mismatch": -1,
+    "frames": 4,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "flutter"
+   },
+   {
+    "case": "jump",
+    "first_mismatch": -1,
+    "frames": 3,
+    "match": true,
+    "mismatches": 0,
+    "runtime": "flutter"
+   }
+  ],
+  "render_sha256": "e1973d473a89f161925fff2faacec165eaeba99a1fa6b92c8c7a097fd3bf8222",
+  "runtime_rows": [
+   {
+    "licence": "MIT",
+    "local": true,
+    "name": "web",
+    "paid": false,
+    "platform": "browser"
+   },
+   {
+    "licence": "MIT",
+    "local": true,
+    "name": "unity",
+    "paid": false,
+    "platform": "unity"
+   },
+   {
+    "licence": "MIT",
+    "local": true,
+    "name": "godot",
+    "paid": false,
+    "platform": "godot"
+   },
+   {
+    "licence": "MIT",
+    "local": true,
+    "name": "flutter",
+    "paid": false,
+    "platform": "flutter"
+   }
+  ],
+  "session": {
+   "format": {
+    "exports": [
+     "json",
+     "binary",
+     "atlas"
+    ],
+    "file": "girl.rig.json",
+    "open": true,
+    "sha256": "9b5141c456328bfffb0a47572e9492f7645a6e825d75332abb07f531031166c5"
+   },
+   "inputs": {
+    "jump": "trigger",
+    "label": "string",
+    "speed": "number",
+    "talking": "bool"
+   },
+   "runs": [
+    {
+     "case": "walk",
+     "frames": [
+      "ea5969c9f8314cbe20769892ebb49aac554dde40060997f6bc81db8b507b3cc6",
+      "d8ec6ee44ceca0d40978a90def7f583e6d400faf135d12bf09788b8a509e07f5",
+      "d1bd5a38e335e92103cd2a1284158f71a8f9a8e7900fcb35cebb3acaab66f9b8",
+      "38ba7f985bce2cf7264747110418ac2317744beaca5db5436da4a63e61570f4a"
+     ],
+     "runtime": "web"
+    },
+    {
+     "case": "jump",
+     "frames": [
+      "db6ad52d4abfa4c93c59dd6dc7bc276e7a1506bfe3d2ecb63b14fa898a70b9e8",
+      "bd4d225e5014f753f5ac6137ee73a51b8a7c62cc905d7a2f8dca5ad67cb825ad",
+      "f999d53f03d057d3dfbce4cd64bd6d2905305064a6dc744e18d9eecce1ed5fc0"
+     ],
+     "runtime": "web"
+    },
+    {
+     "case": "walk",
+     "frames": [
+      "ea5969c9f8314cbe20769892ebb49aac554dde40060997f6bc81db8b507b3cc6",
+      "d8ec6ee44ceca0d40978a90def7f583e6d400faf135d12bf09788b8a509e07f5",
+      "d1bd5a38e335e92103cd2a1284158f71a8f9a8e7900fcb35cebb3acaab66f9b8",
+      "38ba7f985bce2cf7264747110418ac2317744beaca5db5436da4a63e61570f4a"
+     ],
+     "runtime": "unity"
+    },
+    {
+     "case": "jump",
+     "frames": [
+      "db6ad52d4abfa4c93c59dd6dc7bc276e7a1506bfe3d2ecb63b14fa898a70b9e8",
+      "bd4d225e5014f753f5ac6137ee73a51b8a7c62cc905d7a2f8dca5ad67cb825ad",
+      "f999d53f03d057d3dfbce4cd64bd6d2905305064a6dc744e18d9eecce1ed5fc0"
+     ],
+     "runtime": "unity"
+    },
+    {
+     "case": "walk",
+     "frames": [
+      "ea5969c9f8314cbe20769892ebb49aac554dde40060997f6bc81db8b507b3cc6",
+      "d8ec6ee44ceca0d40978a90def7f583e6d400faf135d12bf09788b8a509e07f5",
+      "d1bd5a38e335e92103cd2a1284158f71a8f9a8e7900fcb35cebb3acaab66f9b8",
+      "38ba7f985bce2cf7264747110418ac2317744beaca5db5436da4a63e61570f4a"
+     ],
+     "runtime": "godot"
+    },
+    {
+     "case": "jump",
+     "frames": [
+      "db6ad52d4abfa4c93c59dd6dc7bc276e7a1506bfe3d2ecb63b14fa898a70b9e8",
+      "bd4d225e5014f753f5ac6137ee73a51b8a7c62cc905d7a2f8dca5ad67cb825ad",
+      "f999d53f03d057d3dfbce4cd64bd6d2905305064a6dc744e18d9eecce1ed5fc0"
+     ],
+     "runtime": "godot"
+    },
+    {
+     "case": "walk",
+     "frames": [
+      "ea5969c9f8314cbe20769892ebb49aac554dde40060997f6bc81db8b507b3cc6",
+      "d8ec6ee44ceca0d40978a90def7f583e6d400faf135d12bf09788b8a509e07f5",
+      "d1bd5a38e335e92103cd2a1284158f71a8f9a8e7900fcb35cebb3acaab66f9b8",
+      "38ba7f985bce2cf7264747110418ac2317744beaca5db5436da4a63e61570f4a"
+     ],
+     "runtime": "flutter"
+    },
+    {
+     "case": "jump",
+     "frames": [
+      "db6ad52d4abfa4c93c59dd6dc7bc276e7a1506bfe3d2ecb63b14fa898a70b9e8",
+      "bd4d225e5014f753f5ac6137ee73a51b8a7c62cc905d7a2f8dca5ad67cb825ad",
+      "f999d53f03d057d3dfbce4cd64bd6d2905305064a6dc744e18d9eecce1ed5fc0"
+     ],
+     "runtime": "flutter"
+    }
+   ],
+   "runtimes": [
+    {
+     "licence": "MIT",
+     "local": true,
+     "name": "web",
+     "paid": false,
+     "platform": "browser"
+    },
+    {
+     "licence": "MIT",
+     "local": true,
+     "name": "unity",
+     "paid": false,
+     "platform": "unity"
+    },
+    {
+     "licence": "MIT",
+     "local": true,
+     "name": "godot",
+     "paid": false,
+     "platform": "godot"
+    },
+    {
+     "licence": "MIT",
+     "local": true,
+     "name": "flutter",
+     "paid": false,
+     "platform": "flutter"
+    }
+   ],
+   "skeleton": {
+    "bones": [
+     {
+      "inherit": "normal",
+      "length": 0.0,
+      "name": "root",
+      "parent": null
+     },
+     {
+      "inherit": "normal",
+      "length": 0.4,
+      "name": "spine",
+      "parent": "root"
+     },
+     {
+      "inherit": "no-scale",
+      "length": 0.2,
+      "name": "head",
+      "parent": "spine"
+     },
+     {
+      "inherit": "normal",
+      "length": 0.5,
+      "name": "leg-l",
+      "parent": "root"
+     },
+     {
+      "inherit": "only-translation",
+      "length": 0.45,
+      "name": "shin-l",
+      "parent": "leg-l"
+     }
+    ],
+    "constraints": [
+     {
+      "bones": [
+       "leg-l",
+       "shin-l"
+      ],
+      "kind": "ik",
+      "name": "leg-ik"
+     },
+     {
+      "bones": [
+       "spine"
+      ],
+      "kind": "physics",
+      "name": "scarf-phys"
+     }
+    ],
+    "skins": [
+     "default",
+     "winter"
+    ]
+   },
+   "states": [
+    "idle",
+    "walk",
+    "air"
+   ],
+   "studio": {
+    "licence": "MIT",
+    "local_first": true,
+    "paid": false,
+    "vendor_lock": false
+   }
+  },
+  "sha256": "2db3db87668b3f2741b29bfdf9f8b231db62753d35d889f571117d0a09252b2b",
+  "stats": {
+   "bones": 5,
+   "cases": 2,
+   "constraints": 2,
+   "frames": 7,
+   "mismatches": 0,
+   "parity_ready": true,
+   "problems": {
+    "constraints": [],
+    "golden": [],
+    "inputs": [],
+    "local": [],
+    "parity": [],
+    "runtimes": [],
+    "skeleton": []
+   },
+   "runs": 8,
+   "runtimes": 4
+  },
+  "title": "conformrig-demo",
+  "width": 540
+ },
+ "sha256": "8ebc6d334231ac89575e0e8c85dfea7d2b18c88551fcc753d4a6f84406fc71bf"
+}

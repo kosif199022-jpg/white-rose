@@ -1,0 +1,522 @@
+{
+ "capabilities": 359,
+ "sample_application": {
+  "cut_rows": [
+   {
+    "duration": 3.0,
+    "first": "s1-f2-a",
+    "last": "s1-f2-z",
+    "shot": "s1",
+    "start": 0.0,
+    "v": 2
+   },
+   {
+    "duration": 2.5,
+    "first": "s2-f1-a",
+    "last": "s2-f1-z",
+    "shot": "s2",
+    "start": 3.0,
+    "v": 1
+   },
+   {
+    "duration": 4.0,
+    "first": "s3-f3-a",
+    "last": "s3-f3-z",
+    "shot": "s3",
+    "start": 5.5,
+    "v": 3
+   }
+  ],
+  "cutlist": "s1 v2 s1-f2-a->s1-f2-z start 0.00 dur 3.00\ns2 v1 s2-f1-a->s2-f1-z start 3.00 dur 2.50\ns3 v3 s3-f3-a->s3-f3-z start 5.50 dur 4.00\n",
+  "height": 960,
+  "kind": "shotstack-compile",
+  "render_sha256": "58db31df54e6d3ecbc0076672a60f7f9355f503d3aeac813f6479c78aaa134d8",
+  "session": {
+   "cut": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "cutlist": "s1 v2 s1-f2-a->s1-f2-z start 0.00 dur 3.00\ns2 v1 s2-f1-a->s2-f1-z start 3.00 dur 2.50\ns3 v3 s3-f3-a->s3-f3-z start 5.50 dur 4.00\n",
+   "references": {
+    "characters": [
+     "girl",
+     "boy"
+    ],
+    "wardrobes": [
+     "red-coat",
+     "grey-coat"
+    ],
+    "worlds": [
+     "harbour"
+    ]
+   },
+   "studio": {
+    "credentials_local": true,
+    "licence": "MIT",
+    "local_first": true,
+    "paid": false
+   },
+   "total_duration": 9.5
+  },
+  "sha256": "aff662a33f9a601384bd98e779a457937f54e532027c29552c0c4d52a92b2f1d",
+  "shots": [
+   {
+    "approval": {
+     "at": "2026-12-12T18:00",
+     "by": "director",
+     "first": "s1-f2-a",
+     "last": "s1-f2-z"
+    },
+    "approved_v": 2,
+    "costume_change": false,
+    "duration": 3.0,
+    "feedback": [
+     {
+      "note": "hold the look",
+      "x": 0.5,
+      "y": 0.4
+     }
+    ],
+    "id": "s1",
+    "intent": "intent s1",
+    "order": 1,
+    "refs": {
+     "character": "girl",
+     "wardrobe": "red-coat",
+     "world": "harbour"
+    },
+    "versions": [
+     {
+      "first": "s1-f1-a",
+      "frame": "s1-f1",
+      "hash": "cadbd6c015a26a74c028cfdede21dea3ed84a12dd3599b92c19d3f7527b3d15c",
+      "last": "s1-f1-z",
+      "state": "rejected",
+      "v": 1
+     },
+     {
+      "first": "s1-f2-a",
+      "frame": "s1-f2",
+      "hash": "350b01cff939840de052522eb3c0e608531af5d564427c913331327882ff385f",
+      "last": "s1-f2-z",
+      "state": "approved",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "approval": {
+     "at": "2026-12-12T18:00",
+     "by": "director",
+     "first": "s2-f1-a",
+     "last": "s2-f1-z"
+    },
+    "approved_v": 1,
+    "costume_change": false,
+    "duration": 2.5,
+    "feedback": [
+     {
+      "note": "hold the look",
+      "x": 0.5,
+      "y": 0.4
+     }
+    ],
+    "id": "s2",
+    "intent": "intent s2",
+    "order": 2,
+    "refs": {
+     "character": "boy",
+     "wardrobe": "grey-coat",
+     "world": "harbour"
+    },
+    "versions": [
+     {
+      "first": "s2-f1-a",
+      "frame": "s2-f1",
+      "hash": "8b9b1bb0ad88773595172732dfce8cf74d093549aa3d60190489de375758396e",
+      "last": "s2-f1-z",
+      "state": "approved",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "approval": {
+     "at": "2026-12-12T18:00",
+     "by": "director",
+     "first": "s3-f3-a",
+     "last": "s3-f3-z"
+    },
+    "approved_v": 3,
+    "costume_change": false,
+    "duration": 4.0,
+    "feedback": [
+     {
+      "note": "hold the look",
+      "x": 0.5,
+      "y": 0.4
+     }
+    ],
+    "id": "s3",
+    "intent": "intent s3",
+    "order": 3,
+    "refs": {
+     "character": "girl",
+     "wardrobe": "red-coat",
+     "world": "harbour"
+    },
+    "versions": [
+     {
+      "first": "s3-f1-a",
+      "frame": "s3-f1",
+      "hash": "87c28d62aa8a91be7c125c7256cc88a5ab9c56ec1d4b6eaf3c139d7bdd683fbd",
+      "last": "s3-f1-z",
+      "state": "draft",
+      "v": 1
+     },
+     {
+      "first": "s3-f2-a",
+      "frame": "s3-f2",
+      "hash": "07888f2b00e1c760c259086f7ebc5cef14e9a007a4aa2d32a8709a0bd125c23f",
+      "last": "s3-f2-z",
+      "state": "rejected",
+      "v": 2
+     },
+     {
+      "first": "s3-f3-a",
+      "frame": "s3-f3",
+      "hash": "dc00b0e7d2d63d8fac4bc7acd9b4122f2fb34cc75074e6e8881abe105595ed5b",
+      "last": "s3-f3-z",
+      "state": "approved",
+      "v": 3
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "approved": {
+    "s1": 2,
+    "s2": 1,
+    "s3": 3
+   },
+   "cut_ready": true,
+   "problems": {
+    "approval": [],
+    "endpoints": [],
+    "feedback": [],
+    "local": [],
+    "refs": [],
+    "sequence": [],
+    "versions": []
+   },
+   "shots": 3,
+   "total_duration": 9.5,
+   "versions": 6
+  },
+  "title": "shotstack-demo",
+  "width": 540
+ },
+ "sha256": "b66793fed647992e5e1832d58270e37771fe83539f96dd7a6c28e96961ec7463",
+ "shotstack_failure": {
+  "by_code": {
+   "shotstack-licence": 1,
+   "shotstack-sequence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "versions",
+    "approval",
+    "endpoints",
+    "refs",
+    "sequence",
+    "feedback",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each shot's versions are an immutable stack: sequential numb",
+     "stage": "versions",
+     "status": "covered"
+    },
+    {
+     "note": "exactly one version per shot is explicitly approved (by whom",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "the approved version's first and last frames are distinct, b",
+     "stage": "endpoints",
+     "status": "covered"
+    },
+    {
+     "note": "character, wardrobe and world references exist in the refere",
+     "stage": "refs",
+     "status": "covered"
+    },
+    {
+     "note": "the cut lists every shot exactly once in declared order and ",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "every shot declares its intent and any feedback is pinned in",
+     "stage": "feedback",
+     "status": "covered"
+    },
+    {
+     "note": "the studio is local-first, unpaid and permissively licensed;",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the shot board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "approved": {
+    "s1": 2,
+    "s2": 1,
+    "s3": 3
+   },
+   "cut_ready": false,
+   "shots": 3,
+   "total_duration": 9.5,
+   "versions": 6
+  },
+  "findings": [
+   {
+    "code": "shotstack-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (raydeStar/framewright, MIT per listing; local-first shot studio, immutable versions, explicit approval, first/last frames in the cut, consistent references; house pattern contract-only, host generation outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "shotstack-sequence",
+    "guarantee": "sequence",
+    "hint": "cut in declared order, total and cut list recomputed",
+    "message": "sequence problems ['cut-not-declared-order', 'cutlist-mismatch']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "shotstack_ready": false,
+  "shotstack_verified": true,
+  "text": "shotstack: 2 error(s), 0 warning(s), shotstack_ready=False — BLOCKED\nshotstack-licence [error] licence 'MIT' is not contract-only (raydeStar/framewright, MIT per listing; local-first shot studio, immutable versions, explicit approval, first/last frames in the cut, consistent references; house pattern contract-only, host generation outside, no code or text copied)\nshotstack-sequence [error] sequence problems ['cut-not-declared-order', 'cutlist-mismatch']",
+  "waived": [],
+  "warnings": 0
+ },
+ "shotstack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "versions",
+    "approval",
+    "endpoints",
+    "refs",
+    "sequence",
+    "feedback",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each shot's versions are an immutable stack: sequential numb",
+     "stage": "versions",
+     "status": "covered"
+    },
+    {
+     "note": "exactly one version per shot is explicitly approved (by whom",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "the approved version's first and last frames are distinct, b",
+     "stage": "endpoints",
+     "status": "covered"
+    },
+    {
+     "note": "character, wardrobe and world references exist in the refere",
+     "stage": "refs",
+     "status": "covered"
+    },
+    {
+     "note": "the cut lists every shot exactly once in declared order and ",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "every shot declares its intent and any feedback is pinned in",
+     "stage": "feedback",
+     "status": "covered"
+    },
+    {
+     "note": "the studio is local-first, unpaid and permissively licensed;",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the shot board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "approved": {
+    "s1": 2,
+    "s2": 1,
+    "s3": 3
+   },
+   "cut_ready": true,
+   "shots": 3,
+   "total_duration": 9.5,
+   "versions": 6
+  },
+  "findings": [],
+  "ok": true,
+  "shotstack_ready": true,
+  "shotstack_verified": true,
+  "text": "shotstack: 0 error(s), 0 warning(s), shotstack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "shotstack_warnings": {
+  "by_code": {
+   "shotstack-single-version": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "versions",
+    "approval",
+    "endpoints",
+    "refs",
+    "sequence",
+    "feedback",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each shot's versions are an immutable stack: sequential numb",
+     "stage": "versions",
+     "status": "covered"
+    },
+    {
+     "note": "exactly one version per shot is explicitly approved (by whom",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "the approved version's first and last frames are distinct, b",
+     "stage": "endpoints",
+     "status": "covered"
+    },
+    {
+     "note": "character, wardrobe and world references exist in the refere",
+     "stage": "refs",
+     "status": "covered"
+    },
+    {
+     "note": "the cut lists every shot exactly once in declared order and ",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "every shot declares its intent and any feedback is pinned in",
+     "stage": "feedback",
+     "status": "covered"
+    },
+    {
+     "note": "the studio is local-first, unpaid and permissively licensed;",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the shot board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "approved": {
+    "s1": 1,
+    "s2": 1,
+    "s3": 1
+   },
+   "cut_ready": true,
+   "shots": 3,
+   "total_duration": 9.5,
+   "versions": 3
+  },
+  "findings": [
+   {
+    "code": "shotstack-single-version",
+    "guarantee": "approval",
+    "hint": "add a competing version or accept the single-version stacks",
+    "message": "every shot has a single version; approval against alternatives is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "shotstack_ready": true,
+  "shotstack_verified": true,
+  "text": "shotstack: 0 error(s), 1 warning(s), shotstack_ready=True — SHIPS\nshotstack-single-version [warning] every shot has a single version; approval against alternatives is untested",
+  "waived": [],
+  "warnings": 1
+ }
+}

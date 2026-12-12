@@ -425,7 +425,7 @@ class MotionstackRegistryTests(unittest.TestCase):
         self.assertIn("film.motionstack",
                       motionstack.HANDLERS)
         self.assertIn("film.motionstack", motionstack.INFO)
-        self.assertEqual(len(core.HANDLERS), 355)
+        self.assertEqual(len(core.HANDLERS), 362)
         plan_dict = core.plan(
             "مكدّس حركة motionstack stack recommend tokens")
         ids = [s["id"] for s in plan_dict["steps"]]

@@ -1,0 +1,734 @@
+{
+ "capabilities": 359,
+ "layerrig_failure": {
+  "by_code": {
+   "layerrig-licence": 1,
+   "layerrig-mesh": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "physics",
+    "face",
+    "visemes",
+    "comments",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "the illustration is split into uniquely identified, z-ordere",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer is rigged into a mesh whose bone-binding weights",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "hair layers carry physics (stiffness, damping, gravity) insi",
+     "stage": "physics",
+     "status": "covered"
+    },
+    {
+     "note": "at least three expressions with bounded parameters, distinct",
+     "stage": "face",
+     "status": "covered"
+    },
+    {
+     "note": "exactly the 21 lip-sync visemes are mapped to distinct mouth",
+     "stage": "visemes",
+     "status": "covered"
+    },
+    {
+     "note": "review comments are pinned to existing layers inside the fra",
+     "stage": "comments",
+     "status": "covered"
+    },
+    {
+     "note": "the rig runs locally and unpaid under a permissive licence, ",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the layer board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "expressions": 3,
+   "layers": 7,
+   "rig_ready": false,
+   "triangles": 578,
+   "vertices": 392,
+   "visemes": 21
+  },
+  "findings": [
+   {
+    "code": "layerrig-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (hyperlogue/catchlight, MIT / Apache-2.0 per listing; one illustration to layered 2.5D rig, hair physics, expressions, 21-viseme lip sync, local camera/mic; house pattern contract-only, host generation outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "layerrig-mesh",
+    "guarantee": "mesh",
+    "hint": "binding weights sum to one, mesh totals recomputed",
+    "message": "mesh problems ['mesh-totals-mismatch']",
+    "severity": "error"
+   }
+  ],
+  "layerrig_ready": false,
+  "layerrig_verified": true,
+  "ok": false,
+  "text": "layerrig: 2 error(s), 0 warning(s), layerrig_ready=False — BLOCKED\nlayerrig-licence [error] licence 'MIT' is not contract-only (hyperlogue/catchlight, MIT / Apache-2.0 per listing; one illustration to layered 2.5D rig, hair physics, expressions, 21-viseme lip sync, local camera/mic; house pattern contract-only, host generation outside, no code or text copied)\nlayerrig-mesh [error] mesh problems ['mesh-totals-mismatch']",
+  "waived": [],
+  "warnings": 0
+ },
+ "layerrig_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "physics",
+    "face",
+    "visemes",
+    "comments",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "the illustration is split into uniquely identified, z-ordere",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer is rigged into a mesh whose bone-binding weights",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "hair layers carry physics (stiffness, damping, gravity) insi",
+     "stage": "physics",
+     "status": "covered"
+    },
+    {
+     "note": "at least three expressions with bounded parameters, distinct",
+     "stage": "face",
+     "status": "covered"
+    },
+    {
+     "note": "exactly the 21 lip-sync visemes are mapped to distinct mouth",
+     "stage": "visemes",
+     "status": "covered"
+    },
+    {
+     "note": "review comments are pinned to existing layers inside the fra",
+     "stage": "comments",
+     "status": "covered"
+    },
+    {
+     "note": "the rig runs locally and unpaid under a permissive licence, ",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the layer board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "expressions": 3,
+   "layers": 7,
+   "rig_ready": true,
+   "triangles": 578,
+   "vertices": 392,
+   "visemes": 21
+  },
+  "findings": [],
+  "layerrig_ready": true,
+  "layerrig_verified": true,
+  "ok": true,
+  "text": "layerrig: 0 error(s), 0 warning(s), layerrig_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "layerrig_warnings": {
+  "by_code": {
+   "layerrig-no-comments": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "physics",
+    "face",
+    "visemes",
+    "comments",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "the illustration is split into uniquely identified, z-ordere",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer is rigged into a mesh whose bone-binding weights",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "hair layers carry physics (stiffness, damping, gravity) insi",
+     "stage": "physics",
+     "status": "covered"
+    },
+    {
+     "note": "at least three expressions with bounded parameters, distinct",
+     "stage": "face",
+     "status": "covered"
+    },
+    {
+     "note": "exactly the 21 lip-sync visemes are mapped to distinct mouth",
+     "stage": "visemes",
+     "status": "covered"
+    },
+    {
+     "note": "review comments are pinned to existing layers inside the fra",
+     "stage": "comments",
+     "status": "covered"
+    },
+    {
+     "note": "the rig runs locally and unpaid under a permissive licence, ",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the layer board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "expressions": 3,
+   "layers": 7,
+   "rig_ready": true,
+   "triangles": 578,
+   "vertices": 392,
+   "visemes": 21
+  },
+  "findings": [
+   {
+    "code": "layerrig-no-comments",
+    "guarantee": "comments",
+    "hint": "pin a review comment or accept the unreviewed rig",
+    "message": "rig carries no pinned review comments; part-level review is untested",
+    "severity": "warning"
+   }
+  ],
+  "layerrig_ready": true,
+  "layerrig_verified": true,
+  "ok": true,
+  "text": "layerrig: 0 error(s), 1 warning(s), layerrig_ready=True — SHIPS\nlayerrig-no-comments [warning] rig carries no pinned review comments; part-level review is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "height": 960,
+  "kind": "layerrig-compile",
+  "layers": [
+   {
+    "bbox": [
+     0.2,
+     0.4,
+     0.6,
+     0.6
+    ],
+    "hash": "87ebfbfed3b20455152e4cbae4159b4ad171182fb6ccf436594db48b57fcac3e",
+    "id": "body",
+    "kind": "body",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 200,
+     "vertices": 120
+    },
+    "physics": null,
+    "z": 0
+   },
+   {
+    "bbox": [
+     0.3,
+     0.1,
+     0.4,
+     0.35
+    ],
+    "hash": "3af9d6e7bb51d86461bc1f96537df790f515d1998ce7c7c79812d1290912563a",
+    "id": "face",
+    "kind": "face",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 120,
+     "vertices": 80
+    },
+    "physics": null,
+    "z": 1
+   },
+   {
+    "bbox": [
+     0.35,
+     0.2,
+     0.3,
+     0.06
+    ],
+    "hash": "4eb6ec915eef24fcee331cc05e5fd792ece42971a6632d8133ac2892c67732e0",
+    "id": "eye-open",
+    "kind": "eye",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 30,
+     "vertices": 24
+    },
+    "physics": null,
+    "z": 2
+   },
+   {
+    "bbox": [
+     0.35,
+     0.2,
+     0.3,
+     0.04
+    ],
+    "hash": "bcd7d82f3cb68e4f5dc73013f5bbaae198c4253d5078cdceac849d1fb8cd4542",
+    "id": "eye-half",
+    "kind": "eye",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 30,
+     "vertices": 24
+    },
+    "physics": null,
+    "z": 3
+   },
+   {
+    "bbox": [
+     0.35,
+     0.22,
+     0.3,
+     0.02
+    ],
+    "hash": "11f513a3228ff5fc28ff2e5ea8a6b0b1cc108dc664ecf14153780daef803943d",
+    "id": "eye-closed",
+    "kind": "eye",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 18,
+     "vertices": 16
+    },
+    "physics": null,
+    "z": 4
+   },
+   {
+    "bbox": [
+     0.42,
+     0.36,
+     0.16,
+     0.05
+    ],
+    "hash": "0a5bd1e682be57093a6ef3a5ae9b974201c3128d06a13c4cc0d35badf85ff6a5",
+    "id": "mouth",
+    "kind": "mouth",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 40,
+     "vertices": 32
+    },
+    "physics": null,
+    "z": 5
+   },
+   {
+    "bbox": [
+     0.25,
+     0.02,
+     0.5,
+     0.4
+    ],
+    "hash": "8f1e3a7cdfcd17ce3d96dacf95a8b8f19dfb36464c652955a951458527389471",
+    "id": "hair",
+    "kind": "hair",
+    "mesh": {
+     "bindings": [
+      {
+       "bone": "head",
+       "weight": 0.7
+      },
+      {
+       "bone": "neck",
+       "weight": 0.3
+      }
+     ],
+     "triangles": 140,
+     "vertices": 96
+    },
+    "physics": {
+     "damping": 0.2,
+     "gravity": 9.8,
+     "stiffness": 0.4
+    },
+    "z": 6
+   }
+  ],
+  "mesh_rows": [
+   {
+    "kind": "body",
+    "layer": "body",
+    "triangles": 200,
+    "vertices": 120,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "face",
+    "layer": "face",
+    "triangles": 120,
+    "vertices": 80,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "eye",
+    "layer": "eye-open",
+    "triangles": 30,
+    "vertices": 24,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "eye",
+    "layer": "eye-half",
+    "triangles": 30,
+    "vertices": 24,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "eye",
+    "layer": "eye-closed",
+    "triangles": 18,
+    "vertices": 16,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "mouth",
+    "layer": "mouth",
+    "triangles": 40,
+    "vertices": 32,
+    "weight_sum": 1.0
+   },
+   {
+    "kind": "hair",
+    "layer": "hair",
+    "triangles": 140,
+    "vertices": 96,
+    "weight_sum": 1.0
+   }
+  ],
+  "render_sha256": "e821282a24e5eac4e915b9e5e5e89df157fc0e7e1e035e6d30db3ee33759784c",
+  "session": {
+   "blink": {
+    "closed": "eye-closed",
+    "half": "eye-half",
+    "open": "eye-open"
+   },
+   "comments": [
+    {
+     "layer": "hair",
+     "note": "braid sway",
+     "x": 0.5,
+     "y": 0.1
+    }
+   ],
+   "expressions": {
+    "sad": {
+     "brow": -0.4,
+     "mouth": -0.6
+    },
+    "smile": {
+     "brow": 0.2,
+     "mouth": 0.8
+    },
+    "surprise": {
+     "eye": 1.0,
+     "mouth": 0.5
+    }
+   },
+   "gaze": {
+    "x": [
+     -0.8,
+     0.8
+    ],
+    "y": [
+     -0.5,
+     0.5
+    ]
+   },
+   "lip_sync": {
+    "source": "mic",
+    "transcript_required": false
+   },
+   "mesh_totals": {
+    "triangles": 578,
+    "vertices": 392
+   },
+   "model": {
+    "file": "girl.rig.json",
+    "sha256": "f7a217b8d7134b2f5635e1efde44b762e743c00e0e1d376de5d3bd66d473fe13"
+   },
+   "studio": {
+    "camera_local": true,
+    "licence": "MIT",
+    "local_first": true,
+    "mic_local": true,
+    "paid": false
+   },
+   "visemes": {
+    "BB": "shape-BB",
+    "CH": "shape-CH",
+    "DD": "shape-DD",
+    "E": "shape-E",
+    "FF": "shape-FF",
+    "LL": "shape-LL",
+    "MM": "shape-MM",
+    "PP": "shape-PP",
+    "RR": "shape-RR",
+    "SS": "shape-SS",
+    "TH": "shape-TH",
+    "UU": "shape-UU",
+    "VV": "shape-VV",
+    "WQ": "shape-WQ",
+    "aa": "shape-aa",
+    "ih": "shape-ih",
+    "kk": "shape-kk",
+    "nn": "shape-nn",
+    "oh": "shape-oh",
+    "ou": "shape-ou",
+    "sil": "shape-sil"
+   }
+  },
+  "sha256": "87dd7d9c51cbac2cbb4084164b19bdf03ccf2d0acdd77b53f69063066a392ac3",
+  "stats": {
+   "expressions": 3,
+   "layers": 7,
+   "problems": {
+    "comments": [],
+    "face": [],
+    "layers": [],
+    "local": [],
+    "mesh": [],
+    "physics": [],
+    "visemes": []
+   },
+   "rig_ready": true,
+   "triangles": 578,
+   "vertices": 392,
+   "visemes": 21
+  },
+  "title": "layerrig-demo",
+  "viseme_rows": [
+   {
+    "shape": "shape-sil",
+    "viseme": "sil"
+   },
+   {
+    "shape": "shape-PP",
+    "viseme": "PP"
+   },
+   {
+    "shape": "shape-FF",
+    "viseme": "FF"
+   },
+   {
+    "shape": "shape-TH",
+    "viseme": "TH"
+   },
+   {
+    "shape": "shape-DD",
+    "viseme": "DD"
+   },
+   {
+    "shape": "shape-kk",
+    "viseme": "kk"
+   },
+   {
+    "shape": "shape-CH",
+    "viseme": "CH"
+   },
+   {
+    "shape": "shape-SS",
+    "viseme": "SS"
+   },
+   {
+    "shape": "shape-nn",
+    "viseme": "nn"
+   },
+   {
+    "shape": "shape-RR",
+    "viseme": "RR"
+   },
+   {
+    "shape": "shape-aa",
+    "viseme": "aa"
+   },
+   {
+    "shape": "shape-E",
+    "viseme": "E"
+   },
+   {
+    "shape": "shape-ih",
+    "viseme": "ih"
+   },
+   {
+    "shape": "shape-oh",
+    "viseme": "oh"
+   },
+   {
+    "shape": "shape-ou",
+    "viseme": "ou"
+   },
+   {
+    "shape": "shape-WQ",
+    "viseme": "WQ"
+   },
+   {
+    "shape": "shape-MM",
+    "viseme": "MM"
+   },
+   {
+    "shape": "shape-BB",
+    "viseme": "BB"
+   },
+   {
+    "shape": "shape-VV",
+    "viseme": "VV"
+   },
+   {
+    "shape": "shape-LL",
+    "viseme": "LL"
+   },
+   {
+    "shape": "shape-UU",
+    "viseme": "UU"
+   }
+  ],
+  "width": 540
+ },
+ "sha256": "fb2a7e754736a5786fa6b827ab706e25fe51027bdd08430d10655017d692b100"
+}

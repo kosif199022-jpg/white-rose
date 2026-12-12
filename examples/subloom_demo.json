@@ -1,0 +1,432 @@
+{
+ "capabilities": 359,
+ "sample_application": {
+  "bilingual_srt": "1\n00:00:00,000 --> 00:00:02,000\n[S1] good morning, teacher\nohayou, sensei\n\n2\n00:00:02,500 --> 00:00:04,500\n[S2] the teacher came\nsensei wa kita\n\n3\n00:00:05,000 --> 00:00:07,000\n[S1] thank you\narigatou\n",
+  "cues": [
+   {
+    "end": 2.0,
+    "id": "c1",
+    "source": "ohayou, sensei",
+    "speaker": "hana",
+    "start": 0.0,
+    "state": "finalized",
+    "tag": "S1",
+    "target": "good morning, teacher"
+   },
+   {
+    "end": 4.5,
+    "id": "c2",
+    "source": "sensei wa kita",
+    "speaker": "ren",
+    "start": 2.5,
+    "state": "finalized",
+    "tag": "S2",
+    "target": "the teacher came"
+   },
+   {
+    "end": 7.0,
+    "id": "c3",
+    "source": "arigatou",
+    "speaker": "hana",
+    "start": 5.0,
+    "state": "finalized",
+    "tag": "S1",
+    "target": "thank you"
+   }
+  ],
+  "glossary": [
+   {
+    "forbidden": [
+     "master",
+     "sensei"
+    ],
+    "source": "sensei",
+    "target": "teacher"
+   }
+  ],
+  "height": 960,
+  "kind": "subloom-compile",
+  "reading": [
+   {
+    "cps": 10.5,
+    "duration": 2.0,
+    "id": "c1",
+    "readable": true
+   },
+   {
+    "cps": 8.0,
+    "duration": 2.0,
+    "id": "c2",
+    "readable": true
+   },
+   {
+    "cps": 4.5,
+    "duration": 2.0,
+    "id": "c3",
+    "readable": true
+   }
+  ],
+  "render_sha256": "c9fa307020c0ba2a31299d1cdb95ee8a5148ae373869a4f60174d6519a3a0cca",
+  "session": {
+   "bilingual_srt": "1\n00:00:00,000 --> 00:00:02,000\n[S1] good morning, teacher\nohayou, sensei\n\n2\n00:00:02,500 --> 00:00:04,500\n[S2] the teacher came\nsensei wa kita\n\n3\n00:00:05,000 --> 00:00:07,000\n[S1] thank you\narigatou\n",
+   "engine": {
+    "host": "127.0.0.1",
+    "licence": "MIT",
+    "local": true,
+    "offline": true,
+    "paid": false
+   },
+   "max_cps": 20.0,
+   "output": [
+    {
+     "end": 2.0,
+     "id": "c1",
+     "start": 0.0
+    },
+    {
+     "end": 4.5,
+     "id": "c2",
+     "start": 2.5
+    },
+    {
+     "end": 7.0,
+     "id": "c3",
+     "start": 5.0
+    }
+   ],
+   "source_lang": "ja",
+   "target_lang": "en",
+   "target_srt": "1\n00:00:00,000 --> 00:00:02,000\n[S1] good morning, teacher\n\n2\n00:00:02,500 --> 00:00:04,500\n[S2] the teacher came\n\n3\n00:00:05,000 --> 00:00:07,000\n[S1] thank you\n"
+  },
+  "sha256": "fbdefbc98c32d43cbb72c930a959b7fa3df665f5b777c4adf22091e4963dab77",
+  "stats": {
+   "cues": 3,
+   "duration": 7.0,
+   "max_cps": 20.0,
+   "max_cps_seen": 10.5,
+   "problems": {
+    "bilingual": [],
+    "final": [],
+    "glossary": [],
+    "local": [],
+    "reading": [],
+    "speakers": [],
+    "timing": []
+   },
+   "source_lang": "ja",
+   "speakers": {
+    "hana": "S1",
+    "ren": "S2"
+   },
+   "subtitle_ready": true,
+   "target_lang": "en"
+  },
+  "target_srt": "1\n00:00:00,000 --> 00:00:02,000\n[S1] good morning, teacher\n\n2\n00:00:02,500 --> 00:00:04,500\n[S2] the teacher came\n\n3\n00:00:05,000 --> 00:00:07,000\n[S1] thank you\n",
+  "title": "subloom-demo",
+  "width": 540
+ },
+ "sha256": "8d7609e4b1d39de8c5d593c9ec1ffa587931a14d7a731824d95cd14912982b33",
+ "subloom_failure": {
+  "by_code": {
+   "subloom-bilingual": 1,
+   "subloom-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "timing",
+    "bilingual",
+    "glossary",
+    "speakers",
+    "reading",
+    "final",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "output cues are a strict 1-to-1 copy of the source cues: sam",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "bilingual and target-only SRT exports equal the recomputatio",
+     "stage": "bilingual",
+     "status": "covered"
+    },
+    {
+     "note": "every glossary term in a source cue is rendered with its one",
+     "stage": "glossary",
+     "status": "covered"
+    },
+    {
+     "note": "speaker tags are [S1], [S2], ... assigned in first-appearanc",
+     "stage": "speakers",
+     "status": "covered"
+    },
+    {
+     "note": "each target cue is readable: duration and characters-per-sec",
+     "stage": "reading",
+     "status": "covered"
+    },
+    {
+     "note": "every cue is finalized: its shipped target equals the last f",
+     "stage": "final",
+     "status": "covered"
+    },
+    {
+     "note": "the engine is loopback-only, offline, unpaid and permissivel",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the cue board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "cues": 3,
+   "duration": 7.0,
+   "max_cps_seen": 10.5,
+   "source_lang": "ja",
+   "speakers": {
+    "hana": "S1",
+    "ren": "S2"
+   },
+   "subtitle_ready": false,
+   "target_lang": "en"
+  },
+  "findings": [
+   {
+    "code": "subloom-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Izu117/SubLoom, MIT per listing; offline bilingual subtitles, strict 1-to-1 timestamp preservation, term consistency, speaker tags, draft/final, loopback only; house pattern contract-only, host models outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "subloom-bilingual",
+    "guarantee": "bilingual",
+    "hint": "SRT exports equal the recomputation",
+    "message": "bilingual problems ['target-srt-mismatch']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "subloom_ready": false,
+  "subloom_verified": true,
+  "text": "subloom: 2 error(s), 0 warning(s), subloom_ready=False — BLOCKED\nsubloom-licence [error] licence 'MIT' is not contract-only (Izu117/SubLoom, MIT per listing; offline bilingual subtitles, strict 1-to-1 timestamp preservation, term consistency, speaker tags, draft/final, loopback only; house pattern contract-only, host models outside, no code or text copied)\nsubloom-bilingual [error] bilingual problems ['target-srt-mismatch']",
+  "waived": [],
+  "warnings": 0
+ },
+ "subloom_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "timing",
+    "bilingual",
+    "glossary",
+    "speakers",
+    "reading",
+    "final",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "output cues are a strict 1-to-1 copy of the source cues: sam",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "bilingual and target-only SRT exports equal the recomputatio",
+     "stage": "bilingual",
+     "status": "covered"
+    },
+    {
+     "note": "every glossary term in a source cue is rendered with its one",
+     "stage": "glossary",
+     "status": "covered"
+    },
+    {
+     "note": "speaker tags are [S1], [S2], ... assigned in first-appearanc",
+     "stage": "speakers",
+     "status": "covered"
+    },
+    {
+     "note": "each target cue is readable: duration and characters-per-sec",
+     "stage": "reading",
+     "status": "covered"
+    },
+    {
+     "note": "every cue is finalized: its shipped target equals the last f",
+     "stage": "final",
+     "status": "covered"
+    },
+    {
+     "note": "the engine is loopback-only, offline, unpaid and permissivel",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the cue board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 3,
+   "duration": 7.0,
+   "max_cps_seen": 10.5,
+   "source_lang": "ja",
+   "speakers": {
+    "hana": "S1",
+    "ren": "S2"
+   },
+   "subtitle_ready": true,
+   "target_lang": "en"
+  },
+  "findings": [],
+  "ok": true,
+  "subloom_ready": true,
+  "subloom_verified": true,
+  "text": "subloom: 0 error(s), 0 warning(s), subloom_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "subloom_warnings": {
+  "by_code": {
+   "subloom-single-speaker": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "timing",
+    "bilingual",
+    "glossary",
+    "speakers",
+    "reading",
+    "final",
+    "local",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "output cues are a strict 1-to-1 copy of the source cues: sam",
+     "stage": "timing",
+     "status": "covered"
+    },
+    {
+     "note": "bilingual and target-only SRT exports equal the recomputatio",
+     "stage": "bilingual",
+     "status": "covered"
+    },
+    {
+     "note": "every glossary term in a source cue is rendered with its one",
+     "stage": "glossary",
+     "status": "covered"
+    },
+    {
+     "note": "speaker tags are [S1], [S2], ... assigned in first-appearanc",
+     "stage": "speakers",
+     "status": "covered"
+    },
+    {
+     "note": "each target cue is readable: duration and characters-per-sec",
+     "stage": "reading",
+     "status": "covered"
+    },
+    {
+     "note": "every cue is finalized: its shipped target equals the last f",
+     "stage": "final",
+     "status": "covered"
+    },
+    {
+     "note": "the engine is loopback-only, offline, unpaid and permissivel",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the cue board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "cues": 3,
+   "duration": 7.0,
+   "max_cps_seen": 10.5,
+   "source_lang": "ja",
+   "speakers": {
+    "hana": "S1"
+   },
+   "subtitle_ready": true,
+   "target_lang": "en"
+  },
+  "findings": [
+   {
+    "code": "subloom-single-speaker",
+    "guarantee": "speakers",
+    "hint": "add a second speaker or accept the single-speaker tags",
+    "message": "subtitles carry a single speaker (hana); speaker-tag separation is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "subloom_ready": true,
+  "subloom_verified": true,
+  "text": "subloom: 0 error(s), 1 warning(s), subloom_ready=True — SHIPS\nsubloom-single-speaker [warning] subtitles carry a single speaker (hana); speaker-tag separation is untested",
+  "waived": [],
+  "warnings": 1
+ }
+}

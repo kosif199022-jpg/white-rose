@@ -453,7 +453,7 @@ class GitboardRegistryTests(unittest.TestCase):
         self.assertIn("film.gitboard", gitboard.HANDLERS)
         self.assertIn("film.gitboard", gitboard.INFO)
         if "film.gitboard" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 355)
+            self.assertEqual(len(core.HANDLERS), 362)
             plan = core.plan(
                 "لوحة لقطات محاولات فروع طباعة "
                 "gitboard git board shots takes branch "

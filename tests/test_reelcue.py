@@ -467,7 +467,7 @@ class ReelcueRegistryTests(unittest.TestCase):
         self.assertIn("film.reelcue", reelcue.HANDLERS)
         self.assertIn("film.reelcue", reelcue.INFO)
         if "film.reelcue" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 355)
+            self.assertEqual(len(core.HANDLERS), 362)
             plan = core.plan(
                 "إشارات موسيقى مؤثرات إيقاع مازورة "
                 "reelcue score sfx sting tempo bar "
