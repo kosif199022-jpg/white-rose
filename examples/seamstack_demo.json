@@ -1,0 +1,493 @@
+{
+ "capabilities": 352,
+ "sample_application": {
+  "height": 960,
+  "job_ops": [
+   {
+    "clip": null,
+    "op": "process",
+    "stage": "processed"
+   },
+   {
+    "clip": null,
+    "op": "list",
+    "stage": "listed"
+   },
+   {
+    "clip": "b",
+    "op": "recut",
+    "stage": "recut"
+   },
+   {
+    "clip": "b",
+    "op": "publish",
+    "stage": "published"
+   }
+  ],
+  "kind": "seamstack-compile",
+  "policy": {
+   "max_clips": 15,
+   "max_s": 60.0,
+   "min_s": 15.0,
+   "min_score": 50.0
+  },
+  "privacy": {
+   "problems": [],
+   "sent": [
+    "transcript_text"
+   ],
+   "transcript_bytes": 1889,
+   "transcript_sha256": "a44a004cd4d5763401649a31ee3a6f1fcf8d2ec2e12cf6bfc701fdea001d8629",
+   "transcript_words": 400
+  },
+  "rejected": [
+   {
+    "id": "e",
+    "reason": "layout-mismatch",
+    "score": 95.0
+   },
+   {
+    "id": "c",
+    "reason": "overlaps-selected",
+    "score": 80.0
+   },
+   {
+    "id": "d",
+    "reason": "below-min-score",
+    "score": 30.0
+   }
+  ],
+  "render_sha256": "fe70bfeefcfd205b8d7dfaeb5f2f741ce30b8833bfb28f7e721d48672f82f263",
+  "selected": [
+   {
+    "dub": null,
+    "duration_s": 40.0,
+    "end_s": 140.0,
+    "hook": "hook a",
+    "id": "a",
+    "layouts": [
+     "stack",
+     "track"
+    ],
+    "recut_s": 12.0,
+    "scenes": [
+     {
+      "caption_band": {
+       "h": 0.08,
+       "y": 0.46
+      },
+      "end_s": 125.0,
+      "faces": [
+       {
+        "cx": 0.5,
+        "cy": 0.25,
+        "h": 0.18,
+        "id": "s1",
+        "region_y": 0.0,
+        "w": 0.34
+       },
+       {
+        "cx": 0.5,
+        "cy": 0.75,
+        "h": 0.18,
+        "id": "s2",
+        "region_y": 0.5,
+        "w": 0.34
+       }
+      ],
+      "layout": "stack",
+      "regions": [
+       {
+        "h": 0.5,
+        "kind": "speaker",
+        "y": 0.0
+       },
+       {
+        "h": 0.5,
+        "kind": "speaker",
+        "y": 0.5
+       }
+      ],
+      "start_s": 100.0
+     },
+     {
+      "caption_band": {
+       "h": 0.08,
+       "y": 0.8
+      },
+      "end_s": 140.0,
+      "faces": [
+       {
+        "cx": 0.5,
+        "cy": 0.4,
+        "h": 0.18,
+        "id": "s1",
+        "region_y": 0.0,
+        "w": 0.34
+       }
+      ],
+      "layout": "track",
+      "regions": [
+       {
+        "h": 1.0,
+        "kind": "speaker",
+        "y": 0.0
+       }
+      ],
+      "start_s": 125.0
+     }
+    ],
+    "score": 88.0,
+    "start_s": 100.0,
+    "titles": {
+     "tiktok": "T a tt",
+     "youtube": "T a"
+    }
+   },
+   {
+    "dub": {
+     "duration_s": 39.0,
+     "lang": "ar"
+    },
+    "duration_s": 40.0,
+    "end_s": 340.0,
+    "hook": "hook b",
+    "id": "b",
+    "layouts": [
+     "screen"
+    ],
+    "recut_s": 20.0,
+    "scenes": [
+     {
+      "caption_band": {
+       "h": 0.08,
+       "y": 0.58
+      },
+      "end_s": 340.0,
+      "faces": [
+       {
+        "cx": 0.5,
+        "cy": 0.81,
+        "h": 0.18,
+        "id": "s1",
+        "region_y": 0.62,
+        "w": 0.34
+       }
+      ],
+      "layout": "screen",
+      "regions": [
+       {
+        "h": 0.62,
+        "kind": "screen",
+        "y": 0.0
+       },
+       {
+        "h": 0.38,
+        "kind": "speaker",
+        "y": 0.62
+       }
+      ],
+      "start_s": 300.0
+     }
+    ],
+    "score": 92.0,
+    "start_s": 300.0,
+    "titles": {
+     "tiktok": "T b tt",
+     "youtube": "T b"
+    }
+   }
+  ],
+  "sha256": "4e7b717d9d2e55a0090b071ff65ba647aeb43f09e7e254225d0eea0b485cffd9",
+  "source_duration_s": 1800.0,
+  "stats": {
+   "clips": 5,
+   "duplicate_ids": [],
+   "job_ops": 4,
+   "job_problems": [],
+   "job_stage": "published",
+   "layouts": {
+    "screen": 1,
+    "stack": 1,
+    "track": 1
+   },
+   "mean_score": 90.0,
+   "privacy_problems": [],
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "title": "seamstack-demo",
+  "width": 540
+ },
+ "seamstack_failure": {
+  "by_code": {
+   "seamstack-licence": 1,
+   "seamstack-privacy": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "layout",
+    "seam",
+    "privacy",
+    "recut",
+    "jobops",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each scene's layout is computed from its content (screen+pre",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "faces stay inside their region and clear of the caption band",
+     "stage": "seam",
+     "status": "covered"
+    },
+    {
+     "note": "only transcript text is declared as leaving the machine; vid",
+     "stage": "privacy",
+     "status": "covered"
+    },
+    {
+     "note": "word-click recut segments reference real transcript words in",
+     "stage": "recut",
+     "status": "covered"
+    },
+    {
+     "note": "agent job ops follow process -> list -> recut/publish, name ",
+     "stage": "jobops",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 layout",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "clips": 5,
+   "job_stage": "published",
+   "layouts": {
+    "screen": 1,
+    "stack": 1,
+    "track": 1
+   },
+   "mean_score": 90.0,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "seamstack-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (mutonby/openshorts, MIT; per-scene layout, stacked speakers with seam captions, transcript-only moment picking, word-click recut, dubbing, MCP job ops; house pattern contract-only, host app outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "seamstack-privacy",
+    "guarantee": "privacy",
+    "hint": "only transcript_text may leave the machine",
+    "message": "payload problems ['media-leaves-machine']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "seamstack_ready": false,
+  "seamstack_verified": true,
+  "text": "seamstack: 2 error(s), 0 warning(s), seamstack_ready=False — BLOCKED\nseamstack-licence [error] licence 'MIT' is not contract-only (mutonby/openshorts, MIT; per-scene layout, stacked speakers with seam captions, transcript-only moment picking, word-click recut, dubbing, MCP job ops; house pattern contract-only, host app outside, no code or text copied)\nseamstack-privacy [error] payload problems ['media-leaves-machine']",
+  "waived": [],
+  "warnings": 0
+ },
+ "seamstack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "layout",
+    "seam",
+    "privacy",
+    "recut",
+    "jobops",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each scene's layout is computed from its content (screen+pre",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "faces stay inside their region and clear of the caption band",
+     "stage": "seam",
+     "status": "covered"
+    },
+    {
+     "note": "only transcript text is declared as leaving the machine; vid",
+     "stage": "privacy",
+     "status": "covered"
+    },
+    {
+     "note": "word-click recut segments reference real transcript words in",
+     "stage": "recut",
+     "status": "covered"
+    },
+    {
+     "note": "agent job ops follow process -> list -> recut/publish, name ",
+     "stage": "jobops",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 layout",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 5,
+   "job_stage": "published",
+   "layouts": {
+    "screen": 1,
+    "stack": 1,
+    "track": 1
+   },
+   "mean_score": 90.0,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "seamstack_ready": true,
+  "seamstack_verified": true,
+  "text": "seamstack: 0 error(s), 0 warning(s), seamstack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "seamstack_warnings": {
+  "by_code": {
+   "seamstack-single-layout": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "layout",
+    "seam",
+    "privacy",
+    "recut",
+    "jobops",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "each scene's layout is computed from its content (screen+pre",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "faces stay inside their region and clear of the caption band",
+     "stage": "seam",
+     "status": "covered"
+    },
+    {
+     "note": "only transcript text is declared as leaving the machine; vid",
+     "stage": "privacy",
+     "status": "covered"
+    },
+    {
+     "note": "word-click recut segments reference real transcript words in",
+     "stage": "recut",
+     "status": "covered"
+    },
+    {
+     "note": "agent job ops follow process -> list -> recut/publish, name ",
+     "stage": "jobops",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 layout",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 5,
+   "job_stage": "published",
+   "layouts": {
+    "track": 2
+   },
+   "mean_score": 90.0,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "seamstack-single-layout",
+    "guarantee": "layout",
+    "hint": "vary layouts across the shorts",
+    "message": "all 2 selected clips use layout track",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "seamstack_ready": true,
+  "seamstack_verified": true,
+  "text": "seamstack: 0 error(s), 1 warning(s), seamstack_ready=True — SHIPS\nseamstack-single-layout [warning] all 2 selected clips use layout track",
+  "waived": [],
+  "warnings": 1
+ },
+ "sha256": "35f5bef434184434dc973318a189fe396cbbb0b1d8376914fa0e281c8bc645b6"
+}
