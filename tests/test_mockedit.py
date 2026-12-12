@@ -576,7 +576,7 @@ class MockeditRegistryTests(unittest.TestCase):
         self.assertIn("film.mockedit", mockedit.HANDLERS)
         self.assertIn("film.mockedit", mockedit.INFO)
         if "film.mockedit" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 329)
+            self.assertEqual(len(core.HANDLERS), 330)
             plan_dict = core.plan(
                 "جلسة تحرير وكيل مكالمات أدوات قص "
                 "حدود كلمات اعتماد مستخدم تأطير "
