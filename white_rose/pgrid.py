@@ -34,7 +34,7 @@ import hashlib
 import io
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -483,9 +483,9 @@ def pgrid_check(plan):
                        pgrid_coverage, plan)
 
 
-def pgrid_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(pgrid_check, pgrid_text, plan)
+pgrid_report = _gate_report_fn(
+    "pgrid", pgrid_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 pgrid_text = _gate_text_fn("pgrid",

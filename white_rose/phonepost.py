@@ -47,7 +47,7 @@ import io
 import json
 import math
 from .numeric import gate_num_finite
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -614,9 +614,9 @@ def phonepost_check(plan):
                        phonepost_coverage, plan)
 
 
-def phonepost_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(phonepost_check, phonepost_text, plan)
+phonepost_report = _gate_report_fn(
+    "phonepost", phonepost_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 phonepost_text = _gate_text_fn("phonepost",

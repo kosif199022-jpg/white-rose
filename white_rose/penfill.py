@@ -51,7 +51,7 @@
 import hashlib
 import json
 import math
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -580,9 +580,9 @@ def penfill_check(plan):
                        penfill_coverage, plan)
 
 
-def penfill_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل تظليل واحد."""
-    return _gate_report(penfill_check, penfill_text, plan)
+penfill_report = _gate_report_fn(
+    "penfill", penfill_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل تظليل واحد.")
 
 
 penfill_text = _gate_text_fn("penfill",

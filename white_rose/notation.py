@@ -47,7 +47,7 @@ import heapq
 import json
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -530,9 +530,9 @@ def notation_check(plan):
                        notation_coverage, plan)
 
 
-def notation_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتحويل واحد."""
-    return _gate_report(notation_check, notation_text, plan)
+notation_report = _gate_report_fn(
+    "notation", notation_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتحويل واحد.")
 
 
 notation_text = _gate_text_fn("notation",

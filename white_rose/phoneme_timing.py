@@ -45,7 +45,7 @@ q، وث تُنطق t) لا يخمّنها المحوّل، ولهجة غير ا
 
 import hashlib
 import json
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -657,9 +657,9 @@ def phoneme_check(plan):
                        phoneme_coverage, plan)
 
 
-def phoneme_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لمسار فونيمات واحد."""
-    return _gate_report(phoneme_check, phoneme_text, plan)
+phoneme_report = _gate_report_fn(
+    "phoneme", phoneme_check,
+    doc="نتيجة البوابة + عدّ لكل كود لمسار فونيمات واحد.")
 
 
 phoneme_text = _gate_text_fn("phoneme",

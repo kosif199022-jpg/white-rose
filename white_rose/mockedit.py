@@ -64,7 +64,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1378,10 +1378,9 @@ def mockedit_check(plan):
                        mockedit_coverage, plan)
 
 
-def mockedit_report(plan):
-    """نتيجة البوابة + عدّات لكل كود لفيلم واحد."""
-    return _gate_report(mockedit_check, mockedit_text,
-                        plan)
+mockedit_report = _gate_report_fn(
+    "mockedit", mockedit_check,
+    doc="نتيجة البوابة + عدّات لكل كود لفيلم واحد.")
 
 
 mockedit_text = _gate_text_fn("mockedit",

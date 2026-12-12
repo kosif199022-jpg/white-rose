@@ -53,7 +53,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -895,10 +895,9 @@ def pixvec_check(plan):
                        pixvec_coverage, plan)
 
 
-def pixvec_report(plan):
-    """Gate result + per-code counts for one stack."""
-    return _gate_report(pixvec_check, pixvec_text,
-                        plan)
+pixvec_report = _gate_report_fn(
+    "pixvec", pixvec_check,
+    doc="Gate result + per-code counts for one stack.")
 
 
 pixvec_text = _gate_text_fn("pixvec", pixvec_check)

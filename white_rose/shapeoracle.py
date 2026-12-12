@@ -54,7 +54,7 @@ import json
 import unicodedata
 
 from . import font_qa
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -572,9 +572,9 @@ def shapeoracle_check(plan):
                        shapeoracle_coverage, plan)
 
 
-def shapeoracle_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لمهمة واحدة."""
-    return _gate_report(shapeoracle_check, shapeoracle_text, plan)
+shapeoracle_report = _gate_report_fn(
+    "shapeoracle", shapeoracle_check,
+    doc="نتيجة البوابة + عدّ لكل كود لمهمة واحدة.")
 
 
 shapeoracle_text = _gate_text_fn("shapeoracle",

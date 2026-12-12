@@ -44,7 +44,7 @@ import json
 import math
 import struct
 import wave
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -533,9 +533,9 @@ def retake_check(plan):
                        retake_coverage, plan)
 
 
-def retake_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    return _gate_report(retake_check, retake_text, plan)
+retake_report = _gate_report_fn(
+    "retake", retake_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتشكيل واحد.")
 
 
 retake_text = _gate_text_fn("retake",

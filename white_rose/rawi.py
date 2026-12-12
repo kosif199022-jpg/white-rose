@@ -44,7 +44,7 @@ OpenAI مع مجموعة التنزيل (المستخدم فعليًا فقط) �
 import hashlib
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -440,9 +440,9 @@ def rawi_check(plan):
                        rawi_coverage, plan)
 
 
-def rawi_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لمجموعة وظائف كلام واحدة."""
-    return _gate_report(rawi_check, rawi_text, plan)
+rawi_report = _gate_report_fn(
+    "rawi", rawi_check,
+    doc="نتيجة البوابة + عدّ لكل كود لمجموعة وظائف كلام واحدة.")
 
 
 rawi_text = _gate_text_fn("rawi",
