@@ -393,7 +393,7 @@ class SoundcutRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.soundcut", soundcut.HANDLERS)
         self.assertIn("film.soundcut", soundcut.INFO)
-        self.assertEqual(len(core.HANDLERS), 362)
+        self.assertEqual(len(core.HANDLERS), 367)
         plan_dict = core.plan(
             "قطع صوت مرتكز محلي نَفَس خطاف "
             "soundcut shorts voice breath")
