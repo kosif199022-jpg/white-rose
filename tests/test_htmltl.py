@@ -485,7 +485,7 @@ class HtmltlRegistryTests(unittest.TestCase):
         self.assertIn("film.htmltl", htmltl.HANDLERS)
         self.assertIn("film.htmltl", htmltl.INFO)
         if "film.htmltl" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 326)
+            self.assertEqual(len(core.HANDLERS), 329)
             plan_dict = core.plan(
                 "خط زمني صفحة مشاهد عناصر موقتة "
                 "أصول محلية حتمي htmltl OpenMotion")
