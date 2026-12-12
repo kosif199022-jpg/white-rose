@@ -19,6 +19,7 @@
 
 import hashlib
 import json
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -65,8 +66,16 @@ def states(payload):
                         {"language": row["language"], "seed": seed}]}, tmp)
                 row.update(state="tested_ok", strokes=report[0]["strokes"],
                            stroke_sha256=report[0]["stroke_sha256"])
-            except (ValueError, OSError) as error:
+            except (ValueError, OSError, subprocess.TimeoutExpired) as error:
                 row.update(state="failed", error=str(error)[:300])
+        if row["state"] not in ("tested_ok", "detected_not_tested"):
+            hint = _ll.HOST_BIN.get(row["language"])
+            if hint:
+                row["host_variable"] = hint
+                row["help"] = "docs/LANGUAGES.md"
+            if row["language"] in ("nadesiko", "fennel"):
+                row["profile_variable"] = (_ll.NADESIKO_ENV if row["language"] == "nadesiko"
+                                           else _ll.FENNEL_ENV)
         rows.append(row)
     counts = {}
     for row in rows:

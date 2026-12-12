@@ -184,7 +184,51 @@ def _postscript_geometry(exe,path,seed,work):
         "worker_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+# Only the host can choose a compiler. Never take paths from scene JSON.
+HOST_BIN = {"go": "WHITE_ROSE_GO", "ruby": "WHITE_ROSE_RUBY",
+            "rust": "WHITE_ROSE_RUSTC", "fennel": "WHITE_ROSE_LUA54",
+            "nadesiko": "WHITE_ROSE_NODE"}
+
+
+def _candidates(language, command):
+    override = os.environ.get(HOST_BIN[language])
+    if override:
+        if Path(override).is_absolute() and Path(override).is_file() and os.access(override, os.X_OK):
+            yield override
+        return
+    names = [command]
+    if language == "ruby":
+        names.extend(f"ruby3.{minor}" for minor in range(5, -1, -1))
+    if language == "go":
+        names.extend(["/usr/local/go/bin/go", "/usr/lib/go/bin/go",
+                      "/opt/homebrew/bin/go", "/usr/local/bin/go"])
+        if os.name == "nt":
+            names.append("C:/Program Files/Go/bin/go.exe")
+    if language == "rust":
+        names.append(str(Path.home() / ".cargo" / "bin" / ("rustc.exe" if os.name == "nt" else "rustc")))
+    seen = set()
+    for name in names:
+        exe = shutil.which(name)
+        if exe and Path(exe).is_absolute() and exe not in seen:
+            seen.add(exe)
+            yield exe
+
+
+def _go_compiler(first, work):
+    # A different program named "go" is present on some hosts.
+    for exe in dict.fromkeys([first, *_candidates("go", "go")]):
+        try:
+            version = _run([exe, "version"], work, timeout=5).decode("ascii").strip()
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            continue
+        if re.fullmatch(r"go version go[0-9]+[.][0-9]+[^ ]* [a-z0-9]+/[a-z0-9_]+", version):
+            return exe, version
+    raise ValueError("No Go compiler passed 'go version'. Set WHITE_ROSE_GO to the absolute Go SDK executable.")
+
+
 def _runtime(language, command):
+    if language in HOST_BIN:
+        return next(_candidates(language, command), None)
     if language == "postscript" and os.name=="nt":
         return shutil.which("gswin64c") or shutil.which("gswin32c")
     if language == "python":
@@ -284,6 +328,7 @@ def make_scene(spec, folder):
             elif dialect:
                 target=Path(work)/(lang+(".exe" if os.name=="nt" else ".bin"))
                 if dialect=="go":
+                    exe, profile_proof["runtime"] = _go_compiler(exe, work)
                     command_line=[exe,"build","-trimpath","-o",str(target),str(path)]
                 elif dialect=="rust":
                     command_line=[exe,"--edition=2021","-O",str(path),"-o",str(target)]
@@ -318,6 +363,8 @@ def make_scene(spec, folder):
     scene={"width":width,"height":height,"background":background,"paper_grain":.018,"strokes":all_strokes}
     # local_draw validates fixed effect schemas against the actual shot duration.
     scene.update({k:spec[k] for k in _FINISH_KEYS if k in spec})
+    if len(all_strokes) > 100:
+        raise ValueError("Scene exceeds 100 strokes. Split layers with python -m white_rose.language_pack")
     ink_schema(scene)
     return scene,reports
 
