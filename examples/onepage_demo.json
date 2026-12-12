@@ -1,0 +1,312 @@
+{
+  "capabilities": 375,
+  "onepage_failure": {
+    "by_code": {
+      "onepage-licence": 1,
+      "onepage-traps": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "page",
+        "traps",
+        "seek",
+        "aspects",
+        "audio",
+        "batch",
+        "critique",
+        "approval",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a single HTML page declares its duration and message in meta",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "anim-traps scan is clean: no wall clock, unseeded random, ti",
+          "stage": "traps",
+          "status": "covered"
+        },
+        {
+          "note": "each animation is a pure function of seek time, delay+durati",
+          "stage": "seek",
+          "status": "covered"
+        },
+        {
+          "note": "the one page lays out for 16:9, 9:16, 1:1, 4:5 and 4:3, titl",
+          "stage": "aspects",
+          "status": "covered"
+        },
+        {
+          "note": "audio tags mix offline as written: starts, gains and fades i",
+          "stage": "audio",
+          "status": "covered"
+        },
+        {
+          "note": "batch rows run in name order and identical rows render once,",
+          "stage": "batch",
+          "status": "covered"
+        },
+        {
+          "note": "fresh-session critique, critic is not the author, findings n",
+          "stage": "critique",
+          "status": "covered"
+        },
+        {
+          "note": "shipping needs owner approval or owner-set unattended, never",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer only, no account, no telemetry; hosted/paid r",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 2,
+    "facts": {
+      "animations": 2,
+      "audio": 2,
+      "batch_renders": 2,
+      "compile_hash": "9bb0fb9d09d60aa2fb0ae8961efd3b925e307834a7011b14ed3ff597800c1f07",
+      "duration_s": 6.0,
+      "onepage_ready": false
+    },
+    "findings": [
+      {
+        "code": "onepage-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'Apache-2.0' is not contract-only (vawe-hq/vawe, Apache-2.0 as Pen documented 2026-12-12; one page is the whole film, seek-driven; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "onepage-traps",
+        "guarantee": "traps",
+        "hint": "remove the seek trap",
+        "message": "anim-trap unseeded-random found 1 time(s); a seeked animation breaks silently on it",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "onepage_ready": false,
+    "onepage_verified": true,
+    "text": "onepage: 2 error(s), 0 warning(s), onepage_ready=False — BLOCKED\nonepage-licence [error] licence 'Apache-2.0' is not contract-only (vawe-hq/vawe, Apache-2.0 as Pen documented 2026-12-12; one page is the whole film, seek-driven; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)\nonepage-traps [error] anim-trap unseeded-random found 1 time(s); a seeked animation breaks silently on it",
+    "waived": [],
+    "warnings": 0
+  },
+  "onepage_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "page",
+        "traps",
+        "seek",
+        "aspects",
+        "audio",
+        "batch",
+        "critique",
+        "approval",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a single HTML page declares its duration and message in meta",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "anim-traps scan is clean: no wall clock, unseeded random, ti",
+          "stage": "traps",
+          "status": "covered"
+        },
+        {
+          "note": "each animation is a pure function of seek time, delay+durati",
+          "stage": "seek",
+          "status": "covered"
+        },
+        {
+          "note": "the one page lays out for 16:9, 9:16, 1:1, 4:5 and 4:3, titl",
+          "stage": "aspects",
+          "status": "covered"
+        },
+        {
+          "note": "audio tags mix offline as written: starts, gains and fades i",
+          "stage": "audio",
+          "status": "covered"
+        },
+        {
+          "note": "batch rows run in name order and identical rows render once,",
+          "stage": "batch",
+          "status": "covered"
+        },
+        {
+          "note": "fresh-session critique, critic is not the author, findings n",
+          "stage": "critique",
+          "status": "covered"
+        },
+        {
+          "note": "shipping needs owner approval or owner-set unattended, never",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer only, no account, no telemetry; hosted/paid r",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 0,
+    "facts": {
+      "animations": 2,
+      "audio": 2,
+      "batch_renders": 2,
+      "compile_hash": "5d3e4bbc8eb71c44dce6b2b6cd1a2e968d6bb9705d899cf2c8dd9d5e198e8bb6",
+      "duration_s": 6.0,
+      "onepage_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "onepage_ready": true,
+    "onepage_verified": true,
+    "text": "onepage: 0 error(s), 0 warning(s), onepage_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "onepage_warnings": {
+    "by_code": {
+      "onepage-no-batch": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "page",
+        "traps",
+        "seek",
+        "aspects",
+        "audio",
+        "batch",
+        "critique",
+        "approval",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a single HTML page declares its duration and message in meta",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "anim-traps scan is clean: no wall clock, unseeded random, ti",
+          "stage": "traps",
+          "status": "covered"
+        },
+        {
+          "note": "each animation is a pure function of seek time, delay+durati",
+          "stage": "seek",
+          "status": "covered"
+        },
+        {
+          "note": "the one page lays out for 16:9, 9:16, 1:1, 4:5 and 4:3, titl",
+          "stage": "aspects",
+          "status": "covered"
+        },
+        {
+          "note": "audio tags mix offline as written: starts, gains and fades i",
+          "stage": "audio",
+          "status": "covered"
+        },
+        {
+          "note": "batch rows run in name order and identical rows render once,",
+          "stage": "batch",
+          "status": "covered"
+        },
+        {
+          "note": "fresh-session critique, critic is not the author, findings n",
+          "stage": "critique",
+          "status": "covered"
+        },
+        {
+          "note": "shipping needs owner approval or owner-set unattended, never",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer only, no account, no telemetry; hosted/paid r",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 0,
+    "facts": {
+      "animations": 2,
+      "audio": 2,
+      "batch_renders": 0,
+      "compile_hash": "c7f597bb6901e3cb9c941c9aa37e8acd58aebec8287650ed1762329cd387123c",
+      "duration_s": 6.0,
+      "onepage_ready": true
+    },
+    "findings": [
+      {
+        "code": "onepage-no-batch",
+        "guarantee": "batch",
+        "hint": "declare batch rows or accept the single-page bundle",
+        "message": "no batch rows declared; the dedup path is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "onepage_ready": true,
+    "onepage_verified": true,
+    "text": "onepage: 0 error(s), 1 warning(s), onepage_ready=True — SHIPS\nonepage-no-batch [warning] no batch rows declared; the dedup path is untested",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "animations": 2,
+    "aspects": [
+      "16:9",
+      "1:1",
+      "4:3",
+      "4:5",
+      "9:16"
+    ],
+    "audio": 2,
+    "batch_renders": 2,
+    "compile_hash": "5d3e4bbc8eb71c44dce6b2b6cd1a2e968d6bb9705d899cf2c8dd9d5e198e8bb6",
+    "duration_s": 6.0,
+    "page": "f052dc6fb16a0f7aff06823098d4c1ae326ec4d8fff66acc1ed8229a803c58ad",
+    "title": "onepage-title-demo"
+  },
+  "sha256": "7a6b48b0c8f894b031c6ec3f1f136d2a17c2abcfeba983316f128566afe10396"
+}

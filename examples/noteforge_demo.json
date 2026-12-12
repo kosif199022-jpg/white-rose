@@ -1,0 +1,271 @@
+{
+  "capabilities": 375,
+  "noteforge_failure": {
+    "by_code": {
+      "noteforge-licence": 1,
+      "noteforge-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "source",
+        "allograph",
+        "layout",
+        "collision",
+        "blocks",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "note source parses: frontmatter title + seed, headings, pros",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "every character warps uniquely (noise, slant, pressure) from",
+          "stage": "allograph",
+          "status": "covered"
+        },
+        {
+          "note": "prose wraps into the declared columns and paginates across n",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "a floating figure reserves its box and the text flows around",
+          "stage": "collision",
+          "status": "covered"
+        },
+        {
+          "note": "math and sketch blocks compile in place: math is balanced, s",
+          "stage": "blocks",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + png + pdf; the declared hashes rec",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no cloud, no acc",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "blocks": 37,
+      "compile_hash": "edd6265cd2b766ab87a4a9670a9be6abe22e2afe7d89dd942823ff1a9de7cc5d",
+      "ink_chars": 1551,
+      "noteforge_ready": false,
+      "pages": 2
+    },
+    "findings": [
+      {
+        "code": "noteforge-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (shyler-web/scriptforge-handwriting, MIT as Pen documented 2026-12-12; declarative sketchnote compiled to hand-drawn ink; house pattern contract-only, host studio/MCP server/fonts outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "noteforge-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-notes' is not local",
+        "severity": "error"
+      }
+    ],
+    "noteforge_ready": false,
+    "noteforge_verified": true,
+    "ok": false,
+    "text": "noteforge: 2 error(s), 0 warning(s), noteforge_ready=False — BLOCKED\nnoteforge-licence [error] licence 'MIT' is not contract-only (shyler-web/scriptforge-handwriting, MIT as Pen documented 2026-12-12; declarative sketchnote compiled to hand-drawn ink; house pattern contract-only, host studio/MCP server/fonts outside, no code or text copied)\nnoteforge-local [error] renderer 'cloud-notes' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "noteforge_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "source",
+        "allograph",
+        "layout",
+        "collision",
+        "blocks",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "note source parses: frontmatter title + seed, headings, pros",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "every character warps uniquely (noise, slant, pressure) from",
+          "stage": "allograph",
+          "status": "covered"
+        },
+        {
+          "note": "prose wraps into the declared columns and paginates across n",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "a floating figure reserves its box and the text flows around",
+          "stage": "collision",
+          "status": "covered"
+        },
+        {
+          "note": "math and sketch blocks compile in place: math is balanced, s",
+          "stage": "blocks",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + png + pdf; the declared hashes rec",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no cloud, no acc",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "blocks": 37,
+      "compile_hash": "edd6265cd2b766ab87a4a9670a9be6abe22e2afe7d89dd942823ff1a9de7cc5d",
+      "ink_chars": 1551,
+      "noteforge_ready": true,
+      "pages": 2
+    },
+    "findings": [],
+    "noteforge_ready": true,
+    "noteforge_verified": true,
+    "ok": true,
+    "text": "noteforge: 0 error(s), 0 warning(s), noteforge_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "noteforge_warnings": {
+    "by_code": {
+      "noteforge-no-figure": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "source",
+        "allograph",
+        "layout",
+        "collision",
+        "blocks",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "note source parses: frontmatter title + seed, headings, pros",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "every character warps uniquely (noise, slant, pressure) from",
+          "stage": "allograph",
+          "status": "covered"
+        },
+        {
+          "note": "prose wraps into the declared columns and paginates across n",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "a floating figure reserves its box and the text flows around",
+          "stage": "collision",
+          "status": "covered"
+        },
+        {
+          "note": "math and sketch blocks compile in place: math is balanced, s",
+          "stage": "blocks",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + png + pdf; the declared hashes rec",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no cloud, no acc",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "blocks": 36,
+      "compile_hash": "d8eebe5dc0bfdc890ad2e5cfb746e65fb749ff9d5505a757fe9f083706dccf8d",
+      "ink_chars": 1551,
+      "noteforge_ready": true,
+      "pages": 2
+    },
+    "findings": [
+      {
+        "code": "noteforge-no-figure",
+        "guarantee": "collision",
+        "hint": "declare a floating figure or accept the figure-free bundle",
+        "message": "no floating figure declared; the collision path is untested",
+        "severity": "warning"
+      }
+    ],
+    "noteforge_ready": true,
+    "noteforge_verified": true,
+    "ok": true,
+    "text": "noteforge: 0 error(s), 1 warning(s), noteforge_ready=True — SHIPS\nnoteforge-no-figure [warning] no floating figure declared; the collision path is untested",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "blocks": 37,
+    "columns": 2,
+    "compile_hash": "edd6265cd2b766ab87a4a9670a9be6abe22e2afe7d89dd942823ff1a9de7cc5d",
+    "ink_chars": 1551,
+    "outputs": {
+      "pdf": "notes/harbour-flow.pdf",
+      "png": "notes/harbour-flow.png",
+      "source": "notes/harbour-flow.note"
+    },
+    "pages": 2,
+    "seed": 42,
+    "title": "noteforge-harbour-demo"
+  },
+  "sha256": "75ae3f862bceabe7ed45d205aa46d5f3d9e4a532d417badcbb6fca57d258af49"
+}
