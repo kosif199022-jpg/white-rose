@@ -393,7 +393,7 @@ class GateEvaluateFoldTests(unittest.TestCase):
 
 class ActiveregionRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 382)
+        self.assertEqual(len(core.HANDLERS), 389)
         self.assertIn("film.activeregion",
                       core.HANDLERS)
 
