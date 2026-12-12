@@ -40,7 +40,7 @@ import json
 import math
 import wave
 
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
@@ -616,10 +616,7 @@ def vertfilm_check(plan):
                        vertfilm_coverage, plan)
 
 
-def vertfilm_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(vertfilm_check,
-                        vertfilm_text, plan)
+vertfilm_report = _gate_report_fn("vertfilm", vertfilm_check)
 
 
 vertfilm_text = _gate_text_fn("vertfilm", vertfilm_check)

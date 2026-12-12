@@ -47,7 +47,7 @@ import hashlib
 import json
 
 from .word_caption import DRIFT_MAX_S, word_caption_compile
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -443,9 +443,9 @@ def wordcaps_check(plan):
                        wordcaps_coverage, plan)
 
 
-def wordcaps_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل ترجمة واحد."""
-    return _gate_report(wordcaps_check, wordcaps_text, plan)
+wordcaps_report = _gate_report_fn(
+    "wordcaps", wordcaps_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل ترجمة واحد.")
 
 
 wordcaps_text = _gate_text_fn("wordcaps",

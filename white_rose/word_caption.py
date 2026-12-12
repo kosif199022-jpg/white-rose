@@ -37,7 +37,7 @@
 import hashlib
 import re
 from .numeric import gate_is_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -420,9 +420,9 @@ def word_caption_check(plan):
                        word_caption_coverage, plan)
 
 
-def word_caption_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل تجميع واحد."""
-    return _gate_report(word_caption_check, word_caption_text, plan)
+word_caption_report = _gate_report_fn(
+    "word_caption", word_caption_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل تجميع واحد.")
 
 
 word_caption_text = _gate_text_fn("word_caption",
