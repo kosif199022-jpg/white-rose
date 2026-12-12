@@ -25,7 +25,9 @@
 ادعاء.
 """
 
+from fractions import Fraction
 import json
+import math
 import subprocess
 
 DEFAULT_TARGET = {"codec": "h264", "loudness_lufs": -14.0,
@@ -105,6 +107,19 @@ def _detect(path, flag, filt, key):
     return spans
 
 
+def _stream_edges(stream):
+    """Use integer stream ticks; never substitute the overall file duration."""
+    try:
+        time_base = Fraction(stream["time_base"])
+        start = int(stream["start_pts"])
+        length = int(stream["duration_ts"])
+        if time_base <= 0 or length <= 0:
+            return None
+        return start*time_base, (start+length)*time_base
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
 def delivery_check_plan(path, target=None):
     """افحص ملف فيديو محليًا؛ الهدف اختياري لكنه يثبّت الحكم."""
     if not isinstance(path, str) or not path:
@@ -114,6 +129,12 @@ def delivery_check_plan(path, target=None):
     if isinstance(target, dict):
         merged.update({k: v for k, v in target.items() if v is not None})
     target = merged
+    edge_limit = target.get("av_edge_tolerance_s")
+    if edge_limit is not None:
+        if (type(edge_limit) not in (int, float) or not 0 <= edge_limit <= 5
+                or not math.isfinite(edge_limit)):
+            raise ValueError("av_edge_tolerance_s must be a finite number between 0 and 5")
+        edge_limit = Fraction(str(edge_limit))
     info = _probe(path)
     fmt = info.get("format", {})
     streams = info.get("streams", [])
@@ -143,6 +164,33 @@ def delivery_check_plan(path, target=None):
         findings.append({"code": code, "severity": severity,
                          "message": message, "measured": measured_v,
                          "target": target_v})
+
+    if edge_limit is not None:
+        video_edges = _stream_edges(video)
+        audio_edges = _stream_edges(audio) if audio is not None else None
+        measured["av_edges"] = None
+        if audio is None:
+            _finding("av-audio-missing", "error", "فحص حواف الصوت يتطلب مسارًا صوتيًا")
+        elif video_edges is None or audio_edges is None:
+            _finding("av-edges-unmeasured", "error",
+                     "لا توجد أزمنة مسارات كافية للتحقق من بداية ونهاية الصوت")
+        else:
+            v0, v1 = video_edges
+            a0, a1 = audio_edges
+            start, end = a0-v0, a1-v1
+            def seconds(value):
+                return round(float(value), 6)
+            measured["av_edges"] = {
+                "method": "ffprobe_stream_ticks",
+                "video_start_s": seconds(v0), "video_end_s": seconds(v1),
+                "audio_start_s": seconds(a0), "audio_end_s": seconds(a1),
+                "start_offset_s": seconds(start), "end_offset_s": seconds(end),
+            }
+            for name, label, offset in (("start", "بداية", start), ("end", "نهاية", end)):
+                if abs(offset) > edge_limit:
+                    _finding(f"av-{name}-offset", "error",
+                             f"فرق {label} الصوت عن الصورة {float(offset):+.3f} ثانية",
+                             seconds(offset), float(edge_limit))
 
     if target.get("duration_s") is not None:
         if abs(duration - float(target["duration_s"])) > 0.1:
