@@ -62,6 +62,8 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import gate_hash as _gate_hash
+from .gate_report import gate_sha as _gate_sha
 from .gate_report import \
     gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
@@ -102,15 +104,10 @@ TOONPOSE_MAX_FRAMES = 100000
 _toonpose_num = _gate_num_finite_named
 
 
-def _toonpose_sha(v):
-    return isinstance(v, str) and len(v) == 64 and all(
-        c in "0123456789abcdef" for c in v.lower())
+_toonpose_sha = _gate_sha
 
 
-def _toonpose_hash(obj):
-    return hashlib.sha256(json.dumps(
-        obj, sort_keys=True, separators=(",", ":"),
-        default=str).encode()).hexdigest()
+_toonpose_hash = _gate_hash
 
 
 def toonpose_ik(root, len1, len2, target, bend=1):

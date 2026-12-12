@@ -72,6 +72,8 @@ import math
 import re
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import gate_hash as _gate_hash
+from .gate_report import gate_sha as _gate_sha
 from .gate_report import \
     gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
@@ -113,15 +115,10 @@ _POWER = ("stop", "never", "secret", "mistake", "free", "why",
 _shortpack_num = _gate_num_finite_named
 
 
-def _shortpack_sha(v):
-    return isinstance(v, str) and len(v) == 64 and all(
-        c in "0123456789abcdef" for c in v.lower())
+_shortpack_sha = _gate_sha
 
 
-def _shortpack_hash(obj):
-    return hashlib.sha256(json.dumps(
-        obj, sort_keys=True, separators=(",", ":"),
-        default=str).encode()).hexdigest()
+_shortpack_hash = _gate_hash
 
 
 def shortpack_median(values):

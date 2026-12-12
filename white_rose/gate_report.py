@@ -223,6 +223,8 @@ factory`` حتى ``f66ef6c``): أجسام ``*_check``
 حرفيًا (لقطة 169 فحصًا قبل/بعد الطيّ متطابقة).
 """
 
+import hashlib as _hashlib
+import json as _json
 import math as _math
 import sys as _sys
 
@@ -239,6 +241,27 @@ def gate_num_finite_named(value, what):
         raise ValueError(
             "%s must be a finite number" % what)
     return number
+
+
+def gate_sha(value):
+    """A 64-hex sha256 string; upper-case hex accepted,
+    only from a real str (audit210 fold: the identical
+    ``_sha`` copies in barcut/motionstack/toonpose/
+    shortpack/flipbook/sourcecarry are aliases now)."""
+    return isinstance(value, str) and len(value) == 64 \
+        and all(c in "0123456789abcdef"
+                for c in value.lower())
+
+
+def gate_hash(obj):
+    """Canonical JSON sha256 with ``default=str`` so
+    non-JSON values still hash (audit210 fold: the
+    identical ``_hash`` copies in the same six gates
+    plus twocut/clipgrid are aliases now; every
+    measured hash is unchanged)."""
+    return _hashlib.sha256(_json.dumps(
+        obj, sort_keys=True, separators=(",", ":"),
+        default=str).encode()).hexdigest()
 
 
 def gate_report(check, text, plan):
