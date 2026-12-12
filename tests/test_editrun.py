@@ -544,7 +544,7 @@ class EditrunRegistryTests(unittest.TestCase):
         self.assertIn("film.editrun", editrun.HANDLERS)
         self.assertIn("film.editrun", editrun.INFO)
         if "film.editrun" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 371)
+            self.assertEqual(len(core.HANDLERS), 375)
             plan_dict = core.plan(
                 "جولة تحرير مرحلية استقبال قائمة مراحل "
                 "دليل خطة تدقيق بوابات مستخدم editrun "
