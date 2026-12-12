@@ -1,0 +1,703 @@
+{
+ "capabilities": 362,
+ "sample_application": {
+  "height": 960,
+  "kind": "silkmesh-compile",
+  "layer_rows": [
+   {
+    "hash": "000412fa57a35e7ba04756b3d3f63755f8fe7188c46dafc342085e64b9c5f7b1",
+    "mode": "strand",
+    "name": "back-hair",
+    "pins": 2,
+    "role": "back-hair",
+    "triangles": 192,
+    "vertices": 117,
+    "z": 1
+   },
+   {
+    "hash": "1ee254fc5987a6dfcb6c4801fcd4fad27a7bf52725759298891812cf77438411",
+    "mode": "linear",
+    "name": "body",
+    "pins": 2,
+    "role": "body",
+    "triangles": 96,
+    "vertices": 63,
+    "z": 2
+   },
+   {
+    "hash": "6455e5bf9f02d94919ed214b8f636b1c1f788c89b5c41c4717e4e0eb54813db1",
+    "mode": "linear",
+    "name": "clothes",
+    "pins": 2,
+    "role": "clothes",
+    "triangles": 96,
+    "vertices": 63,
+    "z": 3
+   },
+   {
+    "hash": "32b91fdaa243be7d879740872506bc61b5d8b127b940e48228144b0bd6254d6c",
+    "mode": "linear",
+    "name": "face",
+    "pins": 2,
+    "role": "face",
+    "triangles": 126,
+    "vertices": 80,
+    "z": 4
+   },
+   {
+    "hash": "aefd944db0092f5630212053451b38fda21a7df98e5648953b9d3ff711efc11f",
+    "mode": "rigid",
+    "name": "eyes",
+    "pins": 2,
+    "role": "eyes",
+    "triangles": 30,
+    "vertices": 24,
+    "z": 5
+   },
+   {
+    "hash": "0422fab5a196c59b4f7fc5100c4677b98be5ee3ef53e76130dadc572bc2dff62",
+    "mode": "rigid",
+    "name": "brows",
+    "pins": 2,
+    "role": "brows",
+    "triangles": 20,
+    "vertices": 18,
+    "z": 6
+   },
+   {
+    "hash": "9af26acad82cff3295db501d8bebe656b4082ec74a623c1adddbfa2f82e5b8ab",
+    "mode": "linear",
+    "name": "mouth",
+    "pins": 2,
+    "role": "mouth",
+    "triangles": 30,
+    "vertices": 24,
+    "z": 7
+   },
+   {
+    "hash": "cffaf8168146f220ea4f03d5ecbb77152408c85a0d94efc70ba2f4cc498846b2",
+    "mode": "strand",
+    "name": "front-hair",
+    "pins": 2,
+    "role": "front-hair",
+    "triangles": 160,
+    "vertices": 99,
+    "z": 8
+   },
+   {
+    "hash": "1bee9c7a78fdebec46458a9221e956eff6f26ab72ac84576942b15624856f823",
+    "mode": "strand",
+    "name": "scarf",
+    "pins": 2,
+    "role": "accessory",
+    "triangles": 98,
+    "vertices": 64,
+    "z": 9
+   }
+  ],
+  "layers": [
+   {
+    "mesh": {
+     "cols": 9,
+     "mode": "strand",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 13
+    },
+    "name": "back-hair",
+    "role": "back-hair",
+    "transparent": true,
+    "z": 1
+   },
+   {
+    "mesh": {
+     "cols": 7,
+     "mode": "linear",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 9
+    },
+    "name": "body",
+    "role": "body",
+    "transparent": true,
+    "z": 2
+   },
+   {
+    "mesh": {
+     "cols": 7,
+     "mode": "linear",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 9
+    },
+    "name": "clothes",
+    "role": "clothes",
+    "transparent": true,
+    "z": 3
+   },
+   {
+    "mesh": {
+     "cols": 8,
+     "mode": "linear",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 10
+    },
+    "name": "face",
+    "role": "face",
+    "transparent": true,
+    "z": 4
+   },
+   {
+    "mesh": {
+     "cols": 6,
+     "mode": "rigid",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 4
+    },
+    "name": "eyes",
+    "role": "eyes",
+    "transparent": true,
+    "z": 5
+   },
+   {
+    "mesh": {
+     "cols": 6,
+     "mode": "rigid",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 3
+    },
+    "name": "brows",
+    "role": "brows",
+    "transparent": true,
+    "z": 6
+   },
+   {
+    "mesh": {
+     "cols": 6,
+     "mode": "linear",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 4
+    },
+    "name": "mouth",
+    "role": "mouth",
+    "transparent": true,
+    "z": 7
+   },
+   {
+    "mesh": {
+     "cols": 9,
+     "mode": "strand",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 11
+    },
+    "name": "front-hair",
+    "role": "front-hair",
+    "transparent": true,
+    "z": 8
+   },
+   {
+    "mesh": {
+     "cols": 8,
+     "mode": "strand",
+     "pins": [
+      {
+       "weight": 0.9,
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "weight": 0.3,
+       "x": 0.5,
+       "y": 0.9
+      }
+     ],
+     "rows": 8
+    },
+    "name": "scarf",
+    "role": "accessory",
+    "transparent": true,
+    "z": 9
+   }
+  ],
+  "motion_rows": [
+   {
+    "cycles": 1,
+    "kind": "blink",
+    "period_s": 3.6
+   },
+   {
+    "cycles": 1,
+    "kind": "breath",
+    "period_s": 4.0
+   }
+  ],
+  "render_sha256": "8fd58b4a58099e6f4b1482b4ba69f1d18e1b3f77fa5542d008fb6f929b547957",
+  "session": {
+   "export": {
+    "duration_s": 6.0,
+    "format": "mp4",
+    "fps": 60,
+    "frames": 360,
+    "wysiwyg": true
+   },
+   "model_sha256": "3482599b3bfe19c209e54440154d71c419baa4ab7422dcc5bb5db115a35487ca",
+   "motion": {
+    "blink": {
+     "close_s": 0.18,
+     "period_s": 3.6
+    },
+    "breath": {
+     "amp": 0.012,
+     "isolated": true,
+     "period_s": 4.0
+    },
+    "flow": {
+     "amp": 0.03,
+     "wavelength": 0.8
+    }
+   },
+   "qa": [
+    {
+     "checks": [
+      "layers",
+      "mesh",
+      "export"
+     ],
+     "passed": true,
+     "round": 1
+    },
+    {
+     "checks": [
+      "layers",
+      "mesh",
+      "export"
+     ],
+     "passed": true,
+     "round": 2
+    },
+    {
+     "checks": [
+      "layers",
+      "mesh",
+      "export"
+     ],
+     "passed": true,
+     "round": 3
+    }
+   ],
+   "runtime": {
+    "dependencies": 0,
+    "licence": "MIT",
+    "local": true,
+    "paid": false,
+    "size_kb": 25
+   }
+  },
+  "sha256": "9b4c0288475103d1f5896ad0daf612aad6acf9e2546abb86ee513a4904d65fab",
+  "stats": {
+   "blinks": 1,
+   "breaths": 1,
+   "fps": 60.0,
+   "frames": 360,
+   "layers": 9,
+   "pins": 18,
+   "problems": {
+    "export": [],
+    "flow": [],
+    "layers": [],
+    "local": [],
+    "mesh": [],
+    "motion": [],
+    "pins": [],
+    "qa": []
+   },
+   "qa_rounds": 3,
+   "silk_ready": true,
+   "triangles": 848,
+   "vertices": 552
+  },
+  "title": "silkmesh-demo",
+  "width": 540
+ },
+ "sha256": "898b92f1ca8029801d6e873c3f4cd897b966deaed09d12fc712db637f0bcd6d7",
+ "silkmesh_failure": {
+  "by_code": {
+   "silkmesh-export": 1,
+   "silkmesh-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "pins",
+    "motion",
+    "flow",
+    "export",
+    "qa",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least eight transparent layers with unique names, known r",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer carries a subdivided triangle mesh whose vertex ",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "pin-and-weight painting: pins inside the layer, weights in (",
+     "stage": "pins",
+     "status": "covered"
+    },
+    {
+     "note": "blink and breath are procedural with sane periods; blink clo",
+     "stage": "motion",
+     "status": "covered"
+    },
+    {
+     "note": "spline flow amplitude and wavelength keep deformation smooth",
+     "stage": "flow",
+     "status": "covered"
+    },
+    {
+     "note": "60 fps WYSIWYG export whose frame count recomputes from dura",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "three QA rounds, each with checks, all passed",
+     "stage": "qa",
+     "status": "covered"
+    },
+    {
+     "note": "zero-dependency local unpaid runtime, permissive licence, mo",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "blinks": 1,
+   "breaths": 1,
+   "frames": 359,
+   "layers": 9,
+   "pins": 18,
+   "silk_ready": false,
+   "triangles": 848
+  },
+  "findings": [
+   {
+    "code": "silkmesh-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (jeffstudio-dev/Jeff-live2d, MIT verified; layered still, mesh deformation, blink/breath, 60 fps export; house pattern contract-only, host engine and layer generation outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "silkmesh-export",
+    "guarantee": "export",
+    "hint": "60 fps WYSIWYG, frames recomputed",
+    "message": "export problems ['bad-export-frames']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "silkmesh_ready": false,
+  "silkmesh_verified": true,
+  "text": "silkmesh: 2 error(s), 0 warning(s), silkmesh_ready=False — BLOCKED\nsilkmesh-licence [error] licence 'MIT' is not contract-only (jeffstudio-dev/Jeff-live2d, MIT verified; layered still, mesh deformation, blink/breath, 60 fps export; house pattern contract-only, host engine and layer generation outside, no code or text copied)\nsilkmesh-export [error] export problems ['bad-export-frames']",
+  "waived": [],
+  "warnings": 0
+ },
+ "silkmesh_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "pins",
+    "motion",
+    "flow",
+    "export",
+    "qa",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least eight transparent layers with unique names, known r",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer carries a subdivided triangle mesh whose vertex ",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "pin-and-weight painting: pins inside the layer, weights in (",
+     "stage": "pins",
+     "status": "covered"
+    },
+    {
+     "note": "blink and breath are procedural with sane periods; blink clo",
+     "stage": "motion",
+     "status": "covered"
+    },
+    {
+     "note": "spline flow amplitude and wavelength keep deformation smooth",
+     "stage": "flow",
+     "status": "covered"
+    },
+    {
+     "note": "60 fps WYSIWYG export whose frame count recomputes from dura",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "three QA rounds, each with checks, all passed",
+     "stage": "qa",
+     "status": "covered"
+    },
+    {
+     "note": "zero-dependency local unpaid runtime, permissive licence, mo",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "blinks": 1,
+   "breaths": 1,
+   "frames": 360,
+   "layers": 9,
+   "pins": 18,
+   "silk_ready": true,
+   "triangles": 848
+  },
+  "findings": [],
+  "ok": true,
+  "silkmesh_ready": true,
+  "silkmesh_verified": true,
+  "text": "silkmesh: 0 error(s), 0 warning(s), silkmesh_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "silkmesh_warnings": {
+  "by_code": {
+   "silkmesh-heavy-runtime": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "layers",
+    "mesh",
+    "pins",
+    "motion",
+    "flow",
+    "export",
+    "qa",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least eight transparent layers with unique names, known r",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "every layer carries a subdivided triangle mesh whose vertex ",
+     "stage": "mesh",
+     "status": "covered"
+    },
+    {
+     "note": "pin-and-weight painting: pins inside the layer, weights in (",
+     "stage": "pins",
+     "status": "covered"
+    },
+    {
+     "note": "blink and breath are procedural with sane periods; blink clo",
+     "stage": "motion",
+     "status": "covered"
+    },
+    {
+     "note": "spline flow amplitude and wavelength keep deformation smooth",
+     "stage": "flow",
+     "status": "covered"
+    },
+    {
+     "note": "60 fps WYSIWYG export whose frame count recomputes from dura",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "three QA rounds, each with checks, all passed",
+     "stage": "qa",
+     "status": "covered"
+    },
+    {
+     "note": "zero-dependency local unpaid runtime, permissive licence, mo",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "blinks": 1,
+   "breaths": 1,
+   "frames": 360,
+   "layers": 9,
+   "pins": 18,
+   "silk_ready": true,
+   "triangles": 848
+  },
+  "findings": [
+   {
+    "code": "silkmesh-heavy-runtime",
+    "guarantee": "local",
+    "hint": "shrink the runtime or accept the heavier bundle",
+    "message": "runtime is heavier than 64 KB; the zero-SDK lightness is at risk",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "silkmesh_ready": true,
+  "silkmesh_verified": true,
+  "text": "silkmesh: 0 error(s), 1 warning(s), silkmesh_ready=True — SHIPS\nsilkmesh-heavy-runtime [warning] runtime is heavier than 64 KB; the zero-SDK lightness is at risk",
+  "waived": [],
+  "warnings": 1
+ }
+}

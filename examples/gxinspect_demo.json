@@ -1,0 +1,624 @@
+{
+ "capabilities": 362,
+ "gxinspect_failure": {
+  "by_code": {
+   "gxinspect-licence": 1,
+   "gxinspect-licence-contract": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "scenes",
+    "objects",
+    "layout",
+    "storyboard",
+    "narration",
+    "timeline",
+    "render",
+    "licence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least three scenes with unique names, positive durations,",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "every scene holds at least two uniquely named objects whose ",
+     "stage": "objects",
+     "status": "covered"
+    },
+    {
+     "note": "inspect pass recomputed per object: safe margin 0.04, text f",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "one board frame per scene, frame time inside its scene, thum",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "say() lines inside the total duration, sorted and non-overla",
+     "stage": "narration",
+     "status": "covered"
+    },
+    {
+     "note": "scene durations sum to the declared total, fps in 24/25/30/6",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid backend, no paid or cloud render, speed claim r",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "permissive source licence; GPL wheels mean source-only distr",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "duration_s": 18.0,
+   "frames": 540,
+   "inspect_ready": false,
+   "layout_pass": 12,
+   "narration_words": 41,
+   "objects": 12,
+   "scenes": 4
+  },
+  "findings": [
+   {
+    "code": "gxinspect-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ManimGX by Academa, MIT source verified 2026-12-12, native wheels GPL-3.0-or-later via bundled x264; inspect storyboards, 2D layout checks, say() narration, 2D+3D mixing; house pattern contract-only, host GPU renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "gxinspect-licence-contract",
+    "guarantee": "licence",
+    "hint": "permissive source licence, GPL wheels source-only, model hash recomputed",
+    "message": "licence problems ['gpl-wheels-binary-redistribution']",
+    "severity": "error"
+   }
+  ],
+  "gxinspect_ready": false,
+  "gxinspect_verified": true,
+  "ok": false,
+  "text": "gxinspect: 2 error(s), 0 warning(s), gxinspect_ready=False — BLOCKED\ngxinspect-licence [error] licence 'MIT' is not contract-only (ManimGX by Academa, MIT source verified 2026-12-12, native wheels GPL-3.0-or-later via bundled x264; inspect storyboards, 2D layout checks, say() narration, 2D+3D mixing; house pattern contract-only, host GPU renderer outside, no code or text copied)\ngxinspect-licence-contract [error] licence problems ['gpl-wheels-binary-redistribution']",
+  "waived": [],
+  "warnings": 0
+ },
+ "gxinspect_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "scenes",
+    "objects",
+    "layout",
+    "storyboard",
+    "narration",
+    "timeline",
+    "render",
+    "licence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least three scenes with unique names, positive durations,",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "every scene holds at least two uniquely named objects whose ",
+     "stage": "objects",
+     "status": "covered"
+    },
+    {
+     "note": "inspect pass recomputed per object: safe margin 0.04, text f",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "one board frame per scene, frame time inside its scene, thum",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "say() lines inside the total duration, sorted and non-overla",
+     "stage": "narration",
+     "status": "covered"
+    },
+    {
+     "note": "scene durations sum to the declared total, fps in 24/25/30/6",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid backend, no paid or cloud render, speed claim r",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "permissive source licence; GPL wheels mean source-only distr",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 18.0,
+   "frames": 540,
+   "inspect_ready": true,
+   "layout_pass": 12,
+   "narration_words": 41,
+   "objects": 12,
+   "scenes": 4
+  },
+  "findings": [],
+  "gxinspect_ready": true,
+  "gxinspect_verified": true,
+  "ok": true,
+  "text": "gxinspect: 0 error(s), 0 warning(s), gxinspect_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "gxinspect_warnings": {
+  "by_code": {
+   "gxinspect-no-3d-scene": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "scenes",
+    "objects",
+    "layout",
+    "storyboard",
+    "narration",
+    "timeline",
+    "render",
+    "licence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "at least three scenes with unique names, positive durations,",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "every scene holds at least two uniquely named objects whose ",
+     "stage": "objects",
+     "status": "covered"
+    },
+    {
+     "note": "inspect pass recomputed per object: safe margin 0.04, text f",
+     "stage": "layout",
+     "status": "covered"
+    },
+    {
+     "note": "one board frame per scene, frame time inside its scene, thum",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "say() lines inside the total duration, sorted and non-overla",
+     "stage": "narration",
+     "status": "covered"
+    },
+    {
+     "note": "scene durations sum to the declared total, fps in 24/25/30/6",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid backend, no paid or cloud render, speed claim r",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "permissive source licence; GPL wheels mean source-only distr",
+     "stage": "licence",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 18.0,
+   "frames": 540,
+   "inspect_ready": true,
+   "layout_pass": 12,
+   "narration_words": 41,
+   "objects": 12,
+   "scenes": 4
+  },
+  "findings": [
+   {
+    "code": "gxinspect-no-3d-scene",
+    "guarantee": "scenes",
+    "hint": "add a 3d scene or accept the 2d/mixed-only set",
+    "message": "scene set carries no explicit 3d scene; the 3d path is untested",
+    "severity": "warning"
+   }
+  ],
+  "gxinspect_ready": true,
+  "gxinspect_verified": true,
+  "ok": true,
+  "text": "gxinspect: 0 error(s), 1 warning(s), gxinspect_ready=True — SHIPS\ngxinspect-no-3d-scene [warning] scene set carries no explicit 3d scene; the 3d path is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "height": 960,
+  "kind": "gxinspect-compile",
+  "narration_rows": [
+   {
+    "end_s": 4.0,
+    "start_s": 0.0,
+    "words": 10,
+    "wpm": 150.0
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 4.0,
+    "words": 12,
+    "wpm": 144.0
+   },
+   {
+    "end_s": 14.0,
+    "start_s": 9.0,
+    "words": 10,
+    "wpm": 120.0
+   },
+   {
+    "end_s": 18.0,
+    "start_s": 14.0,
+    "words": 9,
+    "wpm": 135.0
+   }
+  ],
+  "render_sha256": "9ec2d67c2a3f43c441e95eba732d26e7b99fdf6a70f79ce5629912d03f959abc",
+  "scene_rows": [
+   {
+    "dimension": "2d",
+    "duration_s": 4.0,
+    "hash": "5cf6514a0428bd3cf838a00a1a9f32641982380d717156288558af0404d9c61c",
+    "layout_pass": 3,
+    "max_overlap": 0.0,
+    "name": "hook",
+    "objects": 3
+   },
+   {
+    "dimension": "mixed",
+    "duration_s": 5.0,
+    "hash": "beab0e2e6e170dcee721ca803f8d7d964d9a2b70a03e4b4edd06ddf6dd700a3d",
+    "layout_pass": 3,
+    "max_overlap": 0.0,
+    "name": "verse",
+    "objects": 3
+   },
+   {
+    "dimension": "3d",
+    "duration_s": 5.0,
+    "hash": "d280ca2534eb7eaa222623eff1550cf7a2c978b7baf8ee979c1149f47301cf74",
+    "layout_pass": 3,
+    "max_overlap": 0.0,
+    "name": "meaning",
+    "objects": 3
+   },
+   {
+    "dimension": "mixed",
+    "duration_s": 4.0,
+    "hash": "633f846c3d8618ab45a4b173de4a97a0eddbee57a4462c9eabe80878f0cb7395",
+    "layout_pass": 3,
+    "max_overlap": 0.0,
+    "name": "closing",
+    "objects": 3
+   }
+  ],
+  "scenes": [
+   {
+    "dimension": "2d",
+    "duration_s": 4.0,
+    "name": "hook",
+    "objects": [
+     {
+      "bbox": [
+       0.08,
+       0.08,
+       0.92,
+       0.24
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 44,
+      "kind": "text",
+      "name": "title"
+     },
+     {
+      "bbox": [
+       0.35,
+       0.34,
+       0.65,
+       0.58
+      ],
+      "kind": "shape",
+      "name": "crescent"
+     },
+     {
+      "bbox": [
+       0.08,
+       0.7,
+       0.92,
+       0.86
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 28,
+      "kind": "text",
+      "name": "caption"
+     }
+    ]
+   },
+   {
+    "dimension": "mixed",
+    "duration_s": 5.0,
+    "name": "verse",
+    "objects": [
+     {
+      "bbox": [
+       0.08,
+       0.08,
+       0.92,
+       0.3
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 40,
+      "kind": "text",
+      "name": "calligraphy"
+     },
+     {
+      "bbox": [
+       0.3,
+       0.4,
+       0.7,
+       0.66
+      ],
+      "kind": "model3d",
+      "name": "lantern3d"
+     },
+     {
+      "bbox": [
+       0.08,
+       0.76,
+       0.92,
+       0.9
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 24,
+      "kind": "text",
+      "name": "gloss"
+     }
+    ]
+   },
+   {
+    "dimension": "3d",
+    "duration_s": 5.0,
+    "name": "meaning",
+    "objects": [
+     {
+      "bbox": [
+       0.18,
+       0.1,
+       0.82,
+       0.48
+      ],
+      "kind": "model3d",
+      "name": "dome3d"
+     },
+     {
+      "bbox": [
+       0.08,
+       0.56,
+       0.44,
+       0.72
+      ],
+      "kind": "shape",
+      "name": "stars"
+     },
+     {
+      "bbox": [
+       0.08,
+       0.78,
+       0.92,
+       0.92
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 26,
+      "kind": "text",
+      "name": "meaning-line"
+     }
+    ]
+   },
+   {
+    "dimension": "mixed",
+    "duration_s": 4.0,
+    "name": "closing",
+    "objects": [
+     {
+      "bbox": [
+       0.08,
+       0.12,
+       0.92,
+       0.34
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 36,
+      "kind": "text",
+      "name": "dua-line"
+     },
+     {
+      "bbox": [
+       0.32,
+       0.44,
+       0.68,
+       0.68
+      ],
+      "kind": "icon",
+      "name": "hands"
+     },
+     {
+      "bbox": [
+       0.08,
+       0.78,
+       0.92,
+       0.9
+      ],
+      "contrast_ratio": 7.0,
+      "font_size": 22,
+      "kind": "text",
+      "name": "handle"
+     }
+    ]
+   }
+  ],
+  "session": {
+   "licence": {
+    "distribution": "source-only",
+    "source_licence": "MIT",
+    "wheels_gpl": true
+   },
+   "model_sha256": "b82ffeb210d07cb7846a24a151e2fd2e2ef9eea192c7011a4ee7df154c6b07b6",
+   "narration": [
+    {
+     "end_s": 4.0,
+     "start_s": 0.0,
+     "text": "اللهم ارزقنا قلبا مطمئنا بذكرك ونورا يهدينا في كل خطوة"
+    },
+    {
+     "end_s": 9.0,
+     "start_s": 4.0,
+     "text": "وافتح لنا أبواب رحمتك واغفر ذنوبنا واستر عيوبنا واجبر خواطرنا يا كريم"
+    },
+    {
+     "end_s": 14.0,
+     "start_s": 9.0,
+     "text": "واجعل هذا اليوم بداية خير وبركة وسعة في الرزق والعمر"
+    },
+    {
+     "end_s": 18.0,
+     "start_s": 14.0,
+     "text": "آمين يا رب العالمين وصل اللهم على سيدنا محمد"
+    }
+   ],
+   "render": {
+    "backend": "local",
+    "cloud": false,
+    "frames_per_second": 20.0,
+    "local": true,
+    "paid": false,
+    "render_seconds": 27.0
+   },
+   "storyboard": [
+    {
+     "scene": "hook",
+     "thumbnail_sha256": "f7d3dde447e82f78b17b17c1a72a35fe4b33cb5c52366e9451d97967f21b62d4",
+     "time_s": 2.0
+    },
+    {
+     "scene": "verse",
+     "thumbnail_sha256": "8efde2878a0755c9e373bb30d2106bce9bf02a3b37f31fac28e08e2f5ace5735",
+     "time_s": 2.5
+    },
+    {
+     "scene": "meaning",
+     "thumbnail_sha256": "4c0a0c35f7481319b7a1d58ff452fc9f0a7b6425f3f2e334e4505efe68266799",
+     "time_s": 2.5
+    },
+    {
+     "scene": "closing",
+     "thumbnail_sha256": "d5449895ff8df5899f3f5b736f4dd205f7eb55135b6e6a297b4afbf59f39de10",
+     "time_s": 2.0
+    }
+   ],
+   "timeline": {
+    "fps": 30,
+    "total_duration_s": 18.0,
+    "total_frames": 540
+   }
+  },
+  "sha256": "cd41938dcddc206939997b984d61b993adff5c3667a881dcb6c0082532aa71b5",
+  "stats": {
+   "duration_s": 18.0,
+   "fps": 30.0,
+   "frames": 540,
+   "inspect_ready": true,
+   "layout_pass": 12,
+   "max_overlap": 0.0,
+   "narration_lines": 4,
+   "narration_words": 41,
+   "objects": 12,
+   "problems": {
+    "layout": [],
+    "licence": [],
+    "narration": [],
+    "objects": [],
+    "render": [],
+    "scenes": [],
+    "storyboard": [],
+    "timeline": []
+   },
+   "render_fps": 20.0,
+   "scenes": 4,
+   "storyboard_frames": 4
+  },
+  "title": "gxinspect-dua-explainer",
+  "width": 540
+ },
+ "sha256": "aa2547bb0731eea0743b330763780076ab3d8dff956fbb0a3791fc057a83785a"
+}
