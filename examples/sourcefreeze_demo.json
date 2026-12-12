@@ -1,0 +1,254 @@
+{
+  "capabilities": 371,
+  "sample_application": {
+    "compile_hash": "da9368ec279b5824003a0705f55fc4bd0a3e26a907671f90cbec584ec23af101",
+    "frozen": [
+      "1d28dffe1a79e4ade4de903d17e3f1aeaf7443c5d6dc6a1e0dd558c4c6ccd36a",
+      "28ce3a33c9dd002a80d552842196e432f8939df827e7acf7e635faf041121798",
+      "41ce8265bd6d180fdb41264df1680aab33c0ac926506eed670fe5397b63e581e"
+    ],
+    "needs": 3,
+    "scenes": 3,
+    "title": "sourcefreeze-harbour-demo",
+    "total_s": 21.0
+  },
+  "sha256": "d4f19813d02773dc75bb425bad94c374b712e68bf4beb66faab6697b7671a3f0",
+  "sourcefreeze_failure": {
+    "by_code": {
+      "sourcefreeze-licence": 1,
+      "sourcefreeze-renderer": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "brief",
+        "candidates",
+        "licence",
+        "frozen",
+        "audition",
+        "renderer",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "brief scenes tile the declared total in order, each naming i",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "every shot need compares at least two candidates and chooses",
+          "stage": "candidates",
+          "status": "covered"
+        },
+        {
+          "note": "every candidate records provider and an allowed licence; unk",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "the chosen file is frozen: its freeze hash recomputes from f",
+          "stage": "frozen",
+          "status": "covered"
+        },
+        {
+          "note": "audition coverage of the chosen candidate (auditioned / dura",
+          "stage": "audition",
+          "status": "covered"
+        },
+        {
+          "note": "primary and fallback renderers are local; hosted or paid ren",
+          "stage": "renderer",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "da9368ec279b5824003a0705f55fc4bd0a3e26a907671f90cbec584ec23af101",
+      "frozen": 3,
+      "needs": 3,
+      "scenes": 3,
+      "sourcefreeze_ready": false,
+      "total_s": 21.0
+    },
+    "findings": [
+      {
+        "code": "sourcefreeze-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (leeguooooo/motion-use, MIT as Pen documented 2026-12-12; brief sources frozen with provider/licence records; house pattern contract-only, hosted paid render/stock outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "sourcefreeze-renderer",
+        "guarantee": "renderer",
+        "hint": "render locally with a local fallback",
+        "message": "renderer 'hosted-render' is not local (hosted/paid services block)",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "sourcefreeze_ready": false,
+    "sourcefreeze_verified": true,
+    "text": "sourcefreeze: 2 error(s), 0 warning(s), sourcefreeze_ready=False — BLOCKED\nsourcefreeze-licence [error] licence 'MIT' is not contract-only (leeguooooo/motion-use, MIT as Pen documented 2026-12-12; brief sources frozen with provider/licence records; house pattern contract-only, hosted paid render/stock outside, no code or text copied)\nsourcefreeze-renderer [error] renderer 'hosted-render' is not local (hosted/paid services block)",
+    "waived": [],
+    "warnings": 0
+  },
+  "sourcefreeze_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "brief",
+        "candidates",
+        "licence",
+        "frozen",
+        "audition",
+        "renderer",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "brief scenes tile the declared total in order, each naming i",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "every shot need compares at least two candidates and chooses",
+          "stage": "candidates",
+          "status": "covered"
+        },
+        {
+          "note": "every candidate records provider and an allowed licence; unk",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "the chosen file is frozen: its freeze hash recomputes from f",
+          "stage": "frozen",
+          "status": "covered"
+        },
+        {
+          "note": "audition coverage of the chosen candidate (auditioned / dura",
+          "stage": "audition",
+          "status": "covered"
+        },
+        {
+          "note": "primary and fallback renderers are local; hosted or paid ren",
+          "stage": "renderer",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "da9368ec279b5824003a0705f55fc4bd0a3e26a907671f90cbec584ec23af101",
+      "frozen": 3,
+      "needs": 3,
+      "scenes": 3,
+      "sourcefreeze_ready": true,
+      "total_s": 21.0
+    },
+    "findings": [],
+    "ok": true,
+    "sourcefreeze_ready": true,
+    "sourcefreeze_verified": true,
+    "text": "sourcefreeze: 0 error(s), 0 warning(s), sourcefreeze_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "sourcefreeze_warnings": {
+    "by_code": {
+      "sourcefreeze-all-own": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "brief",
+        "candidates",
+        "licence",
+        "frozen",
+        "audition",
+        "renderer",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "brief scenes tile the declared total in order, each naming i",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "every shot need compares at least two candidates and chooses",
+          "stage": "candidates",
+          "status": "covered"
+        },
+        {
+          "note": "every candidate records provider and an allowed licence; unk",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "the chosen file is frozen: its freeze hash recomputes from f",
+          "stage": "frozen",
+          "status": "covered"
+        },
+        {
+          "note": "audition coverage of the chosen candidate (auditioned / dura",
+          "stage": "audition",
+          "status": "covered"
+        },
+        {
+          "note": "primary and fallback renderers are local; hosted or paid ren",
+          "stage": "renderer",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "b6b3667391d91a473bbdfe4868f46b8a4bf6d638dc0c52e3c35a5c837a971db6",
+      "frozen": 3,
+      "needs": 3,
+      "scenes": 3,
+      "sourcefreeze_ready": true,
+      "total_s": 21.0
+    },
+    "findings": [
+      {
+        "code": "sourcefreeze-all-own",
+        "guarantee": "licence",
+        "hint": "freeze an external source or accept the all-own bundle",
+        "message": "every chosen source is own-licensed; the external-source licence path is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "sourcefreeze_ready": true,
+    "sourcefreeze_verified": true,
+    "text": "sourcefreeze: 0 error(s), 1 warning(s), sourcefreeze_ready=True — SHIPS\nsourcefreeze-all-own [warning] every chosen source is own-licensed; the external-source licence path is untested",
+    "waived": [],
+    "warnings": 1
+  }
+}

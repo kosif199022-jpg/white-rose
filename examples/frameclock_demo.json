@@ -1,0 +1,267 @@
+{
+  "capabilities": 371,
+  "frameclock_failure": {
+    "by_code": {
+      "frameclock-capture": 1,
+      "frameclock-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "page",
+        "clock",
+        "capture",
+        "selfcheck",
+        "snapshot",
+        "rerender",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one local HTML page, hash recomputes, no remote references a",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "virtual-clock frame grid is deterministic: total frames reco",
+          "stage": "clock",
+          "status": "covered"
+        },
+        {
+          "note": "every frame captured locally, none dropped, output size matc",
+          "stage": "capture",
+          "status": "covered"
+        },
+        {
+          "note": "truncated-text, occlusion and pacing checks ran with zero un",
+          "stage": "selfcheck",
+          "status": "covered"
+        },
+        {
+          "note": "snapshot contact sheet covers every scene and its hash recom",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "partial re-render touches only the changed range plus paddin",
+          "stage": "rerender",
+          "status": "covered"
+        },
+        {
+          "note": "zero declared dependencies, no account, no telemetry, local ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "b047e0830370412ea404e2c722ee4a5c5f385e8f2d29ad9f1f70058f3217fc39",
+      "frameclock_ready": false,
+      "frames": 360,
+      "scenes": 3,
+      "snapshots": 3
+    },
+    "findings": [
+      {
+        "code": "frameclock-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (givemotion/givemotion, MIT as Pen documented 2026-12-12; one page on a virtual clock captured frame by frame; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "frameclock-capture",
+        "guarantee": "capture",
+        "hint": "drop no frames",
+        "message": "dropped_frames 3, must be zero",
+        "severity": "error"
+      }
+    ],
+    "frameclock_ready": false,
+    "frameclock_verified": true,
+    "ok": false,
+    "text": "frameclock: 2 error(s), 0 warning(s), frameclock_ready=False — BLOCKED\nframeclock-licence [error] licence 'MIT' is not contract-only (givemotion/givemotion, MIT as Pen documented 2026-12-12; one page on a virtual clock captured frame by frame; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)\nframeclock-capture [error] dropped_frames 3, must be zero",
+    "waived": [],
+    "warnings": 0
+  },
+  "frameclock_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "page",
+        "clock",
+        "capture",
+        "selfcheck",
+        "snapshot",
+        "rerender",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one local HTML page, hash recomputes, no remote references a",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "virtual-clock frame grid is deterministic: total frames reco",
+          "stage": "clock",
+          "status": "covered"
+        },
+        {
+          "note": "every frame captured locally, none dropped, output size matc",
+          "stage": "capture",
+          "status": "covered"
+        },
+        {
+          "note": "truncated-text, occlusion and pacing checks ran with zero un",
+          "stage": "selfcheck",
+          "status": "covered"
+        },
+        {
+          "note": "snapshot contact sheet covers every scene and its hash recom",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "partial re-render touches only the changed range plus paddin",
+          "stage": "rerender",
+          "status": "covered"
+        },
+        {
+          "note": "zero declared dependencies, no account, no telemetry, local ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "b047e0830370412ea404e2c722ee4a5c5f385e8f2d29ad9f1f70058f3217fc39",
+      "frameclock_ready": true,
+      "frames": 360,
+      "scenes": 3,
+      "snapshots": 3
+    },
+    "findings": [],
+    "frameclock_ready": true,
+    "frameclock_verified": true,
+    "ok": true,
+    "text": "frameclock: 0 error(s), 0 warning(s), frameclock_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "frameclock_warnings": {
+    "by_code": {
+      "frameclock-no-change": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "page",
+        "clock",
+        "capture",
+        "selfcheck",
+        "snapshot",
+        "rerender",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one local HTML page, hash recomputes, no remote references a",
+          "stage": "page",
+          "status": "covered"
+        },
+        {
+          "note": "virtual-clock frame grid is deterministic: total frames reco",
+          "stage": "clock",
+          "status": "covered"
+        },
+        {
+          "note": "every frame captured locally, none dropped, output size matc",
+          "stage": "capture",
+          "status": "covered"
+        },
+        {
+          "note": "truncated-text, occlusion and pacing checks ran with zero un",
+          "stage": "selfcheck",
+          "status": "covered"
+        },
+        {
+          "note": "snapshot contact sheet covers every scene and its hash recom",
+          "stage": "snapshot",
+          "status": "covered"
+        },
+        {
+          "note": "partial re-render touches only the changed range plus paddin",
+          "stage": "rerender",
+          "status": "covered"
+        },
+        {
+          "note": "zero declared dependencies, no account, no telemetry, local ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "b047e0830370412ea404e2c722ee4a5c5f385e8f2d29ad9f1f70058f3217fc39",
+      "frameclock_ready": true,
+      "frames": 360,
+      "scenes": 3,
+      "snapshots": 3
+    },
+    "findings": [
+      {
+        "code": "frameclock-no-change",
+        "guarantee": "rerender",
+        "hint": "declare a change or accept the full-render bundle",
+        "message": "no change declared; the partial re-render path is untested",
+        "severity": "warning"
+      }
+    ],
+    "frameclock_ready": true,
+    "frameclock_verified": true,
+    "ok": true,
+    "text": "frameclock: 0 error(s), 1 warning(s), frameclock_ready=True — SHIPS\nframeclock-no-change [warning] no change declared; the partial re-render path is untested",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "compile_hash": "b047e0830370412ea404e2c722ee4a5c5f385e8f2d29ad9f1f70058f3217fc39",
+    "duration_s": 12.0,
+    "fps": 30,
+    "page": "a9e67c18015e46e0965d766832307cfa5ab7c022646568e8a043278c32041e0f",
+    "scenes": 3,
+    "snapshots": 3,
+    "title": "frameclock-harbour-demo",
+    "total_frames": 360
+  },
+  "sha256": "da2c5781e9ef8c8728974095373c2faaf3b9ab3ddb947d5fa278951acf16a559"
+}
