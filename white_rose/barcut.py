@@ -62,6 +62,8 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import gate_hash as _gate_hash
+from .gate_report import gate_sha as _gate_sha
 from .gate_report import \
     gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
@@ -104,15 +106,10 @@ def _barcut_num(v, what):
     return float(v)
 
 
-def _barcut_sha(v):
-    return isinstance(v, str) and len(v) == 64 and all(
-        c in "0123456789abcdef" for c in v.lower())
+_barcut_sha = _gate_sha
 
 
-def _barcut_hash(obj):
-    return hashlib.sha256(json.dumps(
-        obj, sort_keys=True, separators=(",", ":"),
-        default=str).encode()).hexdigest()
+_barcut_hash = _gate_hash
 
 
 def barcut_bar_s(bpm, beats_per_bar):

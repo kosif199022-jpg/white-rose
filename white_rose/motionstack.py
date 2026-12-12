@@ -77,6 +77,8 @@ import math
 from datetime import date
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import gate_hash as _gate_hash
+from .gate_report import gate_sha as _gate_sha
 from .gate_report import \
     gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
@@ -125,15 +127,10 @@ MOTIONSTACK_PULSE_MAX_DAYS = 180
 _motionstack_num = _gate_num_finite_named
 
 
-def _motionstack_sha(v):
-    return isinstance(v, str) and len(v) == 64 and all(
-        c in "0123456789abcdef" for c in v.lower())
+_motionstack_sha = _gate_sha
 
 
-def _motionstack_hash(obj):
-    return hashlib.sha256(json.dumps(
-        obj, sort_keys=True, separators=(",", ":"),
-        default=str).encode()).hexdigest()
+_motionstack_hash = _gate_hash
 
 
 def motionstack_recommend(target, interactive=False,
