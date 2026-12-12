@@ -46,7 +46,7 @@ from .gate_report import \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -622,9 +622,7 @@ def vertfilm_report(plan):
                         vertfilm_text, plan)
 
 
-def vertfilm_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("vertfilm", vertfilm_check, plan)
+vertfilm_text = _gate_text_fn("vertfilm", vertfilm_check)
 
 
 def vertfilm_coverage():

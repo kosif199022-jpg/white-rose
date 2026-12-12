@@ -52,7 +52,7 @@ from .gate_report import \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -644,9 +644,8 @@ def subalign_report(plan):
     return _gate_report(subalign_check, subalign_text, plan)
 
 
-def subalign_text(plan):
-    """سطر ملخص + سطر لكل نتيجة."""
-    return _gate_text("subalign", subalign_check, plan)
+subalign_text = _gate_text_fn("subalign",
+    subalign_check, doc='سطر ملخص + سطر لكل نتيجة.')
 
 
 

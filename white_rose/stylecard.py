@@ -37,7 +37,7 @@ lemomo-ai/lemo-opuscar (99 أسلوب فيلم بالكود):
 import hashlib
 import json
 import math
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.stylecard"
@@ -267,8 +267,7 @@ def stylecard_report(plan):
     return result
 
 
-def stylecard_text(plan):
-    return _gate_text("stylecard", stylecard_check, plan)
+stylecard_text = _gate_text_fn("stylecard", stylecard_check, doc=None)
 
 
 
