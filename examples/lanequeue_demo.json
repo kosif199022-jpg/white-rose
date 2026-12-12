@@ -1,0 +1,387 @@
+{
+ "capabilities": 355,
+ "lanequeue_failure": {
+  "by_code": {
+   "lanequeue-isolation": 1,
+   "lanequeue-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "isolation",
+    "testqueue",
+    "review",
+    "mergequeue",
+    "cleanup",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every lane has its own workspace and branch and lane file se",
+     "stage": "isolation",
+     "status": "covered"
+    },
+    {
+     "note": "tests run one at a time: queued<=start<finish, intervals nev",
+     "stage": "testqueue",
+     "status": "covered"
+    },
+    {
+     "note": "a different model than the author approved, and the verdict ",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "merge orders are 1..n, merges happen one at a time in order ",
+     "stage": "mergequeue",
+     "status": "covered"
+    },
+    {
+     "note": "stale sweep previewed first; only merged, clean, old-enough ",
+     "stage": "cleanup",
+     "status": "covered"
+    },
+    {
+     "note": "the lane board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "files": 4,
+   "lanes": 3,
+   "merge_sequence": [
+    "shot-a",
+    "shot-b",
+    "sound"
+   ],
+   "safe_cleanup": [
+    "lane/old-b",
+    "wt/old-a"
+   ],
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "lanequeue-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (mestrecs/skills, MIT; parallel lanes, test queue, cross-model review bound to one head, merge queue, safe stale cleanup; house pattern contract-only, host agents outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "lanequeue-isolation",
+    "guarantee": "isolation",
+    "hint": "own workspace+branch per lane, disjoint file sets",
+    "message": "isolation problems ['file-collision:shots/a.py']",
+    "severity": "error"
+   }
+  ],
+  "lanequeue_ready": false,
+  "lanequeue_verified": true,
+  "ok": false,
+  "text": "lanequeue: 2 error(s), 0 warning(s), lanequeue_ready=False — BLOCKED\nlanequeue-licence [error] licence 'MIT' is not contract-only (mestrecs/skills, MIT; parallel lanes, test queue, cross-model review bound to one head, merge queue, safe stale cleanup; house pattern contract-only, host agents outside, no code or text copied)\nlanequeue-isolation [error] isolation problems ['file-collision:shots/a.py']",
+  "waived": [],
+  "warnings": 0
+ },
+ "lanequeue_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "isolation",
+    "testqueue",
+    "review",
+    "mergequeue",
+    "cleanup",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every lane has its own workspace and branch and lane file se",
+     "stage": "isolation",
+     "status": "covered"
+    },
+    {
+     "note": "tests run one at a time: queued<=start<finish, intervals nev",
+     "stage": "testqueue",
+     "status": "covered"
+    },
+    {
+     "note": "a different model than the author approved, and the verdict ",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "merge orders are 1..n, merges happen one at a time in order ",
+     "stage": "mergequeue",
+     "status": "covered"
+    },
+    {
+     "note": "stale sweep previewed first; only merged, clean, old-enough ",
+     "stage": "cleanup",
+     "status": "covered"
+    },
+    {
+     "note": "the lane board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "files": 5,
+   "lanes": 3,
+   "merge_sequence": [
+    "shot-a",
+    "shot-b",
+    "sound"
+   ],
+   "safe_cleanup": [
+    "lane/old-b",
+    "wt/old-a"
+   ],
+   "ship_ready": true
+  },
+  "findings": [],
+  "lanequeue_ready": true,
+  "lanequeue_verified": true,
+  "ok": true,
+  "text": "lanequeue: 0 error(s), 0 warning(s), lanequeue_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "lanequeue_warnings": {
+  "by_code": {
+   "lanequeue-no-cleanup-sweep": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "isolation",
+    "testqueue",
+    "review",
+    "mergequeue",
+    "cleanup",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every lane has its own workspace and branch and lane file se",
+     "stage": "isolation",
+     "status": "covered"
+    },
+    {
+     "note": "tests run one at a time: queued<=start<finish, intervals nev",
+     "stage": "testqueue",
+     "status": "covered"
+    },
+    {
+     "note": "a different model than the author approved, and the verdict ",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "merge orders are 1..n, merges happen one at a time in order ",
+     "stage": "mergequeue",
+     "status": "covered"
+    },
+    {
+     "note": "stale sweep previewed first; only merged, clean, old-enough ",
+     "stage": "cleanup",
+     "status": "covered"
+    },
+    {
+     "note": "the lane board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "files": 5,
+   "lanes": 3,
+   "merge_sequence": [
+    "shot-a",
+    "shot-b",
+    "sound"
+   ],
+   "safe_cleanup": [],
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "lanequeue-no-cleanup-sweep",
+    "guarantee": "cleanup",
+    "hint": "preview a stale sweep, or waive with a reason",
+    "message": "no stale cleanup sweep declared for 3 lanes",
+    "severity": "warning"
+   }
+  ],
+  "lanequeue_ready": true,
+  "lanequeue_verified": true,
+  "ok": true,
+  "text": "lanequeue: 0 error(s), 1 warning(s), lanequeue_ready=True — SHIPS\nlanequeue-no-cleanup-sweep [warning] no stale cleanup sweep declared for 3 lanes",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "cleanup_items": [
+   {
+    "age_days": 30,
+    "dirty": false,
+    "merged": true,
+    "name": "wt/old-a",
+    "remove": true
+   },
+   {
+    "age_days": 20,
+    "dirty": false,
+    "merged": true,
+    "name": "lane/old-b",
+    "remove": true
+   },
+   {
+    "age_days": 30,
+    "dirty": true,
+    "merged": false,
+    "name": "wt/live",
+    "remove": false
+   },
+   {
+    "age_days": 3,
+    "dirty": false,
+    "merged": true,
+    "name": "wt/fresh",
+    "remove": false
+   }
+  ],
+  "cleanup_previewed": true,
+  "height": 960,
+  "kind": "lanequeue-compile",
+  "lanes": [
+   {
+    "author_model": "model-x",
+    "branch": "lane/a",
+    "files": [
+     "shots/a.json",
+     "shots/a.py"
+    ],
+    "head": "aaa111",
+    "id": "shot-a",
+    "merge_order": 1,
+    "merged_at": 10.0,
+    "reviewer_model": "model-y",
+    "test_finish": 5.0,
+    "test_start": 1.0,
+    "workspace": "wt/a"
+   },
+   {
+    "author_model": "model-y",
+    "branch": "lane/b",
+    "files": [
+     "shots/b.py"
+    ],
+    "head": "bbb222",
+    "id": "shot-b",
+    "merge_order": 2,
+    "merged_at": 12.0,
+    "reviewer_model": "model-x",
+    "test_finish": 9.0,
+    "test_start": 5.0,
+    "workspace": "wt/b"
+   },
+   {
+    "author_model": "model-x",
+    "branch": "lane/c",
+    "files": [
+     "sound/c.py",
+     "sound/c.wav"
+    ],
+    "head": "ccc333",
+    "id": "sound",
+    "merge_order": 3,
+    "merged_at": 14.0,
+    "reviewer_model": "model-z",
+    "test_finish": 11.0,
+    "test_start": 9.0,
+    "workspace": "wt/c"
+   }
+  ],
+  "policy": {
+   "min_age_days": 14.0
+  },
+  "render_sha256": "c5242feb029c22d05812ae112fb8029286d21afc51f14d4d44a18c46d39b508c",
+  "sha256": "ae3f29c001ebdc180de84decf224de005d59d453b139e134b932894d976db63c",
+  "stats": {
+   "files": 5,
+   "lanes": 3,
+   "merge_sequence": [
+    "shot-a",
+    "shot-b",
+    "sound"
+   ],
+   "problems": {
+    "cleanup": [],
+    "isolation": [],
+    "mergequeue": [],
+    "review": [],
+    "testqueue": []
+   },
+   "safe_cleanup": [
+    "lane/old-b",
+    "wt/old-a"
+   ],
+   "ship_ready": true
+  },
+  "title": "lanequeue-demo",
+  "width": 540
+ },
+ "sha256": "e0a90a44296a0af5d2b21d273eba60949979010e06c5455e55766d07d910a8fa"
+}

@@ -1,0 +1,436 @@
+{
+ "capabilities": 355,
+ "sample_application": {
+  "config": {
+   "base_branch": "main",
+   "hash": "cfg42",
+   "labels": [
+    "qa-passed",
+    "reviewed"
+   ],
+   "validation": [
+    "pytest -q",
+    "py_compile"
+   ]
+  },
+  "dispatch": {
+   "chain": [
+    "continue",
+    "fix",
+    "qa",
+    "merge"
+   ],
+   "classification": "incomplete",
+   "creates_pr": false,
+   "diagnosis": "implementation done, review open",
+   "implements": [],
+   "resume_step": "review"
+  },
+  "height": 960,
+  "install_items": [
+   {
+    "action": "upgrade",
+    "hash_after": "h1",
+    "hash_before": "h1",
+    "locally_edited": true,
+    "name": "skill-a",
+    "owned": true
+   },
+   {
+    "action": "skip",
+    "name": "skill-foreign",
+    "owned": false
+   },
+   {
+    "action": "remove",
+    "name": "skill-old",
+    "owned": true,
+    "symlink_to_owned": true
+   }
+  ],
+  "kind": "shipflow-compile",
+  "merge": {
+   "labels": [
+    "qa-passed",
+    "reviewed"
+   ],
+   "merged_at": 25,
+   "qa_at": 20,
+   "qa_passed": true,
+   "review_approved": true,
+   "validation_passed": true
+  },
+  "render_sha256": "4d6931c3985723f9e98a32edd98585b89b1e5853e604689a2c053938b32f1469",
+  "sha256": "ca834de7e98c32d111b840d7f7cc9955b7075391bab01f363afd6a2887ff6131",
+  "stats": {
+   "chain": [
+    "continue",
+    "fix",
+    "qa",
+    "merge"
+   ],
+   "checked": 2,
+   "classification": "incomplete",
+   "problems": {
+    "autonomy": [],
+    "config": [],
+    "dispatch": [],
+    "ownership": [],
+    "qagate": [],
+    "resume": []
+   },
+   "resume_step": "review",
+   "ship_ready": true,
+   "skipped": [
+    "skill-foreign"
+   ],
+   "steps": 4,
+   "touched": [
+    "skill-a",
+    "skill-old"
+   ]
+  },
+  "steps": [
+   {
+    "autonomous": true,
+    "checked": true,
+    "checkpoint": "c001",
+    "id": "plan",
+    "name": "auto-plan"
+   },
+   {
+    "autonomous": true,
+    "checked": true,
+    "checkpoint": "c002",
+    "id": "build",
+    "name": "auto-implement"
+   },
+   {
+    "autonomous": false,
+    "checked": false,
+    "checkpoint": "",
+    "id": "review",
+    "name": "review-handoff"
+   },
+   {
+    "autonomous": true,
+    "checked": false,
+    "checkpoint": "",
+    "id": "merge",
+    "name": "auto-merge"
+   }
+  ],
+  "title": "shipflow-demo",
+  "width": 540
+ },
+ "sha256": "123f7f00dbb2d021d963bf10a7fc73631e649ef03e33b21d7ad044eb66360025",
+ "shipflow_failure": {
+  "by_code": {
+   "shipflow-licence": 1,
+   "shipflow-ownership": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "config",
+    "autonomy",
+    "resume",
+    "dispatch",
+    "qagate",
+    "ownership",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one committed config (base branch, validation commands, labe",
+     "stage": "config",
+     "status": "covered"
+    },
+    {
+     "note": "the auto- prefix is the contract: auto- steps are autonomous",
+     "stage": "autonomy",
+     "status": "covered"
+    },
+    {
+     "note": "checked steps are a contiguous prefix, each with its own che",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "dispatcher diagnoses, classifies and chains exactly the skil",
+     "stage": "dispatch",
+     "status": "covered"
+    },
+    {
+     "note": "merge only after QA pass, review approval and validation, in",
+     "stage": "qagate",
+     "status": "covered"
+    },
+    {
+     "note": "install/upgrade/uninstall touch only owned items; foreign it",
+     "stage": "ownership",
+     "status": "covered"
+    },
+    {
+     "note": "the delivery board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 2,
+  "facts": {
+   "chain": [
+    "continue",
+    "fix",
+    "qa",
+    "merge"
+   ],
+   "checked": 2,
+   "classification": "incomplete",
+   "resume_step": "review",
+   "ship_ready": false,
+   "skipped": [],
+   "steps": 4,
+   "touched": [
+    "skill-a",
+    "skill-foreign",
+    "skill-old"
+   ]
+  },
+  "findings": [
+   {
+    "code": "shipflow-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (open-mercato/skills, MIT; one config, auto- autonomy contract, resume from first unchecked, dispatcher chains without re-implementing, QA-guarded merge, ownership-safe install; house pattern contract-only, host agents outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "shipflow-ownership",
+    "guarantee": "ownership",
+    "hint": "touch only owned items; preserve local edits",
+    "message": "ownership problems ['touches-foreign:skill-foreign']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "shipflow_ready": false,
+  "shipflow_verified": true,
+  "text": "shipflow: 2 error(s), 0 warning(s), shipflow_ready=False — BLOCKED\nshipflow-licence [error] licence 'MIT' is not contract-only (open-mercato/skills, MIT; one config, auto- autonomy contract, resume from first unchecked, dispatcher chains without re-implementing, QA-guarded merge, ownership-safe install; house pattern contract-only, host agents outside, no code or text copied)\nshipflow-ownership [error] ownership problems ['touches-foreign:skill-foreign']",
+  "waived": [],
+  "warnings": 0
+ },
+ "shipflow_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "config",
+    "autonomy",
+    "resume",
+    "dispatch",
+    "qagate",
+    "ownership",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one committed config (base branch, validation commands, labe",
+     "stage": "config",
+     "status": "covered"
+    },
+    {
+     "note": "the auto- prefix is the contract: auto- steps are autonomous",
+     "stage": "autonomy",
+     "status": "covered"
+    },
+    {
+     "note": "checked steps are a contiguous prefix, each with its own che",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "dispatcher diagnoses, classifies and chains exactly the skil",
+     "stage": "dispatch",
+     "status": "covered"
+    },
+    {
+     "note": "merge only after QA pass, review approval and validation, in",
+     "stage": "qagate",
+     "status": "covered"
+    },
+    {
+     "note": "install/upgrade/uninstall touch only owned items; foreign it",
+     "stage": "ownership",
+     "status": "covered"
+    },
+    {
+     "note": "the delivery board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "chain": [
+    "continue",
+    "fix",
+    "qa",
+    "merge"
+   ],
+   "checked": 2,
+   "classification": "incomplete",
+   "resume_step": "review",
+   "ship_ready": true,
+   "skipped": [
+    "skill-foreign"
+   ],
+   "steps": 4,
+   "touched": [
+    "skill-a",
+    "skill-old"
+   ]
+  },
+  "findings": [],
+  "ok": true,
+  "shipflow_ready": true,
+  "shipflow_verified": true,
+  "text": "shipflow: 0 error(s), 0 warning(s), shipflow_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "shipflow_warnings": {
+  "by_code": {
+   "shipflow-no-handoff": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "config",
+    "autonomy",
+    "resume",
+    "dispatch",
+    "qagate",
+    "ownership",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one committed config (base branch, validation commands, labe",
+     "stage": "config",
+     "status": "covered"
+    },
+    {
+     "note": "the auto- prefix is the contract: auto- steps are autonomous",
+     "stage": "autonomy",
+     "status": "covered"
+    },
+    {
+     "note": "checked steps are a contiguous prefix, each with its own che",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "dispatcher diagnoses, classifies and chains exactly the skil",
+     "stage": "dispatch",
+     "status": "covered"
+    },
+    {
+     "note": "merge only after QA pass, review approval and validation, in",
+     "stage": "qagate",
+     "status": "covered"
+    },
+    {
+     "note": "install/upgrade/uninstall touch only owned items; foreign it",
+     "stage": "ownership",
+     "status": "covered"
+    },
+    {
+     "note": "the delivery board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "chain": [
+    "continue",
+    "fix",
+    "qa",
+    "merge"
+   ],
+   "checked": 2,
+   "classification": "incomplete",
+   "resume_step": "review",
+   "ship_ready": true,
+   "skipped": [
+    "skill-foreign"
+   ],
+   "steps": 4,
+   "touched": [
+    "skill-a",
+    "skill-old"
+   ]
+  },
+  "findings": [
+   {
+    "code": "shipflow-no-handoff",
+    "guarantee": "autonomy",
+    "hint": "keep one handoff step for human control",
+    "message": "all 4 steps are autonomous; no human handoff point",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "shipflow_ready": true,
+  "shipflow_verified": true,
+  "text": "shipflow: 0 error(s), 1 warning(s), shipflow_ready=True — SHIPS\nshipflow-no-handoff [warning] all 4 steps are autonomous; no human handoff point",
+  "waived": [],
+  "warnings": 1
+ }
+}
