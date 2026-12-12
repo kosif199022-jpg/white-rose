@@ -539,7 +539,7 @@ class BeatweaveRegistryTests(unittest.TestCase):
         self.assertIn("film.beatweave",
                       beatweave.INFO)
         if "film.beatweave" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 299)
+            self.assertEqual(len(core.HANDLERS), 301)
             plan = core.plan(
                 "نسج نبضات استمرارية نبضة فحوص "
                 "أقسام دليل مقتبس تجميعات قائمة "
