@@ -705,9 +705,12 @@
    "licence": "mixed: code MIT; guides/style prompts CC BY-NC 4.0 with own-film permission, no separate share/sell; demo films CC BY 4.0 with exclusions",
    "link_mode": "model-only",
    "related_implemented_primitives": [
-    "film.stylecard"
+    "film.stylecard",
+    "film.style_library",
+    "film.style_custom",
+    "film.style_demo"
    ],
-   "still_not_transferred": "style prompts/guides/demo films never copied; original generic style-card schema only",
+   "still_not_transferred": "style prompts/guides/demo films/code never copied; White Rose has its own 12 original styles, custom-style check and Pillow demo renderer",
    "url": "https://github.com/lemomo-ai/lemo-opuscar"
   },
   {
@@ -799,6 +802,21 @@
    ],
    "still_not_transferred": "deterministic pure-Python step simulation + original JSX snippet; npm packages external",
    "url": "https://github.com/pmndrs/react-three-rapier"
+  },
+  {
+   "repo": "drkhaledalrefay-coder/code-animation-film-skill",
+   "branch": "main",
+   "state": "pinned",
+   "sha": "74007016051542dd0c6ce48a13b9ca82af51bf41",
+   "evidence_status": "pinned-head-verified",
+   "evidence_path": "vendor/code-animation-film/UPSTREAM.md",
+   "licence": "MIT",
+   "link_mode": "reference-snapshot (vendor/, excluded from release) + independent re-implementation",
+   "related_implemented_primitives": [
+    "film.blender_connect"
+   ],
+   "still_not_transferred": "file-inbox bridge and Windows setup script stay out; Blender build/render scripts stay reference only",
+   "url": "https://github.com/drkhaledalrefay-coder/code-animation-film-skill"
   }
  ]
 }

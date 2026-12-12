@@ -498,7 +498,7 @@ class AdplanRegistryTests(unittest.TestCase):
         self.assertIn("film.adplan", adplan.HANDLERS)
         self.assertIn("film.adplan", adplan.INFO)
         if "film.adplan" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 303)
+            self.assertEqual(len(core.HANDLERS), 309)
             plan_dict = core.plan(
                 "إعلان جملة واحدة موجز أسئلة استقبال "
                 "ستوري بورد صور ثابتة اعتماد معاينة "

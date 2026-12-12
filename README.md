@@ -52,6 +52,18 @@ NumPy أيضًا، وإصدارها مثبّت في `requirements-optional.txt`.
 نسخة واحدة قابلة للتحميل فيها كل الملفات وفهرس القدرات وبصمات SHA-256:
 `python tools/build_release.py` (تُكتب في `dist/`).
 
+## أساليب أفلام بالكود، خطوة Blender صفر، وكل لغات البرمجة
+
+- **12 أسلوب فيلم أصلي** (`film.style_library`)، وأسلوبك الخاص بفحص تباين اللوحة
+  (`film.style_custom`)، وفيلم تجريبي لكل أسلوب مرسوم بالكود فقط بلا نموذج فيديو
+  (`film.style_demo`). التفاصيل: [`docs/FILM-STYLES.md`](docs/FILM-STYLES.md).
+- **الخطوة صفر قبل Blender** (`film.blender_connect`): يجد Blender ويختبر الاتصال فعلًا
+  بلا واجهة ويفحص منفذ Blender MCP المحلي، ويعطي أمر التسجيل لكل أداة ذكاء.
+  التفاصيل: [`docs/BLENDER-CONNECT.md`](docs/BLENDER-CONNECT.md).
+- **لغات البرمجة العشرون** صارت قدرات: `render.languages` يختبر كل لغة متاحة،
+  و`render.language_layers` يرسم مشهدًا من عدة لغات. التفاصيل:
+  [`docs/LANGUAGES.md`](docs/LANGUAGES.md).
+
 ## الجديد في 0.2
 
 إجمالي ٢٦ وظيفة أصلية: قراءة نصوص بتوقيت والبحث والعلامات؛ جدول خفض خلفية؛

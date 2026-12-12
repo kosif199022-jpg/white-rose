@@ -679,7 +679,7 @@ class BlockoutRegistryTests(unittest.TestCase):
                       blockout.HANDLERS)
         self.assertIn("film.blockout", blockout.INFO)
         if "film.blockout" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 303)
+            self.assertEqual(len(core.HANDLERS), 309)
             plan = core.plan(
                 "حجب مسرحي محور حركة خط نظر عمق "
                 "علامات ضربات blockout blocking axis "

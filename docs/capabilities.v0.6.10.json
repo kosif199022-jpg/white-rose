@@ -3634,5 +3634,77 @@
   "external_calls": false,
   "payload_examples": "tests/test_word_track.py",
   "sample_output": "examples/word_track_demo.json"
+ },
+ {
+  "id": "film.style_library",
+  "group": "film",
+  "module": "white_rose.filmstyles",
+  "purpose": "مكتبة أساليب أفلام بالكود: 12 أسلوبًا أصليًا للوردة (لوحة، حركة، كاميرا، خط، افعل/لا تفعل) مع بحث بالكلمة أو النمط",
+  "inputs": "query?, pattern?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_filmstyles.py",
+  "sample_output": null
+ },
+ {
+  "id": "film.style_custom",
+  "group": "film",
+  "module": "white_rose.filmstyles",
+  "purpose": "أسلوبك الخاص: تحقق من أسلوب يكتبه صاحب العمل وقياس تباين لوحته وبصمته، ورفض نص أسلوب منسوخ",
+  "inputs": "style{name, palette[], background, pattern, camera?, density?, speed?, grain?, vignette?, mood?, motion?, typography?, do[]?, dont[]?}",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_filmstyles.py",
+  "sample_output": null
+ },
+ {
+  "id": "film.style_demo",
+  "group": "film",
+  "module": "white_rose.filmstyles",
+  "purpose": "فيلم تجريبي للأسلوب مصنوع بالكود كله: إطارات PNG حتمية ببصمات ثم MP4 عبر FFmpeg إن وُجد، بلا نموذج فيديو",
+  "inputs": "style (id or object), out_dir, seconds?, fps?, width?, height?, seed?, mp4?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_filmstyles.py",
+  "sample_output": null
+ },
+ {
+  "id": "film.blender_connect",
+  "group": "film",
+  "module": "white_rose.blender_connect",
+  "purpose": "الخطوة صفر قبل فيلم Blender بالكود: إيجاد Blender واختبار اتصال حقيقي بلا واجهة (إنشاء مجسم ورندر صغير اختياري) وفحص منفذ Blender MCP المحلي، مع أوامر التسجيل لكل أداة ذكاء؛ جسر الملفات معلن ولا يُشغَّل",
+  "inputs": "mode? (auto|mcp|headless), blender? (absolute path), run_test?, render?, port?, timeout?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_blender_connect.py",
+  "sample_output": null
+ },
+ {
+  "id": "render.languages",
+  "group": "render",
+  "module": "white_rose.languages",
+  "purpose": "حالة كل لغات البرمجة العشرين في الوردة، واختبار حقيقي اختياري يشغّل عامل كل لغة متاحة ويعيد بصمة خطوطه",
+  "inputs": "test?, languages[]?, seed?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_languages.py",
+  "sample_output": null
+ },
+ {
+  "id": "render.language_layers",
+  "group": "render",
+  "module": "white_rose.languages",
+  "purpose": "رسم من طبقات بلغات برمجة مختلفة (1–8 لغات ببذور ونوافذ زمنية) إلى scene.json وفيلم MP4 مرسوم اختياري",
+  "inputs": "scene{width, height, background?, layers[{language, seed, window?}]}, out_dir?, fps?, frames?, mp4?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_languages.py",
+  "sample_output": null
  }
 ]

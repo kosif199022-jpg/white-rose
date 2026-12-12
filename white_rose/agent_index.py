@@ -36,7 +36,13 @@ OPTIONAL_PROGRAMS = {
     "tclsh": "Tcl language layer",
     "lua": "Lua/Fennel language layer",
     "jq": "jq language layer",
-    "gcc": "C/C++ language layers",
+    "gcc": "C language layer",
+    "g++": "C++ language layer",
+    "bash": "Bash language layer",
+    "awk": "AWK language layer",
+    "mf": "METAFONT language layer",
+    "mpost": "MetaPost language layer",
+    "lua5.4": "Fennel language layer (with the pinned Fennel profile)",
 }
 OPTIONAL_PYTHON = {
     "numpy": "dua_track, foil_sweep, creative_seven (requirements-optional.txt)",
