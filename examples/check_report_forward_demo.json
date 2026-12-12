@@ -1,0 +1,46 @@
+{
+  "capabilities": 294,
+  "combined": {
+    "errors": 3,
+    "findings": [
+      {
+        "code": "alpha-bad",
+        "hint": "fix",
+        "message": "alpha",
+        "severity": "error"
+      },
+      {
+        "code": "gamma-bad",
+        "hint": "fix",
+        "message": "gamma",
+        "severity": "error"
+      },
+      {
+        "code": "theta-bad",
+        "hint": "fix",
+        "message": "theta",
+        "severity": "error"
+      }
+    ],
+    "plan": "dawn",
+    "text": "3 error(s)",
+    "warnings": 0
+  },
+  "empty_errors": 0,
+  "film_qa_signature": "(plan, critic=None)",
+  "fingerprint_sha256": "0d5b1b46621b2fee5787660287204cb82f11d6a96425be8d10f2de32d607ec64",
+  "hand_forwarded_equivalent": true,
+  "kind": "check_report_forwarding_audit",
+  "note": "audit refactor, no new capability; White Rose has no storyboard aggregator or hand-forwarded report, so the Pen check_report semantics land as shared gate_report.gate_forward (bind against the check signature, copy __signature__, native TypeError wording), wired into film_qa.film_check_report; arap handle_error float noise below 1e-12 snapped to 0.0",
+  "pen_delta": "6c5b608..1087a0b",
+  "pen_run": 174,
+  "positional_equivalent": true,
+  "sha256": "db464600b3b17a2bce02c388f282db1e71ad5219851d030d0e1ee9d0fb475eaa",
+  "signature": "(plan, alpha=None, beta=None, gamma=None, delta=None, epsilon=None, zeta=None, eta=None, theta=None)",
+  "type_errors": {
+    "duplicate": "check() got multiple values for argument 'plan'",
+    "missing": "check() missing 1 required positional argument: 'plan'",
+    "too_many": "check() takes from 1 to 9 positional arguments but 10 were given",
+    "unknown": "check() got an unexpected keyword argument 'bogus'"
+  }
+}
