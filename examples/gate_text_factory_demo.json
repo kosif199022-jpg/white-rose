@@ -1,0 +1,22 @@
+{
+  "bindings": 158,
+  "capabilities": 311,
+  "delegating_bodies_remaining": 0,
+  "doc_flavours": {
+    "arabic_note": 3,
+    "arabic_one_line": 4,
+    "arabic_summary": 35,
+    "english": 109,
+    "none": 7
+  },
+  "equivalence_fingerprint_sha256": "7862f8609e06d462cb63637a30deb100540d8347d93ff0111b2e7a761366aee8",
+  "equivalence_scope": "158 bound *_text functions x empty-plan call (output or exception type+message) + __name__/__qualname__/__module__/__doc__, plus 2 synthetic gate_text cases; identical before/after the fold",
+  "kind": "gate_text_factory_audit",
+  "note": "audit refactor, no new capability; the 158 delegating gate *_text bodies (def + docstring + return _gate_text(...)) collapse into gate_report.gate_text_fn bindings preserving name, docstring (English/Arabic/none) and module exactly; differently-shaped texts stay separate in their modules as in the Pen",
+  "pen_bindings": 172,
+  "pen_delta": "80ea5e1..4bfd0b7",
+  "pen_run": 186,
+  "sample_text": "demo: 0 error(s), 0 warning(s), demo_ready=True — SHIPS",
+  "sha256": "d903730f0ccbb9ca0cf278f771c220ced4c3d9dda5ea2827f0d4e14ac3fe4fe0",
+  "text_implementations": 1
+}
