@@ -22,6 +22,8 @@
 الفيديو لا داخل الصورة المولّدة).
 """
 
+import math
+
 KINDS = ("portrait", "landscape", "figure", "still_life")
 ALL = KINDS
 
@@ -1053,10 +1055,25 @@ def _director_handler(payload):
     if not isinstance(payload, dict) or "brief" not in payload:
         raise ValueError("director needs {'brief': ...}")
     options = {k: v for k, v in payload.items()
-               if k not in ("brief", "kind", "observations")}
-    direction = direct(payload["brief"], payload.get("kind", "figure"),
-                       **options)
-    return director_report(direction, payload.get("observations"))
+               if k not in ("brief", "kind", "observations", "seconds", "styles")}
+    seconds = payload.get("seconds")
+    if "seconds" in payload and (type(seconds) not in (int, float) or
+                                 not 0 < seconds <= 600 or not math.isfinite(seconds)):
+        raise ValueError("seconds must be finite and in (0, 600]")
+    styles = payload.get("styles", [])
+    if "styles" in payload:
+        if ("style" in options or not isinstance(styles, list) or
+                not 1 <= len(styles) <= 8 or any(not isinstance(label, str) or
+                    not 1 <= len(label.strip()) <= 80 for label in styles)):
+            raise ValueError("use 1–8 style labels, without a separate style override")
+        styles = [label.strip() for label in styles]
+        options["style"] = " + ".join(styles)
+    direction = direct(payload["brief"], payload.get("kind", "figure"), **options)
+    report = director_report(direction, payload.get("observations"))
+    if "seconds" in payload or "styles" in payload:
+        report.update(result_type="plan_only", requested_duration_seconds=seconds,
+                      requested_styles=styles)
+    return report
 
 
 HANDLERS = {"direct.director_rules": _director_handler}
@@ -1064,5 +1081,5 @@ INFO = {
     "direct.director_rules": ("وجّه المشهد بقواعد المخرج وانقد المخالفات — "
                               "برومبت مفصّل من موجز ونقد نصّي",
                               "brief, kind?, observations?, view?, light?, "
-                              "aspect?, setting?, action?"),
+                              "aspect?, setting?, action?, seconds?, styles[]?"),
 }
