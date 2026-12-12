@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 296,
+ "count": 298,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 153,
+  "film": 155,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,30 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.bestcut",
+   "group": "film",
+   "module": "white_rose.bestcut",
+   "purpose": "بوابة عقد اختيار أفضل اللحظات: تسجيل طويل ببصمة بلا مساس وتحليل محلي بلا نماذج مستضافة، ومرشحون بإشارات صوت وصورة وكلام ودرجة مرجّحة 0.4/0.4/0.2 وترتيب محسوب بالدرجة ثم الأبكر، واختيار قمة الترتيب داخل سقف المقاطع والحد الأدنى وتجميع زمني وانحراف هدف مقاس، ولا قصّ داخل مدى حوار أو حدث محمي، وإعادة تأطير 9:16 للعمودي وانحراف وميل ومجال رؤية ل360، ومجسّات مقطع عند زمن تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (bestcut highlights ranking score selected protected reframe vertical 360 local ship auditable)",
+   "inputs": "board{name}, licence, title, recording, candidates, selected, fps?, protected?, exports?, local?, target_s?, max_clips?, min_score?, probes?, captions?, declared_duration_s?, rendered? | title+recording+candidates+selected, accepted?",
+   "doc": "حكم film.bestcut على حزمة معلنة.\n\nبحمولة فيها title وrecording وcandidates\nوselected بلا rendered يُجمَّع العقد هنا أولًا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة كما\nهي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_bestcut.py",
+   "sample_output": "examples/bestcut_demo.json"
+  },
+  {
+   "id": "film.cutlist",
+   "group": "film",
+   "module": "white_rose.cutlist",
+   "purpose": "بوابة عقد قائمة القص غير المدمّرة: مصادر ببصمة بلا مساس، ومقاطع محفوظة تُبلّط الخرج بالترتيب ونسبة ضغط محسوبة، ومديات محذوفة مصنّفة حشوًا وهواءً ميتًا وإعادة وبداية خاطئة بثوانٍ مقاسة، ومديات متغيّرة عن النسخة السابقة تُدمج فلا يُصيَّر إلا المتغيّر، وسير عمل وصفوف تأطير، ومجسّات خريطة خرج إلى مصدر تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (cutlist non-destructive sources untouched segments removed filler dead air retake incremental render framing ship auditable)",
+   "inputs": "board{name}, licence, title, workflow, sources, segments, fps?, removed?, framing?, previous_segments?, render_claim?, probes?, captions?, declared_duration_s?, rendered? | title+workflow+sources+segments, accepted?",
+   "doc": "حكم film.cutlist على حزمة معلنة.\n\nبحمولة فيها title وworkflow وsources وsegments\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_cutlist.py",
+   "sample_output": "examples/cutlist_demo.json"
   },
   {
    "id": "film.tackdiff",
