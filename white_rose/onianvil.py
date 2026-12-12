@@ -53,7 +53,7 @@ from .gate_report import \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -956,10 +956,7 @@ def onianvil_report(plan):
                         onianvil_text, plan)
 
 
-def onianvil_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("onianvil",
-                      onianvil_check, plan)
+onianvil_text = _gate_text_fn("onianvil", onianvil_check)
 
 
 def onianvil_coverage():

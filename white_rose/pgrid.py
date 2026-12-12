@@ -40,7 +40,7 @@ from .gate_report import \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -488,9 +488,8 @@ def pgrid_report(plan):
     return _gate_report(pgrid_check, pgrid_text, plan)
 
 
-def pgrid_text(plan):
-    """سطر ملخص + سطر لكل نتيجة."""
-    return _gate_text("pgrid", pgrid_check, plan)
+pgrid_text = _gate_text_fn("pgrid",
+    pgrid_check, doc='سطر ملخص + سطر لكل نتيجة.')
 
 
 
