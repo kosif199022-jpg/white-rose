@@ -421,7 +421,7 @@ class BisubHandlerTests(unittest.TestCase):
 
 class BisubRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 342)
+        self.assertEqual(len(core.HANDLERS), 343)
         self.assertIn("film.bisub", core.HANDLERS)
 
     def test_plan_selects(self):
