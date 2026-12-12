@@ -47,7 +47,7 @@ from .gate_report import \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -438,9 +438,8 @@ def lyric_anchor_report(plan):
     return _gate_report(lyric_anchor_check, lyric_anchor_text, plan)
 
 
-def lyric_anchor_text(plan):
-    """سطر ملخص + سطر لكل نتيجة."""
-    return _gate_text("lyric_anchor", lyric_anchor_check, plan)
+lyric_anchor_text = _gate_text_fn("lyric_anchor",
+    lyric_anchor_check, doc='سطر ملخص + سطر لكل نتيجة.')
 
 
 
