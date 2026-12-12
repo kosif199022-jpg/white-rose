@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 343,
+ "count": 345,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 179,
+  "film": 181,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -513,6 +513,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_motionstack.py",
    "sample_output": "examples/motionstack_demo.json"
+  },
+  {
+   "id": "film.toonpose",
+   "group": "film",
+   "module": "white_rose.toonpose",
+   "purpose": "بوابة عقد وضعية الكرتون الحتمية محليًا: هيكل عظمي شجرة واحدة بجذر واحد وأطوال موجبة بلا دورات، ومقاطع بمفاتيح مرتبة داخل مدتها تسمّي مفاصل من الهيكل، وسلاسل IK بعظمتين تُحل بقانون جيب التمام فتصل إلى الهدف أو يُعلن القصّ، ووضعية دالة نقية في المستند والزمن فتُعاد الإطارات خارج الترتيب بهاشات متطابقة، وسحق ومدد يحفظ الحجم sx*sy=1 عند كل مفتاح، وإشارات فم viseme معروفة تطابق نطاق سعة الصوت، وممثلون يسمّون مقاطع معروفة وتسلسل مشاهد يبلط المدة بانتقالات معروفة وتصديرات مبصومة ومجسّات وضعية تتحقق ضد المحسوب، وورقة PNG وسلسلة IK بصيغة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (toonpose animeStudio deterministic cartoon pose rig ik squash viseme lipsync frames ship auditable)",
+   "inputs": "board{name}, licence, title, rig, clips, scene, sequence, exports?, probes?, rendered? | title+rig+clips+scene+sequence, accepted?",
+   "doc": "حكم film.toonpose على حزمة معلنة.\n\nبحمولة فيها title وrig وclips وscene وsequence\nبلا rendered يُجمَّع العقد هنا أولًا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_toonpose.py",
+   "sample_output": "examples/toonpose_demo.json"
+  },
+  {
+   "id": "film.shortpack",
+   "group": "film",
+   "module": "white_rose.shortpack",
+   "purpose": "بوابة عقد استوديو الشورت المحلي: مجلد عمل واحد voice وstyle وscripts وtakes وedits بأسلوب 1080x1920 عند ‎-14 LUFS، ونصوص بثلاثة خطافات مسجّلة وإعادة خطاف داخل 15 ثانية وطول موقوت بإيقاع الصانع 30-60 ثانية، ومشاهدات نيتش مقاسة ضد وسيطها فنسبة الشاذ الأفضل محسوبة لا مدّعاة، وصمت فوق 0.6 ثانية وإعادات معلّمة تُقص من توقيتات الكلمات فتبلط المقاطع المحفوظة التحرير، وإشارات كلمات مجمّعة مرتبة داخل منطقة أمان التعليقات ونص SRT مولّد ومبصوم، وتحريرات تسمّي نصًا ومأخذًا معروفين بمخرجات mp4 وsrt وpost كلها حاضرة وتصديرات مبصومة ومجسّات تطابق التحرير المجمّع، وورقة PNG ومقاطع SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (shortpack video-agent-skills shorts studio hooks outliers median cuts captions srt ship auditable)",
+   "inputs": "board{name}, licence, title, workspace, scripts, takes, edits, exports?, probes?, rendered? | title+workspace+scripts+takes+edits, accepted?",
+   "doc": "حكم film.shortpack على حزمة معلنة.\n\nبحمولة فيها title وworkspace وscripts وtakes\nوedits بلا rendered يُجمَّع العقد هنا أولًا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_shortpack.py",
+   "sample_output": "examples/shortpack_demo.json"
   },
   {
    "id": "film.adplan",
