@@ -454,7 +454,7 @@ class MoviebarcodeRegistryTests(unittest.TestCase):
         self.assertIn("film.moviebarcode",
                       moviebarcode.INFO)
         if "film.moviebarcode" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 293)
+            self.assertEqual(len(core.HANDLERS), 294)
             plan = core.plan(
                 "باركود لوني ألوان متوسطة عينات "
                 "moviebarcode barcode colour samples "

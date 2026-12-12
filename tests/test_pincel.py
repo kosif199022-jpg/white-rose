@@ -395,7 +395,7 @@ class PincelRegistryTests(unittest.TestCase):
         self.assertIn("film.pincel", pincel.HANDLERS)
         self.assertIn("film.pincel", pincel.INFO)
         if "film.pincel" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 293)
+            self.assertEqual(len(core.HANDLERS), 294)
             plan = core.plan(
                 "وسوم بينغ بونغ قائمة تشغيل "
                 "pincel tag pingpong playlist")

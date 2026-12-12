@@ -547,7 +547,7 @@ class IsostoryRegistryTests(unittest.TestCase):
         self.assertIn("film.isostory", isostory.HANDLERS)
         self.assertIn("film.isostory", isostory.INFO)
         if "film.isostory" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 293)
+            self.assertEqual(len(core.HANDLERS), 294)
             plan = core.plan(
                 "أيزومتري مخطط قصة ممثلون أرضية إسقاط "
                 "رسائل مسافرة سرد مقاييس flowchart "
