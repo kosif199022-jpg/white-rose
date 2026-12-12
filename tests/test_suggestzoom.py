@@ -479,7 +479,7 @@ class SuggestzoomGateTests(unittest.TestCase):
 
 class SuggestzoomRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 381)
+        self.assertEqual(len(core.HANDLERS), 382)
         self.assertIn("film.suggestzoom", core.HANDLERS)
 
     def test_plan_selects(self):
