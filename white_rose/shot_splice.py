@@ -13,7 +13,7 @@ LOCAL = ["-protocol_whitelist", "file", "-format_whitelist", "mov,matroska,webm"
 
 
 def run(command):
-    proc = subprocess.run(command, capture_output=True, text=True, timeout=180)
+    proc = subprocess.run(command, capture_output=True, encoding="utf-8", timeout=180)
     if proc.returncode or proc.stderr:
         raise ValueError("Media tool failed: " + (proc.stderr.strip()[-360:] or str(proc.returncode)))
     return proc.stdout.strip()
@@ -40,6 +40,34 @@ def audio_clock(path):
         return tuple((int(p["pts"])*tick, int(p["duration"])*tick) for p in data["packets"])
     except (KeyError, ValueError) as exc:
         raise ValueError("AAC packet timing unavailable") from exc
+
+
+def chapter_signature(path):
+    result = json.loads(run(["ffprobe", "-v", "error", *LOCAL, "-show_chapters",
+                             "-of", "json", str(path)]))
+    return tuple((Fraction(item["time_base"])*item["start"],
+                  Fraction(item["time_base"])*item["end"], item.get("tags", {}).get("title"))
+                 for item in result.get("chapters", ()))
+
+
+def subtitle_signature(path):
+    result = json.loads(run(["ffprobe", "-v", "error", *LOCAL,
+                             "-select_streams", "s", "-show_streams", "-show_packets",
+                             "-show_data_hash", "sha256", "-of", "json", str(path)]))
+    signatures = {}
+    for stream in result.get("streams", ()):
+        if stream["codec_name"] != "mov_text":
+            raise ValueError("Only embedded MP4 mov_text subtitle tracks are supported")
+        signatures[stream["index"]] = (
+            Fraction(stream["time_base"]),
+            stream.get("tags", {}).get("language", "und"),
+            stream.get("disposition", {}),
+            [])
+    for packet in result.get("packets", ()):
+        tick, _, _, packets = signatures[packet["stream_index"]]
+        packets.append((tick*packet["pts"], tick*packet["duration"], packet["data_hash"]))
+    return tuple((language, disposition, tuple(packets))
+                 for _, language, disposition, packets in signatures.values())
 
 
 def replace_shot(master, replacement, output, *, start, end, fps):
@@ -79,6 +107,8 @@ def replace_shot(master, replacement, output, *, start, end, fps):
         raise ValueError("Master must have exactly one AAC stream")
     signature = audio_hash(master)
     clock = audio_clock(master)
+    chapters = chapter_signature(master)
+    subtitles = subtitle_signature(master)
     fps_str = str(fps)
     parts = ([(0, 0, start)] if start else []) + [(1, 0, end-start)] + (
         [(0, end, n)] if end < n else [])
@@ -108,20 +138,23 @@ def replace_shot(master, replacement, output, *, start, end, fps):
         run(["ffmpeg", "-nostdin", "-n", "-xerror", "-v", "error", *LOCAL,
              "-i", str(master), *LOCAL, "-i", str(replacement),
              "-filter_complex_threads", "2", "-filter_complex", ";".join(graph), "-map", "[v]",
-             "-map", "0:a:0", "-map_metadata", "-1", "-map_chapters", "-1",
+             "-map", "0:a:0", "-map", "0:s?", "-map_metadata:g", "-1", "-map_chapters", "0",
              "-c:v", "libx264", "-preset", "fast", "-crf", "17",
-             "-threads", "4", "-r", fps_str, "-c:a", "copy", *tags,
+             "-threads", "4", "-r", fps_str, "-c:a", "copy", "-c:s", "copy", *tags,
              "-movflags", "+faststart", str(candidate)])
         final = check(candidate, fps=fps, expected_frames=n)
         if (not final["ok"] or audio_hash(candidate) != signature or
                 audio_clock(candidate) != clock):
             raise ValueError("Output failed frame cadence or original AAC signature check")
+        if chapter_signature(candidate) != chapters or subtitle_signature(candidate) != subtitles:
+            raise ValueError("Output changed the master chapters or subtitle tracks")
         run(["ffmpeg", "-nostdin", "-xerror", "-v", "error", *LOCAL, "-i",
              str(candidate), "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"])
         os.link(candidate, output)
     return {"output": str(output), "frames": n, "fps": fps_str,
             "replaced_from": start, "replaced_until_exclusive": end,
-            "audio_preserved": True, "audio_packet_timestamps_preserved": True, "aac_sha256": signature.split("=", 1)[1]}
+            "audio_preserved": True, "audio_packet_timestamps_preserved": True,
+            "subtitle_tracks_preserved": len(subtitles), "chapters_preserved": len(chapters), "aac_sha256": signature.split("=", 1)[1]}
 
 
 def main():
