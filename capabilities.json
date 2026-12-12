@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 337,
+ "count": 338,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 173,
+  "film": 174,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -441,6 +441,18 @@
    "external_calls": false,
    "payload_examples": "tests/test_movelib.py",
    "sample_output": "examples/movelib_demo.json"
+  },
+  {
+   "id": "film.soundcut",
+   "group": "film",
+   "module": "white_rose.soundcut",
+   "purpose": "بوابة عقد القطع المرتكز على الصوت محليًا: مصدر محلي فقط مبصوم لا يُلمس أبدًا (لا تعديل ولا سحابة ولا رفع) والعمل على نسخة خاصة hardlink في نسخة منفصلة، وتعديلات نص filler/stutter/retake/dead_signoff تلقائية وmeaning بموافقة أولًا وخطاف داخل أول 3 ثوانٍ، ومقاطع تبلط القطعة محاذاة للإطارات بحدود مرتكزة على بداية ونهاية الصوت المقاستين ضمن 0.05 ثانية وشريحة نَفَس بحد أقصى 0.15 ثانية عند -40dB أو أخفض، وتعليقات من الخط الزمني فقط داخل المقاطع المحفوظة تغطي نصف القطعة، وفحص بالاستماع بتطابق نص 0.95 على الأقل، وتصدير MP4 مبصوم بنسبة ومقاس يطابقها وتحقق إطارات وبصمة، ومجسات مقطع عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (soundcut shorts local sound-anchored cut voice breath hook script edits meaning approval private hardlink timeline captions listen check probes ship auditable)",
+   "inputs": "board{name}, licence, title, source, script_edits, segments, hook?, exports?, verification?, captions?, probes?, duration_s?, fps?, rendered? | title+source+script_edits+segments, accepted?",
+   "doc": "حكم film.soundcut على حزمة معلنة.\n\nبحمولة فيها title وsource وscript_edits\nوsegments بلا rendered يُجمَّع العقد هنا\nأولًا (mode: \"measure\")؛ بلا مخرج تُحكم\nالحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_soundcut.py",
+   "sample_output": "examples/soundcut_demo.json"
   },
   {
    "id": "film.adplan",

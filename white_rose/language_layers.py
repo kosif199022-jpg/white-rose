@@ -230,7 +230,37 @@ def _go_compiler(first, work):
     raise ValueError("No Go compiler passed 'go version'. Set WHITE_ROSE_GO to the absolute Go SDK executable.")
 
 
+_EMBEDDED_SQL = "python:sqlite3"
+_RAIN_TEMPLATE = "395ead183da45cb832786448c4ed78c79dc0cb252be43f1fc0a7b5ae31a9a7c9"
+
+
+def _embedded_rain(sql, seed):
+    """Only the shipped rain generator may run in the host process."""
+    if hashlib.sha256(sql.strip().encode("ascii")).hexdigest() != _RAIN_TEMPLATE:
+        raise ValueError("unexpected bundled rain query")
+    import sqlite3
+    from contextlib import closing
+    try:
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("PRAGMA query_only=ON")
+            rows = db.execute(sql.replace("__SEED__", "?"), (seed,)).fetchall()
+    except sqlite3.Error as exc:
+        raise ValueError("embedded SQLite rain failed") from exc
+    if len(rows) != 24:
+        raise ValueError("unexpected rain stroke count")
+    return "\n".join(row[0] for row in rows).encode("ascii"), sqlite3.sqlite_version
+
+
 def _runtime(language, command):
+    if language == "sql":
+        cli = next(_candidates(language, command), None)
+        if cli or os.environ.get(HOST_BIN[language]):
+            return cli
+        try:
+            import sqlite3
+        except ImportError:
+            return None
+        return _EMBEDDED_SQL
     if language in HOST_BIN:
         return next(_candidates(language, command), None)
     if language == "postscript" and os.name=="nt":
@@ -346,8 +376,12 @@ def make_scene(spec, folder):
                 sql=path.read_text(encoding="ascii")
                 if sql.count("__SEED__") != 1:
                     raise ValueError("invalid rain seed template")
-                raw=_run([exe,"-batch","-safe","-init",os.devnull,":memory:",
-                          sql.replace("__SEED__",str(seed))],work)
+                if exe == _EMBEDDED_SQL:
+                    raw, version = _embedded_rain(sql, seed)
+                    profile_proof = {"runtime": _EMBEDDED_SQL, "sqlite_version": version}
+                else:
+                    raw=_run([exe,"-batch","-safe","-init",os.devnull,":memory:",
+                              sql.replace("__SEED__",str(seed))],work)
             elif lang=="bash":
                 raw=_run([exe,"--noprofile","--norc",path.as_posix(),str(seed)],work)
             elif lang=="awk":
@@ -382,9 +416,14 @@ def make_scene(spec, folder):
 
 def runtime_states():
     """State of every bundled language worker; runs nothing."""
-    rows=[{"language":name,"command":worker[0],"state":
-           "detected_not_tested" if _runtime(name, worker[0]) else "missing_or_not_on_path"}
-          for name,worker in WORKERS.items() if name not in ("fennel","nadesiko")]
+    rows = []
+    for name, (command, _, _) in WORKERS.items():
+        if name in ("fennel", "nadesiko"):
+            continue
+        runtime = _runtime(name, command)
+        rows.append({"language": name,
+                     "command": _EMBEDDED_SQL if runtime == _EMBEDDED_SQL else command,
+                     "state": "detected_not_tested" if runtime else "missing_or_not_on_path"})
     if os.environ.get(FENNEL_ENV):
         try:
             _fennel_profile()
