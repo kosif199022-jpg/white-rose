@@ -146,6 +146,23 @@ code/reason وغير القاموس إلى قيمتين فارغتين)
 والبوابات ذات الشكل المختلف تبقى منفصلة كما
 في القلم (15 كتلة مختلفة عنده). لا قدرة
 جديدة — إعادة تنظيم داخلية بمخرجات مطابقة.
+
+تدقيق check_report (2026-12-12، مقابل شريحة
+القلم run 174 ``check_report forwarding
+collapse`` حتى ``1087a0b``): في القلم كان
+``check_report`` يعيد إعلان 210 وسيط بوابة
+ويمرّرها يدويًا إلى ``check_storyboard``،
+فطُوي إلى ربط ``*args/**kwargs`` ضد قائمة
+وسائط الفحص نفسه مع نسخ ``__signature__``
+وصياغة TypeError نفسها للمجهول والمكرر
+والزائد. الوردة لا مجمّع ستوري بورد ولا
+تمرير يدوي فيها أصلًا — كل بوابة وحدة
+مستقلة وتقريرها يفوّض هنا — فنُقلت الدلالة
+نفسها مساعدًا مشتركًا :func:`gate_forward`
+يربط أي تقرير مستقبلي بتوقيع فحصه مرة
+واحدة، فتُعلن البوابة الجديدة مرة وتصل
+التقرير تلقائيًا. لا قدرة جديدة — إعادة
+تنظيم داخلية بمخرجات مطابقة.
 """
 
 
@@ -510,3 +527,105 @@ def gate_bundle_findings(findings, bundles):
                               finding["message"]),
                 "hint": finding["hint"]})
     return findings
+
+
+def gate_forward(check, target, name=None):
+    """Report wrapper bound to *check*'s own
+    parameter list: the returned callable takes
+    ``*args/**kwargs``, binds them against
+    ``inspect.signature(check)`` (same names,
+    defaults and positional order), and calls
+    *target* with the bound arguments, so a new
+    gate kwarg is declared once on the check and
+    reaches the report automatically instead of
+    being re-declared and forwarded by hand.
+    ``__signature__`` is copied from *check*, and
+    unknown, duplicate, missing or too-many
+    arguments raise TypeError worded exactly as
+    calling *check* itself would word them
+    (*name* overrides the name in that wording
+    when the public report name differs)."""
+    import functools
+    import inspect
+    signature = inspect.signature(check)
+
+    @functools.wraps(target)
+    def forward(*args, **kwargs):
+        try:
+            bound = signature.bind(*args, **kwargs)
+        except TypeError as exc:
+            message = str(exc)
+            if message.startswith("multiple values"):
+                message = "got " + message
+            if message.startswith("too many positional"):
+                positional = [param for param in
+                              signature.parameters.values()
+                              if param.kind in (
+                                  param.POSITIONAL_ONLY,
+                                  param.POSITIONAL_OR_KEYWORD)]
+                required = [param for param in positional
+                            if param.default is param.empty]
+                if len(required) < len(positional):
+                    takes = "from %d to %d" % (
+                        len(required), len(positional))
+                else:
+                    takes = "%d" % len(positional)
+                message = (
+                    "takes %s positional argument%s "
+                    "but %d %s given"
+                    % (takes,
+                       "" if len(positional) == 1 else "s",
+                       len(args),
+                       "was" if len(args) == 1 else "were"))
+            if message.startswith(
+                    "missing a required"):
+                # inspect words this differently from
+                # a native call; reword to match one.
+                supplied = set(kwargs)
+                positional = [param for param in
+                              signature.parameters.values()
+                              if param.kind in (
+                                  param.POSITIONAL_ONLY,
+                                  param.POSITIONAL_OR_KEYWORD)]
+                supplied.update(
+                    param.name
+                    for param in positional[:len(args)])
+                missing = [param for param in
+                           signature.parameters.values()
+                           if param.default is param.empty
+                           and param.kind in (
+                               param.POSITIONAL_ONLY,
+                               param.POSITIONAL_OR_KEYWORD,
+                               param.KEYWORD_ONLY)
+                           and param.name not in supplied]
+                keyword_only = [param for param in missing
+                                if param.kind
+                                is param.KEYWORD_ONLY]
+                chosen = [param for param in missing
+                          if param.kind
+                          is not param.KEYWORD_ONLY] \
+                    or keyword_only
+                names = ["'%s'" % param.name
+                         for param in chosen]
+                if len(names) > 1:
+                    listed = ", ".join(names[:-1]) \
+                        + " and " + names[-1]
+                else:
+                    listed = names[0]
+                message = (
+                    "missing %d required %s argument%s: %s"
+                    % (len(chosen),
+                       "keyword-only"
+                       if chosen is keyword_only
+                       else "positional",
+                       "s" if len(chosen) > 1 else "",
+                       listed))
+            raise TypeError(
+                "%s() %s"
+                % (name or check.__qualname__, message)) \
+                from None
+        bound.apply_defaults()
+        return target(*bound.args, **bound.kwargs)
+
+    forward.__signature__ = signature
+    return forward

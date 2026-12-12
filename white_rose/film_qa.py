@@ -41,6 +41,9 @@
 أصلًا. المكتبة القياسية فقط.
 """
 
+from .gate_report import gate_forward as _gate_forward
+
+
 CAMERA_KINDS = ("push-in", "push_in", "drift", "orbit", "pan",
                 "tilt", "zoom", "dolly", "tracking")
 REVEAL_ACTIONS = ("reveal", "appear", "pop-in", "pop_in",
@@ -589,7 +592,7 @@ def critic_text(plan):
             % (plan["round_no"], worst, result["min_score"], verdict))
 
 
-def film_check_report(plan, critic=None):
+def _film_check_report(plan, critic=None):
     """تقرير كامل: فحص اللقطات + الناقد + نص."""
     check = film_qa_check(plan)
     result = {"capability": "edit.film_qa",
@@ -613,6 +616,18 @@ def film_check_report(plan, critic=None):
         result["ok"] = check["ok"] and ccheck["ok"]
     result["text"] = film_check_text(plan, critic)
     return result
+
+
+# Public report bound to the body's own parameter
+# list via gate_forward (audit run 174 fold): a new
+# report kwarg is declared once on the body and
+# reaches callers automatically, with the
+# signature copied and native TypeError wording preserved.
+film_check_report = _gate_forward(
+    _film_check_report, _film_check_report,
+    name="film_check_report")
+film_check_report.__name__ = "film_check_report"
+film_check_report.__qualname__ = "film_check_report"
 
 
 def film_check_text(plan, critic=None):
