@@ -1,0 +1,10 @@
+native Math;
+native JSON;
+native console;
+var frames=[];
+for(var i=0;i<24;i++){
+ var p=2*Math.PI*i/24;
+ var w=Math.sin(p-0.42)+0.08*Math.sin(3*p);
+ frames.push({frame:i,hip:0.5+0.017*Math.cos(2*p-0.62),left:w,right:-w,shoulder:Math.sin(p-0.84)});
+}
+console.log("GAIT="+JSON.stringify(frames));
