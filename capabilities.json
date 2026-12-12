@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 347,
+ "count": 349,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 183,
+  "film": 185,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -561,6 +561,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_sourcecarry.py",
    "sample_output": "examples/sourcecarry_demo.json"
+  },
+  {
+   "id": "film.twocut",
+   "group": "film",
+   "module": "white_rose.twocut",
+   "purpose": "بوابة عقد موجز واحد بقصّتين محليًا: مشاهد الموجز بمعرّفات وترتيب وتوقيت ونص وقيم متطابقة في القصّتين ببصمة محتوى واحدة، وأسلوبان مسمّيان بالضبط بخلفيتين متباعدتين قياسًا، ونسبة تباين نص/خلفية كل أسلوب محسوبة و4.5 على الأقل، ومشاهد تبلط الخط الزمني بلا فجوة أو تداخل أو معرّف مكرر، ونص كل مشهد يلائم الإطار عند مقياس خط أسلوبه، وقصّتان مصيّرتان محليًا فعلًا وبصمتا تصييرهما تختلفان والمحتوى لا يختلف، والتجميع يُشحن حرفيًا مبصومًا وورقة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (twocut dojo-video-agent one brief two cuts same content contrast styles ship auditable)",
+   "inputs": "board{name}, licence, title, scenes, styles, width?, height?, rendered? | title+scenes+styles, accepted?",
+   "doc": "حكم film.twocut على حزمة معلنة.\n\nبحمولة فيها title وscenes وstyles بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_twocut.py",
+   "sample_output": "examples/twocut_demo.json"
+  },
+  {
+   "id": "film.clipgrid",
+   "group": "film",
+   "module": "white_rose.clipgrid",
+   "purpose": "بوابة عقد مصدر طويل إلى شورتات 9:16 معنونة محليًا: مرشحو أفضل خطاف يُختارون جشعًا بلا تداخل داخل المصدر وضمن حدّي مدة وعدد السياسة وكل رفض بسبب، وكل مقطع مختار بتخطيط من ثمانية مناطقها تبلط إطار 9:16، وتعليقات موقوتة بالكلمات مقطعة أربع كلمات على الأكثر داخل مدى المقطع وأول كلمة داخل نافذة خطاف 3 ثوانٍ ونص ملائم لعرض التعليق، وكل مختار يجتاز حد خطاف السياسة ويحمل عنوانًا، ونشر لمنصات معروفة فقط وعند اعتماد السياسة فقط ونشر غير معتمد يحظر، والمجموعة المختارة مصيّرة محليًا فعلًا ورقة اتصال 9:16 مبصومة، والتجميع يُشحن حرفيًا مبصومًا وورقة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (clipgrid clip-grid long source captioned shorts layouts hook policy publishing ship auditable)",
+   "inputs": "board{name}, licence, title, source_duration_s, candidates, policy?, width?, height?, rendered? | title+source_duration_s+candidates, accepted?",
+   "doc": "حكم film.clipgrid على حزمة معلنة.\n\nبحمولة فيها title وsource_duration_s وcandidates\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_clipgrid.py",
+   "sample_output": "examples/clipgrid_demo.json"
   },
   {
    "id": "film.adplan",

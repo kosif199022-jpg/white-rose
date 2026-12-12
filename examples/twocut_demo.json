@@ -1,0 +1,357 @@
+{
+ "capabilities": 349,
+ "sample_application": {
+  "cuts": [
+   {
+    "content_hash": "a0b77126e25c61b6a2adb9d17279cac7e7dab5c1cf25f3d6d34bb2de88bda4ee",
+    "contrast": 15.9206,
+    "render_sha256": "1e981fb5b5323c0a2ae87ec443bf5a368c87bb00c8823198d812b98b37904bad",
+    "style": {
+     "accent": [
+      230,
+      170,
+      60
+     ],
+     "bg": [
+      18,
+      20,
+      38
+     ],
+     "fg": [
+      240,
+      240,
+      235
+     ],
+     "name": "nocturne",
+     "scale": 1.0
+    },
+    "style_hash": "5117e9910b564bfcb644ba2f8273c02d8336c39a05c0d2befe25cf7dee9f48f8"
+   },
+   {
+    "content_hash": "a0b77126e25c61b6a2adb9d17279cac7e7dab5c1cf25f3d6d34bb2de88bda4ee",
+    "contrast": 15.6179,
+    "render_sha256": "21ec6a7ff6aa37db302ab83336e719cb648d2d18c8473a6ed48f3d21970ae451",
+    "style": {
+     "accent": [
+      170,
+      40,
+      40
+     ],
+     "bg": [
+      244,
+      238,
+      226
+     ],
+     "fg": [
+      24,
+      22,
+      20
+     ],
+     "name": "ink-press",
+     "scale": 1.15
+    },
+    "style_hash": "338af3373c94fce3f04722554fb72aef16b5d2266144e85dcc49e2cdcdadc56b"
+   }
+  ],
+  "height": 960,
+  "kind": "twocut-compile",
+  "scenes": [
+   {
+    "end_s": 2.0,
+    "id": "hook",
+    "start_s": 0.0,
+    "text": "One brief",
+    "value": 3.0
+   },
+   {
+    "end_s": 5.0,
+    "id": "proof",
+    "start_s": 2.0,
+    "text": "Two cuts, same truth",
+    "value": 7.0
+   },
+   {
+    "end_s": 6.0,
+    "id": "close",
+    "start_s": 5.0,
+    "text": "Pick your look",
+    "value": 5.0
+   }
+  ],
+  "sha256": "53463685696d3181edf42156e735327b4c19a1764230949ebb523428277dc7e4",
+  "stats": {
+   "bad_span": [],
+   "bg_distance": 365.9836,
+   "content_hash": "a0b77126e25c61b6a2adb9d17279cac7e7dab5c1cf25f3d6d34bb2de88bda4ee",
+   "duplicate_ids": [],
+   "duration_s": 6.0,
+   "empty_text": [],
+   "gaps": [],
+   "low_contrast": [],
+   "overlaps": [],
+   "renders_differ": true,
+   "same_content": true,
+   "scenes": 3,
+   "ship_ready": true,
+   "styles": 2,
+   "text_overflow": [],
+   "unnamed_styles": []
+  },
+  "title": "twocut-demo",
+  "width": 540
+ },
+ "sha256": "e608c4a7dfedf04648911d095e24d6d3a5d247de94688cebfca1730f700c20a7",
+ "twocut_failure": {
+  "by_code": {
+   "twocut-licence": 1,
+   "twocut-low-contrast": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "same-brief",
+    "two-styles",
+    "contrast",
+    "tiling",
+    "fit",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts carry identical scene ids, order, timing, text and",
+     "stage": "same-brief",
+     "status": "covered"
+    },
+    {
+     "note": "exactly two named styles, measurably different backgrounds",
+     "stage": "two-styles",
+     "status": "covered"
+    },
+    {
+     "note": "each style's text/background contrast ratio is computed and ",
+     "stage": "contrast",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the timeline with no gap, overlap or duplicate i",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "every scene's text fits the frame at the style's type scale",
+     "stage": "fit",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts are really rendered locally; the render hashes dif",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "duration_s": 6.0,
+   "same_content": true,
+   "scenes": 3,
+   "ship_ready": false,
+   "styles": 2
+  },
+  "findings": [
+   {
+    "code": "twocut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (PansaLegrand/dojo-video-agent, MIT; one brief, two cuts; house pattern contract-only, host editor outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "twocut-low-contrast",
+    "guarantee": "contrast",
+    "hint": "raise fg/bg contrast to at least 4.5",
+    "message": "contrast below 4.5: ['nocturne:1.29']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "twocut: 2 error(s), 0 warning(s), twocut_ready=False — BLOCKED\ntwocut-licence [error] licence 'MIT' is not contract-only (PansaLegrand/dojo-video-agent, MIT; one brief, two cuts; house pattern contract-only, host editor outside, no code or text copied)\ntwocut-low-contrast [error] contrast below 4.5: ['nocturne:1.29']",
+  "twocut_ready": false,
+  "twocut_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "twocut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "same-brief",
+    "two-styles",
+    "contrast",
+    "tiling",
+    "fit",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts carry identical scene ids, order, timing, text and",
+     "stage": "same-brief",
+     "status": "covered"
+    },
+    {
+     "note": "exactly two named styles, measurably different backgrounds",
+     "stage": "two-styles",
+     "status": "covered"
+    },
+    {
+     "note": "each style's text/background contrast ratio is computed and ",
+     "stage": "contrast",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the timeline with no gap, overlap or duplicate i",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "every scene's text fits the frame at the style's type scale",
+     "stage": "fit",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts are really rendered locally; the render hashes dif",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 6.0,
+   "same_content": true,
+   "scenes": 3,
+   "ship_ready": true,
+   "styles": 2
+  },
+  "findings": [],
+  "ok": true,
+  "text": "twocut: 0 error(s), 0 warning(s), twocut_ready=True — SHIPS",
+  "twocut_ready": true,
+  "twocut_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "twocut_warnings": {
+  "by_code": {
+   "twocut-identical-scale": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "same-brief",
+    "two-styles",
+    "contrast",
+    "tiling",
+    "fit",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts carry identical scene ids, order, timing, text and",
+     "stage": "same-brief",
+     "status": "covered"
+    },
+    {
+     "note": "exactly two named styles, measurably different backgrounds",
+     "stage": "two-styles",
+     "status": "covered"
+    },
+    {
+     "note": "each style's text/background contrast ratio is computed and ",
+     "stage": "contrast",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the timeline with no gap, overlap or duplicate i",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "every scene's text fits the frame at the style's type scale",
+     "stage": "fit",
+     "status": "covered"
+    },
+    {
+     "note": "both cuts are really rendered locally; the render hashes dif",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "duration_s": 6.0,
+   "same_content": true,
+   "scenes": 3,
+   "ship_ready": true,
+   "styles": 2
+  },
+  "findings": [
+   {
+    "code": "twocut-identical-scale",
+    "guarantee": "two-styles",
+    "hint": "vary the type scale between cuts",
+    "message": "both styles share type scale 1.0; the cuts differ by colour only",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "twocut: 0 error(s), 1 warning(s), twocut_ready=True — SHIPS\ntwocut-identical-scale [warning] both styles share type scale 1.0; the cuts differ by colour only",
+  "twocut_ready": true,
+  "twocut_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}

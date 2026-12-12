@@ -399,7 +399,7 @@ class CamkeyGateTests(unittest.TestCase):
 
 class CamkeyRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 349)
+        self.assertEqual(len(core.HANDLERS), 352)
         self.assertIn("film.camkey", core.HANDLERS)
 
     def test_plan_selects(self):

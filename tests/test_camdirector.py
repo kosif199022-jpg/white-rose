@@ -543,7 +543,7 @@ class CamdirectorRegistryTests(unittest.TestCase):
         self.assertIn("film.camdirector",
                       camdirector.INFO)
         if "film.camdirector" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 349)
+            self.assertEqual(len(core.HANDLERS), 352)
             plan = core.plan(
                 "مخرج كاميرا أقنعة تأطير مسرح مسار "
                 "كاميرا camdirector masks framing "
