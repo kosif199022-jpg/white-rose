@@ -314,7 +314,7 @@ class GridinspectGateTests(unittest.TestCase):
 class GridinspectRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.gridinspect", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 329)
+        self.assertEqual(len(core.HANDLERS), 330)
 
     def test_measure_mode(self):
         payload = bundle()

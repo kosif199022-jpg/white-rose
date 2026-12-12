@@ -547,7 +547,7 @@ class FcpbridgeCompileTests(unittest.TestCase):
         with open("examples/fcpbridge_demo.json",
                   encoding="utf-8") as fh:
             demo = json.load(fh)
-        self.assertEqual(demo["capabilities"], 329)
+        self.assertEqual(demo["capabilities"], 330)
         body = {k: v for k, v in demo.items()
                 if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
@@ -573,7 +573,7 @@ class FcpbridgeRegistryTests(unittest.TestCase):
         self.assertIn("film.fcpbridge",
                       fcpbridge.HANDLERS)
         self.assertIn("film.fcpbridge", fcpbridge.INFO)
-        self.assertEqual(len(core.HANDLERS), 329)
+        self.assertEqual(len(core.HANDLERS), 330)
         plan_dict = core.plan(
             "جسر FCPXML زمن كسري دفتر كتابات "
             "fcpbridge fcp-mcp-server")

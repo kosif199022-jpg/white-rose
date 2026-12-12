@@ -672,7 +672,7 @@ class EdljsonCompileTests(unittest.TestCase):
         with open("examples/edljson_demo.json",
                   encoding="utf-8") as fh:
             demo = json.load(fh)
-        self.assertEqual(demo["capabilities"], 329)
+        self.assertEqual(demo["capabilities"], 330)
         body = {k: v for k, v in demo.items()
                 if k != "sha256"}
         digest = hashlib.sha256(json.dumps(
@@ -697,7 +697,7 @@ class EdljsonRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.edljson", edljson.HANDLERS)
         self.assertIn("film.edljson", edljson.INFO)
-        self.assertEqual(len(core.HANDLERS), 329)
+        self.assertEqual(len(core.HANDLERS), 330)
         plan_dict = core.plan(
             "قائمة قرارات تحرير JSON مستند بصمة "
             "سجل لقطات edljson OpenVideo")
