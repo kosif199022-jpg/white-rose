@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 293,
+ "count": 294,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 150,
+  "film": 151,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.beatgrid",
+   "group": "film",
+   "module": "white_rose.beatgrid",
+   "purpose": "بوابة شبكة إيقاع ريل بمحركين: لقطات محلية المصدر فقط تُقطع على شبكة BPM معلنة بانحراف مقاس، وطبقات مربوطة بلقطات بلا تشارك مستوى z وطبقة مرسومة شفافة بألفا، وموسيقى مخفّضة تحت الصوت بتغطية مقاسة، وتعليقات كلمة-كلمة بكلمة مفتاحية تظهر فعلًا، وإطار غلاف ومجسّات لقطة نشطة عند زمن تُتحقق ضد المحسوب، وورقة ريل PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (beatgrid two-engine local reel bpm grid cuts ducking key word cover alpha layers ship auditable)",
+   "inputs": "board{name}, licence, title, shots, layers, duration_s, fps?, bpm?, beat_offset_s?, aspect?, width?, height?, voice?, music?, cover_s?, probes?, captions?, rendered? | title+shots+layers+duration_s, accepted?",
+   "doc": "حكم film.beatgrid على حزمة معلنة.\n\nبحمولة فيها title وshots وlayers وduration_s\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_beatgrid.py",
+   "sample_output": "examples/beatgrid_demo.json"
   },
   {
    "id": "film.mathtrack",
