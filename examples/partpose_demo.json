@@ -1,0 +1,290 @@
+{
+  "capabilities": 382,
+  "partpose_failure": {
+    "by_code": {
+      "partpose-licence": 1,
+      "partpose-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "approved",
+        "cut",
+        "pose",
+        "motion",
+        "ground",
+        "attack",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one approved drawing is the source: a symbol grid plus palet",
+          "stage": "approved",
+          "status": "covered"
+        },
+        {
+          "note": "named parts cut along the drawing's own edges partition the ",
+          "stage": "cut",
+          "status": "covered"
+        },
+        {
+          "note": "idle, move and attack actions pose the parts with integer dx",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "part centroid steps between consecutive frames (and across t",
+          "stage": "motion",
+          "status": "covered"
+        },
+        {
+          "note": "leg parts stay planted: the lowest leg pixel sits on the dec",
+          "stage": "ground",
+          "status": "covered"
+        },
+        {
+          "note": "the attack really reaches: the head part's leading edge exte",
+          "stage": "attack",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, skill text or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "cutting, posing and checks run locally; no account, telemetr",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and project shipped verbatim and hashed; re-render is ",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "attack_reach": 2,
+      "compile_hash": "ee0f092b087e64c4022a93dffc4b32483bced480d82dee51b78381a159df3fb1",
+      "frames": 12,
+      "opaque": 92,
+      "partpose_ready": false,
+      "parts": 6
+    },
+    "findings": [
+      {
+        "code": "partpose-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Limberpix/frames, MIT as Pen documented 2026-12-13; cut one approved drawing into parts and pose them; house pattern contract-only, host skills/samples/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "partpose-local",
+        "guarantee": "local",
+        "hint": "cut and pose locally",
+        "message": "renderer 'cloud-partpose' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "partpose_ready": false,
+    "partpose_verified": true,
+    "text": "partpose: 2 error(s), 0 warning(s), partpose_ready=False — BLOCKED\npartpose-licence [error] licence 'MIT' is not contract-only (Limberpix/frames, MIT as Pen documented 2026-12-13; cut one approved drawing into parts and pose them; house pattern contract-only, host skills/samples/art outside, no code or text copied)\npartpose-local [error] renderer 'cloud-partpose' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "partpose_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "approved",
+        "cut",
+        "pose",
+        "motion",
+        "ground",
+        "attack",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one approved drawing is the source: a symbol grid plus palet",
+          "stage": "approved",
+          "status": "covered"
+        },
+        {
+          "note": "named parts cut along the drawing's own edges partition the ",
+          "stage": "cut",
+          "status": "covered"
+        },
+        {
+          "note": "idle, move and attack actions pose the parts with integer dx",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "part centroid steps between consecutive frames (and across t",
+          "stage": "motion",
+          "status": "covered"
+        },
+        {
+          "note": "leg parts stay planted: the lowest leg pixel sits on the dec",
+          "stage": "ground",
+          "status": "covered"
+        },
+        {
+          "note": "the attack really reaches: the head part's leading edge exte",
+          "stage": "attack",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, skill text or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "cutting, posing and checks run locally; no account, telemetr",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and project shipped verbatim and hashed; re-render is ",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "attack_reach": 2,
+      "compile_hash": "ee0f092b087e64c4022a93dffc4b32483bced480d82dee51b78381a159df3fb1",
+      "frames": 12,
+      "opaque": 92,
+      "partpose_ready": true,
+      "parts": 6
+    },
+    "findings": [],
+    "ok": true,
+    "partpose_ready": true,
+    "partpose_verified": true,
+    "text": "partpose: 0 error(s), 0 warning(s), partpose_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "partpose_warnings": {
+    "by_code": {
+      "partpose-loose-overlap": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "approved",
+        "cut",
+        "pose",
+        "motion",
+        "ground",
+        "attack",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one approved drawing is the source: a symbol grid plus palet",
+          "stage": "approved",
+          "status": "covered"
+        },
+        {
+          "note": "named parts cut along the drawing's own edges partition the ",
+          "stage": "cut",
+          "status": "covered"
+        },
+        {
+          "note": "idle, move and attack actions pose the parts with integer dx",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "part centroid steps between consecutive frames (and across t",
+          "stage": "motion",
+          "status": "covered"
+        },
+        {
+          "note": "leg parts stay planted: the lowest leg pixel sits on the dec",
+          "stage": "ground",
+          "status": "covered"
+        },
+        {
+          "note": "the attack really reaches: the head part's leading edge exte",
+          "stage": "attack",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, skill text or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "cutting, posing and checks run locally; no account, telemetr",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and project shipped verbatim and hashed; re-render is ",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "attack_reach": 2,
+      "compile_hash": "ee0f092b087e64c4022a93dffc4b32483bced480d82dee51b78381a159df3fb1",
+      "frames": 12,
+      "opaque": 92,
+      "partpose_ready": true,
+      "parts": 6
+    },
+    "findings": [
+      {
+        "code": "partpose-loose-overlap",
+        "guarantee": "ship",
+        "hint": "declare a zero overlap ceiling or accept the buried pixels",
+        "message": "overlap ceiling 4 lets parts bury each other; a tight cut poses clean",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "partpose_ready": true,
+    "partpose_verified": true,
+    "text": "partpose: 0 error(s), 1 warning(s), partpose_ready=True — SHIPS\npartpose-loose-overlap [warning] overlap ceiling 4 lets parts bury each other; a tight cut poses clean",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "attack_reach": 2,
+    "compile_hash": "ee0f092b087e64c4022a93dffc4b32483bced480d82dee51b78381a159df3fb1",
+    "frames": 12,
+    "opaque": 92,
+    "outputs": {
+      "project": "partpose/harbour-cat_project.json",
+      "sheet": "partpose/harbour-cat_sheet.png"
+    },
+    "parts": 6,
+    "title": "partpose-harbour-cat-demo"
+  },
+  "sha256": "d7aaae5c511b6dc8d0cb60a062bf6de4c5470dc51aad481b05aa9a90de7de2fe"
+}

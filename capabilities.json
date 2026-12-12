@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 381,
+ "count": 382,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 217,
+  "film": 218,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -969,6 +969,18 @@
    "external_calls": false,
    "payload_examples": "tests/test_tiltstage.py",
    "sample_output": "examples/tiltstage_demo.json"
+  },
+  {
+   "id": "film.partpose",
+   "group": "film",
+   "module": "white_rose.partpose",
+   "purpose": "بوابة قص رسمة معتمدة واحدة إلى أجزاء ووضعها: رسمة معتمدة واحدة مصدرًا بشبكة رموز ولوحة معلنة معتمدة قبل أي قص وغير المعتمدة تحظر، وأجزاء مسماة تقص على حواف الرسمة نفسها وتقسم البكسلات المعتمة تمامًا وكل جزء متصل رباعيًا ودرزات الأجزاء تتبع تغيرات اللون غالبًا، وخمول وحركة وهجوم تضع الأجزاء بإزاحات صحيحة وقلب اختياري وأرباع دورات حول محور معلن وكل إطار يركّب فعلًا، وخطوات مراكز الأجزاء بين الإطارات وعبر درزة الحلقة تحت سقف فلا جزء ينتقل فجأة، وأجزاء الساق مغروسة على خط الأرض المعلن في كل إطار، والهجوم يصل فعلًا وحافة الرأس تتجاوز موضعه المعتمد بأرضية معلنة، وعقد MIT ولا كود ولا نص مهارة ولا رسم مدمج أو منسوخ، وقص ووضع وفحوص محليًا وبلا حساب ولا قياس عن بُعد ولا مولّد مستضاف، والورقة والمشروع يُشحنان حرفيًا مبصومين وإعادة التصيير مطابقة بايتًا ولوحة الألوان المعتمدة محفوظة وورقة وضعيات PNG وبيان وتصدير JSON وCSV قبل الشحن (partpose approved cut pose motion ground attack idle move seam overlap foot plant reach sprite)",
+   "inputs": "board{name}, licence, title, stem, approved, grid, parts, part_names, palette, pivots, leg_parts, head_part, ground_y, actions, ceilings, scale, renderer, pose_licence, account, telemetry, api_key, remote_asset, measures, outputs, compile_hash, rendered? | title+grid, accepted?",
+   "doc": "حكم film.partpose على حزمة معلنة.\n\nبحمولة فيها title وgrid بلا rendered يُجمَّع\nالعقد هنا أولًا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\")؛ حزمة\nداخل مفتاح bundle تُفك أولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": null,
+   "sample_output": null
   },
   {
    "id": "film.adplan",
