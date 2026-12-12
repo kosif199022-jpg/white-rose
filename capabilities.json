@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 369,
+ "count": 371,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 205,
+  "film": 207,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -825,6 +825,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_layoutaudit.py",
    "sample_output": "examples/layoutaudit_demo.json"
+  },
+  {
+   "id": "film.sourcefreeze",
+   "group": "film",
+   "module": "white_rose.sourcefreeze",
+   "purpose": "بوابة تجميد مصادر موجز قبل التصيير: مشاهد الموجز تبلّط الكلي المعلن بالترتيب وكلٌّ يسمي مظهره الشرحي، وكل احتياج لقطة يقارن مرشحين على الأقل ويختار الأعلى درجة أو يبرّر غيره، وكل مرشح يسجل مزوّدًا ورخصة مسموحة والرخص المجهولة تحظر، والملف المختار مجمّد ببصمة تعاد من الملف والمزوّد والرخصة والمدة، وتغطية معاينة المختار (المعايَن على المدة) تلائم العتبة المعلنة، والمصيّر الأساسي والبديل محليان وخدمات التصيير المستضافة المدفوعة تحظر، والتجميع يُشحن حرفيًا مبصومًا ولوحة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (sourcefreeze brief candidates licence frozen audition renderer ship sources freeze)",
+   "inputs": "board{name}, licence, title, scenes, shot_needs, declared_total_s, min_audition_coverage, renderer, fallback_renderer, rendered? | title+shot_needs, accepted?",
+   "doc": "حكم film.sourcefreeze على حزمة معلنة.\n\nبحمولة فيها title وshot_needs بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\")؛ حزمة داخل مفتاح bundle تُفك\nأولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_sourcefreeze.py",
+   "sample_output": "examples/sourcefreeze_demo.json"
+  },
+  {
+   "id": "film.frameclock",
+   "group": "film",
+   "module": "white_rose.frameclock",
+   "purpose": "بوابة صفحة واحدة بساعة افتراضية إطارًا إطارًا: صفحة HTML محلية واحدة بصمتها تعاد وبلا مراجع بعيدة وبلا خطوة بناء، وشبكة إطارات الساعة الافتراضية حتمية وكل الإطارات تعاد من الإطارات بالثانية والمدة، وكل إطار ملتقط محليًا بلا ساقط وحجم المخرج يطابق منفذ عرض الصفحة، وفحوص النص المبتور والحجب والإيقاع جرت بصفر أخطاء غير محلولة ومكوث النص كافٍ، وورقة تماس اللقطات تغطي كل مشهد وبصمتها تعاد، وإعادة التصيير الجزئية تلمس المدى المتغير وحشوه فقط والمقاطع المعاد استخدامها مطابقة بايتًا، وصفر اعتمادات معلنة وبلا حساب وبلا قياس عن بُعد ومشفّر محلي والتصيير المستضاف المدفوع يحظر، والتجميع يُشحن حرفيًا مبصومًا ولوحة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (frameclock page clock capture selfcheck snapshot rerender local ship virtual clock frames)",
+   "inputs": "board{name}, licence, title, page, fps, duration_s, scenes, capture, output, self_checks, texts, snapshots, change, segments, encoder, rendered? | title+page, accepted?",
+   "doc": "حكم film.frameclock على حزمة معلنة.\n\nبحمولة فيها title وpage بلا rendered يُجمَّع\nالعقد هنا أولًا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\")؛ حزمة\nداخل مفتاح bundle تُفك أولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_frameclock.py",
+   "sample_output": "examples/frameclock_demo.json"
   },
   {
    "id": "film.adplan",
