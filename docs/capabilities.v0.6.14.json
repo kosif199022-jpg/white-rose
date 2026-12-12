@@ -63,6 +63,13 @@
     "external_calls": false
   },
   {
+    "id": "film.mathtrack",
+    "purpose": "بوابة الخط الزمني لدرس الرياضيات: مسارات وسائط وLaTeX ورسم بياني وأشكال وصوت وتعليقات بمقاطع لا تتداخل على مسار واحد وتبقى داخل المدة، وLaTeX متوازن الأقواس والدولار، ودالة f(x) تُعايَن بمقيّم مقيّد فيُحسب مدى y والتفرد، وتعديلات سرعة صادقة مع حفظ النغمة، ومجسّات مقطع نشط عند زمن تُتحقق ضد المحسوب، وورقة مسارات PNG وممرات SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (mathtrack math lesson timeline tracks clips latex graph function sample speed pitch probe ship auditable)",
+    "inputs": "board{name}, licence, title, tracks, clips, duration_s, fps?, probes?, captions?, rendered? | title+tracks+clips+duration_s, accepted?",
+    "status": "implemented_unverified",
+    "external_calls": false
+  },
+  {
     "id": "film.isostory",
     "purpose": "بوابة قصة المخطط الأيزومتري: ممثلون على أرضية أيزومترية أو مسطحة بإسقاط محسوب وخطوات مرتبة رسائلها تسافر بين الممثلين بجانب سرد ومقاييس مصدرية، ومخطط story أو flowchart أو architecture أو sankey مع وصولية من أول ممثل وحفظ تدفق عند العقد الوسيطة، وتخطيط phone أو chat أو wide تتسع له الأرضية واحترام تقليل الحركة ومجسّات خطوة عند زمن تُتحقق ضد المحسوب، وورقة أرضية PNG ومعينات SVG وتقرير مجمع بالنوع وبيان وتصدير JSON وCSV قبل الشحن (isostory isometric diagram story actors floor projection steps travelling message narration flowchart architecture sankey reachable conservation layout reduced motion probe ship auditable)",
     "inputs": "board{name}, licence, title, actors, steps, duration_s, diagram?, view?, layout?, reduced_motion?, flows?, probes?, captions?, rendered? | title+actors+steps+duration_s, accepted?",
