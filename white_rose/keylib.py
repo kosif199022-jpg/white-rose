@@ -54,7 +54,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -663,12 +663,7 @@ def keylib_plan(d):
                       _evaluate, d)
 
 
-def keylib_check(plan):
-    """تحقق من قاموس :func:`keylib_plan`؛ النتائج معاد
-    اشتقاقها ولا تُؤخذ من الخطة."""
-    return _gate_check("keylib", "a", _evaluate,
-                       keylib_coverage, plan)
-
+keylib_check = _gate_check_fn("keylib", "a", _evaluate, "keylib_coverage", doc='تحقق من قاموس :func:`keylib_plan`؛ النتائج معاد\n    اشتقاقها ولا تُؤخذ من الخطة.')
 
 keylib_report = _gate_report_fn(
     "keylib", keylib_check,

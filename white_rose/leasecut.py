@@ -62,7 +62,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1169,13 +1169,7 @@ def leasecut_plan(d):
                       _leasecut_evaluate, d)
 
 
-def leasecut_check(plan):
-    """تتحقق من قاموس :func:`leasecut_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("leasecut", "a",
-                       _leasecut_evaluate,
-                       leasecut_coverage, plan)
-
+leasecut_check = _gate_check_fn("leasecut", "a", _leasecut_evaluate, "leasecut_coverage", doc='تتحقق من قاموس :func:`leasecut_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 leasecut_report = _gate_report_fn(
     "leasecut", leasecut_check,

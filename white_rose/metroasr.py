@@ -37,7 +37,7 @@ import io
 import json
 import math
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -566,12 +566,7 @@ def metro_plan(d):
                       _metro_evaluate, d)
 
 
-def metro_check(plan):
-    """Validate a :func:`metro_plan` dict; findings are
-    re-derived, never trusted from the plan."""
-    return _gate_check("metro", "a", _metro_evaluate,
-                       metro_coverage, plan)
-
+metro_check = _gate_check_fn("metro", "a", _metro_evaluate, "metro_coverage", doc='Validate a :func:`metro_plan` dict; findings are\n    re-derived, never trusted from the plan.')
 
 metro_report = _gate_report_fn("metro", metro_check)
 

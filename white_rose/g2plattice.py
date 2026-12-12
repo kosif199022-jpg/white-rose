@@ -52,7 +52,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -507,12 +507,7 @@ def g2p_plan(d):
                       _evaluate, d)
 
 
-def g2p_check(plan):
-    """تحقق من قاموس :func:`g2p_plan`؛ النتائج معاد
-    اشتقاقها ولا تُؤخذ من الخطة."""
-    return _gate_check("g2p", "a", _evaluate,
-                       g2p_coverage, plan)
-
+g2p_check = _gate_check_fn("g2p", "a", _evaluate, "g2p_coverage", doc='تحقق من قاموس :func:`g2p_plan`؛ النتائج معاد\n    اشتقاقها ولا تُؤخذ من الخطة.')
 
 g2p_report = _gate_report_fn(
     "g2p", g2p_check,

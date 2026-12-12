@@ -52,7 +52,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -922,12 +922,7 @@ def openscreen_plan(d):
                       _evaluate, d)
 
 
-def openscreen_check(plan):
-    """Validate an :func:`openscreen_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("openscreen", "an", _evaluate,
-                       openscreen_coverage, plan)
-
+openscreen_check = _gate_check_fn("openscreen", "an", _evaluate, "openscreen_coverage", doc='Validate an :func:`openscreen_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 openscreen_report = _gate_report_fn("openscreen", openscreen_check)
 

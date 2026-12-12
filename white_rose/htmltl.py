@@ -49,7 +49,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -925,13 +925,7 @@ def htmltl_plan(d):
                       _htmltl_evaluate, d)
 
 
-def htmltl_check(plan):
-    """تتحقق من قاموس :func:`htmltl_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("htmltl", "an",
-                       _htmltl_evaluate,
-                       htmltl_coverage, plan)
-
+htmltl_check = _gate_check_fn("htmltl", "an", _htmltl_evaluate, "htmltl_coverage", doc='تتحقق من قاموس :func:`htmltl_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 htmltl_report = _gate_report_fn(
     "htmltl", htmltl_check,

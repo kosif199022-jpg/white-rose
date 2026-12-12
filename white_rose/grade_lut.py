@@ -37,7 +37,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -445,11 +445,7 @@ def grade_lut_plan(bundle):
                       _evaluate, bundle)
 
 
-def grade_lut_check(plan):
-    """تحقق من قاموس grade_lut_plan؛ النتائج تُشتق من جديد."""
-    return _gate_check("grade_lut", "a", _evaluate,
-                       grade_lut_coverage, plan)
-
+grade_lut_check = _gate_check_fn("grade_lut", "a", _evaluate, "grade_lut_coverage", doc='تحقق من قاموس grade_lut_plan؛ النتائج تُشتق من جديد.')
 
 grade_lut_report = _gate_report_fn(
     "grade_lut", grade_lut_check,

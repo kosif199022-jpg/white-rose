@@ -20,7 +20,7 @@ import re
 from datetime import datetime, timezone
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_apply_accepted as _gate_apply_accepted
@@ -295,10 +295,7 @@ def msgqueue_plan(d):
     return _gate_plan("msgqueue", _normalise, _evaluate, d)
 
 
-def msgqueue_check(plan):
-    return _gate_check("msgqueue", "a", _evaluate,
-                       msgqueue_coverage, plan)
-
+msgqueue_check = _gate_check_fn("msgqueue", "a", _evaluate, "msgqueue_coverage")
 
 msgqueue_report = _gate_report_fn(
     "msgqueue", msgqueue_check,

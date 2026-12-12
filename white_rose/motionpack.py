@@ -63,7 +63,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1175,13 +1175,7 @@ def motionpack_plan(d):
                       _motionpack_evaluate, d)
 
 
-def motionpack_check(plan):
-    """تتحقق من قاموس :func:`motionpack_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("motionpack", "a",
-                       _motionpack_evaluate,
-                       motionpack_coverage, plan)
-
+motionpack_check = _gate_check_fn("motionpack", "a", _motionpack_evaluate, "motionpack_coverage", doc='تتحقق من قاموس :func:`motionpack_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 motionpack_report = _gate_report_fn(
     "motionpack", motionpack_check,

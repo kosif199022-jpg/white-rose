@@ -34,7 +34,7 @@ import json
 import math
 
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -614,12 +614,7 @@ def gridinspect_plan(bundle):
                       _evaluate, bundle)
 
 
-def gridinspect_check(plan):
-    """Validate a :func:`gridinspect_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("gridinspect", "a", _evaluate,
-                       gridinspect_coverage, plan)
-
+gridinspect_check = _gate_check_fn("gridinspect", "a", _evaluate, "gridinspect_coverage", doc='Validate a :func:`gridinspect_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 gridinspect_report = _gate_report_fn("gridinspect", gridinspect_check)
 

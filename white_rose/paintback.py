@@ -39,7 +39,7 @@ import io
 import json
 import re
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -608,12 +608,7 @@ def paintback_plan(d):
                       _evaluate, d)
 
 
-def paintback_check(plan):
-    """Validate a :func:`paintback_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("paintback", "a", _evaluate,
-                       paintback_coverage, plan)
-
+paintback_check = _gate_check_fn("paintback", "a", _evaluate, "paintback_coverage", doc='Validate a :func:`paintback_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 paintback_report = _gate_report_fn("paintback", paintback_check)
 

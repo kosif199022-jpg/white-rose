@@ -68,7 +68,7 @@ white_rose لم يجد شيئًا): ``film.motionpack``
 """
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -770,13 +770,7 @@ def movelib_plan(d):
                       _movelib_evaluate, d)
 
 
-def movelib_check(plan):
-    """تتحقق من قاموس :func:`movelib_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("movelib", "a",
-                       _movelib_evaluate,
-                       movelib_coverage, plan)
-
+movelib_check = _gate_check_fn("movelib", "a", _movelib_evaluate, "movelib_coverage", doc='تتحقق من قاموس :func:`movelib_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 movelib_report = _gate_report_fn(
     "movelib", movelib_check,

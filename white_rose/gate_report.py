@@ -207,6 +207,20 @@ collapse`` حتى ``4bfd0b7``؛ في القلم 172 ربطًا):
 لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
 مطابقة حرفيًا (بصمة 167 دالة قبل/بعد الطيّ
 متطابقة).
+
+تدقيق gate-check factory (2026-12-12، مقابل
+شريحة القلم run 198 ``audit198 gate check
+factory`` حتى ``f66ef6c``): أجسام ``*_check``
+المفوّضة المتبقية (169 جسمًا عبر وحدات
+البوابات) طُويت في مصنع :func:`gate_check_fn`
+أدناه؛ كل بوابة تربط نوعها وأداتها ومقيّمها
+مرة واحدة وتحتفظ باسم فحصها وتوثيقه ووحدته
+حرفيًا، والتغطية تُحلّ بالاسم في وحدة البوابة
+وقت الاستدعاء كما حلّتها الأجسام الأصلية
+(كل تغطية معرّفة بعد فحصها)، وصياغة
+``not a/an <kind>_plan dict`` محفوظة. لا قدرة
+جديدة — إعادة تنظيم داخلية بمخرجات مطابقة
+حرفيًا (لقطة 169 فحصًا قبل/بعد الطيّ متطابقة).
 """
 
 import math as _math
@@ -372,6 +386,41 @@ def gate_check(kind, article, evaluate, coverage, plan,
             prefix + "_verified": verified,
             "facts": facts,
             "coverage": coverage()}
+
+
+def gate_check_fn(kind, article, evaluate, coverage,
+                  doc=None, ready_prefix=None,
+                  plan_name=None, name=None):
+    """مصنع فحوص ``*_check`` المُقَولبة (تدقيق
+    القلم 198): كل بوابة تربط نوعها/أداتها/
+    مقيّمها مرة واحدة وتحصل على تحقق النتائج
+    المُشتقة من جديد المشترك، محتفظة باسمها
+    وتوثيقها ووحدتها. ``coverage`` اسم دالة
+    التغطية في وحدة البوابة (أو الدالة نفسها)
+    ويُحلّ بالاسم وقت الاستدعاء بالضبط كما
+    حلّته الأجسام المفوّضة الأصلية، فترتيب
+    التعريف حر. ``ready_prefix``/``plan_name``
+    لبوابة vad وحدها."""
+    def check(plan):
+        cov = coverage
+        if isinstance(cov, str):
+            namespace = _sys.modules[
+                evaluate.__module__].__dict__
+            try:
+                cov = namespace[cov]
+            except KeyError as exc:
+                raise NameError(
+                    "name %r is not defined"
+                    % (exc.args[0],)) from None
+        return gate_check(kind, article, evaluate,
+                          cov, plan,
+                          ready_prefix=ready_prefix,
+                          plan_name=plan_name)
+    check.__name__ = name or (kind + "_check")
+    check.__qualname__ = check.__name__
+    check.__doc__ = doc
+    check.__module__ = evaluate.__module__
+    return check
 
 
 def gate_apply_accepted(prefix, raw, accepted,
