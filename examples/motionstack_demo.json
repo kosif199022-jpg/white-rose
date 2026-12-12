@@ -1,0 +1,494 @@
+{
+ "capabilities": 343,
+ "motionstack_failure": {
+  "by_code": {
+   "motionstack-licence": 1,
+   "motionstack-wrong-stack": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "stack",
+    "tokens",
+    "reduced",
+    "catalog",
+    "skills",
+    "audit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every job declares target and motion job, and its stack equa",
+     "stage": "stack",
+     "status": "covered"
+    },
+    {
+     "note": "timing tokens ordered micro<standard<emphasis, easing is a v",
+     "stage": "tokens",
+     "status": "covered"
+    },
+    {
+     "note": "reduced-motion behaviour declared, honours prefers-reduced-m",
+     "stage": "reduced",
+     "status": "covered"
+    },
+    {
+     "note": "every used stack has a catalog entry linking its primary sou",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "installed skills are scanned, hashed, installed only for a d",
+     "stage": "skills",
+     "status": "covered"
+    },
+    {
+     "note": "web-motion audit covers animation, transition, scroll, hover",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "rubric average >= 4 with no axis under 3, hashed capture per",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "catalog": 4,
+   "jobs": 4,
+   "rubric_avg": 4.4,
+   "ship_ready": false,
+   "skills": 2,
+   "stacks": [
+    "gsap",
+    "lottie",
+    "motion"
+   ]
+  },
+  "findings": [
+   {
+    "code": "motionstack-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'CC0-1.0' is not contract-only (frankxai/awesome-motion-design-agent-skills, CC0-1.0; motion-stack choice contract; house pattern contract-only, hosts/runtimes outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "motionstack-wrong-stack",
+    "guarantee": "stack",
+    "hint": "use motionstack_recommend for the target",
+    "message": "stack is not the computed recommendation ['reel:gsap!=remotion']",
+    "severity": "error"
+   }
+  ],
+  "motionstack_ready": false,
+  "motionstack_verified": true,
+  "ok": false,
+  "text": "motionstack: 2 error(s), 0 warning(s), motionstack_ready=False — BLOCKED\nmotionstack-licence [error] licence 'CC0-1.0' is not contract-only (frankxai/awesome-motion-design-agent-skills, CC0-1.0; motion-stack choice contract; house pattern contract-only, hosts/runtimes outside, no code or text copied)\nmotionstack-wrong-stack [error] stack is not the computed recommendation ['reel:gsap!=remotion']",
+  "waived": [],
+  "warnings": 0
+ },
+ "motionstack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "stack",
+    "tokens",
+    "reduced",
+    "catalog",
+    "skills",
+    "audit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every job declares target and motion job, and its stack equa",
+     "stage": "stack",
+     "status": "covered"
+    },
+    {
+     "note": "timing tokens ordered micro<standard<emphasis, easing is a v",
+     "stage": "tokens",
+     "status": "covered"
+    },
+    {
+     "note": "reduced-motion behaviour declared, honours prefers-reduced-m",
+     "stage": "reduced",
+     "status": "covered"
+    },
+    {
+     "note": "every used stack has a catalog entry linking its primary sou",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "installed skills are scanned, hashed, installed only for a d",
+     "stage": "skills",
+     "status": "covered"
+    },
+    {
+     "note": "web-motion audit covers animation, transition, scroll, hover",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "rubric average >= 4 with no axis under 3, hashed capture per",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "catalog": 4,
+   "jobs": 4,
+   "rubric_avg": 4.4,
+   "ship_ready": true,
+   "skills": 2,
+   "stacks": [
+    "gsap",
+    "lottie",
+    "motion",
+    "remotion"
+   ]
+  },
+  "findings": [],
+  "motionstack_ready": true,
+  "motionstack_verified": true,
+  "ok": true,
+  "text": "motionstack: 0 error(s), 0 warning(s), motionstack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "motionstack_warnings": {
+  "by_code": {
+   "motionstack-warn-skill": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "stack",
+    "tokens",
+    "reduced",
+    "catalog",
+    "skills",
+    "audit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every job declares target and motion job, and its stack equa",
+     "stage": "stack",
+     "status": "covered"
+    },
+    {
+     "note": "timing tokens ordered micro<standard<emphasis, easing is a v",
+     "stage": "tokens",
+     "status": "covered"
+    },
+    {
+     "note": "reduced-motion behaviour declared, honours prefers-reduced-m",
+     "stage": "reduced",
+     "status": "covered"
+    },
+    {
+     "note": "every used stack has a catalog entry linking its primary sou",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "installed skills are scanned, hashed, installed only for a d",
+     "stage": "skills",
+     "status": "covered"
+    },
+    {
+     "note": "web-motion audit covers animation, transition, scroll, hover",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "rubric average >= 4 with no axis under 3, hashed capture per",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "catalog": 4,
+   "jobs": 4,
+   "rubric_avg": 4.4,
+   "ship_ready": true,
+   "skills": 2,
+   "stacks": [
+    "gsap",
+    "lottie",
+    "motion",
+    "remotion"
+   ]
+  },
+  "findings": [
+   {
+    "code": "motionstack-warn-skill",
+    "guarantee": "skills",
+    "hint": "review the scanner warnings",
+    "message": "skills scanned with warnings ['motion-director']",
+    "severity": "warning"
+   }
+  ],
+  "motionstack_ready": true,
+  "motionstack_verified": true,
+  "ok": true,
+  "text": "motionstack: 0 error(s), 1 warning(s), motionstack_ready=True — SHIPS\nmotionstack-warn-skill [warning] skills scanned with warnings ['motion-director']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "as_of": "2026-12-12",
+  "audit": [
+   {
+    "check": "animation",
+    "evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+    "status": "pass"
+   },
+   {
+    "check": "transition",
+    "evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000008",
+    "status": "pass"
+   },
+   {
+    "check": "scroll",
+    "evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000009",
+    "status": "pass"
+   },
+   {
+    "check": "hover",
+    "evidence_sha256": "000000000000000000000000000000000000000000000000000000000000000a",
+    "status": "pass"
+   },
+   {
+    "check": "reduced-motion",
+    "evidence_sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+    "status": "pass"
+   },
+   {
+    "check": "performance",
+    "evidence_sha256": "000000000000000000000000000000000000000000000000000000000000000c",
+    "status": "pass"
+   }
+  ],
+  "captures": [
+   {
+    "job_id": "ui-state",
+    "kind": "video",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000015"
+   },
+   {
+    "job_id": "hero-scroll",
+    "kind": "video",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000016"
+   },
+   {
+    "job_id": "reel",
+    "kind": "video",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000017"
+   },
+   {
+    "job_id": "loop",
+    "kind": "video",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000018"
+   }
+  ],
+  "catalog": [
+   {
+    "licence": "MIT",
+    "name": "Motion",
+    "pulse_date": "2026-12-01",
+    "source_url": "https://example.org/motion",
+    "stack": "motion"
+   },
+   {
+    "licence": "MIT",
+    "name": "GSAP",
+    "pulse_date": "2026-12-01",
+    "source_url": "https://example.org/gsap",
+    "stack": "gsap"
+   },
+   {
+    "licence": "MIT",
+    "name": "Remotion",
+    "pulse_date": "2026-12-01",
+    "source_url": "https://example.org/remotion",
+    "stack": "remotion"
+   },
+   {
+    "licence": "MIT",
+    "name": "Lottie",
+    "pulse_date": "2026-12-01",
+    "source_url": "https://example.org/lottie",
+    "stack": "lottie"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "ui-state",
+    "interactive": false,
+    "job": "explain-state",
+    "rationale": "layout transitions in React UI",
+    "recommended": "motion",
+    "scroll": false,
+    "spatial": false,
+    "stack": "motion",
+    "target": "product-ui"
+   },
+   {
+    "id": "hero-scroll",
+    "interactive": false,
+    "job": "guide-attention",
+    "rationale": "scroll choreography timeline",
+    "recommended": "gsap",
+    "scroll": true,
+    "spatial": false,
+    "stack": "gsap",
+    "target": "landing-page"
+   },
+   {
+    "id": "reel",
+    "interactive": false,
+    "job": "express-brand",
+    "rationale": "deterministic rendered video",
+    "recommended": "remotion",
+    "scroll": false,
+    "spatial": false,
+    "stack": "remotion",
+    "target": "social-video"
+   },
+   {
+    "id": "loop",
+    "interactive": false,
+    "job": "delight",
+    "rationale": "portable vector loop",
+    "recommended": "lottie",
+    "scroll": false,
+    "spatial": false,
+    "stack": "lottie",
+    "target": "embedded-asset"
+   }
+  ],
+  "probes": [
+   {
+    "expect_stack": "remotion",
+    "job_id": "reel"
+   },
+   {
+    "expect_stack": "lottie",
+    "job_id": "loop"
+   }
+  ],
+  "rubric": {
+   "choreography": 4.0,
+   "easing": 4.0,
+   "performance": 4.0,
+   "reduced-motion": 5.0,
+   "timing": 5.0
+  },
+  "sha256": "c8618297a176b762af2ed595d1fdac5d46c8fe2ff9a1056a1325420a9d2f6384",
+  "skills": [
+   {
+    "install_target": ".agents/skills/motion-director",
+    "job_id": "ui-state",
+    "name": "motion-director",
+    "scanned": true,
+    "skill_md_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "verdict": "pass"
+   },
+   {
+    "install_target": ".agents/skills/web-motion-auditor",
+    "job_id": "hero-scroll",
+    "name": "web-motion-auditor",
+    "scanned": true,
+    "skill_md_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "verdict": "pass"
+   }
+  ],
+  "stats": {
+   "audit_checks": 6,
+   "bad_audit": [],
+   "bad_captures": [],
+   "bad_catalog": [],
+   "bad_jobs": [],
+   "bad_reduced": [],
+   "bad_rubric": [],
+   "bad_skills": [],
+   "bad_tokens": [],
+   "catalog": 4,
+   "ease_mid": 0.961383,
+   "jobs": 4,
+   "missing_audit": [],
+   "missing_captures": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "rubric_avg": 4.4,
+   "ship_ready": true,
+   "skills": 2,
+   "stacks": [
+    "gsap",
+    "lottie",
+    "motion",
+    "remotion"
+   ],
+   "stale_pulse": [],
+   "uncovered_stacks": [],
+   "warn_skills": [],
+   "wrong_stack": []
+  },
+  "title": "motionstack-demo",
+  "tokens": {
+   "easing_bezier": [
+    0.22,
+    1.0,
+    0.36,
+    1.0
+   ],
+   "reduced_motion": {
+    "honours_prefers": true,
+    "max_ms": 150.0,
+    "mode": "crossfade"
+   },
+   "stagger_ms": 40.0,
+   "timing_ms": {
+    "emphasis": 700.0,
+    "micro": 120.0,
+    "standard": 300.0
+   }
+  }
+ },
+ "sha256": "da08f187adbffba43750a2b8cfd0c95b91bae06f26d87fd90114055b80517d7b"
+}
