@@ -510,7 +510,7 @@ class BestcutRegistryTests(unittest.TestCase):
         self.assertIn("film.bestcut", bestcut.HANDLERS)
         self.assertIn("film.bestcut", bestcut.INFO)
         if "film.bestcut" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 355)
+            self.assertEqual(len(core.HANDLERS), 359)
             plan = core.plan(
                 "أفضل لحظات اختيار مرشحون درجة ترتيب "
                 "محمي bestcut cutpoint")
