@@ -1,0 +1,403 @@
+{
+ "capabilities": 349,
+ "clipgrid_failure": {
+  "by_code": {
+   "clipgrid-licence": 1,
+   "clipgrid-publish-unapproved": 1
+  },
+  "clipgrid_ready": false,
+  "clipgrid_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "selection",
+    "layouts",
+    "captions",
+    "hook",
+    "policy",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "best-hook candidates selected greedily, non-overlapping, ins",
+     "stage": "selection",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip uses one of the eight layouts whose regio",
+     "stage": "layouts",
+     "status": "covered"
+    },
+    {
+     "note": "word-timed captions chunked at most four words, inside the c",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "every selected clip clears the policy minimum hook score and",
+     "stage": "hook",
+     "status": "covered"
+    },
+    {
+     "note": "publishing only to known platforms and only when the policy ",
+     "stage": "policy",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "candidates": 5,
+   "mean_hook": 86.5,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "clipgrid-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Aashish-po/clip-grid, MIT; long source to captioned 9:16 shorts, 8 layouts, policy publishing; house pattern contract-only, host app outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "clipgrid-publish-unapproved",
+    "guarantee": "policy",
+    "hint": "approve publishing and name known platforms, or do not publish",
+    "message": "publishing requested without approval or with unknown platforms []",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "clipgrid: 2 error(s), 0 warning(s), clipgrid_ready=False — BLOCKED\nclipgrid-licence [error] licence 'MIT' is not contract-only (Aashish-po/clip-grid, MIT; long source to captioned 9:16 shorts, 8 layouts, policy publishing; house pattern contract-only, host app outside, no code or text copied)\nclipgrid-publish-unapproved [error] publishing requested without approval or with unknown platforms []",
+  "waived": [],
+  "warnings": 0
+ },
+ "clipgrid_success": {
+  "by_code": {},
+  "clipgrid_ready": true,
+  "clipgrid_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "selection",
+    "layouts",
+    "captions",
+    "hook",
+    "policy",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "best-hook candidates selected greedily, non-overlapping, ins",
+     "stage": "selection",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip uses one of the eight layouts whose regio",
+     "stage": "layouts",
+     "status": "covered"
+    },
+    {
+     "note": "word-timed captions chunked at most four words, inside the c",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "every selected clip clears the policy minimum hook score and",
+     "stage": "hook",
+     "status": "covered"
+    },
+    {
+     "note": "publishing only to known platforms and only when the policy ",
+     "stage": "policy",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "candidates": 5,
+   "mean_hook": 86.5,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "clipgrid: 0 error(s), 0 warning(s), clipgrid_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "clipgrid_warnings": {
+  "by_code": {
+   "clipgrid-single-layout": 1
+  },
+  "clipgrid_ready": true,
+  "clipgrid_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "selection",
+    "layouts",
+    "captions",
+    "hook",
+    "policy",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, source duration and contract-only licence declared; a",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "best-hook candidates selected greedily, non-overlapping, ins",
+     "stage": "selection",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip uses one of the eight layouts whose regio",
+     "stage": "layouts",
+     "status": "covered"
+    },
+    {
+     "note": "word-timed captions chunked at most four words, inside the c",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "every selected clip clears the policy minimum hook score and",
+     "stage": "hook",
+     "status": "covered"
+    },
+    {
+     "note": "publishing only to known platforms and only when the policy ",
+     "stage": "policy",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "candidates": 5,
+   "mean_hook": 86.5,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "clipgrid-single-layout",
+    "guarantee": "layouts",
+    "hint": "vary layouts across the shorts",
+    "message": "all 2 selected clips use layout face-top",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "clipgrid: 0 error(s), 1 warning(s), clipgrid_ready=True — SHIPS\nclipgrid-single-layout [warning] all 2 selected clips use layout face-top",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "height": 960,
+  "kind": "clipgrid-compile",
+  "policy": {
+   "approved": true,
+   "max_clips": 5,
+   "max_s": 60.0,
+   "min_hook": 50.0,
+   "min_s": 10.0,
+   "platforms": [
+    "tiktok",
+    "youtube-shorts"
+   ],
+   "publish": true
+  },
+  "rejected": [
+   {
+    "hook": 99.0,
+    "id": "e",
+    "reason": "too-long"
+   },
+   {
+    "hook": 88.0,
+    "id": "b",
+    "reason": "overlaps-selected"
+   },
+   {
+    "hook": 20.0,
+    "id": "d",
+    "reason": "below-min-hook"
+   }
+  ],
+  "render_sha256": "73c3e8d2ee2f51092c288dfced4cbbbd7a24f8025f7bc16538ccada0daacb5a9",
+  "selected": [
+   {
+    "caption_style": "bounce",
+    "chunks": [
+     {
+      "chars": 27,
+      "end_s": 2.1,
+      "fits": true,
+      "start_s": 0.2,
+      "text": "this changes everything you",
+      "words": 4
+     },
+     {
+      "chars": 10,
+      "end_s": 3.1,
+      "fits": true,
+      "start_s": 2.2,
+      "text": "know today",
+      "words": 2
+     }
+    ],
+    "duration_s": 30.0,
+    "end_s": 130.0,
+    "hook": 92.0,
+    "id": "a",
+    "layout": "face-top",
+    "regions": [
+     {
+      "h": 384,
+      "name": "face",
+      "w": 540,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "h": 576,
+      "name": "scene",
+      "w": 540,
+      "x": 0,
+      "y": 384
+     }
+    ],
+    "start_s": 100.0,
+    "title": "Hook A",
+    "words": 6
+   },
+   {
+    "caption_style": "hype",
+    "chunks": [
+     {
+      "chars": 26,
+      "end_s": 2.1,
+      "fits": true,
+      "start_s": 0.2,
+      "text": "second strong moment lands",
+      "words": 4
+     },
+     {
+      "chars": 8,
+      "end_s": 3.1,
+      "fits": true,
+      "start_s": 2.2,
+      "text": "here now",
+      "words": 2
+     }
+    ],
+    "duration_s": 40.0,
+    "end_s": 340.0,
+    "hook": 81.0,
+    "id": "c",
+    "layout": "caption-band",
+    "regions": [
+     {
+      "h": 768,
+      "name": "video",
+      "w": 540,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "h": 192,
+      "name": "caption",
+      "w": 540,
+      "x": 0,
+      "y": 768
+     }
+    ],
+    "start_s": 300.0,
+    "title": "Hook C",
+    "words": 6
+   }
+  ],
+  "sha256": "feb9c3e2ae62f7daf3e144edb8b7385a496a7f3317d3e52b3466217233bce39b",
+  "source_duration_s": 1800.0,
+  "stats": {
+   "candidates": 5,
+   "duplicate_ids": [],
+   "layouts_used": [
+    "caption-band",
+    "face-top"
+   ],
+   "mean_hook": 86.5,
+   "publish": true,
+   "publish_blocked": false,
+   "rejected": 3,
+   "selected": 2,
+   "selected_s": 70.0,
+   "ship_ready": true,
+   "unknown_platforms": []
+  },
+  "title": "clipgrid-demo",
+  "width": 540
+ },
+ "sha256": "ca29c25a820b9695c7a69e5357ce4eadebff2ed4b978ecf29390a65882851f47"
+}
