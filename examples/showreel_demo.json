@@ -1,0 +1,514 @@
+{
+ "capabilities": 339,
+ "sample_application": {
+  "assets": [
+   {
+    "id": "dial-local",
+    "local_only": true,
+    "remote": false,
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   {
+    "id": "font-local",
+    "local_only": true,
+    "remote": false,
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "scene": "hook",
+    "start_s": 0.0,
+    "text": "The tide log writes itself"
+   },
+   {
+    "end_s": 6.0,
+    "scene": "reveal",
+    "start_s": 3.0,
+    "text": "Panels reveal the day"
+   },
+   {
+    "end_s": 9.0,
+    "scene": "dial",
+    "start_s": 6.0,
+    "text": "The dial shows the tide"
+   },
+   {
+    "end_s": 12.0,
+    "scene": "close",
+    "start_s": 9.0,
+    "text": "Start free today"
+   }
+  ],
+  "capture": {
+   "device_scale": 2.0,
+   "dropped_frames": 0,
+   "duplicated_frames": 0,
+   "frame_count": 288,
+   "frame_ranges": [
+    {
+     "end": 143,
+     "seek_end_s": 5.958333,
+     "seek_start_s": 0.0,
+     "start": 0
+    },
+    {
+     "end": 287,
+     "seek_end_s": 11.958333,
+     "seek_start_s": 6.0,
+     "start": 144
+    }
+   ],
+   "seek": "frame/fps",
+   "viewport_height": 960.0,
+   "viewport_width": 540.0
+  },
+  "checkpoints": [
+   {
+    "approved": true,
+    "approved_before_capture": true,
+    "id": "cp-outline",
+    "kind": "outline"
+   },
+   {
+    "approved": true,
+    "approved_before_capture": true,
+    "id": "cp-script",
+    "kind": "script"
+   },
+   {
+    "approved": true,
+    "approved_before_capture": true,
+    "id": "cp-theme",
+    "kind": "theme"
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "aspect": "9:16",
+    "height": 1920,
+    "kind": "mp4",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "probes": [
+   {
+    "expect_scene": "hook",
+    "frame": 36,
+    "passed": true,
+    "scene": "hook",
+    "seek_s": 1.5,
+    "t_s": 1.5
+   },
+   {
+    "expect_scene": "dial",
+    "frame": 180,
+    "passed": true,
+    "scene": "dial",
+    "seek_s": 7.5,
+    "t_s": 7.5
+   },
+   {
+    "expect_scene": "close",
+    "frame": 264,
+    "passed": true,
+    "scene": "close",
+    "seek_s": 11.0,
+    "t_s": 11.0
+   }
+  ],
+  "scenes": [
+   {
+    "copy": "The tide log writes itself",
+    "end_s": 3.0,
+    "id": "hook",
+    "label": "Hook",
+    "start_s": 0.0
+   },
+   {
+    "copy": "Panels reveal the day",
+    "end_s": 6.0,
+    "id": "reveal",
+    "label": "Reveal",
+    "start_s": 3.0
+   },
+   {
+    "copy": "The dial shows the tide",
+    "end_s": 9.0,
+    "id": "dial",
+    "label": "Dial",
+    "start_s": 6.0
+   },
+   {
+    "copy": "Start free today",
+    "end_s": 12.0,
+    "id": "close",
+    "label": "Close",
+    "start_s": 9.0
+   }
+  ],
+  "sha256": "dd008e11de2a13c007d1d1d3f10f46d2f0b8e2f4be605ea587c2402a6b54f7ba",
+  "source": {
+   "deterministic": true,
+   "id": "harbour-reel-page",
+   "local_only": true,
+   "remote_fetch": false,
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "uses_random": false,
+   "uses_wall_clock": false
+  },
+  "stats": {
+   "aspect": "9:16",
+   "assets": 2,
+   "bad_assets": [],
+   "bad_capture": [],
+   "bad_checkpoints": [],
+   "bad_duration": [],
+   "bad_exports": [],
+   "bad_scenes": [],
+   "bad_seek": [],
+   "bad_source": [],
+   "bad_verification": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "caption_outside": [],
+   "captured_frames": 288,
+   "checkpoint_kinds": [
+    "outline",
+    "script",
+    "theme"
+   ],
+   "checkpoints": 3,
+   "device_scale": 2.0,
+   "dropped_frames": [],
+   "duplicate_assets": [],
+   "duplicate_checkpoints": [],
+   "duplicate_scenes": [],
+   "duplicated_frames": [],
+   "duration_s": 12.0,
+   "export_size": [
+    1080,
+    1920
+   ],
+   "export_size_mismatch": [],
+   "fast_captions": [],
+   "frame_gaps": [],
+   "late_checkpoints": [],
+   "missing_checkpoints": [],
+   "missing_mp4": false,
+   "nondeterministic": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "remote_assets": [],
+   "scenes": 4,
+   "ship_ready": true,
+   "tiling": [],
+   "unaligned": [],
+   "unapproved_checkpoints": [],
+   "unlabelled": [],
+   "viewport": [
+    540.0,
+    960.0
+   ]
+  },
+  "title": "showreel-demo",
+  "verification": {
+   "frames": 288,
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "verified": true
+  }
+ },
+ "sha256": "9775fb15bdffb05c9f1d106c68ef7c45b5e387552d13f6a472b93142026f49e7",
+ "showreel_failure": {
+  "by_code": {
+   "showreel-caption-coverage": 1,
+   "showreel-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "scenes",
+    "capture",
+    "checkpoints",
+    "captions",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashed local deterministic source, local hashed assets",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile frame-aligned with copy",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "contiguous frames, seek frame/fps, viewport x scale",
+     "stage": "capture",
+     "status": "covered"
+    },
+    {
+     "note": "script/theme/outline approved before capture",
+     "stage": "checkpoints",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions inside their scene",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 2,
+   "caption_coverage": 0.0,
+   "captured_frames": 288,
+   "checkpoint_kinds": [
+    "outline",
+    "script",
+    "theme"
+   ],
+   "checkpoints": 3,
+   "device_scale": 2.0,
+   "export_size": [
+    1080,
+    1920
+   ],
+   "frames": 288,
+   "scenes": 4,
+   "ship_ready": false,
+   "viewport": [
+    540.0,
+    960.0
+   ]
+  },
+  "findings": [
+   {
+    "code": "showreel-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ConardLi/garden-skills, MIT verified via web search 2026-12-12; deterministic code-rendered showreel contract; house pattern contract-only, host/browser/encoder outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "showreel-caption-coverage",
+    "guarantee": "captions",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "showreel_ready": false,
+  "showreel_verified": true,
+  "text": "showreel: 2 error(s), 0 warning(s), showreel_ready=False — BLOCKED\n[showreel-licence] licence 'MIT' is not contract-only (ConardLi/garden-skills, MIT verified via web search 2026-12-12; deterministic code-rendered showreel contract; house pattern contract-only, host/browser/encoder outside, no code or text copied)\n[showreel-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "showreel_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "scenes",
+    "capture",
+    "checkpoints",
+    "captions",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashed local deterministic source, local hashed assets",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile frame-aligned with copy",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "contiguous frames, seek frame/fps, viewport x scale",
+     "stage": "capture",
+     "status": "covered"
+    },
+    {
+     "note": "script/theme/outline approved before capture",
+     "stage": "checkpoints",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions inside their scene",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 2,
+   "caption_coverage": 1.0,
+   "captured_frames": 288,
+   "checkpoint_kinds": [
+    "outline",
+    "script",
+    "theme"
+   ],
+   "checkpoints": 3,
+   "device_scale": 2.0,
+   "export_size": [
+    1080,
+    1920
+   ],
+   "frames": 288,
+   "scenes": 4,
+   "ship_ready": true,
+   "viewport": [
+    540.0,
+    960.0
+   ]
+  },
+  "findings": [],
+  "ok": true,
+  "showreel_ready": true,
+  "showreel_verified": true,
+  "text": "showreel: 0 error(s), 0 warning(s), showreel_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "showreel_warnings": {
+  "by_code": {
+   "showreel-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "scenes",
+    "capture",
+    "checkpoints",
+    "captions",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "hashed local deterministic source, local hashed assets",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile frame-aligned with copy",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "contiguous frames, seek frame/fps, viewport x scale",
+     "stage": "capture",
+     "status": "covered"
+    },
+    {
+     "note": "script/theme/outline approved before capture",
+     "stage": "checkpoints",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions inside their scene",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 2,
+   "caption_coverage": 1.0,
+   "captured_frames": 288,
+   "checkpoint_kinds": [
+    "outline",
+    "script",
+    "theme"
+   ],
+   "checkpoints": 3,
+   "device_scale": 2.0,
+   "export_size": [
+    1080,
+    1920
+   ],
+   "frames": 288,
+   "scenes": 4,
+   "ship_ready": true,
+   "viewport": [
+    540.0,
+    960.0
+   ]
+  },
+  "findings": [
+   {
+    "code": "showreel-unlabelled",
+    "guarantee": "scenes",
+    "hint": "label every scene",
+    "message": "scenes without a label ['reveal']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "showreel_ready": true,
+  "showreel_verified": true,
+  "text": "showreel: 0 error(s), 1 warning(s), showreel_ready=True — SHIPS\n[showreel-unlabelled] scenes without a label ['reveal']",
+  "waived": [],
+  "warnings": 1
+ }
+}
