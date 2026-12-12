@@ -361,7 +361,7 @@ class FlipbookRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.flipbook", flipbook.HANDLERS)
         self.assertIn("film.flipbook", flipbook.INFO)
-        self.assertEqual(len(core.HANDLERS), 355)
+        self.assertEqual(len(core.HANDLERS), 359)
         plan_dict = core.plan(
             "دفتر إطارات مرقمة flipbook pingpong sprite")
         ids = [s["id"] for s in plan_dict["steps"]]
