@@ -1,0 +1,499 @@
+{
+  "adplan_failure": {
+    "adplan_ready": false,
+    "adplan_verified": true,
+    "by_code": {
+      "adplan-caption-coverage": 1,
+      "adplan-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "brief",
+        "storyboard",
+        "approval",
+        "assets",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, 2-3 answered questions",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "tiling shots, copy, cheap stills",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "preview+cost approved before assets",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "hashed shot/music/voice/sfx assets",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, transitions declared",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "cost totals, mp4 export, probes",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approved_cost": 12.5,
+      "assets": 7,
+      "caption_coverage": 0.0,
+      "probes_passed": 2,
+      "sha256": "8f85b29bfec4605ee02d02641631d8b06cbf658ccf1099ac2820f3088cbf38d1",
+      "ship_ready": false,
+      "shots": 4,
+      "still_cost": 1.0,
+      "total_cost": 12.0
+    },
+    "findings": [
+      {
+        "code": "adplan-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (brandup-academy/cutkit-ai, MIT; one-sentence ad contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "adplan-caption-coverage",
+        "guarantee": "captions",
+        "hint": "caption at least half the piece",
+        "message": "captions cover only 0% of the piece",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "adplan: 2 error(s), 0 warning(s), adplan_ready=False — BLOCKED\n[adplan-licence] licence 'MIT' is not contract-only (brandup-academy/cutkit-ai, MIT; one-sentence ad contract; house pattern contract-only, host outside, no code or text copied)\n[adplan-caption-coverage] captions cover only 0% of the piece",
+    "waived": [],
+    "warnings": 0
+  },
+  "adplan_success": {
+    "adplan_ready": true,
+    "adplan_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "brief",
+        "storyboard",
+        "approval",
+        "assets",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, 2-3 answered questions",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "tiling shots, copy, cheap stills",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "preview+cost approved before assets",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "hashed shot/music/voice/sfx assets",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, transitions declared",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "cost totals, mp4 export, probes",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_cost": 12.5,
+      "assets": 7,
+      "caption_coverage": 1.0,
+      "probes_passed": 2,
+      "sha256": "b6fcb454b8221b69d41760074a8209a96d825840eaf7542a06dc7147980d37ad",
+      "ship_ready": true,
+      "shots": 4,
+      "still_cost": 1.0,
+      "total_cost": 12.0
+    },
+    "findings": [],
+    "ok": true,
+    "text": "adplan: 0 error(s), 0 warning(s), adplan_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "adplan_warnings": {
+    "adplan_ready": true,
+    "adplan_verified": true,
+    "by_code": {
+      "adplan-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "brief",
+        "storyboard",
+        "approval",
+        "assets",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, 2-3 answered questions",
+          "stage": "brief",
+          "status": "covered"
+        },
+        {
+          "note": "tiling shots, copy, cheap stills",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "preview+cost approved before assets",
+          "stage": "approval",
+          "status": "covered"
+        },
+        {
+          "note": "hashed shot/music/voice/sfx assets",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "bounded chunks, transitions declared",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "cost totals, mp4 export, probes",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_cost": 12.5,
+      "assets": 7,
+      "caption_coverage": 1.0,
+      "probes_passed": 2,
+      "sha256": "8daa357a16b7984e28571653b1cc42c421142cd65292963e994e1c6a8b2cbbd8",
+      "ship_ready": true,
+      "shots": 4,
+      "still_cost": 1.0,
+      "total_cost": 12.0
+    },
+    "findings": [
+      {
+        "code": "adplan-unlabelled",
+        "guarantee": "storyboard",
+        "hint": "label every shot and asset",
+        "message": "unlabelled shot/asset ['s1']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "adplan: 0 error(s), 1 warning(s), adplan_ready=True — SHIPS\n[adplan-unlabelled] unlabelled shot/asset ['s1']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 303,
+  "sample_application": {
+    "approvals": {
+      "approved_cost": 12.5,
+      "cost_approved": true,
+      "preview_approved": true
+    },
+    "assets": [
+      {
+        "cost": 2.0,
+        "generated": true,
+        "hash": "h1",
+        "id": "a1",
+        "kind": "shot",
+        "label": "Shot one",
+        "shot": "s1"
+      },
+      {
+        "cost": 2.0,
+        "generated": true,
+        "hash": "h2",
+        "id": "a2",
+        "kind": "shot",
+        "label": "Shot two",
+        "shot": "s2"
+      },
+      {
+        "cost": 2.0,
+        "generated": true,
+        "hash": "h3",
+        "id": "a3",
+        "kind": "shot",
+        "label": "Shot three",
+        "shot": "s3"
+      },
+      {
+        "cost": 2.0,
+        "generated": true,
+        "hash": "h4",
+        "id": "a4",
+        "kind": "shot",
+        "label": "Shot four",
+        "shot": "s4"
+      },
+      {
+        "cost": 1.5,
+        "generated": true,
+        "hash": "hm",
+        "id": "m1",
+        "kind": "music",
+        "label": "Music",
+        "shot": null
+      },
+      {
+        "cost": 1.0,
+        "generated": true,
+        "hash": "hv",
+        "id": "v1",
+        "kind": "voice",
+        "label": "Voiceover",
+        "shot": null
+      },
+      {
+        "cost": 0.5,
+        "generated": true,
+        "hash": "hx",
+        "id": "x1",
+        "kind": "sfx",
+        "label": "Cup clink",
+        "shot": "s2"
+      }
+    ],
+    "brief": {
+      "audience": "early risers",
+      "cta": "Visit at dawn",
+      "product": "Harbour cafe",
+      "recipe": "hook-demo-cta",
+      "sentence": "A harbour cafe wakes before the town"
+    },
+    "captions": [
+      {
+        "end_s": 4.0,
+        "start_s": 0.0,
+        "text": "The harbour wakes",
+        "words": [
+          "The",
+          "harbour",
+          "wakes"
+        ]
+      },
+      {
+        "end_s": 8.0,
+        "start_s": 4.0,
+        "text": "First pour at dawn",
+        "words": [
+          "First",
+          "pour",
+          "at",
+          "dawn"
+        ]
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 8.0,
+        "text": "Steam over the quay",
+        "words": [
+          "Steam",
+          "over",
+          "the",
+          "quay"
+        ]
+      },
+      {
+        "end_s": 15.0,
+        "start_s": 12.0,
+        "text": "Visit at dawn",
+        "words": [
+          "Visit",
+          "at",
+          "dawn"
+        ]
+      }
+    ],
+    "duration_s": 15.0,
+    "exports": [
+      {
+        "fps": 30.0,
+        "id": "e1",
+        "kind": "mp4",
+        "label": "Reel"
+      },
+      {
+        "fps": 30.0,
+        "id": "e2",
+        "kind": "srt",
+        "label": "Subs"
+      }
+    ],
+    "fps": 30.0,
+    "frames": 450,
+    "probes": [
+      {
+        "expect_shot": "s1",
+        "passed": true,
+        "shot": "s1",
+        "t_s": 1.0
+      },
+      {
+        "expect_shot": "s4",
+        "passed": true,
+        "shot": "s4",
+        "t_s": 13.0
+      }
+    ],
+    "questions": [
+      {
+        "answer": "early risers",
+        "question": "Who is it for?"
+      },
+      {
+        "answer": "visit at dawn",
+        "question": "What action?"
+      }
+    ],
+    "sha256": "b6fcb454b8221b69d41760074a8209a96d825840eaf7542a06dc7147980d37ad",
+    "shots": [
+      {
+        "copy": "The harbour wakes",
+        "end_s": 4.0,
+        "id": "s1",
+        "label": "Hook",
+        "start_s": 0.0,
+        "still_cost": 0.25,
+        "still_hash": "still1",
+        "transition_in": "cut"
+      },
+      {
+        "copy": "First pour at dawn",
+        "end_s": 8.0,
+        "id": "s2",
+        "label": "Pour",
+        "start_s": 4.0,
+        "still_cost": 0.25,
+        "still_hash": "still2",
+        "transition_in": "fade"
+      },
+      {
+        "copy": "Steam over the quay",
+        "end_s": 12.0,
+        "id": "s3",
+        "label": "Steam",
+        "start_s": 8.0,
+        "still_cost": 0.25,
+        "still_hash": "still3",
+        "transition_in": "wipe"
+      },
+      {
+        "copy": "Visit at dawn",
+        "end_s": 15.0,
+        "id": "s4",
+        "label": "CTA",
+        "start_s": 12.0,
+        "still_cost": 0.25,
+        "still_hash": "still4",
+        "transition_in": "dissolve"
+      }
+    ],
+    "stats": {
+      "approved_cost": 12.5,
+      "assets": 7,
+      "bad_assets": [],
+      "bad_brief": [],
+      "bad_exports": [],
+      "bad_format": [],
+      "bad_questions": [],
+      "bad_shots": [],
+      "big_chunks": [],
+      "caption_chunks": 4,
+      "caption_coverage": 1.0,
+      "cost_approved": true,
+      "duplicate_assets": [],
+      "duplicate_shots": [],
+      "duration_s": 15.0,
+      "fast_captions": [],
+      "fps_mismatch": [],
+      "generated_cost": 11.0,
+      "missing_kinds": [],
+      "missing_mp4": false,
+      "no_assets": false,
+      "no_shots": false,
+      "over_budget": false,
+      "preview_approved": true,
+      "probe_mismatches": [],
+      "probe_unknown": [],
+      "question_count_bad": false,
+      "questions": 2,
+      "ship_ready": true,
+      "short_shots": [],
+      "shots": 4,
+      "still_cost": 1.0,
+      "still_share": 0.083333,
+      "tiling_bad": [],
+      "timeline_outside": [],
+      "total_cost": 12.0,
+      "unapproved_generation": false,
+      "unlabelled": []
+    },
+    "title": "adplan-demo"
+  },
+  "sha256": "f60c1de109bbb00f9fb0e41ab7cf99504ed08f58a7a4c835ae03ffa9e1774185"
+}
