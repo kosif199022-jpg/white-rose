@@ -410,7 +410,7 @@ class RecordlyRegistrationTests(unittest.TestCase):
         # Parent registers film.recordly (and one more
         # slice) in core; 220 total after integration.
         self.assertIn("film.recordly", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 326)
+        self.assertEqual(len(core.HANDLERS), 329)
 
     def test_measure_mode(self):
         payload = bundle()

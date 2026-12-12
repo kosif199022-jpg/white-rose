@@ -349,7 +349,7 @@ class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.retake", core.HANDLERS)
         self.assertIn("film.retake", core.INFO)
-        self.assertEqual(len(core.HANDLERS), 326)
+        self.assertEqual(len(core.HANDLERS), 329)
 
     def test_handler_measure_mode(self):
         r = core.HANDLERS["film.retake"]({
