@@ -425,7 +425,7 @@ class WordsyncHandlerTests(unittest.TestCase):
 
 class WordsyncRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 292)
+        self.assertEqual(len(core.HANDLERS), 293)
         self.assertIn("film.wordsync", core.HANDLERS)
 
     def test_plan_selects(self):
