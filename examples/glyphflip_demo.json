@@ -1,0 +1,295 @@
+{
+  "capabilities": 377,
+  "glyphflip_failure": {
+    "by_code": {
+      "glyphflip-licence": 1,
+      "glyphflip-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "glyphs",
+        "advance",
+        "timing",
+        "pose",
+        "limbs",
+        "rebake",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each action is a contiguous row of private-use codepoints, r",
+          "stage": "glyphs",
+          "status": "covered"
+        },
+        {
+          "note": "every glyph shares one advance width on one em, so swapping ",
+          "stage": "advance",
+          "status": "covered"
+        },
+        {
+          "note": "hand-timed holds expand to ticks at the declared fps; frame-",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "the skeleton is baked at build time: joints stay inside the ",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "the limbs-only variant omits head and torso so any letter ca",
+          "stage": "limbs",
+          "status": "covered"
+        },
+        {
+          "note": "proportions/style are hashed into the bake; changing them wi",
+          "stage": "rebake",
+          "status": "covered"
+        },
+        {
+          "note": "code contract MIT, font OFL kept separate, no font file bund",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "allocation, timing and layout run locally; no account, no te",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "actions": 3,
+      "advance": 560,
+      "bake_hash": "dde17beffff0f80b7c4693d9077d691032184536e793ed95f41cfd5344403e06",
+      "compile_hash": "69664d1bf54acfce46c963a3d84c713cba0a96f4cadef65a649f6699fa69046a",
+      "glyphflip_ready": false,
+      "glyphs": 20
+    },
+    "findings": [
+      {
+        "code": "glyphflip-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Flipbook Foundry by arbourtrary, code MIT and fonts SIL OFL as Pen documented 2026-12-12; every frame one private-use glyph; house pattern contract-only, host font/runtime outside, no code, text, font or drawing copied)",
+        "severity": "error"
+      },
+      {
+        "code": "glyphflip-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-glyphflip' is not local",
+        "severity": "error"
+      }
+    ],
+    "glyphflip_ready": false,
+    "glyphflip_verified": true,
+    "ok": false,
+    "text": "glyphflip: 2 error(s), 0 warning(s), glyphflip_ready=False — BLOCKED\nglyphflip-licence [error] licence 'MIT' is not contract-only (Flipbook Foundry by arbourtrary, code MIT and fonts SIL OFL as Pen documented 2026-12-12; every frame one private-use glyph; house pattern contract-only, host font/runtime outside, no code, text, font or drawing copied)\nglyphflip-local [error] renderer 'cloud-glyphflip' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "glyphflip_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "glyphs",
+        "advance",
+        "timing",
+        "pose",
+        "limbs",
+        "rebake",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each action is a contiguous row of private-use codepoints, r",
+          "stage": "glyphs",
+          "status": "covered"
+        },
+        {
+          "note": "every glyph shares one advance width on one em, so swapping ",
+          "stage": "advance",
+          "status": "covered"
+        },
+        {
+          "note": "hand-timed holds expand to ticks at the declared fps; frame-",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "the skeleton is baked at build time: joints stay inside the ",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "the limbs-only variant omits head and torso so any letter ca",
+          "stage": "limbs",
+          "status": "covered"
+        },
+        {
+          "note": "proportions/style are hashed into the bake; changing them wi",
+          "stage": "rebake",
+          "status": "covered"
+        },
+        {
+          "note": "code contract MIT, font OFL kept separate, no font file bund",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "allocation, timing and layout run locally; no account, no te",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "actions": 3,
+      "advance": 560,
+      "bake_hash": "dde17beffff0f80b7c4693d9077d691032184536e793ed95f41cfd5344403e06",
+      "compile_hash": "69664d1bf54acfce46c963a3d84c713cba0a96f4cadef65a649f6699fa69046a",
+      "glyphflip_ready": true,
+      "glyphs": 20
+    },
+    "findings": [],
+    "glyphflip_ready": true,
+    "glyphflip_verified": true,
+    "ok": true,
+    "text": "glyphflip: 0 error(s), 0 warning(s), glyphflip_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "glyphflip_warnings": {
+    "by_code": {
+      "glyphflip-loose-bones": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "glyphs",
+        "advance",
+        "timing",
+        "pose",
+        "limbs",
+        "rebake",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each action is a contiguous row of private-use codepoints, r",
+          "stage": "glyphs",
+          "status": "covered"
+        },
+        {
+          "note": "every glyph shares one advance width on one em, so swapping ",
+          "stage": "advance",
+          "status": "covered"
+        },
+        {
+          "note": "hand-timed holds expand to ticks at the declared fps; frame-",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "the skeleton is baked at build time: joints stay inside the ",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "the limbs-only variant omits head and torso so any letter ca",
+          "stage": "limbs",
+          "status": "covered"
+        },
+        {
+          "note": "proportions/style are hashed into the bake; changing them wi",
+          "stage": "rebake",
+          "status": "covered"
+        },
+        {
+          "note": "code contract MIT, font OFL kept separate, no font file bund",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "allocation, timing and layout run locally; no account, no te",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "actions": 3,
+      "advance": 560,
+      "bake_hash": "dde17beffff0f80b7c4693d9077d691032184536e793ed95f41cfd5344403e06",
+      "compile_hash": "69664d1bf54acfce46c963a3d84c713cba0a96f4cadef65a649f6699fa69046a",
+      "glyphflip_ready": true,
+      "glyphs": 20
+    },
+    "findings": [
+      {
+        "code": "glyphflip-loose-bones",
+        "guarantee": "pose",
+        "hint": "tighten the bone tolerance or accept the loose bundle",
+        "message": "bone tolerance 5 is loose; the baked skeleton check barely binds",
+        "severity": "warning"
+      }
+    ],
+    "glyphflip_ready": true,
+    "glyphflip_verified": true,
+    "ok": true,
+    "text": "glyphflip: 0 error(s), 1 warning(s), glyphflip_ready=True — SHIPS\nglyphflip-loose-bones [warning] bone tolerance 5 is loose; the baked skeleton check barely binds",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "actions": {
+      "trip": 10,
+      "walk": 8,
+      "wave": 9
+    },
+    "bake_hash": "dde17beffff0f80b7c4693d9077d691032184536e793ed95f41cfd5344403e06",
+    "compile_hash": "69664d1bf54acfce46c963a3d84c713cba0a96f4cadef65a649f6699fa69046a",
+    "fps": 24,
+    "glyphs": 20,
+    "outputs": {
+      "board": "glyph/harbour-walk_board.png",
+      "fontmap": "glyph/harbour-walk.glyph.json",
+      "timing": "glyph/harbour-walk_timing.csv"
+    },
+    "title": "glyphflip-harbour-demo"
+  },
+  "sha256": "44201c53448489b7d8ee3a3166ad2f8b303fa49008529302c93564fe408f03bb"
+}

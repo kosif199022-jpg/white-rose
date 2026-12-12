@@ -1,0 +1,318 @@
+{
+  "capabilities": 377,
+  "sample_application": {
+    "clips": 11,
+    "compile_hash": "d096c54481d6f3f4f0645854400511fd8aff17a84f875734a560acad47f584cb",
+    "diff": [
+      {
+        "clip": "t1",
+        "end_f": 90,
+        "kind": "changed",
+        "start_f": 0
+      },
+      {
+        "clip": "b1",
+        "end_f": 180,
+        "kind": "changed",
+        "start_f": 60
+      },
+      {
+        "clip": "t-old",
+        "end_f": 360,
+        "kind": "gone",
+        "start_f": 300
+      },
+      {
+        "clip": "t2",
+        "end_f": 360,
+        "kind": "new",
+        "start_f": 300
+      }
+    ],
+    "duration_s": 12.0,
+    "end_f": 360,
+    "fps": 30,
+    "motifs": 2,
+    "outputs": {
+      "board": "weft/harbour-cut_board.png",
+      "project": "weft/harbour-cut.weft.json",
+      "timeline": "weft/harbour-cut_timeline.csv"
+    },
+    "title": "weftcut-harbour-demo"
+  },
+  "sha256": "27b0931e0b62c66b887ef06a7dbb5304c21df55b966b3f5640d0abafbac71e7e",
+  "weftcut_failure": {
+    "by_code": {
+      "weftcut-licence": 1,
+      "weftcut-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "timeline",
+        "diff",
+        "motif",
+        "playhead",
+        "analysis",
+        "tools",
+        "export",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "A/B-roll, captions, titles, motifs, music and audio rows; cl",
+          "stage": "timeline",
+          "status": "covered"
+        },
+        {
+          "note": "an agent session starts at a checkpoint, its ops really appl",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "code overlays are a pure function of frame: declared paramet",
+          "stage": "motif",
+          "status": "covered"
+        },
+        {
+          "note": "the playhead stack lists every layer active at that frame, t",
+          "stage": "playhead",
+          "status": "covered"
+        },
+        {
+          "note": "shot cuts land on detected shot changes inside the A roll; r",
+          "stage": "analysis",
+          "status": "covered"
+        },
+        {
+          "note": "the tool surface covers timeline, motion, captions, audio, a",
+          "stage": "tools",
+          "status": "covered"
+        },
+        {
+          "note": "local export at the project size/fps with frame count = time",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "editing, analysis and export run locally; transcription is a",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "clips": 11,
+      "compile_hash": "d096c54481d6f3f4f0645854400511fd8aff17a84f875734a560acad47f584cb",
+      "diff": 4,
+      "end_f": 360,
+      "motifs": 2,
+      "weftcut_ready": false
+    },
+    "findings": [
+      {
+        "code": "weftcut-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (WeftCut/WeftCut, MIT as Pen documented 2026-12-12; agent-driven local timeline; house pattern contract-only, host editor/agent/models/tool server outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "weftcut-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-weftcut' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "weftcut: 2 error(s), 0 warning(s), weftcut_ready=False — BLOCKED\nweftcut-licence [error] licence 'MIT' is not contract-only (WeftCut/WeftCut, MIT as Pen documented 2026-12-12; agent-driven local timeline; house pattern contract-only, host editor/agent/models/tool server outside, no code or text copied)\nweftcut-local [error] renderer 'cloud-weftcut' is not local",
+    "waived": [],
+    "warnings": 0,
+    "weftcut_ready": false,
+    "weftcut_verified": true
+  },
+  "weftcut_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "timeline",
+        "diff",
+        "motif",
+        "playhead",
+        "analysis",
+        "tools",
+        "export",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "A/B-roll, captions, titles, motifs, music and audio rows; cl",
+          "stage": "timeline",
+          "status": "covered"
+        },
+        {
+          "note": "an agent session starts at a checkpoint, its ops really appl",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "code overlays are a pure function of frame: declared paramet",
+          "stage": "motif",
+          "status": "covered"
+        },
+        {
+          "note": "the playhead stack lists every layer active at that frame, t",
+          "stage": "playhead",
+          "status": "covered"
+        },
+        {
+          "note": "shot cuts land on detected shot changes inside the A roll; r",
+          "stage": "analysis",
+          "status": "covered"
+        },
+        {
+          "note": "the tool surface covers timeline, motion, captions, audio, a",
+          "stage": "tools",
+          "status": "covered"
+        },
+        {
+          "note": "local export at the project size/fps with frame count = time",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "editing, analysis and export run locally; transcription is a",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "clips": 11,
+      "compile_hash": "d096c54481d6f3f4f0645854400511fd8aff17a84f875734a560acad47f584cb",
+      "diff": 4,
+      "end_f": 360,
+      "motifs": 2,
+      "weftcut_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "weftcut: 0 error(s), 0 warning(s), weftcut_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0,
+    "weftcut_ready": true,
+    "weftcut_verified": true
+  },
+  "weftcut_warnings": {
+    "by_code": {
+      "weftcut-no-transcription": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "timeline",
+        "diff",
+        "motif",
+        "playhead",
+        "analysis",
+        "tools",
+        "export",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "A/B-roll, captions, titles, motifs, music and audio rows; cl",
+          "stage": "timeline",
+          "status": "covered"
+        },
+        {
+          "note": "an agent session starts at a checkpoint, its ops really appl",
+          "stage": "diff",
+          "status": "covered"
+        },
+        {
+          "note": "code overlays are a pure function of frame: declared paramet",
+          "stage": "motif",
+          "status": "covered"
+        },
+        {
+          "note": "the playhead stack lists every layer active at that frame, t",
+          "stage": "playhead",
+          "status": "covered"
+        },
+        {
+          "note": "shot cuts land on detected shot changes inside the A roll; r",
+          "stage": "analysis",
+          "status": "covered"
+        },
+        {
+          "note": "the tool surface covers timeline, motion, captions, audio, a",
+          "stage": "tools",
+          "status": "covered"
+        },
+        {
+          "note": "local export at the project size/fps with frame count = time",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "editing, analysis and export run locally; transcription is a",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "clips": 11,
+      "compile_hash": "d096c54481d6f3f4f0645854400511fd8aff17a84f875734a560acad47f584cb",
+      "diff": 4,
+      "end_f": 360,
+      "motifs": 2,
+      "weftcut_ready": true
+    },
+    "findings": [
+      {
+        "code": "weftcut-no-transcription",
+        "guarantee": "local",
+        "hint": "declare a local transcription engine or accept the caption-free bundle",
+        "message": "no local transcription engine declared; the captions path is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "weftcut: 0 error(s), 1 warning(s), weftcut_ready=True — SHIPS\nweftcut-no-transcription [warning] no local transcription engine declared; the captions path is untested",
+    "waived": [],
+    "warnings": 1,
+    "weftcut_ready": true,
+    "weftcut_verified": true
+  }
+}
