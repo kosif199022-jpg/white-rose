@@ -108,6 +108,30 @@
   "sample_output": null
  },
  {
+  "id": "film.talkhead",
+  "group": "film",
+  "module": "white_rose.talkhead",
+  "purpose": "بوابة عقد ريل الرأس المتكلم المحلي: مأخذ مصدر محلي بلا مساس ببصمة والسحابة والرفع والتعديل يحظران، وكلمات مفرغة موقتة مرتبة بلا تداخل وبثقة، وإزالة صمت وحشو مقاسة ومقاطع محفوظة تبلط الخرج بمدة وضغط محسوبين، وقص وجه 9:16 داخل الإطار بهوامش أمان، وقطع تعليقات من الكلمات المحفوظة، وجهارة ضد هدف معلن، ومجسات مقطع وكلمة عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (talkhead local talking-head untouched source timed transcript silence filler removals kept segments face reframe captions loudness ship auditable)",
+  "inputs": "board{name}, licence, title, source, words, duration_s?, fps?, removals?, segments?, reframe?, captions?, loudness?, exports?, probes?, rendered? | title+source+words, accepted?",
+  "doc": "حكم film.talkhead على حزمة معلنة.\n\nبحمولة فيها title وsource وwords بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_talkhead.py",
+  "sample_output": "examples/talkhead_demo.json"
+ },
+ {
+  "id": "film.stagetime",
+  "group": "film",
+  "module": "white_rose.stagetime",
+  "purpose": "بوابة عقد زمن المسرح للرسوم ثنائية الأبعاد: مسرح محلي أولا بأبعاد ونسبة محسوبة وسطح MCP بأدوات فريدة والمدمرة تحتاج تأكيدا والسحابة والرفع يحظران، وطبقات رسم إطارا بإطار بحجز يغطي القطعة بلا تداخل وتغطية مقاسة، ومفاتيح حركة مرتبة بتخفيف معروف واستيفاء حتمي للموضع والدوران والحجم، وأداء إيمائي محلي بموافقة وعينات تغطي مداه، وتصديرات بمعدل المسرح وتسلسل صور كامل، ومجسات رسم على المسرح تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (stagetime stage-first local frame-by-frame drawings holds keyframe interpolation gesture performance MCP exports ship auditable)",
+  "inputs": "board{name}, licence, title, stage, layers, duration_s?, fps?, performances?, exports?, probes?, captions?, rendered? | title+stage+layers, accepted?",
+  "doc": "حكم film.stagetime على حزمة معلنة.\n\nبحمولة فيها title وstage وlayers بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_stagetime.py",
+  "sample_output": "examples/stagetime_demo.json"
+ },
+ {
   "id": "film.editrun",
   "group": "film",
   "module": "white_rose.editrun",
