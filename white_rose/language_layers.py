@@ -41,6 +41,9 @@ WORKERS={
     "nadesiko":("node","rosette.nako3",None),
     "metafont":("mf","ribbed_vault.mf",None),
     "metapost":("mpost","tidal_fern.mp",None),
+    "fortran":("gfortran","wavefront.f90","f2008"),
+    "php":("php","forked_sky.php",None),
+    "sql":("sqlite3","rain_seeds.sql",None),
     "postscript":("gs","guilloche.ps",None),
 }
 
@@ -185,7 +188,8 @@ def _postscript_geometry(exe,path,seed,work):
 
 
 # Only the host can choose a compiler. Never take paths from scene JSON.
-HOST_BIN = {"go": "WHITE_ROSE_GO", "ruby": "WHITE_ROSE_RUBY",
+HOST_BIN = {"php": "WHITE_ROSE_PHP", "fortran": "WHITE_ROSE_GFORTRAN",
+            "sql": "WHITE_ROSE_SQLITE3", "go": "WHITE_ROSE_GO", "ruby": "WHITE_ROSE_RUBY",
             "rust": "WHITE_ROSE_RUSTC", "fennel": "WHITE_ROSE_LUA54",
             "nadesiko": "WHITE_ROSE_NODE"}
 
@@ -336,6 +340,14 @@ def make_scene(spec, folder):
                     command_line=[exe,f"-std={dialect}","-O2",str(path),"-o",str(target)]
                 _run(command_line,work,timeout=65)
                 raw=_run([str(target),str(seed)],work)
+            elif lang=="php":
+                raw=_run([exe,"-n","-f",str(path),"--",str(seed)],work)
+            elif lang=="sql":
+                sql=path.read_text(encoding="ascii")
+                if sql.count("__SEED__") != 1:
+                    raise ValueError("invalid rain seed template")
+                raw=_run([exe,"-batch","-safe","-init",os.devnull,":memory:",
+                          sql.replace("__SEED__",str(seed))],work)
             elif lang=="bash":
                 raw=_run([exe,"--noprofile","--norc",path.as_posix(),str(seed)],work)
             elif lang=="awk":

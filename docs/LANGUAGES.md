@@ -1,8 +1,10 @@
 # كل لغات البرمجة في الوردة
 
-الوردة تحمل 20 عاملًا أصليًا تحت `white_rose/workers/`، كل عامل يرسم طبقة خطوط بلغة مختلفة:
+الوردة تحمل 23 عاملًا أصليًا تحت `white_rose/workers/`، كل عامل يرسم طبقة خطوط بلغة مختلفة:
 JavaScript وC وC++ وPerl وTcl وRuby وGo وRust وBash وAWK وJava وPython وjq وTypeScript وLua
-وFennel وNadesiko وMETAFONT وMetaPost وPostScript.
+وFennel وNadesiko وMETAFONT وMetaPost وPostScript وFortran وPHP وSQL.
+
+[أدوات العاصفة](STORM-FX.md) تحوّل خطوط اللغات الثلاث الأخيرة إلى إضاءة ومطر وإزاحة للمياه.
 
 | القدرة | ماذا تفعل |
 | --- | --- |
