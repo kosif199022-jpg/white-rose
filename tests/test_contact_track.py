@@ -1,0 +1,41 @@
+import unittest
+
+from white_rose.contact_track import audit
+
+
+def scene():
+    return {"first_frame": 12, "tracks": {
+        "hand": [[100, 90], [119, 89], [138, 87], [160, 84], [180, 80], [200, 73]],
+        "prop": [[84, 90], [122, 92], [141, 90], [163, 87], [183, 83], [400, 62]]},
+        "checks": [{"id": "grip", "anchor": "hand", "follower": "prop",
+                    "start": 13, "end": 17, "offset": [3, 3], "tolerance": .5}]}
+
+
+class ContactTrackTests(unittest.TestCase):
+    def test_tracks_may_move_together(self):
+        report = audit(scene())
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["checks"][0]["max_error"], 0)
+        self.assertEqual(report["checks"][0]["checked_frames"], 4)
+
+    def test_contiguous_slips_and_missing_data_are_distinct(self):
+        job = scene()
+        job["tracks"]["prop"][2][0] += .6
+        job["tracks"]["prop"][3][0] += .8
+        job["tracks"]["prop"][4] = None
+        report = audit(job)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["checks"][0]["slip_ranges"], [[14, 15]])
+        self.assertEqual(report["checks"][0]["missing_ranges"], [[16, 16]])
+        self.assertEqual(report["checks"][0]["worst_frame"], 15)
+
+    def test_invalid_numeric_and_empty_window_are_rejected(self):
+        for value in (float("nan"), True):
+            job = scene()
+            job["tracks"]["hand"][1][0] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                audit(job)
+        job = scene()
+        job["checks"][0]["end"] = 13
+        with self.assertRaises(ValueError):
+            audit(job)
