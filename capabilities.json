@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 326,
+ "count": 329,
  "groups": {
   "audio": 7,
   "audit": 16,
   "direct": 22,
   "edit": 21,
-  "film": 170,
+  "film": 172,
   "fx": 1,
   "look": 10,
   "media": 1,
@@ -20,6 +20,7 @@
   "rig": 3,
   "text": 13,
   "think": 7,
+  "video": 1,
   "visual": 20
  },
  "rules": "AGENTS.md",
@@ -401,6 +402,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_leasecut.py",
    "sample_output": "examples/leasecut_demo.json"
+  },
+  {
+   "id": "film.fcpbridge",
+   "group": "film",
+   "module": "white_rose.fcpbridge",
+   "purpose": "بوابة عقد جسر FCPXML والدفتر المبصوم: مقاطع بزمن كسري دقيق num/den s تبلط القطعة ومحاذاة للإطارات، ومستند مصدر داخل صندوق رمل بإصدار FCPXML معروف ومحلّل آمن وprivate_api كاذبة بلا إضافة ولا ترقيع، ودفتر كتابات قابلة للتراجع بتسلسل وسلسلة بصمة متوقعة تحرس ملفًا تغيّر تحت النموذج، وتوليد بعرض سعر ثم تأكيد تحت سقف لكل نداء، وشريط معاينة مراجع قبل التسليم فالتسليم يرفض غير المراجع، وتصدير MP4 وFCPXML مبصومان وتحقق إطارات وبصمة، ومجسات مقطع ودور عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (fcpbridge FCPXML rational time journal expected_sha256 undoable sandbox quote confirm cap filmstrip review deliver captions probes ship auditable fcp-mcp-server)",
+   "inputs": "board{name}, licence, title, clips, writes, source?, quotes?, review?, exports?, verification?, captions?, probes?, duration_s?, fps?, sandbox_root?, per_call_cap?, rendered? | title+clips+writes, accepted?",
+   "doc": "حكم film.fcpbridge على حزمة معلنة.\n\nبحمولة فيها title وclips وwrites بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_fcpbridge.py",
+   "sample_output": "examples/fcpbridge_demo.json"
+  },
+  {
+   "id": "film.edljson",
+   "group": "film",
+   "module": "white_rose.edljson",
+   "purpose": "بوابة عقد قائمة قرارات تحرير JSON وسجل اللقطات: مستند JSON صريح واحد ببصمة قانونية مشتركة بين سطحي محرر إنسان ووكيل، وأصول مبصومة بسجل لقطات لكل فيديو مستعمل (ما يعرضه وأفضل سطور ولحظات قص ونص مقروء)، وبحوث أبرز لحظات محفوظة بدرجات مرتبة والمختار يهبط على الخط، ومسار رئيسي يبلط القطعة بمدى مصدر داخل الأصل وتراكبات نص بأسلوب وz فريد وموسيقى بكسب محدود، ونسبة عرض وقص وصورة-في-صورة وتعليقات ومشاركة تحرير مثبّتة البصمة، وتصدير MP4 بدرجة جودة وتحقق إطارات وبصمة، ومجسات مقطع وتراكب عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (edljson plain JSON EDL document hash human agent surfaces footage log highlights search overlays crop PiP comments share quality captions probes ship auditable OpenVideo)",
+   "inputs": "board{name}, licence, title, document, timeline, assets?, footage_log?, highlights?, overlays?, audio?, format?, comments?, share?, exports?, verification?, captions?, probes?, duration_s?, fps?, rendered? | title+document+timeline, accepted?",
+   "doc": "حكم film.edljson على حزمة معلنة.\n\nبحمولة فيها title وdocument وtimeline بلا\nrendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_edljson.py",
+   "sample_output": "examples/edljson_demo.json"
   },
   {
    "id": "film.adplan",
@@ -3982,7 +4007,7 @@
    "id": "render.languages",
    "group": "render",
    "module": "white_rose.languages",
-   "purpose": "حالة كل لغات البرمجة العشرين في الوردة، واختبار حقيقي اختياري يشغّل عامل كل لغة متاحة ويعيد بصمة خطوطه",
+   "purpose": "حالة كل لغات البرمجة المسجّلة في الوردة، واختبار حقيقي اختياري يشغّل عامل كل لغة متاحة ويعيد بصمة خطوطه",
    "inputs": "test?, languages[]?, seed?",
    "doc": null,
    "status": "implemented_unverified",
@@ -4000,6 +4025,18 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_languages.py",
+   "sample_output": null
+  },
+  {
+   "id": "video.temporal_review",
+   "group": "video",
+   "module": "white_rose.temporal_review",
+   "purpose": "راجع كل إطار بعد الرندر وحدد الومضات والثبات والقطعات المحتملة عبر FFmpeg",
+   "inputs": "path, hold?, planned_cuts?",
+   "doc": null,
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_temporal_review.py",
    "sample_output": null
   }
  ]
