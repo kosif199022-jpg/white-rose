@@ -1,0 +1,468 @@
+{
+ "capabilities": 355,
+ "sample_application": {
+  "catalog": [
+   {
+    "capabilities": [
+     "pdf-extract",
+     "tables"
+    ],
+    "category": "Documents",
+    "eligible": true,
+    "name": "pdf-analyzer",
+    "score": 88.0,
+    "tools": [
+     "claude-code",
+     "codex"
+    ]
+   },
+   {
+    "capabilities": [
+     "tables",
+     "charts"
+    ],
+    "category": "Data",
+    "eligible": true,
+    "name": "excel-processor",
+    "score": 82.0,
+    "tools": [
+     "claude-code",
+     "codex"
+    ]
+   },
+   {
+    "capabilities": [
+     "charts",
+     "dashboards"
+    ],
+    "category": "Data",
+    "eligible": true,
+    "name": "data-visualizer",
+    "score": 91.0,
+    "tools": [
+     "claude-code",
+     "codex"
+    ]
+   },
+   {
+    "capabilities": [
+     "code-review"
+    ],
+    "category": "Development",
+    "eligible": true,
+    "name": "code-reviewer",
+    "score": 95.0,
+    "tools": [
+     "claude-code",
+     "codex"
+    ]
+   },
+   {
+    "capabilities": [
+     "transcription"
+    ],
+    "category": "Media",
+    "eligible": false,
+    "name": "whisper-transcriber",
+    "score": 40.0,
+    "tools": [
+     "claude-code",
+     "codex"
+    ]
+   }
+  ],
+  "height": 960,
+  "index": [
+   "code-reviewer",
+   "data-visualizer",
+   "excel-processor",
+   "pdf-analyzer",
+   "whisper-transcriber"
+  ],
+  "install": {
+   "paths": [
+    ".claude/skills/data-visualizer/SKILL.md",
+    ".claude/skills/pdf-analyzer/SKILL.md",
+    ".cursor/skills/data-visualizer/SKILL.md",
+    ".cursor/skills/pdf-analyzer/SKILL.md"
+   ],
+   "tools": [
+    "claude-code",
+    "cursor"
+   ]
+  },
+  "kind": "skillroute-compile",
+  "render_sha256": "271c024915fd38c3d5e831ed71abf0f8c7ee11ed3bd85b1eb8fd46e9847a1c23",
+  "search": {
+   "limit": 5,
+   "query": "extract pdf tables",
+   "results": [
+    "pdf-analyzer",
+    "excel-processor"
+   ]
+  },
+  "sha256": "c09fea9cbc562ad05222bccb7fae8dbf9ad5cbc101b40240cdab158c527cda22",
+  "stats": {
+   "eligible": 4,
+   "install_paths": [
+    ".claude/skills/data-visualizer/SKILL.md",
+    ".claude/skills/pdf-analyzer/SKILL.md",
+    ".cursor/skills/data-visualizer/SKILL.md",
+    ".cursor/skills/pdf-analyzer/SKILL.md"
+   ],
+   "plan": [
+    "data-visualizer",
+    "pdf-analyzer"
+   ],
+   "problems": {
+    "catalog": [],
+    "index": [],
+    "install": [],
+    "plan": [],
+    "scores": [],
+    "search": []
+   },
+   "query": "extract pdf tables",
+   "required": [
+    "dashboards",
+    "pdf-extract"
+   ],
+   "results": [
+    "pdf-analyzer",
+    "excel-processor"
+   ],
+   "route_ready": true,
+   "skills": 5
+  },
+  "task": {
+   "plan": [
+    "data-visualizer",
+    "pdf-analyzer"
+   ],
+   "required": [
+    "pdf-extract",
+    "dashboards"
+   ]
+  },
+  "title": "skillroute-demo",
+  "width": 540
+ },
+ "sha256": "e3ea3f4ce0dd883c80393a3aa9c7c7e3f113ae75596b191a036a28d3bea3f3a4",
+ "skillroute_failure": {
+  "by_code": {
+   "skillroute-index": 1,
+   "skillroute-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "catalog",
+    "index",
+    "scores",
+    "search",
+    "plan",
+    "install",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every entry is a standalone skill: slug name, category, desc",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "the catalog index lists exactly the catalog names, sorted, n",
+     "stage": "index",
+     "status": "covered"
+    },
+    {
+     "note": "every skill carries a 0-100 quality score; a below-threshold",
+     "stage": "scores",
+     "status": "covered"
+    },
+    {
+     "note": "search ranking is recomputed from the query (trigger > name/",
+     "stage": "search",
+     "status": "covered"
+    },
+    {
+     "note": "the task plan is the exact minimal set of eligible skills co",
+     "stage": "plan",
+     "status": "covered"
+    },
+    {
+     "note": "install paths are recomputed per tool for exactly the planne",
+     "stage": "install",
+     "status": "covered"
+    },
+    {
+     "note": "the routing board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 2,
+  "facts": {
+   "eligible": 4,
+   "install_paths": [
+    ".claude/skills/data-visualizer/SKILL.md",
+    ".claude/skills/pdf-analyzer/SKILL.md",
+    ".cursor/skills/data-visualizer/SKILL.md",
+    ".cursor/skills/pdf-analyzer/SKILL.md"
+   ],
+   "plan": [
+    "data-visualizer",
+    "pdf-analyzer"
+   ],
+   "required": [
+    "dashboards",
+    "pdf-extract"
+   ],
+   "results": [
+    "pdf-analyzer",
+    "excel-processor"
+   ],
+   "route_ready": false,
+   "skills": 5
+  },
+  "findings": [
+   {
+    "code": "skillroute-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'Apache-2.0' is not contract-only (TerminalSkills/skills, Apache-2.0; standalone SKILL.md catalog with index and scores, cross-tool install by name, search/get/plan routing; house pattern contract-only, host agents outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "skillroute-index",
+    "guarantee": "index",
+    "hint": "index lists exactly the catalog, sorted, no ghosts",
+    "message": "index problems ['index-mismatch']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "skillroute_ready": false,
+  "skillroute_verified": true,
+  "text": "skillroute: 2 error(s), 0 warning(s), skillroute_ready=False — BLOCKED\nskillroute-licence [error] licence 'Apache-2.0' is not contract-only (TerminalSkills/skills, Apache-2.0; standalone SKILL.md catalog with index and scores, cross-tool install by name, search/get/plan routing; house pattern contract-only, host agents outside, no code or text copied)\nskillroute-index [error] index problems ['index-mismatch']",
+  "waived": [],
+  "warnings": 0
+ },
+ "skillroute_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "catalog",
+    "index",
+    "scores",
+    "search",
+    "plan",
+    "install",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every entry is a standalone skill: slug name, category, desc",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "the catalog index lists exactly the catalog names, sorted, n",
+     "stage": "index",
+     "status": "covered"
+    },
+    {
+     "note": "every skill carries a 0-100 quality score; a below-threshold",
+     "stage": "scores",
+     "status": "covered"
+    },
+    {
+     "note": "search ranking is recomputed from the query (trigger > name/",
+     "stage": "search",
+     "status": "covered"
+    },
+    {
+     "note": "the task plan is the exact minimal set of eligible skills co",
+     "stage": "plan",
+     "status": "covered"
+    },
+    {
+     "note": "install paths are recomputed per tool for exactly the planne",
+     "stage": "install",
+     "status": "covered"
+    },
+    {
+     "note": "the routing board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "eligible": 4,
+   "install_paths": [
+    ".claude/skills/data-visualizer/SKILL.md",
+    ".claude/skills/pdf-analyzer/SKILL.md",
+    ".cursor/skills/data-visualizer/SKILL.md",
+    ".cursor/skills/pdf-analyzer/SKILL.md"
+   ],
+   "plan": [
+    "data-visualizer",
+    "pdf-analyzer"
+   ],
+   "required": [
+    "dashboards",
+    "pdf-extract"
+   ],
+   "results": [
+    "pdf-analyzer",
+    "excel-processor"
+   ],
+   "route_ready": true,
+   "skills": 5
+  },
+  "findings": [],
+  "ok": true,
+  "skillroute_ready": true,
+  "skillroute_verified": true,
+  "text": "skillroute: 0 error(s), 0 warning(s), skillroute_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "skillroute_warnings": {
+  "by_code": {
+   "skillroute-single-tool": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "catalog",
+    "index",
+    "scores",
+    "search",
+    "plan",
+    "install",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every entry is a standalone skill: slug name, category, desc",
+     "stage": "catalog",
+     "status": "covered"
+    },
+    {
+     "note": "the catalog index lists exactly the catalog names, sorted, n",
+     "stage": "index",
+     "status": "covered"
+    },
+    {
+     "note": "every skill carries a 0-100 quality score; a below-threshold",
+     "stage": "scores",
+     "status": "covered"
+    },
+    {
+     "note": "search ranking is recomputed from the query (trigger > name/",
+     "stage": "search",
+     "status": "covered"
+    },
+    {
+     "note": "the task plan is the exact minimal set of eligible skills co",
+     "stage": "plan",
+     "status": "covered"
+    },
+    {
+     "note": "install paths are recomputed per tool for exactly the planne",
+     "stage": "install",
+     "status": "covered"
+    },
+    {
+     "note": "the routing board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "eligible": 4,
+   "install_paths": [
+    ".claude/skills/data-visualizer/SKILL.md",
+    ".claude/skills/pdf-analyzer/SKILL.md"
+   ],
+   "plan": [
+    "data-visualizer",
+    "pdf-analyzer"
+   ],
+   "required": [
+    "dashboards",
+    "pdf-extract"
+   ],
+   "results": [
+    "pdf-analyzer",
+    "excel-processor"
+   ],
+   "route_ready": true,
+   "skills": 5
+  },
+  "findings": [
+   {
+    "code": "skillroute-single-tool",
+    "guarantee": "install",
+    "hint": "install into a second tool or accept the single-tool risk",
+    "message": "install targets a single tool (claude-code); cross-tool portability is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "skillroute_ready": true,
+  "skillroute_verified": true,
+  "text": "skillroute: 0 error(s), 1 warning(s), skillroute_ready=True — SHIPS\nskillroute-single-tool [warning] install targets a single tool (claude-code); cross-tool portability is untested",
+  "waived": [],
+  "warnings": 1
+ }
+}

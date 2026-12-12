@@ -471,7 +471,7 @@ class FoleychamberRegistryTests(unittest.TestCase):
         self.assertIn("film.foleychamber",
                       foleychamber.INFO)
         if "film.foleychamber" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 352)
+            self.assertEqual(len(core.HANDLERS), 355)
             plan = core.plan(
                 "فولي غرفة صدى باب بان ستيريو "
                 "foleychamber foley chamber echo "

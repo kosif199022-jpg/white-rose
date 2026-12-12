@@ -393,7 +393,7 @@ class SpringcamRegistrationTests(unittest.TestCase):
         # Parent registers film.springcam (and one more
         # slice) in core; 222 total after integration.
         self.assertIn("film.springcam", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 352)
+        self.assertEqual(len(core.HANDLERS), 355)
 
     def test_measure_mode(self):
         payload = bundle()
