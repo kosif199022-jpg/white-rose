@@ -1,0 +1,297 @@
+{
+  "capabilities": 389,
+  "patchsmith_failure": {
+    "by_code": {
+      "patchsmith-licence": 1,
+      "patchsmith-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "base",
+        "patch",
+        "churn",
+        "flicker",
+        "anchor",
+        "receipt",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one master text grid + palette; every symbol resolves, rows ",
+          "stage": "base",
+          "status": "covered"
+        },
+        {
+          "note": "frames are derived by patching, never redrawn: each frame is",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "temporal churn is measured per frame transition; every trans",
+          "stage": "churn",
+          "status": "covered"
+        },
+        {
+          "note": "A-B-A flicker pixels (a pixel that changes and immediately c",
+          "stage": "flicker",
+          "status": "covered"
+        },
+        {
+          "note": "declared anchor pixels (mast, joint, attachment points) keep",
+          "stage": "anchor",
+          "status": "covered"
+        },
+        {
+          "note": "strict PASS reuse: the pass receipt hash recomputes from can",
+          "stage": "receipt",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, grid or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "patching and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "aba_pixels": 7,
+      "compile_hash": "8143494b9e88e98f283ce700d7104c9c270d22760e40695ef50f8be326c4f6d9",
+      "frames": 7,
+      "max_churn": 5,
+      "patches": 26,
+      "patchsmith_ready": false,
+      "receipt": "c8d8e9b38e398434b1ee6f07326c9274a09f7fa03b25f1c928f1fedbf81b9c2c"
+    },
+    "findings": [
+      {
+        "code": "patchsmith-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (lightvu25/pixelsmith, MIT as Pen documented 2026-12-12; frames derived by coordinate patches on indexed text grids with strict PASS reuse; house pattern contract-only, host code/grids/assets outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "patchsmith-local",
+        "guarantee": "local",
+        "hint": "patch and check locally",
+        "message": "renderer 'cloud-patchsmith' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "patchsmith_ready": false,
+    "patchsmith_verified": true,
+    "text": "patchsmith: 2 error(s), 0 warning(s), patchsmith_ready=False — BLOCKED\npatchsmith-licence [error] licence 'MIT' is not contract-only (lightvu25/pixelsmith, MIT as Pen documented 2026-12-12; frames derived by coordinate patches on indexed text grids with strict PASS reuse; house pattern contract-only, host code/grids/assets outside, no code or text copied)\npatchsmith-local [error] renderer 'cloud-patchsmith' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "patchsmith_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "base",
+        "patch",
+        "churn",
+        "flicker",
+        "anchor",
+        "receipt",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one master text grid + palette; every symbol resolves, rows ",
+          "stage": "base",
+          "status": "covered"
+        },
+        {
+          "note": "frames are derived by patching, never redrawn: each frame is",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "temporal churn is measured per frame transition; every trans",
+          "stage": "churn",
+          "status": "covered"
+        },
+        {
+          "note": "A-B-A flicker pixels (a pixel that changes and immediately c",
+          "stage": "flicker",
+          "status": "covered"
+        },
+        {
+          "note": "declared anchor pixels (mast, joint, attachment points) keep",
+          "stage": "anchor",
+          "status": "covered"
+        },
+        {
+          "note": "strict PASS reuse: the pass receipt hash recomputes from can",
+          "stage": "receipt",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, grid or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "patching and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "aba_pixels": 7,
+      "compile_hash": "8143494b9e88e98f283ce700d7104c9c270d22760e40695ef50f8be326c4f6d9",
+      "frames": 7,
+      "max_churn": 5,
+      "patches": 26,
+      "patchsmith_ready": true,
+      "receipt": "c8d8e9b38e398434b1ee6f07326c9274a09f7fa03b25f1c928f1fedbf81b9c2c"
+    },
+    "findings": [],
+    "ok": true,
+    "patchsmith_ready": true,
+    "patchsmith_verified": true,
+    "text": "patchsmith: 0 error(s), 0 warning(s), patchsmith_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "patchsmith_warnings": {
+    "by_code": {
+      "patchsmith-loose-churn": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "base",
+        "patch",
+        "churn",
+        "flicker",
+        "anchor",
+        "receipt",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one master text grid + palette; every symbol resolves, rows ",
+          "stage": "base",
+          "status": "covered"
+        },
+        {
+          "note": "frames are derived by patching, never redrawn: each frame is",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "temporal churn is measured per frame transition; every trans",
+          "stage": "churn",
+          "status": "covered"
+        },
+        {
+          "note": "A-B-A flicker pixels (a pixel that changes and immediately c",
+          "stage": "flicker",
+          "status": "covered"
+        },
+        {
+          "note": "declared anchor pixels (mast, joint, attachment points) keep",
+          "stage": "anchor",
+          "status": "covered"
+        },
+        {
+          "note": "strict PASS reuse: the pass receipt hash recomputes from can",
+          "stage": "receipt",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, grid or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "patching and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "aba_pixels": 7,
+      "compile_hash": "4abe684be5b4313a4fe9ace5b3281ba303654a8a9ab137c3fa27cfda83869f48",
+      "frames": 7,
+      "max_churn": 5,
+      "patches": 26,
+      "patchsmith_ready": true,
+      "receipt": "cbc6c429c66e15d85dd69605d3c2f9d5608ce107579378e0654fb7d4c025ee37"
+    },
+    "findings": [
+      {
+        "code": "patchsmith-loose-churn",
+        "guarantee": "churn",
+        "hint": "declare a tight churn ceiling or accept the loose one",
+        "message": "churn ceiling 100 exceeds a quarter of the frame; patches could disguise a redraw",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "patchsmith_ready": true,
+    "patchsmith_verified": true,
+    "text": "patchsmith: 0 error(s), 1 warning(s), patchsmith_ready=True — SHIPS\npatchsmith-loose-churn [warning] churn ceiling 100 exceeds a quarter of the frame; patches could disguise a redraw",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "aba_pixels": 7,
+    "compile_hash": "8143494b9e88e98f283ce700d7104c9c270d22760e40695ef50f8be326c4f6d9",
+    "frame": [
+      14,
+      11
+    ],
+    "frames": 7,
+    "max_churn": 5,
+    "outputs": {
+      "sheet": "patchsmith/sailboat_sheet.png"
+    },
+    "patches": 26,
+    "receipt": "c8d8e9b38e398434b1ee6f07326c9274a09f7fa03b25f1c928f1fedbf81b9c2c",
+    "title": "patchsmith-sailboat-demo"
+  },
+  "sha256": "d9f7c29872d65fd08c33e3b2b0600c6d725c0b0953ab97b3a266f1956ab2bd1f"
+}

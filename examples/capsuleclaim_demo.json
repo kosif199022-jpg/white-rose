@@ -1,0 +1,292 @@
+{
+  "capabilities": 389,
+  "capsuleclaim_failure": {
+    "by_code": {
+      "capsuleclaim-licence": 1,
+      "capsuleclaim-local": 1
+    },
+    "capsuleclaim_ready": false,
+    "capsuleclaim_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "points",
+        "claim",
+        "pose",
+        "hold",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the rig is named points only (joint, anchor, contact or pivo",
+          "stage": "points",
+          "status": "covered"
+        },
+        {
+          "note": "every opaque pixel is claimed exactly once: by the capsule w",
+          "stage": "claim",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame bone rotation, scale and offset about the bone's f",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "a frame declared as a hold of an earlier frame renders pixel",
+          "stage": "hold",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: leftover share u",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "assigning and posing the same spec twice gives byte-identica",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "assignment, posing and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "ownership, sheet, spec and assignment shipped verbatim and h",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "bones": 7,
+      "capsuleclaim_ready": false,
+      "compile_hash": "48e5d2a460033c729c1f18a35ebc2486167e5b3a130b9abc06ed04cea208d3d2",
+      "frames": 3,
+      "leftover": 1,
+      "opaque": 246
+    },
+    "findings": [
+      {
+        "code": "capsuleclaim-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Sprite Studio, MIT as Pen documented 2026-12-13; named points and capsule bones auto-claim every opaque pixel; house pattern contract-only, host app/samples/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "capsuleclaim-local",
+        "guarantee": "local",
+        "hint": "assign and pose locally",
+        "message": "renderer 'cloud-capsuleclaim' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "capsuleclaim: 2 error(s), 0 warning(s), capsuleclaim_ready=False — BLOCKED\ncapsuleclaim-licence [error] licence 'MIT' is not contract-only (Sprite Studio, MIT as Pen documented 2026-12-13; named points and capsule bones auto-claim every opaque pixel; house pattern contract-only, host app/samples/art outside, no code or text copied)\ncapsuleclaim-local [error] renderer 'cloud-capsuleclaim' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "capsuleclaim_success": {
+    "by_code": {},
+    "capsuleclaim_ready": true,
+    "capsuleclaim_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "points",
+        "claim",
+        "pose",
+        "hold",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the rig is named points only (joint, anchor, contact or pivo",
+          "stage": "points",
+          "status": "covered"
+        },
+        {
+          "note": "every opaque pixel is claimed exactly once: by the capsule w",
+          "stage": "claim",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame bone rotation, scale and offset about the bone's f",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "a frame declared as a hold of an earlier frame renders pixel",
+          "stage": "hold",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: leftover share u",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "assigning and posing the same spec twice gives byte-identica",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "assignment, posing and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "ownership, sheet, spec and assignment shipped verbatim and h",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "bones": 7,
+      "capsuleclaim_ready": true,
+      "compile_hash": "48e5d2a460033c729c1f18a35ebc2486167e5b3a130b9abc06ed04cea208d3d2",
+      "frames": 3,
+      "leftover": 1,
+      "opaque": 246
+    },
+    "findings": [],
+    "ok": true,
+    "text": "capsuleclaim: 0 error(s), 0 warning(s), capsuleclaim_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "capsuleclaim_warnings": {
+    "by_code": {
+      "capsuleclaim-loose-leftover": 1
+    },
+    "capsuleclaim_ready": true,
+    "capsuleclaim_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "points",
+        "claim",
+        "pose",
+        "hold",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the rig is named points only (joint, anchor, contact or pivo",
+          "stage": "points",
+          "status": "covered"
+        },
+        {
+          "note": "every opaque pixel is claimed exactly once: by the capsule w",
+          "stage": "claim",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame bone rotation, scale and offset about the bone's f",
+          "stage": "pose",
+          "status": "covered"
+        },
+        {
+          "note": "a frame declared as a hold of an earlier frame renders pixel",
+          "stage": "hold",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: leftover share u",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "assigning and posing the same spec twice gives byte-identica",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "assignment, posing and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "ownership, sheet, spec and assignment shipped verbatim and h",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "bones": 7,
+      "capsuleclaim_ready": true,
+      "compile_hash": "48e5d2a460033c729c1f18a35ebc2486167e5b3a130b9abc06ed04cea208d3d2",
+      "frames": 3,
+      "leftover": 1,
+      "opaque": 246
+    },
+    "findings": [
+      {
+        "code": "capsuleclaim-loose-leftover",
+        "guarantee": "limits",
+        "hint": "declare a leftover ceiling at or under 250 permille or accept the leftovers",
+        "message": "leftover ceiling 500 permille lets a quarter of the pixels sit outside every capsule; a tight rig claims inside",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "capsuleclaim: 0 error(s), 1 warning(s), capsuleclaim_ready=True — SHIPS\ncapsuleclaim-loose-leftover [warning] leftover ceiling 500 permille lets a quarter of the pixels sit outside every capsule; a tight rig claims inside",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "bones": 7,
+    "compile_hash": "48e5d2a460033c729c1f18a35ebc2486167e5b3a130b9abc06ed04cea208d3d2",
+    "frames": 3,
+    "leftover": 1,
+    "opaque": 246,
+    "outputs": {
+      "assignment": "capsuleclaim/harbour-robot_assignment.csv",
+      "ownership": "capsuleclaim/harbour-robot_ownership.png",
+      "sheet": "capsuleclaim/harbour-robot_sheet.png",
+      "spec": "capsuleclaim/harbour-robot_spec.json"
+    },
+    "title": "capsuleclaim-harbour-robot-demo"
+  },
+  "sha256": "7354e8facffdb20705c2c3d50cc87f7e89e01259e4c84bf0aad2dad8cff3d5e3"
+}

@@ -1,0 +1,297 @@
+{
+  "atlaspack_failure": {
+    "atlaspack_ready": false,
+    "atlaspack_verified": true,
+    "by_code": {
+      "atlaspack-licence": 1,
+      "atlaspack-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "trim",
+        "pack",
+        "atlas",
+        "apng",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable recipe is the source: a palette, reusable symbo",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "every frame trims to its visible bounds and the atlas record",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "identical trimmed frames pack once and alias to the same rec",
+          "stage": "pack",
+          "status": "covered"
+        },
+        {
+          "note": "the atlas JSON round-trips: every frame reconstructed from t",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "each animation exports a real APNG (acTL/fcTL/fdAT, CRCs val",
+          "stage": "apng",
+          "status": "covered"
+        },
+        {
+          "note": "compiling the same recipe twice gives byte-identical sheet, ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "compiling and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, atlas, APNGs and project shipped verbatim and hashed;",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "aliases": 1,
+      "atlaspack_ready": false,
+      "compile_hash": "c5f7e078ab75e679401e1b470371fa3d1f06e5b50743c6383f83a8a181027f4a",
+      "frames": 6,
+      "sheet_h": 104,
+      "sheet_w": 144,
+      "unique": 5
+    },
+    "findings": [
+      {
+        "code": "atlaspack-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (skulitom/Pixelbolt, MIT as Pen documented 2026-12-13; one editable recipe compiles to sheet, atlas and APNGs; house pattern contract-only, host code/recipes/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "atlaspack-local",
+        "guarantee": "local",
+        "hint": "compile locally",
+        "message": "renderer 'cloud-atlaspack' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "atlaspack: 2 error(s), 0 warning(s), atlaspack_ready=False — BLOCKED\natlaspack-licence [error] licence 'MIT' is not contract-only (skulitom/Pixelbolt, MIT as Pen documented 2026-12-13; one editable recipe compiles to sheet, atlas and APNGs; house pattern contract-only, host code/recipes/art outside, no code or text copied)\natlaspack-local [error] renderer 'cloud-atlaspack' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "atlaspack_success": {
+    "atlaspack_ready": true,
+    "atlaspack_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "trim",
+        "pack",
+        "atlas",
+        "apng",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable recipe is the source: a palette, reusable symbo",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "every frame trims to its visible bounds and the atlas record",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "identical trimmed frames pack once and alias to the same rec",
+          "stage": "pack",
+          "status": "covered"
+        },
+        {
+          "note": "the atlas JSON round-trips: every frame reconstructed from t",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "each animation exports a real APNG (acTL/fcTL/fdAT, CRCs val",
+          "stage": "apng",
+          "status": "covered"
+        },
+        {
+          "note": "compiling the same recipe twice gives byte-identical sheet, ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "compiling and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, atlas, APNGs and project shipped verbatim and hashed;",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "aliases": 1,
+      "atlaspack_ready": true,
+      "compile_hash": "c5f7e078ab75e679401e1b470371fa3d1f06e5b50743c6383f83a8a181027f4a",
+      "frames": 6,
+      "sheet_h": 104,
+      "sheet_w": 144,
+      "unique": 5
+    },
+    "findings": [],
+    "ok": true,
+    "text": "atlaspack: 0 error(s), 0 warning(s), atlaspack_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "atlaspack_warnings": {
+    "atlaspack_ready": true,
+    "atlaspack_verified": true,
+    "by_code": {
+      "atlaspack-loose-waste": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "trim",
+        "pack",
+        "atlas",
+        "apng",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable recipe is the source: a palette, reusable symbo",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "every frame trims to its visible bounds and the atlas record",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "identical trimmed frames pack once and alias to the same rec",
+          "stage": "pack",
+          "status": "covered"
+        },
+        {
+          "note": "the atlas JSON round-trips: every frame reconstructed from t",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "each animation exports a real APNG (acTL/fcTL/fdAT, CRCs val",
+          "stage": "apng",
+          "status": "covered"
+        },
+        {
+          "note": "compiling the same recipe twice gives byte-identical sheet, ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "compiling and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, atlas, APNGs and project shipped verbatim and hashed;",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "aliases": 1,
+      "atlaspack_ready": true,
+      "compile_hash": "c5f7e078ab75e679401e1b470371fa3d1f06e5b50743c6383f83a8a181027f4a",
+      "frames": 6,
+      "sheet_h": 104,
+      "sheet_w": 144,
+      "unique": 5
+    },
+    "findings": [
+      {
+        "code": "atlaspack-loose-waste",
+        "guarantee": "pack",
+        "hint": "declare a waste ceiling at or under 0.40 or accept the empty sheet",
+        "message": "waste ceiling 0.6 leaves the sheet mostly empty; a tight pack wastes little",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "atlaspack: 0 error(s), 1 warning(s), atlaspack_ready=True — SHIPS\natlaspack-loose-waste [warning] waste ceiling 0.6 leaves the sheet mostly empty; a tight pack wastes little",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 389,
+  "sample_application": {
+    "aliases": 1,
+    "compile_hash": "c5f7e078ab75e679401e1b470371fa3d1f06e5b50743c6383f83a8a181027f4a",
+    "frames": 6,
+    "outputs": {
+      "apng_flare": "atlaspack/harbour-lantern_flare.apng",
+      "apng_idle": "atlaspack/harbour-lantern_idle.apng",
+      "atlas": "atlaspack/harbour-lantern_atlas.json",
+      "project": "atlaspack/harbour-lantern_project.json",
+      "sheet": "atlaspack/harbour-lantern_sheet.png"
+    },
+    "sheet_h": 104,
+    "sheet_w": 144,
+    "title": "atlaspack-harbour-lantern-demo",
+    "unique": 5
+  },
+  "sha256": "e730dd1e1b05447ac2d2512b76ddfdd50f829b5b4ceecab9b1f2251bf9d69d99"
+}

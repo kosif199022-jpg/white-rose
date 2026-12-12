@@ -1,0 +1,292 @@
+{
+  "capabilities": 389,
+  "sample_application": {
+    "canonical_tiles": 47,
+    "compile_hash": "ec0a42cd7116eddc0ab75a7d7ee762e1ef68822325015e5b9b2a2d9b55e98312",
+    "distinct_masks": 17,
+    "filled": 52,
+    "outputs": {
+      "atlas": "tile47/harbour-island_atlas.png",
+      "map": "tile47/harbour-island_map.png",
+      "masks": "tile47/harbour-island_masks.csv",
+      "spec": "tile47/harbour-island_spec.json"
+    },
+    "seam_mismatches": 0,
+    "title": "tile47-harbour-island-demo"
+  },
+  "sha256": "4f2b28e10e79b4b6282f762d7bea6e83d57e9e3676fa4b920330fd2b60e42844",
+  "tile47_failure": {
+    "by_code": {
+      "tile47-licence": 1,
+      "tile47-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "mask",
+        "canonical",
+        "seam",
+        "shape",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every filled cell's tile comes from its real 8-neighbour mas",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "reducing all 256 masks yields exactly 47 canonical tiles and",
+          "stage": "canonical",
+          "status": "covered"
+        },
+        {
+          "note": "adjacent filled cells meet without a seam: the shared-edge p",
+          "stage": "seam",
+          "status": "covered"
+        },
+        {
+          "note": "tiles are rasterised, not asserted: missing edges inset with",
+          "stage": "shape",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: isolated cells under their cei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same map twice gives byte-identical map, atlas",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "masking, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "map, atlas, spec and masks shipped verbatim and hashed; hash",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "canonical_tiles": 47,
+      "compile_hash": "ec0a42cd7116eddc0ab75a7d7ee762e1ef68822325015e5b9b2a2d9b55e98312",
+      "distinct_masks": 17,
+      "filled": 52,
+      "seam_mismatches": 0,
+      "tile47_ready": false
+    },
+    "findings": [
+      {
+        "code": "tile47-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (JaySpiffy/GameAssetStudio, MIT as Pen documented 2026-12-13; 47-tile autotiles from a terrain map; house pattern contract-only, host generators/art outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "tile47-local",
+        "guarantee": "local",
+        "hint": "mask and rasterise locally",
+        "message": "renderer 'cloud-tile47' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "tile47: 2 error(s), 0 warning(s), tile47_ready=False — BLOCKED\ntile47-licence [error] licence 'MIT' is not contract-only (JaySpiffy/GameAssetStudio, MIT as Pen documented 2026-12-13; 47-tile autotiles from a terrain map; house pattern contract-only, host generators/art outside, no code or art copied)\ntile47-local [error] renderer 'cloud-tile47' is not local",
+    "tile47_ready": false,
+    "tile47_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tile47_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "mask",
+        "canonical",
+        "seam",
+        "shape",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every filled cell's tile comes from its real 8-neighbour mas",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "reducing all 256 masks yields exactly 47 canonical tiles and",
+          "stage": "canonical",
+          "status": "covered"
+        },
+        {
+          "note": "adjacent filled cells meet without a seam: the shared-edge p",
+          "stage": "seam",
+          "status": "covered"
+        },
+        {
+          "note": "tiles are rasterised, not asserted: missing edges inset with",
+          "stage": "shape",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: isolated cells under their cei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same map twice gives byte-identical map, atlas",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "masking, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "map, atlas, spec and masks shipped verbatim and hashed; hash",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "canonical_tiles": 47,
+      "compile_hash": "ec0a42cd7116eddc0ab75a7d7ee762e1ef68822325015e5b9b2a2d9b55e98312",
+      "distinct_masks": 17,
+      "filled": 52,
+      "seam_mismatches": 0,
+      "tile47_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "tile47: 0 error(s), 0 warning(s), tile47_ready=True — SHIPS",
+    "tile47_ready": true,
+    "tile47_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tile47_warnings": {
+    "by_code": {
+      "tile47-loose-isolated": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "mask",
+        "canonical",
+        "seam",
+        "shape",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every filled cell's tile comes from its real 8-neighbour mas",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "reducing all 256 masks yields exactly 47 canonical tiles and",
+          "stage": "canonical",
+          "status": "covered"
+        },
+        {
+          "note": "adjacent filled cells meet without a seam: the shared-edge p",
+          "stage": "seam",
+          "status": "covered"
+        },
+        {
+          "note": "tiles are rasterised, not asserted: missing edges inset with",
+          "stage": "shape",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: isolated cells under their cei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same map twice gives byte-identical map, atlas",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "masking, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "map, atlas, spec and masks shipped verbatim and hashed; hash",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "canonical_tiles": 47,
+      "compile_hash": "ec0a42cd7116eddc0ab75a7d7ee762e1ef68822325015e5b9b2a2d9b55e98312",
+      "distinct_masks": 17,
+      "filled": 52,
+      "seam_mismatches": 0,
+      "tile47_ready": true
+    },
+    "findings": [
+      {
+        "code": "tile47-loose-isolated",
+        "guarantee": "limits",
+        "hint": "declare the measured isolated count as the ceiling or accept the slack",
+        "message": "isolated ceiling 4 allows lone cells the map does not have (1 measured); a tight ceiling keeps the terrain joined",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "tile47: 0 error(s), 1 warning(s), tile47_ready=True — SHIPS\ntile47-loose-isolated [warning] isolated ceiling 4 allows lone cells the map does not have (1 measured); a tight ceiling keeps the terrain joined",
+    "tile47_ready": true,
+    "tile47_verified": true,
+    "waived": [],
+    "warnings": 1
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "capabilities": 389,
+  "sample_application": {
+    "compile_hash": "344d5a674298f31ed660f9eb354d7e562467788152e36db72093120ece9a54ff",
+    "opaque": 109,
+    "outputs": {
+      "sheet": "semapix/lantern_sheet.png",
+      "source": "semapix/lantern_source.jsonl"
+    },
+    "overlap": 37,
+    "regions": 9,
+    "sprites": 2,
+    "title": "semapix-lantern-demo"
+  },
+  "semapix_failure": {
+    "by_code": {
+      "semapix-licence": 1,
+      "semapix-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "stream",
+        "registry",
+        "regions",
+        "paint",
+        "strict",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the source is a JSONL stream of typed records; every line pa",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "sprites resolve their palette from the palette registry and ",
+          "stage": "registry",
+          "status": "covered"
+        },
+        {
+          "note": "art is named semantic regions, not a hex grid: fill regions ",
+          "stage": "regions",
+          "status": "covered"
+        },
+        {
+          "note": "regions paint in declared order; pixels painted more than on",
+          "stage": "paint",
+          "status": "covered"
+        },
+        {
+          "note": "strict mode rejects an unknown record type or field; lenient",
+          "stage": "strict",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, sample or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "parsing, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and canonical source shipped verbatim and hashed; re-r",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "344d5a674298f31ed660f9eb354d7e562467788152e36db72093120ece9a54ff",
+      "opaque": 109,
+      "overlap": 37,
+      "regions": 9,
+      "semapix_ready": false,
+      "sprites": 2
+    },
+    "findings": [
+      {
+        "code": "semapix-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (scbrown/pixelsrc, MIT as Pen documented 2026-12-13; semantic named-region pixel source; house pattern contract-only, host samples/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "semapix-local",
+        "guarantee": "local",
+        "hint": "parse and rasterise locally",
+        "message": "renderer 'cloud-semapix' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "semapix_ready": false,
+    "semapix_verified": true,
+    "text": "semapix: 2 error(s), 0 warning(s), semapix_ready=False — BLOCKED\nsemapix-licence [error] licence 'MIT' is not contract-only (scbrown/pixelsrc, MIT as Pen documented 2026-12-13; semantic named-region pixel source; house pattern contract-only, host samples/art outside, no code or text copied)\nsemapix-local [error] renderer 'cloud-semapix' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "semapix_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "stream",
+        "registry",
+        "regions",
+        "paint",
+        "strict",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the source is a JSONL stream of typed records; every line pa",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "sprites resolve their palette from the palette registry and ",
+          "stage": "registry",
+          "status": "covered"
+        },
+        {
+          "note": "art is named semantic regions, not a hex grid: fill regions ",
+          "stage": "regions",
+          "status": "covered"
+        },
+        {
+          "note": "regions paint in declared order; pixels painted more than on",
+          "stage": "paint",
+          "status": "covered"
+        },
+        {
+          "note": "strict mode rejects an unknown record type or field; lenient",
+          "stage": "strict",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, sample or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "parsing, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and canonical source shipped verbatim and hashed; re-r",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "344d5a674298f31ed660f9eb354d7e562467788152e36db72093120ece9a54ff",
+      "opaque": 109,
+      "overlap": 37,
+      "regions": 9,
+      "semapix_ready": true,
+      "sprites": 2
+    },
+    "findings": [],
+    "ok": true,
+    "semapix_ready": true,
+    "semapix_verified": true,
+    "text": "semapix: 0 error(s), 0 warning(s), semapix_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "semapix_warnings": {
+    "by_code": {
+      "semapix-loose-overlap": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "stream",
+        "registry",
+        "regions",
+        "paint",
+        "strict",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the source is a JSONL stream of typed records; every line pa",
+          "stage": "stream",
+          "status": "covered"
+        },
+        {
+          "note": "sprites resolve their palette from the palette registry and ",
+          "stage": "registry",
+          "status": "covered"
+        },
+        {
+          "note": "art is named semantic regions, not a hex grid: fill regions ",
+          "stage": "regions",
+          "status": "covered"
+        },
+        {
+          "note": "regions paint in declared order; pixels painted more than on",
+          "stage": "paint",
+          "status": "covered"
+        },
+        {
+          "note": "strict mode rejects an unknown record type or field; lenient",
+          "stage": "strict",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, sample or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "parsing, rasterising and checks run locally; no account, tel",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and canonical source shipped verbatim and hashed; re-r",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "344d5a674298f31ed660f9eb354d7e562467788152e36db72093120ece9a54ff",
+      "opaque": 109,
+      "overlap": 37,
+      "regions": 9,
+      "semapix_ready": true,
+      "sprites": 2
+    },
+    "findings": [
+      {
+        "code": "semapix-loose-overlap",
+        "guarantee": "paint",
+        "hint": "declare a tight overlap ceiling or accept the buried pixels",
+        "message": "overlap ceiling 200 is more than twice the measured overlap 37; a region could bury another unnoticed",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "semapix_ready": true,
+    "semapix_verified": true,
+    "text": "semapix: 0 error(s), 1 warning(s), semapix_ready=True — SHIPS\nsemapix-loose-overlap [warning] overlap ceiling 200 is more than twice the measured overlap 37; a region could bury another unnoticed",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "8ee30b6b06cf72bcc07c8c5f4c7cdd2843ffa18715d517168154911a2ba49264"
+}

@@ -1,0 +1,293 @@
+{
+  "capabilities": 389,
+  "gridpix_failure": {
+    "by_code": {
+      "gridpix-licence": 1,
+      "gridpix-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "spec",
+        "limits",
+        "preview",
+        "edit",
+        "layout",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable spec is the source: a palette plus integer draw",
+          "stage": "spec",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: colour count und",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "the preview is the native grid enlarged by an integer neares",
+          "stage": "preview",
+          "status": "covered"
+        },
+        {
+          "note": "a declared region recolour changes only pixels inside its re",
+          "stage": "edit",
+          "status": "covered"
+        },
+        {
+          "note": "layout metadata (size, bounding box, per-colour counts, comp",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same spec twice gives byte-identical native, p",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, spec or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "native, preview, edited, spec and layout shipped verbatim an",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "colours": 5,
+      "compile_hash": "e38af1180d843064e089c09d7d93cd6a59277651dc30cb496b8267ad7f14effb",
+      "edit_changed": 18,
+      "gridpix_ready": false,
+      "height": 16,
+      "width": 16
+    },
+    "findings": [
+      {
+        "code": "gridpix-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Chenamel/deterministic-pixel-art, MIT as Pen documented 2026-12-13; editable exact-grid spec to a verified pixel asset; house pattern contract-only, host spec/samples/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "gridpix-local",
+        "guarantee": "local",
+        "hint": "render and check locally",
+        "message": "renderer 'cloud-gridpix' is not local",
+        "severity": "error"
+      }
+    ],
+    "gridpix_ready": false,
+    "gridpix_verified": true,
+    "ok": false,
+    "text": "gridpix: 2 error(s), 0 warning(s), gridpix_ready=False — BLOCKED\ngridpix-licence [error] licence 'MIT' is not contract-only (Chenamel/deterministic-pixel-art, MIT as Pen documented 2026-12-13; editable exact-grid spec to a verified pixel asset; house pattern contract-only, host spec/samples/art outside, no code or text copied)\ngridpix-local [error] renderer 'cloud-gridpix' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "gridpix_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "spec",
+        "limits",
+        "preview",
+        "edit",
+        "layout",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable spec is the source: a palette plus integer draw",
+          "stage": "spec",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: colour count und",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "the preview is the native grid enlarged by an integer neares",
+          "stage": "preview",
+          "status": "covered"
+        },
+        {
+          "note": "a declared region recolour changes only pixels inside its re",
+          "stage": "edit",
+          "status": "covered"
+        },
+        {
+          "note": "layout metadata (size, bounding box, per-colour counts, comp",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same spec twice gives byte-identical native, p",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, spec or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "native, preview, edited, spec and layout shipped verbatim an",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "colours": 5,
+      "compile_hash": "e38af1180d843064e089c09d7d93cd6a59277651dc30cb496b8267ad7f14effb",
+      "edit_changed": 18,
+      "gridpix_ready": true,
+      "height": 16,
+      "width": 16
+    },
+    "findings": [],
+    "gridpix_ready": true,
+    "gridpix_verified": true,
+    "ok": true,
+    "text": "gridpix: 0 error(s), 0 warning(s), gridpix_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "gridpix_warnings": {
+    "by_code": {
+      "gridpix-loose-colours": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "spec",
+        "limits",
+        "preview",
+        "edit",
+        "layout",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one editable spec is the source: a palette plus integer draw",
+          "stage": "spec",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured, not asserted: colour count und",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "the preview is the native grid enlarged by an integer neares",
+          "stage": "preview",
+          "status": "covered"
+        },
+        {
+          "note": "a declared region recolour changes only pixels inside its re",
+          "stage": "edit",
+          "status": "covered"
+        },
+        {
+          "note": "layout metadata (size, bounding box, per-colour counts, comp",
+          "stage": "layout",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same spec twice gives byte-identical native, p",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, spec or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "native, preview, edited, spec and layout shipped verbatim an",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "colours": 5,
+      "compile_hash": "e38af1180d843064e089c09d7d93cd6a59277651dc30cb496b8267ad7f14effb",
+      "edit_changed": 18,
+      "gridpix_ready": true,
+      "height": 16,
+      "width": 16
+    },
+    "findings": [
+      {
+        "code": "gridpix-loose-colours",
+        "guarantee": "limits",
+        "hint": "declare a ceiling near the measured colours or accept the slack",
+        "message": "colour ceiling 12 is loose over 5 measured colours; a tight spec stays lean",
+        "severity": "warning"
+      }
+    ],
+    "gridpix_ready": true,
+    "gridpix_verified": true,
+    "ok": true,
+    "text": "gridpix: 0 error(s), 1 warning(s), gridpix_ready=True — SHIPS\ngridpix-loose-colours [warning] colour ceiling 12 is loose over 5 measured colours; a tight spec stays lean",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "colours": 5,
+    "compile_hash": "e38af1180d843064e089c09d7d93cd6a59277651dc30cb496b8267ad7f14effb",
+    "edit_changed": 18,
+    "height": 16,
+    "outputs": {
+      "edited": "gridpix/harbour-buoy_edited.png",
+      "layout": "gridpix/harbour-buoy_layout.json",
+      "native": "gridpix/harbour-buoy.png",
+      "preview": "gridpix/harbour-buoy_preview.png",
+      "spec": "gridpix/harbour-buoy_spec.json"
+    },
+    "title": "gridpix-harbour-buoy-demo",
+    "width": 16
+  },
+  "sha256": "1326d5500e74a36220fd94d053ed5159807c9787876db04ba7dc7585e3d75e16"
+}

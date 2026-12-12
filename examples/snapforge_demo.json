@@ -1,0 +1,292 @@
+{
+  "capabilities": 389,
+  "sample_application": {
+    "chosen": "lantern-b",
+    "cleaned": 3,
+    "compile_hash": "0cdcb1b58adb8bcff9af695b2cbdc46984f61e75a291c22ffda8ad50511cdfbc",
+    "frames": 3,
+    "grid": [
+      12,
+      10
+    ],
+    "outputs": {
+      "pick": "snapforge/lantern_pick.html",
+      "sheet": "snapforge/lantern_sheet.png"
+    },
+    "outside_changes": 0,
+    "samples": 165,
+    "title": "snapforge-lantern-demo"
+  },
+  "sha256": "07e52cefd751fa1d0786db48f6a3afb2016e76420f63b9c3b384fd603c7707df",
+  "snapforge_failure": {
+    "by_code": {
+      "snapforge-licence": 1,
+      "snapforge-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "snap",
+        "lock",
+        "cleanup",
+        "mask",
+        "pick",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every rough sample snaps to exactly one cell of the declared",
+          "stage": "snap",
+          "status": "covered"
+        },
+        {
+          "note": "palette lock: every sample colour is locked to its nearest l",
+          "stage": "lock",
+          "status": "covered"
+        },
+        {
+          "note": "cleanup removes isolated opaque pixels (no opaque 4-neighbou",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "masked animation: pixels outside the animation mask are iden",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "a human picks: at least two candidates are offered on a gene",
+          "stage": "pick",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "snapping, locking, cleanup and checks run locally; no accoun",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and pick page shipped verbatim and hashed; re-render i",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "chosen": "lantern-b",
+      "cleaned": 3,
+      "compile_hash": "0cdcb1b58adb8bcff9af695b2cbdc46984f61e75a291c22ffda8ad50511cdfbc",
+      "frames": 3,
+      "grid": [
+        12,
+        10
+      ],
+      "outside_changes": 0,
+      "samples": 165,
+      "snapforge_ready": false
+    },
+    "findings": [
+      {
+        "code": "snapforge-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (m4bwav/pixelwright, MIT as Pen documented 2026-12-13; rough samples to a true grid with palette lock, cleanup, masked animation and a human pick; house pattern contract-only, host recipes/samples/art outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "snapforge-local",
+        "guarantee": "local",
+        "hint": "snap and lock locally",
+        "message": "renderer 'cloud-snapforge' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "snapforge_ready": false,
+    "snapforge_verified": true,
+    "text": "snapforge: 2 error(s), 0 warning(s), snapforge_ready=False — BLOCKED\nsnapforge-licence [error] licence 'MIT' is not contract-only (m4bwav/pixelwright, MIT as Pen documented 2026-12-13; rough samples to a true grid with palette lock, cleanup, masked animation and a human pick; house pattern contract-only, host recipes/samples/art outside, no code or text copied)\nsnapforge-local [error] renderer 'cloud-snapforge' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "snapforge_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "snap",
+        "lock",
+        "cleanup",
+        "mask",
+        "pick",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every rough sample snaps to exactly one cell of the declared",
+          "stage": "snap",
+          "status": "covered"
+        },
+        {
+          "note": "palette lock: every sample colour is locked to its nearest l",
+          "stage": "lock",
+          "status": "covered"
+        },
+        {
+          "note": "cleanup removes isolated opaque pixels (no opaque 4-neighbou",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "masked animation: pixels outside the animation mask are iden",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "a human picks: at least two candidates are offered on a gene",
+          "stage": "pick",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "snapping, locking, cleanup and checks run locally; no accoun",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and pick page shipped verbatim and hashed; re-render i",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "chosen": "lantern-b",
+      "cleaned": 3,
+      "compile_hash": "0cdcb1b58adb8bcff9af695b2cbdc46984f61e75a291c22ffda8ad50511cdfbc",
+      "frames": 3,
+      "grid": [
+        12,
+        10
+      ],
+      "outside_changes": 0,
+      "samples": 165,
+      "snapforge_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "snapforge_ready": true,
+    "snapforge_verified": true,
+    "text": "snapforge: 0 error(s), 0 warning(s), snapforge_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "snapforge_warnings": {
+    "by_code": {
+      "snapforge-loose-snap": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "snap",
+        "lock",
+        "cleanup",
+        "mask",
+        "pick",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "every rough sample snaps to exactly one cell of the declared",
+          "stage": "snap",
+          "status": "covered"
+        },
+        {
+          "note": "palette lock: every sample colour is locked to its nearest l",
+          "stage": "lock",
+          "status": "covered"
+        },
+        {
+          "note": "cleanup removes isolated opaque pixels (no opaque 4-neighbou",
+          "stage": "cleanup",
+          "status": "covered"
+        },
+        {
+          "note": "masked animation: pixels outside the animation mask are iden",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "a human picks: at least two candidates are offered on a gene",
+          "stage": "pick",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "snapping, locking, cleanup and checks run locally; no accoun",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and pick page shipped verbatim and hashed; re-render i",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "chosen": "lantern-b",
+      "cleaned": 3,
+      "compile_hash": "0cdcb1b58adb8bcff9af695b2cbdc46984f61e75a291c22ffda8ad50511cdfbc",
+      "frames": 3,
+      "grid": [
+        12,
+        10
+      ],
+      "outside_changes": 0,
+      "samples": 165,
+      "snapforge_ready": true
+    },
+    "findings": [
+      {
+        "code": "snapforge-loose-snap",
+        "guarantee": "snap",
+        "hint": "declare a snap ceiling of a quarter cell or accept the drift",
+        "message": "snap ceiling 0.4 cells lets samples sit far from their cell centres; a tight forge snaps true",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "snapforge_ready": true,
+    "snapforge_verified": true,
+    "text": "snapforge: 0 error(s), 1 warning(s), snapforge_ready=True — SHIPS\nsnapforge-loose-snap [warning] snap ceiling 0.4 cells lets samples sit far from their cell centres; a tight forge snaps true",
+    "waived": [],
+    "warnings": 1
+  }
+}
