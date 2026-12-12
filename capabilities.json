@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 338,
+ "count": 339,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 174,
+  "film": 175,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -453,6 +453,18 @@
    "external_calls": false,
    "payload_examples": "tests/test_soundcut.py",
    "sample_output": "examples/soundcut_demo.json"
+  },
+  {
+   "id": "film.showreel",
+   "group": "film",
+   "module": "white_rose.showreel",
+   "purpose": "بوابة عقد الشوريل المُصيَّر بالكود حتميًا محليًا: مصدر صفحة/مشهد محلي فقط مبصوم وحتمي بلا عشوائية ولا ساعة حائط ولا جلب بعيد (المصدر نفسه يُصيِّر الإطارات نفسها) وأصول فريدة محلية مبصومة وأصل بعيد يحجب، ومشاهد تبلط القطعة محاذاة للإطارات بنص شاشة معلن، ونقاط تحقق script/theme/outline على الأقل كلها معتمدة ومعتمدة قبل الالتقاط، وبيان التقاط يثبت كل إطار بمؤشرات متجاورة 0..N-1 وبحث frame/fps ومنفذ عرض × مقياس جهاز يساوي مقاس التصدير وبلا إطار ساقط أو مكرر، وتعليقات داخل مشهدها تغطي نصف القطعة، وتصدير MP4 مبصوم بنسبة 9:16/16:9/1:1 وتحقق إطارات وبصمة، ومجسّات مشهد عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (showreel garden-skills deterministic code-rendered motion showreel local source no random wall clock remote checkpoints approved before capture frame manifest contiguous seek viewport device scale probes ship auditable)",
+   "inputs": "board{name}, licence, title, source, scenes, capture, checkpoints?, assets?, exports?, verification?, captions?, probes?, duration_s?, fps?, rendered? | title+source+scenes+capture, accepted?",
+   "doc": "حكم film.showreel على حزمة معلنة.\n\nبحمولة فيها title وsource وscenes وcapture\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_showreel.py",
+   "sample_output": "examples/showreel_demo.json"
   },
   {
    "id": "film.adplan",
