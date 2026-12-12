@@ -52,16 +52,92 @@ class GateReportTests(unittest.TestCase):
         self.assertIn("SHIPS", report["text"])
 
     def test_single_implementation(self):
+        # Audit run 192 fold: the 167 delegating
+        # *_report bodies are factory bindings now.
         root = pathlib.Path("white_rose")
         delegates = 0
+        bindings = 0
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 167)
+            bindings += src.count("_report = _gate_report_fn(")
+        self.assertEqual(delegates, 0)
+        self.assertEqual(bindings, 167)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
+            shared.count("def gate_report_fn("), 1)
+        self.assertEqual(
             shared.count('by_code[finding["code"]]'), 1)
+
+    def test_gate_report_fn_factory_exact(self):
+        # Check/text resolve by name at call time in
+        # the gate module (text defined after report).
+        import sys
+        import types
+        module = types.ModuleType("demo_gate_mod")
+        sys.modules["demo_gate_mod"] = module
+        try:
+            def demo_check(plan):
+                return {"ok": True, "errors": 0,
+                        "warnings": 0, "demo_ready": True,
+                        "findings": [{"code": "a"}]}
+            demo_check.__module__ = "demo_gate_mod"
+            module.demo_check = demo_check
+            fn = gate_report.gate_report_fn(
+                "demo", demo_check)
+            self.assertEqual(fn.__name__, "demo_report")
+            self.assertEqual(fn.__qualname__,
+                             "demo_report")
+            self.assertEqual(
+                fn.__doc__,
+                "Gate result + per-code counts "
+                "for one job.")
+            self.assertEqual(fn.__module__,
+                             "demo_gate_mod")
+            with self.assertRaises(NameError):
+                fn({})
+            module.demo_text = lambda plan: "demo text"
+            out = fn({})
+            self.assertEqual(out["by_code"], {"a": 1})
+            self.assertEqual(out["text"], "demo text")
+            bare = gate_report.gate_report_fn(
+                "demo", demo_check, doc=None)
+            self.assertIsNone(bare.__doc__)
+            arabic = gate_report.gate_report_fn(
+                "demo", demo_check,
+                doc="نتيجة البوابة + عدّات لكل كود.")
+            self.assertEqual(
+                arabic.__doc__,
+                "نتيجة البوابة + عدّات لكل كود.")
+            self.assertEqual(arabic({}), fn({}))
+        finally:
+            del sys.modules["demo_gate_mod"]
+
+    def test_gate_report_fn_bindings_preserve_identity(self):
+        # Bound gates keep name/doc/module exactly as
+        # their delegating bodies had them (English,
+        # Arabic and no-doc flavours).
+        import white_rose.acctree as accttree
+        import white_rose.a11ytarget as a11ytarget
+        import white_rose.basmastamp as basmastamp
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__name__,
+            "a11ytarget_report")
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__doc__,
+            "Gate result + per-code counts "
+            "for one job.")
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__module__,
+            "white_rose.a11ytarget")
+        self.assertEqual(
+            accttree.accttree_report.__doc__,
+            "نتيجة البوابة + عدّات لكل كود.")
+        self.assertIsNone(
+            basmastamp.basmastamp_report.__doc__)
+        with self.assertRaises(ValueError):
+            a11ytarget.a11ytarget_report({})
 
     def test_gate_text_synthetic(self):
         def check(plan):
