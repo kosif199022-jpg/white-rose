@@ -29,7 +29,7 @@ from .gate_report import gate_report as _gate_report
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_coverage as _gate_coverage
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -452,9 +452,8 @@ def font_qa_report(plan):
     return _gate_report(font_qa_check, font_qa_text, plan)
 
 
-def font_qa_text(plan):
-    """سطر ملخص + سطر لكل ملاحظة."""
-    return _gate_text("font_qa", font_qa_check, plan)
+font_qa_text = _gate_text_fn("font_qa",
+    font_qa_check, doc='سطر ملخص + سطر لكل ملاحظة.')
 
 
 
