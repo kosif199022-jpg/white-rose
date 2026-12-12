@@ -479,7 +479,7 @@ class MathtrackRegistryTests(unittest.TestCase):
         self.assertIn("film.mathtrack", mathtrack.HANDLERS)
         self.assertIn("film.mathtrack", mathtrack.INFO)
         if "film.mathtrack" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 362)
+            self.assertEqual(len(core.HANDLERS), 367)
             plan = core.plan(
                 "رياضيات درس خط زمني مسارات مقاطع لاتكس "
                 "رسم بياني دالة معاينة سرعة نغمة مجس "
