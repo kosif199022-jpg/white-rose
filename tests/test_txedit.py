@@ -644,7 +644,7 @@ class TxeditRegistryTests(unittest.TestCase):
         self.assertIn("film.txedit", txedit.HANDLERS)
         self.assertIn("film.txedit", txedit.INFO)
         if "film.txedit" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 330)
+            self.assertEqual(len(core.HANDLERS), 338)
             plan_dict = core.plan(
                 "تحرير نص مفرغ قص كلمات صمت إعادة "
                 "خطوات قابلة للتراجع txedit "
