@@ -697,7 +697,7 @@ class EdljsonRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.edljson", edljson.HANDLERS)
         self.assertIn("film.edljson", edljson.INFO)
-        self.assertEqual(len(core.HANDLERS), 359)
+        self.assertEqual(len(core.HANDLERS), 362)
         plan_dict = core.plan(
             "قائمة قرارات تحرير JSON مستند بصمة "
             "سجل لقطات edljson OpenVideo")
