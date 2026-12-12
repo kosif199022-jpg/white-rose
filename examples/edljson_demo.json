@@ -1,0 +1,626 @@
+{
+ "capabilities": 329,
+ "edljson_failure": {
+  "by_code": {
+   "edljson-caption-coverage": 1,
+   "edljson-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "document",
+    "footage",
+    "highlights",
+    "timeline",
+    "presentation",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "plain-JSON document, canonical hash, human+agent surfaces",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "hashed assets, footage log per used video",
+     "stage": "footage",
+     "status": "covered"
+    },
+    {
+     "note": "saved searches, scored results, selected on timeline",
+     "stage": "highlights",
+     "status": "covered"
+    },
+    {
+     "note": "main track tiles, overlays styled, music bounded",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "aspect/crop/PiP, comments, pinned edit share",
+     "stage": "presentation",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 quality tier verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "edljson_ready": false,
+  "edljson_verified": true,
+  "errors": 2,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 4,
+   "caption_coverage": 0.0,
+   "clips": 4,
+   "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "frames": 288,
+   "highlights": 2,
+   "logged": 2,
+   "overlays": 2,
+   "quality": "high",
+   "selected": 3,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "edljson-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (clawnify/OpenVideo, MIT verified via web search 2026-12-12; plain-JSON EDL contract; house pattern contract-only, editor/host/agent/Drive outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "edljson-caption-coverage",
+    "guarantee": "ship",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "edljson: 2 error(s), 0 warning(s), edljson_ready=False — BLOCKED\n[edljson-licence] licence 'MIT' is not contract-only (clawnify/OpenVideo, MIT verified via web search 2026-12-12; plain-JSON EDL contract; house pattern contract-only, editor/host/agent/Drive outside, no code or text copied)\n[edljson-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "edljson_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "document",
+    "footage",
+    "highlights",
+    "timeline",
+    "presentation",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "plain-JSON document, canonical hash, human+agent surfaces",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "hashed assets, footage log per used video",
+     "stage": "footage",
+     "status": "covered"
+    },
+    {
+     "note": "saved searches, scored results, selected on timeline",
+     "stage": "highlights",
+     "status": "covered"
+    },
+    {
+     "note": "main track tiles, overlays styled, music bounded",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "aspect/crop/PiP, comments, pinned edit share",
+     "stage": "presentation",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 quality tier verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "edljson_ready": true,
+  "edljson_verified": true,
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 4,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "frames": 288,
+   "highlights": 2,
+   "logged": 2,
+   "overlays": 2,
+   "quality": "high",
+   "selected": 3,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "edljson: 0 error(s), 0 warning(s), edljson_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "edljson_warnings": {
+  "by_code": {
+   "edljson-unlogged-unused": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "document",
+    "footage",
+    "highlights",
+    "timeline",
+    "presentation",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "plain-JSON document, canonical hash, human+agent surfaces",
+     "stage": "document",
+     "status": "covered"
+    },
+    {
+     "note": "hashed assets, footage log per used video",
+     "stage": "footage",
+     "status": "covered"
+    },
+    {
+     "note": "saved searches, scored results, selected on timeline",
+     "stage": "highlights",
+     "status": "covered"
+    },
+    {
+     "note": "main track tiles, overlays styled, music bounded",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "aspect/crop/PiP, comments, pinned edit share",
+     "stage": "presentation",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 quality tier verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "edljson_ready": true,
+  "edljson_verified": true,
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "assets": 5,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "document_sha256": "ec56fe4fa3c35326d9c1f63b42ee88ee96fbc94fa6cf4251f3b01a8a9480c170",
+   "frames": 288,
+   "highlights": 2,
+   "logged": 2,
+   "overlays": 2,
+   "quality": "high",
+   "selected": 3,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "edljson-unlogged-unused",
+    "guarantee": "footage",
+    "hint": "log or drop unused footage",
+    "message": "unused video assets without a footage log ['spare']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "edljson: 0 error(s), 1 warning(s), edljson_ready=True — SHIPS\n[edljson-unlogged-unused] unused video assets without a footage log ['spare']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "assets": [
+   {
+    "duration_s": 15.0,
+    "id": "bell",
+    "kind": "video",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   {
+    "duration_s": 10.0,
+    "id": "chart",
+    "kind": "still",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   {
+    "duration_s": 20.0,
+    "id": "harbour",
+    "kind": "video",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   {
+    "duration_s": 30.0,
+    "id": "theme",
+    "kind": "music",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  ],
+  "audio": [
+   {
+    "asset": "theme",
+    "end_s": 12.0,
+    "gain": 0.8,
+    "id": "music",
+    "source_in_s": 4.0,
+    "start_s": 0.0
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "The harbour wakes"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "The bell rings twice"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "We check the log"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "The tide turned early"
+   }
+  ],
+  "comments": [
+   {
+    "author": "human-1",
+    "resolved": true,
+    "t_s": 1.5,
+    "text": "Keep this line"
+   },
+   {
+    "author": "agent-1",
+    "resolved": false,
+    "t_s": 8.0,
+    "text": "Chart is readable"
+   }
+  ],
+  "document": {
+   "declared_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "schema": "edl-json",
+   "surfaces": [
+    {
+     "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+     "kind": "human"
+    },
+    {
+     "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+     "kind": "agent"
+    }
+   ],
+   "version": 1
+  },
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "height": 1920,
+    "kind": "mp4",
+    "quality": "high",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "footage_log": [
+   {
+    "asset": "bell",
+    "best_lines": [
+     {
+      "t_s": 2.0,
+      "text": "The bell rings twice"
+     }
+    ],
+    "cutaway_moments": [
+     3.5
+    ],
+    "readable_text": [
+     "QUAY 4"
+    ],
+    "shows": "Bell tower over the quay"
+   },
+   {
+    "asset": "harbour",
+    "best_lines": [
+     {
+      "t_s": 3.0,
+      "text": "The harbour wakes"
+     },
+     {
+      "t_s": 11.0,
+      "text": "The tide turned early"
+     }
+    ],
+    "cutaway_moments": [
+     4.5,
+     12.0
+    ],
+    "readable_text": [
+     "MV KESTREL"
+    ],
+    "shows": "Boats leaving at dawn"
+   }
+  ],
+  "format": {
+   "aspect": "9:16",
+   "crop": {
+    "h": 1.0,
+    "hold_aspect": null,
+    "w": 0.8,
+    "x": 0.1,
+    "y": 0.0
+   },
+   "height": 1920,
+   "pip": {
+    "h": 0.2,
+    "w": 0.3,
+    "x": 0.65,
+    "y": 0.05
+   },
+   "width": 1080
+  },
+  "fps": 24.0,
+  "frames": 288,
+  "highlights": [
+   {
+    "ask": "strongest spoken lines at dawn",
+    "id": "h1",
+    "results": [
+     {
+      "asset": "harbour",
+      "on_timeline": true,
+      "score": 0.95,
+      "selected": true,
+      "t_s": 3.0
+     },
+     {
+      "asset": "bell",
+      "on_timeline": true,
+      "score": 0.8,
+      "selected": true,
+      "t_s": 2.0
+     },
+     {
+      "asset": "harbour",
+      "on_timeline": true,
+      "score": 0.7,
+      "selected": true,
+      "t_s": 11.0
+     }
+    ],
+    "title": "Best dawn lines"
+   },
+   {
+    "ask": "clean cutaway moments",
+    "id": "h2",
+    "results": [
+     {
+      "asset": "bell",
+      "on_timeline": true,
+      "score": 0.6,
+      "selected": false,
+      "t_s": 3.5
+     }
+    ],
+    "title": "Cutaways"
+   }
+  ],
+  "overlays": [
+   {
+    "end_s": 2.5,
+    "id": "title",
+    "start_s": 0.5,
+    "style": {
+     "box": true,
+     "colour": "#ffffff",
+     "outline": false
+    },
+    "text": "Harbour dawn",
+    "z": 1
+   },
+   {
+    "end_s": 12.0,
+    "id": "credit",
+    "start_s": 10.0,
+    "style": {
+     "box": false,
+     "colour": "#ffe9a8",
+     "outline": true
+    },
+    "text": "Quay 4",
+    "z": 1
+   }
+  ],
+  "probes": [
+   {
+    "clip": "open",
+    "expect_clip": "open",
+    "expect_overlay": "title",
+    "overlays": [
+     "title"
+    ],
+    "passed": true,
+    "t_s": 1.5
+   },
+   {
+    "clip": "ring",
+    "expect_clip": "ring",
+    "expect_overlay": null,
+    "overlays": [],
+    "passed": true,
+    "t_s": 6.5
+   },
+   {
+    "clip": "tide",
+    "expect_clip": "tide",
+    "expect_overlay": "credit",
+    "overlays": [
+     "credit"
+    ],
+    "passed": true,
+    "t_s": 11.0
+   }
+  ],
+  "sha256": "c3c5ab5f32944ae8050eb086c541b4eecb6fa430db1a2d928708d50ef8d155f4",
+  "share": {
+   "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "scope": "edit"
+  },
+  "stats": {
+   "aspect": "9:16",
+   "asset_kinds": [
+    "music",
+    "still",
+    "video"
+   ],
+   "assets": 4,
+   "audio": 1,
+   "bad_assets": [],
+   "bad_audio": [],
+   "bad_clips": [],
+   "bad_comments": [],
+   "bad_document": [],
+   "bad_duration": [],
+   "bad_exports": [],
+   "bad_format": [],
+   "bad_highlights": [],
+   "bad_log": [],
+   "bad_overlays": [],
+   "bad_share": [],
+   "bad_source_range": [],
+   "bad_verification": [],
+   "best_lines": 3,
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "comments": 2,
+   "cutaways": 3,
+   "document_sha256": "d9f6e81bc8403a65b4149f0779c330bb1675ceb5c6a1f749beb0db785a6b628c",
+   "duplicate_assets": [],
+   "duplicate_clips": [],
+   "duplicate_highlights": [],
+   "duplicate_log": [],
+   "duration_s": 12.0,
+   "fast_captions": [],
+   "highlight_results": 4,
+   "highlights": 2,
+   "logged": 2,
+   "missing_mp4": false,
+   "overlay_z_clash": [],
+   "overlays": 2,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "quality": "high",
+   "resolved_comments": 1,
+   "selected": 3,
+   "selected_unused": [],
+   "ship_ready": true,
+   "tiling": [],
+   "timeline_outside": [],
+   "unaligned": [],
+   "unlabelled": [],
+   "unlogged_unused": [],
+   "unlogged_used": [],
+   "unsorted_results": []
+  },
+  "timeline": [
+   {
+    "asset": "harbour",
+    "end_s": 3.0,
+    "id": "open",
+    "label": "Harbour opening",
+    "source_in_s": 2.0,
+    "source_out_s": 5.0,
+    "start_s": 0.0
+   },
+   {
+    "asset": "bell",
+    "end_s": 7.0,
+    "id": "ring",
+    "label": "Bell rings",
+    "source_in_s": 1.0,
+    "source_out_s": 5.0,
+    "start_s": 3.0
+   },
+   {
+    "asset": "chart",
+    "end_s": 10.0,
+    "id": "map",
+    "label": "Log check",
+    "source_in_s": 0.0,
+    "source_out_s": 3.0,
+    "start_s": 7.0
+   },
+   {
+    "asset": "harbour",
+    "end_s": 12.0,
+    "id": "tide",
+    "label": "Tide title",
+    "source_in_s": 10.0,
+    "source_out_s": 12.0,
+    "start_s": 10.0
+   }
+  ],
+  "title": "edljson-demo",
+  "verification": {
+   "frames": 288,
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "verified": true
+  }
+ },
+ "sha256": "e6bc89d9c1e110f15a2a620a439c4e7296bb6b9dae2f269f3fd7608a107afa07"
+}
