@@ -108,6 +108,30 @@
   "sample_output": null
  },
  {
+  "id": "think.book_rules",
+  "group": "think",
+  "module": "white_rose.book_rules",
+  "purpose": "بحث قواعد وأفكار دروس الكتب المحولة بصياغتنا مع المصدر",
+  "inputs": "query, domain?, type?, limit?",
+  "doc": null,
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_book_rules.py",
+  "sample_output": "examples/book_rules_demo.json"
+ },
+ {
+  "id": "film.htmltl",
+  "group": "film",
+  "module": "white_rose.htmltl",
+  "purpose": "بوابة عقد الخط الزمني HTML: صفحة محلية بملف وبصمة ومقاس وحتمية معلنة بلا عشوائية ولا ساعة حائط ولا مصدر بعيد، ومشاهد تبلط القطعة بنص لكل مشهد، وعناصر موقّتة مرتبطة بمشاهد معروفة بنوع وحركة وتخفيف وعمق z داخل مشهدها بلا تصادم z، وأصول محلية مبصومة وخط عند وجود نص، وتعليقات تغطي القطعة، ومجسات مشهد وعنصر عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (htmltl HTML timeline page scenes timed elements local assets deterministic render captions probes ship auditable OpenMotion HyperFrames)",
+  "inputs": "board{name}, licence, title, page, scenes, duration_s?, fps?, elements?, assets?, captions?, exports?, probes?, rendered? | title+page+scenes, accepted?",
+  "doc": "حكم film.htmltl على حزمة معلنة.\n\nبحمولة فيها title وpage وscenes بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+  "status": "implemented_unverified",
+  "external_calls": false,
+  "payload_examples": "tests/test_htmltl.py",
+  "sample_output": "examples/htmltl_demo.json"
+ },
+ {
   "id": "film.adplan",
   "group": "film",
   "module": "white_rose.adplan",
