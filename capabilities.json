@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 292,
+ "count": 293,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 149,
+  "film": 150,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.mathtrack",
+   "group": "film",
+   "module": "white_rose.mathtrack",
+   "purpose": "بوابة الخط الزمني لدرس الرياضيات: مسارات وسائط وLaTeX ورسم بياني وأشكال وصوت وتعليقات بمقاطع لا تتداخل على مسار واحد وتبقى داخل المدة، وLaTeX متوازن الأقواس والدولار، ودالة f(x) تُعايَن بمقيّم مقيّد فيُحسب مدى y والتفرد، وتعديلات سرعة صادقة مع حفظ النغمة، ومجسّات مقطع نشط عند زمن تُتحقق ضد المحسوب، وورقة مسارات PNG وممرات SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (mathtrack math lesson timeline tracks clips latex graph function sample speed pitch probe ship auditable)",
+   "inputs": "board{name}, licence, title, tracks, clips, duration_s, fps?, probes?, captions?, rendered? | title+tracks+clips+duration_s, accepted?",
+   "doc": "حكم film.mathtrack على حزمة معلنة.\n\nبحمولة فيها title وtracks وclips وduration_s\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_mathtrack.py",
+   "sample_output": "examples/mathtrack_demo.json"
   },
   {
    "id": "film.isostory",
