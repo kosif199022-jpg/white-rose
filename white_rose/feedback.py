@@ -39,7 +39,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -596,12 +596,7 @@ def feedback_plan(bundle):
                       _evaluate, bundle)
 
 
-def feedback_check(plan):
-    """Validate a :func:`feedback_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("feedback", "a", _evaluate,
-                       feedback_coverage, plan)
-
+feedback_check = _gate_check_fn("feedback", "a", _evaluate, "feedback_coverage", doc='Validate a :func:`feedback_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 feedback_report = _gate_report_fn("feedback", feedback_check)
 

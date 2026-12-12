@@ -35,7 +35,7 @@ import json
 import math
 
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -532,12 +532,7 @@ def flowdesc_plan(bundle):
                       _evaluate, bundle)
 
 
-def flowdesc_check(plan):
-    """Validate a :func:`flowdesc_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("flowdesc", "a", _evaluate,
-                       flowdesc_coverage, plan)
-
+flowdesc_check = _gate_check_fn("flowdesc", "a", _evaluate, "flowdesc_coverage", doc='Validate a :func:`flowdesc_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 flowdesc_report = _gate_report_fn("flowdesc", flowdesc_check)
 

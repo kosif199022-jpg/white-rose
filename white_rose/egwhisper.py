@@ -49,7 +49,7 @@ import math
 
 from .word_caption import word_caption_parse_vtt
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -660,12 +660,7 @@ def egwhisper_plan(d):
                       _evaluate, d)
 
 
-def egwhisper_check(plan):
-    """Validate an :func:`egwhisper_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("egwhisper", "an", _evaluate,
-                       egwhisper_coverage, plan)
-
+egwhisper_check = _gate_check_fn("egwhisper", "an", _evaluate, "egwhisper_coverage", doc='Validate an :func:`egwhisper_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 egwhisper_report = _gate_report_fn("egwhisper", egwhisper_check)
 

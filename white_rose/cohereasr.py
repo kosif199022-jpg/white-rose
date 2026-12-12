@@ -61,7 +61,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -625,12 +625,7 @@ def cohere_plan(d):
                       _evaluate, d)
 
 
-def cohere_check(plan):
-    """تحقق من قاموس :func:`cohere_plan`؛ النتائج
-    معاد اشتقاقها ولا تُؤخذ من الخطة."""
-    return _gate_check("cohere", "a", _evaluate,
-                       cohere_coverage, plan)
-
+cohere_check = _gate_check_fn("cohere", "a", _evaluate, "cohere_coverage", doc='تحقق من قاموس :func:`cohere_plan`؛ النتائج\n    معاد اشتقاقها ولا تُؤخذ من الخطة.')
 
 cohere_report = _gate_report_fn(
     "cohere", cohere_check,

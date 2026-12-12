@@ -28,7 +28,7 @@ import math
 
 from .director import KINDS, direct
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_apply_accepted as _gate_apply_accepted
@@ -346,10 +346,7 @@ def directplan_plan(d):
     return _gate_plan("directplan", _normalise, _evaluate, d)
 
 
-def directplan_check(plan):
-    return _gate_check("directplan", "a", _evaluate,
-                       directplan_coverage, plan)
-
+directplan_check = _gate_check_fn("directplan", "a", _evaluate, "directplan_coverage")
 
 directplan_report = _gate_report_fn(
     "directplan", directplan_check,

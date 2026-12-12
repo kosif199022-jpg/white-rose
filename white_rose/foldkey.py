@@ -49,7 +49,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -437,12 +437,7 @@ def foldkey_plan(bundle):
                       _evaluate, bundle)
 
 
-def foldkey_check(plan):
-    """تحقق من قاموس :func:`foldkey_plan`؛ النتائج يعاد
-    اشتقاقها ولا تُؤخذ من الخطة أبدًا."""
-    return _gate_check("foldkey", "a", _evaluate,
-                       foldkey_coverage, plan)
-
+foldkey_check = _gate_check_fn("foldkey", "a", _evaluate, "foldkey_coverage", doc='تحقق من قاموس :func:`foldkey_plan`؛ النتائج يعاد\n    اشتقاقها ولا تُؤخذ من الخطة أبدًا.')
 
 foldkey_report = _gate_report_fn(
     "foldkey", foldkey_check,
