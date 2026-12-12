@@ -1,5 +1,5 @@
 """Local directing brief, with original rule-card catalogue and explicit provenance."""
-from . import knowledge, media, production as p
+from . import book_rules, knowledge, media, production as p
 
 CARDS=[
  {"id":"coverage","role":"composition","tags":"رسم مشهد شخصية وجه أشخاص قصة مشهد حوار فيديو قصة تركيز portrait character scene video"},
@@ -20,6 +20,18 @@ DETAILS={
  "exact-cues":"استخدم الكلمات المُقدّمة نفسها وبنفس ترتيبها، وافصلها عن التوليد.",
 }
 
+def _lesson_review(brief):
+    # Local guidance is evidence for review, not permission or proof of application.
+    try:
+        found = book_rules.search(brief[:2000], record_type="rule", limit=5)
+    except FileNotFoundError:
+        return {"status": "library_unavailable", "references": []}
+    references = [{"id": x["id"], "domain": x["domain"], "rule": x["rule"],
+                   "sources": x["sources"]} for x in found["matches"]]
+    return {"status": "retrieved_for_review" if references else "no_match",
+            "references": references}
+
+
 def advise(d):
     brief=p.label(d.get("brief"),3000)
     mix=p.skill_mix({"brief":brief,"roles":d.get("roles",["composition","camera","edit"]),
@@ -27,9 +39,11 @@ def advise(d):
     rules=knowledge.retrieve({"query":brief[:2000],"rules":d.get("rules",[]),"limit":5})
     prompt=media.prompt(d)
     prompt["creative_notes"]=[DETAILS[c["id"]] for c in mix["mix"]]
+    lessons = _lesson_review(brief)
+    prompt["lesson_review"] = lessons
     result={"prompt_bundle":prompt,"selection":mix,"rules_retrieved_for_review":rules["matches"],
             "rule_application_proven":False,
-            "requires_review":bool(mix["missing_roles"]) or rules["no_match"],
+            "requires_review":bool(mix["missing_roles"]) or (rules["no_match"] and not lessons["references"]),
             "status":"creative_brief_only"}
     if "words" in d:
         duration=d.get("duration_ms")
