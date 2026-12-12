@@ -530,7 +530,7 @@ class TextzoomHandlerTests(unittest.TestCase):
 
 class TextzoomRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 359)
+        self.assertEqual(len(core.HANDLERS), 362)
         self.assertIn("film.textzoom", core.HANDLERS)
 
     def test_plan_selects(self):
