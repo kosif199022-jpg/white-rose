@@ -18,8 +18,8 @@ def _bounded(value, what, *, lower=-1e6):
     return float(value)
 
 
-def _span(ranges, frame):
-    if ranges and ranges[-1][1] == frame - 1:
+def _span(ranges, frame, step=1):
+    if ranges and ranges[-1][1] == frame - step:
         ranges[-1][1] = frame
     else:
         ranges.append([frame, frame])
@@ -33,6 +33,12 @@ def audit(job):
     if not (type(fps) is int and 1 <= fps <= 240 and type(first) is int
             and 0 <= first <= 10_000_000 and type(count) is int and 1 <= count <= MAX_FRAMES):
         raise ValueError("invalid fps, first_frame, or frame_count")
+    steps = job.get("steps_per_frame", 1)
+    if type(steps) is not int or steps not in (1, 2, 4, 8):
+        raise ValueError("steps_per_frame must be 1, 2, 4 or 8")
+    sample_count = (count - 1) * steps + 1
+    if sample_count > MAX_FRAMES:
+        raise ValueError("too many clearance samples")
     raw = job.get("spheres")
     if not isinstance(raw, dict) or not 2 <= len(raw) <= MAX_SPHERES:
         raise ValueError("expected 2–64 declared sphere proxies")
@@ -63,12 +69,17 @@ def audit(job):
             "failed_ranges": [], "overlap_ranges": [],
         })
     frames = job.get("frames")
-    if not isinstance(frames, list) or len(frames) != count:
-        raise ValueError("frames must match frame_count; no missing samples allowed")
+    if not isinstance(frames, list) or len(frames) != sample_count:
+        raise ValueError("frames must match sample count; no missing samples allowed")
     ids = set(radii)
-    for expected, row in enumerate(frames, first):
-        if not isinstance(row, dict) or type(row.get("frame")) is not int or row["frame"] != expected:
+    for i, row in enumerate(frames):
+        frame, substep = first + i // steps, i % steps
+        if not isinstance(row, dict) or type(row.get("frame")) is not int or row["frame"] != frame:
             raise ValueError("frame samples must be contiguous and ordered")
+        actual_substep = row.get("substep", 0 if steps == 1 else None)
+        if type(actual_substep) is not int or actual_substep != substep:
+            raise ValueError("subframe samples must be contiguous and ordered")
+        expected = frame if substep == 0 else frame + substep / steps
         positions = row.get("positions")
         if not isinstance(positions, dict) or set(positions) != ids:
             raise ValueError("positions must include every declared sphere, once per frame")
@@ -84,12 +95,13 @@ def audit(job):
                 r["min_measured_gap"] = gap
                 r["worst_frame"] = expected
             if gap < r["required_gap"] - EPS:
-                _span(r["failed_ranges"], expected)
+                _span(r["failed_ranges"], expected, 1 / steps)
             if gap < -EPS:
-                _span(r["overlap_ranges"], expected)
+                _span(r["overlap_ranges"], expected, 1 / steps)
     return {
         "method": "sampled_world_spheres", "fps": fps, "first_frame": first,
         "last_frame": first + count - 1, "frames_checked": count,
+        **({"steps_per_frame": steps, "samples_checked": sample_count} if steps > 1 else {}),
         "passed": not any(r["failed_ranges"] for r in reports), "checks": reports,
     }
 

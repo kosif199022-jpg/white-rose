@@ -31,8 +31,18 @@ The report gives the worst frame, signed gap (distance minus both radii),
 inclusive failed ranges, and actual proxy overlap ranges separately from
 near misses. It returns 1 for a valid check that failed, 0 for a pass, and
 2 for invalid input. A gap within 1e-9 scene units of the threshold passes.
-Missing frames cause an error. It does not check between frames, test
-arbitrary meshes, install extensions, or render video.
+Missing samples cause an error. By default only whole frames are checked.
+For fast motion or a shot rendered with motion blur, add `"steps_per_frame":4` to the
+spec to also evaluate at quarter-frame intervals. Valid values are 1, 2, 4 and 8;
+the job is limited to 10,000 total samples. At subdivisions greater than 1,
+each row has an integer `substep` from 0 to `steps_per_frame - 1`, and the
+sequence ends on the last whole frame (substep 0). The report keeps the number of
+whole frames in `frames_checked`, adds `samples_checked` and reports range
+endpoints in frame units (e.g. 7.25). Each range covers consecutive **sampled**
+times, not a proof of uninterrupted contact. Subdividing calls Blender at
+fractional times; it is not interpolation of exported positions. It doesn't
+check between sampled times, emulate a particular shutter, test arbitrary
+meshes, install extensions, or render video.
 
 Inspired by the shot-audit workflow in [First Rain by Khaled Al-Refay](https://joodframe.com/en/blog/first-rain-code-short) and the author’s
 [source snapshot](https://github.com/drkhaledalrefay-coder/code-animation-film-skill/tree/74007016051542dd0c6ce48a13b9ca82af51bf41).
