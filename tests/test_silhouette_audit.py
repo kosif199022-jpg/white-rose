@@ -76,3 +76,30 @@ class SilhouetteAuditTests(unittest.TestCase):
         out=scan(self.a,self.b)
         self.assertTrue(out["clear"])
         self.assertEqual(out["max_overlap_pixels"],0)
+
+    def test_required_visible_span_catches_disappearing_actor(self):
+        for n in range(20,25):
+            self.mask(self.a,n,(4,3,10,8) if n != 22 else None)
+            self.mask(self.b,n,(15,3,20,8))
+        self.assertTrue(scan(self.a,self.b)["clear"])
+        out=scan(self.a,self.b,require_visible=[(21,23)])
+        self.assertFalse(out["clear"])
+        self.assertEqual(out["status"],"required_visibility_missing")
+        self.assertEqual(out["missing_visibility_ranges"],[[22,22]])
+        self.assertTrue(scan(self.a,self.b,require_visible=[(20,21),(23,24)])["clear"])
+
+    def test_required_span_cannot_reference_missing_frames(self):
+        self.mask(self.a,20,(4,3,10,8))
+        self.mask(self.b,20,(15,3,20,8))
+        for ranges in ([(19,20)],[(20,21)],[(21,20)],[(20.0,20)]):
+            with self.subTest(ranges=ranges), self.assertRaises(ValueError):
+                scan(self.a,self.b,require_visible=ranges)
+
+    def test_reports_overlap_and_missing_visibility_independently(self):
+        for n in range(2):
+            self.mask(self.a,n,(4,3,10,8))
+            self.mask(self.b,n,(7,3,20,8) if n == 0 else None)
+        out=scan(self.a,self.b,require_visible=[(0,1)])
+        self.assertEqual(out["status"],"overlap")
+        self.assertEqual(out["fail_ranges"],[[0,0]])
+        self.assertEqual(out["missing_visibility_ranges"],[[1,1]])
