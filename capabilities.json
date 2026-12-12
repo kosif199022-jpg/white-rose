@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 294,
+ "count": 295,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 151,
+  "film": 152,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,18 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.threegate",
+   "group": "film",
+   "module": "white_rose.threegate",
+   "purpose": "بوابة بوابات المخرج الثلاث: بطاقات مفهوم 2-3 باختيار واحد يحسم الفكرة والشكل والخطّاف قبل الكود، وستوري بورد بإطار مفتاحي ومأخذ لكل لقطة وبوابة ثانية شرطية فوق 90 ثانية أو 3D ثقيل أو خدمة مدفوعة، وصوت أولًا تعلَّق عليه بدايات اللقطات بتعليق مقاس، وفحص ذاتي 20 نقطة بإصلاح مسمّى ومراجعة سياق جديد 8 محاور، وبوابة مسودة بورقة اتصال وأقل ما يعجب أو 2-3 نسخ، ومجسّات لقطة نشطة عند زمن تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (threegate three director gates concept cards storyboard sound first self-check review draft ship auditable)",
+   "inputs": "board{name}, licence, title, cards, shots, duration_s, fps?, cues?, sound_first?, heavy_3d?, paid_service?, gate2_approved?, checks?, review?, draft?, probes?, captions?, rendered? | title+cards+shots+duration_s, accepted?",
+   "doc": "حكم film.threegate على حزمة معلنة.\n\nبحمولة فيها title وcards وshots وduration_s\nبلا rendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_threegate.py",
+   "sample_output": "examples/threegate_demo.json"
   },
   {
    "id": "film.beatgrid",
