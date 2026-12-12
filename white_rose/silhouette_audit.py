@@ -1,4 +1,4 @@
-"""Check overlap of two already-projected RGBA silhouette sequences in screen space."""
+"""Check overlap or safe-zone coverage of already-projected RGBA silhouettes."""
 import argparse
 import json
 from pathlib import Path
@@ -115,22 +115,74 @@ def scan(left, right, *, threshold=160, allowed_overlap=0, require_visible=()):
             "fail_ranges":_ranges(v["frame"] for v in failures),"violations":failures}
 
 
+def scan_safe_zone(folder, safe, *, threshold=160, require_visible=None):
+    """Check actual opaque-enough pixels against an inclusive-exclusive rectangle."""
+    if type(threshold) is not int or not 1 <= threshold <= 255:
+        raise ValueError("threshold must be an integer 1..255")
+    if (not isinstance(safe, (list, tuple)) or len(safe) != 4 or
+            any(type(v) is not int for v in safe)):
+        raise ValueError("expected safe zone x0 y0 x1 y1 as integers")
+    frames = _sequence(folder)
+    ids = sorted(frames)
+    required = (set(ids) if require_visible is None else
+                _required_frames(require_visible, ids[0], ids[-1]))
+    x0, y0, x1, y1 = safe
+    table = [255*(n >= threshold) for n in range(256)]
+    size = None
+    missing, violations = [], []
+    visible = 0
+    for frame in ids:
+        size, mask = _coverage(frames[frame], size, len(ids), table)
+        if not (0 <= x0 < x1 <= size[0] and 0 <= y0 < y1 <= size[1]):
+            raise ValueError("safe zone must fit inside the canvas")
+        box = mask.getbbox()
+        if box is None:
+            if frame in required:
+                missing.append(frame)
+            continue
+        visible += 1
+        left, top, right, bottom = box
+        overshoot = [max(0, x0-left), max(0, y0-top),
+                     max(0, right-x1), max(0, bottom-y1)]
+        if any(overshoot):
+            outside = mask.histogram()[255] - mask.crop(safe).histogram()[255]
+            violations.append({"frame": frame, "bbox_xyxy": list(box),
+                               "overshoot_ltrb": overshoot, "outside_pixels": outside})
+    return {"schema": "white-rose.silhouette-safe-zone.v1",
+            "passed": bool(visible) and not missing and not violations,
+            "frame_span": [ids[0], ids[-1]], "frame_count": len(ids),
+            "canvas": list(size), "safe_xyxy": list(safe), "alpha_threshold": threshold,
+            "visible_frames": visible, "required_visibility_ranges": _ranges(sorted(required)),
+            "missing_ranges": _ranges(missing),
+            "intrusion_ranges": _ranges(item["frame"] for item in violations),
+            "violations": violations}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("a",type=Path)
-    parser.add_argument("b",type=Path)
+    parser.add_argument("b",type=Path,nargs="?")
+    parser.add_argument("--safe-zone",type=int,nargs=4,metavar=("X0","Y0","X1","Y1"))
     parser.add_argument("--threshold",type=int,default=160)
     parser.add_argument("--allowed-overlap",type=int,default=0)
     parser.add_argument("--require-visible",nargs=2,type=int,action="append",default=[],
-                        metavar=("START","END"),help="require both masks visible on inclusive frame IDs; repeatable")
+                        metavar=("START","END"),help="require mask(s) visible on inclusive frame IDs; repeatable")
     opts=parser.parse_args(argv)
+    if (opts.b is None) == (opts.safe_zone is None):
+        parser.error("choose a second sequence or --safe-zone, not both")
+    if opts.safe_zone is not None and opts.allowed_overlap:
+        parser.error("--allowed-overlap is only for two-sequence overlap")
     try:
-        report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap,
-                    require_visible=opts.require_visible)
+        if opts.safe_zone is None:
+            report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap,
+                        require_visible=opts.require_visible)
+        else:
+            report=scan_safe_zone(opts.a,opts.safe_zone,threshold=opts.threshold,
+                                  require_visible=opts.require_visible or None)
     except (OSError,ValueError,Image.DecompressionBombError) as exc:
         parser.exit(2,f"{exc}\n")
     print(json.dumps(report))
-    return 0 if report["clear"] else 1
+    return 0 if report.get("passed", report.get("clear")) else 1
 
 
 if __name__=="__main__":
