@@ -378,7 +378,7 @@ class DemoreelCompileTests(unittest.TestCase):
 class DemoreelRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.demoreel", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 292)
+        self.assertEqual(len(core.HANDLERS), 293)
 
     def test_measure_mode(self):
         payload = bundle()
