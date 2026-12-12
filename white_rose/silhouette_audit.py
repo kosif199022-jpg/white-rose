@@ -1,5 +1,6 @@
-"""Check overlap or safe-zone coverage of already-projected RGBA silhouettes."""
+"""Check overlap, occlusion, or safe-zone coverage of already-projected RGBA silhouettes."""
 import argparse
+from fractions import Fraction
 import json
 from pathlib import Path
 import re
@@ -158,11 +159,55 @@ def scan_safe_zone(folder, safe, *, threshold=160, require_visible=None):
             "violations": violations}
 
 
+def scan_visibility(actor, front, *, min_visible, threshold=160, required=None):
+    """Measure attenuation of a thresholded actor by a declared front alpha layer."""
+    if type(min_visible) is not int or not 1 <= min_visible <= 100:
+        raise ValueError("minimum visible percent must be an integer 1..100")
+    if type(threshold) is not int or not 1 <= threshold <= 255:
+        raise ValueError("threshold must be an integer 1..255")
+    a, b = _sequence(actor), _sequence(front)
+    if a.keys() != b.keys():
+        raise ValueError("actor and front sequences must contain the same frame numbers")
+    ids = sorted(a)
+    selected = ids if required is None else sorted(_required_frames(required, ids[0], ids[-1]))
+    if not selected:
+        raise ValueError("visibility selection must be nonempty")
+    actor_table = [255*(n >= threshold) for n in range(256)]
+    front_table = list(range(256))
+    missing, failed, samples = [], [], []
+    worst, worst_frame, size = None, None, None
+    for frame in selected:
+        size, mask = _coverage(a[frame], size, len(ids), actor_table)
+        _, foreground = _coverage(b[frame], size, len(ids), front_table)
+        box = mask.getbbox()
+        if box is None:
+            missing.append(frame)
+            continue
+        mask = mask.crop(box)
+        capacity = 255 * mask.histogram()[255]
+        covered = ImageChops.multiply(mask, foreground.crop(box))
+        blocked = sum(i*n for i, n in enumerate(covered.histogram()))
+        remaining = capacity - blocked
+        percent = Fraction(100 * remaining, capacity)
+        if worst is None or percent < worst:
+            worst, worst_frame = percent, frame
+        if percent < min_visible:
+            failed.append(frame)
+        samples.append({"frame": frame, "coverage_units": capacity,
+                        "blocked_units": blocked, "visible_percent": round(float(percent), 4)})
+    return {"schema": "white-rose.layer-visibility.v1", "passed": not missing and not failed,
+            "canvas": list(size), "actor_alpha_threshold": threshold,
+            "min_visible_percent": min_visible, "required_ranges": _ranges(selected),
+            "missing_ranges": _ranges(missing), "occlusion_ranges": _ranges(failed),
+            "worst_frame": worst_frame, "samples": samples}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("a",type=Path)
     parser.add_argument("b",type=Path,nargs="?")
     parser.add_argument("--safe-zone",type=int,nargs=4,metavar=("X0","Y0","X1","Y1"))
+    parser.add_argument("--min-visible",type=int,help="measure actor visibility behind the second layer")
     parser.add_argument("--threshold",type=int,default=160)
     parser.add_argument("--allowed-overlap",type=int,default=0)
     parser.add_argument("--require-visible",nargs=2,type=int,action="append",default=[],
@@ -170,10 +215,15 @@ def main(argv=None):
     opts=parser.parse_args(argv)
     if (opts.b is None) == (opts.safe_zone is None):
         parser.error("choose a second sequence or --safe-zone, not both")
+    if opts.min_visible is not None and (opts.safe_zone is not None or opts.allowed_overlap):
+        parser.error("--min-visible requires two layers and no --allowed-overlap")
     if opts.safe_zone is not None and opts.allowed_overlap:
         parser.error("--allowed-overlap is only for two-sequence overlap")
     try:
-        if opts.safe_zone is None:
+        if opts.min_visible is not None:
+            report=scan_visibility(opts.a,opts.b,min_visible=opts.min_visible,
+                                   threshold=opts.threshold,required=opts.require_visible or None)
+        elif opts.safe_zone is None:
             report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap,
                         require_visible=opts.require_visible)
         else:
