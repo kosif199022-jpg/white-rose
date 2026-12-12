@@ -1,0 +1,291 @@
+{
+  "capabilities": 375,
+  "sample_application": {
+    "chain": 5,
+    "compile_hash": "c810b5c676663b75f2e5539cad1eef866af6a7c3b21c043a366d63ba280a1089",
+    "edges": 6,
+    "nodes": 6,
+    "outputs": {
+      "raster": "sketches/harbour-flow.gif",
+      "source": "sketches/harbour-flow.d2",
+      "svg": "sketches/harbour-flow.svg"
+    },
+    "theme_id": 200,
+    "title": "sketchloop-harbour-demo"
+  },
+  "sha256": "605356682d439a3b0fca57082bfb872a97868a701626a1306165dad6f052ed0e",
+  "sketchloop_failure": {
+    "by_code": {
+      "sketchloop-licence": 1,
+      "sketchloop-trio": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "source",
+        "chain",
+        "grid",
+        "contrast",
+        "loop",
+        "steps",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "diagram source parses: direction, theme, labelled nodes and ",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "longest chain capped (<= 5) and acyclic; an oversized flow (",
+          "stage": "chain",
+          "status": "covered"
+        },
+        {
+          "note": "peers at one level wrap into a grid (<= 4 per row); layout b",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "theme ink on board keeps WCAG contrast >= 4.5, dark chalkboa",
+          "stage": "contrast",
+          "status": "covered"
+        },
+        {
+          "note": "inspect-and-fix loop: >= 2 rounds, the agent looked at the r",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "animated reveal steps tile the declared duration, one edge r",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + svg + png/gif; the declared hashes",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "chain": 5,
+      "compile_hash": "c810b5c676663b75f2e5539cad1eef866af6a7c3b21c043a366d63ba280a1089",
+      "edges": 6,
+      "nodes": 6,
+      "sketchloop_ready": false,
+      "theme_id": 200
+    },
+    "findings": [
+      {
+        "code": "sketchloop-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (alexander-posztos/sketchloop, MIT as Pen documented 2026-12-12; a D2 text diagram rendered offline and fixed in a look-and-fix loop; house pattern contract-only, bundled hand font outside, local fonts only, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "sketchloop-trio",
+        "guarantee": "trio",
+        "hint": "ship the recomputed trio hash",
+        "message": "svg hash does not recompute from the real bytes",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "sketchloop_ready": false,
+    "sketchloop_verified": true,
+    "text": "sketchloop: 2 error(s), 0 warning(s), sketchloop_ready=False — BLOCKED\nsketchloop-licence [error] licence 'MIT' is not contract-only (alexander-posztos/sketchloop, MIT as Pen documented 2026-12-12; a D2 text diagram rendered offline and fixed in a look-and-fix loop; house pattern contract-only, bundled hand font outside, local fonts only, no code or text copied)\nsketchloop-trio [error] svg hash does not recompute from the real bytes",
+    "waived": [],
+    "warnings": 0
+  },
+  "sketchloop_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "source",
+        "chain",
+        "grid",
+        "contrast",
+        "loop",
+        "steps",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "diagram source parses: direction, theme, labelled nodes and ",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "longest chain capped (<= 5) and acyclic; an oversized flow (",
+          "stage": "chain",
+          "status": "covered"
+        },
+        {
+          "note": "peers at one level wrap into a grid (<= 4 per row); layout b",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "theme ink on board keeps WCAG contrast >= 4.5, dark chalkboa",
+          "stage": "contrast",
+          "status": "covered"
+        },
+        {
+          "note": "inspect-and-fix loop: >= 2 rounds, the agent looked at the r",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "animated reveal steps tile the declared duration, one edge r",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + svg + png/gif; the declared hashes",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "chain": 5,
+      "compile_hash": "c810b5c676663b75f2e5539cad1eef866af6a7c3b21c043a366d63ba280a1089",
+      "edges": 6,
+      "nodes": 6,
+      "sketchloop_ready": true,
+      "theme_id": 200
+    },
+    "findings": [],
+    "ok": true,
+    "sketchloop_ready": true,
+    "sketchloop_verified": true,
+    "text": "sketchloop: 0 error(s), 0 warning(s), sketchloop_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "sketchloop_warnings": {
+    "by_code": {
+      "sketchloop-clean-first-round": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "source",
+        "chain",
+        "grid",
+        "contrast",
+        "loop",
+        "steps",
+        "trio",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "diagram source parses: direction, theme, labelled nodes and ",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "longest chain capped (<= 5) and acyclic; an oversized flow (",
+          "stage": "chain",
+          "status": "covered"
+        },
+        {
+          "note": "peers at one level wrap into a grid (<= 4 per row); layout b",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "theme ink on board keeps WCAG contrast >= 4.5, dark chalkboa",
+          "stage": "contrast",
+          "status": "covered"
+        },
+        {
+          "note": "inspect-and-fix loop: >= 2 rounds, the agent looked at the r",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "animated reveal steps tile the declared duration, one edge r",
+          "stage": "steps",
+          "status": "covered"
+        },
+        {
+          "note": "every run writes source + svg + png/gif; the declared hashes",
+          "stage": "trio",
+          "status": "covered"
+        },
+        {
+          "note": "offline local renderer and local font only; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "chain": 5,
+      "compile_hash": "c810b5c676663b75f2e5539cad1eef866af6a7c3b21c043a366d63ba280a1089",
+      "edges": 6,
+      "nodes": 6,
+      "sketchloop_ready": true,
+      "theme_id": 200
+    },
+    "findings": [
+      {
+        "code": "sketchloop-clean-first-round",
+        "guarantee": "loop",
+        "hint": "declare a found-and-fixed defect or accept the clean first round",
+        "message": "first round already clean; the fix path of the loop is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "sketchloop_ready": true,
+    "sketchloop_verified": true,
+    "text": "sketchloop: 0 error(s), 1 warning(s), sketchloop_ready=True — SHIPS\nsketchloop-clean-first-round [warning] first round already clean; the fix path of the loop is untested",
+    "waived": [],
+    "warnings": 1
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "capabilities": 375,
+  "sample_application": {
+    "backends": [
+      "webgpu-local",
+      "webgl2-local",
+      "native-local"
+    ],
+    "compile_hash": "2901f9969efda433625ebbad673db8aa9ec0a74351a55866e0c448c6c6b11efe",
+    "duration_s": 8.0,
+    "nodes": 4,
+    "patches": 2,
+    "scene": "3453e965a7a4ce878d005cb90e4e76211395a95764d1ae23aa2c770b6b0f0aac",
+    "title": "scenetype-harbour-demo"
+  },
+  "scenetype_failure": {
+    "by_code": {
+      "scenetype-deterministic": 1,
+      "scenetype-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "typed",
+        "fixes",
+        "patch",
+        "deterministic",
+        "loop",
+        "assets",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the scene is one typed document and the validator reports ze",
+          "stage": "typed",
+          "status": "covered"
+        },
+        {
+          "note": "each draft validation error ships with a ready-made fix and ",
+          "stage": "fixes",
+          "status": "covered"
+        },
+        {
+          "note": "streamed patches applied in order to the base scene land on ",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "all local backends rendered the same frame hashes, pixel for",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "validate, verify, render, inspect ran in order and inspect s",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "fonts and assets are local files only, never fetched from a ",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer, no account, no telemetry; hosted/paid render",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "backends": 3,
+      "compile_hash": "2901f9969efda433625ebbad673db8aa9ec0a74351a55866e0c448c6c6b11efe",
+      "frames": 240,
+      "nodes": 4,
+      "patches": 2,
+      "scenetype_ready": false
+    },
+    "findings": [
+      {
+        "code": "scenetype-licence",
+        "guarantee": "local",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'Apache-2.0' is not contract-only (brainfish-ai/motion, Apache-2.0 as Pen documented 2026-12-12; one typed scene document, same pixels on every backend; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "scenetype-deterministic",
+        "guarantee": "deterministic",
+        "hint": "make every backend render the same pixels",
+        "message": "backends rendered different frame hashes; the pixels drift between backends",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "scenetype_ready": false,
+    "scenetype_verified": true,
+    "text": "scenetype: 2 error(s), 0 warning(s), scenetype_ready=False — BLOCKED\nscenetype-licence [error] licence 'Apache-2.0' is not contract-only (brainfish-ai/motion, Apache-2.0 as Pen documented 2026-12-12; one typed scene document, same pixels on every backend; house pattern contract-only, hosted paid render/accounts/telemetry outside, no code or text copied)\nscenetype-deterministic [error] backends rendered different frame hashes; the pixels drift between backends",
+    "waived": [],
+    "warnings": 0
+  },
+  "scenetype_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "typed",
+        "fixes",
+        "patch",
+        "deterministic",
+        "loop",
+        "assets",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the scene is one typed document and the validator reports ze",
+          "stage": "typed",
+          "status": "covered"
+        },
+        {
+          "note": "each draft validation error ships with a ready-made fix and ",
+          "stage": "fixes",
+          "status": "covered"
+        },
+        {
+          "note": "streamed patches applied in order to the base scene land on ",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "all local backends rendered the same frame hashes, pixel for",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "validate, verify, render, inspect ran in order and inspect s",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "fonts and assets are local files only, never fetched from a ",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer, no account, no telemetry; hosted/paid render",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "backends": 3,
+      "compile_hash": "2901f9969efda433625ebbad673db8aa9ec0a74351a55866e0c448c6c6b11efe",
+      "frames": 240,
+      "nodes": 4,
+      "patches": 2,
+      "scenetype_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "scenetype_ready": true,
+    "scenetype_verified": true,
+    "text": "scenetype: 0 error(s), 0 warning(s), scenetype_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "scenetype_warnings": {
+    "by_code": {
+      "scenetype-no-patches": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "typed",
+        "fixes",
+        "patch",
+        "deterministic",
+        "loop",
+        "assets",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the scene is one typed document and the validator reports ze",
+          "stage": "typed",
+          "status": "covered"
+        },
+        {
+          "note": "each draft validation error ships with a ready-made fix and ",
+          "stage": "fixes",
+          "status": "covered"
+        },
+        {
+          "note": "streamed patches applied in order to the base scene land on ",
+          "stage": "patch",
+          "status": "covered"
+        },
+        {
+          "note": "all local backends rendered the same frame hashes, pixel for",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "validate, verify, render, inspect ran in order and inspect s",
+          "stage": "loop",
+          "status": "covered"
+        },
+        {
+          "note": "fonts and assets are local files only, never fetched from a ",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "local renderer, no account, no telemetry; hosted/paid render",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "backends": 3,
+      "compile_hash": "494dc362fee287ff43e70a155d97c5710744515ce2dc408889c45e4511b23d81",
+      "frames": 240,
+      "nodes": 4,
+      "patches": 0,
+      "scenetype_ready": true
+    },
+    "findings": [
+      {
+        "code": "scenetype-no-patches",
+        "guarantee": "patch",
+        "hint": "declare patches or accept the whole-scene bundle",
+        "message": "no patches declared; the streamed-patch path is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "scenetype_ready": true,
+    "scenetype_verified": true,
+    "text": "scenetype: 0 error(s), 1 warning(s), scenetype_ready=True — SHIPS\nscenetype-no-patches [warning] no patches declared; the streamed-patch path is untested",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "d440781abf1af2ef32fa5053ccc2384655334b20797f6043971437fd484ba1e4"
+}
