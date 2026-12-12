@@ -558,7 +558,7 @@ class TooncraftHandlerTests(unittest.TestCase):
 
 class TooncraftRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 298)
+        self.assertEqual(len(core.HANDLERS), 299)
         self.assertIn("film.tooncraft", core.HANDLERS)
 
     def test_plan_selects(self):
