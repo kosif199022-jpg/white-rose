@@ -1,0 +1,637 @@
+{
+  "capabilities": 295,
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "a paper boat outruns the tide",
+        "words": [
+          "a",
+          "paper",
+          "boat",
+          "outruns",
+          "the",
+          "tide"
+        ]
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "the harbour gate opens home",
+        "words": [
+          "the",
+          "harbour",
+          "gate",
+          "opens",
+          "home"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "frame": true,
+        "hook": "the harbour wakes in one breath",
+        "id": "c1",
+        "idea": "dawn over paper boats",
+        "label": "Harbour dawn",
+        "look": "ink wash",
+        "picked": false
+      },
+      {
+        "frame": true,
+        "hook": "a paper boat outruns the tide",
+        "id": "c2",
+        "idea": "one boat, three gates, home",
+        "label": "Paper harbour",
+        "look": "cut paper",
+        "picked": true
+      },
+      {
+        "frame": true,
+        "hook": "lamps count the returning boats",
+        "id": "c3",
+        "idea": "night tally of boats",
+        "label": "Night harbour",
+        "look": "chalkboard",
+        "picked": false
+      }
+    ],
+    "checks": [
+      {
+        "fix": "",
+        "id": "k01",
+        "label": "check 1",
+        "scene": "s1",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k02",
+        "label": "check 2",
+        "scene": "s2",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k03",
+        "label": "check 3",
+        "scene": "s3",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k04",
+        "label": "check 4",
+        "scene": "s4",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k05",
+        "label": "check 5",
+        "scene": "s1",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k06",
+        "label": "check 6",
+        "scene": "s2",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k07",
+        "label": "check 7",
+        "scene": "s3",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k08",
+        "label": "check 8",
+        "scene": "s4",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k09",
+        "label": "check 9",
+        "scene": "s1",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k10",
+        "label": "check 10",
+        "scene": "s2",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k11",
+        "label": "check 11",
+        "scene": "s3",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k12",
+        "label": "check 12",
+        "scene": "s4",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k13",
+        "label": "check 13",
+        "scene": "s1",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k14",
+        "label": "check 14",
+        "scene": "s2",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k15",
+        "label": "check 15",
+        "scene": "s3",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k16",
+        "label": "check 16",
+        "scene": "s4",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k17",
+        "label": "check 17",
+        "scene": "s1",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k18",
+        "label": "check 18",
+        "scene": "s2",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k19",
+        "label": "check 19",
+        "scene": "s3",
+        "status": "pass"
+      },
+      {
+        "fix": "",
+        "id": "k20",
+        "label": "check 20",
+        "scene": "s4",
+        "status": "pass"
+      }
+    ],
+    "cues": [
+      {
+        "end_s": 3.0,
+        "id": "v1",
+        "kind": "voice",
+        "label": "Voice launch",
+        "start_s": 0.0
+      },
+      {
+        "end_s": 6.0,
+        "id": "b1",
+        "kind": "beat",
+        "label": "Beat tide",
+        "start_s": 3.0
+      },
+      {
+        "end_s": 9.0,
+        "id": "v2",
+        "kind": "voice",
+        "label": "Voice gate",
+        "start_s": 6.0
+      },
+      {
+        "end_s": 12.0,
+        "id": "m1",
+        "kind": "music",
+        "label": "Music home",
+        "start_s": 9.0
+      }
+    ],
+    "draft": {
+      "contact_sheet": true,
+      "least_liked": "tide shot drags",
+      "versions": []
+    },
+    "duration_s": 12.0,
+    "fps": 30.0,
+    "frames": 360,
+    "gate2_approved": false,
+    "gate2_required": false,
+    "heavy_3d": false,
+    "paid_service": false,
+    "picked_card": "c2",
+    "probes": [
+      {
+        "expect_shot": "s1",
+        "passed": true,
+        "shot_id": "s1",
+        "t_s": 1.5
+      },
+      {
+        "expect_shot": "s2",
+        "passed": true,
+        "shot_id": "s2",
+        "t_s": 4.5
+      },
+      {
+        "expect_shot": "s3",
+        "passed": true,
+        "shot_id": "s3",
+        "t_s": 7.5
+      }
+    ],
+    "review": [
+      {
+        "axis": "idea",
+        "score": 8.0
+      },
+      {
+        "axis": "look",
+        "score": 7.0
+      },
+      {
+        "axis": "hook",
+        "score": 8.0
+      },
+      {
+        "axis": "sound",
+        "score": 9.0
+      },
+      {
+        "axis": "pace",
+        "score": 7.0
+      },
+      {
+        "axis": "clarity",
+        "score": 8.0
+      },
+      {
+        "axis": "craft",
+        "score": 7.0
+      },
+      {
+        "axis": "ending",
+        "score": 8.0
+      }
+    ],
+    "sha256": "8527ec37a4ee1e2fa0a385bc8cac84210c6ee61c9f334ab49934a2251973d4ac",
+    "shots": [
+      {
+        "end_s": 3.0,
+        "hang_s": 0.0,
+        "id": "s1",
+        "keyframe": true,
+        "label": "Launch",
+        "start_s": 0.0,
+        "takeaway": "the boat leaves"
+      },
+      {
+        "end_s": 6.0,
+        "hang_s": 0.0,
+        "id": "s2",
+        "keyframe": true,
+        "label": "Tide",
+        "start_s": 3.0,
+        "takeaway": "the tide pushes back"
+      },
+      {
+        "end_s": 9.0,
+        "hang_s": 0.0,
+        "id": "s3",
+        "keyframe": true,
+        "label": "Gate",
+        "start_s": 6.0,
+        "takeaway": "the harbour gate opens"
+      },
+      {
+        "end_s": 12.0,
+        "hang_s": 0.0,
+        "id": "s4",
+        "keyframe": true,
+        "label": "Home",
+        "start_s": 9.0,
+        "takeaway": "the boat is home"
+      }
+    ],
+    "sound_first": true,
+    "stats": {
+      "bad_cards": [],
+      "bad_checks": [],
+      "bad_cues": [],
+      "bad_format": [],
+      "bad_review": [],
+      "bad_shots": [],
+      "caption_coverage": 1.0,
+      "card_count_bad": false,
+      "cards": 3,
+      "check_fail": [],
+      "check_pass_share": 1.0,
+      "check_pending": [],
+      "checks": 20,
+      "checks_passed": 20,
+      "checks_short": false,
+      "coverage": 1.0,
+      "cues": 4,
+      "draft_no_sheet": false,
+      "draft_undecided": false,
+      "duplicate_cards": [],
+      "duplicate_shots": [],
+      "fast_captions": [],
+      "fix_missing": [],
+      "gaps": [],
+      "gate2_missing": false,
+      "hang_block": [],
+      "hang_warn": [],
+      "max_hang_s": 0.0,
+      "no_keyframe": [],
+      "no_shots": false,
+      "no_takeaway": [],
+      "outside": [],
+      "overlaps": [],
+      "pick_bad": false,
+      "picked": 1,
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "review_axes": 8,
+      "review_axes_bad": false,
+      "review_low": [],
+      "review_mean": 7.75,
+      "review_mean_warn": false,
+      "ship_ready": true,
+      "shots": 4,
+      "sound_not_first": false,
+      "timeline_outside": [],
+      "unlabelled": [],
+      "versions": 0
+    },
+    "title": "threegate-demo"
+  },
+  "sha256": "b9308ba36a5200967db12334bcb2e7bf42525e11838c09342919e261c878e2d0",
+  "threegate_failure": {
+    "by_code": {
+      "threegate-caption-coverage": 1,
+      "threegate-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "storyboard",
+        "sound",
+        "checks",
+        "draft",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-3 concept cards, one pick",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "keyframe, takeaway, gate 2 rule",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "sound-first cues, hangs, probes",
+          "stage": "sound",
+          "status": "covered"
+        },
+        {
+          "note": "20-point check, named fixes, 8 axes",
+          "stage": "checks",
+          "status": "covered"
+        },
+        {
+          "note": "contact sheet, least-liked or versions",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "cards": 3,
+      "checks_passed": 20,
+      "frames": 360,
+      "probes_passed": 3,
+      "review_mean": 7.75,
+      "sha256": "1c10b2548135a92fc56e6b00965142b8f9fe149baa5b18237c779999c7156bb5",
+      "ship_ready": true,
+      "shots": 4
+    },
+    "findings": [
+      {
+        "code": "threegate-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (ZLHad/OpenVideoHarness, MIT verified at study, three-gate director contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "threegate-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the film",
+        "message": "captions cover only 0% of the film",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "threegate: 2 error(s), 0 warning(s), threegate_ready=False — BLOCKED\n[threegate-licence] licence 'MIT' is not contract-only (ZLHad/OpenVideoHarness, MIT verified at study, three-gate director contract; house pattern contract-only, host outside, no code or text copied)\n[threegate-caption-coverage] captions cover only 0% of the film",
+    "threegate_ready": false,
+    "threegate_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "threegate_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "storyboard",
+        "sound",
+        "checks",
+        "draft",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-3 concept cards, one pick",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "keyframe, takeaway, gate 2 rule",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "sound-first cues, hangs, probes",
+          "stage": "sound",
+          "status": "covered"
+        },
+        {
+          "note": "20-point check, named fixes, 8 axes",
+          "stage": "checks",
+          "status": "covered"
+        },
+        {
+          "note": "contact sheet, least-liked or versions",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cards": 3,
+      "checks_passed": 20,
+      "frames": 360,
+      "probes_passed": 3,
+      "review_mean": 7.75,
+      "sha256": "8527ec37a4ee1e2fa0a385bc8cac84210c6ee61c9f334ab49934a2251973d4ac",
+      "ship_ready": true,
+      "shots": 4
+    },
+    "findings": [],
+    "ok": true,
+    "text": "threegate: 0 error(s), 0 warning(s), threegate_ready=True — SHIPS",
+    "threegate_ready": true,
+    "threegate_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "threegate_warnings": {
+    "by_code": {
+      "threegate-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "cards",
+        "storyboard",
+        "sound",
+        "checks",
+        "draft",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-3 concept cards, one pick",
+          "stage": "cards",
+          "status": "covered"
+        },
+        {
+          "note": "keyframe, takeaway, gate 2 rule",
+          "stage": "storyboard",
+          "status": "covered"
+        },
+        {
+          "note": "sound-first cues, hangs, probes",
+          "stage": "sound",
+          "status": "covered"
+        },
+        {
+          "note": "20-point check, named fixes, 8 axes",
+          "stage": "checks",
+          "status": "covered"
+        },
+        {
+          "note": "contact sheet, least-liked or versions",
+          "stage": "draft",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cards": 3,
+      "checks_passed": 20,
+      "frames": 360,
+      "probes_passed": 3,
+      "review_mean": 7.75,
+      "sha256": "1e7a784d7d22954cadad00cb3aa905d9e3257a3b119ae73db8134f022b924497",
+      "ship_ready": true,
+      "shots": 4
+    },
+    "findings": [
+      {
+        "code": "threegate-unlabelled",
+        "guarantee": "cards",
+        "hint": "label every card, shot, cue and check",
+        "message": "unlabelled row(s) ['k20']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "threegate: 0 error(s), 1 warning(s), threegate_ready=True — SHIPS\n[threegate-unlabelled] unlabelled row(s) ['k20']",
+    "threegate_ready": true,
+    "threegate_verified": true,
+    "waived": [],
+    "warnings": 1
+  }
+}

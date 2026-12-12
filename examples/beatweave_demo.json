@@ -1,0 +1,582 @@
+{
+  "beatweave_failure": {
+    "beatweave_ready": false,
+    "beatweave_verified": true,
+    "by_code": {
+      "beatweave-caption-coverage": 1,
+      "beatweave-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "beats",
+        "evidence",
+        "departments",
+        "status",
+        "ship",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-8 beats, every beat checked",
+          "stage": "beats",
+          "status": "covered"
+        },
+        {
+          "note": "quote found in the source beat",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, required departments",
+          "stage": "departments",
+          "status": "covered"
+        },
+        {
+          "note": "open/accepted/rejected/done, owner",
+          "stage": "status",
+          "status": "covered"
+        },
+        {
+          "note": "open high blocks, rollups counted",
+          "stage": "ship",
+          "status": "covered"
+        },
+        {
+          "note": "checklist, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "beats": 4,
+      "checks": 10,
+      "covered_departments": 6,
+      "departments": 6,
+      "sha256": "42181ea0a8567b51f65d4ed56337e812c55bde41ec5b0e0f1398523bd88c3aa7",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "beatweave-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'Apache-2.0' is not contract-only (Shotweave, Devpost listing published 2026-11-24, Apache-2.0 per listing; house pattern contract-only, host and AI outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "beatweave-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "beatweave: 2 error(s), 0 warning(s), beatweave_ready=False — BLOCKED\n[beatweave-licence] licence 'Apache-2.0' is not contract-only (Shotweave, Devpost listing published 2026-11-24, Apache-2.0 per listing; house pattern contract-only, host and AI outside, no code or text copied)\n[beatweave-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "beatweave_success": {
+    "beatweave_ready": true,
+    "beatweave_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "beats",
+        "evidence",
+        "departments",
+        "status",
+        "ship",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-8 beats, every beat checked",
+          "stage": "beats",
+          "status": "covered"
+        },
+        {
+          "note": "quote found in the source beat",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, required departments",
+          "stage": "departments",
+          "status": "covered"
+        },
+        {
+          "note": "open/accepted/rejected/done, owner",
+          "stage": "status",
+          "status": "covered"
+        },
+        {
+          "note": "open high blocks, rollups counted",
+          "stage": "ship",
+          "status": "covered"
+        },
+        {
+          "note": "checklist, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "beats": 4,
+      "checks": 10,
+      "covered_departments": 6,
+      "departments": 6,
+      "sha256": "4f667279293ae478ad1925c5619c648e61d396350e27b9c1065ad6f5347d7e46",
+      "ship_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "beatweave: 0 error(s), 0 warning(s), beatweave_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "beatweave_warnings": {
+    "beatweave_ready": true,
+    "beatweave_verified": true,
+    "by_code": {
+      "beatweave-rejected": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "beats",
+        "evidence",
+        "departments",
+        "status",
+        "ship",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "2-8 beats, every beat checked",
+          "stage": "beats",
+          "status": "covered"
+        },
+        {
+          "note": "quote found in the source beat",
+          "stage": "evidence",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, required departments",
+          "stage": "departments",
+          "status": "covered"
+        },
+        {
+          "note": "open/accepted/rejected/done, owner",
+          "stage": "status",
+          "status": "covered"
+        },
+        {
+          "note": "open high blocks, rollups counted",
+          "stage": "ship",
+          "status": "covered"
+        },
+        {
+          "note": "checklist, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "beats": 4,
+      "checks": 10,
+      "covered_departments": 6,
+      "departments": 6,
+      "sha256": "3d1a4af64488003d8e047b287b644868e3ccaef26c7e3e073545e422b739f495",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "beatweave-rejected",
+        "guarantee": "status",
+        "hint": "rework or drop rejected checks",
+        "message": "rejected check(s) ['c10']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "beatweave: 0 error(s), 1 warning(s), beatweave_ready=True — SHIPS\n[beatweave-rejected] rejected check(s) ['c10']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 282,
+  "sample_application": {
+    "beats": [
+      {
+        "id": "b1",
+        "label": "dawn harbour",
+        "text": "Dawn light spills over the harbour and the brass lantern swings."
+      },
+      {
+        "id": "b2",
+        "label": "wet stones",
+        "text": "She crosses the wet stones in a burgundy coat, braid over one shoulder."
+      },
+      {
+        "id": "b3",
+        "label": "gull and bell",
+        "text": "A gull cries overhead while the boat bell rings twice."
+      },
+      {
+        "id": "b4",
+        "label": "wide settle",
+        "text": "The camera settles wide as harbour lamps fade into morning."
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "checks": [
+      {
+        "beat": "b1",
+        "department": "lighting",
+        "evidence": "Dawn light spills",
+        "evidence_found": true,
+        "id": "c1",
+        "note": "",
+        "owner": "sara",
+        "severity": "high",
+        "status": "done"
+      },
+      {
+        "beat": "b1",
+        "department": "props",
+        "evidence": "brass lantern",
+        "evidence_found": true,
+        "id": "c2",
+        "note": "",
+        "owner": "mina",
+        "severity": "high",
+        "status": "done"
+      },
+      {
+        "beat": "b2",
+        "department": "wardrobe",
+        "evidence": "burgundy coat",
+        "evidence_found": true,
+        "id": "c3",
+        "note": "",
+        "owner": "mina",
+        "severity": "medium",
+        "status": "accepted"
+      },
+      {
+        "beat": "b2",
+        "department": "blocking",
+        "evidence": "crosses the wet stones",
+        "evidence_found": true,
+        "id": "c4",
+        "note": "",
+        "owner": "omar",
+        "severity": "medium",
+        "status": "done"
+      },
+      {
+        "beat": "b3",
+        "department": "sound",
+        "evidence": "boat bell rings twice",
+        "evidence_found": true,
+        "id": "c5",
+        "note": "",
+        "owner": "sara",
+        "severity": "high",
+        "status": "done"
+      },
+      {
+        "beat": "b3",
+        "department": "props",
+        "evidence": "boat bell",
+        "evidence_found": true,
+        "id": "c6",
+        "note": "",
+        "owner": "omar",
+        "severity": "low",
+        "status": "accepted"
+      },
+      {
+        "beat": "b4",
+        "department": "camera",
+        "evidence": "camera settles wide",
+        "evidence_found": true,
+        "id": "c7",
+        "note": "",
+        "owner": "omar",
+        "severity": "medium",
+        "status": "done"
+      },
+      {
+        "beat": "b4",
+        "department": "lighting",
+        "evidence": "harbour lamps fade",
+        "evidence_found": true,
+        "id": "c8",
+        "note": "",
+        "owner": "sara",
+        "severity": "low",
+        "status": "accepted"
+      },
+      {
+        "beat": "b1",
+        "department": "camera",
+        "evidence": "over the harbour",
+        "evidence_found": true,
+        "id": "c9",
+        "note": "",
+        "owner": "omar",
+        "severity": "low",
+        "status": "accepted"
+      },
+      {
+        "beat": "b3",
+        "department": "blocking",
+        "evidence": "gull cries overhead",
+        "evidence_found": true,
+        "id": "c10",
+        "note": "",
+        "owner": "mina",
+        "severity": "low",
+        "status": "accepted"
+      }
+    ],
+    "departments": [
+      "props",
+      "lighting",
+      "blocking",
+      "wardrobe",
+      "sound",
+      "camera"
+    ],
+    "duration_s": 12.0,
+    "required_departments": [
+      "props",
+      "lighting",
+      "sound"
+    ],
+    "sha256": "4f667279293ae478ad1925c5619c648e61d396350e27b9c1065ad6f5347d7e46",
+    "stats": {
+      "accepted_checks": 5,
+      "bad_beats": [],
+      "bad_checks": [],
+      "beat_count_ok": true,
+      "beat_rollup": {
+        "b1": {
+          "accepted": 1,
+          "checks": 3,
+          "departments": [
+            "camera",
+            "lighting",
+            "props"
+          ],
+          "done": 2,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "b2": {
+          "accepted": 1,
+          "checks": 2,
+          "departments": [
+            "blocking",
+            "wardrobe"
+          ],
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "b3": {
+          "accepted": 2,
+          "checks": 3,
+          "departments": [
+            "blocking",
+            "props",
+            "sound"
+          ],
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "b4": {
+          "accepted": 1,
+          "checks": 2,
+          "departments": [
+            "camera",
+            "lighting"
+          ],
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        }
+      },
+      "beats": 4,
+      "beats_without_checks": [],
+      "caption_coverage": 1.0,
+      "checks": 10,
+      "covered_departments": 6,
+      "department_mix": {
+        "blocking": 2,
+        "camera": 2,
+        "lighting": 2,
+        "props": 2,
+        "sound": 1,
+        "wardrobe": 1
+      },
+      "department_rollup": {
+        "blocking": {
+          "accepted": 1,
+          "beats": [
+            "b2",
+            "b3"
+          ],
+          "checks": 2,
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "camera": {
+          "accepted": 1,
+          "beats": [
+            "b1",
+            "b4"
+          ],
+          "checks": 2,
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "lighting": {
+          "accepted": 1,
+          "beats": [
+            "b1",
+            "b4"
+          ],
+          "checks": 2,
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "props": {
+          "accepted": 1,
+          "beats": [
+            "b1",
+            "b3"
+          ],
+          "checks": 2,
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "sound": {
+          "accepted": 0,
+          "beats": [
+            "b3"
+          ],
+          "checks": 1,
+          "done": 1,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        },
+        "wardrobe": {
+          "accepted": 1,
+          "beats": [
+            "b2"
+          ],
+          "checks": 1,
+          "done": 0,
+          "open": 0,
+          "open_high": [],
+          "rejected": 0
+        }
+      },
+      "departments": 6,
+      "departments_without_coverage": [],
+      "done_checks": 5,
+      "duplicate_beats": [],
+      "duplicate_checks": [],
+      "duplicate_label_text": {},
+      "evidence_missing": [],
+      "fast_captions": [],
+      "no_beats": false,
+      "no_checks": false,
+      "no_owner": [],
+      "open_checks": 0,
+      "open_high": [],
+      "open_rest": [],
+      "rejected_checks": [],
+      "required_without_coverage": [],
+      "severity_mix": {
+        "high": 3,
+        "low": 4,
+        "medium": 3
+      },
+      "ship_ready": true,
+      "status_mix": {
+        "accepted": 5,
+        "done": 5
+      },
+      "timeline_outside": [],
+      "unknown_beats": [],
+      "unknown_departments": [],
+      "unknown_required": [],
+      "unlabelled": []
+    },
+    "title": "beatweave-demo"
+  },
+  "sha256": "d444feacf2c5f64b2191d2052015c9d8e39dcf9d2b3a86e1ee7b8969a3468f36"
+}

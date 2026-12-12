@@ -1,0 +1,459 @@
+{
+ "beatgrid_failure": {
+  "beatgrid_ready": false,
+  "beatgrid_verified": true,
+  "by_code": {
+   "beatgrid-caption-coverage": 1,
+   "beatgrid-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "shots",
+    "beatgrid",
+    "layers",
+    "mix",
+    "captions",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, local sources, end card",
+     "stage": "shots",
+     "status": "covered"
+    },
+    {
+     "note": "BPM grid deviation, probes, state",
+     "stage": "beatgrid",
+     "status": "covered"
+    },
+    {
+     "note": "shot binding, z-levels, alpha",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "voice windows, duck gain",
+     "stage": "mix",
+     "status": "covered"
+    },
+    {
+     "note": "key word, coverage, speed",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "report, cover, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "cuts_on_grid": 3,
+   "frames": 360,
+   "layers": 4,
+   "probes_passed": 3,
+   "sha256": "9adbbe0abb5f4e8ad2de714c48f73d52e9de83b4cfb00665f48b6386c4f4e59a",
+   "ship_ready": true,
+   "shots": 4
+  },
+  "findings": [
+   {
+    "code": "beatgrid-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Octonove/invokard-studio, MIT per listing, two-engine local reel contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "beatgrid-caption-coverage",
+    "guarantee": "captions",
+    "hint": "caption at least half the reel",
+    "message": "captions cover only 0% of the reel",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "beatgrid: 2 error(s), 0 warning(s), beatgrid_ready=False — BLOCKED\n[beatgrid-licence] licence 'MIT' is not contract-only (Octonove/invokard-studio, MIT per listing, two-engine local reel contract; house pattern contract-only, host outside, no code or text copied)\n[beatgrid-caption-coverage] captions cover only 0% of the reel",
+  "waived": [],
+  "warnings": 0
+ },
+ "beatgrid_success": {
+  "beatgrid_ready": true,
+  "beatgrid_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "shots",
+    "beatgrid",
+    "layers",
+    "mix",
+    "captions",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, local sources, end card",
+     "stage": "shots",
+     "status": "covered"
+    },
+    {
+     "note": "BPM grid deviation, probes, state",
+     "stage": "beatgrid",
+     "status": "covered"
+    },
+    {
+     "note": "shot binding, z-levels, alpha",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "voice windows, duck gain",
+     "stage": "mix",
+     "status": "covered"
+    },
+    {
+     "note": "key word, coverage, speed",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "report, cover, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cuts_on_grid": 3,
+   "frames": 360,
+   "layers": 4,
+   "probes_passed": 3,
+   "sha256": "0912a7a992394eef7b9e911295cd6bb76f45cbf2968d55ded130d7df10e94b87",
+   "ship_ready": true,
+   "shots": 4
+  },
+  "findings": [],
+  "ok": true,
+  "text": "beatgrid: 0 error(s), 0 warning(s), beatgrid_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "beatgrid_warnings": {
+  "beatgrid_ready": true,
+  "beatgrid_verified": true,
+  "by_code": {
+   "beatgrid-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "shots",
+    "beatgrid",
+    "layers",
+    "mix",
+    "captions",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, local sources, end card",
+     "stage": "shots",
+     "status": "covered"
+    },
+    {
+     "note": "BPM grid deviation, probes, state",
+     "stage": "beatgrid",
+     "status": "covered"
+    },
+    {
+     "note": "shot binding, z-levels, alpha",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "voice windows, duck gain",
+     "stage": "mix",
+     "status": "covered"
+    },
+    {
+     "note": "key word, coverage, speed",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "report, cover, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "cuts_on_grid": 3,
+   "frames": 360,
+   "layers": 4,
+   "probes_passed": 3,
+   "sha256": "9f252ec701fa2fae6909009035bd3142c9e6288bd1d6082959b83f0ca7895da8",
+   "ship_ready": true,
+   "shots": 4
+  },
+  "findings": [
+   {
+    "code": "beatgrid-unlabelled",
+    "guarantee": "shots",
+    "hint": "label every shot and layer",
+    "message": "unlabelled row(s) ['card']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "beatgrid: 0 error(s), 1 warning(s), beatgrid_ready=True — SHIPS\n[beatgrid-unlabelled] unlabelled row(s) ['card']",
+  "waived": [],
+  "warnings": 1
+ },
+ "capabilities": 294,
+ "sample_application": {
+  "aspect": "9:16",
+  "beat_offset_s": 0.0,
+  "beat_s": 0.5,
+  "bpm": 120.0,
+  "captions": [
+   {
+    "end_s": 6.0,
+    "key_index": 5,
+    "key_word": "beat",
+    "start_s": 0.0,
+    "text": "cut every shot on the beat",
+    "words": [
+     "cut",
+     "every",
+     "shot",
+     "on",
+     "the",
+     "beat"
+    ]
+   },
+   {
+    "end_s": 12.0,
+    "key_index": 0,
+    "key_word": "drawn",
+    "start_s": 6.0,
+    "text": "drawn layers float over footage",
+    "words": [
+     "drawn",
+     "layers",
+     "float",
+     "over",
+     "footage"
+    ]
+   }
+  ],
+  "cover_s": 1.5,
+  "cover_shot": "s1",
+  "duration_s": 12.0,
+  "fps": 30.0,
+  "frames": 360,
+  "layers": [
+   {
+    "alpha": false,
+    "end_s": 3.0,
+    "id": "head",
+    "kind": "headline",
+    "label": "Headline",
+    "shot": "s1",
+    "start_s": 0.0,
+    "z": 1
+   },
+   {
+    "alpha": true,
+    "end_s": 6.0,
+    "id": "boat",
+    "kind": "drawn_transparent",
+    "label": "Drawn boat",
+    "shot": "s2",
+    "start_s": 3.0,
+    "z": 2
+   },
+   {
+    "alpha": false,
+    "end_s": 9.0,
+    "id": "chart",
+    "kind": "chart",
+    "label": "Beat chart",
+    "shot": "s3",
+    "start_s": 6.0,
+    "z": 1
+   },
+   {
+    "alpha": false,
+    "end_s": 12.0,
+    "id": "card",
+    "kind": "endcard",
+    "label": "Follow card",
+    "shot": "s4",
+    "start_s": 9.0,
+    "z": 1
+   }
+  ],
+  "music": {
+   "duck_gain": 0.2,
+   "gain": 0.8,
+   "label": "Music"
+  },
+  "probes": [
+   {
+    "expect_shot": "s1",
+    "passed": true,
+    "shot_id": "s1",
+    "t_s": 1.5
+   },
+   {
+    "expect_shot": "s2",
+    "passed": true,
+    "shot_id": "s2",
+    "t_s": 4.5
+   },
+   {
+    "expect_shot": "s3",
+    "passed": true,
+    "shot_id": "s3",
+    "t_s": 7.5
+   }
+  ],
+  "sha256": "0912a7a992394eef7b9e911295cd6bb76f45cbf2968d55ded130d7df10e94b87",
+  "shots": [
+   {
+    "beat_deviation_s": null,
+    "end_s": 3.0,
+    "id": "s1",
+    "kind": "footage",
+    "label": "Harbour clips",
+    "source": "own",
+    "start_s": 0.0,
+    "transition": "cut"
+   },
+   {
+    "beat_deviation_s": 0.0,
+    "end_s": 6.0,
+    "id": "s2",
+    "kind": "photo",
+    "label": "Paper harbour",
+    "source": "own",
+    "start_s": 3.0,
+    "transition": "wipe"
+   },
+   {
+    "beat_deviation_s": 0.0,
+    "end_s": 9.0,
+    "id": "s3",
+    "kind": "drawn",
+    "label": "Drawn skyline",
+    "source": "drawn",
+    "start_s": 6.0,
+    "transition": "cut"
+   },
+   {
+    "beat_deviation_s": 0.0,
+    "end_s": 12.0,
+    "id": "s4",
+    "kind": "endcard",
+    "label": "End card",
+    "source": "drawn",
+    "start_s": 9.0,
+    "transition": "cut"
+   }
+  ],
+  "stats": {
+   "alpha_bad": [],
+   "bad_format": [],
+   "bad_layers": [],
+   "bad_shots": [],
+   "caption_coverage": 1.0,
+   "cover_bad": [],
+   "cover_shot": "s1",
+   "cover_warn": [],
+   "coverage": 1.0,
+   "cuts": 3,
+   "cuts_on_grid": 3,
+   "duck_coverage": 0.75,
+   "duplicate_layers": [],
+   "duplicate_shots": [],
+   "fast_captions": [],
+   "gaps": [],
+   "key_bad": [],
+   "kind_mix": {
+    "chart": 0,
+    "drawn": 1,
+    "endcard": 1,
+    "footage": 1,
+    "photo": 1,
+    "wipe": 0
+   },
+   "layers": 4,
+   "max_deviation_s": 0.0,
+   "mix_bad": [],
+   "mix_warn": [],
+   "no_endcard": false,
+   "no_shots": false,
+   "nonlocal": [],
+   "off_beat_block": [],
+   "off_beat_warn": [],
+   "outside": [],
+   "overlaps": [],
+   "probe_mismatches": [],
+   "probe_outside": [],
+   "probe_unknown": [],
+   "ship_ready": true,
+   "shots": 4,
+   "timeline_outside": [],
+   "unknown_ref": [],
+   "unlabelled": [],
+   "voice_coverage": 0.75,
+   "voice_outside": [],
+   "z_clash": []
+  },
+  "title": "beatgrid-demo",
+  "voice": [
+   {
+    "end_s": 4.5,
+    "label": "Voice A",
+    "start_s": 0.0
+   },
+   {
+    "end_s": 9.0,
+    "label": "Voice B",
+    "start_s": 4.5
+   }
+  ]
+ },
+ "sha256": "b0b6e9b094533fcfa9b160f17e9176916de01083afcb699d97b7b63d61f548d5"
+}

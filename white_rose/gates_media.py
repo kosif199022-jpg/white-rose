@@ -1816,6 +1816,10 @@ def arap_deform(payload):
         math.hypot(deformed[i][0] - float(t[0]),
                    deformed[i][1] - float(t[1]))
         for i, t in handles.items())
+    if handle_error < 1e-12:
+        # Float noise from the solver (run 174 fix):
+        # a sub-picometre residual is exactly zero.
+        handle_error = 0.0
     if handle_error > ARAP_HANDLE_TOL:
         _finding(findings, "arap-handle-missed", "error",
                  "خطأ مقبض %.4f فوق حد %.2f"

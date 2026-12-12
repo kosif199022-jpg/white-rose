@@ -1,0 +1,566 @@
+{
+  "capabilities": 288,
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn"
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story"
+      }
+    ],
+    "colour_space": "bt709",
+    "cols": 3,
+    "duration_s": 12.0,
+    "fps": 60,
+    "height": 1920,
+    "probes": [
+      {
+        "active": "s0",
+        "cell": 0,
+        "expect_sample": "s0",
+        "nearest": "s0",
+        "passed": true,
+        "t_s": 0.2
+      },
+      {
+        "active": "s4",
+        "cell": 4,
+        "expect_sample": "s4",
+        "nearest": "s4",
+        "passed": true,
+        "t_s": 6.0
+      },
+      {
+        "active": "s7",
+        "cell": 7,
+        "expect_sample": "s8",
+        "nearest": "s8",
+        "passed": true,
+        "t_s": 11.8
+      }
+    ],
+    "render_height": 3840,
+    "render_width": 2160,
+    "rows": 3,
+    "samples": [
+      {
+        "cell": 0,
+        "col": 0,
+        "hash": "hash00",
+        "id": "s0",
+        "label": "Frame 0",
+        "pseudo": {
+          "angle": 121.8751,
+          "model_hash": "65dc972b2c9eb814",
+          "scale": 1.24612,
+          "x": 0.397897,
+          "y": 0.174297
+        },
+        "repeat_hash": "hash00",
+        "repeat_match": true,
+        "row": 0,
+        "seed": 100,
+        "t_s": 0.0,
+        "verdict": "pass"
+      },
+      {
+        "cell": 1,
+        "col": 1,
+        "hash": "hash01",
+        "id": "s1",
+        "label": "Frame 1",
+        "pseudo": {
+          "angle": 324.3929,
+          "model_hash": "0d160e932f189a5d",
+          "scale": 0.691668,
+          "x": 0.051118,
+          "y": 0.183969
+        },
+        "repeat_hash": "hash01",
+        "repeat_match": true,
+        "row": 0,
+        "seed": 101,
+        "t_s": 1.5,
+        "verdict": "pass"
+      },
+      {
+        "cell": 2,
+        "col": 2,
+        "hash": "hash02",
+        "id": "s2",
+        "label": "Frame 2",
+        "pseudo": {
+          "angle": 203.0545,
+          "model_hash": "eb0454478ad85c8d",
+          "scale": 1.192436,
+          "x": 0.918035,
+          "y": 0.542364
+        },
+        "repeat_hash": "hash02",
+        "repeat_match": true,
+        "row": 0,
+        "seed": 102,
+        "t_s": 3.0,
+        "verdict": "pass"
+      },
+      {
+        "cell": 3,
+        "col": 0,
+        "hash": "hash03",
+        "id": "s3",
+        "label": "Frame 3",
+        "pseudo": {
+          "angle": 271.9536,
+          "model_hash": "b23203661490a8c6",
+          "scale": 0.815959,
+          "x": 0.696076,
+          "y": 0.080332
+        },
+        "repeat_hash": "hash03",
+        "repeat_match": true,
+        "row": 1,
+        "seed": 103,
+        "t_s": 4.5,
+        "verdict": "pass"
+      },
+      {
+        "cell": 4,
+        "col": 1,
+        "hash": "hash04",
+        "id": "s4",
+        "label": "Frame 4",
+        "pseudo": {
+          "angle": 86.1829,
+          "model_hash": "2c5c366b6d7848ed",
+          "scale": 1.044092,
+          "x": 0.173282,
+          "y": 0.427617
+        },
+        "repeat_hash": "hash04",
+        "repeat_match": true,
+        "row": 1,
+        "seed": 104,
+        "t_s": 6.0,
+        "verdict": "pass"
+      },
+      {
+        "cell": 5,
+        "col": 2,
+        "hash": "hash05",
+        "id": "s5",
+        "label": "Frame 5",
+        "pseudo": {
+          "angle": 317.3124,
+          "model_hash": "88e206e1772cbd1b",
+          "scale": 0.917712,
+          "x": 0.534699,
+          "y": 0.465526
+        },
+        "repeat_hash": "hash05",
+        "repeat_match": true,
+        "row": 1,
+        "seed": 105,
+        "t_s": 7.5,
+        "verdict": "pass"
+      },
+      {
+        "cell": 6,
+        "col": 0,
+        "hash": "hash06",
+        "id": "s6",
+        "label": "Frame 6",
+        "pseudo": {
+          "angle": 211.0526,
+          "model_hash": "6d7d9cbb41340c30",
+          "scale": 1.21909,
+          "x": 0.427698,
+          "y": 0.2547
+        },
+        "repeat_hash": "hash06",
+        "repeat_match": true,
+        "row": 2,
+        "seed": 106,
+        "t_s": 9.0,
+        "verdict": "pass"
+      },
+      {
+        "cell": 7,
+        "col": 1,
+        "hash": "hash07",
+        "id": "s7",
+        "label": "Frame 7",
+        "pseudo": {
+          "angle": 2.2834,
+          "model_hash": "3f230637a4733041",
+          "scale": 0.983208,
+          "x": 0.246628,
+          "y": 0.642383
+        },
+        "repeat_hash": "hash07",
+        "repeat_match": true,
+        "row": 2,
+        "seed": 107,
+        "t_s": 10.5,
+        "verdict": "pass"
+      },
+      {
+        "cell": 8,
+        "col": 2,
+        "hash": "hash08",
+        "id": "s8",
+        "label": "Frame 8",
+        "pseudo": {
+          "angle": 350.9525,
+          "model_hash": "118027c2f825dbc7",
+          "scale": 1.490042,
+          "x": 0.068362,
+          "y": 0.969328
+        },
+        "repeat_hash": "hash08",
+        "repeat_match": true,
+        "row": 2,
+        "seed": 108,
+        "t_s": 12.0,
+        "verdict": "pass"
+      }
+    ],
+    "seed": 100,
+    "sha256": "a20079cfb8308110537f623eb5ba61f95a252e183405550f509681d0329b9786",
+    "stats": {
+      "bad_format": [],
+      "bad_samples": [],
+      "caption_coverage": 1.0,
+      "cells_covered": 9,
+      "cells_total": 9,
+      "duplicate_cells": [],
+      "duplicate_label_text": {},
+      "duplicate_samples": [],
+      "duplicate_times": [],
+      "fast_captions": [],
+      "grid_overflow": false,
+      "max_gap_s": 1.5,
+      "no_samples": false,
+      "nondeterministic": [],
+      "outside": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "repeat_matches": 9,
+      "row_rollup": {
+        "0": {
+          "fail": 0,
+          "pass": 3,
+          "pending": 0,
+          "samples": 3
+        },
+        "1": {
+          "fail": 0,
+          "pass": 3,
+          "pending": 0,
+          "samples": 3
+        },
+        "2": {
+          "fail": 0,
+          "pass": 3,
+          "pending": 0,
+          "samples": 3
+        }
+      },
+      "samples": 9,
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "ship_ready": true,
+      "sparse": false,
+      "time_span": [
+        0.0,
+        12.0
+      ],
+      "timeline_outside": [],
+      "uncovered_cells": [],
+      "unlabelled": [],
+      "unsorted": false,
+      "verdict_fail": [],
+      "verdict_mix": {
+        "fail": 0,
+        "pass": 9,
+        "pending": 0
+      },
+      "verdict_pending": []
+    },
+    "supersample": 2.0,
+    "title": "scrubqa-demo",
+    "total_frames": 720,
+    "width": 1080
+  },
+  "scrubqa_failure": {
+    "by_code": {
+      "scrubqa-caption-coverage": 1,
+      "scrubqa-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "determinism",
+        "grid",
+        "verdicts",
+        "export",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, seed, cell",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "repeat hash, seeded pseudo, probes",
+          "stage": "determinism",
+          "status": "covered"
+        },
+        {
+          "note": "rows x cols, every cell covered",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "pass/fail/pending per cell",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "fps, size, supersample, colour",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "cells_covered": 9,
+      "cells_total": 9,
+      "probes_passed": 3,
+      "samples": 9,
+      "sha256": "4d91618a4a296be61890aa59d4b8fddf9b118df26721f616a7a8089f17c097ea",
+      "ship_ready": true,
+      "verdict_mix": {
+        "fail": 0,
+        "pass": 9,
+        "pending": 0
+      }
+    },
+    "findings": [
+      {
+        "code": "scrubqa-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (r1vak/motion-harness, MIT per aicrier listing, deterministic scrub-QA contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "scrubqa-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "scrubqa_ready": false,
+    "scrubqa_verified": true,
+    "text": "scrubqa: 2 error(s), 0 warning(s), scrubqa_ready=False — BLOCKED\n[scrubqa-licence] licence 'MIT' is not contract-only (r1vak/motion-harness, MIT per aicrier listing, deterministic scrub-QA contract; house pattern contract-only, host outside, no code or text copied)\n[scrubqa-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "scrubqa_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "determinism",
+        "grid",
+        "verdicts",
+        "export",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, seed, cell",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "repeat hash, seeded pseudo, probes",
+          "stage": "determinism",
+          "status": "covered"
+        },
+        {
+          "note": "rows x cols, every cell covered",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "pass/fail/pending per cell",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "fps, size, supersample, colour",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cells_covered": 9,
+      "cells_total": 9,
+      "probes_passed": 3,
+      "samples": 9,
+      "sha256": "a20079cfb8308110537f623eb5ba61f95a252e183405550f509681d0329b9786",
+      "ship_ready": true,
+      "verdict_mix": {
+        "fail": 0,
+        "pass": 9,
+        "pending": 0
+      }
+    },
+    "findings": [],
+    "ok": true,
+    "scrubqa_ready": true,
+    "scrubqa_verified": true,
+    "text": "scrubqa: 0 error(s), 0 warning(s), scrubqa_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "scrubqa_warnings": {
+    "by_code": {
+      "scrubqa-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "samples",
+        "determinism",
+        "grid",
+        "verdicts",
+        "export",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, t_s, seed, cell",
+          "stage": "samples",
+          "status": "covered"
+        },
+        {
+          "note": "repeat hash, seeded pseudo, probes",
+          "stage": "determinism",
+          "status": "covered"
+        },
+        {
+          "note": "rows x cols, every cell covered",
+          "stage": "grid",
+          "status": "covered"
+        },
+        {
+          "note": "pass/fail/pending per cell",
+          "stage": "verdicts",
+          "status": "covered"
+        },
+        {
+          "note": "fps, size, supersample, colour",
+          "stage": "export",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cells_covered": 9,
+      "cells_total": 9,
+      "probes_passed": 3,
+      "samples": 9,
+      "sha256": "4e7261be40407a328ca47dbd07da416117f4432898272a4f40ffd7a418e1c018",
+      "ship_ready": true,
+      "verdict_mix": {
+        "fail": 0,
+        "pass": 9,
+        "pending": 0
+      }
+    },
+    "findings": [
+      {
+        "code": "scrubqa-unlabelled",
+        "guarantee": "samples",
+        "hint": "label every sample",
+        "message": "unlabelled sample(s) ['s8']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "scrubqa_ready": true,
+    "scrubqa_verified": true,
+    "text": "scrubqa: 0 error(s), 1 warning(s), scrubqa_ready=True — SHIPS\n[scrubqa-unlabelled] unlabelled sample(s) ['s8']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sha256": "3d2f906531757db5d690b6a1119e10b5ce2f19fb4176e18a2fc72f5859881144"
+}

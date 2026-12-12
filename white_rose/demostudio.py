@@ -41,9 +41,12 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -84,16 +87,7 @@ DEMOSTUDIO_WPS = 2.5
 DEMOSTUDIO_WPS_MAX = 3.2
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _layout_nodes(raw, sid, width, height):
@@ -665,9 +659,7 @@ def demostudio_report(plan):
                         demostudio_text, plan)
 
 
-def demostudio_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("demostudio", demostudio_check, plan)
+demostudio_text = _gate_text_fn("demostudio", demostudio_check)
 
 
 def demostudio_coverage():

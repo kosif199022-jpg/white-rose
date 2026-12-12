@@ -1,0 +1,487 @@
+{
+  "assetgrid_failure": {
+    "assetgrid_ready": false,
+    "assetgrid_verified": true,
+    "by_code": {
+      "assetgrid-caption-coverage": 1,
+      "assetgrid-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "assets",
+        "versions",
+        "stale",
+        "published",
+        "review",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kind, current version, assignee",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "records, hashes, sequence gaps",
+          "stage": "versions",
+          "status": "covered"
+        },
+        {
+          "note": "export older than source blocks",
+          "stage": "stale",
+          "status": "covered"
+        },
+        {
+          "note": "current approved output, hash held",
+          "stage": "published",
+          "status": "covered"
+        },
+        {
+          "note": "needs-changes blocks, pending warns",
+          "stage": "review",
+          "status": "covered"
+        },
+        {
+          "note": "captions, sheet, manifest, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "approved_assets": 6,
+      "assets": 6,
+      "published": 6,
+      "sha256": "9fc5df7006883309ac4cfaf8744e65fe1c58cd186ff2da7cd8bce1b5a0e50507",
+      "ship_ready": true,
+      "versions": 11
+    },
+    "findings": [
+      {
+        "code": "assetgrid-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Ouren/GameGrid, MIT per listing, 8 stars; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "assetgrid-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "assetgrid: 2 error(s), 0 warning(s), assetgrid_ready=False — BLOCKED\n[assetgrid-licence] licence 'MIT' is not contract-only (Ouren/GameGrid, MIT per listing, 8 stars; house pattern contract-only, host outside, no code or text copied)\n[assetgrid-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "assetgrid_success": {
+    "assetgrid_ready": true,
+    "assetgrid_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "assets",
+        "versions",
+        "stale",
+        "published",
+        "review",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kind, current version, assignee",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "records, hashes, sequence gaps",
+          "stage": "versions",
+          "status": "covered"
+        },
+        {
+          "note": "export older than source blocks",
+          "stage": "stale",
+          "status": "covered"
+        },
+        {
+          "note": "current approved output, hash held",
+          "stage": "published",
+          "status": "covered"
+        },
+        {
+          "note": "needs-changes blocks, pending warns",
+          "stage": "review",
+          "status": "covered"
+        },
+        {
+          "note": "captions, sheet, manifest, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_assets": 6,
+      "assets": 6,
+      "published": 6,
+      "sha256": "76c0cd8d0a0a0a591ace68e6cf08c5fc57650999488f062303309507da7de407",
+      "ship_ready": true,
+      "versions": 11
+    },
+    "findings": [],
+    "ok": true,
+    "text": "assetgrid: 0 error(s), 0 warning(s), assetgrid_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "assetgrid_warnings": {
+    "assetgrid_ready": true,
+    "assetgrid_verified": true,
+    "by_code": {
+      "assetgrid-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "assets",
+        "versions",
+        "stale",
+        "published",
+        "review",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kind, current version, assignee",
+          "stage": "assets",
+          "status": "covered"
+        },
+        {
+          "note": "records, hashes, sequence gaps",
+          "stage": "versions",
+          "status": "covered"
+        },
+        {
+          "note": "export older than source blocks",
+          "stage": "stale",
+          "status": "covered"
+        },
+        {
+          "note": "current approved output, hash held",
+          "stage": "published",
+          "status": "covered"
+        },
+        {
+          "note": "needs-changes blocks, pending warns",
+          "stage": "review",
+          "status": "covered"
+        },
+        {
+          "note": "captions, sheet, manifest, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "approved_assets": 6,
+      "assets": 6,
+      "published": 6,
+      "sha256": "3b6fe32f2f4327c200ef544638c6f97c3a48a6354d4c064af49ceca463016a08",
+      "ship_ready": true,
+      "versions": 11
+    },
+    "findings": [
+      {
+        "code": "assetgrid-unlabelled",
+        "guarantee": "assets",
+        "hint": "label every asset",
+        "message": "unlabelled asset(s) ['hero', 'boat', 'harbour', 'coat', 'gull', 'theme']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "assetgrid: 0 error(s), 1 warning(s), assetgrid_ready=True — SHIPS\n[assetgrid-unlabelled] unlabelled asset(s) ['hero', 'boat', 'harbour', 'coat', 'gull', 'theme']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 281,
+  "sample_application": {
+    "assets": [
+      {
+        "assignee": "mina",
+        "current_version": 3,
+        "id": "hero",
+        "kind": "character",
+        "label": "hero character",
+        "review_status": "approved"
+      },
+      {
+        "assignee": "omar",
+        "current_version": 2,
+        "id": "boat",
+        "kind": "prop",
+        "label": "fishing boat",
+        "review_status": "approved"
+      },
+      {
+        "assignee": "sara",
+        "current_version": 2,
+        "id": "harbour",
+        "kind": "set",
+        "label": "harbour set",
+        "review_status": "approved"
+      },
+      {
+        "assignee": "mina",
+        "current_version": 1,
+        "id": "coat",
+        "kind": "wardrobe",
+        "label": "burgundy coat",
+        "review_status": "approved"
+      },
+      {
+        "assignee": "omar",
+        "current_version": 2,
+        "id": "gull",
+        "kind": "effect",
+        "label": "gull effect",
+        "review_status": "approved"
+      },
+      {
+        "assignee": "sara",
+        "current_version": 1,
+        "id": "theme",
+        "kind": "audio",
+        "label": "theme music",
+        "review_status": "approved"
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "published": [
+      {
+        "asset": "hero",
+        "hash": "h-hero-3",
+        "version": 3
+      },
+      {
+        "asset": "boat",
+        "hash": "h-boat-2",
+        "version": 2
+      },
+      {
+        "asset": "harbour",
+        "hash": "h-harbour-2",
+        "version": 2
+      },
+      {
+        "asset": "coat",
+        "hash": "h-coat-1",
+        "version": 1
+      },
+      {
+        "asset": "gull",
+        "hash": "h-gull-2",
+        "version": 2
+      },
+      {
+        "asset": "theme",
+        "hash": "h-theme-1",
+        "version": 1
+      }
+    ],
+    "sha256": "76c0cd8d0a0a0a591ace68e6cf08c5fc57650999488f062303309507da7de407",
+    "stats": {
+      "approved_assets": 6,
+      "assets": 6,
+      "bad_assets": [],
+      "bad_published": [],
+      "bad_versions": [],
+      "caption_coverage": 1.0,
+      "changed_after_publish": [],
+      "current_missing": [],
+      "duplicate_assets": [],
+      "duplicate_label_text": {},
+      "duplicate_published": [],
+      "duplicate_versions": [],
+      "fast_captions": [],
+      "kind_mix": {
+        "audio": 1,
+        "character": 1,
+        "effect": 1,
+        "prop": 1,
+        "set": 1,
+        "wardrobe": 1
+      },
+      "needs_changes": [],
+      "no_assets": false,
+      "no_assignee": [],
+      "no_published": false,
+      "no_versions": false,
+      "old_pending": [],
+      "pending_review": [],
+      "published": 6,
+      "published_missing": [],
+      "published_stale": [],
+      "review_mix": {
+        "approved": 6
+      },
+      "ship_ready": true,
+      "stale_exports": [],
+      "timeline_outside": [],
+      "unknown_assets": [],
+      "unlabelled": [],
+      "version_gaps": {},
+      "versions": 11
+    },
+    "title": "assetgrid-demo",
+    "versions": [
+      {
+        "asset": "hero",
+        "export_mtime": 1110.0,
+        "hash": "h-hero-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      },
+      {
+        "asset": "hero",
+        "export_mtime": 1210.0,
+        "hash": "h-hero-2",
+        "review_status": "approved",
+        "source_mtime": 1200.0,
+        "stale": false,
+        "version": 2
+      },
+      {
+        "asset": "hero",
+        "export_mtime": 1310.0,
+        "hash": "h-hero-3",
+        "review_status": "approved",
+        "source_mtime": 1300.0,
+        "stale": false,
+        "version": 3
+      },
+      {
+        "asset": "boat",
+        "export_mtime": 1110.0,
+        "hash": "h-boat-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      },
+      {
+        "asset": "boat",
+        "export_mtime": 1210.0,
+        "hash": "h-boat-2",
+        "review_status": "approved",
+        "source_mtime": 1200.0,
+        "stale": false,
+        "version": 2
+      },
+      {
+        "asset": "harbour",
+        "export_mtime": 1110.0,
+        "hash": "h-harbour-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      },
+      {
+        "asset": "harbour",
+        "export_mtime": 1210.0,
+        "hash": "h-harbour-2",
+        "review_status": "approved",
+        "source_mtime": 1200.0,
+        "stale": false,
+        "version": 2
+      },
+      {
+        "asset": "coat",
+        "export_mtime": 1110.0,
+        "hash": "h-coat-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      },
+      {
+        "asset": "gull",
+        "export_mtime": 1110.0,
+        "hash": "h-gull-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      },
+      {
+        "asset": "gull",
+        "export_mtime": 1210.0,
+        "hash": "h-gull-2",
+        "review_status": "approved",
+        "source_mtime": 1200.0,
+        "stale": false,
+        "version": 2
+      },
+      {
+        "asset": "theme",
+        "export_mtime": 1110.0,
+        "hash": "h-theme-1",
+        "review_status": "approved",
+        "source_mtime": 1100.0,
+        "stale": false,
+        "version": 1
+      }
+    ]
+  },
+  "sha256": "7cf57a1fa2419a749596cf87a6d60a10e76164a30ac6c94483f63148a1258b48"
+}

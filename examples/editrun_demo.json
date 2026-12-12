@@ -1,0 +1,605 @@
+{
+  "capabilities": 299,
+  "editrun_failure": {
+    "by_code": {
+      "editrun-caption-coverage": 1,
+      "editrun-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "intake",
+        "stages",
+        "plan",
+        "audits",
+        "gates",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ask once, route and recipe",
+          "stage": "intake",
+          "status": "covered"
+        },
+        {
+          "note": "evidence-backed checklist, in order",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "checked clean, one undoable edit",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "survey and critic before export",
+          "stage": "audits",
+          "status": "covered"
+        },
+        {
+          "note": "user gates hold the run",
+          "stage": "gates",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "editrun_ready": false,
+    "editrun_verified": true,
+    "errors": 2,
+    "facts": {
+      "call_saving": 39,
+      "checklist_pct": 100.0,
+      "frames": 1800,
+      "plan_cuts": 18,
+      "probes_passed": 2,
+      "sha256": "330301c2a98857c4a69ed6a767061962fdcd53a48ac9de824df27df2e1905c9f",
+      "ship_ready": true,
+      "stages": 13,
+      "stages_done": 13
+    },
+    "findings": [
+      {
+        "code": "editrun-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (dongnguyenvie/bashcut-agent-kit, MIT, staged edit-run contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "editrun-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the run",
+        "message": "captions cover only 0% of the run",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "editrun: 2 error(s), 0 warning(s), editrun_ready=False — BLOCKED\n[editrun-licence] licence 'MIT' is not contract-only (dongnguyenvie/bashcut-agent-kit, MIT, staged edit-run contract; house pattern contract-only, host outside, no code or text copied)\n[editrun-caption-coverage] captions cover only 0% of the run",
+    "waived": [],
+    "warnings": 0
+  },
+  "editrun_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "intake",
+        "stages",
+        "plan",
+        "audits",
+        "gates",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ask once, route and recipe",
+          "stage": "intake",
+          "status": "covered"
+        },
+        {
+          "note": "evidence-backed checklist, in order",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "checked clean, one undoable edit",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "survey and critic before export",
+          "stage": "audits",
+          "status": "covered"
+        },
+        {
+          "note": "user gates hold the run",
+          "stage": "gates",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "editrun_ready": true,
+    "editrun_verified": true,
+    "errors": 0,
+    "facts": {
+      "call_saving": 39,
+      "checklist_pct": 100.0,
+      "frames": 1800,
+      "plan_cuts": 18,
+      "probes_passed": 2,
+      "sha256": "776770fba94fbd1ced37d168cfad9e6c46ab869f78114a1a529292320ebf3c9b",
+      "ship_ready": true,
+      "stages": 13,
+      "stages_done": 13
+    },
+    "findings": [],
+    "ok": true,
+    "text": "editrun: 0 error(s), 0 warning(s), editrun_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "editrun_warnings": {
+    "by_code": {
+      "editrun-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "intake",
+        "stages",
+        "plan",
+        "audits",
+        "gates",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "ask once, route and recipe",
+          "stage": "intake",
+          "status": "covered"
+        },
+        {
+          "note": "evidence-backed checklist, in order",
+          "stage": "stages",
+          "status": "covered"
+        },
+        {
+          "note": "checked clean, one undoable edit",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "survey and critic before export",
+          "stage": "audits",
+          "status": "covered"
+        },
+        {
+          "note": "user gates hold the run",
+          "stage": "gates",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "editrun_ready": true,
+    "editrun_verified": true,
+    "errors": 0,
+    "facts": {
+      "call_saving": 39,
+      "checklist_pct": 100.0,
+      "frames": 1800,
+      "plan_cuts": 18,
+      "probes_passed": 2,
+      "sha256": "0adc1238015bce280d776d111d124dca8748d3288902bae48610a7c014276298",
+      "ship_ready": true,
+      "stages": 13,
+      "stages_done": 13
+    },
+    "findings": [
+      {
+        "code": "editrun-unlabelled",
+        "guarantee": "stages",
+        "hint": "label every stage and gate",
+        "message": "unlabelled stage/gate(s) ['s13']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "editrun: 0 error(s), 1 warning(s), editrun_ready=True — SHIPS\n[editrun-unlabelled] unlabelled stage/gate(s) ['s13']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "audits": [
+      {
+        "findings": [
+          {
+            "id": "f1",
+            "label": "room tone",
+            "resolved": true,
+            "severity": "minor"
+          }
+        ],
+        "id": "a1",
+        "kind": "survey",
+        "label": "Footage survey",
+        "verdict": "pass"
+      },
+      {
+        "findings": [],
+        "id": "a2",
+        "kind": "critic",
+        "label": "Draft critic",
+        "verdict": "pass"
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 30.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes before dawn",
+        "words": [
+          "the",
+          "harbour",
+          "wakes",
+          "before",
+          "dawn"
+        ]
+      },
+      {
+        "end_s": 60.0,
+        "start_s": 30.0,
+        "text": "and the boats head home",
+        "words": [
+          "and",
+          "the",
+          "boats",
+          "head",
+          "home"
+        ]
+      }
+    ],
+    "duration_s": 60.0,
+    "fps": 30.0,
+    "frames": 1800,
+    "intake": {
+      "fields": [
+        {
+          "answered": true,
+          "asked_count": 1,
+          "field": "goal",
+          "label": "Goal",
+          "required": true,
+          "settled": true
+        },
+        {
+          "answered": true,
+          "asked_count": 1,
+          "field": "format",
+          "label": "Format",
+          "required": true,
+          "settled": true
+        },
+        {
+          "answered": true,
+          "asked_count": 1,
+          "field": "length",
+          "label": "Length",
+          "required": true,
+          "settled": true
+        },
+        {
+          "answered": true,
+          "asked_count": 1,
+          "field": "music",
+          "label": "Music",
+          "required": false,
+          "settled": true
+        }
+      ],
+      "recipe": "harbour-short",
+      "route": "talking-head"
+    },
+    "plan": {
+      "applied": true,
+      "applied_as_one_edit": true,
+      "batched_calls": 3,
+      "check_errors": 0,
+      "checked_before_apply": true,
+      "cut_count": 18,
+      "id": "plan1",
+      "includes": {
+        "captions": true,
+        "ducking": true,
+        "titles": true
+      },
+      "individual_calls": 42,
+      "undoable": true
+    },
+    "probes": [
+      {
+        "expect_status": "done",
+        "passed": true,
+        "stage_id": "s6",
+        "status": "done"
+      },
+      {
+        "expect_status": "done",
+        "passed": true,
+        "stage_id": "s13",
+        "status": "done"
+      }
+    ],
+    "sha256": "776770fba94fbd1ced37d168cfad9e6c46ab869f78114a1a529292320ebf3c9b",
+    "stages": [
+      {
+        "evidence": {
+          "hash": "ev01",
+          "label": "Survey footage proof"
+        },
+        "id": "s1",
+        "kind": "survey",
+        "label": "Survey footage",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev02",
+          "label": "Draft plan proof"
+        },
+        "id": "s2",
+        "kind": "plan",
+        "label": "Draft plan",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev03",
+          "label": "First draft proof"
+        },
+        "id": "s3",
+        "kind": "draft",
+        "label": "First draft",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev04",
+          "label": "Survey audit proof"
+        },
+        "id": "s4",
+        "kind": "audit",
+        "label": "Survey audit",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev05",
+          "label": "User gate check proof"
+        },
+        "id": "s5",
+        "kind": "other",
+        "label": "User gate check",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev06",
+          "label": "Apply one edit proof"
+        },
+        "id": "s6",
+        "kind": "apply",
+        "label": "Apply one edit",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev07",
+          "label": "Captions proof"
+        },
+        "id": "s7",
+        "kind": "caption",
+        "label": "Captions",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev08",
+          "label": "Titles proof"
+        },
+        "id": "s8",
+        "kind": "other",
+        "label": "Titles",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev09",
+          "label": "Duck music proof"
+        },
+        "id": "s9",
+        "kind": "mix",
+        "label": "Duck music",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev10",
+          "label": "Colour pass proof"
+        },
+        "id": "s10",
+        "kind": "colour",
+        "label": "Colour pass",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev11",
+          "label": "Critic audit proof"
+        },
+        "id": "s11",
+        "kind": "audit",
+        "label": "Critic audit",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev12",
+          "label": "Final QA proof"
+        },
+        "id": "s12",
+        "kind": "other",
+        "label": "Final QA",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      },
+      {
+        "evidence": {
+          "hash": "ev13",
+          "label": "Export final proof"
+        },
+        "id": "s13",
+        "kind": "export",
+        "label": "Export final",
+        "required": true,
+        "skip_reason": "",
+        "status": "done"
+      }
+    ],
+    "stats": {
+      "apply_done": true,
+      "audit_blocking": [],
+      "audit_blocks_export": false,
+      "audits": 2,
+      "bad_audits": [],
+      "bad_fields": [],
+      "bad_format": [],
+      "bad_gates": [],
+      "bad_plan": [],
+      "bad_stages": [],
+      "batched_calls": 3,
+      "batched_over_individual": false,
+      "call_saving": 39,
+      "caption_coverage": 1.0,
+      "checklist_pct": 100.0,
+      "critical_open": [],
+      "dirty_check_apply": false,
+      "duplicate_fields": [],
+      "duplicate_stages": [],
+      "duration_s": 60.0,
+      "export_done": true,
+      "failed_stages": [],
+      "fast_captions": [],
+      "gate_breaches": [],
+      "gate_waiting": [],
+      "individual_calls": 42,
+      "intake_fields": 4,
+      "missing_audits": [],
+      "missing_captions_flag": false,
+      "missing_ducking": false,
+      "missing_titles": false,
+      "no_evidence": [],
+      "no_fields": false,
+      "no_stages": false,
+      "not_one_undoable": false,
+      "order_breaks": [],
+      "plan_cuts": 18,
+      "probe_mismatches": [],
+      "probe_unknown": [],
+      "reasked": [],
+      "reasked_open": [],
+      "recipe_missing": false,
+      "route_missing": false,
+      "ship_ready": true,
+      "skipped_no_reason": [],
+      "stages": 13,
+      "stages_done": 13,
+      "stages_skipped": 0,
+      "timeline_outside": [],
+      "unanswered_blocking": false,
+      "unanswered_required": [],
+      "unchecked_apply": false,
+      "unlabelled": [],
+      "user_gates": 2
+    },
+    "title": "editrun-demo",
+    "user_gates": [
+      {
+        "before_stage": "s6",
+        "id": "g1",
+        "label": "Approve plan",
+        "proceeded": true,
+        "status": "approved"
+      },
+      {
+        "before_stage": "s13",
+        "id": "g2",
+        "label": "Approve export",
+        "proceeded": true,
+        "status": "approved"
+      }
+    ]
+  },
+  "sha256": "c03ec4c98ecce3fe266524ee4906b62c2cee2c2f3a20994d784565f2c9c4f549"
+}

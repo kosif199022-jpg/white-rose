@@ -1,0 +1,1025 @@
+{
+  "capabilities": 302,
+  "mockedit_failure": {
+    "by_code": {
+      "mockedit-caption-coverage": 1,
+      "mockedit-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "source",
+        "session",
+        "cuts",
+        "framing",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "local-only untouched take",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "MCP calls, args hashes, undoable",
+          "stage": "session",
+          "status": "covered"
+        },
+        {
+          "note": "word-boundary approved cuts, probes",
+          "stage": "cuts",
+          "status": "covered"
+        },
+        {
+          "note": "speaker keyframes, 9:16 crop",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "styled chunks from kept words",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "loudness, mp4 export, totals",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "applied_cuts": 4,
+      "caption_coverage": 0.0,
+      "compression": 0.8,
+      "kept_words": 40,
+      "output_duration_s": 16.0,
+      "probes_passed": 2,
+      "sha256": "ec832edeb392f15bab60a8923c10c7bce74fc80279b24468abff0a4d40b00077",
+      "ship_ready": false,
+      "tool_calls": 6,
+      "words": 40
+    },
+    "findings": [
+      {
+        "code": "mockedit-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (NirjharBhattacharjee/mockingbird, MIT per README, local agent-edit session contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "mockedit-caption-coverage",
+        "guarantee": "captions",
+        "hint": "caption at least half the output",
+        "message": "captions cover only 0% of the output",
+        "severity": "error"
+      }
+    ],
+    "mockedit_ready": false,
+    "mockedit_verified": true,
+    "ok": false,
+    "text": "mockedit: 2 error(s), 0 warning(s), mockedit_ready=False — BLOCKED\n[mockedit-licence] licence 'MIT' is not contract-only (NirjharBhattacharjee/mockingbird, MIT per README, local agent-edit session contract; house pattern contract-only, host outside, no code or text copied)\n[mockedit-caption-coverage] captions cover only 0% of the output",
+    "waived": [],
+    "warnings": 0
+  },
+  "mockedit_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "source",
+        "session",
+        "cuts",
+        "framing",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "local-only untouched take",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "MCP calls, args hashes, undoable",
+          "stage": "session",
+          "status": "covered"
+        },
+        {
+          "note": "word-boundary approved cuts, probes",
+          "stage": "cuts",
+          "status": "covered"
+        },
+        {
+          "note": "speaker keyframes, 9:16 crop",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "styled chunks from kept words",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "loudness, mp4 export, totals",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "applied_cuts": 4,
+      "caption_coverage": 0.96875,
+      "compression": 0.8,
+      "kept_words": 40,
+      "output_duration_s": 16.0,
+      "probes_passed": 2,
+      "sha256": "122915fdf9d84c2dd6ca6ef095b085a3199e4622a405913be337261d1b8f2add",
+      "ship_ready": true,
+      "tool_calls": 6,
+      "words": 40
+    },
+    "findings": [],
+    "mockedit_ready": true,
+    "mockedit_verified": true,
+    "ok": true,
+    "text": "mockedit: 0 error(s), 0 warning(s), mockedit_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "mockedit_warnings": {
+    "by_code": {
+      "mockedit-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "source",
+        "session",
+        "cuts",
+        "framing",
+        "captions",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "local-only untouched take",
+          "stage": "source",
+          "status": "covered"
+        },
+        {
+          "note": "MCP calls, args hashes, undoable",
+          "stage": "session",
+          "status": "covered"
+        },
+        {
+          "note": "word-boundary approved cuts, probes",
+          "stage": "cuts",
+          "status": "covered"
+        },
+        {
+          "note": "speaker keyframes, 9:16 crop",
+          "stage": "framing",
+          "status": "covered"
+        },
+        {
+          "note": "styled chunks from kept words",
+          "stage": "captions",
+          "status": "covered"
+        },
+        {
+          "note": "loudness, mp4 export, totals",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "applied_cuts": 4,
+      "caption_coverage": 0.96875,
+      "compression": 0.8,
+      "kept_words": 40,
+      "output_duration_s": 16.0,
+      "probes_passed": 2,
+      "sha256": "8e9d8d9888628368c794cf09f06c3741e603889c3021ad13fa546e7b16d673c5",
+      "ship_ready": true,
+      "tool_calls": 6,
+      "words": 40
+    },
+    "findings": [
+      {
+        "code": "mockedit-unlabelled",
+        "guarantee": "source",
+        "hint": "label the source and every row",
+        "message": "unlabelled source/cut/call []",
+        "severity": "warning"
+      }
+    ],
+    "mockedit_ready": true,
+    "mockedit_verified": true,
+    "ok": true,
+    "text": "mockedit: 0 error(s), 1 warning(s), mockedit_ready=True — SHIPS\n[mockedit-unlabelled] unlabelled source/cut/call []",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "boundary_tolerance_s": 0.05,
+    "caption_style": {
+      "colour": "#ffffff",
+      "font": "Amiri",
+      "max_chars": 32,
+      "max_words": 4,
+      "position": "bottom",
+      "size_px": 64.0
+    },
+    "captions": [
+      {
+        "end_s": 1.55,
+        "start_s": 0.0,
+        "text": "the harbour wakes before",
+        "words": [
+          "the",
+          "harbour",
+          "wakes",
+          "before"
+        ]
+      },
+      {
+        "end_s": 3.15,
+        "start_s": 1.6,
+        "text": "dawn and the boats",
+        "words": [
+          "dawn",
+          "and",
+          "the",
+          "boats"
+        ]
+      },
+      {
+        "end_s": 4.75,
+        "start_s": 3.2,
+        "text": "head home over calm",
+        "words": [
+          "head",
+          "home",
+          "over",
+          "calm"
+        ]
+      },
+      {
+        "end_s": 6.35,
+        "start_s": 4.8,
+        "text": "water while gulls circle",
+        "words": [
+          "water",
+          "while",
+          "gulls",
+          "circle"
+        ]
+      },
+      {
+        "end_s": 7.95,
+        "start_s": 6.4,
+        "text": "above the quiet pier",
+        "words": [
+          "above",
+          "the",
+          "quiet",
+          "pier"
+        ]
+      },
+      {
+        "end_s": 9.55,
+        "start_s": 8.0,
+        "text": "and nets dry in",
+        "words": [
+          "and",
+          "nets",
+          "dry",
+          "in"
+        ]
+      },
+      {
+        "end_s": 11.15,
+        "start_s": 9.6,
+        "text": "early light today we",
+        "words": [
+          "early",
+          "light",
+          "today",
+          "we"
+        ]
+      },
+      {
+        "end_s": 12.75,
+        "start_s": 11.2,
+        "text": "sail the harbour wakes",
+        "words": [
+          "sail",
+          "the",
+          "harbour",
+          "wakes"
+        ]
+      },
+      {
+        "end_s": 14.35,
+        "start_s": 12.8,
+        "text": "before dawn and the",
+        "words": [
+          "before",
+          "dawn",
+          "and",
+          "the"
+        ]
+      },
+      {
+        "end_s": 15.95,
+        "start_s": 14.4,
+        "text": "boats head home over",
+        "words": [
+          "boats",
+          "head",
+          "home",
+          "over"
+        ]
+      }
+    ],
+    "cuts": [
+      {
+        "applied": true,
+        "end_s": 0.5,
+        "id": "c1",
+        "kind": "silence",
+        "label": "head silence",
+        "start_s": 0.0,
+        "status": "approved"
+      },
+      {
+        "applied": true,
+        "end_s": 8.0,
+        "id": "c2",
+        "kind": "silence",
+        "label": "pause",
+        "start_s": 6.5,
+        "status": "approved"
+      },
+      {
+        "applied": true,
+        "end_s": 15.5,
+        "id": "c3",
+        "kind": "filler",
+        "label": "filler",
+        "start_s": 14.0,
+        "status": "approved"
+      },
+      {
+        "applied": true,
+        "end_s": 20.0,
+        "id": "c4",
+        "kind": "silence",
+        "label": "tail silence",
+        "start_s": 19.5,
+        "status": "approved"
+      },
+      {
+        "applied": false,
+        "end_s": 8.4,
+        "id": "c5",
+        "kind": "other",
+        "label": "keep the laugh",
+        "start_s": 8.0,
+        "status": "rejected"
+      }
+    ],
+    "duration_s": 20.0,
+    "exports": [
+      {
+        "fps": 30.0,
+        "frames": 480,
+        "height": 1920,
+        "id": "e1",
+        "kind": "mp4",
+        "label": "Reel",
+        "width": 1080
+      },
+      {
+        "fps": 30.0,
+        "frames": 0,
+        "height": 0,
+        "id": "e2",
+        "kind": "srt",
+        "label": "Subs",
+        "width": 0
+      }
+    ],
+    "fps": 30.0,
+    "frames": 480,
+    "framing": {
+      "keyframes": [
+        {
+          "aspect": 0.562963,
+          "crop": {
+            "h": 1080.0,
+            "w": 608.0,
+            "x": 600.0,
+            "y": 0.0
+          },
+          "speaker": "host",
+          "t_s": 0.0
+        },
+        {
+          "aspect": 0.562963,
+          "crop": {
+            "h": 1080.0,
+            "w": 608.0,
+            "x": 656.0,
+            "y": 0.0
+          },
+          "speaker": "host",
+          "t_s": 6.0
+        },
+        {
+          "aspect": 0.562963,
+          "crop": {
+            "h": 1080.0,
+            "w": 608.0,
+            "x": 712.0,
+            "y": 0.0
+          },
+          "speaker": "host",
+          "t_s": 12.0
+        }
+      ],
+      "target_h": 1920,
+      "target_w": 1080
+    },
+    "loudness": {
+      "drift_lu": 0.2,
+      "measured_lufs": -14.2,
+      "target_lufs": -14.0,
+      "tolerance_lu": 1.0,
+      "true_peak_dbtp": -1.5
+    },
+    "output_duration_s": 16.0,
+    "probes": [
+      {
+        "expect_segment": "keep-1",
+        "expect_word": "wakes",
+        "passed": true,
+        "segment": "keep-1",
+        "t_s": 1.0,
+        "word": "wakes"
+      },
+      {
+        "expect_segment": "keep-2",
+        "expect_word": "the",
+        "passed": true,
+        "segment": "keep-2",
+        "t_s": 7.0,
+        "word": "the"
+      }
+    ],
+    "segments": [
+      {
+        "end_s": 6.5,
+        "id": "keep-1",
+        "label": "kept",
+        "output_end_s": 6.0,
+        "output_start_s": 0.0,
+        "start_s": 0.5
+      },
+      {
+        "end_s": 14.0,
+        "id": "keep-2",
+        "label": "kept",
+        "output_end_s": 12.0,
+        "output_start_s": 6.0,
+        "start_s": 8.0
+      },
+      {
+        "end_s": 19.5,
+        "id": "keep-3",
+        "label": "kept",
+        "output_end_s": 16.0,
+        "output_start_s": 12.0,
+        "start_s": 15.5
+      }
+    ],
+    "sha256": "122915fdf9d84c2dd6ca6ef095b085a3199e4622a405913be337261d1b8f2add",
+    "source": {
+      "cloud": false,
+      "hash": "abc123",
+      "height": 1080.0,
+      "id": "take1",
+      "label": "Harbour take",
+      "local_only": true,
+      "untouched": true,
+      "uploading": false,
+      "width": 1920.0
+    },
+    "stats": {
+      "applied_cuts": 4,
+      "approved_cuts": 4,
+      "bad_calls": [],
+      "bad_cuts": [],
+      "bad_exports": [],
+      "bad_format": [],
+      "bad_framing": [],
+      "bad_source": [],
+      "bad_style": [],
+      "bad_words": [],
+      "big_chunks": [],
+      "caption_chunks": 10,
+      "caption_coverage": 0.96875,
+      "cloud_blocking": false,
+      "compression": 0.8,
+      "crop_jump": false,
+      "destructive_calls": 2,
+      "destructive_not_undoable": [],
+      "duplicate_calls": [],
+      "duplicate_cuts": [],
+      "duration_s": 20.0,
+      "exports": 2,
+      "failed_calls": [],
+      "fast_captions": [],
+      "fps_mismatch": [],
+      "frames": 480,
+      "kept_words": 40,
+      "keyframes": 3,
+      "loudness_bad": false,
+      "loudness_drift": false,
+      "low_confidence": [],
+      "missing_mp4": false,
+      "no_calls": false,
+      "no_keyframes": false,
+      "no_segments": false,
+      "no_words": false,
+      "off_boundary": [],
+      "output_duration_s": 16.0,
+      "pending": [],
+      "pending_cuts": 0,
+      "probe_mismatches": [],
+      "probe_unknown": [],
+      "proposals": 5,
+      "rejected_cuts": 1,
+      "removed_s": 4.0,
+      "removed_words": 0,
+      "segments": 3,
+      "ship_ready": true,
+      "source_unlabelled": false,
+      "timeline_outside": [],
+      "tool_calls": 6,
+      "unapproved_applied": [],
+      "unlabelled": [],
+      "words": 40
+    },
+    "title": "mockedit-demo",
+    "tool_calls": [
+      {
+        "args_hash": "a1",
+        "destructive": false,
+        "label": "Whisper words",
+        "result": "ok",
+        "seq": 1,
+        "tool": "transcribe",
+        "undoable": true
+      },
+      {
+        "args_hash": "a2",
+        "destructive": false,
+        "label": "word-boundary proposals",
+        "result": "ok",
+        "seq": 2,
+        "tool": "propose_cuts",
+        "undoable": true
+      },
+      {
+        "args_hash": "a3",
+        "destructive": true,
+        "label": "approved cuts only",
+        "result": "ok",
+        "seq": 3,
+        "tool": "apply_cuts",
+        "undoable": true
+      },
+      {
+        "args_hash": "a4",
+        "destructive": false,
+        "label": "vertical keyframes",
+        "result": "ok",
+        "seq": 4,
+        "tool": "frame_speaker",
+        "undoable": true
+      },
+      {
+        "args_hash": "a5",
+        "destructive": false,
+        "label": "styled word captions",
+        "result": "ok",
+        "seq": 5,
+        "tool": "caption_words",
+        "undoable": true
+      },
+      {
+        "args_hash": "a6",
+        "destructive": true,
+        "label": "loudness + export",
+        "result": "ok",
+        "seq": 6,
+        "tool": "export_mp4",
+        "undoable": true
+      }
+    ],
+    "words": [
+      {
+        "confidence": 0.95,
+        "end_s": 0.85,
+        "output_end_s": 0.35,
+        "output_start_s": 0.0,
+        "segment": "keep-1",
+        "start_s": 0.5,
+        "text": "the"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 1.25,
+        "output_end_s": 0.75,
+        "output_start_s": 0.4,
+        "segment": "keep-1",
+        "start_s": 0.9,
+        "text": "harbour"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 1.65,
+        "output_end_s": 1.15,
+        "output_start_s": 0.8,
+        "segment": "keep-1",
+        "start_s": 1.3,
+        "text": "wakes"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 2.05,
+        "output_end_s": 1.55,
+        "output_start_s": 1.2,
+        "segment": "keep-1",
+        "start_s": 1.7,
+        "text": "before"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 2.45,
+        "output_end_s": 1.95,
+        "output_start_s": 1.6,
+        "segment": "keep-1",
+        "start_s": 2.1,
+        "text": "dawn"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 2.85,
+        "output_end_s": 2.35,
+        "output_start_s": 2.0,
+        "segment": "keep-1",
+        "start_s": 2.5,
+        "text": "and"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 3.25,
+        "output_end_s": 2.75,
+        "output_start_s": 2.4,
+        "segment": "keep-1",
+        "start_s": 2.9,
+        "text": "the"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 3.65,
+        "output_end_s": 3.15,
+        "output_start_s": 2.8,
+        "segment": "keep-1",
+        "start_s": 3.3,
+        "text": "boats"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 4.05,
+        "output_end_s": 3.55,
+        "output_start_s": 3.2,
+        "segment": "keep-1",
+        "start_s": 3.7,
+        "text": "head"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 4.45,
+        "output_end_s": 3.95,
+        "output_start_s": 3.6,
+        "segment": "keep-1",
+        "start_s": 4.1,
+        "text": "home"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 4.85,
+        "output_end_s": 4.35,
+        "output_start_s": 4.0,
+        "segment": "keep-1",
+        "start_s": 4.5,
+        "text": "over"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 5.25,
+        "output_end_s": 4.75,
+        "output_start_s": 4.4,
+        "segment": "keep-1",
+        "start_s": 4.9,
+        "text": "calm"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 5.65,
+        "output_end_s": 5.15,
+        "output_start_s": 4.8,
+        "segment": "keep-1",
+        "start_s": 5.3,
+        "text": "water"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 6.05,
+        "output_end_s": 5.55,
+        "output_start_s": 5.2,
+        "segment": "keep-1",
+        "start_s": 5.7,
+        "text": "while"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 6.45,
+        "output_end_s": 5.95,
+        "output_start_s": 5.6,
+        "segment": "keep-1",
+        "start_s": 6.1,
+        "text": "gulls"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 8.35,
+        "output_end_s": 6.35,
+        "output_start_s": 6.0,
+        "segment": "keep-2",
+        "start_s": 8.0,
+        "text": "circle"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 8.75,
+        "output_end_s": 6.75,
+        "output_start_s": 6.4,
+        "segment": "keep-2",
+        "start_s": 8.4,
+        "text": "above"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 9.15,
+        "output_end_s": 7.15,
+        "output_start_s": 6.8,
+        "segment": "keep-2",
+        "start_s": 8.8,
+        "text": "the"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 9.55,
+        "output_end_s": 7.55,
+        "output_start_s": 7.2,
+        "segment": "keep-2",
+        "start_s": 9.2,
+        "text": "quiet"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 9.95,
+        "output_end_s": 7.95,
+        "output_start_s": 7.6,
+        "segment": "keep-2",
+        "start_s": 9.6,
+        "text": "pier"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 10.35,
+        "output_end_s": 8.35,
+        "output_start_s": 8.0,
+        "segment": "keep-2",
+        "start_s": 10.0,
+        "text": "and"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 10.75,
+        "output_end_s": 8.75,
+        "output_start_s": 8.4,
+        "segment": "keep-2",
+        "start_s": 10.4,
+        "text": "nets"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 11.15,
+        "output_end_s": 9.15,
+        "output_start_s": 8.8,
+        "segment": "keep-2",
+        "start_s": 10.8,
+        "text": "dry"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 11.55,
+        "output_end_s": 9.55,
+        "output_start_s": 9.2,
+        "segment": "keep-2",
+        "start_s": 11.2,
+        "text": "in"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 11.95,
+        "output_end_s": 9.95,
+        "output_start_s": 9.6,
+        "segment": "keep-2",
+        "start_s": 11.6,
+        "text": "early"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 12.35,
+        "output_end_s": 10.35,
+        "output_start_s": 10.0,
+        "segment": "keep-2",
+        "start_s": 12.0,
+        "text": "light"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 12.75,
+        "output_end_s": 10.75,
+        "output_start_s": 10.4,
+        "segment": "keep-2",
+        "start_s": 12.4,
+        "text": "today"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 13.15,
+        "output_end_s": 11.15,
+        "output_start_s": 10.8,
+        "segment": "keep-2",
+        "start_s": 12.8,
+        "text": "we"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 13.55,
+        "output_end_s": 11.55,
+        "output_start_s": 11.2,
+        "segment": "keep-2",
+        "start_s": 13.2,
+        "text": "sail"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 13.95,
+        "output_end_s": 11.95,
+        "output_start_s": 11.6,
+        "segment": "keep-2",
+        "start_s": 13.6,
+        "text": "the"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 15.85,
+        "output_end_s": 12.35,
+        "output_start_s": 12.0,
+        "segment": "keep-3",
+        "start_s": 15.5,
+        "text": "harbour"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 16.25,
+        "output_end_s": 12.75,
+        "output_start_s": 12.4,
+        "segment": "keep-3",
+        "start_s": 15.9,
+        "text": "wakes"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 16.65,
+        "output_end_s": 13.15,
+        "output_start_s": 12.8,
+        "segment": "keep-3",
+        "start_s": 16.3,
+        "text": "before"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 17.05,
+        "output_end_s": 13.55,
+        "output_start_s": 13.2,
+        "segment": "keep-3",
+        "start_s": 16.7,
+        "text": "dawn"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 17.45,
+        "output_end_s": 13.95,
+        "output_start_s": 13.6,
+        "segment": "keep-3",
+        "start_s": 17.1,
+        "text": "and"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 17.85,
+        "output_end_s": 14.35,
+        "output_start_s": 14.0,
+        "segment": "keep-3",
+        "start_s": 17.5,
+        "text": "the"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 18.25,
+        "output_end_s": 14.75,
+        "output_start_s": 14.4,
+        "segment": "keep-3",
+        "start_s": 17.9,
+        "text": "boats"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 18.65,
+        "output_end_s": 15.15,
+        "output_start_s": 14.8,
+        "segment": "keep-3",
+        "start_s": 18.3,
+        "text": "head"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 19.05,
+        "output_end_s": 15.55,
+        "output_start_s": 15.2,
+        "segment": "keep-3",
+        "start_s": 18.7,
+        "text": "home"
+      },
+      {
+        "confidence": 0.95,
+        "end_s": 19.45,
+        "output_end_s": 15.95,
+        "output_start_s": 15.6,
+        "segment": "keep-3",
+        "start_s": 19.1,
+        "text": "over"
+      }
+    ]
+  },
+  "sha256": "8b2521d0d24503f67ba27058f82510f3d8401fe0f72d6b83f0d34fcb587ee9e0"
+}

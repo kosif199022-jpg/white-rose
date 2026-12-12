@@ -1,0 +1,441 @@
+{
+ "capabilities": 292,
+ "isostory_failure": {
+  "by_code": {
+   "isostory-caption-coverage": 1,
+   "isostory-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "actors",
+    "steps",
+    "messages",
+    "diagram",
+    "access",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "projection, one actor per cell",
+     "stage": "actors",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, message, narration, metric",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "travel position, probes",
+     "stage": "messages",
+     "status": "covered"
+    },
+    {
+     "note": "reachability, sankey conservation",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "layout fit, reduced motion",
+     "stage": "access",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "actors": 4,
+   "flows": 0,
+   "probes_passed": 3,
+   "reachable": 4,
+   "sha256": "81671ffabba19d699d47156494371fe158ffde52f614c8db7aad1417ceecb648",
+   "ship_ready": true,
+   "steps": 4
+  },
+  "findings": [
+   {
+    "code": "isostory-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Felix140/tritone, MIT per listing, isometric diagram-story contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "isostory-caption-coverage",
+    "guarantee": "totals",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "isostory_ready": false,
+  "isostory_verified": true,
+  "ok": false,
+  "text": "isostory: 2 error(s), 0 warning(s), isostory_ready=False — BLOCKED\n[isostory-licence] licence 'MIT' is not contract-only (Felix140/tritone, MIT per listing, isometric diagram-story contract; house pattern contract-only, host outside, no code or text copied)\n[isostory-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "isostory_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "actors",
+    "steps",
+    "messages",
+    "diagram",
+    "access",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "projection, one actor per cell",
+     "stage": "actors",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, message, narration, metric",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "travel position, probes",
+     "stage": "messages",
+     "status": "covered"
+    },
+    {
+     "note": "reachability, sankey conservation",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "layout fit, reduced motion",
+     "stage": "access",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 4,
+   "flows": 0,
+   "probes_passed": 3,
+   "reachable": 4,
+   "sha256": "960097c73c53aeca74de016e0cd28f2f77a306ca4f5b042f807567d6b928e822",
+   "ship_ready": true,
+   "steps": 4
+  },
+  "findings": [],
+  "isostory_ready": true,
+  "isostory_verified": true,
+  "ok": true,
+  "text": "isostory: 0 error(s), 0 warning(s), isostory_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "isostory_warnings": {
+  "by_code": {
+   "isostory-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "actors",
+    "steps",
+    "messages",
+    "diagram",
+    "access",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "projection, one actor per cell",
+     "stage": "actors",
+     "status": "covered"
+    },
+    {
+     "note": "tiling, message, narration, metric",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "travel position, probes",
+     "stage": "messages",
+     "status": "covered"
+    },
+    {
+     "note": "reachability, sankey conservation",
+     "stage": "diagram",
+     "status": "covered"
+    },
+    {
+     "note": "layout fit, reduced motion",
+     "stage": "access",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 4,
+   "flows": 0,
+   "probes_passed": 3,
+   "reachable": 4,
+   "sha256": "85aecfe2ed6ae6b80b10ea70a72cd622fd8d7b5aaf0a7426fd96110f96af64c0",
+   "ship_ready": true,
+   "steps": 4
+  },
+  "findings": [
+   {
+    "code": "isostory-unlabelled",
+    "guarantee": "actors",
+    "hint": "label every actor",
+    "message": "unlabelled actor(s) ['jobs']",
+    "severity": "warning"
+   }
+  ],
+  "isostory_ready": true,
+  "isostory_verified": true,
+  "ok": true,
+  "text": "isostory: 0 error(s), 1 warning(s), isostory_ready=True — SHIPS\n[isostory-unlabelled] unlabelled actor(s) ['jobs']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "actors": [
+   {
+    "gx": 0.0,
+    "gy": 1.0,
+    "height": 0.0,
+    "id": "user",
+    "kind": "user",
+    "label": "User",
+    "px": -0.866025,
+    "py": 0.5
+   },
+   {
+    "gx": 2.0,
+    "gy": 1.0,
+    "height": 1.0,
+    "id": "api",
+    "kind": "service",
+    "label": "API",
+    "px": 0.866025,
+    "py": 0.5
+   },
+   {
+    "gx": 4.0,
+    "gy": 1.0,
+    "height": 0.0,
+    "id": "db",
+    "kind": "store",
+    "label": "Store",
+    "px": 2.598076,
+    "py": 2.5
+   },
+   {
+    "gx": 2.0,
+    "gy": 3.0,
+    "height": 0.0,
+    "id": "jobs",
+    "kind": "queue",
+    "label": "Queue",
+    "px": -0.866025,
+    "py": 2.5
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 6.0,
+    "start_s": 0.0,
+    "text": "a request travels to the store"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 6.0,
+    "text": "the queue answers when done"
+   }
+  ],
+  "diagram": "flowchart",
+  "duration_s": 12.0,
+  "flows": [],
+  "layout": "phone",
+  "probes": [
+   {
+    "expect_step": "s1",
+    "passed": true,
+    "step": "s1",
+    "t_s": 1.5
+   },
+   {
+    "expect_step": "s3",
+    "passed": true,
+    "step": "s3",
+    "t_s": 7.5
+   },
+   {
+    "expect_step": "s4",
+    "passed": true,
+    "step": "s4",
+    "t_s": 12.0
+   }
+  ],
+  "reduced_motion": false,
+  "sha256": "960097c73c53aeca74de016e0cd28f2f77a306ca4f5b042f807567d6b928e822",
+  "stats": {
+   "actors": 4,
+   "bad_actors": [],
+   "bad_flows": [],
+   "bad_format": [],
+   "bad_steps": [],
+   "caption_coverage": 1.0,
+   "coverage": 1.0,
+   "duplicate_actors": [],
+   "duplicate_label_text": {},
+   "duplicate_orders": [],
+   "duplicate_steps": [],
+   "fast_captions": [],
+   "floor_h": 192.0,
+   "floor_w": 285.702,
+   "flow_total": 0,
+   "flows": 0,
+   "gaps": [],
+   "imbalanced": [],
+   "kind_mix": {
+    "external": 0,
+    "queue": 1,
+    "service": 1,
+    "store": 1,
+    "user": 1
+   },
+   "layout_overflow": false,
+   "layout_w": 390,
+   "messages": 4,
+   "metric_unsourced": [],
+   "narration": 4,
+   "no_actors": false,
+   "no_message": [],
+   "no_narration": [],
+   "no_steps": false,
+   "order_break": false,
+   "outside": [],
+   "overlaps": [],
+   "probe_mismatches": [],
+   "probe_outside": [],
+   "probe_unknown": [],
+   "reachable": 4,
+   "reduced_breach": [],
+   "sankey_missing": false,
+   "self_message": [],
+   "shared_cells": [],
+   "ship_ready": true,
+   "steps": 4,
+   "timeline_outside": [],
+   "unknown_ref": [],
+   "unlabelled": [],
+   "unreachable": [],
+   "unsorted": false
+  },
+  "steps": [
+   {
+    "end_s": 3.0,
+    "from": "user",
+    "id": "s1",
+    "label": "request",
+    "message": "request",
+    "metric": "12ms",
+    "metric_source": "demo trace",
+    "motion": "animated",
+    "narration": "the request travels",
+    "order": 1,
+    "start_s": 0.0,
+    "to": "api"
+   },
+   {
+    "end_s": 6.0,
+    "from": "api",
+    "id": "s2",
+    "label": "query",
+    "message": "query",
+    "metric": "12ms",
+    "metric_source": "demo trace",
+    "motion": "animated",
+    "narration": "the query travels",
+    "order": 2,
+    "start_s": 3.0,
+    "to": "db"
+   },
+   {
+    "end_s": 9.0,
+    "from": "api",
+    "id": "s3",
+    "label": "enqueue",
+    "message": "enqueue",
+    "metric": "12ms",
+    "metric_source": "demo trace",
+    "motion": "animated",
+    "narration": "the enqueue travels",
+    "order": 3,
+    "start_s": 6.0,
+    "to": "jobs"
+   },
+   {
+    "end_s": 12.0,
+    "from": "jobs",
+    "id": "s4",
+    "label": "done",
+    "message": "done",
+    "metric": "12ms",
+    "metric_source": "demo trace",
+    "motion": "animated",
+    "narration": "the done travels",
+    "order": 4,
+    "start_s": 9.0,
+    "to": "api"
+   }
+  ],
+  "title": "isostory-demo",
+  "view": "iso"
+ },
+ "sha256": "282d176cbc45ebc4e1389fbe00e6c390752661d80241da3c04e872f37f417a53"
+}

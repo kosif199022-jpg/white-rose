@@ -1,0 +1,650 @@
+{
+  "capabilities": 285,
+  "frameeval_failure": {
+    "by_code": {
+      "frameeval-caption-coverage": 1,
+      "frameeval-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "kinds",
+        "evaluation",
+        "probes",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, kind, keyframes, easing",
+          "stage": "layers",
+          "status": "covered"
+        },
+        {
+          "note": "guides excluded, masks not drawn",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "pure, deterministic, hashed state",
+          "stage": "evaluation",
+          "status": "covered"
+        },
+        {
+          "note": "declared visible set verified",
+          "stage": "probes",
+          "status": "covered"
+        },
+        {
+          "note": "totals, mixes, per-kind rollups",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "keyframes": 17,
+      "layers": 10,
+      "probes_passed": 3,
+      "renderable": 4,
+      "sha256": "b7320d8d9251bbeded660b3c57542fd2d21e5a5a20c57d32d65af7c1d124451d",
+      "ship_ready": true,
+      "total_frames": 360
+    },
+    "findings": [
+      {
+        "code": "frameeval-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (storytold/anicraft, MIT OR Apache-2.0, pure-function frame evaluation model; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "frameeval-caption-coverage",
+        "guarantee": "exports",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "frameeval_ready": false,
+    "frameeval_verified": true,
+    "ok": false,
+    "text": "frameeval: 2 error(s), 0 warning(s), frameeval_ready=False — BLOCKED\n[frameeval-licence] licence 'MIT' is not contract-only (storytold/anicraft, MIT OR Apache-2.0, pure-function frame evaluation model; house pattern contract-only, host outside, no code or text copied)\n[frameeval-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "frameeval_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "kinds",
+        "evaluation",
+        "probes",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, kind, keyframes, easing",
+          "stage": "layers",
+          "status": "covered"
+        },
+        {
+          "note": "guides excluded, masks not drawn",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "pure, deterministic, hashed state",
+          "stage": "evaluation",
+          "status": "covered"
+        },
+        {
+          "note": "declared visible set verified",
+          "stage": "probes",
+          "status": "covered"
+        },
+        {
+          "note": "totals, mixes, per-kind rollups",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "keyframes": 17,
+      "layers": 10,
+      "probes_passed": 3,
+      "renderable": 4,
+      "sha256": "f9e7708a86e79030a4f06b7edd397c3e00ffd630582b7a788eda95e3bbeb5823",
+      "ship_ready": true,
+      "total_frames": 360
+    },
+    "findings": [],
+    "frameeval_ready": true,
+    "frameeval_verified": true,
+    "ok": true,
+    "text": "frameeval: 0 error(s), 0 warning(s), frameeval_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "frameeval_warnings": {
+    "by_code": {
+      "frameeval-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "layers",
+        "kinds",
+        "evaluation",
+        "probes",
+        "coverage",
+        "exports"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "id, label, kind, keyframes, easing",
+          "stage": "layers",
+          "status": "covered"
+        },
+        {
+          "note": "guides excluded, masks not drawn",
+          "stage": "kinds",
+          "status": "covered"
+        },
+        {
+          "note": "pure, deterministic, hashed state",
+          "stage": "evaluation",
+          "status": "covered"
+        },
+        {
+          "note": "declared visible set verified",
+          "stage": "probes",
+          "status": "covered"
+        },
+        {
+          "note": "totals, mixes, per-kind rollups",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "exports",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "keyframes": 17,
+      "layers": 10,
+      "probes_passed": 3,
+      "renderable": 4,
+      "sha256": "ba2109402b06c6e30178876fedf74107f4a25bcd2df835276213317728742657",
+      "ship_ready": true,
+      "total_frames": 360
+    },
+    "findings": [
+      {
+        "code": "frameeval-unlabelled",
+        "guarantee": "layers",
+        "hint": "label every layer",
+        "message": "unlabelled layer(s) ['mg1']",
+        "severity": "warning"
+      }
+    ],
+    "frameeval_ready": true,
+    "frameeval_verified": true,
+    "ok": true,
+    "text": "frameeval: 0 error(s), 1 warning(s), frameeval_ready=True — SHIPS\n[frameeval-unlabelled] unlabelled layer(s) ['mg1']",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "the harbour wakes at dawn",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "every line tells a story",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "format": "mp4",
+    "fps": 30,
+    "height": 1920,
+    "layers": [
+      {
+        "id": "g1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        ],
+        "kind": "guide",
+        "label": "safe area",
+        "visible": true
+      },
+      {
+        "id": "m1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 540.0,
+            "y": 960.0
+          }
+        ],
+        "kind": "mask",
+        "label": "harbour mask",
+        "visible": true
+      },
+      {
+        "id": "h1",
+        "keyframes": [
+          {
+            "easing": "ease_in_out",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 100.0,
+            "y": 200.0
+          },
+          {
+            "easing": "linear",
+            "frame": 180,
+            "opacity": 0.8,
+            "rotation": 10.0,
+            "scale": 1.5,
+            "x": 300.0,
+            "y": 200.0
+          },
+          {
+            "easing": "linear",
+            "frame": 359,
+            "opacity": 0.8,
+            "rotation": 10.0,
+            "scale": 1.5,
+            "x": 420.0,
+            "y": 260.0
+          }
+        ],
+        "kind": "masked",
+        "label": "hero",
+        "visible": true
+      },
+      {
+        "id": "t1",
+        "keyframes": [
+          {
+            "easing": "ease_out",
+            "frame": 0,
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 540.0,
+            "y": 100.0
+          },
+          {
+            "easing": "linear",
+            "frame": 60,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 540.0,
+            "y": 160.0
+          }
+        ],
+        "kind": "normal",
+        "label": "dawn title",
+        "visible": true
+      },
+      {
+        "id": "b1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": -20.0,
+            "y": 960.0
+          },
+          {
+            "easing": "linear",
+            "frame": 359,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 20.0,
+            "y": 960.0
+          }
+        ],
+        "kind": "normal",
+        "label": "painted backdrop",
+        "visible": true
+      },
+      {
+        "id": "s1",
+        "keyframes": [
+          {
+            "easing": "hold",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 500.0,
+            "y": 700.0
+          },
+          {
+            "easing": "linear",
+            "frame": 120,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 600.0,
+            "y": 700.0
+          }
+        ],
+        "kind": "normal",
+        "label": "lantern",
+        "visible": true
+      },
+      {
+        "id": "c1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "easing": "linear",
+            "frame": 359,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 50.0,
+            "y": 0.0
+          }
+        ],
+        "kind": "camera",
+        "label": "wide camera",
+        "visible": true
+      },
+      {
+        "id": "a1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        ],
+        "kind": "audio",
+        "label": "bell sound",
+        "visible": true
+      },
+      {
+        "id": "f1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        ],
+        "kind": "folder",
+        "label": "harbour folder",
+        "visible": true
+      },
+      {
+        "id": "mg1",
+        "keyframes": [
+          {
+            "easing": "linear",
+            "frame": 0,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 100.0,
+            "y": 1500.0
+          },
+          {
+            "easing": "linear",
+            "frame": 359,
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "x": 900.0,
+            "y": 1500.0
+          }
+        ],
+        "kind": "motion_guide",
+        "label": "boat path",
+        "visible": true
+      }
+    ],
+    "probes": [
+      {
+        "actual_visible": [
+          "h1",
+          "t1",
+          "b1",
+          "s1"
+        ],
+        "expect_visible": [
+          "b1",
+          "h1",
+          "s1",
+          "t1"
+        ],
+        "frame": 0,
+        "passed": true
+      },
+      {
+        "actual_visible": [
+          "h1",
+          "t1",
+          "b1",
+          "s1"
+        ],
+        "expect_visible": [
+          "b1",
+          "h1",
+          "s1",
+          "t1"
+        ],
+        "frame": 180,
+        "passed": true
+      },
+      {
+        "actual_visible": [
+          "h1",
+          "t1",
+          "b1",
+          "s1"
+        ],
+        "expect_visible": [
+          "b1",
+          "h1",
+          "s1",
+          "t1"
+        ],
+        "frame": 359,
+        "passed": true
+      }
+    ],
+    "project_format": "frame-doc",
+    "sha256": "f9e7708a86e79030a4f06b7edd397c3e00ffd630582b7a788eda95e3bbeb5823",
+    "stats": {
+      "audio": 1,
+      "bad_format": [],
+      "bad_layers": [],
+      "cameras": 1,
+      "caption_coverage": 1.0,
+      "duplicate_keyframes": [],
+      "duplicate_label_text": {},
+      "duplicate_layers": [],
+      "easing_mix": {
+        "ease_in_out": 1,
+        "ease_out": 1,
+        "hold": 1,
+        "linear": 14
+      },
+      "expected_frames": 360,
+      "fast_captions": [],
+      "folders": 1,
+      "fps": 30,
+      "guides": 2,
+      "height": 1920,
+      "invisible_normal": [],
+      "keyframes": 17,
+      "keyframes_outside": [],
+      "kind_mix": {
+        "audio": 1,
+        "camera": 1,
+        "folder": 1,
+        "guide": 1,
+        "mask": 1,
+        "masked": 1,
+        "motion_guide": 1,
+        "normal": 3
+      },
+      "kind_rollup": {
+        "audio": {
+          "keyframes": 1,
+          "layers": 1,
+          "visible": 1
+        },
+        "camera": {
+          "keyframes": 2,
+          "layers": 1,
+          "visible": 1
+        },
+        "folder": {
+          "keyframes": 1,
+          "layers": 1,
+          "visible": 1
+        },
+        "guide": {
+          "keyframes": 1,
+          "layers": 1,
+          "visible": 1
+        },
+        "mask": {
+          "keyframes": 1,
+          "layers": 1,
+          "visible": 1
+        },
+        "masked": {
+          "keyframes": 3,
+          "layers": 1,
+          "visible": 1
+        },
+        "motion_guide": {
+          "keyframes": 2,
+          "layers": 1,
+          "visible": 1
+        },
+        "normal": {
+          "keyframes": 6,
+          "layers": 3,
+          "visible": 3
+        }
+      },
+      "layers": 10,
+      "masked": 1,
+      "masked_without_mask": [],
+      "masks": 1,
+      "no_keyframes": [],
+      "no_layers": false,
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "renderable": 4,
+      "ship_ready": true,
+      "timeline_outside": [],
+      "total_frames": 360,
+      "unlabelled": [],
+      "width": 1080
+    },
+    "title": "frameeval-demo",
+    "total_frames": 360,
+    "width": 1080
+  },
+  "sha256": "820d43aaed38955463c07284386836e615056fa26d8d7eaaedbee85a1dd46bf3"
+}

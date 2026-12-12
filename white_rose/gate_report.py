@@ -133,7 +133,66 @@ code/reason وغير القاموس إلى قيمتين فارغتين)
 الاستدعاء. لا قدرة جديدة — إعادة تنظيم
 داخلية بمخرجات مطابقة حرفيًا (لقطة 42 وحدة ×
 حالات accepted قبل/بعد الطيّ متطابقة).
+تدقيق gate-bundle (2026-12-12، مقابل شريحة
+القلم run 168 ``gate-bundle dispatch collapse``
+حتى ``92eb27c``): في القلم طُويت 165 كتلة
+إرسال مكررة في ``check_storyboard`` إلى مساعد
+واحد وجداول ``(name, bundle, check)``. الوردة
+لا مجمّع ستوري بورد فيها أصلًا — كل بوابة وحدة
+مستقلة — فنُقلت الدلالة نفسها مساعدًا مشتركًا
+:func:`gate_bundle_findings` بشكل نتائج الوردة
+القاموسي، فإرسال أي حزم بوابات اختيارية
+مستقبلًا سطر جدول واحد لا كتلة منسوخة،
+والبوابات ذات الشكل المختلف تبقى منفصلة كما
+في القلم (15 كتلة مختلفة عنده). لا قدرة
+جديدة — إعادة تنظيم داخلية بمخرجات مطابقة.
+
+تدقيق check_report (2026-12-12، مقابل شريحة
+القلم run 174 ``check_report forwarding
+collapse`` حتى ``1087a0b``): في القلم كان
+``check_report`` يعيد إعلان 210 وسيط بوابة
+ويمرّرها يدويًا إلى ``check_storyboard``،
+فطُوي إلى ربط ``*args/**kwargs`` ضد قائمة
+وسائط الفحص نفسه مع نسخ ``__signature__``
+وصياغة TypeError نفسها للمجهول والمكرر
+والزائد. الوردة لا مجمّع ستوري بورد ولا
+تمرير يدوي فيها أصلًا — كل بوابة وحدة
+مستقلة وتقريرها يفوّض هنا — فنُقلت الدلالة
+نفسها مساعدًا مشتركًا :func:`gate_forward`
+يربط أي تقرير مستقبلي بتوقيع فحصه مرة
+واحدة، فتُعلن البوابة الجديدة مرة وتصل
+التقرير تلقائيًا. لا قدرة جديدة — إعادة
+تنظيم داخلية بمخرجات مطابقة.
+
+تدقيق run 180 (2026-12-12، مقابل شريحة القلم
+``audit collapse 77 duplicate _num helpers into
+_gate_num_finite_named`` حتى ``84744fd``): أجسام
+``_num`` المطابقة (77 جسمًا؛ رقم JSON منتهٍ
+كـfloat وbool/str/None/NaN/inf تُرفض برسالة
+``%s must be a finite number``) طُويت في
+:func:`gate_num_finite_named` أدناه، وكل وحدة
+تحتفظ باسمها alias. الأجسام ذات الصياغة أو
+الدلالة المختلفة (بادئة بوابة، قيم افتراضية،
+حدود) بقيت منفصلة في وحداتها كما في القلم.
+لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
+مطابقة حرفيًا.
 """
+
+import math as _math
+
+
+def gate_num_finite_named(value, what):
+    """A finite JSON number as float; bool/str/
+    None/NaN/inf refuse naming *what*."""
+    if isinstance(value, bool) \
+            or not isinstance(value, (int, float)):
+        raise ValueError(
+            "%s must be a finite number" % what)
+    number = float(value)
+    if not _math.isfinite(number):
+        raise ValueError(
+            "%s must be a finite number" % what)
+    return number
 
 
 def gate_report(check, text, plan):
@@ -461,3 +520,141 @@ def gate_accepted_list(raw):
         out.append({"code": entry.get("code"),
                     "reason": entry.get("reason")})
     return out
+
+
+def gate_bundle_findings(findings, bundles):
+    """Append findings from uniform opt-in gate
+    bundles: *bundles* is a sequence of
+    ``(name, bundle, check)`` triples in declared
+    order, ``None`` bundles are skipped, and a
+    present bundle must be a dict carrying a
+    ``plan`` (else ValueError naming the gate).
+    Each check finding becomes one storyboard
+    finding dict verbatim in White Rose shape:
+    ``rule`` is the gate name, ``message`` is
+    ``"[code]: message"``, severity and hint pass
+    through, and the time/node fields are the
+    neutral 0.0/0.0/"" of a bundle-level finding.
+    Returns *findings* (appended in place), so a
+    new uniform gate is one table line."""
+    for name, bundle, check in bundles:
+        if bundle is None:
+            continue
+        if not isinstance(bundle, dict) \
+                or "plan" not in bundle:
+            raise ValueError(
+                "%s must be a dict with a plan" % name)
+        for finding in check(bundle["plan"])["findings"]:
+            findings.append({
+                "rule": name,
+                "code": finding["code"],
+                "severity": finding["severity"],
+                "start_s": 0.0, "end_s": 0.0,
+                "node": "",
+                "message": "[%s]: %s"
+                           % (finding["code"],
+                              finding["message"]),
+                "hint": finding["hint"]})
+    return findings
+
+
+def gate_forward(check, target, name=None):
+    """Report wrapper bound to *check*'s own
+    parameter list: the returned callable takes
+    ``*args/**kwargs``, binds them against
+    ``inspect.signature(check)`` (same names,
+    defaults and positional order), and calls
+    *target* with the bound arguments, so a new
+    gate kwarg is declared once on the check and
+    reaches the report automatically instead of
+    being re-declared and forwarded by hand.
+    ``__signature__`` is copied from *check*, and
+    unknown, duplicate, missing or too-many
+    arguments raise TypeError worded exactly as
+    calling *check* itself would word them
+    (*name* overrides the name in that wording
+    when the public report name differs)."""
+    import functools
+    import inspect
+    signature = inspect.signature(check)
+
+    @functools.wraps(target)
+    def forward(*args, **kwargs):
+        try:
+            bound = signature.bind(*args, **kwargs)
+        except TypeError as exc:
+            message = str(exc)
+            if message.startswith("multiple values"):
+                message = "got " + message
+            if message.startswith("too many positional"):
+                positional = [param for param in
+                              signature.parameters.values()
+                              if param.kind in (
+                                  param.POSITIONAL_ONLY,
+                                  param.POSITIONAL_OR_KEYWORD)]
+                required = [param for param in positional
+                            if param.default is param.empty]
+                if len(required) < len(positional):
+                    takes = "from %d to %d" % (
+                        len(required), len(positional))
+                else:
+                    takes = "%d" % len(positional)
+                message = (
+                    "takes %s positional argument%s "
+                    "but %d %s given"
+                    % (takes,
+                       "" if len(positional) == 1 else "s",
+                       len(args),
+                       "was" if len(args) == 1 else "were"))
+            if message.startswith(
+                    "missing a required"):
+                # inspect words this differently from
+                # a native call; reword to match one.
+                supplied = set(kwargs)
+                positional = [param for param in
+                              signature.parameters.values()
+                              if param.kind in (
+                                  param.POSITIONAL_ONLY,
+                                  param.POSITIONAL_OR_KEYWORD)]
+                supplied.update(
+                    param.name
+                    for param in positional[:len(args)])
+                missing = [param for param in
+                           signature.parameters.values()
+                           if param.default is param.empty
+                           and param.kind in (
+                               param.POSITIONAL_ONLY,
+                               param.POSITIONAL_OR_KEYWORD,
+                               param.KEYWORD_ONLY)
+                           and param.name not in supplied]
+                keyword_only = [param for param in missing
+                                if param.kind
+                                is param.KEYWORD_ONLY]
+                chosen = [param for param in missing
+                          if param.kind
+                          is not param.KEYWORD_ONLY] \
+                    or keyword_only
+                names = ["'%s'" % param.name
+                         for param in chosen]
+                if len(names) > 1:
+                    listed = ", ".join(names[:-1]) \
+                        + " and " + names[-1]
+                else:
+                    listed = names[0]
+                message = (
+                    "missing %d required %s argument%s: %s"
+                    % (len(chosen),
+                       "keyword-only"
+                       if chosen is keyword_only
+                       else "positional",
+                       "s" if len(chosen) > 1 else "",
+                       listed))
+            raise TypeError(
+                "%s() %s"
+                % (name or check.__qualname__, message)) \
+                from None
+        bound.apply_defaults()
+        return target(*bound.args, **bound.kwargs)
+
+    forward.__signature__ = signature
+    return forward

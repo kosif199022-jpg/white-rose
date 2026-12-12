@@ -33,7 +33,7 @@ from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -401,9 +401,8 @@ def arabic_spell_report(plan):
     return _gate_report(arabic_spell_check, arabic_spell_text, plan)
 
 
-def arabic_spell_text(plan):
-    """سطر ملخص + سطر لكل ملاحظة."""
-    return _gate_text("arabic_spell", arabic_spell_check, plan)
+arabic_spell_text = _gate_text_fn("arabic_spell",
+    arabic_spell_check, doc='سطر ملخص + سطر لكل ملاحظة.')
 
 
 

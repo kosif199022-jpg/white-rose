@@ -47,9 +47,12 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -96,17 +99,7 @@ CINEDECK_MAX_ITEMS = 65536
 CINEDECK_BEAT_KINDS = ("hook", "scene", "recap", "close")
 
 
-def _num(value, what):
-    """A finite JSON number as float; bool/str refuse."""
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _item_id(item, kind):
@@ -744,9 +737,7 @@ def cinedeck_report(plan):
                         plan)
 
 
-def cinedeck_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("cinedeck", cinedeck_check, plan)
+cinedeck_text = _gate_text_fn("cinedeck", cinedeck_check)
 
 
 def cinedeck_coverage():

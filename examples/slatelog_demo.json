@@ -1,0 +1,941 @@
+{
+  "capabilities": 274,
+  "sample_application": {
+    "cameras": [
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 35.0,
+        "id": "c1",
+        "iso": 800.0,
+        "label": "camera report 1",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "static",
+        "roll": "R1",
+        "take": "t1"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 50.0,
+        "id": "c2",
+        "iso": 800.0,
+        "label": "camera report 2",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "pan",
+        "roll": "R1",
+        "take": "t2"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 35.0,
+        "id": "c3",
+        "iso": 800.0,
+        "label": "camera report 3",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "static",
+        "roll": "R1",
+        "take": "t3"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 50.0,
+        "id": "c4",
+        "iso": 800.0,
+        "label": "camera report 4",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "pan",
+        "roll": "R1",
+        "take": "t4"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 35.0,
+        "id": "c5",
+        "iso": 800.0,
+        "label": "camera report 5",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "static",
+        "roll": "R1",
+        "take": "t5"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 50.0,
+        "id": "c6",
+        "iso": 800.0,
+        "label": "camera report 6",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "pan",
+        "roll": "R2",
+        "take": "t6"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 35.0,
+        "id": "c7",
+        "iso": 800.0,
+        "label": "camera report 7",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "static",
+        "roll": "R2",
+        "take": "t7"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 50.0,
+        "id": "c8",
+        "iso": 800.0,
+        "label": "camera report 8",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "pan",
+        "roll": "R2",
+        "take": "t8"
+      },
+      {
+        "aperture": 2.8,
+        "camera": "A",
+        "color_temp_k": 5600.0,
+        "filtration": "nd3",
+        "focal_mm": 35.0,
+        "id": "c9",
+        "iso": 800.0,
+        "label": "camera report 9",
+        "lut": "show-lut",
+        "missing": [],
+        "movement": "static",
+        "roll": "R2",
+        "take": "t9"
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 6.0,
+        "start_s": 0.0,
+        "text": "eight lines lined for coverage",
+        "words_per_s": 0.833333
+      },
+      {
+        "end_s": 12.0,
+        "start_s": 6.0,
+        "text": "circled takes ready for editorial",
+        "words_per_s": 0.833333
+      }
+    ],
+    "duration_s": 12.0,
+    "lines": [
+      {
+        "covered_by": [
+          "a1"
+        ],
+        "eighths": 2.0,
+        "id": "l1",
+        "index": 0,
+        "kind": "action",
+        "label": "dawn river bank",
+        "master_by": [
+          "a1"
+        ],
+        "off_camera_in": [],
+        "scene": "s1",
+        "speaker": ""
+      },
+      {
+        "covered_by": [
+          "a1",
+          "a2"
+        ],
+        "eighths": 2.0,
+        "id": "l2",
+        "index": 1,
+        "kind": "dialogue",
+        "label": "ana greets omar",
+        "master_by": [
+          "a1"
+        ],
+        "off_camera_in": [],
+        "scene": "s1",
+        "speaker": "ana"
+      },
+      {
+        "covered_by": [
+          "a1",
+          "a2"
+        ],
+        "eighths": 2.0,
+        "id": "l3",
+        "index": 2,
+        "kind": "dialogue",
+        "label": "omar answers",
+        "master_by": [
+          "a1"
+        ],
+        "off_camera_in": [
+          "a2"
+        ],
+        "scene": "s1",
+        "speaker": "omar"
+      },
+      {
+        "covered_by": [
+          "a1",
+          "a2"
+        ],
+        "eighths": 2.0,
+        "id": "l4",
+        "index": 3,
+        "kind": "dialogue",
+        "label": "ana lifts key",
+        "master_by": [
+          "a1"
+        ],
+        "off_camera_in": [],
+        "scene": "s1",
+        "speaker": "ana"
+      },
+      {
+        "covered_by": [
+          "b1"
+        ],
+        "eighths": 2.0,
+        "id": "l5",
+        "index": 4,
+        "kind": "action",
+        "label": "market opens",
+        "master_by": [
+          "b1"
+        ],
+        "off_camera_in": [],
+        "scene": "s2",
+        "speaker": ""
+      },
+      {
+        "covered_by": [
+          "b1",
+          "b2"
+        ],
+        "eighths": 2.0,
+        "id": "l6",
+        "index": 5,
+        "kind": "dialogue",
+        "label": "layla calls out",
+        "master_by": [
+          "b1"
+        ],
+        "off_camera_in": [],
+        "scene": "s2",
+        "speaker": "layla"
+      },
+      {
+        "covered_by": [
+          "b1",
+          "b2"
+        ],
+        "eighths": 2.0,
+        "id": "l7",
+        "index": 6,
+        "kind": "dialogue",
+        "label": "ana bargains",
+        "master_by": [
+          "b1"
+        ],
+        "off_camera_in": [
+          "b2"
+        ],
+        "scene": "s2",
+        "speaker": "ana"
+      },
+      {
+        "covered_by": [
+          "b1",
+          "b2"
+        ],
+        "eighths": 2.0,
+        "id": "l8",
+        "index": 7,
+        "kind": "dialogue",
+        "label": "layla agrees",
+        "master_by": [
+          "b1"
+        ],
+        "off_camera_in": [],
+        "scene": "s2",
+        "speaker": "layla"
+      }
+    ],
+    "scenes": [
+      {
+        "circled": 2,
+        "dialogue": 3,
+        "eighths": 8.0,
+        "lines": 4,
+        "scene": "s1",
+        "setups": 2,
+        "takes": 5,
+        "uncovered_dialogue": []
+      },
+      {
+        "circled": 2,
+        "dialogue": 3,
+        "eighths": 8.0,
+        "lines": 4,
+        "scene": "s2",
+        "setups": 2,
+        "takes": 4,
+        "uncovered_dialogue": []
+      }
+    ],
+    "setups": [
+      {
+        "camera_reports": 2,
+        "circled": [
+          "t2"
+        ],
+        "eighths": 8.0,
+        "id": "a1",
+        "label": "s1 master wide",
+        "line_count": 4,
+        "line_end": "l4",
+        "line_ids": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "line_start": "l1",
+        "off_camera": [],
+        "ratings": {
+          "circle": 1,
+          "hold": 1
+        },
+        "scene": "s1",
+        "shot": "wide",
+        "stills": 3,
+        "take_count": 2,
+        "take_ids": [
+          "t1",
+          "t2"
+        ],
+        "track": "master",
+        "usable": 1
+      },
+      {
+        "camera_reports": 3,
+        "circled": [
+          "t5"
+        ],
+        "eighths": 6.0,
+        "id": "a2",
+        "label": "s1 ana close",
+        "line_count": 3,
+        "line_end": "l4",
+        "line_ids": [
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "line_start": "l2",
+        "off_camera": [
+          "l3"
+        ],
+        "ratings": {
+          "circle": 1,
+          "keep": 1,
+          "ng": 1
+        },
+        "scene": "s1",
+        "shot": "close-up",
+        "stills": 3,
+        "take_count": 3,
+        "take_ids": [
+          "t3",
+          "t4",
+          "t5"
+        ],
+        "track": "coverage",
+        "usable": 2
+      },
+      {
+        "camera_reports": 2,
+        "circled": [
+          "t7"
+        ],
+        "eighths": 8.0,
+        "id": "b1",
+        "label": "s2 master wide",
+        "line_count": 4,
+        "line_end": "l8",
+        "line_ids": [
+          "l5",
+          "l6",
+          "l7",
+          "l8"
+        ],
+        "line_start": "l5",
+        "off_camera": [],
+        "ratings": {
+          "circle": 1,
+          "keep": 1
+        },
+        "scene": "s2",
+        "shot": "wide",
+        "stills": 3,
+        "take_count": 2,
+        "take_ids": [
+          "t6",
+          "t7"
+        ],
+        "track": "master",
+        "usable": 2
+      },
+      {
+        "camera_reports": 2,
+        "circled": [
+          "t9"
+        ],
+        "eighths": 6.0,
+        "id": "b2",
+        "label": "s2 layla close",
+        "line_count": 3,
+        "line_end": "l8",
+        "line_ids": [
+          "l6",
+          "l7",
+          "l8"
+        ],
+        "line_start": "l6",
+        "off_camera": [
+          "l7"
+        ],
+        "ratings": {
+          "circle": 1,
+          "hold": 1
+        },
+        "scene": "s2",
+        "shot": "close-up",
+        "stills": 2,
+        "take_count": 2,
+        "take_ids": [
+          "t8",
+          "t9"
+        ],
+        "track": "coverage",
+        "usable": 1
+      }
+    ],
+    "sha256": "c083c7e73f8112294b30b5c3f99cc3574a19ea1250056970b92e535bacd4dfac",
+    "stats": {
+      "bad_cameras": [],
+      "bad_lines": [],
+      "bad_setups": [],
+      "bad_takes": [],
+      "cameras": 9,
+      "caption_coverage": 1.0,
+      "circled_no_camera": [],
+      "circled_no_still": [],
+      "circled_takes": 4,
+      "covered_lines": 8,
+      "duplicate_camera_reports": [],
+      "duplicate_cameras": [],
+      "duplicate_labels": {},
+      "duplicate_lines": [],
+      "duplicate_setups": [],
+      "duplicate_take_numbers": [],
+      "duplicate_takes": [],
+      "fast_captions": [],
+      "kind_mix": {
+        "action": 2,
+        "dialogue": 6
+      },
+      "line_coverage": {
+        "l1": [
+          "a1"
+        ],
+        "l2": [
+          "a1",
+          "a2"
+        ],
+        "l3": [
+          "a1",
+          "a2"
+        ],
+        "l4": [
+          "a1",
+          "a2"
+        ],
+        "l5": [
+          "b1"
+        ],
+        "l6": [
+          "b1",
+          "b2"
+        ],
+        "l7": [
+          "b1",
+          "b2"
+        ],
+        "l8": [
+          "b1",
+          "b2"
+        ]
+      },
+      "lines": 8,
+      "missing_camera_fields": [],
+      "missing_take_fields": [],
+      "no_lines": false,
+      "no_master": [],
+      "no_setups": false,
+      "no_takes": false,
+      "no_usable": [],
+      "off_camera_outside": [],
+      "rating_mix": {
+        "circle": 4,
+        "hold": 2,
+        "keep": 2,
+        "ng": 1
+      },
+      "scene_mismatch": [],
+      "scenes": 2,
+      "setups": 4,
+      "stills": 11,
+      "takes": 9,
+      "timeline_outside": [],
+      "total_eighths": 16.0,
+      "track_mix": {
+        "coverage": 2,
+        "master": 2
+      },
+      "uncovered_action": [],
+      "uncovered_dialogue": [],
+      "unknown_lines": [],
+      "unknown_setups": [],
+      "unknown_takes": [],
+      "unlabelled": [],
+      "unshot_setups": [],
+      "usable_no_camera": [],
+      "usable_takes": 6
+    },
+    "takes": [
+      {
+        "camera_ids": [
+          "c1"
+        ],
+        "duration_s": 8.0,
+        "id": "t1",
+        "label": "a1 take one",
+        "missing": [],
+        "rating": "hold",
+        "setup": "a1",
+        "stills": 1,
+        "take_no": 1,
+        "timecode": "01:00:10:00",
+        "usable": false
+      },
+      {
+        "camera_ids": [
+          "c2"
+        ],
+        "duration_s": 8.0,
+        "id": "t2",
+        "label": "a1 take two",
+        "missing": [],
+        "rating": "circle",
+        "setup": "a1",
+        "stills": 2,
+        "take_no": 2,
+        "timecode": "01:00:20:00",
+        "usable": true
+      },
+      {
+        "camera_ids": [
+          "c3"
+        ],
+        "duration_s": 8.0,
+        "id": "t3",
+        "label": "a2 take one",
+        "missing": [],
+        "rating": "ng",
+        "setup": "a2",
+        "stills": 1,
+        "take_no": 1,
+        "timecode": "01:00:10:00",
+        "usable": false
+      },
+      {
+        "camera_ids": [
+          "c4"
+        ],
+        "duration_s": 8.0,
+        "id": "t4",
+        "label": "a2 take two",
+        "missing": [],
+        "rating": "keep",
+        "setup": "a2",
+        "stills": 1,
+        "take_no": 2,
+        "timecode": "01:00:20:00",
+        "usable": true
+      },
+      {
+        "camera_ids": [
+          "c5"
+        ],
+        "duration_s": 8.0,
+        "id": "t5",
+        "label": "a2 take three",
+        "missing": [],
+        "rating": "circle",
+        "setup": "a2",
+        "stills": 1,
+        "take_no": 3,
+        "timecode": "01:00:30:00",
+        "usable": true
+      },
+      {
+        "camera_ids": [
+          "c6"
+        ],
+        "duration_s": 8.0,
+        "id": "t6",
+        "label": "b1 take one",
+        "missing": [],
+        "rating": "keep",
+        "setup": "b1",
+        "stills": 1,
+        "take_no": 1,
+        "timecode": "01:00:10:00",
+        "usable": true
+      },
+      {
+        "camera_ids": [
+          "c7"
+        ],
+        "duration_s": 8.0,
+        "id": "t7",
+        "label": "b1 take two",
+        "missing": [],
+        "rating": "circle",
+        "setup": "b1",
+        "stills": 2,
+        "take_no": 2,
+        "timecode": "01:00:20:00",
+        "usable": true
+      },
+      {
+        "camera_ids": [
+          "c8"
+        ],
+        "duration_s": 8.0,
+        "id": "t8",
+        "label": "b2 take one",
+        "missing": [],
+        "rating": "hold",
+        "setup": "b2",
+        "stills": 1,
+        "take_no": 1,
+        "timecode": "01:00:10:00",
+        "usable": false
+      },
+      {
+        "camera_ids": [
+          "c9"
+        ],
+        "duration_s": 8.0,
+        "id": "t9",
+        "label": "b2 take two",
+        "missing": [],
+        "rating": "circle",
+        "setup": "b2",
+        "stills": 1,
+        "take_no": 2,
+        "timecode": "01:00:20:00",
+        "usable": true
+      }
+    ],
+    "title": "slatelog-demo"
+  },
+  "sha256": "b7acbc10c2f3f11c5e40cbea22c3c3256b4711167907f29bf337eb4660163c05",
+  "slatelog_failure": {
+    "by_code": {
+      "slatelog-caption-coverage": 1,
+      "slatelog-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "lines",
+        "coverage",
+        "takes",
+        "cameras",
+        "wrap",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "take log, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, scenes, page-eighths",
+          "stage": "lines",
+          "status": "covered"
+        },
+        {
+          "note": "master/coverage spans, off-camera",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "ratings, usable, stills",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "per-take reports, ALE export",
+          "stage": "cameras",
+          "status": "covered"
+        },
+        {
+          "note": "reconciliation, conflicts, missing",
+          "stage": "wrap",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "cameras": 9,
+      "lines": 8,
+      "rating_mix": {
+        "circle": 4,
+        "hold": 2,
+        "keep": 2,
+        "ng": 1
+      },
+      "setups": 4,
+      "sha256": "996f0f7a59617d23d9926d315afb9e234868a17eddf5cc9af2d27e322c6b04fb",
+      "takes": 9
+    },
+    "findings": [
+      {
+        "code": "slatelog-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (SlateX digital script supervision, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "slatelog-caption-coverage",
+        "guarantee": "captioned",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "slatelog_ready": false,
+    "slatelog_verified": true,
+    "text": "slatelog: 2 error(s), 0 warning(s), slatelog_ready=False — BLOCKED\n[slatelog-licence] licence 'MIT' is not contract-only (SlateX digital script supervision, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)\n[slatelog-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "slatelog_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "lines",
+        "coverage",
+        "takes",
+        "cameras",
+        "wrap",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "take log, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, scenes, page-eighths",
+          "stage": "lines",
+          "status": "covered"
+        },
+        {
+          "note": "master/coverage spans, off-camera",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "ratings, usable, stills",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "per-take reports, ALE export",
+          "stage": "cameras",
+          "status": "covered"
+        },
+        {
+          "note": "reconciliation, conflicts, missing",
+          "stage": "wrap",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cameras": 9,
+      "lines": 8,
+      "rating_mix": {
+        "circle": 4,
+        "hold": 2,
+        "keep": 2,
+        "ng": 1
+      },
+      "setups": 4,
+      "sha256": "c083c7e73f8112294b30b5c3f99cc3574a19ea1250056970b92e535bacd4dfac",
+      "takes": 9
+    },
+    "findings": [],
+    "ok": true,
+    "slatelog_ready": true,
+    "slatelog_verified": true,
+    "text": "slatelog: 0 error(s), 0 warning(s), slatelog_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "slatelog_warnings": {
+    "by_code": {
+      "slatelog-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "lines",
+        "coverage",
+        "takes",
+        "cameras",
+        "wrap",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "note": "take log, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "kinds, scenes, page-eighths",
+          "stage": "lines",
+          "status": "covered"
+        },
+        {
+          "note": "master/coverage spans, off-camera",
+          "stage": "coverage",
+          "status": "covered"
+        },
+        {
+          "note": "ratings, usable, stills",
+          "stage": "takes",
+          "status": "covered"
+        },
+        {
+          "note": "per-take reports, ALE export",
+          "stage": "cameras",
+          "status": "covered"
+        },
+        {
+          "note": "reconciliation, conflicts, missing",
+          "stage": "wrap",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, reading speed, renders",
+          "stage": "captioned",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "cameras": 9,
+      "lines": 8,
+      "rating_mix": {
+        "circle": 4,
+        "hold": 2,
+        "keep": 2,
+        "ng": 1
+      },
+      "setups": 4,
+      "sha256": "5bbc9ac9c8ed47dc506ea282b7ae53fecf3b1bc674d4cdc4e57cc02e380e3995",
+      "takes": 9
+    },
+    "findings": [
+      {
+        "code": "slatelog-unlabelled",
+        "guarantee": "lines",
+        "hint": "label every line/setup/take/camera",
+        "message": "unlabelled id(s) ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "slatelog_ready": true,
+    "slatelog_verified": true,
+    "text": "slatelog: 0 error(s), 1 warning(s), slatelog_ready=True — SHIPS\n[slatelog-unlabelled] unlabelled id(s) ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8']",
+    "waived": [],
+    "warnings": 1
+  }
+}

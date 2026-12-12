@@ -7,7 +7,7 @@ collapse 79 reports into _gate_report حتى
 import pathlib
 import unittest
 
-from white_rose import feedback, gate_report, openscreen, scatter, vad_gate
+from white_rose import feedback, film_qa, gate_report, openscreen, scatter, vad_gate
 
 
 class GateReportTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 121)
+        self.assertEqual(delegates, 152)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 127)
+        self.assertEqual(delegates, 158)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 117)
+        self.assertEqual(delegates, 148)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +183,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 119)
+        self.assertEqual(delegates, 150)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -299,7 +299,7 @@ class GateReportTests(unittest.TestCase):
         # morph and project-bible inline) delegate
         # via the wording parameter; deadcode and
         # tinyvoca already delegated errors_first.
-        self.assertEqual(delegates, 126)
+        self.assertEqual(delegates, 157)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -439,7 +439,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 119)
+        self.assertEqual(delegates, 150)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -459,7 +459,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_coverage(")
-        self.assertEqual(delegates, 132)
+        self.assertEqual(delegates, 163)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -504,7 +504,7 @@ class GateReportTests(unittest.TestCase):
                 "add = _gate_finding_adder_declared"
                 "(findings)")
         self.assertEqual(required, 39)
-        self.assertEqual(declared, 81)
+        self.assertEqual(declared, 112)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -544,7 +544,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_normalise(")
-        self.assertEqual(delegates, 72)
+        self.assertEqual(delegates, 103)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -588,10 +588,269 @@ class GateReportTests(unittest.TestCase):
         self.assertEqual(
             shared.count("def gate_accepted_list("), 1)
 
+
+    def test_gate_bundle_findings_exact(self):
+        # Run-168 fold: None bundles skip, present
+        # bundles dispatch in table order, findings
+        # keep code/severity/hint verbatim with the
+        # gate name as rule and "[code]: message".
+        findings = [{"rule": "seed"}]
+        out = gate_report.gate_bundle_findings(
+            findings, (
+                ("alpha", None,
+                 lambda plan: {"findings": []}),
+                ("beta", {"plan": {"x": 1}},
+                 lambda plan: {"findings": [
+                     {"code": "b-one",
+                      "severity": "warning",
+                      "message": "careful",
+                      "hint": "fix it"}]}),
+                ("gamma", {"plan": {}},
+                 lambda plan: {"findings": [
+                     {"code": "g-one",
+                      "severity": "error",
+                      "message": "broken",
+                      "hint": "repair"}]}),
+            ))
+        self.assertIs(out, findings)
+        self.assertEqual(findings[1], {
+            "rule": "beta", "code": "b-one",
+            "severity": "warning", "start_s": 0.0,
+            "end_s": 0.0, "node": "",
+            "message": "[b-one]: careful",
+            "hint": "fix it"})
+        self.assertEqual(findings[2]["rule"], "gamma")
+        self.assertEqual(findings[2]["severity"], "error")
+        with self.assertRaises(ValueError) as caught:
+            gate_report.gate_bundle_findings(
+                [], (("delta", {"nope": 1},
+                      lambda plan: {"findings": []}),))
+        self.assertEqual(
+            str(caught.exception),
+            "delta must be a dict with a plan")
+        with self.assertRaises(ValueError) as caught:
+            gate_report.gate_bundle_findings(
+                [], (("epsilon", [],
+                      lambda plan: {"findings": []}),))
+        self.assertEqual(
+            str(caught.exception),
+            "epsilon must be a dict with a plan")
+
+    def test_gate_bundle_dispatch_wired_equivalent(self):
+        # A real gate dispatched through the table
+        # yields exactly the manual block's findings.
+        bundle = {"film": {"name": "dawn-feedback"},
+                  "licence": "GPL-3.0",
+                  "canvas": {"width": 720,
+                             "height": 1280},
+                  "items": [], "resolutions": [],
+                  "status": "completed", "accepted": []}
+        bundle["rendered"] = feedback.feedback_compile(
+            bundle["canvas"], [], [])
+        plan = feedback.feedback_plan(bundle)
+        manual = []
+        for finding in feedback.feedback_check(
+                plan)["findings"]:
+            manual.append({
+                "rule": "feedback",
+                "code": finding["code"],
+                "severity": finding["severity"],
+                "start_s": 0.0, "end_s": 0.0,
+                "node": "",
+                "message": "[%s]: %s"
+                           % (finding["code"],
+                              finding["message"]),
+                "hint": finding["hint"]})
+        table = gate_report.gate_bundle_findings(
+            [], (("feedback", {"plan": plan},
+                  feedback.feedback_check),))
+        self.assertEqual(table, manual)
+        self.assertEqual(
+            [f["code"] for f in table],
+            ["feedback-licence", "feedback-none"])
+        self.assertEqual(table[0]["severity"], "error")
+
+    def test_gate_bundle_single_implementation(self):
+        # Run-168 fold: the bundle error wording and
+        # dispatch live once in gate_report; White
+        # Rose has no storyboard aggregator copying
+        # per-gate blocks (Pen collapsed 165 there).
+        root = pathlib.Path("white_rose")
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_bundle_findings("), 1)
+        self.assertEqual(
+            shared.count("must be a dict with a plan"), 1)
+        copies = 0
+        for path in root.glob("*.py"):
+            if path.name == "gate_report.py":
+                continue
+            copies += path.read_text(
+                encoding="utf-8").count(
+                    "must be a dict with a plan")
+        self.assertEqual(copies, 0)
+
+    def test_gate_forward_equivalence(self):
+        # Run-174 fold: a report bound to the check's
+        # own parameter list yields exactly the
+        # hand-forwarded report over combined gates,
+        # empty and positional calls included.
+        def check(plan, alpha=None, beta=None,
+                  gamma=None, delta=None, epsilon=None,
+                  zeta=None, eta=None, theta=None):
+            findings = []
+            for name, bundle in (
+                    ("alpha", alpha), ("beta", beta),
+                    ("gamma", gamma), ("delta", delta),
+                    ("epsilon", epsilon), ("zeta", zeta),
+                    ("eta", eta), ("theta", theta)):
+                if bundle:
+                    findings.append({
+                        "code": name + "-bad",
+                        "severity": "error",
+                        "message": name, "hint": "fix"})
+            return {"plan": plan, "findings": findings,
+                    "errors": len(findings),
+                    "warnings": 0}
+
+        def hand_report(plan, alpha=None, beta=None,
+                        gamma=None, delta=None,
+                        epsilon=None, zeta=None,
+                        eta=None, theta=None):
+            result = check(plan, alpha=alpha, beta=beta,
+                           gamma=gamma, delta=delta,
+                           epsilon=epsilon, zeta=zeta,
+                           eta=eta, theta=theta)
+            result["text"] = "%d error(s)" % result["errors"]
+            return result
+
+        def build(plan, alpha=None, beta=None,
+                  gamma=None, delta=None, epsilon=None,
+                  zeta=None, eta=None, theta=None):
+            result = check(plan, alpha=alpha, beta=beta,
+                           gamma=gamma, delta=delta,
+                           epsilon=epsilon, zeta=zeta,
+                           eta=eta, theta=theta)
+            result["text"] = "%d error(s)" % result["errors"]
+            return result
+
+        report = gate_report.gate_forward(check, build)
+        combined = {"alpha": 1, "gamma": 1, "theta": 1}
+        self.assertEqual(report("dawn", **combined),
+                         hand_report("dawn", **combined))
+        self.assertEqual(report("dawn")["errors"], 0)
+        self.assertEqual(report("dawn", 1, None, 1),
+                         hand_report("dawn", 1, None, 1))
+        import inspect
+        self.assertEqual(inspect.signature(report),
+                         inspect.signature(check))
+        self.assertEqual(
+            [param.default for param in
+             inspect.signature(report).parameters.values()],
+            [param.default for param in
+             inspect.signature(check).parameters.values()])
+
+    def test_gate_forward_error_wording(self):
+        # Unknown, duplicate, missing and too-many
+        # arguments word TypeError exactly as a
+        # native call to the check would.
+        def check(plan, critic, *, strict):
+            return plan
+
+        report = gate_report.gate_forward(
+            check, lambda plan, critic, strict: plan)
+        cases = [
+            (lambda fn: fn(), "missing"),
+            (lambda fn: fn("p"), "missing"),
+            (lambda fn: fn("p", "c"), "missing"),
+            (lambda fn: fn("p", "c", strict=True,
+                           bogus=1), "unexpected"),
+            (lambda fn: fn("p", plan="q", critic="c",
+                           strict=True), "multiple"),
+            (lambda fn: fn("p", "c", True), "too many"),
+        ]
+        for call, _kind in cases:
+            with self.assertRaises(TypeError) as native:
+                call(check)
+            with self.assertRaises(TypeError) as folded:
+                call(report)
+            self.assertEqual(str(folded.exception),
+                             str(native.exception))
+
+    def test_gate_forward_wired_film_qa(self):
+        # The public film report is bound through
+        # gate_forward: same signature, native
+        # wording under its public name.
+        import inspect
+        self.assertEqual(
+            str(inspect.signature(
+                film_qa.film_check_report)),
+            "(plan, critic=None)")
+        self.assertEqual(
+            film_qa.film_check_report.__name__,
+            "film_check_report")
+        with self.assertRaises(TypeError) as caught:
+            film_qa.film_check_report()
+        self.assertEqual(
+            str(caught.exception),
+            "film_check_report() missing 1 required "
+            "positional argument: 'plan'")
+        with self.assertRaises(TypeError) as caught:
+            film_qa.film_check_report({}, bogus=1)
+        self.assertEqual(
+            str(caught.exception),
+            "film_check_report() got an unexpected "
+            "keyword argument 'bogus'")
+
+    def test_gate_forward_single_implementation(self):
+        # Run-174 fold: signature binding lives once
+        # in gate_report; no module re-declares a
+        # hand-forwarded report parameter list.
+        root = pathlib.Path("white_rose")
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_forward("), 1)
+        self.assertEqual(
+            shared.count("__signature__ = signature"), 1)
+        copies = 0
+        for path in root.glob("*.py"):
+            if path.name == "gate_report.py":
+                continue
+            copies += path.read_text(
+                encoding="utf-8").count("__signature__")
+        self.assertEqual(copies, 0)
+
     def test_no_capability_registered(self):
         self.assertFalse(hasattr(gate_report, "HANDLERS"))
         self.assertFalse(hasattr(gate_report, "INFO"))
 
+
+    def test_gate_num_finite_named_synthetic(self):
+        self.assertEqual(
+            gate_report.gate_num_finite_named(2, "x"),
+            2.0)
+        for bad in (True, "2", None, float("inf"),
+                    float("nan")):
+            with self.assertRaises(ValueError):
+                gate_report.gate_num_finite_named(
+                    bad, "x")
+
+    def test_gate_num_single_implementation(self):
+        # Audit run 180 fold: 77 identical _num bodies
+        # are aliases of gate_num_finite_named.
+        root = pathlib.Path("white_rose")
+        delegates = 0
+        for path in root.glob("*.py"):
+            src = path.read_text(encoding="utf-8")
+            delegates += src.count(
+                " = _gate_num_finite_named")
+        self.assertEqual(delegates, 77)
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("must be a finite number"), 3)
 
 if __name__ == "__main__":
     unittest.main()

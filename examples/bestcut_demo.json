@@ -1,0 +1,553 @@
+{
+  "bestcut_failure": {
+    "bestcut_ready": false,
+    "bestcut_verified": true,
+    "by_code": {
+      "bestcut-caption-coverage": 1,
+      "bestcut-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "recording",
+        "ranking",
+        "selection",
+        "protected",
+        "reframe",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched original, local only",
+          "stage": "recording",
+          "status": "covered"
+        },
+        {
+          "note": "weighted score, computed rank",
+          "stage": "ranking",
+          "status": "covered"
+        },
+        {
+          "note": "top of ranking, chronological",
+          "stage": "selection",
+          "status": "covered"
+        },
+        {
+          "note": "no cut through dialogue/event",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "360 yaw/pitch/fov, vertical crop",
+          "stage": "reframe",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "candidates": 4,
+      "frames": 1350,
+      "mean_selected_score": 0.833333,
+      "output_duration_s": 45.0,
+      "probes_passed": 3,
+      "selected": 3,
+      "sha256": "d549d1e17107c37e01702c053db15370aacd7801189dd9460bc1d0a31a3856c2",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "bestcut-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (FerventOrange/cutpoint, MIT, highlight-selection contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "bestcut-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the assembly",
+        "message": "captions cover only 0% of the assembly",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "bestcut: 2 error(s), 0 warning(s), bestcut_ready=False — BLOCKED\n[bestcut-licence] licence 'MIT' is not contract-only (FerventOrange/cutpoint, MIT, highlight-selection contract; house pattern contract-only, host outside, no code or text copied)\n[bestcut-caption-coverage] captions cover only 0% of the assembly",
+    "waived": [],
+    "warnings": 0
+  },
+  "bestcut_success": {
+    "bestcut_ready": true,
+    "bestcut_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "recording",
+        "ranking",
+        "selection",
+        "protected",
+        "reframe",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched original, local only",
+          "stage": "recording",
+          "status": "covered"
+        },
+        {
+          "note": "weighted score, computed rank",
+          "stage": "ranking",
+          "status": "covered"
+        },
+        {
+          "note": "top of ranking, chronological",
+          "stage": "selection",
+          "status": "covered"
+        },
+        {
+          "note": "no cut through dialogue/event",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "360 yaw/pitch/fov, vertical crop",
+          "stage": "reframe",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "candidates": 4,
+      "frames": 1350,
+      "mean_selected_score": 0.833333,
+      "output_duration_s": 45.0,
+      "probes_passed": 3,
+      "selected": 3,
+      "sha256": "b72761d36752e603353661f21b8b19805b82c4d658f880decdf9ec2201d18661",
+      "ship_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "bestcut: 0 error(s), 0 warning(s), bestcut_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "bestcut_warnings": {
+    "bestcut_ready": true,
+    "bestcut_verified": true,
+    "by_code": {
+      "bestcut-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "recording",
+        "ranking",
+        "selection",
+        "protected",
+        "reframe",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "untouched original, local only",
+          "stage": "recording",
+          "status": "covered"
+        },
+        {
+          "note": "weighted score, computed rank",
+          "stage": "ranking",
+          "status": "covered"
+        },
+        {
+          "note": "top of ranking, chronological",
+          "stage": "selection",
+          "status": "covered"
+        },
+        {
+          "note": "no cut through dialogue/event",
+          "stage": "protected",
+          "status": "covered"
+        },
+        {
+          "note": "360 yaw/pitch/fov, vertical crop",
+          "stage": "reframe",
+          "status": "covered"
+        },
+        {
+          "note": "measured totals, captions",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "candidates": 4,
+      "frames": 1350,
+      "mean_selected_score": 0.833333,
+      "output_duration_s": 45.0,
+      "probes_passed": 3,
+      "selected": 3,
+      "sha256": "312b9698d1fd0acdcfac1fcad49dad790d074889b38424c4b4ddce0a024fe393",
+      "ship_ready": true
+    },
+    "findings": [
+      {
+        "code": "bestcut-unlabelled",
+        "guarantee": "ranking",
+        "hint": "label every candidate moment",
+        "message": "unlabelled candidate(s) ['c4']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "bestcut: 0 error(s), 1 warning(s), bestcut_ready=True — SHIPS\n[bestcut-unlabelled] unlabelled candidate(s) ['c4']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 298,
+  "sample_application": {
+    "candidates": [
+      {
+        "declared_score": 0.78,
+        "id": "c1",
+        "in_s": 10.0,
+        "label": "Opening goal",
+        "out_s": 22.0,
+        "override_reason": "",
+        "rank": 3,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.78,
+        "signals": {
+          "audio": 0.9,
+          "speech": 0.5,
+          "visual": 0.8
+        }
+      },
+      {
+        "declared_score": 0.86,
+        "id": "c2",
+        "in_s": 100.0,
+        "label": "Photo finish",
+        "out_s": 115.0,
+        "override_reason": "",
+        "rank": 1,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.86,
+        "signals": {
+          "audio": 0.95,
+          "speech": 0.6,
+          "visual": 0.9
+        }
+      },
+      {
+        "declared_score": 0.46,
+        "id": "c3",
+        "in_s": 200.0,
+        "label": "Quiet lap",
+        "out_s": 210.0,
+        "override_reason": "",
+        "rank": 4,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.46,
+        "signals": {
+          "audio": 0.5,
+          "speech": 0.5,
+          "visual": 0.4
+        }
+      },
+      {
+        "declared_score": 0.86,
+        "id": "c4",
+        "in_s": 300.0,
+        "label": "Final save",
+        "out_s": 318.0,
+        "override_reason": "",
+        "rank": 2,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.86,
+        "signals": {
+          "audio": 0.85,
+          "speech": 0.7,
+          "visual": 0.95
+        }
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 22.5,
+        "start_s": 0.0,
+        "text": "the opening goal stuns the harbour",
+        "words": [
+          "the",
+          "opening",
+          "goal",
+          "stuns",
+          "the",
+          "harbour"
+        ]
+      },
+      {
+        "end_s": 45.0,
+        "start_s": 22.5,
+        "text": "a final save seals the match",
+        "words": [
+          "a",
+          "final",
+          "save",
+          "seals",
+          "the",
+          "match"
+        ]
+      }
+    ],
+    "clips": [
+      {
+        "declared_score": 0.78,
+        "end_s": 12.0,
+        "id": "c1",
+        "in_s": 10.0,
+        "label": "Opening goal",
+        "out_s": 22.0,
+        "override_reason": "",
+        "rank": 3,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.78,
+        "signals": {
+          "audio": 0.9,
+          "speech": 0.5,
+          "visual": 0.8
+        },
+        "start_s": 0.0
+      },
+      {
+        "declared_score": 0.86,
+        "end_s": 27.0,
+        "id": "c2",
+        "in_s": 100.0,
+        "label": "Photo finish",
+        "out_s": 115.0,
+        "override_reason": "",
+        "rank": 1,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.86,
+        "signals": {
+          "audio": 0.95,
+          "speech": 0.6,
+          "visual": 0.9
+        },
+        "start_s": 12.0
+      },
+      {
+        "declared_score": 0.86,
+        "end_s": 45.0,
+        "id": "c4",
+        "in_s": 300.0,
+        "label": "Final save",
+        "out_s": 318.0,
+        "override_reason": "",
+        "rank": 2,
+        "reframe": {
+          "aspect": "9:16",
+          "fov": null,
+          "mode": "crop",
+          "pitch": null,
+          "yaw": null
+        },
+        "score": 0.86,
+        "signals": {
+          "audio": 0.85,
+          "speech": 0.7,
+          "visual": 0.95
+        },
+        "start_s": 27.0
+      }
+    ],
+    "declared_duration_s": 45.0,
+    "exports": [
+      "final_mp4",
+      "clips",
+      "transcript",
+      "vertical"
+    ],
+    "fps": 30.0,
+    "frames": 1350,
+    "local": {
+      "hosted_models": false,
+      "originals_unchanged": true
+    },
+    "output_duration_s": 45.0,
+    "probes": [
+      {
+        "clip": "c1",
+        "expect_clip": "c1",
+        "passed": true,
+        "source_t": 11.0,
+        "t_s": 1.0
+      },
+      {
+        "clip": "c2",
+        "expect_clip": "c2",
+        "passed": true,
+        "source_t": 108.0,
+        "t_s": 20.0
+      },
+      {
+        "clip": "c4",
+        "expect_clip": "c4",
+        "passed": true,
+        "source_t": 313.0,
+        "t_s": 40.0
+      }
+    ],
+    "protected": [
+      {
+        "id": "p1",
+        "in_s": 98.0,
+        "kind": "dialogue",
+        "label": "Commentary line",
+        "out_s": 100.0
+      },
+      {
+        "id": "p2",
+        "in_s": 318.0,
+        "kind": "event",
+        "label": "Save reaction",
+        "out_s": 325.0
+      }
+    ],
+    "recording": {
+      "duration_s": 600.0,
+      "hash": "a1b2c3",
+      "id": "rec1",
+      "kind": "gameplay",
+      "label": "Harbour match",
+      "untouched": true
+    },
+    "selected": [
+      "c2",
+      "c4",
+      "c1"
+    ],
+    "sha256": "b72761d36752e603353661f21b8b19805b82c4d658f880decdf9ec2201d18661",
+    "stats": {
+      "bad_candidates": [],
+      "bad_exports": [],
+      "bad_format": [],
+      "bad_protected": [],
+      "bad_recording": [],
+      "bad_reframe": [],
+      "below_min": [],
+      "best_score": 0.86,
+      "candidates": 4,
+      "caption_coverage": 1.0,
+      "compression_ratio": 0.075,
+      "duplicate_candidates": [],
+      "duplicate_selected": [],
+      "duration_mismatch": false,
+      "fast_captions": [],
+      "hosted_on": false,
+      "kind_bad": false,
+      "mean_selected_score": 0.833333,
+      "missing_reframe": [],
+      "missing_signals": [],
+      "no_candidates": false,
+      "no_final": false,
+      "no_selection": false,
+      "originals_changed": false,
+      "output_duration_s": 45.0,
+      "over_max": false,
+      "overlaps": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "protected": 2,
+      "protected_cuts": [],
+      "score_mismatch": [],
+      "selected": 3,
+      "ship_ready": true,
+      "skipped_higher": [],
+      "target_drift": 0.0,
+      "timeline_outside": [],
+      "unknown_selected": [],
+      "unlabelled": []
+    },
+    "target_s": 45.0,
+    "title": "bestcut-demo"
+  },
+  "sha256": "d37360527934c18b147bc69875ae515d8d767b2f9d728cd5f719fb4945d9d061"
+}

@@ -46,7 +46,6 @@ ASR مقاسة وقاس خطأ كل كلمة وجدوَل الإبراز.
 وتجدوِل الإبراز وتحكم هنا محليًا.
 """
 
-from fractions import Fraction
 import hashlib
 import io
 import json
@@ -54,6 +53,9 @@ import math
 import re
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_text as _gate_text
@@ -99,17 +101,7 @@ WORDSYNC_STATUSES = ("completed", "failed")
 WORDSYNC_MAX_ITEMS = 65536
 
 
-def _num(value, what):
-    """A finite JSON number as float; bool/str refuse."""
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _check_list(name, value):
@@ -182,67 +174,43 @@ def _parse_words(items, kind, start_key, end_key,
 
 
 def _align(script_rows, heard_rows):
-    """Minimize word edits, then prefer exact and closest timed matches."""
+    """Levenshtein alignment: diagonal match/substitute
+    (substitution costs 2), delete = missed script
+    word, insert = extra heard word."""
     n, m = len(script_rows), len(heard_rows)
-
-    def timing(row):
-        start, end = row["start_s"], row["end_s"]
-        if row["outside"] or start is None or end is None:
-            return None
-        # Use integer ticks for stable comparisons at equal distances.
-        # Convert as an exact ratio to avoid overflow on extreme timestamps.
-        def ticks(t):
-            num, den = t.as_integer_ratio()
-            return round(Fraction(num * 1_000_000, den))
-        return ticks(start), ticks(end)
-
-    script_t = [timing(row) for row in script_rows]
-    heard_t = [timing(row) for row in heard_rows]
-    # Scores use two rows; one byte per cell retains the traceback.
-    trace = [bytearray([2]) * (m+1)]
-    previous = [(j,0,0,0) for j in range(m+1)]
-    for i in range(1,n+1):
-        current = [(i,0,0,0)]
-        moves = bytearray(m+1)
-        moves[0] = 1
-        source, st = script_rows[i-1], script_t[i-1]
-        for j in range(1,m+1):
-            exact = source["norm"] == heard_rows[j-1]["norm"]
-            ht = heard_t[j-1]
-            timed = exact and st is not None and ht is not None
-            drift = abs(st[0]-ht[0]) + abs(st[1]-ht[1]) if timed else 0
-            edits, exacts, missing, error = previous[j-1]
-            d = (edits+(0 if exact else 2),exacts-int(exact),
-                 missing+int(exact and not timed),error+drift)
-            up = previous[j]
-            left = current[j-1]
-            a = (up[0]+1,*up[1:])
-            b = (left[0]+1,*left[1:])
-            if d <= a and d <= b:
-                current.append(d)
-            elif a <= b:
-                current.append(a)
-                moves[j] = 1
-            else:
-                current.append(b)
-                moves[j] = 2
-        trace.append(moves)
-        previous = current
+    cost = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        cost[i][0] = i
+    for j in range(1, m + 1):
+        cost[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            diag = cost[i - 1][j - 1] + (
+                0 if script_rows[i - 1]["norm"]
+                == heard_rows[j - 1]["norm"] else 2)
+            cost[i][j] = min(diag, cost[i - 1][j] + 1,
+                             cost[i][j - 1] + 1)
     pairs, missed, extra = [], [], []
-    i,j = n,m
-    while i or j:
-        step = trace[i][j]
-        if step == 0:
-            pairs.append((i-1,j-1))
+    i, j = n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            diag = cost[i - 1][j - 1] + (
+                0 if script_rows[i - 1]["norm"]
+                == heard_rows[j - 1]["norm"] else 2)
+            if cost[i][j] == diag:
+                pairs.append((i - 1, j - 1))
+                i, j = i - 1, j - 1
+                continue
+        if i > 0 and cost[i][j] == cost[i - 1][j] + 1:
+            missed.append(i - 1)
             i -= 1
-            j -= 1
-        elif step == 1:
-            missed.append(i-1)
-            i -= 1
-        else:
-            extra.append(j-1)
-            j -= 1
-    return pairs[::-1], missed[::-1], extra[::-1], previous[m][0]
+            continue
+        extra.append(j - 1)
+        j -= 1
+    pairs.reverse()
+    missed.reverse()
+    extra.reverse()
+    return pairs, missed, extra, cost[n][m]
 
 
 def _mean(vals):

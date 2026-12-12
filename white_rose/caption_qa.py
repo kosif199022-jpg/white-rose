@@ -31,7 +31,7 @@ from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -389,9 +389,8 @@ def caption_qa_report(plan):
     return _gate_report(caption_qa_check, caption_qa_text, plan)
 
 
-def caption_qa_text(plan):
-    """سطر ملخص + سطر لكل ملاحظة."""
-    return _gate_text("caption_qa", caption_qa_check, plan)
+caption_qa_text = _gate_text_fn("caption_qa",
+    caption_qa_check, doc='سطر ملخص + سطر لكل ملاحظة.')
 
 
 

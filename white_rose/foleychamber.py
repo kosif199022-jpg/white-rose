@@ -50,9 +50,12 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -109,17 +112,7 @@ _PALETTE_HEX = ["#f2c230", "#78dca0", "#f082a0",
                 "#82b4fa"]
 
 
-def _num(value, what):
-    """A finite JSON number as float; bool/str refuse."""
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _check_list(name, value):
@@ -1088,10 +1081,7 @@ def foleychamber_report(plan):
                         foleychamber_text, plan)
 
 
-def foleychamber_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("foleychamber",
-                      foleychamber_check, plan)
+foleychamber_text = _gate_text_fn("foleychamber", foleychamber_check)
 
 
 def foleychamber_coverage():

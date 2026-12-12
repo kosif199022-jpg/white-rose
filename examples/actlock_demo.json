@@ -1,0 +1,440 @@
+{
+  "actlock_failure": {
+    "actlock_ready": false,
+    "actlock_verified": true,
+    "by_code": {
+      "actlock-caption-coverage": 1,
+      "actlock-licence": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "story",
+        "acts",
+        "numbers",
+        "freeze",
+        "exports",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, four acts in order",
+          "stage": "story",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, muted visual, status",
+          "stage": "acts",
+          "status": "covered"
+        },
+        {
+          "note": "sourced, shown verbatim, act-bound",
+          "stage": "numbers",
+          "status": "covered"
+        },
+        {
+          "note": "hash lock, contact + motion checks",
+          "stage": "freeze",
+          "status": "covered"
+        },
+        {
+          "note": "HTML + MP4/GIF, drift, probes",
+          "stage": "exports",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 2,
+    "facts": {
+      "acts": 4,
+      "frozen": 4,
+      "numbers": 3,
+      "probes_passed": 3,
+      "sha256": "4ccf4d9d9e9a18b3fe269aa02b2dab735b0a9a800f07a16cf7ad74923b510947",
+      "ship_ready": true,
+      "sourced": 3
+    },
+    "findings": [
+      {
+        "code": "actlock-licence",
+        "guarantee": "declared",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (LeonChen7/video4repo, MIT per README, repo-trailer act-lock contract; house pattern contract-only, host outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "actlock-caption-coverage",
+        "guarantee": "totals",
+        "hint": "caption at least half the timeline",
+        "message": "captions cover only 0% of the timeline",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "actlock: 2 error(s), 0 warning(s), actlock_ready=False — BLOCKED\n[actlock-licence] licence 'MIT' is not contract-only (LeonChen7/video4repo, MIT per README, repo-trailer act-lock contract; house pattern contract-only, host outside, no code or text copied)\n[actlock-caption-coverage] captions cover only 0% of the timeline",
+    "waived": [],
+    "warnings": 0
+  },
+  "actlock_success": {
+    "actlock_ready": true,
+    "actlock_verified": true,
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "story",
+        "acts",
+        "numbers",
+        "freeze",
+        "exports",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, four acts in order",
+          "stage": "story",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, muted visual, status",
+          "stage": "acts",
+          "status": "covered"
+        },
+        {
+          "note": "sourced, shown verbatim, act-bound",
+          "stage": "numbers",
+          "status": "covered"
+        },
+        {
+          "note": "hash lock, contact + motion checks",
+          "stage": "freeze",
+          "status": "covered"
+        },
+        {
+          "note": "HTML + MP4/GIF, drift, probes",
+          "stage": "exports",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "acts": 4,
+      "frozen": 4,
+      "numbers": 3,
+      "probes_passed": 3,
+      "sha256": "af87ed6ac54fab0b8159d6dc50601ba0fabb8c6f48d5ec3a3c136f12c7043045",
+      "ship_ready": true,
+      "sourced": 3
+    },
+    "findings": [],
+    "ok": true,
+    "text": "actlock: 0 error(s), 0 warning(s), actlock_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "actlock_warnings": {
+    "actlock_ready": true,
+    "actlock_verified": true,
+    "by_code": {
+      "actlock-unlabelled": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "story",
+        "acts",
+        "numbers",
+        "freeze",
+        "exports",
+        "totals"
+      ],
+      "pipeline": [
+        {
+          "note": "storyboard, contract-only licence",
+          "stage": "declared",
+          "status": "covered"
+        },
+        {
+          "note": "one sentence, four acts in order",
+          "stage": "story",
+          "status": "covered"
+        },
+        {
+          "note": "tiling, muted visual, status",
+          "stage": "acts",
+          "status": "covered"
+        },
+        {
+          "note": "sourced, shown verbatim, act-bound",
+          "stage": "numbers",
+          "status": "covered"
+        },
+        {
+          "note": "hash lock, contact + motion checks",
+          "stage": "freeze",
+          "status": "covered"
+        },
+        {
+          "note": "HTML + MP4/GIF, drift, probes",
+          "stage": "exports",
+          "status": "covered"
+        },
+        {
+          "note": "report, captions, sheet, renders",
+          "stage": "totals",
+          "status": "covered"
+        }
+      ],
+      "total": 7
+    },
+    "errors": 0,
+    "facts": {
+      "acts": 4,
+      "frozen": 4,
+      "numbers": 3,
+      "probes_passed": 3,
+      "sha256": "07a53dac44a8e29d9477281cc2d473f73eb5a9c33c1ad76b92fcb40f6d0d0475",
+      "ship_ready": true,
+      "sourced": 3
+    },
+    "findings": [
+      {
+        "code": "actlock-unlabelled",
+        "guarantee": "acts",
+        "hint": "label every act",
+        "message": "unlabelled act(s) ['a4']",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "actlock: 0 error(s), 1 warning(s), actlock_ready=True — SHIPS\n[actlock-unlabelled] unlabelled act(s) ['a4']",
+    "waived": [],
+    "warnings": 1
+  },
+  "capabilities": 291,
+  "sample_application": {
+    "acts": [
+      {
+        "contact_sheet": true,
+        "end_s": 10.0,
+        "frozen_hash": "h-a1",
+        "hash": "h-a1",
+        "id": "a1",
+        "kind": "pain",
+        "label": "The pain",
+        "motion_checked": true,
+        "start_s": 0.0,
+        "status": "frozen",
+        "visual": "a queue of files piles up and stalls",
+        "visual_words": 8
+      },
+      {
+        "contact_sheet": true,
+        "end_s": 22.0,
+        "frozen_hash": "h-a2",
+        "hash": "h-a2",
+        "id": "a2",
+        "kind": "move",
+        "label": "The move",
+        "motion_checked": true,
+        "start_s": 10.0,
+        "status": "frozen",
+        "visual": "one command sweeps the queue clean",
+        "visual_words": 6
+      },
+      {
+        "contact_sheet": true,
+        "end_s": 34.0,
+        "frozen_hash": "h-a3",
+        "hash": "h-a3",
+        "id": "a3",
+        "kind": "twist",
+        "label": "The twist",
+        "motion_checked": true,
+        "start_s": 22.0,
+        "status": "frozen",
+        "visual": "the clean queue reveals a hidden map",
+        "visual_words": 7
+      },
+      {
+        "contact_sheet": true,
+        "end_s": 45.0,
+        "frozen_hash": "h-a4",
+        "hash": "h-a4",
+        "id": "a4",
+        "kind": "payoff",
+        "label": "The payoff",
+        "motion_checked": true,
+        "start_s": 34.0,
+        "status": "frozen",
+        "visual": "the map lights up and ships itself",
+        "visual_words": 7
+      }
+    ],
+    "captions": [
+      {
+        "end_s": 15.0,
+        "start_s": 0.0,
+        "text": "the queue stalls then moves"
+      },
+      {
+        "end_s": 30.0,
+        "start_s": 15.0,
+        "text": "a hidden map appears inside"
+      },
+      {
+        "end_s": 45.0,
+        "start_s": 30.0,
+        "text": "the map ships itself clean"
+      }
+    ],
+    "duration_s": 45.0,
+    "exports": [
+      "html",
+      "mp4",
+      "gif"
+    ],
+    "numbers": [
+      {
+        "act": "a4",
+        "id": "n1",
+        "label": "Tests",
+        "shown": "2419",
+        "source": "engine tests",
+        "value": "2419"
+      },
+      {
+        "act": "a2",
+        "id": "n2",
+        "label": "Acts",
+        "shown": "4",
+        "source": "storyboard acts",
+        "value": "4"
+      },
+      {
+        "act": "a4",
+        "id": "n3",
+        "label": "Seconds",
+        "shown": "45",
+        "source": "target_s",
+        "value": "45"
+      }
+    ],
+    "probes": [
+      {
+        "act": "a1",
+        "expect_act": "a1",
+        "passed": true,
+        "t_s": 5.0
+      },
+      {
+        "act": "a3",
+        "expect_act": "a3",
+        "passed": true,
+        "t_s": 28.0
+      },
+      {
+        "act": "a4",
+        "expect_act": "a4",
+        "passed": true,
+        "t_s": 45.0
+      }
+    ],
+    "sha256": "af87ed6ac54fab0b8159d6dc50601ba0fabb8c6f48d5ec3a3c136f12c7043045",
+    "stats": {
+      "accepted": 0,
+      "acts": 4,
+      "bad_acts": [],
+      "bad_exports": [],
+      "bad_format": [],
+      "bad_numbers": [],
+      "caption_coverage": 1.0,
+      "contact_checked": 4,
+      "coverage": 1.0,
+      "draft": [],
+      "drift": 0.0,
+      "drift_block": false,
+      "drift_warn": false,
+      "duplicate_acts": [],
+      "duplicate_label_text": {},
+      "duplicate_numbers": [],
+      "fast_captions": [],
+      "frozen": 4,
+      "frozen_changed": [],
+      "gaps": [],
+      "kind_mix": {
+        "move": 1,
+        "other": 0,
+        "pain": 1,
+        "payoff": 1,
+        "twist": 1
+      },
+      "kind_order_ok": true,
+      "mismatched": [],
+      "missing_exports": [],
+      "missing_kinds": [],
+      "motion_checked": 4,
+      "no_acts": false,
+      "no_visual": [],
+      "numbers": 3,
+      "outside": [],
+      "overlaps": [],
+      "probe_mismatches": [],
+      "probe_outside": [],
+      "probe_unknown": [],
+      "probes": 3,
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "ship_ready": true,
+      "sourced": 3,
+      "status_mix": {
+        "accepted": 0,
+        "draft": 0,
+        "frozen": 4
+      },
+      "story_long": false,
+      "story_missing": false,
+      "story_words": 12,
+      "thin_visual": [],
+      "timeline_outside": [],
+      "unchecked": [],
+      "unknown_act": [],
+      "unlabelled": [],
+      "unsorted": false,
+      "unsourced": []
+    },
+    "story": "A stalled queue moves, reveals a hidden map, and ships itself clean.",
+    "target_s": 45.0,
+    "title": "actlock-demo"
+  },
+  "sha256": "632586aac1f50890ec8f597ddb3f46bc12bdedaf5d4b1010352201237c74ba03"
+}

@@ -57,9 +57,12 @@ import math
 import re
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -107,34 +110,10 @@ BISUB_MAX_ITEMS = 65536
 _RGB = [(95, 209, 201), (150, 190, 255),
         (232, 179, 75), (200, 120, 220),
         (120, 220, 140), (240, 140, 140)]
-_NUMBERS = re.compile(r"(?<!\d)[+−-]?\d+(?:٬\d+)*(?:[.,٫]\d+)?")
-_ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫−",
-                               "01234567890123456789.-")
-_ARABIC_GROUPED = re.compile(r"[+-]?[0-9]{1,3}(?:٬[0-9]{3})+(?:\.[0-9]+)?")
+_NUMBERS = re.compile(r"\d+(?:[.,]\d+)?")
 
 
-def _number_keys(values):
-    """Compare Arabic numeral glyphs without rewriting subtitle text."""
-    result = []
-    for value in values:
-        value = value.translate(_ARABIC_DIGITS)
-        if _ARABIC_GROUPED.fullmatch(value):
-            value = value.replace("٬","")
-        result.append(value)
-    return result
-
-
-def _num(value, what):
-    """A finite JSON number as float; bool/str refuse."""
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _check_list(name, value):
@@ -260,7 +239,7 @@ def _pair_cues(source_cues, target_cues, glossary):
             "source_numbers": source["numbers"],
             "target_numbers": best["numbers"],
             "numbers_match":
-                _number_keys(source["numbers"]) == _number_keys(best["numbers"]),
+                source["numbers"] == best["numbers"],
             "glossary_hits": hits,
             "glossary_misses": misses,
             "empty_target": not best["text"],
@@ -949,9 +928,7 @@ def bisub_report(plan):
                         bisub_text, plan)
 
 
-def bisub_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("bisub", bisub_check, plan)
+bisub_text = _gate_text_fn("bisub", bisub_check)
 
 
 def bisub_coverage():
