@@ -28,7 +28,7 @@ def _changed(a,b,table):
     return greatest.point(table)
 
 
-def audit(before, after, rectangle, *, allowed_frames=None, tolerance=0):
+def audit(before, after, rectangle, *, allowed_frames=None, tolerance=0, on_violation=None):
     if type(tolerance) is not int or not 0 <= tolerance <= 31:
         raise ValueError("tolerance must be 0–31 channel levels")
     if (not isinstance(rectangle,(tuple,list)) or len(rectangle)!=4 or
@@ -64,7 +64,10 @@ def audit(before, after, rectangle, *, allowed_frames=None, tolerance=0):
         if box is not None:
             count = mask.histogram()[255]
             outside += count
-            violations.append({"frame":frame,"outside_pixels":count,"outside_bbox_xyxy":list(box)})
+            finding = {"frame": frame, "outside_pixels": count, "outside_bbox_xyxy": list(box)}
+            violations.append(finding)
+            if on_violation is not None:
+                on_violation(finding.copy(), a_img, b_img, mask)
     return {"schema":"white-rose.edit-region.v1","passed":inside>0 and not violations,
             "status":"outside_change" if violations else ("confined" if inside else "no_change"),
             "canvas":list(size),"frame_count":len(ids),"allowed_xyxy":list(rectangle),
@@ -92,3 +95,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
