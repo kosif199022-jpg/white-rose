@@ -544,7 +544,7 @@ class SpookygroupRegistryTests(unittest.TestCase):
         self.assertIn("film.spookygroup",
                       spookygroup.INFO)
         if "film.spookygroup" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 293)
+            self.assertEqual(len(core.HANDLERS), 294)
             plan = core.plan(
                 "مجموعات إجرائية أجزاء محور تمايل "
                 "spookygroup procedural sway pivot")
