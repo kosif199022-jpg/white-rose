@@ -30,15 +30,17 @@ FAKE_BLENDER = textwrap.dedent('''\
     objects = Objects()
     class Linker:
         def link(self, obj): objects.append(obj)
-    render = types.SimpleNamespace(engine="", resolution_x=0, resolution_y=0,
+    render = types.SimpleNamespace(engine="BLENDER_EEVEE_NEXT", resolution_x=0, resolution_y=0,
                                    resolution_percentage=0, filepath="")
     scene = types.SimpleNamespace(collection=types.SimpleNamespace(objects=Linker()),
                                   render=render, camera=None)
     def do_render(write_still=True):
         open(render.filepath, "wb").write(b"png")
+    class RenderEngine: pass
+    class AbstractRenderEngine(RenderEngine): pass  # no bl_idname, like Blender 4.3
     bpy = types.SimpleNamespace(
         app=types.SimpleNamespace(version_string="9.9.9 stand-in", background=True),
-        types=types.SimpleNamespace(RenderEngine=type("RenderEngine", (), {{}})),
+        types=types.SimpleNamespace(RenderEngine=RenderEngine),
         context=types.SimpleNamespace(scene=scene),
         data=types.SimpleNamespace(objects=objects,
             meshes=types.SimpleNamespace(new=lambda n: Mesh(), remove=lambda m: None),
@@ -62,9 +64,10 @@ class BlenderConnectTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.blender = fake_blender(self.tmp.name)
-
-    def tearDown(self):
-        self.tmp.cleanup()
+        self.addCleanup(self.tmp.cleanup)
+        self.stack = mock.patch.dict(os.environ, {"BLENDER": self.blender})
+        self.stack.start()
+        self.addCleanup(self.stack.stop)
 
     def test_registered(self):
         self.assertIn("film.blender_connect", core.HANDLERS)
@@ -90,7 +93,8 @@ class BlenderConnectTests(unittest.TestCase):
         bad = Path(self.tmp.name) / "broken"
         bad.write_text("#!/bin/sh\necho boom >&2\nexit 3\n")
         bad.chmod(0o755)
-        out = blender_connect.connect({"mode": "headless", "blender": str(bad), "run_test": True})
+        with mock.patch.dict(os.environ, {"BLENDER": str(bad)}):
+            out = blender_connect.connect({"mode": "headless", "run_test": True})
         self.assertFalse(out["ready"])
         self.assertIn("boom", out["check"]["error"])
 
@@ -109,9 +113,17 @@ class BlenderConnectTests(unittest.TestCase):
             out = blender_connect.connect({"mode": "mcp", "port": port})
         finally:
             server.close()
-        self.assertTrue(out["ready"])
-        self.assertEqual(out["route"], "mcp")
+        self.assertFalse(out["ready"])
+        self.assertIsNone(out["route"])
+        self.assertEqual(out["steps"][1]["state"], "unverified")
         self.assertIn("claude_code", out["mcp_register"])
+
+    def test_payload_cannot_select_program_to_run(self):
+        with mock.patch.object(blender_connect, "run_check") as runner:
+            with self.assertRaisesRegex(ValueError, "host environment"):
+                blender_connect.connect({"mode": "headless", "blender": sys.executable,
+                                         "run_test": True})
+            runner.assert_not_called()
 
     def test_file_bridge_never_started(self):
         out = blender_connect.connect({"mode": "auto", "blender": self.blender})

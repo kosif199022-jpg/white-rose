@@ -25,10 +25,24 @@ def main():
         report["blender_version"] = bpy.app.version_string
         report["background"] = bool(bpy.app.background)
         report["checks"].append({"id": "bpy-import", "ok": True})
-        engines = sorted({e.bl_idname for e in bpy.types.RenderEngine.__subclasses__()}
-                         | {"BLENDER_WORKBENCH", "CYCLES"})
-        report["engines"] = engines
+        # Registered engines can include abstract classes without bl_idname.
         scene = bpy.context.scene
+        active = scene.render.engine
+        engines = []
+        try:
+            for candidate in sorted({active, "BLENDER_WORKBENCH", "CYCLES",
+                                     "BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"}):
+                if not candidate:
+                    continue
+                try:
+                    scene.render.engine = candidate
+                except (TypeError, ValueError):
+                    continue
+                if scene.render.engine == candidate:
+                    engines.append(candidate)
+        finally:
+            scene.render.engine = active
+        report["engines"] = engines
         before = len(bpy.data.objects)
         mesh = bpy.data.meshes.new("wr_check_mesh")
         verts = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
