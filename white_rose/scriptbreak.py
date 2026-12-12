@@ -53,6 +53,9 @@ import json
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_text as _gate_text
@@ -123,16 +126,7 @@ SCRIPTBREAK_DAY_NIGHT = ("DAY", "NIGHT", "DAWN",
                          "AFTERNOON", "EVENING")
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def scriptbreak_compile(title, scenes, characters,

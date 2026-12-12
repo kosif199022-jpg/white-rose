@@ -55,6 +55,9 @@ white_rose لم يجد شيئًا): ``film.poseguide``
 import math
 
 from .gate_report import gate_plan as _gate_plan
+from .gate_report import \
+    gate_num_finite_named as \
+    _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
 from .gate_report import gate_text as _gate_text
@@ -139,16 +142,7 @@ RIGBRIDGE_FORMATS = ("spine_json", "spine_binary",
                      "png_seq")
 
 
-def _num(value, what):
-    if isinstance(value, bool) \
-            or not isinstance(value, (int, float)):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError(
-            "%s must be a finite number" % what)
-    return number
+_num = _gate_num_finite_named
 
 
 def _state(bones, slots, skins, animations,
