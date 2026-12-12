@@ -59,7 +59,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1123,10 +1123,9 @@ def truedoc_check(plan):
                        truedoc_coverage, plan)
 
 
-def truedoc_report(plan):
-    """نتيجة البوابة + عدّات لكل كود لفيلم واحد."""
-    return _gate_report(truedoc_check, truedoc_text,
-                        plan)
+truedoc_report = _gate_report_fn(
+    "truedoc", truedoc_check,
+    doc="نتيجة البوابة + عدّات لكل كود لفيلم واحد.")
 
 
 truedoc_text = _gate_text_fn("truedoc",

@@ -41,7 +41,7 @@ import hashlib
 import io
 import json
 import math
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -621,9 +621,9 @@ def strokeir_check(plan):
                        strokeir_coverage, plan)
 
 
-def strokeir_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(strokeir_check, strokeir_text, plan)
+strokeir_report = _gate_report_fn(
+    "strokeir", strokeir_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 strokeir_text = _gate_text_fn("strokeir",

@@ -38,7 +38,7 @@ import hashlib
 import json
 import math
 from .numeric import gate_is_finite_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -381,9 +381,9 @@ def vad_check(plan):
                        vad_coverage, plan, ready_prefix="vad", plan_name="vad")
 
 
-def vad_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل تقسيم واحد."""
-    return _gate_report(vad_check, vad_text, plan)
+vad_report = _gate_report_fn(
+    "vad", vad_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل تقسيم واحد.")
 
 
 vad_text = _gate_text_fn("vad",

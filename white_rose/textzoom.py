@@ -66,7 +66,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -850,10 +850,7 @@ def textzoom_check(plan):
                        textzoom_coverage, plan)
 
 
-def textzoom_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(textzoom_check,
-                        textzoom_text, plan)
+textzoom_report = _gate_report_fn("textzoom", textzoom_check)
 
 
 textzoom_text = _gate_text_fn("textzoom", textzoom_check)

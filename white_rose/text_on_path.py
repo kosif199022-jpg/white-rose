@@ -44,7 +44,7 @@ import hashlib
 import json
 import math
 from .numeric import gate_is_finite_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -377,9 +377,9 @@ def text_on_path_check(plan):
                        text_on_path_coverage, plan)
 
 
-def text_on_path_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل تخطيط واحد."""
-    return _gate_report(text_on_path_check, text_on_path_text, plan)
+text_on_path_report = _gate_report_fn(
+    "text_on_path", text_on_path_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل تخطيط واحد.")
 
 
 text_on_path_text = _gate_text_fn("text_on_path",

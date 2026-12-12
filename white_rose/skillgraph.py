@@ -22,7 +22,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_apply_accepted as _gate_apply_accepted
 from .gate_report import gate_evaluate as _gate_evaluate
@@ -317,8 +317,9 @@ def skillgraph_check(plan):
                        skillgraph_coverage, plan)
 
 
-def skillgraph_report(plan):
-    return _gate_report(skillgraph_check, skillgraph_text, plan)
+skillgraph_report = _gate_report_fn(
+    "skillgraph", skillgraph_check,
+    doc=None)
 
 
 skillgraph_text = _gate_text_fn(

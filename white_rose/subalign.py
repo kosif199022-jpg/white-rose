@@ -46,7 +46,7 @@ from functools import lru_cache
 
 from .arabic_fold import arabic_fold
 from .numeric import gate_num_finite
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -639,9 +639,9 @@ def subalign_check(plan):
                        subalign_coverage, plan)
 
 
-def subalign_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(subalign_check, subalign_text, plan)
+subalign_report = _gate_report_fn(
+    "subalign", subalign_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 subalign_text = _gate_text_fn("subalign",

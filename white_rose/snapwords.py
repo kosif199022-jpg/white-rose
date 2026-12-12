@@ -39,7 +39,7 @@ import hashlib
 import io
 import json
 from .numeric import gate_num_finite
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -547,9 +547,9 @@ def snapwords_check(plan):
                        snapwords_coverage, plan)
 
 
-def snapwords_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(snapwords_check, snapwords_text, plan)
+snapwords_report = _gate_report_fn(
+    "snapwords", snapwords_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 snapwords_text = _gate_text_fn("snapwords",

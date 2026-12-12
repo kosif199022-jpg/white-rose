@@ -55,7 +55,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1177,10 +1177,9 @@ def stagetime_check(plan):
                        stagetime_coverage, plan)
 
 
-def stagetime_report(plan):
-    """Gate result + per-code counts for one film."""
-    return _gate_report(stagetime_check, stagetime_text,
-                        plan)
+stagetime_report = _gate_report_fn(
+    "stagetime", stagetime_check,
+    doc="Gate result + per-code counts for one film.")
 
 
 stagetime_text = _gate_text_fn("stagetime", stagetime_check)

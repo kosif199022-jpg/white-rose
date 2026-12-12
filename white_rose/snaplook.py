@@ -37,7 +37,7 @@ import hashlib
 import io
 import json
 from xml.sax.saxutils import escape as _xml_escape
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -494,10 +494,7 @@ def snaplook_check(plan):
                        snaplook_coverage, plan)
 
 
-def snaplook_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(snaplook_check, snaplook_text,
-                        plan)
+snaplook_report = _gate_report_fn("snaplook", snaplook_check)
 
 
 snaplook_text = _gate_text_fn("snaplook", snaplook_check)
