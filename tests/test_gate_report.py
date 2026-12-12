@@ -57,7 +57,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 151)
+        self.assertEqual(delegates, 152)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -82,7 +82,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 157)
+        self.assertEqual(delegates, 158)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -124,7 +124,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 147)
+        self.assertEqual(delegates, 148)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +183,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 149)
+        self.assertEqual(delegates, 150)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -299,7 +299,7 @@ class GateReportTests(unittest.TestCase):
         # morph and project-bible inline) delegate
         # via the wording parameter; deadcode and
         # tinyvoca already delegated errors_first.
-        self.assertEqual(delegates, 156)
+        self.assertEqual(delegates, 157)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -439,7 +439,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 149)
+        self.assertEqual(delegates, 150)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -459,7 +459,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_coverage(")
-        self.assertEqual(delegates, 162)
+        self.assertEqual(delegates, 163)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -504,7 +504,7 @@ class GateReportTests(unittest.TestCase):
                 "add = _gate_finding_adder_declared"
                 "(findings)")
         self.assertEqual(required, 39)
-        self.assertEqual(declared, 111)
+        self.assertEqual(declared, 112)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -544,7 +544,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_normalise(")
-        self.assertEqual(delegates, 102)
+        self.assertEqual(delegates, 103)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
