@@ -1,0 +1,424 @@
+{
+ "capabilities": 352,
+ "clipchat_failure": {
+  "by_code": {
+   "clipchat-bad-edit": 1,
+   "clipchat-licence": 1
+  },
+  "clipchat_ready": false,
+  "clipchat_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "ranking",
+    "framing",
+    "deadair",
+    "postpack",
+    "chatedits",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, preset, source duration and contract-only licence dec",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "score computed from hook + laughter + loud + chat signals; b",
+     "stage": "ranking",
+     "status": "covered"
+    },
+    {
+     "note": "virtual-camera keyframes keep the speaker inside the 9:16 cr",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "dead-air cuts inside each clip are accounted: kept + cut equ",
+     "stage": "deadair",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip carries cover, title, distinct A/B title,",
+     "stage": "postpack",
+     "status": "covered"
+    },
+    {
+     "note": "chat edit ops form an undoable hash chain; every op names it",
+     "stage": "chatedits",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "candidates": 5,
+   "dead_air_cut_s": 6.0,
+   "edits": 0,
+   "mean_score": 79.625,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "clipchat-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (hajdu-patrik/clippy, MIT per README; reaction-ranked moments, virtual camera, dead-air cut, post pack, chat edits; house pattern contract-only, host app outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "clipchat-bad-edit",
+    "guarantee": "chatedits",
+    "hint": "every chat edit names a selected clip and an ask",
+    "message": "chat edit problems ['bad-edit-op']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "clipchat: 2 error(s), 0 warning(s), clipchat_ready=False — BLOCKED\nclipchat-licence [error] licence 'MIT' is not contract-only (hajdu-patrik/clippy, MIT per README; reaction-ranked moments, virtual camera, dead-air cut, post pack, chat edits; house pattern contract-only, host app outside, no code or text copied)\nclipchat-bad-edit [error] chat edit problems ['bad-edit-op']",
+  "waived": [],
+  "warnings": 0
+ },
+ "clipchat_success": {
+  "by_code": {},
+  "clipchat_ready": true,
+  "clipchat_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "ranking",
+    "framing",
+    "deadair",
+    "postpack",
+    "chatedits",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, preset, source duration and contract-only licence dec",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "score computed from hook + laughter + loud + chat signals; b",
+     "stage": "ranking",
+     "status": "covered"
+    },
+    {
+     "note": "virtual-camera keyframes keep the speaker inside the 9:16 cr",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "dead-air cuts inside each clip are accounted: kept + cut equ",
+     "stage": "deadair",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip carries cover, title, distinct A/B title,",
+     "stage": "postpack",
+     "status": "covered"
+    },
+    {
+     "note": "chat edit ops form an undoable hash chain; every op names it",
+     "stage": "chatedits",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "candidates": 5,
+   "dead_air_cut_s": 6.0,
+   "edits": 1,
+   "mean_score": 79.625,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "clipchat: 0 error(s), 0 warning(s), clipchat_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "clipchat_warnings": {
+  "by_code": {
+   "clipchat-no-chat-edits": 1
+  },
+  "clipchat_ready": true,
+  "clipchat_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "ranking",
+    "framing",
+    "deadair",
+    "postpack",
+    "chatedits",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, preset, source duration and contract-only licence dec",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "score computed from hook + laughter + loud + chat signals; b",
+     "stage": "ranking",
+     "status": "covered"
+    },
+    {
+     "note": "virtual-camera keyframes keep the speaker inside the 9:16 cr",
+     "stage": "framing",
+     "status": "covered"
+    },
+    {
+     "note": "dead-air cuts inside each clip are accounted: kept + cut equ",
+     "stage": "deadair",
+     "status": "covered"
+    },
+    {
+     "note": "each selected clip carries cover, title, distinct A/B title,",
+     "stage": "postpack",
+     "status": "covered"
+    },
+    {
+     "note": "chat edit ops form an undoable hash chain; every op names it",
+     "stage": "chatedits",
+     "status": "covered"
+    },
+    {
+     "note": "the selected set is really rendered locally as a 9:16 contac",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "candidates": 5,
+   "dead_air_cut_s": 6.0,
+   "edits": 0,
+   "mean_score": 79.625,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "clipchat-no-chat-edits",
+    "guarantee": "chatedits",
+    "hint": "ask at least one chat edit, or waive with a reason",
+    "message": "no chat edit pass declared for 2 selected clips",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "clipchat: 0 error(s), 1 warning(s), clipchat_ready=True — SHIPS\nclipchat-no-chat-edits [warning] no chat edit pass declared for 2 selected clips",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "edit_base": "bfbd5bd6ed61dc560c1c0b9cb452c95f617ebf9dde5b1e874553b5ab875122a0",
+  "edit_chain": [
+   {
+    "ask": "tighten the captions",
+    "clip": "b",
+    "hash": "e34ec8c0888aa0360f03859d244a5d71396f814dce32e18656023ed41109b680",
+    "prev": "bfbd5bd6ed61dc560c1c0b9cb452c95f617ebf9dde5b1e874553b5ab875122a0"
+   }
+  ],
+  "edit_head": "e34ec8c0888aa0360f03859d244a5d71396f814dce32e18656023ed41109b680",
+  "height": 960,
+  "kind": "clipchat-compile",
+  "policy": {
+   "max_clips": 5,
+   "max_s": 60.0,
+   "min_s": 10.0,
+   "min_score": 50.0
+  },
+  "preset": "podcast",
+  "rejected": [
+   {
+    "id": "a",
+    "reason": "overlaps-selected",
+    "score": 81.0
+   },
+   {
+    "id": "d",
+    "reason": "below-min-score",
+    "score": 15.5
+   },
+   {
+    "id": "e",
+    "reason": "too-long",
+    "score": null
+   }
+  ],
+  "render_sha256": "f70996644840bdbdd771b1eaa3da3029fa2194968a01dc08f9adf57ba9e7014b",
+  "selected": [
+   {
+    "camera": [
+     {
+      "cx": 0.5,
+      "cy": 0.5,
+      "scale": 1.6,
+      "t_s": 120.0
+     },
+     {
+      "cx": 0.55,
+      "cy": 0.5,
+      "scale": 1.8,
+      "t_s": 137.5
+     },
+     {
+      "cx": 0.5,
+      "cy": 0.45,
+      "scale": 1.6,
+      "t_s": 155.0
+     }
+    ],
+    "deadair": {
+     "cut_s": 3.0,
+     "kept_s": 32.0,
+     "problems": [],
+     "segments": 3
+    },
+    "duration_s": 35.0,
+    "end_s": 155.0,
+    "framing": "speaker",
+    "id": "b",
+    "postpack": {
+     "cover": "cover-Clip b.png",
+     "description": "desc Clip b",
+     "hashtags": [
+      "#shorts",
+      "#clip"
+     ],
+     "post_text": "Clip b #shorts",
+     "question": "what would you do?",
+     "title": "Clip b",
+     "title_b": "Clip b (alt)"
+    },
+    "score": 92.75,
+    "signals": {
+     "chat": 90.0,
+     "hook": 95.0,
+     "laughter": 90.0,
+     "loud": 90.0
+    },
+    "start_s": 120.0
+   },
+   {
+    "camera": [
+     {
+      "cx": 0.5,
+      "cy": 0.5,
+      "scale": 1.6,
+      "t_s": 300.0
+     },
+     {
+      "cx": 0.55,
+      "cy": 0.5,
+      "scale": 1.8,
+      "t_s": 320.0
+     },
+     {
+      "cx": 0.5,
+      "cy": 0.45,
+      "scale": 1.6,
+      "t_s": 340.0
+     }
+    ],
+    "deadair": {
+     "cut_s": 3.0,
+     "kept_s": 37.0,
+     "problems": [],
+     "segments": 3
+    },
+    "duration_s": 40.0,
+    "end_s": 340.0,
+    "framing": "speaker",
+    "id": "c",
+    "postpack": {
+     "cover": "cover-Clip c.png",
+     "description": "desc Clip c",
+     "hashtags": [
+      "#shorts",
+      "#clip"
+     ],
+     "post_text": "Clip c #shorts",
+     "question": "what would you do?",
+     "title": "Clip c",
+     "title_b": "Clip c (alt)"
+    },
+    "score": 66.5,
+    "signals": {
+     "chat": 40.0,
+     "hook": 80.0,
+     "laughter": 60.0,
+     "loud": 50.0
+    },
+    "start_s": 300.0
+   }
+  ],
+  "sha256": "726855dcfdc0fec59ef6bcfb9023231aaabc6b34158742d76c9adc8c3bc14fdd",
+  "source_duration_s": 1800.0,
+  "stats": {
+   "candidates": 5,
+   "dead_air_cut_s": 6.0,
+   "duplicate_ids": [],
+   "edit_problems": [],
+   "edits": 1,
+   "kept_s": 69.0,
+   "mean_score": 79.625,
+   "rejected": 3,
+   "selected": 2,
+   "ship_ready": true
+  },
+  "title": "clipchat-demo",
+  "width": 540
+ },
+ "sha256": "690fbc15142ede3020a56c8b8f52de5f4eba30c593068c237191be048af886a3"
+}

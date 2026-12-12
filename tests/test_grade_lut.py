@@ -263,7 +263,7 @@ class GateTests(unittest.TestCase):
 class HandlerTests(unittest.TestCase):
     def test_registered_in_core(self):
         self.assertIn("film.grade_lut", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 349)
+        self.assertEqual(len(core.HANDLERS), 352)
 
     def test_handler_bake_mode_returns_cube(self):
         result = core.execute("film.grade_lut", {

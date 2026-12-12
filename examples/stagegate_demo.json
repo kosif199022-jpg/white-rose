@@ -1,0 +1,457 @@
+{
+ "capabilities": 352,
+ "sample_application": {
+  "audio": {
+   "attribution": "Artist - Track",
+   "bars": 8,
+   "licence": "CC BY"
+  },
+  "beats": [
+   {
+    "end_s": 2.5,
+    "kind": "hook",
+    "sentence": "s1",
+    "start_s": 0.0
+   },
+   {
+    "end_s": 15.0,
+    "kind": "body",
+    "sentence": "s2",
+    "start_s": 2.5
+   },
+   {
+    "end_s": 30.0,
+    "kind": "body",
+    "sentence": "s3",
+    "start_s": 15.0
+   }
+  ],
+  "duration_s": 30.0,
+  "height": 960,
+  "hooks": [
+   {
+    "id": "h1",
+    "recommended": false,
+    "score": 71.0,
+    "text": "hook one"
+   },
+   {
+    "id": "h2",
+    "recommended": true,
+    "score": 90.75,
+    "text": "hook two"
+   },
+   {
+    "id": "h3",
+    "recommended": false,
+    "score": 60.0,
+    "text": "hook three"
+   },
+   {
+    "id": "h4",
+    "recommended": false,
+    "score": 74.0,
+    "text": "hook four"
+   },
+   {
+    "id": "h5",
+    "recommended": false,
+    "score": 64.0,
+    "text": "hook five"
+   },
+   {
+    "id": "h6",
+    "recommended": false,
+    "score": 83.75,
+    "text": "hook six"
+   }
+  ],
+  "kind": "stagegate-compile",
+  "policy": {
+   "min_hooks": 5
+  },
+  "render_sha256": "a6ded5300c76975a648d1ef8b6d40d096bc3af9c279f6552754d86a293096921",
+  "sha256": "16d25b5970a927c0b7525e9d5d19da23810de777f00d0beb2dcc113e2b2b6576",
+  "stages": [
+   {
+    "approved": false,
+    "artifact_sha256": "7057dddbe0cd787e190a2456efc99d51d7e4b2d15bd1a38d9d6c977609f7bb21",
+    "done": true,
+    "stage": "research"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "2dd12473555ab30d578c0c9943b23335bf01de10f1b5c87b4a72831672906b44",
+    "done": true,
+    "stage": "hook"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "cbebfb87367e030e86709cb17ac07fabfcc761505eb667250d07011e4c63716b",
+    "done": true,
+    "stage": "script"
+   },
+   {
+    "approved": false,
+    "artifact_sha256": "483cba0c414f34f6b80b27d55faa61976dac2ecf5baf086474165bb65e3aa7a9",
+    "done": true,
+    "stage": "footage"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "2c074c0898d1c3778af3ac02ba13f24185fbf9971eb1bb12afb6bbe68c2096d7",
+    "done": true,
+    "stage": "edit"
+   },
+   {
+    "approved": false,
+    "artifact_sha256": "0a0aefe04e5aba3325222b60a757ccc8b9d4423a1113eafff959758befbcd167",
+    "done": true,
+    "stage": "broll"
+   },
+   {
+    "approved": false,
+    "artifact_sha256": "05e044a20fcb075d36a730efa53ea67cf3fb5fe8748ecf4d8f28f01ff2de27be",
+    "done": true,
+    "stage": "sound"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "e495cdbca822698d4fbe9ee4f21275619b6f269b08c6c3afaffdb7ab5ec770c7",
+    "done": true,
+    "stage": "cover"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "f70dd729cf17302a519b53dcf4cb009e4427d29fbc687f72a4207485dacdf863",
+    "done": true,
+    "stage": "caption"
+   },
+   {
+    "approved": true,
+    "artifact_sha256": "d4edacfbd3cd3d8485b3abc3615d69bf649908f2d888cce15b30ee331dbb2158",
+    "done": true,
+    "stage": "schedule"
+   }
+  ],
+  "stats": {
+   "beats": 3,
+   "best_hook": "h2",
+   "best_hook_score": 90.75,
+   "done": 10,
+   "hooks": 6,
+   "problems": {
+    "approval": [],
+    "audio": [],
+    "beats": [],
+    "hooks": [],
+    "stage": [],
+    "takes": []
+   },
+   "sentences": 2,
+   "ship_ready": true,
+   "stages": 10
+  },
+  "takes": [
+   {
+    "best": "t2",
+    "chosen": "t2",
+    "in_s": 40.0,
+    "out_s": 43.0,
+    "score": 92.0,
+    "sentence": "s1"
+   },
+   {
+    "best": "t3",
+    "chosen": "t3",
+    "in_s": 5.0,
+    "out_s": 18.0,
+    "score": 88.0,
+    "sentence": "s2"
+   }
+  ],
+  "title": "stagegate-demo",
+  "width": 540
+ },
+ "sha256": "bbda27ff5042597ce5f045cf3e3cc8eede8291679a8f2d1e7ac6f1824b42b3fd",
+ "stagegate_failure": {
+  "by_code": {
+   "stagegate-approval": 1,
+   "stagegate-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "stages",
+    "approval",
+    "hooks",
+    "beats",
+    "takes",
+    "audio",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, duration and contract-only licence declared; a claime",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "all ten stages present in pipeline order, each done with a h",
+     "stage": "stages",
+     "status": "covered"
+    },
+    {
+     "note": "every taste stage (hook/script/edit/cover/caption/schedule) ",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "at least five hooks scored on curiosity/clarity/promise, wei",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "the beat map tiles the duration exactly, each beat names its",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "each sentence's chosen take is the best scored audited cut (",
+     "stage": "takes",
+     "status": "covered"
+    },
+    {
+     "note": "music/SFX licence is known (CC0/CC BY/CC BY-SA/Pixabay/own),",
+     "stage": "audio",
+     "status": "covered"
+    },
+    {
+     "note": "the stage board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 2,
+  "facts": {
+   "beats": 3,
+   "best_hook": "h2",
+   "best_hook_score": 90.75,
+   "done": 10,
+   "hooks": 6,
+   "sentences": 2,
+   "ship_ready": false,
+   "stages": 10
+  },
+  "findings": [
+   {
+    "code": "stagegate-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'Apache-2.0' is not contract-only (euri16/ai-skills, Apache-2.0; staged short-video pipeline, scored hooks, beat map, best take, licensed audio, human taste approvals; house pattern contract-only, host skills outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "stagegate-approval",
+    "guarantee": "approval",
+    "hint": "a human approves every taste stage; schedule last",
+    "message": "approval problems ['cover-not-approved', 'schedule-before-approvals']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "stagegate_ready": false,
+  "stagegate_verified": true,
+  "text": "stagegate: 2 error(s), 0 warning(s), stagegate_ready=False — BLOCKED\nstagegate-licence [error] licence 'Apache-2.0' is not contract-only (euri16/ai-skills, Apache-2.0; staged short-video pipeline, scored hooks, beat map, best take, licensed audio, human taste approvals; house pattern contract-only, host skills outside, no code or text copied)\nstagegate-approval [error] approval problems ['cover-not-approved', 'schedule-before-approvals']",
+  "waived": [],
+  "warnings": 0
+ },
+ "stagegate_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "stages",
+    "approval",
+    "hooks",
+    "beats",
+    "takes",
+    "audio",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, duration and contract-only licence declared; a claime",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "all ten stages present in pipeline order, each done with a h",
+     "stage": "stages",
+     "status": "covered"
+    },
+    {
+     "note": "every taste stage (hook/script/edit/cover/caption/schedule) ",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "at least five hooks scored on curiosity/clarity/promise, wei",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "the beat map tiles the duration exactly, each beat names its",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "each sentence's chosen take is the best scored audited cut (",
+     "stage": "takes",
+     "status": "covered"
+    },
+    {
+     "note": "music/SFX licence is known (CC0/CC BY/CC BY-SA/Pixabay/own),",
+     "stage": "audio",
+     "status": "covered"
+    },
+    {
+     "note": "the stage board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 3,
+   "best_hook": "h2",
+   "best_hook_score": 90.75,
+   "done": 10,
+   "hooks": 6,
+   "sentences": 2,
+   "ship_ready": true,
+   "stages": 10
+  },
+  "findings": [],
+  "ok": true,
+  "stagegate_ready": true,
+  "stagegate_verified": true,
+  "text": "stagegate: 0 error(s), 0 warning(s), stagegate_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "stagegate_warnings": {
+  "by_code": {
+   "stagegate-hook-margin": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "declared",
+    "stages",
+    "approval",
+    "hooks",
+    "beats",
+    "takes",
+    "audio",
+    "rendered",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title, duration and contract-only licence declared; a claime",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "all ten stages present in pipeline order, each done with a h",
+     "stage": "stages",
+     "status": "covered"
+    },
+    {
+     "note": "every taste stage (hook/script/edit/cover/caption/schedule) ",
+     "stage": "approval",
+     "status": "covered"
+    },
+    {
+     "note": "at least five hooks scored on curiosity/clarity/promise, wei",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "the beat map tiles the duration exactly, each beat names its",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "each sentence's chosen take is the best scored audited cut (",
+     "stage": "takes",
+     "status": "covered"
+    },
+    {
+     "note": "music/SFX licence is known (CC0/CC BY/CC BY-SA/Pixabay/own),",
+     "stage": "audio",
+     "status": "covered"
+    },
+    {
+     "note": "the stage board is really rendered locally and hashed",
+     "stage": "rendered",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 3,
+   "best_hook": "h2",
+   "best_hook_score": 90.75,
+   "done": 10,
+   "hooks": 6,
+   "sentences": 2,
+   "ship_ready": true,
+   "stages": 10
+  },
+  "findings": [
+   {
+    "code": "stagegate-hook-margin",
+    "guarantee": "hooks",
+    "hint": "review the runner-up hook before locking the taste decision",
+    "message": "best hook wins by only 1.00 points",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "stagegate_ready": true,
+  "stagegate_verified": true,
+  "text": "stagegate: 0 error(s), 1 warning(s), stagegate_ready=True — SHIPS\nstagegate-hook-margin [warning] best hook wins by only 1.00 points",
+  "waived": [],
+  "warnings": 1
+ }
+}

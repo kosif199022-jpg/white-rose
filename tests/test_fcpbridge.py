@@ -573,7 +573,7 @@ class FcpbridgeRegistryTests(unittest.TestCase):
         self.assertIn("film.fcpbridge",
                       fcpbridge.HANDLERS)
         self.assertIn("film.fcpbridge", fcpbridge.INFO)
-        self.assertEqual(len(core.HANDLERS), 349)
+        self.assertEqual(len(core.HANDLERS), 352)
         plan_dict = core.plan(
             "جسر FCPXML زمن كسري دفتر كتابات "
             "fcpbridge fcp-mcp-server")

@@ -527,7 +527,7 @@ class FlabridgeRegistryTests(unittest.TestCase):
         self.assertIn("film.flabridge",
                       flabridge.INFO)
         if "film.flabridge" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 349)
+            self.assertEqual(len(core.HANDLERS), 352)
             plan = core.plan(
                 "جسر توافق تبادل صيغة أصلية عناصر "
                 "مدعوم مقرّب محذوف رحلة عودة "
