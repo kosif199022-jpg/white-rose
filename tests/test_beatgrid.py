@@ -516,7 +516,7 @@ class BeatgridRegistryTests(unittest.TestCase):
         self.assertIn("film.beatgrid", beatgrid.HANDLERS)
         self.assertIn("film.beatgrid", beatgrid.INFO)
         if "film.beatgrid" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 294)
+            self.assertEqual(len(core.HANDLERS), 295)
             plan = core.plan(
                 "شبكة إيقاع ريل محركين قطع نبضة "
                 "موسيقى مخفضة صوت كلمة مفتاحية غلاف "
