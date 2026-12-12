@@ -1,0 +1,20 @@
+{
+ "bindings": 167,
+ "capabilities": 326,
+ "delegating_bodies_remaining": 0,
+ "doc_flavours": {
+  "arabic": 51,
+  "english_default": 57,
+  "english_other": 52,
+  "none": 7
+ },
+ "equivalence_fingerprint_sha256": "4d550764056cb762f5fe6324f0a3ae3eb7ffb4bd0919d5c33fa2f4e2ac077cac",
+ "equivalence_scope": "167 bound *_report functions x empty/junk plans (output or exception type+message) + __name__/__qualname__/__module__/__doc__; identical before/after the fold",
+ "kind": "gate_report_factory_audit",
+ "note": "audit refactor, no new capability; the 167 delegating gate *_report bodies (def + docstring + return _gate_report(...)) collapse into gate_report.gate_report_fn bindings preserving name, docstring (English/Arabic/none) and module exactly, check/text resolved by name at call time; differently-shaped reports stay separate in their modules as in the Pen",
+ "pen_bindings": 185,
+ "pen_delta": "7b361e1..60d3efd",
+ "pen_run": 192,
+ "report_implementations": 1,
+ "sha256": "1962a63bc817e1de477c9266b4a0527fc18f863188d960c27127580e982e2856"
+}
