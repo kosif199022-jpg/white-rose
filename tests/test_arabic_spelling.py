@@ -277,7 +277,7 @@ class HandlerTests(unittest.TestCase):
 
     def test_registered_and_planned(self):
         self.assertIn("film.arabic_spell", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 345)
+        self.assertEqual(len(core.HANDLERS), 347)
         plan = core.plan("تصحيح إملاء عربي للنص")
         self.assertIn("film.arabic_spell",
                       [s["id"] for s in plan["steps"]])
