@@ -486,7 +486,7 @@ class ShootcalRegistryTests(unittest.TestCase):
         self.assertIn("film.shootcal", shootcal.HANDLERS)
         self.assertIn("film.shootcal", shootcal.INFO)
         if "film.shootcal" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 323)
+            self.assertEqual(len(core.HANDLERS), 326)
             plan = core.plan(
                 "تقويم تصوير أيام مشاهد تمثيل معالم "
                 "shootcal shoot calendar days scenes "
