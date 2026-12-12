@@ -534,7 +534,7 @@ class CodeframeRegistryTests(unittest.TestCase):
         self.assertIn("film.codeframe",
                       codeframe.INFO)
         if "film.codeframe" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 381)
+            self.assertEqual(len(core.HANDLERS), 382)
             plan = core.plan(
                 "إطار كود مشاهد معاينة تصدير تكافؤ "
                 "مدعوم مقرّب محذوف ألفا codeframe "
