@@ -58,6 +58,10 @@ optional, `[]` a list, `{}` an object, `|` an alternative payload shape),
 Payload files are limited to 2 MB. Results print as JSON on stdout; inputs are
 never modified.
 
+Book knowledge: `knowledge/rules/` holds 29,842 rules/ideas converted in our
+own wording from the counted Living Pen book lessons (no book text); search
+them with capability `think.book_rules` (`query, domain?, type?, limit?`).
+
 ## Film styles, Blender step 0 and all programming languages
 
 - **Film styles made in code:** `film.style_library` lists 12 original
