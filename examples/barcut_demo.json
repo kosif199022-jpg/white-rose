@@ -1,0 +1,564 @@
+{
+ "barcut_failure": {
+  "barcut_ready": false,
+  "barcut_verified": true,
+  "by_code": {
+   "barcut-licence": 1,
+   "barcut-uncited-line": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "facts",
+    "alignment",
+    "cuts",
+    "music",
+    "pipeline",
+    "edition",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script line cites verified facts with a declared sourc",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "forced alignment: words ordered, confidence >= 0.8, reveals ",
+     "stage": "alignment",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the duration and every cut lands within one fram",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "music is spliced only at bar boundaries, bars fill the durat",
+     "stage": "music",
+     "status": "covered"
+    },
+    {
+     "note": "stages run facts..social in order, each with a hashed artifa",
+     "stage": "pipeline",
+     "status": "covered"
+    },
+    {
+     "note": "style edition declared with open-licensed fonts; a restyle i",
+     "stage": "edition",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -15..-13 LUFS peak <= -1, hashed master mp4 plus a ",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "bars": 6.0,
+   "scenes": 3,
+   "ship_ready": false,
+   "stages": 13,
+   "words": 18
+  },
+  "findings": [
+   {
+    "code": "barcut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (bestagentkits/motion-video-skill, MIT; beat-cut contract; house pattern contract-only, host/agent/providers/renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "barcut-uncited-line",
+    "guarantee": "facts",
+    "hint": "cite fact_ids on every line",
+    "message": "script lines without verified citations ['Uncited claim']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "barcut: 2 error(s), 0 warning(s), barcut_ready=False — BLOCKED\nbarcut-licence [error] licence 'MIT' is not contract-only (bestagentkits/motion-video-skill, MIT; beat-cut contract; house pattern contract-only, host/agent/providers/renderer outside, no code or text copied)\nbarcut-uncited-line [error] script lines without verified citations ['Uncited claim']",
+  "waived": [],
+  "warnings": 0
+ },
+ "barcut_success": {
+  "barcut_ready": true,
+  "barcut_verified": true,
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "facts",
+    "alignment",
+    "cuts",
+    "music",
+    "pipeline",
+    "edition",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script line cites verified facts with a declared sourc",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "forced alignment: words ordered, confidence >= 0.8, reveals ",
+     "stage": "alignment",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the duration and every cut lands within one fram",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "music is spliced only at bar boundaries, bars fill the durat",
+     "stage": "music",
+     "status": "covered"
+    },
+    {
+     "note": "stages run facts..social in order, each with a hashed artifa",
+     "stage": "pipeline",
+     "status": "covered"
+    },
+    {
+     "note": "style edition declared with open-licensed fonts; a restyle i",
+     "stage": "edition",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -15..-13 LUFS peak <= -1, hashed master mp4 plus a ",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "bars": 6.0,
+   "scenes": 3,
+   "ship_ready": true,
+   "stages": 13,
+   "words": 18
+  },
+  "findings": [],
+  "ok": true,
+  "text": "barcut: 0 error(s), 0 warning(s), barcut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "barcut_warnings": {
+  "barcut_ready": true,
+  "barcut_verified": true,
+  "by_code": {
+   "barcut-low-confidence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "facts",
+    "alignment",
+    "cuts",
+    "music",
+    "pipeline",
+    "edition",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every script line cites verified facts with a declared sourc",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "forced alignment: words ordered, confidence >= 0.8, reveals ",
+     "stage": "alignment",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the duration and every cut lands within one fram",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "music is spliced only at bar boundaries, bars fill the durat",
+     "stage": "music",
+     "status": "covered"
+    },
+    {
+     "note": "stages run facts..social in order, each with a hashed artifa",
+     "stage": "pipeline",
+     "status": "covered"
+    },
+    {
+     "note": "style edition declared with open-licensed fonts; a restyle i",
+     "stage": "edition",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -15..-13 LUFS peak <= -1, hashed master mp4 plus a ",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "bars": 6.0,
+   "scenes": 3,
+   "ship_ready": true,
+   "stages": 13,
+   "words": 18
+  },
+  "findings": [
+   {
+    "code": "barcut-low-confidence",
+    "guarantee": "alignment",
+    "hint": "re-align or hand-check those words",
+    "message": "alignment words under 0.8 confidence ['The']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "barcut: 0 error(s), 1 warning(s), barcut_ready=True — SHIPS\nbarcut-low-confidence [warning] alignment words under 0.8 confidence ['The']",
+  "waived": [],
+  "warnings": 1
+ },
+ "capabilities": 342,
+ "sample_application": {
+  "alignment": [
+   {
+    "confidence": 0.95,
+    "end_s": 0.4,
+    "start_s": 0.0,
+    "word": "The"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 0.9,
+    "start_s": 0.5,
+    "word": "tide"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 1.4,
+    "start_s": 1.0,
+    "word": "log"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 1.9,
+    "start_s": 1.5,
+    "word": "writes"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 2.4,
+    "start_s": 2.0,
+    "word": "itself"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 2.9,
+    "start_s": 2.5,
+    "word": "Panels"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 3.4,
+    "start_s": 3.0,
+    "word": "reveal"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 3.9,
+    "start_s": 3.5,
+    "word": "the"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 4.4,
+    "start_s": 4.0,
+    "word": "day"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 4.9,
+    "start_s": 4.5,
+    "word": "The"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 5.4,
+    "start_s": 5.0,
+    "word": "dial"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 5.9,
+    "start_s": 5.5,
+    "word": "shows"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 6.4,
+    "start_s": 6.0,
+    "word": "the"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 6.9,
+    "start_s": 6.5,
+    "word": "tide"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 7.4,
+    "start_s": 7.0,
+    "word": "Start"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 7.9,
+    "start_s": 7.5,
+    "word": "free"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 8.4,
+    "start_s": 8.0,
+    "word": "today"
+   },
+   {
+    "confidence": 0.95,
+    "end_s": 8.9,
+    "start_s": 8.5,
+    "word": "now"
+   }
+  ],
+  "audio": {
+   "measured_lufs": -14.2,
+   "true_peak_dbtp": -1.5
+  },
+  "duration_s": 12.0,
+  "edition": {
+   "duration_s": 12.0,
+   "font_licence": "SIL OFL",
+   "fps": 30.0,
+   "height": 1080,
+   "project_id": "bc-glass",
+   "restyle_of": "bc-comic",
+   "style": "glass",
+   "width": 1920
+  },
+  "exports": [
+   {
+    "height": 1080,
+    "kind": "master",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "width": 1920
+   },
+   {
+    "height": 1080,
+    "kind": "social",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "source": "release notes",
+    "verified": true
+   },
+   {
+    "id": "f2",
+    "source": "tide table",
+    "verified": true
+   }
+  ],
+  "music": {
+   "beats_per_bar": 4,
+   "bpm": 120.0,
+   "duck_db": 5.0,
+   "licence": "own",
+   "splice_bars": [
+    0,
+    3
+   ]
+  },
+  "pipeline": [
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+    "stage": "facts"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+    "stage": "script"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+    "stage": "audio"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+    "stage": "alignment"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+    "stage": "beatgrid"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+    "stage": "music"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+    "stage": "timeline"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000008",
+    "stage": "composition"
+   },
+   {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000009",
+    "stage": "lint"
+   },
+   {
+    "sha256": "000000000000000000000000000000000000000000000000000000000000000a",
+    "stage": "snapshot"
+   },
+   {
+    "sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+    "stage": "render"
+   },
+   {
+    "sha256": "000000000000000000000000000000000000000000000000000000000000000c",
+    "stage": "remux"
+   },
+   {
+    "sha256": "000000000000000000000000000000000000000000000000000000000000000d",
+    "stage": "social"
+   }
+  ],
+  "probes": [
+   {
+    "expect_scene": "hook",
+    "t_s": 1.0
+   },
+   {
+    "expect_scene": "close",
+    "t_s": 9.0
+   }
+  ],
+  "scenes": [
+   {
+    "end_s": 4.0,
+    "id": "hook",
+    "label": "Hook",
+    "reveals_s": [
+     0.0,
+     2.0
+    ],
+    "start_s": 0.0
+   },
+   {
+    "end_s": 8.0,
+    "id": "explain",
+    "label": "Explain",
+    "reveals_s": [
+     4.0,
+     6.0
+    ],
+    "start_s": 4.0
+   },
+   {
+    "end_s": 12.0,
+    "id": "close",
+    "label": "Close",
+    "reveals_s": [
+     8.0
+    ],
+    "start_s": 8.0
+   }
+  ],
+  "script": [
+   {
+    "fact_ids": [
+     "f1"
+    ],
+    "text": "The tide log writes itself"
+   },
+   {
+    "fact_ids": [
+     "f2"
+    ],
+    "text": "Panels reveal the day"
+   }
+  ],
+  "sha256": "c4be03e5a412b4a7154ead7f897792bff08e6b40baee17deb436634ebca265a6",
+  "stats": {
+   "bad_alignment": [],
+   "bad_audio": [],
+   "bad_edition": [],
+   "bad_exports": [],
+   "bad_facts": [],
+   "bad_music": [],
+   "bad_pipeline": [],
+   "bad_scenes": [],
+   "bad_splices": [],
+   "bar_s": 2.0,
+   "bars": 6.0,
+   "bpm": 120.0,
+   "facts": 2,
+   "low_confidence": [],
+   "missing_exports": [],
+   "off_beat_cuts": [],
+   "off_word_reveals": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "scenes": 3,
+   "script_lines": 2,
+   "ship_ready": true,
+   "splice_times_s": [
+    0.0,
+    6.0
+   ],
+   "stages": 13,
+   "tiling": [],
+   "uncited_lines": [],
+   "unlabelled": [],
+   "words": 18
+  },
+  "title": "barcut-demo"
+ },
+ "sha256": "8dbd18070b570b8e4c96fb539fec302c3f23557ffe8fceb4ce9fb02f1c406f35"
+}

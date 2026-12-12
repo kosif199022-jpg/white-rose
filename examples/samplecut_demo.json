@@ -1,0 +1,509 @@
+{
+ "capabilities": 340,
+ "sample_application": {
+  "audio": {
+   "measured_lufs": -16.4,
+   "true_peak_dbtp": -1.5
+  },
+  "captions": [
+   {
+    "end_s": 3.0,
+    "ocr_confidence": 0.98,
+    "ocr_text": "The tide log writes itself",
+    "segment": "hook",
+    "start_s": 0.0,
+    "text": "The tide log writes itself"
+   },
+   {
+    "end_s": 6.0,
+    "ocr_confidence": 0.97,
+    "ocr_text": "Panels reveal the day",
+    "segment": "explain",
+    "start_s": 3.0,
+    "text": "Panels reveal the day"
+   },
+   {
+    "end_s": 9.0,
+    "ocr_confidence": 0.96,
+    "ocr_text": "The dial shows the tide",
+    "segment": "scene",
+    "start_s": 6.0,
+    "text": "The dial shows the tide"
+   },
+   {
+    "end_s": 12.0,
+    "ocr_confidence": 0.99,
+    "ocr_text": "Start free today",
+    "segment": "close",
+    "start_s": 9.0,
+    "text": "Start free today"
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "aspect": "9:16",
+    "height": 1920,
+    "kind": "mp4",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "probes": [
+   {
+    "expect_segment": "hook",
+    "in_sample": true,
+    "passed": true,
+    "segment": "hook",
+    "t_s": 1.5
+   },
+   {
+    "expect_segment": "scene",
+    "in_sample": true,
+    "passed": true,
+    "segment": "scene",
+    "t_s": 7.5
+   },
+   {
+    "expect_segment": "close",
+    "in_sample": false,
+    "passed": true,
+    "segment": "close",
+    "t_s": 11.0
+   }
+  ],
+  "sample": {
+   "approved": true,
+   "approved_before_full_render": true,
+   "end_s": 10.0,
+   "settings_sha256": "55930e0ec6ef485471b6ddd5a735a1562014d862376a49c232268c05914dba0c",
+   "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "start_s": 0.0
+  },
+  "scenes": [
+   {
+    "asset_licences": [
+     "font: OFL-1.1",
+     "clip: own"
+    ],
+    "end_s": 9.0,
+    "external_generator": false,
+    "id": "dial-scene",
+    "segment": "scene",
+    "start_s": 6.0,
+    "template": "dial-reveal"
+   }
+  ],
+  "segments": [
+   {
+    "cut_reason": "pause",
+    "end_s": 3.0,
+    "external_generator": false,
+    "id": "hook",
+    "kind": "speech",
+    "label": "Hook",
+    "start_s": 0.0,
+    "waveform_checked": true
+   },
+   {
+    "cut_reason": "breath",
+    "end_s": 6.0,
+    "external_generator": false,
+    "id": "explain",
+    "kind": "speech",
+    "label": "Explain",
+    "start_s": 3.0,
+    "waveform_checked": true
+   },
+   {
+    "cut_reason": "mistake",
+    "end_s": 9.0,
+    "external_generator": false,
+    "id": "scene",
+    "kind": "motion",
+    "label": "Motion scene",
+    "start_s": 6.0,
+    "waveform_checked": true
+   },
+   {
+    "cut_reason": "false_start",
+    "end_s": 12.0,
+    "external_generator": false,
+    "id": "close",
+    "kind": "speech",
+    "label": "Close",
+    "start_s": 9.0,
+    "waveform_checked": true
+   }
+  ],
+  "settings": {
+   "aspect": "9:16",
+   "caption_style": "bold-bottom",
+   "confirmed": true,
+   "cut_pauses": true,
+   "external_generators_authorized": false,
+   "sha256": "55930e0ec6ef485471b6ddd5a735a1562014d862376a49c232268c05914dba0c",
+   "target_lufs": -16.0
+  },
+  "sha256": "d828f31d129e1082d4c995a3f991e2d554897ee12e080d751999271a8e7d1efe",
+  "source": {
+   "id": "harbour-talk",
+   "local_only": true,
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "uploaded": false
+  },
+  "stats": {
+   "aspect": "9:16",
+   "aspect_mismatch": [],
+   "bad_audio": [],
+   "bad_duration": [],
+   "bad_exports": [],
+   "bad_sample": [],
+   "bad_scenes": [],
+   "bad_segments": [],
+   "bad_settings": [],
+   "bad_source": [],
+   "bad_verification": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "caption_outside": [],
+   "cut_reasons": [
+    "breath",
+    "false_start",
+    "mistake",
+    "pause"
+   ],
+   "duplicate_segments": [],
+   "duration_s": 12.0,
+   "fast_captions": [],
+   "late_sample": [],
+   "missing_mp4": false,
+   "ocr_mismatch": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "sample_s": 10.0,
+   "sample_settings_mismatch": [],
+   "scenes": 1,
+   "segment_kinds": [
+    "motion",
+    "speech"
+   ],
+   "segments": 4,
+   "settings_hash_mismatch": [],
+   "ship_ready": true,
+   "tiling": [],
+   "unaligned": [],
+   "unapproved_sample": [],
+   "unauthorized_external": [],
+   "unchecked_cuts": [],
+   "unconfirmed_settings": [],
+   "unlabelled": [],
+   "unlicensed_scenes": []
+  },
+  "title": "samplecut-demo",
+  "verification": {
+   "checklist": {
+    "aspect_checked": true,
+    "audio_checked": true,
+    "captions_checked": true,
+    "sample_approved": true
+   },
+   "frames": 288,
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "verified": true
+  }
+ },
+ "samplecut_failure": {
+  "by_code": {
+   "samplecut-caption-coverage": 1,
+   "samplecut-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "source",
+    "settings",
+    "segments",
+    "sample",
+    "captions",
+    "scenes",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local hashed footage, external generators need authorisation",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "confirmed settings, hash recomputes",
+     "stage": "settings",
+     "status": "covered"
+    },
+    {
+     "note": "segments tile, waveform-checked cut reasons",
+     "stage": "segments",
+     "status": "covered"
+    },
+    {
+     "note": "8-15s sample approved before full render, settings hash bound",
+     "stage": "sample",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions, OCR read-back matches",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "motion scenes with declared asset licences",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "loudness, mp4 aspect verification, checklist, probes",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 0.0,
+   "cut_reasons": [
+    "breath",
+    "false_start",
+    "mistake",
+    "pause"
+   ],
+   "frames": 288,
+   "sample_s": 10.0,
+   "scenes": 1,
+   "segment_kinds": [
+    "motion",
+    "speech"
+   ],
+   "segments": 4,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "samplecut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (soumatheusgomes/editonny, MIT first-party code verified via web search 2026-12-12; sample-first talking-head edit contract; house pattern contract-only, host/agent/transcriber/OCR/renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "samplecut-caption-coverage",
+    "guarantee": "captions",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "samplecut_ready": false,
+  "samplecut_verified": true,
+  "text": "samplecut: 2 error(s), 0 warning(s), samplecut_ready=False — BLOCKED\n[samplecut-licence] licence 'MIT' is not contract-only (soumatheusgomes/editonny, MIT first-party code verified via web search 2026-12-12; sample-first talking-head edit contract; house pattern contract-only, host/agent/transcriber/OCR/renderer outside, no code or text copied)\n[samplecut-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "samplecut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "source",
+    "settings",
+    "segments",
+    "sample",
+    "captions",
+    "scenes",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local hashed footage, external generators need authorisation",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "confirmed settings, hash recomputes",
+     "stage": "settings",
+     "status": "covered"
+    },
+    {
+     "note": "segments tile, waveform-checked cut reasons",
+     "stage": "segments",
+     "status": "covered"
+    },
+    {
+     "note": "8-15s sample approved before full render, settings hash bound",
+     "stage": "sample",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions, OCR read-back matches",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "motion scenes with declared asset licences",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "loudness, mp4 aspect verification, checklist, probes",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 1.0,
+   "cut_reasons": [
+    "breath",
+    "false_start",
+    "mistake",
+    "pause"
+   ],
+   "frames": 288,
+   "sample_s": 10.0,
+   "scenes": 1,
+   "segment_kinds": [
+    "motion",
+    "speech"
+   ],
+   "segments": 4,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "samplecut_ready": true,
+  "samplecut_verified": true,
+  "text": "samplecut: 0 error(s), 0 warning(s), samplecut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "samplecut_warnings": {
+  "by_code": {
+   "samplecut-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "source",
+    "settings",
+    "segments",
+    "sample",
+    "captions",
+    "scenes",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local hashed footage, external generators need authorisation",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "confirmed settings, hash recomputes",
+     "stage": "settings",
+     "status": "covered"
+    },
+    {
+     "note": "segments tile, waveform-checked cut reasons",
+     "stage": "segments",
+     "status": "covered"
+    },
+    {
+     "note": "8-15s sample approved before full render, settings hash bound",
+     "stage": "sample",
+     "status": "covered"
+    },
+    {
+     "note": "bounded captions, OCR read-back matches",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "motion scenes with declared asset licences",
+     "stage": "scenes",
+     "status": "covered"
+    },
+    {
+     "note": "loudness, mp4 aspect verification, checklist, probes",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 1.0,
+   "cut_reasons": [
+    "breath",
+    "false_start",
+    "mistake",
+    "pause"
+   ],
+   "frames": 288,
+   "sample_s": 10.0,
+   "scenes": 1,
+   "segment_kinds": [
+    "motion",
+    "speech"
+   ],
+   "segments": 4,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "samplecut-unlabelled",
+    "guarantee": "segments",
+    "hint": "label every segment",
+    "message": "segments without a label ['explain']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "samplecut_ready": true,
+  "samplecut_verified": true,
+  "text": "samplecut: 0 error(s), 1 warning(s), samplecut_ready=True — SHIPS\n[samplecut-unlabelled] segments without a label ['explain']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sha256": "364c86e84a3e940b6fdb2404c8e03de8b27f5af3bee1c790083012387d007469"
+}

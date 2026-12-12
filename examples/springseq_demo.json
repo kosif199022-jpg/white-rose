@@ -1,0 +1,491 @@
+{
+ "capabilities": 341,
+ "sample_application": {
+  "audio": {
+   "measured_lufs": -15.2,
+   "true_peak_dbtp": -1.5
+  },
+  "captions": [
+   {
+    "end_frame": 90,
+    "sequence": "hook",
+    "start_frame": 0,
+    "sync_checked": true,
+    "text": "The tide log writes itself"
+   },
+   {
+    "end_frame": 180,
+    "sequence": "explain",
+    "start_frame": 90,
+    "sync_checked": true,
+    "text": "Panels reveal the day"
+   },
+   {
+    "end_frame": 270,
+    "sequence": "photo",
+    "start_frame": 180,
+    "sync_checked": true,
+    "text": "The dial shows the tide"
+   },
+   {
+    "end_frame": 360,
+    "sequence": "close",
+    "start_frame": 270,
+    "sync_checked": true,
+    "text": "Start free today"
+   }
+  ],
+  "composition": {
+   "duration_frames": 360,
+   "fps": 30.0,
+   "height": 1920,
+   "id": "reel",
+   "uses_random": false,
+   "uses_wall_clock": false,
+   "width": 1080
+  },
+  "exports": [
+   {
+    "height": 1920,
+    "kind": "mp4",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "width": 1080
+   }
+  ],
+  "frames": 360,
+  "layers": [
+   {
+    "amount": null,
+    "id": "grade1",
+    "kind": "grade",
+    "licence": "own"
+   },
+   {
+    "amount": 0.03,
+    "id": "grain1",
+    "kind": "grain",
+    "licence": "own"
+   }
+  ],
+  "probes": [
+   {
+    "expect_sequence": "hook",
+    "frame": 45
+   },
+   {
+    "expect_sequence": "photo",
+    "frame": 200
+   },
+   {
+    "expect_sequence": "close",
+    "frame": 330
+   }
+  ],
+  "review": {
+   "approved": true,
+   "draft_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "final_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "fixes": [
+    {
+     "applied": true,
+     "frame": 100,
+     "note": "caption overlap"
+    }
+   ],
+   "inspected_frames": [
+    10,
+    100,
+    200,
+    300
+   ]
+  },
+  "sequences": [
+   {
+    "clamp_left": true,
+    "clamp_right": true,
+    "duration_frames": 90,
+    "id": "hook",
+    "items": 4,
+    "kind": "kinetic",
+    "label": "Hook",
+    "spring": {
+     "damping": 12.0,
+     "mass": 1.0,
+     "stiffness": 120.0
+    },
+    "stagger_frames": 6,
+    "start_frame": 0
+   },
+   {
+    "clamp_left": true,
+    "clamp_right": true,
+    "duration_frames": 90,
+    "id": "explain",
+    "items": 3,
+    "kind": "reveal",
+    "label": "Explain",
+    "spring": {
+     "damping": 12.0,
+     "mass": 1.0,
+     "stiffness": 120.0
+    },
+    "stagger_frames": 5,
+    "start_frame": 90
+   },
+   {
+    "clamp_left": true,
+    "clamp_right": true,
+    "duration_frames": 90,
+    "id": "photo",
+    "items": 1,
+    "kind": "kenburns",
+    "label": "Photo",
+    "spring": {
+     "damping": 12.0,
+     "mass": 1.0,
+     "stiffness": 120.0
+    },
+    "stagger_frames": 0,
+    "start_frame": 180
+   },
+   {
+    "clamp_left": true,
+    "clamp_right": true,
+    "duration_frames": 90,
+    "id": "close",
+    "items": 2,
+    "kind": "lower_third",
+    "label": "Close",
+    "spring": {
+     "damping": 12.0,
+     "mass": 1.0,
+     "stiffness": 120.0
+    },
+    "stagger_frames": 4,
+    "start_frame": 270
+   }
+  ],
+  "sha256": "c79b052c522a4db9fb542e6619820888b466fc43c43728a260de5b28c5c12f2c",
+  "stats": {
+   "bad_audio": [],
+   "bad_composition": [],
+   "bad_exports": [],
+   "bad_layers": [],
+   "bad_review": [],
+   "bad_sequences": [],
+   "bad_spring": [],
+   "bad_stagger": [],
+   "bad_verification": [],
+   "caption_coverage": 1.0,
+   "caption_outside": [],
+   "caption_unsynced": [],
+   "duplicate_sequences": [],
+   "fast_captions": [],
+   "fixes": 1,
+   "heavy_grain": [],
+   "inspected": 4,
+   "kinds": [
+    "kenburns",
+    "kinetic",
+    "lower_third",
+    "reveal"
+   ],
+   "missing_mp4": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "sequences": 4,
+   "ship_ready": true,
+   "tiling": [],
+   "unclamped": [],
+   "uninspected": [],
+   "unlabelled": []
+  },
+  "title": "springseq-demo",
+  "verification": {
+   "checklist": {
+    "audio_checked": true,
+    "captions_checked": true,
+    "deterministic": true,
+    "frames_inspected": true
+   },
+   "frames": 360,
+   "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "verified": true
+  }
+ },
+ "sha256": "b37370b3af0fe136fb6aff83f0848fca3de796586690f3a5892a6c6614443331",
+ "springseq_failure": {
+  "by_code": {
+   "springseq-caption-coverage": 1,
+   "springseq-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "composition",
+    "sequences",
+    "springs",
+    "review",
+    "captions",
+    "layers",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "composition is frame-deterministic: width/height/fps/duratio",
+     "stage": "composition",
+     "status": "covered"
+    },
+    {
+     "note": "sequences tile the composition frame-exact, kinded reveal/ke",
+     "stage": "sequences",
+     "status": "covered"
+    },
+    {
+     "note": "every sequence declares spring damping/stiffness/mass in ran",
+     "stage": "springs",
+     "status": "covered"
+    },
+    {
+     "note": "render-inspect-fix loop: hashed draft, at least one inspecte",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "word-synced captions inside their sequence, sync_checked, co",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "grade/grain/kenburns/vignette layers licence-declared; grain",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -16..-14 LUFS peak<=-1, hashed mp4 at composition s",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "caption_coverage": 0.0,
+   "fixes": 1,
+   "frames": 360,
+   "inspected": 4,
+   "kinds": [
+    "kenburns",
+    "kinetic",
+    "lower_third",
+    "reveal"
+   ],
+   "sequences": 4,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "springseq-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (haidrrrry/claude-remotion-skill, MIT; spring choreography contract; house pattern contract-only, host/agent/Remotion/renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "springseq-caption-coverage",
+    "guarantee": "captions",
+    "hint": "caption at least half the frames",
+    "message": "captions cover only 0% of frames",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "springseq_ready": false,
+  "springseq_verified": true,
+  "text": "springseq: 2 error(s), 0 warning(s), springseq_ready=False — BLOCKED\n[springseq-licence] licence 'MIT' is not contract-only (haidrrrry/claude-remotion-skill, MIT; spring choreography contract; house pattern contract-only, host/agent/Remotion/renderer outside, no code or text copied)\n[springseq-caption-coverage] captions cover only 0% of frames",
+  "waived": [],
+  "warnings": 0
+ },
+ "springseq_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "composition",
+    "sequences",
+    "springs",
+    "review",
+    "captions",
+    "layers",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "composition is frame-deterministic: width/height/fps/duratio",
+     "stage": "composition",
+     "status": "covered"
+    },
+    {
+     "note": "sequences tile the composition frame-exact, kinded reveal/ke",
+     "stage": "sequences",
+     "status": "covered"
+    },
+    {
+     "note": "every sequence declares spring damping/stiffness/mass in ran",
+     "stage": "springs",
+     "status": "covered"
+    },
+    {
+     "note": "render-inspect-fix loop: hashed draft, at least one inspecte",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "word-synced captions inside their sequence, sync_checked, co",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "grade/grain/kenburns/vignette layers licence-declared; grain",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -16..-14 LUFS peak<=-1, hashed mp4 at composition s",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "fixes": 1,
+   "frames": 360,
+   "inspected": 4,
+   "kinds": [
+    "kenburns",
+    "kinetic",
+    "lower_third",
+    "reveal"
+   ],
+   "sequences": 4,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "springseq_ready": true,
+  "springseq_verified": true,
+  "text": "springseq: 0 error(s), 0 warning(s), springseq_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "springseq_warnings": {
+  "by_code": {
+   "springseq-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "composition",
+    "sequences",
+    "springs",
+    "review",
+    "captions",
+    "layers",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "composition is frame-deterministic: width/height/fps/duratio",
+     "stage": "composition",
+     "status": "covered"
+    },
+    {
+     "note": "sequences tile the composition frame-exact, kinded reveal/ke",
+     "stage": "sequences",
+     "status": "covered"
+    },
+    {
+     "note": "every sequence declares spring damping/stiffness/mass in ran",
+     "stage": "springs",
+     "status": "covered"
+    },
+    {
+     "note": "render-inspect-fix loop: hashed draft, at least one inspecte",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "word-synced captions inside their sequence, sync_checked, co",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "grade/grain/kenburns/vignette layers licence-declared; grain",
+     "stage": "layers",
+     "status": "covered"
+    },
+    {
+     "note": "loudness -16..-14 LUFS peak<=-1, hashed mp4 at composition s",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "fixes": 1,
+   "frames": 360,
+   "inspected": 4,
+   "kinds": [
+    "kenburns",
+    "kinetic",
+    "lower_third",
+    "reveal"
+   ],
+   "sequences": 4,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "springseq-unlabelled",
+    "guarantee": "sequences",
+    "hint": "label every sequence",
+    "message": "sequences without a label ['explain']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "springseq_ready": true,
+  "springseq_verified": true,
+  "text": "springseq: 0 error(s), 1 warning(s), springseq_ready=True — SHIPS\n[springseq-unlabelled] sequences without a label ['explain']",
+  "waived": [],
+  "warnings": 1
+ }
+}
