@@ -120,7 +120,15 @@ def connect(payload):
         raise ValueError("timeout must be an integer 10..600 seconds")
 
     steps = []
-    found = locate(payload.get("blender"))
+    explicit = payload.get("blender")
+    found = locate(explicit)
+    # Only the host's configuration can authorize an executable, not a tool payload.
+    trusted = locate() if explicit is not None and run_test and mode != "mcp" else found
+    if explicit is not None and run_test and mode != "mcp" and (
+        not trusted["found"] or not found["found"] or
+        Path(trusted["path"]).resolve() != Path(found["path"]).resolve()
+    ):
+        raise ValueError("set BLENDER in the host environment to select the program to run")
     steps.append({"id": "blender-found", "state": "pass" if found["found"] else "fail",
                   "detail": found["path"] or "Blender not found; set BLENDER or pass blender"})
     check = None
@@ -137,23 +145,19 @@ def connect(payload):
     mcp = None
     if mode in ("auto", "mcp"):
         mcp = blendermcp_probe("127.0.0.1", port)
-        steps.append({"id": "mcp-port", "state": "pass" if mcp["answering"] else "fail",
-                      "detail": f"localhost:{mcp['port']} " + ("answering" if mcp["answering"]
+        steps.append({"id": "mcp-port", "state": "unverified" if mcp["answering"] else "fail",
+                      "detail": f"localhost:{mcp['port']} " + ("TCP answering; Blender MCP not verified" if mcp["answering"]
                                                                else "not answering; start the add-on's server in Blender")})
     steps.append({"id": "file-bridge", "state": "not_started",
                   "detail": "declared fallback only; White Rose never runs Python files from an inbox folder"})
 
     headless_ok = check is not None and check["ok"]
-    mcp_ok = bool(mcp and mcp["answering"])
-    if mode == "mcp":
-        ready = mcp_ok
-    elif mode == "headless":
-        ready = headless_ok
-    else:
-        ready = mcp_ok or headless_ok
-    route = "mcp" if mcp_ok and mode != "headless" else ("headless" if headless_ok else None)
+    ready = headless_ok
+    route = "headless" if ready else None
     if ready:
         verdict = "ready: build may start after the storyboard is approved"
+    elif mcp and mcp["answering"]:
+        verdict = "not_verified: TCP port is open; verify Blender MCP in its client"
     elif found["found"] and not run_test and mode != "mcp":
         verdict = "not_tested: Blender was found but not run; rerun with run_test: true"
     else:
