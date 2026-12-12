@@ -48,7 +48,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -433,12 +433,7 @@ def rawi_plan(bundle):
                       _evaluate, bundle)
 
 
-def rawi_check(plan):
-    """تحقق من قاموس :func:`rawi_plan`؛ النتائج يعاد
-    اشتقاقها ولا تُؤخذ من الخطة أبدًا."""
-    return _gate_check("rawi", "a", _evaluate,
-                       rawi_coverage, plan)
-
+rawi_check = _gate_check_fn("rawi", "a", _evaluate, "rawi_coverage", doc='تحقق من قاموس :func:`rawi_plan`؛ النتائج يعاد\n    اشتقاقها ولا تُؤخذ من الخطة أبدًا.')
 
 rawi_report = _gate_report_fn(
     "rawi", rawi_check,

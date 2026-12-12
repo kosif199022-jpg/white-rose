@@ -38,7 +38,7 @@ import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -557,12 +557,7 @@ def particles_plan(bundle):
                       _evaluate, bundle)
 
 
-def particles_check(plan):
-    """Validate a :func:`particles_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("particles", "a", _evaluate,
-                       particles_coverage, plan)
-
+particles_check = _gate_check_fn("particles", "a", _evaluate, "particles_coverage", doc='Validate a :func:`particles_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 particles_report = _gate_report_fn("particles", particles_check)
 

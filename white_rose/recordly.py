@@ -56,7 +56,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -930,12 +930,7 @@ def recordly_plan(d):
                       _evaluate, d)
 
 
-def recordly_check(plan):
-    """Validate a :func:`recordly_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("recordly", "a", _evaluate,
-                       recordly_coverage, plan)
-
+recordly_check = _gate_check_fn("recordly", "a", _evaluate, "recordly_coverage", doc='Validate a :func:`recordly_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 recordly_report = _gate_report_fn("recordly", recordly_check)
 

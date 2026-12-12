@@ -38,7 +38,7 @@ import io
 import json
 from xml.sax.saxutils import escape as _xml_escape
 from .gate_report import gate_report_fn as _gate_report_fn
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -487,12 +487,7 @@ def snaplook_plan(bundle):
                       _evaluate, bundle)
 
 
-def snaplook_check(plan):
-    """Validate a :func:`snaplook_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("snaplook", "a", _evaluate,
-                       snaplook_coverage, plan)
-
+snaplook_check = _gate_check_fn("snaplook", "a", _evaluate, "snaplook_coverage", doc='Validate a :func:`snaplook_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 snaplook_report = _gate_report_fn("snaplook", snaplook_check)
 

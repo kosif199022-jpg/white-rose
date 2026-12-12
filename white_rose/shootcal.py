@@ -56,7 +56,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1027,12 +1027,7 @@ def shootcal_plan(d):
                       _evaluate, d)
 
 
-def shootcal_check(plan):
-    """Validate a :func:`shootcal_plan` dict;
-    findings are re-derived, never trusted."""
-    return _gate_check("shootcal", "a", _evaluate,
-                       shootcal_coverage, plan)
-
+shootcal_check = _gate_check_fn("shootcal", "a", _evaluate, "shootcal_coverage", doc='Validate a :func:`shootcal_plan` dict;\n    findings are re-derived, never trusted.')
 
 shootcal_report = _gate_report_fn(
     "shootcal", shootcal_check,

@@ -54,7 +54,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1169,13 +1169,7 @@ def stagetime_plan(d):
                       _stagetime_evaluate, d)
 
 
-def stagetime_check(plan):
-    """Validate a :func:`stagetime_plan` dict; findings
-    are re-derived, never trusted."""
-    return _gate_check("stagetime", "a",
-                       _stagetime_evaluate,
-                       stagetime_coverage, plan)
-
+stagetime_check = _gate_check_fn("stagetime", "a", _stagetime_evaluate, "stagetime_coverage", doc='Validate a :func:`stagetime_plan` dict; findings\n    are re-derived, never trusted.')
 
 stagetime_report = _gate_report_fn(
     "stagetime", stagetime_check,

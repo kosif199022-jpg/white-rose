@@ -21,7 +21,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_apply_accepted as _gate_apply_accepted
@@ -312,10 +312,7 @@ def skillgraph_plan(d):
     return _gate_plan("skillgraph", _normalise, _evaluate, d)
 
 
-def skillgraph_check(plan):
-    return _gate_check("skillgraph", "a", _evaluate,
-                       skillgraph_coverage, plan)
-
+skillgraph_check = _gate_check_fn("skillgraph", "a", _evaluate, "skillgraph_coverage")
 
 skillgraph_report = _gate_report_fn(
     "skillgraph", skillgraph_check,

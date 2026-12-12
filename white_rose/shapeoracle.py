@@ -58,7 +58,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -565,12 +565,7 @@ def shapeoracle_plan(d):
                       _evaluate, d)
 
 
-def shapeoracle_check(plan):
-    """تحقق من قاموس :func:`shapeoracle_plan`؛ النتائج
-    معاد اشتقاقها ولا تُؤخذ من الخطة أبدًا."""
-    return _gate_check("shapeoracle", "a", _evaluate,
-                       shapeoracle_coverage, plan)
-
+shapeoracle_check = _gate_check_fn("shapeoracle", "a", _evaluate, "shapeoracle_coverage", doc='تحقق من قاموس :func:`shapeoracle_plan`؛ النتائج\n    معاد اشتقاقها ولا تُؤخذ من الخطة أبدًا.')
 
 shapeoracle_report = _gate_report_fn(
     "shapeoracle", shapeoracle_check,

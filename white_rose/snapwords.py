@@ -43,7 +43,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -540,12 +540,7 @@ def snapwords_plan(d):
                       _evaluate, d)
 
 
-def snapwords_check(plan):
-    """تحقق من قاموس :func:`snapwords_plan`؛ النتائج معاد
-    اشتقاقها ولا تُؤخذ من الخطة."""
-    return _gate_check("snapwords", "a", _evaluate,
-                       snapwords_coverage, plan)
-
+snapwords_check = _gate_check_fn("snapwords", "a", _evaluate, "snapwords_coverage", doc='تحقق من قاموس :func:`snapwords_plan`؛ النتائج معاد\n    اشتقاقها ولا تُؤخذ من الخطة.')
 
 snapwords_report = _gate_report_fn(
     "snapwords", snapwords_check,

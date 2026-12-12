@@ -70,7 +70,7 @@ MarioRodrigues10/shorts مدروس منها (MIT
 """
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -779,13 +779,7 @@ def soundcut_plan(d):
                       _soundcut_evaluate, d)
 
 
-def soundcut_check(plan):
-    """تتحقق من قاموس :func:`soundcut_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("soundcut", "a",
-                       _soundcut_evaluate,
-                       soundcut_coverage, plan)
-
+soundcut_check = _gate_check_fn("soundcut", "a", _soundcut_evaluate, "soundcut_coverage", doc='تتحقق من قاموس :func:`soundcut_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 soundcut_report = _gate_report_fn(
     "soundcut", soundcut_check,

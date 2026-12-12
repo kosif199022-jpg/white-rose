@@ -50,7 +50,7 @@ listing، عقد فقط) ومُصيِّره وكتابة ملفات المضيف
 import math
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1023,12 +1023,7 @@ def scrubqa_plan(d):
                       _scrubqa_evaluate, d)
 
 
-def scrubqa_check(plan):
-    """Validate a :func:`scrubqa_plan` dict; findings
-    are re-derived, never trusted."""
-    return _gate_check("scrubqa", "a", _scrubqa_evaluate,
-                       scrubqa_coverage, plan)
-
+scrubqa_check = _gate_check_fn("scrubqa", "a", _scrubqa_evaluate, "scrubqa_coverage", doc='Validate a :func:`scrubqa_plan` dict; findings\n    are re-derived, never trusted.')
 
 scrubqa_report = _gate_report_fn(
     "scrubqa", scrubqa_check,
