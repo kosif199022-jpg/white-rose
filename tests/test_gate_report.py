@@ -7,7 +7,7 @@ collapse 79 reports into _gate_report حتى
 import pathlib
 import unittest
 
-from white_rose import feedback, gate_report, openscreen, scatter, vad_gate
+from white_rose import feedback, film_qa, gate_report, openscreen, scatter, vad_gate
 
 
 class GateReportTests(unittest.TestCase):
@@ -689,6 +689,137 @@ class GateReportTests(unittest.TestCase):
             copies += path.read_text(
                 encoding="utf-8").count(
                     "must be a dict with a plan")
+        self.assertEqual(copies, 0)
+
+    def test_gate_forward_equivalence(self):
+        # Run-174 fold: a report bound to the check's
+        # own parameter list yields exactly the
+        # hand-forwarded report over combined gates,
+        # empty and positional calls included.
+        def check(plan, alpha=None, beta=None,
+                  gamma=None, delta=None, epsilon=None,
+                  zeta=None, eta=None, theta=None):
+            findings = []
+            for name, bundle in (
+                    ("alpha", alpha), ("beta", beta),
+                    ("gamma", gamma), ("delta", delta),
+                    ("epsilon", epsilon), ("zeta", zeta),
+                    ("eta", eta), ("theta", theta)):
+                if bundle:
+                    findings.append({
+                        "code": name + "-bad",
+                        "severity": "error",
+                        "message": name, "hint": "fix"})
+            return {"plan": plan, "findings": findings,
+                    "errors": len(findings),
+                    "warnings": 0}
+
+        def hand_report(plan, alpha=None, beta=None,
+                        gamma=None, delta=None,
+                        epsilon=None, zeta=None,
+                        eta=None, theta=None):
+            result = check(plan, alpha=alpha, beta=beta,
+                           gamma=gamma, delta=delta,
+                           epsilon=epsilon, zeta=zeta,
+                           eta=eta, theta=theta)
+            result["text"] = "%d error(s)" % result["errors"]
+            return result
+
+        def build(plan, alpha=None, beta=None,
+                  gamma=None, delta=None, epsilon=None,
+                  zeta=None, eta=None, theta=None):
+            result = check(plan, alpha=alpha, beta=beta,
+                           gamma=gamma, delta=delta,
+                           epsilon=epsilon, zeta=zeta,
+                           eta=eta, theta=theta)
+            result["text"] = "%d error(s)" % result["errors"]
+            return result
+
+        report = gate_report.gate_forward(check, build)
+        combined = {"alpha": 1, "gamma": 1, "theta": 1}
+        self.assertEqual(report("dawn", **combined),
+                         hand_report("dawn", **combined))
+        self.assertEqual(report("dawn")["errors"], 0)
+        self.assertEqual(report("dawn", 1, None, 1),
+                         hand_report("dawn", 1, None, 1))
+        import inspect
+        self.assertEqual(inspect.signature(report),
+                         inspect.signature(check))
+        self.assertEqual(
+            [param.default for param in
+             inspect.signature(report).parameters.values()],
+            [param.default for param in
+             inspect.signature(check).parameters.values()])
+
+    def test_gate_forward_error_wording(self):
+        # Unknown, duplicate, missing and too-many
+        # arguments word TypeError exactly as a
+        # native call to the check would.
+        def check(plan, critic, *, strict):
+            return plan
+
+        report = gate_report.gate_forward(
+            check, lambda plan, critic, strict: plan)
+        cases = [
+            (lambda fn: fn(), "missing"),
+            (lambda fn: fn("p"), "missing"),
+            (lambda fn: fn("p", "c"), "missing"),
+            (lambda fn: fn("p", "c", strict=True,
+                           bogus=1), "unexpected"),
+            (lambda fn: fn("p", plan="q", critic="c",
+                           strict=True), "multiple"),
+            (lambda fn: fn("p", "c", True), "too many"),
+        ]
+        for call, _kind in cases:
+            with self.assertRaises(TypeError) as native:
+                call(check)
+            with self.assertRaises(TypeError) as folded:
+                call(report)
+            self.assertEqual(str(folded.exception),
+                             str(native.exception))
+
+    def test_gate_forward_wired_film_qa(self):
+        # The public film report is bound through
+        # gate_forward: same signature, native
+        # wording under its public name.
+        import inspect
+        self.assertEqual(
+            str(inspect.signature(
+                film_qa.film_check_report)),
+            "(plan, critic=None)")
+        self.assertEqual(
+            film_qa.film_check_report.__name__,
+            "film_check_report")
+        with self.assertRaises(TypeError) as caught:
+            film_qa.film_check_report()
+        self.assertEqual(
+            str(caught.exception),
+            "film_check_report() missing 1 required "
+            "positional argument: 'plan'")
+        with self.assertRaises(TypeError) as caught:
+            film_qa.film_check_report({}, bogus=1)
+        self.assertEqual(
+            str(caught.exception),
+            "film_check_report() got an unexpected "
+            "keyword argument 'bogus'")
+
+    def test_gate_forward_single_implementation(self):
+        # Run-174 fold: signature binding lives once
+        # in gate_report; no module re-declares a
+        # hand-forwarded report parameter list.
+        root = pathlib.Path("white_rose")
+        shared = (root / "gate_report.py").read_text(
+            encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_forward("), 1)
+        self.assertEqual(
+            shared.count("__signature__ = signature"), 1)
+        copies = 0
+        for path in root.glob("*.py"):
+            if path.name == "gate_report.py":
+                continue
+            copies += path.read_text(
+                encoding="utf-8").count("__signature__")
         self.assertEqual(copies, 0)
 
     def test_no_capability_registered(self):
