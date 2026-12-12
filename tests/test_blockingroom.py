@@ -571,7 +571,7 @@ class BlockingroomRegistryTests(unittest.TestCase):
         self.assertIn("film.blockingroom",
                       blockingroom.INFO)
         if "film.blockingroom" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 369)
+            self.assertEqual(len(core.HANDLERS), 371)
             plan = core.plan(
                 "غرفة حجب بريفيز بعد بؤري عدسة حساس "
                 "طابور لقطات قائمة لقطات blockingroom "
