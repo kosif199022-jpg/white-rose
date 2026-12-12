@@ -659,7 +659,7 @@ class MotionpackRegistryTests(unittest.TestCase):
         self.assertIn("film.motionpack",
                       motionpack.INFO)
         self.assertIn("film.motionpack", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 375)
+        self.assertEqual(len(core.HANDLERS), 377)
         plan_dict = core.plan(
             "حركة قابلة للتحرير طبقات مفاتيح تراجع "
             "تسليم حزمة مهارة motionpack open-motion")
