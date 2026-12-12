@@ -1,0 +1,602 @@
+{
+ "capabilities": 293,
+ "mathtrack_failure": {
+  "by_code": {
+   "mathtrack-caption-coverage": 1,
+   "mathtrack-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracks",
+    "latex",
+    "graph",
+    "speed",
+    "probes",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, overlap, bounds",
+     "stage": "tracks",
+     "status": "covered"
+    },
+    {
+     "note": "balanced braces and dollars",
+     "stage": "latex",
+     "status": "covered"
+    },
+    {
+     "note": "whitelisted f(x) sampling, y-range",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "source duration, pitch preservation",
+     "stage": "speed",
+     "status": "covered"
+    },
+    {
+     "note": "active set, deterministic state",
+     "stage": "probes",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "clips": 4,
+   "frames": 480,
+   "graph_clips": 1,
+   "probes_passed": 3,
+   "sha256": "6eb463a894ca20a05904cc4820bad3b8beb567de3a5af2e3b1f78fd04f464d73",
+   "ship_ready": true,
+   "tracks": 4
+  },
+  "findings": [
+   {
+    "code": "mathtrack-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (AniMathIO/AniMathIO, MIT per listing, math-lesson timeline contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "mathtrack-caption-coverage",
+    "guarantee": "totals",
+    "hint": "caption at least half the timeline",
+    "message": "captions cover only 0% of the timeline",
+    "severity": "error"
+   }
+  ],
+  "mathtrack_ready": false,
+  "mathtrack_verified": true,
+  "ok": false,
+  "text": "mathtrack: 2 error(s), 0 warning(s), mathtrack_ready=False — BLOCKED\n[mathtrack-licence] licence 'MIT' is not contract-only (AniMathIO/AniMathIO, MIT per listing, math-lesson timeline contract; house pattern contract-only, host outside, no code or text copied)\n[mathtrack-caption-coverage] captions cover only 0% of the timeline",
+  "waived": [],
+  "warnings": 0
+ },
+ "mathtrack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracks",
+    "latex",
+    "graph",
+    "speed",
+    "probes",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, overlap, bounds",
+     "stage": "tracks",
+     "status": "covered"
+    },
+    {
+     "note": "balanced braces and dollars",
+     "stage": "latex",
+     "status": "covered"
+    },
+    {
+     "note": "whitelisted f(x) sampling, y-range",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "source duration, pitch preservation",
+     "stage": "speed",
+     "status": "covered"
+    },
+    {
+     "note": "active set, deterministic state",
+     "stage": "probes",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 4,
+   "frames": 480,
+   "graph_clips": 1,
+   "probes_passed": 3,
+   "sha256": "50c95c4459db152433eb79bf1bba4863c22c1a0c172fd43465fb11bbbeee92b8",
+   "ship_ready": true,
+   "tracks": 4
+  },
+  "findings": [],
+  "mathtrack_ready": true,
+  "mathtrack_verified": true,
+  "ok": true,
+  "text": "mathtrack: 0 error(s), 0 warning(s), mathtrack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "mathtrack_warnings": {
+  "by_code": {
+   "mathtrack-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "tracks",
+    "latex",
+    "graph",
+    "speed",
+    "probes",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "storyboard, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "lanes, overlap, bounds",
+     "stage": "tracks",
+     "status": "covered"
+    },
+    {
+     "note": "balanced braces and dollars",
+     "stage": "latex",
+     "status": "covered"
+    },
+    {
+     "note": "whitelisted f(x) sampling, y-range",
+     "stage": "graph",
+     "status": "covered"
+    },
+    {
+     "note": "source duration, pitch preservation",
+     "stage": "speed",
+     "status": "covered"
+    },
+    {
+     "note": "active set, deterministic state",
+     "stage": "probes",
+     "status": "covered"
+    },
+    {
+     "note": "report, captions, sheet, renders",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "clips": 4,
+   "frames": 480,
+   "graph_clips": 1,
+   "probes_passed": 3,
+   "sha256": "154f4c5e005cb304ac044a18697bbf645a3d0055c46a4216de9f0707cc4a4ce1",
+   "ship_ready": true,
+   "tracks": 4
+  },
+  "findings": [
+   {
+    "code": "mathtrack-unlabelled",
+    "guarantee": "tracks",
+    "hint": "label every track and clip",
+    "message": "unlabelled row(s) ['voice']",
+    "severity": "warning"
+   }
+  ],
+  "mathtrack_ready": true,
+  "mathtrack_verified": true,
+  "ok": true,
+  "text": "mathtrack: 0 error(s), 1 warning(s), mathtrack_ready=True — SHIPS\n[mathtrack-unlabelled] unlabelled row(s) ['voice']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 8.0,
+    "start_s": 0.0,
+    "text": "today we derive the square"
+   },
+   {
+    "end_s": 16.0,
+    "start_s": 8.0,
+    "text": "the slope grows with x"
+   }
+  ],
+  "clips": [
+   {
+    "end_s": 4.0,
+    "expression": "",
+    "graph": {
+     "points": [],
+     "singular": 0,
+     "y_max": null,
+     "y_min": null
+    },
+    "id": "intro",
+    "kind": "media",
+    "label": "Intro",
+    "pitch_preserve": false,
+    "source_duration_s": 4.0,
+    "speed": 1.0,
+    "start_s": 0.0,
+    "track": "v",
+    "x_max": 1.0,
+    "x_min": -1.0
+   },
+   {
+    "end_s": 10.0,
+    "expression": "$\\frac{d}{dx} x^2 = 2x$",
+    "graph": {
+     "points": [],
+     "singular": 0,
+     "y_max": null,
+     "y_min": null
+    },
+    "id": "eq",
+    "kind": "latex",
+    "label": "Equation",
+    "pitch_preserve": false,
+    "source_duration_s": null,
+    "speed": 1.0,
+    "start_s": 4.0,
+    "track": "l",
+    "x_max": 1.0,
+    "x_min": -1.0
+   },
+   {
+    "end_s": 16.0,
+    "expression": "x**2",
+    "graph": {
+     "points": [
+      [
+       -2.0,
+       4.0
+      ],
+      [
+       -1.9,
+       3.61
+      ],
+      [
+       -1.8,
+       3.24
+      ],
+      [
+       -1.7,
+       2.89
+      ],
+      [
+       -1.6,
+       2.56
+      ],
+      [
+       -1.5,
+       2.25
+      ],
+      [
+       -1.4,
+       1.96
+      ],
+      [
+       -1.3,
+       1.69
+      ],
+      [
+       -1.2,
+       1.44
+      ],
+      [
+       -1.1,
+       1.21
+      ],
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       -0.9,
+       0.81
+      ],
+      [
+       -0.8,
+       0.64
+      ],
+      [
+       -0.7,
+       0.49
+      ],
+      [
+       -0.6,
+       0.36
+      ],
+      [
+       -0.5,
+       0.25
+      ],
+      [
+       -0.4,
+       0.16
+      ],
+      [
+       -0.3,
+       0.09
+      ],
+      [
+       -0.2,
+       0.04
+      ],
+      [
+       -0.1,
+       0.01
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.1,
+       0.01
+      ],
+      [
+       0.2,
+       0.04
+      ],
+      [
+       0.3,
+       0.09
+      ],
+      [
+       0.4,
+       0.16
+      ],
+      [
+       0.5,
+       0.25
+      ],
+      [
+       0.6,
+       0.36
+      ],
+      [
+       0.7,
+       0.49
+      ],
+      [
+       0.8,
+       0.64
+      ],
+      [
+       0.9,
+       0.81
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.1,
+       1.21
+      ],
+      [
+       1.2,
+       1.44
+      ],
+      [
+       1.3,
+       1.69
+      ],
+      [
+       1.4,
+       1.96
+      ],
+      [
+       1.5,
+       2.25
+      ],
+      [
+       1.6,
+       2.56
+      ],
+      [
+       1.7,
+       2.89
+      ],
+      [
+       1.8,
+       3.24
+      ],
+      [
+       1.9,
+       3.61
+      ],
+      [
+       2.0,
+       4.0
+      ]
+     ],
+     "singular": 0,
+     "y_max": 4.0,
+     "y_min": 0.0
+    },
+    "id": "curve",
+    "kind": "graph",
+    "label": "Curve",
+    "pitch_preserve": false,
+    "source_duration_s": null,
+    "speed": 1.0,
+    "start_s": 10.0,
+    "track": "g",
+    "x_max": 2.0,
+    "x_min": -2.0
+   },
+   {
+    "end_s": 16.0,
+    "expression": "",
+    "graph": {
+     "points": [],
+     "singular": 0,
+     "y_max": null,
+     "y_min": null
+    },
+    "id": "voice",
+    "kind": "audio",
+    "label": "Voice",
+    "pitch_preserve": true,
+    "source_duration_s": 20.0,
+    "speed": 1.25,
+    "start_s": 0.0,
+    "track": "a",
+    "x_max": 1.0,
+    "x_min": -1.0
+   }
+  ],
+  "duration_s": 16.0,
+  "fps": 30.0,
+  "frames": 480,
+  "probes": [
+   {
+    "active_ids": [
+     "intro",
+     "voice"
+    ],
+    "expect_clip": "intro",
+    "passed": true,
+    "t_s": 2.0
+   },
+   {
+    "active_ids": [
+     "voice",
+     "eq"
+    ],
+    "expect_clip": "eq",
+    "passed": true,
+    "t_s": 7.0
+   },
+   {
+    "active_ids": [
+     "voice",
+     "curve"
+    ],
+    "expect_clip": "curve",
+    "passed": true,
+    "t_s": 13.0
+   }
+  ],
+  "sha256": "50c95c4459db152433eb79bf1bba4863c22c1a0c172fd43465fb11bbbeee92b8",
+  "stats": {
+   "bad_clips": [],
+   "bad_format": [],
+   "bad_tracks": [],
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "coverage": 1.0,
+   "duplicate_clips": [],
+   "duplicate_tracks": [],
+   "empty_tracks": [],
+   "fast_captions": [],
+   "graph_bad": [],
+   "graph_clips": 1,
+   "graph_samples": 41,
+   "graph_singular": [],
+   "kind_mismatch": [],
+   "kind_mix": {
+    "audio": 1,
+    "caption": 0,
+    "graph": 1,
+    "latex": 1,
+    "media": 1,
+    "shape": 0
+   },
+   "latex_bad": [],
+   "no_clips": false,
+   "no_tracks": false,
+   "outside": [],
+   "overlaps": [],
+   "pitch_warn": [],
+   "probe_mismatches": [],
+   "probe_outside": [],
+   "probe_unknown": [],
+   "ship_ready": true,
+   "speed_bad": [],
+   "timeline_outside": [],
+   "tracks": 4,
+   "unknown_ref": [],
+   "unlabelled": []
+  },
+  "title": "mathtrack-demo",
+  "tracks": [
+   {
+    "id": "v",
+    "kind": "media",
+    "label": "Media"
+   },
+   {
+    "id": "l",
+    "kind": "latex",
+    "label": "LaTeX"
+   },
+   {
+    "id": "g",
+    "kind": "graph",
+    "label": "Graph"
+   },
+   {
+    "id": "a",
+    "kind": "audio",
+    "label": "Audio"
+   }
+  ]
+ },
+ "sha256": "db60205da4f72b35453e5337524dd382b95b37b835d1537533c203506a5bef74"
+}
