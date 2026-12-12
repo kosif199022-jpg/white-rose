@@ -1,0 +1,428 @@
+{
+ "capabilities": 345,
+ "sample_application": {
+  "edits": [
+   {
+    "cues": 6,
+    "edited_s": 9.1,
+    "id": "short-first-short",
+    "outputs": [
+     "mp4",
+     "srt",
+     "post"
+    ],
+    "script": "first-short",
+    "srt_sha256": "e572fe4ecb0524a4375c3d73c62ebd93cfab30e93260a8a85076b40aef0887c3",
+    "take": "take-1"
+   }
+  ],
+  "exports": [
+   {
+    "kind": "mp4",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   },
+   {
+    "kind": "srt",
+    "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   {
+    "kind": "post",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  ],
+  "probes": [
+   {
+    "edit": "short-first-short",
+    "edited_s": 9.1,
+    "srt_sha256": "e572fe4ecb0524a4375c3d73c62ebd93cfab30e93260a8a85076b40aef0887c3"
+   }
+  ],
+  "scripts": [
+   {
+    "best_hook": 8.5,
+    "hooks": [
+     {
+      "formula": "mistake",
+      "score": 8.2,
+      "text": "Stop making this 1 mistake"
+     },
+     {
+      "formula": "question",
+      "score": 8.5,
+      "text": "Why nobody watches your first short?"
+     },
+     {
+      "formula": "number",
+      "score": 7.35,
+      "text": "The free fix in 3 steps"
+     }
+    ],
+    "id": "first-short",
+    "length_s": 45.0,
+    "median_views": 1100.0,
+    "outlier_ratio": 4.545,
+    "rehook_s": 12.0
+   }
+  ],
+  "sha256": "3e91f08a5c796e0628c2ab129b2ae4dc43e8c8690709464d6fb7801d93c2126f",
+  "stats": {
+   "bad_captions": [],
+   "bad_cuts": [],
+   "bad_edits": [],
+   "bad_exports": [],
+   "bad_hooks": [],
+   "bad_outliers": [],
+   "bad_scripts": [],
+   "bad_takes": [],
+   "bad_workspace": [],
+   "edited_s": 9.1,
+   "edits": 1,
+   "exports": 3,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "scripts": 1,
+   "ship_ready": true,
+   "takes": 1
+  },
+  "takes": [
+   {
+    "cues": [
+     {
+      "end": 1.55,
+      "start": 0.2,
+      "text": "stop making this mistake"
+     },
+     {
+      "end": 2.95,
+      "start": 1.6,
+      "text": "with your first short"
+     },
+     {
+      "end": 4.6,
+      "start": 3.25,
+      "text": "here is the free"
+     },
+     {
+      "end": 6.0,
+      "start": 4.65,
+      "text": "fix nobody shows you"
+     },
+     {
+      "end": 7.9,
+      "start": 6.55,
+      "text": "post it today and"
+     },
+     {
+      "end": 8.95,
+      "start": 7.95,
+      "text": "watch the median"
+     }
+    ],
+    "duration_s": 12.0,
+    "edited_s": 9.1,
+    "id": "take-1",
+    "kept": [
+     [
+      0.0,
+      3.1
+     ],
+     [
+      4.35,
+      7.5
+     ],
+     [
+      8.5,
+      11.35
+     ]
+    ],
+    "removed": [
+     [
+      3.1,
+      4.35
+     ],
+     [
+      7.5,
+      8.5
+     ],
+     [
+      11.35,
+      12.0
+     ]
+    ],
+    "srt_sha256": "e572fe4ecb0524a4375c3d73c62ebd93cfab30e93260a8a85076b40aef0887c3",
+    "words_kept": 23,
+    "words_total": 25
+   }
+  ],
+  "title": "shortpack-demo",
+  "workspace": {
+   "folders": [
+    "voice.md",
+    "style.json",
+    "scripts",
+    "takes",
+    "edits"
+   ],
+   "style": {
+    "height": 1920,
+    "lufs": -14,
+    "width": 1080
+   },
+   "voice_words": 240
+  }
+ },
+ "sha256": "39ae6c3808ada5b97bb3583694705e1780fafe510bebe4cee90cf86376bb1802",
+ "shortpack_failure": {
+  "by_code": {
+   "shortpack-bad-captions": 1,
+   "shortpack-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "workspace",
+    "hooks",
+    "outliers",
+    "cuts",
+    "captions",
+    "edit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one studio folder: voice/style/scripts/takes/edits declared,",
+     "stage": "workspace",
+     "status": "covered"
+    },
+    {
+     "note": "each script has 3 scored hooks, a re-hook inside 15s, and a ",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "niche views measured against their median; the best outlier ",
+     "stage": "outliers",
+     "status": "covered"
+    },
+    {
+     "note": "silences over 0.6s and marked retakes are cut from word timi",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "word cues grouped, ordered, inside the caption safe zone; SR",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "edits name known script+take, 1080x1920, -14 LUFS, mp4+srt+p",
+     "stage": "edit",
+     "status": "covered"
+    },
+    {
+     "note": "hashed exports, probes match the compiled edit",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "edited_s": 9.1,
+   "edits": 1,
+   "scripts": 1,
+   "ship_ready": false,
+   "takes": 1
+  },
+  "findings": [
+   {
+    "code": "shortpack-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Melvynx/video-agent-skills, MIT; local short-form studio contract; house pattern contract-only, host/engine/services outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "shortpack-bad-captions",
+    "guarantee": "captions",
+    "hint": "caption y inside the safe zone",
+    "message": "captions outside safe zone ['short-first-short:safe-zone']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "shortpack_ready": false,
+  "shortpack_verified": true,
+  "text": "shortpack: 2 error(s), 0 warning(s), shortpack_ready=False — BLOCKED\nshortpack-licence [error] licence 'MIT' is not contract-only (Melvynx/video-agent-skills, MIT; local short-form studio contract; house pattern contract-only, host/engine/services outside, no code or text copied)\nshortpack-bad-captions [error] captions outside safe zone ['short-first-short:safe-zone']",
+  "waived": [],
+  "warnings": 0
+ },
+ "shortpack_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "workspace",
+    "hooks",
+    "outliers",
+    "cuts",
+    "captions",
+    "edit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one studio folder: voice/style/scripts/takes/edits declared,",
+     "stage": "workspace",
+     "status": "covered"
+    },
+    {
+     "note": "each script has 3 scored hooks, a re-hook inside 15s, and a ",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "niche views measured against their median; the best outlier ",
+     "stage": "outliers",
+     "status": "covered"
+    },
+    {
+     "note": "silences over 0.6s and marked retakes are cut from word timi",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "word cues grouped, ordered, inside the caption safe zone; SR",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "edits name known script+take, 1080x1920, -14 LUFS, mp4+srt+p",
+     "stage": "edit",
+     "status": "covered"
+    },
+    {
+     "note": "hashed exports, probes match the compiled edit",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "edited_s": 9.1,
+   "edits": 1,
+   "scripts": 1,
+   "ship_ready": true,
+   "takes": 1
+  },
+  "findings": [],
+  "ok": true,
+  "shortpack_ready": true,
+  "shortpack_verified": true,
+  "text": "shortpack: 0 error(s), 0 warning(s), shortpack_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "shortpack_warnings": {
+  "by_code": {
+   "shortpack-weak-hook": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "workspace",
+    "hooks",
+    "outliers",
+    "cuts",
+    "captions",
+    "edit",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one studio folder: voice/style/scripts/takes/edits declared,",
+     "stage": "workspace",
+     "status": "covered"
+    },
+    {
+     "note": "each script has 3 scored hooks, a re-hook inside 15s, and a ",
+     "stage": "hooks",
+     "status": "covered"
+    },
+    {
+     "note": "niche views measured against their median; the best outlier ",
+     "stage": "outliers",
+     "status": "covered"
+    },
+    {
+     "note": "silences over 0.6s and marked retakes are cut from word timi",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "word cues grouped, ordered, inside the caption safe zone; SR",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "edits name known script+take, 1080x1920, -14 LUFS, mp4+srt+p",
+     "stage": "edit",
+     "status": "covered"
+    },
+    {
+     "note": "hashed exports, probes match the compiled edit",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "edited_s": 9.1,
+   "edits": 1,
+   "scripts": 1,
+   "ship_ready": true,
+   "takes": 1
+  },
+  "findings": [
+   {
+    "code": "shortpack-weak-hook",
+    "guarantee": "hooks",
+    "hint": "sharpen the opening hook",
+    "message": "best hook under 5 for ['first-short']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "shortpack_ready": true,
+  "shortpack_verified": true,
+  "text": "shortpack: 0 error(s), 1 warning(s), shortpack_ready=True — SHIPS\nshortpack-weak-hook [warning] best hook under 5 for ['first-short']",
+  "waived": [],
+  "warnings": 1
+ }
+}

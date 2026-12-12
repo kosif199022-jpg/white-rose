@@ -1,0 +1,487 @@
+{
+ "capabilities": 345,
+ "sample_application": {
+  "clips": [
+   {
+    "duration_s": 1.5,
+    "id": "bow",
+    "keyframes": [
+     {
+      "amplitude": 0.15,
+      "joints": {
+       "torso": 0
+      },
+      "mouth": "closed",
+      "squash": 0.0,
+      "t": 0.0
+     },
+     {
+      "amplitude": 0.4,
+      "joints": {
+       "torso": 35
+      },
+      "mouth": "teeth",
+      "squash": -0.2,
+      "t": 0.75
+     },
+     {
+      "amplitude": 0.15,
+      "joints": {
+       "torso": 0
+      },
+      "mouth": "closed",
+      "squash": 0.0,
+      "t": 1.5
+     }
+    ]
+   },
+   {
+    "duration_s": 2.0,
+    "id": "wave",
+    "keyframes": [
+     {
+      "amplitude": 0.0,
+      "ik": [
+       {
+        "bend": 1,
+        "fore": "forearm",
+        "root": [
+         0,
+         80
+        ],
+        "target": [
+         60,
+         30
+        ],
+        "upper": "upper_arm"
+       }
+      ],
+      "joints": {
+       "head": -5,
+       "torso": 0
+      },
+      "mouth": "rest",
+      "squash": 0.0,
+      "t": 0.0
+     },
+     {
+      "amplitude": 0.7,
+      "ik": [
+       {
+        "bend": 1,
+        "fore": "forearm",
+        "root": [
+         0,
+         80
+        ],
+        "target": [
+         45,
+         120
+        ],
+        "upper": "upper_arm"
+       }
+      ],
+      "joints": {
+       "head": 6,
+       "torso": 8
+      },
+      "mouth": "open",
+      "squash": 0.25,
+      "t": 1.0
+     },
+     {
+      "amplitude": 0.0,
+      "ik": [
+       {
+        "bend": 1,
+        "fore": "forearm",
+        "root": [
+         0,
+         80
+        ],
+        "target": [
+         60,
+         30
+        ],
+        "upper": "upper_arm"
+       }
+      ],
+      "joints": {
+       "head": -5,
+       "torso": 0
+      },
+      "mouth": "rest",
+      "squash": 0.0,
+      "t": 2.0
+     }
+    ]
+   }
+  ],
+  "exports": [
+   {
+    "kind": "mp4",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   {
+    "kind": "png-seq",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  ],
+  "probes": [
+   {
+    "clip": "wave",
+    "sha256": "049656c4ea90b3239c1bf1ed07263a71e41b2b285a8727e8b57272df273b6641",
+    "t": 1.0
+   },
+   {
+    "clip": "bow",
+    "sha256": "dfeb95566258b343ff18fff50b4a7f5ee660072ac8365a4653f9cafeee2187db",
+    "t": 0.75
+   }
+  ],
+  "rig": [
+   {
+    "id": "forearm",
+    "length": 40.0,
+    "parent": "upper_arm"
+   },
+   {
+    "id": "head",
+    "length": 25.0,
+    "parent": "torso"
+   },
+   {
+    "id": "hips",
+    "length": 30.0,
+    "parent": null
+   },
+   {
+    "id": "shin",
+    "length": 50.0,
+    "parent": "thigh"
+   },
+   {
+    "id": "thigh",
+    "length": 55.0,
+    "parent": "hips"
+   },
+   {
+    "id": "torso",
+    "length": 45.0,
+    "parent": "hips"
+   },
+   {
+    "id": "upper_arm",
+    "length": 50.0,
+    "parent": "torso"
+   }
+  ],
+  "scene": [
+   {
+    "clip": "wave",
+    "id": "hero"
+   },
+   {
+    "clip": "bow",
+    "id": "partner"
+   }
+  ],
+  "sequence": [
+   {
+    "end_s": 2.0,
+    "scene": "greeting",
+    "start_s": 0.0,
+    "transition": "cut"
+   },
+   {
+    "end_s": 3.5,
+    "scene": "farewell",
+    "start_s": 2.0,
+    "transition": "dissolve"
+   }
+  ],
+  "sha256": "4f2eec22edf6c3bb36df215f23f02f8b3c15fffcd5722546112ca5c6357c54b4",
+  "stats": {
+   "actors": 2,
+   "bad_actors": [],
+   "bad_bones": [],
+   "bad_clips": [],
+   "bad_exports": [],
+   "bad_ik": [],
+   "bad_mouth": [],
+   "bad_sequence": [],
+   "bad_squash": [],
+   "bones": 7,
+   "clips": 2,
+   "duration_s": 3.5,
+   "exports": 2,
+   "frame_hashes": {
+    "hero": "39b6c409d98dca5865ea3fb4f111cf80f98ace52fbba9a57230e1c859496a454",
+    "partner": "fa4632794f2bda7842ce9220b38e90d77bfdcc13db0da6df533580b1b7860f27"
+   },
+   "nondeterministic": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "scenes": 2,
+   "ship_ready": true
+  },
+  "title": "toonpose-demo"
+ },
+ "sha256": "694d3557729be886b36749c5a852be6b682ab4e991e4240d95ec09f4e76e8ddc",
+ "toonpose_failure": {
+  "by_code": {
+   "toonpose-bad-ik": 1,
+   "toonpose-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "rig",
+    "clips",
+    "ik",
+    "determinism",
+    "squash",
+    "lipsync",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted tree: unique ids, parents exist, lengt",
+     "stage": "rig",
+     "status": "covered"
+    },
+    {
+     "note": "clip keyframes ordered inside the clip, angles finite, every",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "two-bone IK targets are reachable (or declared clamped) and ",
+     "stage": "ik",
+     "status": "covered"
+    },
+    {
+     "note": "pose is a pure function of document and time: frames re-eval",
+     "stage": "determinism",
+     "status": "covered"
+    },
+    {
+     "note": "squash & stretch preserves volume: sx*sy = 1 within toleranc",
+     "stage": "squash",
+     "status": "covered"
+    },
+    {
+     "note": "mouth cues ordered, visemes known, openness matches the decl",
+     "stage": "lipsync",
+     "status": "covered"
+    },
+    {
+     "note": "sequence scenes tile the duration with known transitions, ha",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "actors": 2,
+   "bones": 7,
+   "clips": 2,
+   "duration_s": 3.5,
+   "scenes": 2,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "toonpose-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (denerFernandes/animeStudio, MIT; deterministic cartoon pose contract; house pattern contract-only, editor/host/renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "toonpose-bad-ik",
+    "guarantee": "ik",
+    "hint": "reachable targets or declared clamp",
+    "message": "IK chains broken/unreachable ['wave:unreachable']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "toonpose: 2 error(s), 0 warning(s), toonpose_ready=False — BLOCKED\ntoonpose-licence [error] licence 'MIT' is not contract-only (denerFernandes/animeStudio, MIT; deterministic cartoon pose contract; house pattern contract-only, editor/host/renderer outside, no code or text copied)\ntoonpose-bad-ik [error] IK chains broken/unreachable ['wave:unreachable']",
+  "toonpose_ready": false,
+  "toonpose_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "toonpose_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "rig",
+    "clips",
+    "ik",
+    "determinism",
+    "squash",
+    "lipsync",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted tree: unique ids, parents exist, lengt",
+     "stage": "rig",
+     "status": "covered"
+    },
+    {
+     "note": "clip keyframes ordered inside the clip, angles finite, every",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "two-bone IK targets are reachable (or declared clamped) and ",
+     "stage": "ik",
+     "status": "covered"
+    },
+    {
+     "note": "pose is a pure function of document and time: frames re-eval",
+     "stage": "determinism",
+     "status": "covered"
+    },
+    {
+     "note": "squash & stretch preserves volume: sx*sy = 1 within toleranc",
+     "stage": "squash",
+     "status": "covered"
+    },
+    {
+     "note": "mouth cues ordered, visemes known, openness matches the decl",
+     "stage": "lipsync",
+     "status": "covered"
+    },
+    {
+     "note": "sequence scenes tile the duration with known transitions, ha",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "bones": 7,
+   "clips": 2,
+   "duration_s": 3.5,
+   "scenes": 2,
+   "ship_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "toonpose: 0 error(s), 0 warning(s), toonpose_ready=True — SHIPS",
+  "toonpose_ready": true,
+  "toonpose_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "toonpose_warnings": {
+  "by_code": {
+   "toonpose-clamped-ik": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "rig",
+    "clips",
+    "ik",
+    "determinism",
+    "squash",
+    "lipsync",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "bones form one rooted tree: unique ids, parents exist, lengt",
+     "stage": "rig",
+     "status": "covered"
+    },
+    {
+     "note": "clip keyframes ordered inside the clip, angles finite, every",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "two-bone IK targets are reachable (or declared clamped) and ",
+     "stage": "ik",
+     "status": "covered"
+    },
+    {
+     "note": "pose is a pure function of document and time: frames re-eval",
+     "stage": "determinism",
+     "status": "covered"
+    },
+    {
+     "note": "squash & stretch preserves volume: sx*sy = 1 within toleranc",
+     "stage": "squash",
+     "status": "covered"
+    },
+    {
+     "note": "mouth cues ordered, visemes known, openness matches the decl",
+     "stage": "lipsync",
+     "status": "covered"
+    },
+    {
+     "note": "sequence scenes tile the duration with known transitions, ha",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "bones": 7,
+   "clips": 2,
+   "duration_s": 3.5,
+   "scenes": 2,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "toonpose-clamped-ik",
+    "guarantee": "ik",
+    "hint": "move targets inside reach where possible",
+    "message": "IK chains declared clamped ['wave']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "toonpose: 0 error(s), 1 warning(s), toonpose_ready=True — SHIPS\ntoonpose-clamped-ik [warning] IK chains declared clamped ['wave']",
+  "toonpose_ready": true,
+  "toonpose_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}
