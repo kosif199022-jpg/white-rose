@@ -1,0 +1,564 @@
+{
+ "capabilities": 347,
+ "flipbook_failure": {
+  "by_code": {
+   "flipbook-gap": 1,
+   "flipbook-licence": 1,
+   "flipbook-probe-mismatch": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "sequence",
+    "canvas",
+    "holds",
+    "loop",
+    "sheet",
+    "export",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every frame name carries a number; indices are unique and ga",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "all frames share one canvas size and a real sha256 of their ",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "each drawing holds 1-12 timeline frames; the expanded timeli",
+     "stage": "holds",
+     "status": "covered"
+    },
+    {
+     "note": "loop mode is none/loop/pingpong and the cycle length is comp",
+     "stage": "loop",
+     "status": "covered"
+    },
+    {
+     "note": "sprite-sheet grid fits every frame once, row-major, inside t",
+     "stage": "sheet",
+     "status": "covered"
+    },
+    {
+     "note": "mp4, gif and sprite exports all present and hashed",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "probes match the compiled frames/duration",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 3,
+  "facts": {
+   "cycle_frames": 40,
+   "duration_s": 1.666667,
+   "frames": 11,
+   "ship_ready": false
+  },
+  "findings": [
+   {
+    "code": "flipbook-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'Apache-2.0' is not contract-only (nodemode-dev/formmorpheus, Apache-2.0 per listing; numbered-frame flipbook ingest; house pattern contract-only, host studio outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "flipbook-gap",
+    "guarantee": "sequence",
+    "hint": "export the missing drawings",
+    "message": "missing frame numbers [7]",
+    "severity": "error"
+   },
+   {
+    "code": "flipbook-probe-mismatch",
+    "guarantee": "ship",
+    "hint": "fix frames or probe",
+    "message": "probe frames/duration mismatches ['mp4']",
+    "severity": "error"
+   }
+  ],
+  "flipbook_ready": false,
+  "flipbook_verified": true,
+  "ok": false,
+  "text": "flipbook: 3 error(s), 0 warning(s), flipbook_ready=False — BLOCKED\nflipbook-licence [error] licence 'Apache-2.0' is not contract-only (nodemode-dev/formmorpheus, Apache-2.0 per listing; numbered-frame flipbook ingest; house pattern contract-only, host studio outside, no code or text copied)\nflipbook-gap [error] missing frame numbers [7]\nflipbook-probe-mismatch [error] probe frames/duration mismatches ['mp4']",
+  "waived": [],
+  "warnings": 0
+ },
+ "flipbook_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "sequence",
+    "canvas",
+    "holds",
+    "loop",
+    "sheet",
+    "export",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every frame name carries a number; indices are unique and ga",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "all frames share one canvas size and a real sha256 of their ",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "each drawing holds 1-12 timeline frames; the expanded timeli",
+     "stage": "holds",
+     "status": "covered"
+    },
+    {
+     "note": "loop mode is none/loop/pingpong and the cycle length is comp",
+     "stage": "loop",
+     "status": "covered"
+    },
+    {
+     "note": "sprite-sheet grid fits every frame once, row-major, inside t",
+     "stage": "sheet",
+     "status": "covered"
+    },
+    {
+     "note": "mp4, gif and sprite exports all present and hashed",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "probes match the compiled frames/duration",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "cycle_frames": 44,
+   "duration_s": 1.833333,
+   "frames": 12,
+   "ship_ready": true
+  },
+  "findings": [],
+  "flipbook_ready": true,
+  "flipbook_verified": true,
+  "ok": true,
+  "text": "flipbook: 0 error(s), 0 warning(s), flipbook_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "flipbook_warnings": {
+  "by_code": {
+   "flipbook-degenerate-pingpong": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "sequence",
+    "canvas",
+    "holds",
+    "loop",
+    "sheet",
+    "export",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "every frame name carries a number; indices are unique and ga",
+     "stage": "sequence",
+     "status": "covered"
+    },
+    {
+     "note": "all frames share one canvas size and a real sha256 of their ",
+     "stage": "canvas",
+     "status": "covered"
+    },
+    {
+     "note": "each drawing holds 1-12 timeline frames; the expanded timeli",
+     "stage": "holds",
+     "status": "covered"
+    },
+    {
+     "note": "loop mode is none/loop/pingpong and the cycle length is comp",
+     "stage": "loop",
+     "status": "covered"
+    },
+    {
+     "note": "sprite-sheet grid fits every frame once, row-major, inside t",
+     "stage": "sheet",
+     "status": "covered"
+    },
+    {
+     "note": "mp4, gif and sprite exports all present and hashed",
+     "stage": "export",
+     "status": "covered"
+    },
+    {
+     "note": "probes match the compiled frames/duration",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "cycle_frames": 4,
+   "duration_s": 0.166667,
+   "frames": 2,
+   "ship_ready": true
+  },
+  "findings": [
+   {
+    "code": "flipbook-degenerate-pingpong",
+    "guarantee": "loop",
+    "hint": "add drawings or use loop mode",
+    "message": "pingpong with two drawings is a plain toggle",
+    "severity": "warning"
+   }
+  ],
+  "flipbook_ready": true,
+  "flipbook_verified": true,
+  "ok": true,
+  "text": "flipbook: 0 error(s), 1 warning(s), flipbook_ready=True — SHIPS\nflipbook-degenerate-pingpong [warning] pingpong with two drawings is a plain toggle",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "canvas": {
+   "height": 180,
+   "width": 320
+  },
+  "frames": [
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 1,
+    "name": "walk_0001.png",
+    "sha256": "e17dd9c29159c505127e0f93d66bc197dc258228f425c95202cd35e811fd2c50",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 2,
+    "name": "walk_0002.png",
+    "sha256": "b9fb32d69d3f941936a08951bc37fb0be62598b171397620041d8e9d1a9d568a",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 3,
+    "name": "walk_0003.png",
+    "sha256": "af8f4d22091255f27eb7d98d988de6d7711833147dd35ed8cdf659905fb6dc3c",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 4,
+    "name": "walk_0004.png",
+    "sha256": "dd8aa46697470745c45c98913e55fd957833cfd8515acfa955a16d61c07c3d6f",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 5,
+    "name": "walk_0005.png",
+    "sha256": "6cc3ff23bed7883404aee910d84965cdd9dc80a4422df3e8dc724ef065badd6e",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 6,
+    "name": "walk_0006.png",
+    "sha256": "20f8aa9b2d219ac659d66b99db384ec5b6bb746ce82c1a30a9c2f195cd0b33fc",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 7,
+    "name": "walk_0007.png",
+    "sha256": "92910e5f4597597ed71873dee4d50027cb4a0ada7927583b3c04766ac9471b6b",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 8,
+    "name": "walk_0008.png",
+    "sha256": "8b6588c694d6726e7e50cc68711940a8e317168c614322209c73b21ccbca7e40",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 9,
+    "name": "walk_0009.png",
+    "sha256": "867ba8c1ce5e30d851e3b088d7454c7e2202ac2b365d9d4ecdeebff0ca239f7b",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 10,
+    "name": "walk_0010.png",
+    "sha256": "c0aa27068a02e0b2237a7d276b09a41e4b9904e2f9e495b965adc010efaf9010",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 11,
+    "name": "walk_0011.png",
+    "sha256": "e738026e2cc18e9f88730b55a954932c87946d459b71da0715d5a6ca2477d92b",
+    "width": 320
+   },
+   {
+    "height": 180,
+    "hold": 2,
+    "index": 12,
+    "name": "walk_0012.png",
+    "sha256": "78ae17873a8e191fcb096c20425f6aec95bafb681d662e6227c55143c728bc3c",
+    "width": 320
+   }
+  ],
+  "sha256": "5ac39a76650741dd4e8806965354e2a926754aed06e1121f3e0f0c10374c2570",
+  "sheet": {
+   "cells": [
+    {
+     "index": 1,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "index": 2,
+     "x": 320,
+     "y": 0
+    },
+    {
+     "index": 3,
+     "x": 640,
+     "y": 0
+    },
+    {
+     "index": 4,
+     "x": 960,
+     "y": 0
+    },
+    {
+     "index": 5,
+     "x": 0,
+     "y": 180
+    },
+    {
+     "index": 6,
+     "x": 320,
+     "y": 180
+    },
+    {
+     "index": 7,
+     "x": 640,
+     "y": 180
+    },
+    {
+     "index": 8,
+     "x": 960,
+     "y": 180
+    },
+    {
+     "index": 9,
+     "x": 0,
+     "y": 360
+    },
+    {
+     "index": 10,
+     "x": 320,
+     "y": 360
+    },
+    {
+     "index": 11,
+     "x": 640,
+     "y": 360
+    },
+    {
+     "index": 12,
+     "x": 960,
+     "y": 360
+    }
+   ],
+   "cols": 4,
+   "height": 540,
+   "rows": 3,
+   "width": 1280
+  },
+  "stats": {
+   "bad_canvas": [],
+   "bad_exports": [],
+   "bad_hash": [],
+   "bad_hold": [],
+   "bad_name": [],
+   "cycle_frames": 44,
+   "duplicates": [],
+   "duration_s": 1.833333,
+   "fps": 24.0,
+   "frames": 12,
+   "gaps": [],
+   "loop": "pingpong",
+   "probe_mismatches": [],
+   "ship_ready": true
+  },
+  "timeline": [
+   {
+    "hold": 2,
+    "index": 1,
+    "start": 0
+   },
+   {
+    "hold": 2,
+    "index": 2,
+    "start": 42
+   },
+   {
+    "hold": 2,
+    "index": 3,
+    "start": 40
+   },
+   {
+    "hold": 2,
+    "index": 4,
+    "start": 38
+   },
+   {
+    "hold": 2,
+    "index": 5,
+    "start": 36
+   },
+   {
+    "hold": 2,
+    "index": 6,
+    "start": 34
+   },
+   {
+    "hold": 2,
+    "index": 7,
+    "start": 32
+   },
+   {
+    "hold": 2,
+    "index": 8,
+    "start": 30
+   },
+   {
+    "hold": 2,
+    "index": 9,
+    "start": 28
+   },
+   {
+    "hold": 2,
+    "index": 10,
+    "start": 26
+   },
+   {
+    "hold": 2,
+    "index": 11,
+    "start": 24
+   },
+   {
+    "hold": 2,
+    "index": 12,
+    "start": 22
+   },
+   {
+    "hold": 2,
+    "index": 11,
+    "start": 24
+   },
+   {
+    "hold": 2,
+    "index": 10,
+    "start": 26
+   },
+   {
+    "hold": 2,
+    "index": 9,
+    "start": 28
+   },
+   {
+    "hold": 2,
+    "index": 8,
+    "start": 30
+   },
+   {
+    "hold": 2,
+    "index": 7,
+    "start": 32
+   },
+   {
+    "hold": 2,
+    "index": 6,
+    "start": 34
+   },
+   {
+    "hold": 2,
+    "index": 5,
+    "start": 36
+   },
+   {
+    "hold": 2,
+    "index": 4,
+    "start": 38
+   },
+   {
+    "hold": 2,
+    "index": 3,
+    "start": 40
+   },
+   {
+    "hold": 2,
+    "index": 2,
+    "start": 42
+   }
+  ],
+  "title": "flipbook-demo"
+ },
+ "sha256": "5fcf759e2d97a5a086944baa0b41620d8e91f55bd52be94ebd465c8b7e9fc217"
+}

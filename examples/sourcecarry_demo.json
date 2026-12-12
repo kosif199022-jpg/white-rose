@@ -1,0 +1,467 @@
+{
+ "capabilities": 347,
+ "sample_application": {
+  "declared_losses": [
+   {
+    "code": "stream-dropped:subtitle:eng",
+    "reason": "declared for the 9:16 short export"
+   },
+   {
+    "code": "resolution-down",
+    "reason": "declared for the 9:16 short export"
+   },
+   {
+    "code": "fps-down",
+    "reason": "declared for the 9:16 short export"
+   },
+   {
+    "code": "channels-down",
+    "reason": "declared for the 9:16 short export"
+   },
+   {
+    "code": "sample-rate-down",
+    "reason": "declared for the 9:16 short export"
+   }
+  ],
+  "kind": "sourcecarry-compile",
+  "output": {
+   "bytes": 30375,
+   "chapters": [
+    {
+     "end_s": 1.0,
+     "start_s": 0.0,
+     "title": "intro"
+    },
+    {
+     "end_s": 2.0,
+     "start_s": 1.0,
+     "title": "outro"
+    }
+   ],
+   "duration_s": 2.0,
+   "format": "mov,mp4,m4a,3gp,3g2,mj2",
+   "name": "sourcecarry_output.mp4",
+   "sha256": "5f448ec1d3943c78c3e06bc3c3383b61a8586dfa3fead1466bff4d6cb8fb8c6b",
+   "streams": [
+    {
+     "channels": 0,
+     "codec": "h264",
+     "color_primaries": "",
+     "color_space": "bt709",
+     "color_transfer": "",
+     "fps": 15.0,
+     "height": 120,
+     "index": 0,
+     "kind": "video",
+     "language": "und",
+     "sample_rate": 0,
+     "title": "",
+     "width": 160
+    },
+    {
+     "channels": 1,
+     "codec": "aac",
+     "color_primaries": "",
+     "color_space": "",
+     "color_transfer": "",
+     "fps": 0.0,
+     "height": 0,
+     "index": 1,
+     "kind": "audio",
+     "language": "und",
+     "sample_rate": 22050,
+     "title": "",
+     "width": 0
+    },
+    {
+     "channels": 0,
+     "codec": "bin_data",
+     "color_primaries": "",
+     "color_space": "",
+     "color_transfer": "",
+     "fps": 0.0,
+     "height": 0,
+     "index": 2,
+     "kind": "data",
+     "language": "eng",
+     "sample_rate": 0,
+     "title": "",
+     "width": 0
+    }
+   ]
+  },
+  "sha256": "b137a5941143dd22dd833b23e4ffd9ec4d7546c09d090fe5d75771538a63de0d",
+  "source": {
+   "bytes": 83568,
+   "chapters": [
+    {
+     "end_s": 1.0,
+     "start_s": 0.0,
+     "title": "intro"
+    },
+    {
+     "end_s": 2.0,
+     "start_s": 1.0,
+     "title": "outro"
+    }
+   ],
+   "duration_s": 2.0,
+   "format": "mov,mp4,m4a,3gp,3g2,mj2",
+   "name": "sourcecarry_source.mp4",
+   "sha256": "b1fa7c45f9887f30e8d46bc44e47cc153db159b5e220926bd9eb2abd6bb75ed9",
+   "streams": [
+    {
+     "channels": 0,
+     "codec": "h264",
+     "color_primaries": "",
+     "color_space": "bt709",
+     "color_transfer": "",
+     "fps": 30.0,
+     "height": 240,
+     "index": 0,
+     "kind": "video",
+     "language": "und",
+     "sample_rate": 0,
+     "title": "",
+     "width": 320
+    },
+    {
+     "channels": 2,
+     "codec": "aac",
+     "color_primaries": "",
+     "color_space": "",
+     "color_transfer": "",
+     "fps": 0.0,
+     "height": 0,
+     "index": 1,
+     "kind": "audio",
+     "language": "und",
+     "sample_rate": 48000,
+     "title": "",
+     "width": 0
+    },
+    {
+     "channels": 0,
+     "codec": "mov_text",
+     "color_primaries": "",
+     "color_space": "",
+     "color_transfer": "",
+     "fps": 0.0,
+     "height": 0,
+     "index": 2,
+     "kind": "subtitle",
+     "language": "eng",
+     "sample_rate": 0,
+     "title": "",
+     "width": 0
+    },
+    {
+     "channels": 0,
+     "codec": "bin_data",
+     "color_primaries": "",
+     "color_space": "",
+     "color_transfer": "",
+     "fps": 0.0,
+     "height": 0,
+     "index": 3,
+     "kind": "data",
+     "language": "eng",
+     "sample_rate": 0,
+     "title": "",
+     "width": 0
+    }
+   ]
+  },
+  "stats": {
+   "bad_hash": [],
+   "carried": 3,
+   "declared_no_reason": [],
+   "gains": [],
+   "losses": [
+    {
+     "code": "stream-dropped:subtitle:eng",
+     "detail": "subtitle stream (mov_text/eng) missing in output"
+    },
+    {
+     "code": "resolution-down",
+     "detail": "320x240 -> 160x120"
+    },
+    {
+     "code": "fps-down",
+     "detail": "30.0 -> 15.0 fps"
+    },
+    {
+     "code": "channels-down",
+     "detail": "2 -> 1 channels"
+    },
+    {
+     "code": "sample-rate-down",
+     "detail": "48000 -> 22050 Hz"
+    }
+   ],
+   "output_chapters": 2,
+   "output_streams": 3,
+   "phantom": [],
+   "ship_ready": true,
+   "source_chapters": 2,
+   "source_streams": 4,
+   "undeclared": []
+  },
+  "title": "sourcecarry-demo",
+  "tolerance_s": 0.05
+ },
+ "sha256": "6f3b7ff6ab23b027afbc71f40e050a3bdb21d0310e1370444dba8809181cff83",
+ "sourcecarry_failure": {
+  "by_code": {
+   "sourcecarry-licence": 1,
+   "sourcecarry-undeclared-loss": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "probed",
+    "streams",
+    "picture",
+    "sound",
+    "colour",
+    "chapters",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "source and output are real ffprobe measurements with a sha25",
+     "stage": "probed",
+     "status": "covered"
+    },
+    {
+     "note": "every source stream kind/language is carried or its drop is ",
+     "stage": "streams",
+     "status": "covered"
+    },
+    {
+     "note": "resolution and frame rate never drop undeclared",
+     "stage": "picture",
+     "status": "covered"
+    },
+    {
+     "note": "audio channels and sample rate never drop undeclared",
+     "stage": "sound",
+     "status": "covered"
+    },
+    {
+     "note": "colour space/transfer/primaries metadata is carried or its l",
+     "stage": "colour",
+     "status": "covered"
+    },
+    {
+     "note": "chapter marks are carried or their loss is declared",
+     "stage": "chapters",
+     "status": "covered"
+    },
+    {
+     "note": "duration holds within tolerance and no declared loss is phan",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "carried": 3,
+   "losses": 5,
+   "output_streams": 3,
+   "ship_ready": false,
+   "source_streams": 4
+  },
+  "findings": [
+   {
+    "code": "sourcecarry-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (kajisho5/ffmpeg-skill, MIT; source_carry loss report; house pattern contract-only, host editor outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "sourcecarry-undeclared-loss",
+    "guarantee": "streams",
+    "hint": "declare each loss with a reason or carry it",
+    "message": "undeclared losses ['stream-dropped:subtitle:eng', 'resolution-down', 'fps-down', 'channels-down', 'sample-rate-down']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "sourcecarry_ready": false,
+  "sourcecarry_verified": true,
+  "text": "sourcecarry: 2 error(s), 0 warning(s), sourcecarry_ready=False — BLOCKED\nsourcecarry-licence [error] licence 'MIT' is not contract-only (kajisho5/ffmpeg-skill, MIT; source_carry loss report; house pattern contract-only, host editor outside, no code or text copied)\nsourcecarry-undeclared-loss [error] undeclared losses ['stream-dropped:subtitle:eng', 'resolution-down', 'fps-down', 'channels-down', 'sample-rate-down']",
+  "waived": [],
+  "warnings": 0
+ },
+ "sourcecarry_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "probed",
+    "streams",
+    "picture",
+    "sound",
+    "colour",
+    "chapters",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "source and output are real ffprobe measurements with a sha25",
+     "stage": "probed",
+     "status": "covered"
+    },
+    {
+     "note": "every source stream kind/language is carried or its drop is ",
+     "stage": "streams",
+     "status": "covered"
+    },
+    {
+     "note": "resolution and frame rate never drop undeclared",
+     "stage": "picture",
+     "status": "covered"
+    },
+    {
+     "note": "audio channels and sample rate never drop undeclared",
+     "stage": "sound",
+     "status": "covered"
+    },
+    {
+     "note": "colour space/transfer/primaries metadata is carried or its l",
+     "stage": "colour",
+     "status": "covered"
+    },
+    {
+     "note": "chapter marks are carried or their loss is declared",
+     "stage": "chapters",
+     "status": "covered"
+    },
+    {
+     "note": "duration holds within tolerance and no declared loss is phan",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "carried": 3,
+   "losses": 5,
+   "output_streams": 3,
+   "ship_ready": true,
+   "source_streams": 4
+  },
+  "findings": [],
+  "ok": true,
+  "sourcecarry_ready": true,
+  "sourcecarry_verified": true,
+  "text": "sourcecarry: 0 error(s), 0 warning(s), sourcecarry_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "sourcecarry_warnings": {
+  "by_code": {
+   "sourcecarry-gained-streams": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "declared",
+    "probed",
+    "streams",
+    "picture",
+    "sound",
+    "colour",
+    "chapters",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "source and output are real ffprobe measurements with a sha25",
+     "stage": "probed",
+     "status": "covered"
+    },
+    {
+     "note": "every source stream kind/language is carried or its drop is ",
+     "stage": "streams",
+     "status": "covered"
+    },
+    {
+     "note": "resolution and frame rate never drop undeclared",
+     "stage": "picture",
+     "status": "covered"
+    },
+    {
+     "note": "audio channels and sample rate never drop undeclared",
+     "stage": "sound",
+     "status": "covered"
+    },
+    {
+     "note": "colour space/transfer/primaries metadata is carried or its l",
+     "stage": "colour",
+     "status": "covered"
+    },
+    {
+     "note": "chapter marks are carried or their loss is declared",
+     "stage": "chapters",
+     "status": "covered"
+    },
+    {
+     "note": "duration holds within tolerance and no declared loss is phan",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "carried": 3,
+   "losses": 5,
+   "output_streams": 4,
+   "ship_ready": true,
+   "source_streams": 4
+  },
+  "findings": [
+   {
+    "code": "sourcecarry-gained-streams",
+    "guarantee": "streams",
+    "hint": "confirm the new streams are intended",
+    "message": "output gained streams ['stream-added:subtitle:ara']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "sourcecarry_ready": true,
+  "sourcecarry_verified": true,
+  "text": "sourcecarry: 0 error(s), 1 warning(s), sourcecarry_ready=True — SHIPS\nsourcecarry-gained-streams [warning] output gained streams ['stream-added:subtitle:ara']",
+  "waived": [],
+  "warnings": 1
+ }
+}
