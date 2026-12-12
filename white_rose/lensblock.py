@@ -50,8 +50,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -1159,16 +1159,12 @@ def lensblock_check(plan):
                        lensblock_coverage, plan)
 
 
-def lensblock_report(plan):
-    """Gate result + per-code counts for one previs."""
-    return _gate_report(lensblock_check,
-                        lensblock_text, plan)
+lensblock_report = _gate_report_fn(
+    "lensblock", lensblock_check,
+    doc="Gate result + per-code counts for one previs.")
 
 
-def lensblock_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("lensblock",
-                      lensblock_check, plan)
+lensblock_text = _gate_text_fn("lensblock", lensblock_check)
 
 
 def lensblock_coverage():

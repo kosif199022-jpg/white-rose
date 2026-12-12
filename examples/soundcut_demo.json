@@ -1,0 +1,527 @@
+{
+ "capabilities": 338,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 3.0,
+    "segment": "hook",
+    "source_end_s": 4.0,
+    "source_start_s": 1.0,
+    "start_s": 0.0,
+    "text": "The tide log writes itself"
+   },
+   {
+    "end_s": 6.0,
+    "segment": "point",
+    "source_end_s": 8.0,
+    "source_start_s": 5.0,
+    "start_s": 3.0,
+    "text": "Panels reveal the day"
+   },
+   {
+    "end_s": 9.0,
+    "segment": "proof",
+    "source_end_s": 12.5,
+    "source_start_s": 9.5,
+    "start_s": 6.0,
+    "text": "The dial shows the tide"
+   },
+   {
+    "end_s": 12.0,
+    "segment": "close",
+    "source_end_s": 17.0,
+    "source_start_s": 14.0,
+    "start_s": 9.0,
+    "text": "Start free today"
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "aspect": "9:16",
+    "height": 1920,
+    "kind": "mp4",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "hook": {
+   "at_s": 0.5,
+   "text": "The tide log writes itself"
+  },
+  "probes": [
+   {
+    "expect_segment": "hook",
+    "passed": true,
+    "segment": "hook",
+    "source_t_s": 2.5,
+    "t_s": 1.5
+   },
+   {
+    "expect_segment": "proof",
+    "passed": true,
+    "segment": "proof",
+    "source_t_s": 11.0,
+    "t_s": 7.5
+   },
+   {
+    "expect_segment": "close",
+    "passed": true,
+    "segment": "close",
+    "source_t_s": 16.0,
+    "t_s": 11.0
+   }
+  ],
+  "script_edits": [
+   {
+    "applied": true,
+    "approved": false,
+    "id": "e1",
+    "kind": "filler",
+    "text": "um"
+   },
+   {
+    "applied": true,
+    "approved": false,
+    "id": "e2",
+    "kind": "stutter",
+    "text": "the the"
+   },
+   {
+    "applied": true,
+    "approved": false,
+    "id": "e3",
+    "kind": "retake",
+    "text": "first take"
+   },
+   {
+    "applied": true,
+    "approved": false,
+    "id": "e4",
+    "kind": "dead_signoff",
+    "text": "so yeah bye"
+   },
+   {
+    "applied": true,
+    "approved": true,
+    "id": "e5",
+    "kind": "meaning",
+    "text": "drop the price line"
+   }
+  ],
+  "segments": [
+   {
+    "breath": {
+     "gain_db": -48.0,
+     "kept_s": 0.1
+    },
+    "end_s": 3.0,
+    "id": "hook",
+    "label": "Hook line",
+    "source_in_s": 1.0,
+    "source_out_s": 4.0,
+    "start_s": 0.0,
+    "transcript_end_s": 4.2,
+    "transcript_start_s": 1.3,
+    "voice_start_s": 1.02,
+    "voice_stop_s": 3.98
+   },
+   {
+    "breath": {
+     "gain_db": 0.0,
+     "kept_s": 0.0
+    },
+    "end_s": 6.0,
+    "id": "point",
+    "label": "Main point",
+    "source_in_s": 5.0,
+    "source_out_s": 8.0,
+    "start_s": 3.0,
+    "transcript_end_s": 7.8,
+    "transcript_start_s": 5.4,
+    "voice_start_s": 5.0,
+    "voice_stop_s": 8.0
+   },
+   {
+    "breath": {
+     "gain_db": -52.0,
+     "kept_s": 0.12
+    },
+    "end_s": 9.0,
+    "id": "proof",
+    "label": "Proof line",
+    "source_in_s": 9.5,
+    "source_out_s": 12.5,
+    "start_s": 6.0,
+    "transcript_end_s": 12.1,
+    "transcript_start_s": 9.9,
+    "voice_start_s": 9.48,
+    "voice_stop_s": 12.5
+   },
+   {
+    "breath": {
+     "gain_db": 0.0,
+     "kept_s": 0.0
+    },
+    "end_s": 12.0,
+    "id": "close",
+    "label": "Close line",
+    "source_in_s": 14.0,
+    "source_out_s": 17.0,
+    "start_s": 9.0,
+    "transcript_end_s": 17.4,
+    "transcript_start_s": 13.7,
+    "voice_start_s": 14.0,
+    "voice_stop_s": 17.03
+   }
+  ],
+  "sha256": "a193eab834765f168ff22231889c9169f0e53ada9aee955161cc91185ee59e24",
+  "source": {
+   "cloud": false,
+   "duration_s": 20.0,
+   "id": "harbour-talk",
+   "local_only": true,
+   "original_modified": false,
+   "private_copy": {
+    "hardlink": true,
+    "separate_instance": true,
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "uploading": false
+  },
+  "stats": {
+   "aspect": "9:16",
+   "bad_duration": [],
+   "bad_edits": [],
+   "bad_exports": [],
+   "bad_hook": [],
+   "bad_private_copy": [],
+   "bad_segments": [],
+   "bad_source": [],
+   "bad_verification": [],
+   "big_chunks": [],
+   "breath_loud": [],
+   "breath_slivers": 2,
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "caption_removed": [],
+   "duplicate_edits": [],
+   "duplicate_segments": [],
+   "duration_s": 12.0,
+   "edit_kinds": [
+    "dead_signoff",
+    "filler",
+    "meaning",
+    "retake",
+    "stutter"
+   ],
+   "edits": 5,
+   "fast_captions": [],
+   "hook_at_s": 0.5,
+   "max_anchor_error_s": 0.030000000000001137,
+   "meaning_unapproved": [],
+   "missing_mp4": false,
+   "not_listened": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "removed_s": 8.0,
+   "segments": 4,
+   "ship_ready": true,
+   "source_duration_s": 20.0,
+   "source_touched": [],
+   "tiling": [],
+   "timeline_outside": [],
+   "transcript_match": 0.98,
+   "unaligned": [],
+   "unanchored": [],
+   "unapplied_edits": [],
+   "unlabelled": []
+  },
+  "title": "soundcut-demo",
+  "verification": {
+   "frames": 288,
+   "listened": true,
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "transcript_match": 0.98,
+   "verified": true
+  }
+ },
+ "sha256": "8848beeaf116ee21d964c9d66baf62cd0a2afe312c10371058528e7ad4a3c304",
+ "soundcut_failure": {
+  "by_code": {
+   "soundcut-caption-coverage": 1,
+   "soundcut-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "script",
+    "cuts",
+    "captions",
+    "listen",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local-only untouched original, private hardlink copy",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "meaning edits approved first, hook in first 3 seconds",
+     "stage": "script",
+     "status": "covered"
+    },
+    {
+     "note": "voice-anchored cuts, breath slivers near silence",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "timeline-only captions, removed source blocks",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "listened check, transcript match at least 0.95",
+     "stage": "listen",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "aspect": "9:16",
+   "breath_slivers": 2,
+   "caption_coverage": 0.0,
+   "edit_kinds": [
+    "dead_signoff",
+    "filler",
+    "meaning",
+    "retake",
+    "stutter"
+   ],
+   "edits": 5,
+   "frames": 288,
+   "hook_at_s": 0.5,
+   "max_anchor_error_s": 0.030000000000001137,
+   "removed_s": 8.0,
+   "segments": 4,
+   "ship_ready": false,
+   "transcript_match": 0.98
+  },
+  "findings": [
+   {
+    "code": "soundcut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (MarioRodrigues10/shorts, MIT verified via web search 2026-12-12; local short-form sound-anchored cut contract; house pattern contract-only, host/editor/agent and transcription outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "soundcut-caption-coverage",
+    "guarantee": "captions",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "soundcut_ready": false,
+  "soundcut_verified": true,
+  "text": "soundcut: 2 error(s), 0 warning(s), soundcut_ready=False — BLOCKED\n[soundcut-licence] licence 'MIT' is not contract-only (MarioRodrigues10/shorts, MIT verified via web search 2026-12-12; local short-form sound-anchored cut contract; house pattern contract-only, host/editor/agent and transcription outside, no code or text copied)\n[soundcut-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "soundcut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "script",
+    "cuts",
+    "captions",
+    "listen",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local-only untouched original, private hardlink copy",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "meaning edits approved first, hook in first 3 seconds",
+     "stage": "script",
+     "status": "covered"
+    },
+    {
+     "note": "voice-anchored cuts, breath slivers near silence",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "timeline-only captions, removed source blocks",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "listened check, transcript match at least 0.95",
+     "stage": "listen",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "breath_slivers": 2,
+   "caption_coverage": 1.0,
+   "edit_kinds": [
+    "dead_signoff",
+    "filler",
+    "meaning",
+    "retake",
+    "stutter"
+   ],
+   "edits": 5,
+   "frames": 288,
+   "hook_at_s": 0.5,
+   "max_anchor_error_s": 0.030000000000001137,
+   "removed_s": 8.0,
+   "segments": 4,
+   "ship_ready": true,
+   "transcript_match": 0.98
+  },
+  "findings": [],
+  "ok": true,
+  "soundcut_ready": true,
+  "soundcut_verified": true,
+  "text": "soundcut: 0 error(s), 0 warning(s), soundcut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "soundcut_warnings": {
+  "by_code": {
+   "soundcut-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "source",
+    "script",
+    "cuts",
+    "captions",
+    "listen",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local-only untouched original, private hardlink copy",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "meaning edits approved first, hook in first 3 seconds",
+     "stage": "script",
+     "status": "covered"
+    },
+    {
+     "note": "voice-anchored cuts, breath slivers near silence",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "timeline-only captions, removed source blocks",
+     "stage": "captions",
+     "status": "covered"
+    },
+    {
+     "note": "listened check, transcript match at least 0.95",
+     "stage": "listen",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "breath_slivers": 2,
+   "caption_coverage": 1.0,
+   "edit_kinds": [
+    "dead_signoff",
+    "filler",
+    "meaning",
+    "retake",
+    "stutter"
+   ],
+   "edits": 5,
+   "frames": 288,
+   "hook_at_s": 0.5,
+   "max_anchor_error_s": 0.030000000000001137,
+   "removed_s": 8.0,
+   "segments": 4,
+   "ship_ready": true,
+   "transcript_match": 0.98
+  },
+  "findings": [
+   {
+    "code": "soundcut-unlabelled",
+    "guarantee": "cuts",
+    "hint": "label every segment",
+    "message": "segments without a label ['point']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "soundcut_ready": true,
+  "soundcut_verified": true,
+  "text": "soundcut: 0 error(s), 1 warning(s), soundcut_ready=True — SHIPS\n[soundcut-unlabelled] segments without a label ['point']",
+  "waived": [],
+  "warnings": 1
+ }
+}

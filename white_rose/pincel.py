@@ -53,8 +53,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -819,15 +819,12 @@ def pincel_check(plan):
                        pincel_coverage, plan)
 
 
-def pincel_report(plan):
-    """Gate result + per-code counts for one schedule."""
-    return _gate_report(pincel_check, pincel_text,
-                        plan)
+pincel_report = _gate_report_fn(
+    "pincel", pincel_check,
+    doc="Gate result + per-code counts for one schedule.")
 
 
-def pincel_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("pincel", pincel_check, plan)
+pincel_text = _gate_text_fn("pincel", pincel_check)
 
 
 def pincel_coverage():

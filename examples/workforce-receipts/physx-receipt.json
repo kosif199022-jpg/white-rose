@@ -1,0 +1,35 @@
+{
+  "scope": "CPU rigid-body trajectory, no full production or OS-native build",
+  "verified_parent": "0eeea263a0186f582df39d02dd82148b21030409",
+  "node": "24.24.0",
+  "profile_tarball_integrity": "sha512-SOHkly/FwsNebGAIF0x97dT0Q6tvDCgoYF7vNQUmNTh/qn/3hWYcnsVrIyMY6MrSV3BJNTNFeQCy/qTaFNGfyA==",
+  "result": {
+    "name": "PhysX",
+    "proposed_job": "3D and geometry engines",
+    "requirements": "headless exporter, asset and license verification",
+    "executable": null,
+    "present": null,
+    "status": "research-only",
+    "verification": "verified_png",
+    "execution_route": "fixed-probe",
+    "registered_probe": true,
+    "executed": "PhysX",
+    "version": "PhysX 5.12.0 via physx-js-webidl 2.9.1",
+    "backend": "Original PhysX engine compiled to WASM; Node host, not a native OS build",
+    "native": true,
+    "fallback": false,
+    "points": 145,
+    "contacts": [
+      48,
+      127
+    ],
+    "samples_per_second": 60,
+    "source_url": "https://github.com/fabmax/physx-js-webidl",
+    "stdout_sha256": "162a84ffd8f33d741ad8d567110dc8268693364107ee35353846c45a3af49379",
+    "wasm_sha256": "f3f658feb6ebd2bccb32c155509f0178abd946538912b07cfa165f9ca4472108",
+    "artifact": "physx.png",
+    "artifact_sha256": "17662042e82f68ad86bac982dcc8379cb5f5c811d8693b817859cedbc9985454",
+    "width": 256,
+    "height": 256
+  }
+}

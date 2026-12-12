@@ -47,13 +47,13 @@ import heapq
 import json
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -530,14 +530,13 @@ def notation_check(plan):
                        notation_coverage, plan)
 
 
-def notation_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتحويل واحد."""
-    return _gate_report(notation_check, notation_text, plan)
+notation_report = _gate_report_fn(
+    "notation", notation_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتحويل واحد.")
 
 
-def notation_text(plan):
-    """سطر ملخص + سطر لكل نتيجة."""
-    return _gate_text("notation", notation_check, plan)
+notation_text = _gate_text_fn("notation",
+    notation_check, doc='سطر ملخص + سطر لكل نتيجة.')
 
 
 

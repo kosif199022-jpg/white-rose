@@ -1,0 +1,142 @@
+{
+ "capabilities": 313,
+ "exactredraw_failure": {
+  "by_code": {
+   "exactredraw-colour": 1,
+   "exactredraw-licence": 1
+  },
+  "errors": 2,
+  "facts": {
+   "area": 1.0,
+   "probes_passed": 2,
+   "regions": 2,
+   "sha256": "1a10ab847339d6a646c5a4ebaff2a60ea8165bbf067d811916c265b29573bf65",
+   "ship_ready": false,
+   "strokes": 2,
+   "worst_colour_error": 0.5
+  },
+  "ok": false,
+  "ready": false,
+  "warnings": 0
+ },
+ "exactredraw_success": {
+  "by_code": {},
+  "errors": 0,
+  "facts": {
+   "area": 1.0,
+   "probes_passed": 2,
+   "regions": 2,
+   "sha256": "d01afcf95b6bc928e6a305165d4111aef4e19dd94bbedec5ce69917d4f13293a",
+   "ship_ready": true,
+   "strokes": 2,
+   "worst_colour_error": 0.02
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 0
+ },
+ "exactredraw_warnings": {
+  "by_code": {
+   "exactredraw-colour-close": 1
+  },
+  "errors": 0,
+  "facts": {
+   "area": 1.0,
+   "probes_passed": 2,
+   "regions": 2,
+   "sha256": "c4172e58e55e251032dd3ce06c628ff48d36c2ce400f2fab42c787681021b05a",
+   "ship_ready": true,
+   "strokes": 2,
+   "worst_colour_error": 0.045
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 1
+ },
+ "sample_application": {
+  "board": {
+   "name": "exactredraw-demo"
+  },
+  "judge": {
+   "hash": "judge-hash",
+   "score": 0.95,
+   "threshold": 0.9
+  },
+  "licence": "contract-only",
+  "probes": [
+   {
+    "expect_region": "left",
+    "x": 0.25,
+    "y": 0.5
+   },
+   {
+    "expect_region": "right",
+    "x": 0.75,
+    "y": 0.5
+   }
+  ],
+  "reference": {
+   "hash": "ref-hash",
+   "height": 1920,
+   "id": "ref1",
+   "width": 1080
+  },
+  "regions": [
+   {
+    "box": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "colour_error": 0.01,
+    "id": "left",
+    "target": "#204060",
+    "tolerance": 0.05
+   },
+   {
+    "box": [
+     0.5,
+     0,
+     0.5,
+     1
+    ],
+    "colour_error": 0.02,
+    "id": "right",
+    "target": "#c04040",
+    "tolerance": 0.05
+   }
+  ],
+  "strokes": [
+   {
+    "id": "s1",
+    "points": [
+     [
+      0.1,
+      0.1
+     ],
+     [
+      0.4,
+      0.9
+     ]
+    ],
+    "region_id": "left"
+   },
+   {
+    "id": "s2",
+    "points": [
+     [
+      0.6,
+      0.1
+     ],
+     [
+      0.9,
+      0.9
+     ]
+    ],
+    "region_id": "right"
+   }
+  ]
+ },
+ "sha256": "6cf8d02091ca8bc98e253d7bfc33ebab96a0f5f98c9d73f046b58923d7ee0847"
+}

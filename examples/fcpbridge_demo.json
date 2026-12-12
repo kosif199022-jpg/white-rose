@@ -1,0 +1,523 @@
+{
+ "capabilities": 330,
+ "fcpbridge_failure": {
+  "by_code": {
+   "fcpbridge-caption-coverage": 1,
+   "fcpbridge-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "source",
+    "journal",
+    "generation",
+    "review",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "rational-time clips tile, frame-aligned",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "sandboxed source, defused parser, no private API",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "sha-chained undoable writes, expected_sha256 guard",
+     "stage": "journal",
+     "status": "covered"
+    },
+    {
+     "note": "quote-then-confirm under per-call cap",
+     "stage": "generation",
+     "status": "covered"
+    },
+    {
+     "note": "filmstrip review before deliver",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "mp4/fcpxml verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "actual_total": 5.75,
+   "caption_coverage": 0.0,
+   "clips": 4,
+   "filmstrip_frames": 4,
+   "frames": 288,
+   "head_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "quoted_total": 6.5,
+   "quotes": 2,
+   "roles": [
+    "dialogue",
+    "music",
+    "titles",
+    "video"
+   ],
+   "ship_ready": false,
+   "writes": 4,
+   "writes_by_op": {
+    "marker": 1,
+    "role": 1,
+    "split": 1,
+    "trim": 1
+   }
+  },
+  "fcpbridge_ready": false,
+  "fcpbridge_verified": true,
+  "findings": [
+   {
+    "code": "fcpbridge-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (DareDev256/fcp-mcp-server, MIT verified via web search 2026-12-12; FCPXML bridge contract; house pattern contract-only, editor/host/agent outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "fcpbridge-caption-coverage",
+    "guarantee": "ship",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "fcpbridge: 2 error(s), 0 warning(s), fcpbridge_ready=False — BLOCKED\n[fcpbridge-licence] licence 'MIT' is not contract-only (DareDev256/fcp-mcp-server, MIT verified via web search 2026-12-12; FCPXML bridge contract; house pattern contract-only, editor/host/agent outside, no code or text copied)\n[fcpbridge-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "fcpbridge_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "source",
+    "journal",
+    "generation",
+    "review",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "rational-time clips tile, frame-aligned",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "sandboxed source, defused parser, no private API",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "sha-chained undoable writes, expected_sha256 guard",
+     "stage": "journal",
+     "status": "covered"
+    },
+    {
+     "note": "quote-then-confirm under per-call cap",
+     "stage": "generation",
+     "status": "covered"
+    },
+    {
+     "note": "filmstrip review before deliver",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "mp4/fcpxml verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actual_total": 5.75,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "filmstrip_frames": 4,
+   "frames": 288,
+   "head_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "quoted_total": 6.5,
+   "quotes": 2,
+   "roles": [
+    "dialogue",
+    "music",
+    "titles",
+    "video"
+   ],
+   "ship_ready": true,
+   "writes": 4,
+   "writes_by_op": {
+    "marker": 1,
+    "role": 1,
+    "split": 1,
+    "trim": 1
+   }
+  },
+  "fcpbridge_ready": true,
+  "fcpbridge_verified": true,
+  "findings": [],
+  "ok": true,
+  "text": "fcpbridge: 0 error(s), 0 warning(s), fcpbridge_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "fcpbridge_warnings": {
+  "by_code": {
+   "fcpbridge-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "source",
+    "journal",
+    "generation",
+    "review",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "rational-time clips tile, frame-aligned",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "sandboxed source, defused parser, no private API",
+     "stage": "source",
+     "status": "covered"
+    },
+    {
+     "note": "sha-chained undoable writes, expected_sha256 guard",
+     "stage": "journal",
+     "status": "covered"
+    },
+    {
+     "note": "quote-then-confirm under per-call cap",
+     "stage": "generation",
+     "status": "covered"
+    },
+    {
+     "note": "filmstrip review before deliver",
+     "stage": "review",
+     "status": "covered"
+    },
+    {
+     "note": "mp4/fcpxml verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actual_total": 5.75,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "filmstrip_frames": 4,
+   "frames": 288,
+   "head_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "quoted_total": 6.5,
+   "quotes": 2,
+   "roles": [
+    "dialogue",
+    "music",
+    "titles",
+    "video"
+   ],
+   "ship_ready": true,
+   "writes": 4,
+   "writes_by_op": {
+    "marker": 1,
+    "role": 1,
+    "split": 1,
+    "trim": 1
+   }
+  },
+  "fcpbridge_ready": true,
+  "fcpbridge_verified": true,
+  "findings": [
+   {
+    "code": "fcpbridge-unlabelled",
+    "guarantee": "timeline",
+    "hint": "label every clip",
+    "message": "clips without a label ['open']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "fcpbridge: 0 error(s), 1 warning(s), fcpbridge_ready=True — SHIPS\n[fcpbridge-unlabelled] clips without a label ['open']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "The harbour wakes"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "The bell rings twice"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "We check the log"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "The tide turned early"
+   }
+  ],
+  "clips": [
+   {
+    "duration": "3/1 s",
+    "end_s": 3.0,
+    "id": "open",
+    "label": "Harbour opening",
+    "role": "video",
+    "start": "0/1 s",
+    "start_s": 0.0
+   },
+   {
+    "duration": "4/1 s",
+    "end_s": 7.0,
+    "id": "bell",
+    "label": "Bell rings",
+    "role": "dialogue",
+    "start": "3/1 s",
+    "start_s": 3.0
+   },
+   {
+    "duration": "3/1 s",
+    "end_s": 10.0,
+    "id": "log",
+    "label": "Log check",
+    "role": "music",
+    "start": "7/1 s",
+    "start_s": 7.0
+   },
+   {
+    "duration": "2/1 s",
+    "end_s": 12.0,
+    "id": "tide",
+    "label": "Tide title",
+    "role": "titles",
+    "start": "10/1 s",
+    "start_s": 10.0
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "fps": 24,
+    "hash": "e-mp4",
+    "kind": "mp4"
+   },
+   {
+    "fps": null,
+    "hash": "e-fcpxml",
+    "kind": "fcpxml"
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "probes": [
+   {
+    "clip": "open",
+    "expect_clip": "open",
+    "expect_role": "video",
+    "passed": true,
+    "role": "video",
+    "t_s": 1.5
+   },
+   {
+    "clip": "bell",
+    "expect_clip": "bell",
+    "expect_role": "dialogue",
+    "passed": true,
+    "role": "dialogue",
+    "t_s": 6.5
+   },
+   {
+    "clip": "tide",
+    "expect_clip": "tide",
+    "expect_role": "titles",
+    "passed": true,
+    "role": "titles",
+    "t_s": 11.0
+   }
+  ],
+  "quotes": [
+   {
+    "actual_cost": 2.0,
+    "confirmed": true,
+    "id": "q1",
+    "quoted_cost": 2.5,
+    "used": true
+   },
+   {
+    "actual_cost": 3.75,
+    "confirmed": true,
+    "id": "q2",
+    "quoted_cost": 4.0,
+    "used": true
+   }
+  ],
+  "review": {
+   "filmstrip_frames": [
+    0.5,
+    3.5,
+    7.5,
+    11.0
+   ],
+   "reviewer": "human-1",
+   "verdict": "pass"
+  },
+  "sha256": "bc2331b610288833a0f33e315e570d1f9fe6ce8360004d6ababc1e7d24bd3abf",
+  "source": {
+   "fcpxml_version": "1.11",
+   "parser": "defusedxml",
+   "path": "/sandbox/film/project.fcpxml",
+   "private_api": false,
+   "sandbox_root": "/sandbox/film",
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stats": {
+   "actual_total": 5.75,
+   "bad_chain": [],
+   "bad_clips": [],
+   "bad_duration": [],
+   "bad_exports": [],
+   "bad_quotes": [],
+   "bad_rational": [],
+   "bad_review": [],
+   "bad_seq": [],
+   "bad_source": [],
+   "bad_verification": [],
+   "bad_writes": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "duplicate_clips": [],
+   "duration_s": 12.0,
+   "exports": 2,
+   "fast_captions": [],
+   "filmstrip_frames": 4,
+   "head_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "missing_fcpxml": false,
+   "missing_mp4": false,
+   "not_undoable": [],
+   "over_actual": [],
+   "over_cap": [],
+   "per_call_cap": 5.0,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "quoted_total": 6.5,
+   "quotes": 2,
+   "roles": [
+    "dialogue",
+    "music",
+    "titles",
+    "video"
+   ],
+   "ship_ready": true,
+   "tiling": [],
+   "timeline_outside": [],
+   "unaligned": [],
+   "unconfirmed": [],
+   "unlabelled": [],
+   "unreviewed_deliver": false,
+   "unsandboxed_writes": [],
+   "writes": 4,
+   "writes_by_op": {
+    "marker": 1,
+    "role": 1,
+    "split": 1,
+    "trim": 1
+   }
+  },
+  "title": "fcpbridge-demo",
+  "verification": {
+   "frames": 288,
+   "hash": "e-mp4",
+   "verified": true
+  },
+  "writes": [
+   {
+    "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "op": "trim",
+    "path": "/sandbox/film/project.fcpxml",
+    "resulting_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "seq": 1,
+    "undoable": true
+   },
+   {
+    "expected_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "op": "split",
+    "path": "/sandbox/film/project.fcpxml",
+    "resulting_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "seq": 2,
+    "undoable": true
+   },
+   {
+    "expected_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "op": "marker",
+    "path": "/sandbox/film/project.fcpxml",
+    "resulting_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "seq": 3,
+    "undoable": true
+   },
+   {
+    "expected_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "op": "role",
+    "path": "/sandbox/film/project.fcpxml",
+    "resulting_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "seq": 4,
+    "undoable": true
+   }
+  ]
+ },
+ "sha256": "285a93abd241e945a9278df73310b0f94a65c303b473702a9277497a2e45c063"
+}

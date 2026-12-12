@@ -69,8 +69,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -1154,16 +1154,10 @@ def suggestzoom_check(plan):
                        suggestzoom_coverage, plan)
 
 
-def suggestzoom_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(suggestzoom_check,
-                        suggestzoom_text, plan)
+suggestzoom_report = _gate_report_fn("suggestzoom", suggestzoom_check)
 
 
-def suggestzoom_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("suggestzoom",
-                      suggestzoom_check, plan)
+suggestzoom_text = _gate_text_fn("suggestzoom", suggestzoom_check)
 
 
 def suggestzoom_coverage():

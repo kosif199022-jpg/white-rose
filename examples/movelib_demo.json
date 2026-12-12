@@ -1,0 +1,701 @@
+{
+ "capabilities": 330,
+ "movelib_failure": {
+  "by_code": {
+   "movelib-caption-coverage": 1,
+   "movelib-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "brief",
+    "references",
+    "moves",
+    "remix",
+    "storyboard",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "product, audience, hook, end card declared",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "official study-only uploads, frame-by-frame coverage",
+     "stage": "references",
+     "status": "covered"
+    },
+    {
+     "note": "named, measured, job-tagged moves per reference",
+     "stage": "moves",
+     "status": "covered"
+    },
+    {
+     "note": "tiling segments, transformation, similarity bound",
+     "stage": "remix",
+     "status": "covered"
+    },
+    {
+     "note": "4-6 real-UI launch frames, hook to end card",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 0.0,
+   "frames": 288,
+   "max_similarity": 0.5,
+   "moves": 6,
+   "references": 2,
+   "references_used": [
+    "aurora",
+    "kettle"
+   ],
+   "segments": 4,
+   "ship_ready": false,
+   "storyboard_frames": 5,
+   "tags": [
+    "cta",
+    "emphasis",
+    "hook",
+    "loop",
+    "reveal",
+    "transition"
+   ]
+  },
+  "findings": [
+   {
+    "code": "movelib-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ronkenx9/motion-library-skill, MIT verified via web search 2026-12-12; motion-library study + remix contract; house pattern contract-only, host/agent/library site outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "movelib-caption-coverage",
+    "guarantee": "ship",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "movelib_ready": false,
+  "movelib_verified": true,
+  "ok": false,
+  "text": "movelib: 2 error(s), 0 warning(s), movelib_ready=False — BLOCKED\n[movelib-licence] licence 'MIT' is not contract-only (ronkenx9/motion-library-skill, MIT verified via web search 2026-12-12; motion-library study + remix contract; house pattern contract-only, host/agent/library site outside, no code or text copied)\n[movelib-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "movelib_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "brief",
+    "references",
+    "moves",
+    "remix",
+    "storyboard",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "product, audience, hook, end card declared",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "official study-only uploads, frame-by-frame coverage",
+     "stage": "references",
+     "status": "covered"
+    },
+    {
+     "note": "named, measured, job-tagged moves per reference",
+     "stage": "moves",
+     "status": "covered"
+    },
+    {
+     "note": "tiling segments, transformation, similarity bound",
+     "stage": "remix",
+     "status": "covered"
+    },
+    {
+     "note": "4-6 real-UI launch frames, hook to end card",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 1.0,
+   "frames": 288,
+   "max_similarity": 0.5,
+   "moves": 6,
+   "references": 2,
+   "references_used": [
+    "aurora",
+    "kettle"
+   ],
+   "segments": 4,
+   "ship_ready": true,
+   "storyboard_frames": 5,
+   "tags": [
+    "cta",
+    "emphasis",
+    "hook",
+    "loop",
+    "reveal",
+    "transition"
+   ]
+  },
+  "findings": [],
+  "movelib_ready": true,
+  "movelib_verified": true,
+  "ok": true,
+  "text": "movelib: 0 error(s), 0 warning(s), movelib_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "movelib_warnings": {
+  "by_code": {
+   "movelib-unused-move": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "brief",
+    "references",
+    "moves",
+    "remix",
+    "storyboard",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "product, audience, hook, end card declared",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "official study-only uploads, frame-by-frame coverage",
+     "stage": "references",
+     "status": "covered"
+    },
+    {
+     "note": "named, measured, job-tagged moves per reference",
+     "stage": "moves",
+     "status": "covered"
+    },
+    {
+     "note": "tiling segments, transformation, similarity bound",
+     "stage": "remix",
+     "status": "covered"
+    },
+    {
+     "note": "4-6 real-UI launch frames, hook to end card",
+     "stage": "storyboard",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 aspect verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "aspect": "9:16",
+   "caption_coverage": 1.0,
+   "frames": 288,
+   "max_similarity": 0.5,
+   "moves": 7,
+   "references": 2,
+   "references_used": [
+    "aurora",
+    "kettle"
+   ],
+   "segments": 4,
+   "ship_ready": true,
+   "storyboard_frames": 5,
+   "tags": [
+    "cta",
+    "emphasis",
+    "hook",
+    "loop",
+    "reveal",
+    "transition"
+   ]
+  },
+  "findings": [
+   {
+    "code": "movelib-unused-move",
+    "guarantee": "remix",
+    "hint": "remix or drop unused moves",
+    "message": "studied moves never remixed ['m7']",
+    "severity": "warning"
+   }
+  ],
+  "movelib_ready": true,
+  "movelib_verified": true,
+  "ok": true,
+  "text": "movelib: 0 error(s), 1 warning(s), movelib_ready=True — SHIPS\n[movelib-unused-move] studied moves never remixed ['m7']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "brief": {
+   "audience": "small boat crews",
+   "end_card": "Harbour log - start free",
+   "hook": "The tide log writes itself",
+   "product": "Harbour log app"
+  },
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "The tide log writes itself"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "Panels reveal the day"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "The dial shows the tide"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "Start free today"
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "aspect": "9:16",
+    "height": 1920,
+    "kind": "mp4",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "width": 1080
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "moves": [
+   {
+    "end_s": 2.0,
+    "id": "m1",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "ease-out",
+     "peak_speed": 1.8
+    },
+    "name": "logo snap in",
+    "reference": "aurora",
+    "start_s": 0.0,
+    "tag": "hook"
+   },
+   {
+    "end_s": 5.0,
+    "id": "m2",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "ease-in-out",
+     "peak_speed": 1.2
+    },
+    "name": "panel reveal",
+    "reference": "aurora",
+    "start_s": 2.0,
+    "tag": "reveal"
+   },
+   {
+    "end_s": 3.0,
+    "id": "m3",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "linear",
+     "peak_speed": 0.9
+    },
+    "name": "steam wipe",
+    "reference": "kettle",
+    "start_s": 1.0,
+    "tag": "transition"
+   },
+   {
+    "end_s": 6.0,
+    "id": "m4",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "spring",
+     "peak_speed": 2.4
+    },
+    "name": "dial emphasis",
+    "reference": "kettle",
+    "start_s": 3.0,
+    "tag": "emphasis"
+   },
+   {
+    "end_s": 18.0,
+    "id": "m5",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "ease-out",
+     "peak_speed": 0.6
+    },
+    "name": "cta settle",
+    "reference": "aurora",
+    "start_s": 15.0,
+    "tag": "cta"
+   },
+   {
+    "end_s": 12.0,
+    "id": "m6",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "sine",
+     "peak_speed": 0.4
+    },
+    "name": "loop breath",
+    "reference": "kettle",
+    "start_s": 10.0,
+    "tag": "loop"
+   }
+  ],
+  "moves_by_id": {
+   "m1": {
+    "end_s": 2.0,
+    "id": "m1",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "ease-out",
+     "peak_speed": 1.8
+    },
+    "name": "logo snap in",
+    "reference": "aurora",
+    "start_s": 0.0,
+    "tag": "hook"
+   },
+   "m2": {
+    "end_s": 5.0,
+    "id": "m2",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "ease-in-out",
+     "peak_speed": 1.2
+    },
+    "name": "panel reveal",
+    "reference": "aurora",
+    "start_s": 2.0,
+    "tag": "reveal"
+   },
+   "m3": {
+    "end_s": 3.0,
+    "id": "m3",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "linear",
+     "peak_speed": 0.9
+    },
+    "name": "steam wipe",
+    "reference": "kettle",
+    "start_s": 1.0,
+    "tag": "transition"
+   },
+   "m4": {
+    "end_s": 6.0,
+    "id": "m4",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "spring",
+     "peak_speed": 2.4
+    },
+    "name": "dial emphasis",
+    "reference": "kettle",
+    "start_s": 3.0,
+    "tag": "emphasis"
+   },
+   "m5": {
+    "end_s": 18.0,
+    "id": "m5",
+    "measured": {
+     "duration_s": 3.0,
+     "easing": "ease-out",
+     "peak_speed": 0.6
+    },
+    "name": "cta settle",
+    "reference": "aurora",
+    "start_s": 15.0,
+    "tag": "cta"
+   },
+   "m6": {
+    "end_s": 12.0,
+    "id": "m6",
+    "measured": {
+     "duration_s": 2.0,
+     "easing": "sine",
+     "peak_speed": 0.4
+    },
+    "name": "loop breath",
+    "reference": "kettle",
+    "start_s": 10.0,
+    "tag": "loop"
+   }
+  },
+  "probes": [
+   {
+    "expect_move": "m1",
+    "expect_segment": "hook",
+    "moves": [
+     "m1"
+    ],
+    "passed": true,
+    "segment": "hook",
+    "t_s": 1.5
+   },
+   {
+    "expect_move": "m4",
+    "expect_segment": "emphasis",
+    "moves": [
+     "m4"
+    ],
+    "passed": true,
+    "segment": "emphasis",
+    "t_s": 8.0
+   },
+   {
+    "expect_move": "m5",
+    "expect_segment": "cta",
+    "moves": [
+     "m5",
+     "m6"
+    ],
+    "passed": true,
+    "segment": "cta",
+    "t_s": 11.0
+   }
+  ],
+  "references": [
+   {
+    "duration_s": 20.0,
+    "frames_studied": 480.0,
+    "frames_total": 480.0,
+    "id": "aurora",
+    "official_upload": true,
+    "rights": "official brand upload, study only",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "study_coverage": 1.0,
+    "study_only": true,
+    "title": "Aurora launch film"
+   },
+   {
+    "duration_s": 15.0,
+    "frames_studied": 342.0,
+    "frames_total": 360.0,
+    "id": "kettle",
+    "official_upload": true,
+    "rights": "official brand upload, study only",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "study_coverage": 0.95,
+    "study_only": true,
+    "title": "Kettle product film"
+   }
+  ],
+  "remix": [
+   {
+    "copied_assets": false,
+    "end_s": 3.0,
+    "id": "hook",
+    "label": "Hook snap",
+    "move_ids": [
+     "m1"
+    ],
+    "similarity": 0.4,
+    "start_s": 0.0,
+    "transformation": [
+     "own logo",
+     "slower settle"
+    ]
+   },
+   {
+    "copied_assets": false,
+    "end_s": 7.0,
+    "id": "reveal",
+    "label": "Log reveal",
+    "move_ids": [
+     "m2",
+     "m3"
+    ],
+    "similarity": 0.5,
+    "start_s": 3.0,
+    "transformation": [
+     "real app panels",
+     "steam to spray"
+    ]
+   },
+   {
+    "copied_assets": false,
+    "end_s": 10.0,
+    "id": "emphasis",
+    "label": "Tide dial",
+    "move_ids": [
+     "m4"
+    ],
+    "similarity": 0.45,
+    "start_s": 7.0,
+    "transformation": [
+     "tide dial artwork"
+    ]
+   },
+   {
+    "copied_assets": false,
+    "end_s": 12.0,
+    "id": "cta",
+    "label": "End card",
+    "move_ids": [
+     "m5",
+     "m6"
+    ],
+    "similarity": 0.35,
+    "start_s": 10.0,
+    "transformation": [
+     "own end card",
+     "loop breath"
+    ]
+   }
+  ],
+  "sha256": "b66e8a9528171ba52945cb8b1d17b28f9dea8537227955bab675a0823da72c89",
+  "stats": {
+   "aspect": "9:16",
+   "bad_brief": [],
+   "bad_duration": [],
+   "bad_exports": [],
+   "bad_moves": [],
+   "bad_references": [],
+   "bad_segments": [],
+   "bad_storyboard": [],
+   "bad_verification": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "copying": [],
+   "duplicate_moves": [],
+   "duplicate_references": [],
+   "duplicate_segments": [],
+   "duration_s": 12.0,
+   "fast_captions": [],
+   "max_similarity": 0.5,
+   "min_study_coverage": 0.95,
+   "missing_mp4": false,
+   "move_overlap": [],
+   "moves": 6,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "references": 2,
+   "references_used": [
+    "aurora",
+    "kettle"
+   ],
+   "segments": 4,
+   "ship_ready": true,
+   "single_reference": false,
+   "storyboard_frames": 5,
+   "tags": [
+    "cta",
+    "emphasis",
+    "hook",
+    "loop",
+    "reveal",
+    "transition"
+   ],
+   "thin_study": [],
+   "tiling": [],
+   "timeline_outside": [],
+   "unaligned": [],
+   "unlabelled": [],
+   "unofficial": [],
+   "unused_moves": []
+  },
+  "storyboard": [
+   {
+    "segment": "hook",
+    "shot": "Real app icon snaps in",
+    "t_s": 0.5,
+    "ui_source": "real"
+   },
+   {
+    "segment": "reveal",
+    "shot": "Real log panels reveal",
+    "t_s": 3.5,
+    "ui_source": "real"
+   },
+   {
+    "segment": "emphasis",
+    "shot": "Real tide dial close-up",
+    "t_s": 7.5,
+    "ui_source": "real"
+   },
+   {
+    "segment": "cta",
+    "shot": "Real end card settles",
+    "t_s": 10.5,
+    "ui_source": "real"
+   },
+   {
+    "segment": "cta",
+    "shot": "Real end card loop breath",
+    "t_s": 11.5,
+    "ui_source": "real"
+   }
+  ],
+  "title": "movelib-demo",
+  "verification": {
+   "frames": 288,
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "verified": true
+  }
+ },
+ "sha256": "e2692892c25acbb81d718463d4481f57f523c7634c294c955b4ecf12bcd7d226"
+}

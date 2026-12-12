@@ -57,8 +57,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -173,6 +173,18 @@ def _parse_words(items, kind, start_key, end_key,
     return rows, duplicates
 
 
+def _diag_cost(s, h):
+    """Exact word beats substitution; among equal
+    words the recording nearest the script time wins
+    (epsilon < 1 never outweighs a missed/extra)."""
+    if s["norm"] != h["norm"]:
+        return 2
+    if s["start_s"] is None or h["start_s"] is None:
+        return 0
+    return min(abs(h["start_s"] - s["start_s"]),
+                      9.0) / 10.0
+
+
 def _align(script_rows, heard_rows):
     """Levenshtein alignment: diagonal match/substitute
     (substitution costs 2), delete = missed script
@@ -185,18 +197,16 @@ def _align(script_rows, heard_rows):
         cost[0][j] = j
     for i in range(1, n + 1):
         for j in range(1, m + 1):
-            diag = cost[i - 1][j - 1] + (
-                0 if script_rows[i - 1]["norm"]
-                == heard_rows[j - 1]["norm"] else 2)
+            diag = cost[i - 1][j - 1] + _diag_cost(
+                script_rows[i - 1], heard_rows[j - 1])
             cost[i][j] = min(diag, cost[i - 1][j] + 1,
                              cost[i][j - 1] + 1)
     pairs, missed, extra = [], [], []
     i, j = n, m
     while i > 0 or j > 0:
         if i > 0 and j > 0:
-            diag = cost[i - 1][j - 1] + (
-                0 if script_rows[i - 1]["norm"]
-                == heard_rows[j - 1]["norm"] else 2)
+            diag = cost[i - 1][j - 1] + _diag_cost(
+                script_rows[i - 1], heard_rows[j - 1])
             if cost[i][j] == diag:
                 pairs.append((i - 1, j - 1))
                 i, j = i - 1, j - 1
@@ -210,7 +220,7 @@ def _align(script_rows, heard_rows):
     pairs.reverse()
     missed.reverse()
     extra.reverse()
-    return pairs, missed, extra, cost[n][m]
+    return pairs, missed, extra, int(round(cost[n][m]))
 
 
 def _mean(vals):
@@ -1002,15 +1012,10 @@ def wordsync_check(plan):
                        wordsync_coverage, plan)
 
 
-def wordsync_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(wordsync_check,
-                        wordsync_text, plan)
+wordsync_report = _gate_report_fn("wordsync", wordsync_check)
 
 
-def wordsync_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("wordsync", wordsync_check, plan)
+wordsync_text = _gate_text_fn("wordsync", wordsync_check)
 
 
 def wordsync_coverage():

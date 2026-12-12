@@ -59,8 +59,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -997,16 +997,10 @@ def voiceprof_check(plan):
                        voiceprof_coverage, plan)
 
 
-def voiceprof_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(voiceprof_check,
-                        voiceprof_text, plan)
+voiceprof_report = _gate_report_fn("voiceprof", voiceprof_check)
 
 
-def voiceprof_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("voiceprof", voiceprof_check,
-                      plan)
+voiceprof_text = _gate_text_fn("voiceprof", voiceprof_check)
 
 
 def voiceprof_coverage():

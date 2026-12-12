@@ -36,7 +36,7 @@ import math
 
 from . import grade_lut
 from .numeric import gate_is_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -382,9 +382,9 @@ def auto_grade_check(plan):
                        auto_grade_coverage, plan)
 
 
-def auto_grade_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل تصحيح واحد."""
-    return _gate_report(auto_grade_check, auto_grade_text, plan)
+auto_grade_report = _gate_report_fn(
+    "auto_grade", auto_grade_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل تصحيح واحد.")
 
 
 auto_grade_text = _gate_text_fn("auto_grade",

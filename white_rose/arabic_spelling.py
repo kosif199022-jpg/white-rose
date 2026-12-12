@@ -28,7 +28,7 @@
 """
 
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -396,9 +396,9 @@ def arabic_spell_check(plan):
                        arabic_spell_coverage, plan)
 
 
-def arabic_spell_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل إملاء واحد."""
-    return _gate_report(arabic_spell_check, arabic_spell_text, plan)
+arabic_spell_report = _gate_report_fn(
+    "arabic_spell", arabic_spell_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل إملاء واحد.")
 
 
 arabic_spell_text = _gate_text_fn("arabic_spell",

@@ -69,7 +69,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1066,10 +1066,9 @@ def beatgrid_check(plan):
                        beatgrid_coverage, plan)
 
 
-def beatgrid_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(beatgrid_check, beatgrid_text,
-                        plan)
+beatgrid_report = _gate_report_fn(
+    "beatgrid", beatgrid_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 beatgrid_text = _gate_text_fn("beatgrid", beatgrid_check)

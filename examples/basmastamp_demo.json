@@ -1,0 +1,98 @@
+{
+ "basmastamp_failure": {
+  "by_code": {
+   "basmastamp-derivation": 1,
+   "basmastamp-stamp": 1
+  },
+  "errors": 2,
+  "facts": {
+   "chain_links": 2,
+   "max_depth": 1,
+   "probes_passed": 2,
+   "sha256": "427e4b91f7a9cbab1372ce2994cd611a70dea0368a4c12f8de129283de13e97f",
+   "ship_ready": false
+  },
+  "ok": false,
+  "ready": false,
+  "warnings": 0
+ },
+ "basmastamp_success": {
+  "by_code": {},
+  "errors": 0,
+  "facts": {
+   "chain_links": 2,
+   "max_depth": 1,
+   "probes_passed": 2,
+   "sha256": "a6fede154ca6965dc31f0496a61a9f4a74e7d5221b832476a0b7dfb9987724e7",
+   "ship_ready": true
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 0
+ },
+ "basmastamp_warnings": {
+  "by_code": {
+   "basmastamp-deep-chain": 1
+  },
+  "errors": 0,
+  "facts": {
+   "chain_links": 7,
+   "max_depth": 6,
+   "probes_passed": 1,
+   "sha256": "d89cb185fb665c50c25e107b239d8efa3840d4451a66f0b3ec4fb8832689dbf9",
+   "ship_ready": true
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 1
+ },
+ "capabilities": 313,
+ "sample_application": {
+  "asset": {
+   "hash": "asset-hash",
+   "id": "reel1"
+  },
+  "board": {
+   "name": "basmastamp-demo"
+  },
+  "chain": [
+   {
+    "hash": "src-hash",
+    "id": "src",
+    "parent_id": ""
+   },
+   {
+    "hash": "asset-hash",
+    "id": "reel1",
+    "parent_id": "src"
+   }
+  ],
+  "licence": "contract-only",
+  "metadata": {
+   "language": "ar",
+   "owner": "@elkosif",
+   "title": "دعاء الصباح"
+  },
+  "probes": [
+   {
+    "asset_id": "reel1",
+    "expect_depth": 1
+   },
+   {
+    "asset_id": "src",
+    "expect_depth": 0
+   }
+  ],
+  "stamp": {
+   "box": [
+    0.05,
+    0.05,
+    0.2,
+    0.05
+   ],
+   "hash": "e9eafaef8a94617963f6df2e2d8efa0162e118d8d0efc6ac35d2037699c70a70",
+   "id": "@elkosif"
+  }
+ },
+ "sha256": "2dc09e33262a9396d1ac9c40152a8af997c5eda6465c511d4165c57f2a3a3c0b"
+}

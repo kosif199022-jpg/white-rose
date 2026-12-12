@@ -1,0 +1,156 @@
+{
+  "bundle": {
+    "board": {
+      "name": "skillgraph-demo"
+    },
+    "cards": [
+      {
+        "id": "stroke",
+        "licence": "owner",
+        "mode": "literal",
+        "name": "Stroke core",
+        "requires": [],
+        "source": "kosif199022-jpg/100-superskills",
+        "tags": [
+          "draw",
+          "line"
+        ]
+      },
+      {
+        "id": "anim",
+        "licence": "owner",
+        "mode": "literal",
+        "name": "Animation",
+        "requires": [
+          "stroke"
+        ],
+        "source": "kosif199022-jpg/100-superskills",
+        "tags": [
+          "draw",
+          "motion"
+        ]
+      },
+      {
+        "id": "atlas-card",
+        "licence": "GPL-3.0",
+        "mode": "contract-only",
+        "name": "Atlas reference card",
+        "requires": [
+          "anim"
+        ],
+        "source": "third-party/atlas-entry",
+        "tags": [
+          "motion"
+        ]
+      }
+    ],
+    "licence": "contract-only",
+    "probes": [
+      {
+        "card": "stroke",
+        "expect_depth": 0,
+        "expect_in_closure": true
+      }
+    ],
+    "rendered": {
+      "cards": [
+        {
+          "id": "stroke",
+          "licence": "owner",
+          "mode": "literal",
+          "name": "Stroke core",
+          "requires": [],
+          "source": "kosif199022-jpg/100-superskills",
+          "tags": [
+            "draw",
+            "line"
+          ]
+        },
+        {
+          "id": "anim",
+          "licence": "owner",
+          "mode": "literal",
+          "name": "Animation",
+          "requires": [
+            "stroke"
+          ],
+          "source": "kosif199022-jpg/100-superskills",
+          "tags": [
+            "draw",
+            "motion"
+          ]
+        },
+        {
+          "id": "atlas-card",
+          "licence": "GPL-3.0",
+          "mode": "contract-only",
+          "name": "Atlas reference card",
+          "requires": [
+            "anim"
+          ],
+          "source": "third-party/atlas-entry",
+          "tags": [
+            "motion"
+          ]
+        }
+      ],
+      "depth": {
+        "anim": 1,
+        "atlas-card": 2,
+        "stroke": 0
+      },
+      "probes": [
+        {
+          "card": "stroke",
+          "depth": 0,
+          "expect_depth": 0,
+          "expect_in_closure": true,
+          "in_closure": true,
+          "passed": true
+        }
+      ],
+      "sha256": "4bb95bb24f5e3e90d23ac2eb58d51f57bc0475ac0a300769ed3b3712b5b3317b",
+      "stats": {
+        "bad_cards": [],
+        "cards": 3,
+        "closure": [
+          "stroke",
+          "anim",
+          "atlas-card"
+        ],
+        "cycle": [],
+        "duplicate_cards": [],
+        "edges": 2,
+        "empty_selection": false,
+        "licence_bad": [],
+        "literal_bad": [],
+        "max_depth": 2,
+        "missing_requires": [],
+        "probe_mismatches": [],
+        "scores": {
+          "anim": 1,
+          "atlas-card": 1,
+          "stroke": 0
+        },
+        "selected": [
+          "anim",
+          "atlas-card"
+        ],
+        "ship_ready": true,
+        "unknown_selected": []
+      },
+      "topo_order": [
+        "stroke",
+        "anim",
+        "atlas-card"
+      ],
+      "wanted_tags": [
+        "motion"
+      ]
+    },
+    "wanted_tags": [
+      "motion"
+    ]
+  },
+  "compile_sha256": "4bb95bb24f5e3e90d23ac2eb58d51f57bc0475ac0a300769ed3b3712b5b3317b"
+}

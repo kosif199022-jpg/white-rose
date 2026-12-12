@@ -61,7 +61,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1195,10 +1195,9 @@ def axisline_check(plan):
                        axisline_coverage, plan)
 
 
-def axisline_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(axisline_check,
-                        axisline_text, plan)
+axisline_report = _gate_report_fn(
+    "axisline", axisline_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 axisline_text = _gate_text_fn("axisline", axisline_check)

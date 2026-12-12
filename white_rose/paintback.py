@@ -38,10 +38,10 @@ import hashlib
 import io
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -615,14 +615,10 @@ def paintback_check(plan):
                        paintback_coverage, plan)
 
 
-def paintback_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(paintback_check, paintback_text, plan)
+paintback_report = _gate_report_fn("paintback", paintback_check)
 
 
-def paintback_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("paintback", paintback_check, plan)
+paintback_text = _gate_text_fn("paintback", paintback_check)
 
 
 

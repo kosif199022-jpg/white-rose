@@ -58,8 +58,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -979,15 +979,12 @@ def layerforge_check(plan):
                        layerforge_coverage, plan)
 
 
-def layerforge_report(plan):
-    """Gate result + per-code counts for one stack."""
-    return _gate_report(layerforge_check, layerforge_text,
-                        plan)
+layerforge_report = _gate_report_fn(
+    "layerforge", layerforge_check,
+    doc="Gate result + per-code counts for one stack.")
 
 
-def layerforge_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("layerforge", layerforge_check, plan)
+layerforge_text = _gate_text_fn("layerforge", layerforge_check)
 
 
 def layerforge_coverage():

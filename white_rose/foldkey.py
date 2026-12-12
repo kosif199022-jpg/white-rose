@@ -45,7 +45,7 @@
 import hashlib
 import json
 from . import arabic_fold as _fold
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -444,9 +444,9 @@ def foldkey_check(plan):
                        foldkey_coverage, plan)
 
 
-def foldkey_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    return _gate_report(foldkey_check, foldkey_text, plan)
+foldkey_report = _gate_report_fn(
+    "foldkey", foldkey_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتشكيل واحد.")
 
 
 foldkey_text = _gate_text_fn("foldkey",

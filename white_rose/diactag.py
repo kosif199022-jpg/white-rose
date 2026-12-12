@@ -46,7 +46,7 @@
 import hashlib
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -472,9 +472,9 @@ def diactag_check(plan):
                        diactag_coverage, plan)
 
 
-def diactag_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    return _gate_report(diactag_check, diactag_text, plan)
+diactag_report = _gate_report_fn(
+    "diactag", diactag_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتشكيل واحد.")
 
 
 diactag_text = _gate_text_fn("diactag",

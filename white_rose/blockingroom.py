@@ -56,7 +56,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1150,10 +1150,9 @@ def blockingroom_check(plan):
                        blockingroom_coverage, plan)
 
 
-def blockingroom_report(plan):
-    """Gate result + per-code counts for one room."""
-    return _gate_report(blockingroom_check,
-                        blockingroom_text, plan)
+blockingroom_report = _gate_report_fn(
+    "blockingroom", blockingroom_check,
+    doc="Gate result + per-code counts for one room.")
 
 
 blockingroom_text = _gate_text_fn("blockingroom", blockingroom_check)

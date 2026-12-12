@@ -48,7 +48,7 @@ import json
 import math
 
 from .word_caption import word_caption_parse_vtt
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -667,9 +667,7 @@ def egwhisper_check(plan):
                        egwhisper_coverage, plan)
 
 
-def egwhisper_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(egwhisper_check, egwhisper_text, plan)
+egwhisper_report = _gate_report_fn("egwhisper", egwhisper_check)
 
 
 egwhisper_text = _gate_text_fn("egwhisper", egwhisper_check)

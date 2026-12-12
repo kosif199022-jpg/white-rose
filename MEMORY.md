@@ -1,0 +1,214 @@
+# ذاكرة الوردة البيضاء
+
+اقرأ أحدث قيد أولًا، ثم ارجع إلى الدليل المرتبط بالمهمة. [الدستور](AGENTS.md) · [دليل التشغيل](README.md) · [فهرس القدرات](capabilities.json) · [تاريخ التغييرات](https://github.com/kosif199022-jpg/white-rose/commits/main/)
+
+## 2026-12-12 | تأسيس السجل واستعادة مسار التطوير
+
+طلب محمود حفظ العمل والقرارات والتجارب للرجوع إليها. راجعتُ الفرع الرئيسي عند [c02dfad](https://github.com/kosif199022-jpg/white-rose/commit/c02dfad6f2e605415172ce7fd5944848f381e7aa) وفهرس 0.6.20 وستة تقارير فحص. البيانات أدناه توثيق استعادي، لم أعد رندر الأفلام في هذه المراجعة. أرقام طلبات الدمج تعرّف أعمال المشروع ولا تنسب كل مساهمة إلى وكيل واحد.
+
+**نقطة الاستئناف.** في الفهرس 338 معرّفًا فريدًا، كلّها بحالة `implemented_unverified`. اختبارات لقطات محددة أدناه لا تمنح اعتمادًا شاملًا. لا تستخدم رقم 43 في مقدمة الدليل لحساب الفهرس الحالي. لا تعتمد على وجود اسم أداة وحده لإثبات عملها على جهاز آخر.
+
+### من النواة إلى الفيلم
+
+1. تأسيس نواة مستقلة للتخطيط وفهرسة القدرات وتشخيص البيئة وتشغيل المدخلات الصريحة محليًا. فصل المستودعات المرجعية عن اعتماديات التشغيل.
+2. مسارا الهاتف والكمبيوتر ثم فحص التجهيزات، جمع المسارات في خط إنتاج، كاميرا وطبقات بكسل ورسم بالقلم وإعادة رسم مرجع.
+3. توقيت الصوت والكلمات والانتقالات، إضاءة تستجيب للصوت، ترجمة عربية وفحص القراءة ثم تجميع طبقات بلغات متعددة. تفاصيل الإصدارات في [الدليل عند نقطة المراجعة](https://github.com/kosif199022-jpg/white-rose/blob/c02dfad6f2e605415172ce7fd5944848f381e7aa/README.md).
+4. توسّع إلى اختبار الحركة والاحتجاب والتصادم، وتقدير زمن الرندر واستئنافه. ربط موجز الإخراج بدروس القلم الحي في [#137](https://github.com/kosif199022-jpg/white-rose/pull/137). سجّل القاعدة التي غيّرت قرارًا فعليًا.
+5. الانتقال من قياس الإطار المفرد إلى فحص الفيلم زمنيًا، ثم إضافة لوحة مراجعة وفحص طرفي الصوت والصورة. راجع الفهرس التاريخي أدناه.
+
+### تجربة Stormbound
+
+ثبّتت السلسلة الدقة 1920×1080 والمدة 8.75 ثانية. استخدمت شبكات عمق مفصلية بخامات مولّدة ورندر Python وC++، من دون إعادة بناء هندسي كامل للمشهد.
+
+| النسخة | ما تغيّر والدليل | ما ينبغي تذكّره |
+|---|---|---|
+| V2 | 210 إطارات، نجح 15 من 20 مسارًا. لم يظهر Ruby وRust في المسار، غاب إعداد Fennel وNadesiko وفشل Go عند build | افحص هوية المترجم وإصداره قبل احتساب النجاح |
+| V3 | 20 من 20، و261 ضربة، 210 إطارات. سجّل Go إصدار 1.24.4 وأثرًا في 25988 بكسل بالإطار 23 | عزل طبقة واحدة بنفس البذرة يبيّن مساهمتها في العينة |
+| V4 | 420 إطارًا عند 48 إطارًا/ث، 23 مسارًا و304 ضربات. لكل مسار أثر موجب في عينة الاختبار. Fortran للماء وPHP للبرق وSQL للمطر الأمامي | لا تجمع نسب التأثير المتداخلة. لم يفشل قناع التداخل في 420 إطارًا. تكرّر تحذير ازدحام منطقة الكتابة في V2–V4 |
+| V5 | معالجة إطارات V4 قبل الترميز للبصريات والسوائل والرذاذ والصوت. استُخدمت RainField وInkTank و13 ضربة قلم وwhite_rose.splash_sheet. نجحت 839 عينة فصل تقريبية | المسارات الـ23 موروثة. صفر أزواج متجاورة متطابقة لا يثبت وحده طبيعية الحركة |
+| V6 | استبدال الإطارات 96–187 بلقطة الزئير. Ruby للكاميرا والفك، Nadesiko للرقبة وTonyu2 للتذبذب. انتشار الضوء في كل الإطارات، والصوت موروث. أدنى فصل إسقاطي 17 بكسل عند 229 | قياس شاشة قبل التلوين والترميز. فحص المسافات السابق يخص اللقطات الثنائية غير المتغيرة فقط. نجح فحص Red Rose، 420 إطارًا وقرابة ‎−16.30 LUFS |
+
+**Rainline – After the Storm.** وجد محلل الوردة البيضاء القطعات الأربع عند 50 و80 و148 و210 من 270 إطارًا دون تلقينه المواقع، وطابقت الخطة. ظلّت المراجعة البصرية مطلوبة. [المراجعة الزمنية](docs/TEMPORAL-REVIEW.md) تدعم اللون للقطعات متقاربة السطوع. [فحص الأطراف](docs/DELIVERY-AV-EDGES.md) يقارن بداية ونهاية المسارين عند تفعيله ولا يثبت تطابق الشفاه. لا تنسب تطبيق الفحوص اللاحقة لهذا الفيلم دون تقرير.
+
+<details><summary>بصمات الفيديو كما وردت في تقارير الفحص، SHA-256</summary>
+
+- Stormbound-V2-QA.json → `84112afc9e308bc4c545687b74cb5c4472540680c0fc5d41de7c36d6a5b27dcf`
+- Stormbound-V3-QA.json → `e6baa424c555b80c88522b8c25da492950f07fbd2f043c2f126ba66591dd7b7e`
+- Stormbound-V4-QA.json → `4cefc8d6eb230532e9483cfc3994c10094d4d13304a78cdf838a4af487938443`
+- Stormbound-V5-QA.json → `8108f5cd48fb40f6757eac7622e6466dc75cba0d6411d0f98ff2a037c1588c08`
+- Stormbound-V6-QA.json → `75ca3bba7af8e83d4245d3cc4dca515ce81634c648abb8851fb37aafe918a8eb`
+- Rainline-After-the-Storm-QA.json → `c279a1b43446c1f04dca7e622826aa79538939bf8b0150ef3b6bac896234bc2c`
+
+</details>
+
+### تغييرات مباشرة مختارة خارج فهرس الدمج
+
+- [c02dfad](https://github.com/kosif199022-jpg/white-rose/commit/c02dfad6f2e605415172ce7fd5944848f381e7aa) white-rose transfer: soundcut root 2026-12-12
+- [84f826b](https://github.com/kosif199022-jpg/white-rose/commit/84f826b445fae63402939c5917feca411daa0833) white-rose books batch1 root 2026-12-12
+- [1c635ae](https://github.com/kosif199022-jpg/white-rose/commit/1c635ae3eb336751bafc19495949fbc68267c3b6) white-rose transfer: movelib root 2026-12-12
+- [963f34a](https://github.com/kosif199022-jpg/white-rose/commit/963f34aa05b8311df98cbd7815072fb1c11de992) white-rose transfer: fcpbridge-edljson root 2026-12-12
+- [8bdc4cf](https://github.com/kosif199022-jpg/white-rose/commit/8bdc4cfadda1ad31cbb3e2642788e380815beb95) white-rose transfer: audit192 root 2026-12-12
+- [2edcb28](https://github.com/kosif199022-jpg/white-rose/commit/2edcb28ca277d6f9a09fc3ca87c3d46c405e0bfd) Add deterministic water-contact spray and shutter projection for Stormbound shots
+- [d56548f](https://github.com/kosif199022-jpg/white-rose/commit/d56548f14f7813a8a90ef3256e8207d3d8fccab5) Add native Fortran waves, PHP lightning and SQLite rain to White Rose with timed sampling and integrity checks
+- [0be0943](https://github.com/kosif199022-jpg/white-rose/commit/0be0943bc131f9da3c8408518e6dee9bb7549504) white-rose transfer: coedit-txedit-leasecut root 2026-12-12
+- [818974a](https://github.com/kosif199022-jpg/white-rose/commit/818974a18e998ce0fd2ce05146c8f3e670b6fc10) Teach Stormbound staging and package verified native drawing paths in bounded batches
+- [c728994](https://github.com/kosif199022-jpg/white-rose/commit/c728994fe61c3b4e8a00369647010f5b30654060) white-rose transfer: inventory root 2026-12-12
+- [4669433](https://github.com/kosif199022-jpg/white-rose/commit/466943351cbee8fa2b82d77180683fc619faf5ad) white-rose transfer: audit186 root 2026-12-12
+- [1ed88b8](https://github.com/kosif199022-jpg/white-rose/commit/1ed88b8f537eef6570b6357ac88c6672c95fc08a) white-rose transfer: htmltl root 2026-12-12
+
+<details><summary>فهرس 148 طلب دمج مدمجًا حتى #150 حسب الرقم</summary>
+
+- [#1](https://github.com/kosif199022-jpg/white-rose/pull/1) Merge Japanese Ruby drawing and White Rose 0.6.17 artifacts
+- [#2](https://github.com/kosif199022-jpg/white-rose/pull/2) Integrate White Rose 0.6.17 source into main
+- [#3](https://github.com/kosif199022-jpg/white-rose/pull/3) Integrate Go, Rust, and Ruby native drawing layers
+- [#4](https://github.com/kosif199022-jpg/white-rose/pull/4) Add verified Bash and AWK drawing routes
+- [#5](https://github.com/kosif199022-jpg/white-rose/pull/5) White Rose 0.6.20: Native Java, Python and jq layers
+- [#6](https://github.com/kosif199022-jpg/white-rose/pull/6) Render authored Arabic LRC timing into video and SRT
+- [#7](https://github.com/kosif199022-jpg/white-rose/pull/7) Restore verified LRC files as UTF-8 source
+- [#8](https://github.com/kosif199022-jpg/white-rose/pull/8) Apply measured beat-grid lighting to rendered frames
+- [#9](https://github.com/kosif199022-jpg/white-rose/pull/9) Apply local color grades per shot during production
+- [#10](https://github.com/kosif199022-jpg/white-rose/pull/10) Render a Studio-style reference paint-on shot
+- [#11](https://github.com/kosif199022-jpg/white-rose/pull/11) Render Fastify storyboards in White Rose
+- [#13](https://github.com/kosif199022-jpg/white-rose/pull/13) Merge TypeScript and Lua drawing, with portable font checks
+- [#14](https://github.com/kosif199022-jpg/white-rose/pull/14) Join render shards with decoded frame verification
+- [#15](https://github.com/kosif199022-jpg/white-rose/pull/15) Render Living Pen wet ink in White Rose timelines
+- [#16](https://github.com/kosif199022-jpg/white-rose/pull/16) Apply the Living Pen reading-pause lesson in production edits
+- [#17](https://github.com/kosif199022-jpg/white-rose/pull/17) Extract exact review frames from the final White Rose film
+- [#18](https://github.com/kosif199022-jpg/white-rose/pull/18) Apply a preparatory reverse move to the 2D drawing camera
+- [#19](https://github.com/kosif199022-jpg/white-rose/pull/19) Review authored cuts against beats in the exported soundtrack
+- [#20](https://github.com/kosif199022-jpg/white-rose/pull/20) Opt in to snapping clip cuts to measured beats
+- [#21](https://github.com/kosif199022-jpg/white-rose/pull/21) Direct attention to one subject in local drawing shots
+- [#22](https://github.com/kosif199022-jpg/white-rose/pull/22) Render seeded additive sparks inside local drawings
+- [#23](https://github.com/kosif199022-jpg/white-rose/pull/23) Add damped spring easing to live drawing cameras
+- [#24](https://github.com/kosif199022-jpg/white-rose/pull/24) Keep burned 9:16 captions in a measured safe region
+- [#25](https://github.com/kosif199022-jpg/white-rose/pull/25) Duck the backing music across authored narration windows
+- [#26](https://github.com/kosif199022-jpg/white-rose/pull/26) Reframe landscape clips to 9:16 with authored pan
+- [#27](https://github.com/kosif199022-jpg/white-rose/pull/27) Render a native Fennel drawing layer on pinned PUC Lua 5.4
+- [#28](https://github.com/kosif199022-jpg/white-rose/pull/28) Render anime-style drawing holds without slowing camera or effects
+- [#29](https://github.com/kosif199022-jpg/white-rose/pull/29) Recolor named drawing swatches across shots from one palette
+- [#30](https://github.com/kosif199022-jpg/white-rose/pull/30) Render seamless motion-graphics waves independently of held drawings
+- [#31](https://github.com/kosif199022-jpg/white-rose/pull/31) Validate exact Arabic lyric timings against rendered caption samples
+- [#32](https://github.com/kosif199022-jpg/white-rose/pull/32) Keep Arabic lyrics readable over white footage with a measured backplate
+- [#33](https://github.com/kosif199022-jpg/white-rose/pull/33) Transfer sharpness between two authored drawing regions
+- [#34](https://github.com/kosif199022-jpg/white-rose/pull/34) Render frame-locked transitions through authored colors
+- [#35](https://github.com/kosif199022-jpg/white-rose/pull/35) Add a native Japanese Nadesiko ink layer
+- [#36](https://github.com/kosif199022-jpg/white-rose/pull/36) Choreograph native ink layers on separate timing windows
+- [#37](https://github.com/kosif199022-jpg/white-rose/pull/37) Align identical PCM copies at exact sample offsets
+- [#38](https://github.com/kosif199022-jpg/white-rose/pull/38) Render color-preserving bloom around drawing highlights
+- [#39](https://github.com/kosif199022-jpg/white-rose/pull/39) Render an off-center circular iris open or close
+- [#40](https://github.com/kosif199022-jpg/white-rose/pull/40) Align supplied WAV to timeline before captioned production
+- [#41](https://github.com/kosif199022-jpg/white-rose/pull/41) Render seeded drifting petals in a repeatable cycle
+- [#42](https://github.com/kosif199022-jpg/white-rose/pull/42) Add a feathered, off-center edge vignette for drawing shots
+- [#43](https://github.com/kosif199022-jpg/white-rose/pull/43) Add authored camera roll without empty frame corners
+- [#44](https://github.com/kosif199022-jpg/white-rose/pull/44) Bring cinematic finishing to native-language drawing shots
+- [#45](https://github.com/kosif199022-jpg/white-rose/pull/45) Add sample-aligned equal-power WAV crossfade at picture cuts
+- [#46](https://github.com/kosif199022-jpg/white-rose/pull/46) Highlight approved timed Arabic words in a fixed on-screen line
+- [#47](https://github.com/kosif199022-jpg/white-rose/pull/47) Render approved geometric SVG shots using native Inkscape
+- [#48](https://github.com/kosif199022-jpg/white-rose/pull/48) Reveal actual SVG layers through frame-locked native Inkscape snapshots
+- [#49](https://github.com/kosif199022-jpg/white-rose/pull/49) Composite timed transparent SVG artwork over clips
+- [#50](https://github.com/kosif199022-jpg/white-rose/pull/50) Render bundled GLSL motion graphics on headless EGL
+- [#51](https://github.com/kosif199022-jpg/white-rose/pull/51) Composite timed SVG directly on generated GLSL shots
+- [#52](https://github.com/kosif199022-jpg/white-rose/pull/52) Render Arabic process diagrams with native Graphviz
+- [#53](https://github.com/kosif199022-jpg/white-rose/pull/53) Render timed poster palettes via native ImageMagick
+- [#54](https://github.com/kosif199022-jpg/white-rose/pull/54) Render authored camera moves over still art in production
+- [#55](https://github.com/kosif199022-jpg/white-rose/pull/55) Composite depth layers in still-photo camera shots
+- [#56](https://github.com/kosif199022-jpg/white-rose/pull/56) Connect native METAFONT curves to timed drawing
+- [#57](https://github.com/kosif199022-jpg/white-rose/pull/57) Project native OpenSCAD stencils into production
+- [#58](https://github.com/kosif199022-jpg/white-rose/pull/58) Render a true studio orbit around an OpenSCAD mesh
+- [#59](https://github.com/kosif199022-jpg/white-rose/pull/59) Paint native MetaPost arc-length paths on the timeline
+- [#60](https://github.com/kosif199022-jpg/white-rose/pull/60) Add stereo sound placement tied to picture cues
+- [#61](https://github.com/kosif199022-jpg/white-rose/pull/61) Duck the stereo music bed around placed sound cues
+- [#62](https://github.com/kosif199022-jpg/white-rose/pull/62) Add a native PostScript guilloche drawing layer
+- [#63](https://github.com/kosif199022-jpg/white-rose/pull/63) Film PDF pages with the production camera
+- [#64](https://github.com/kosif199022-jpg/white-rose/pull/64) Add direction-aware wipes that preserve edit timing
+- [#65](https://github.com/kosif199022-jpg/white-rose/pull/65) Add frame-locked eased picture dissolve
+- [#66](https://github.com/kosif199022-jpg/white-rose/pull/66) Export Arabic MP4 chapters at actual cut points
+- [#67](https://github.com/kosif199022-jpg/white-rose/pull/67) Add bounded curved 2D camera paths for photos and drawing
+- [#68](https://github.com/kosif199022-jpg/white-rose/pull/68) Render a localized foil highlight across drawings
+- [#69](https://github.com/kosif199022-jpg/white-rose/pull/69) Render picture-only clip reversal without disturbing the edit
+- [#70](https://github.com/kosif199022-jpg/white-rose/pull/70) Apply baked color recipes in production videos
+- [#71](https://github.com/kosif199022-jpg/white-rose/pull/71) Derive per-shot color correction from a video frame
+- [#72](https://github.com/kosif199022-jpg/white-rose/pull/72) Duck music automatically from narration stem activity
+- [#73](https://github.com/kosif199022-jpg/white-rose/pull/73) Render shaped Arabic captions with a safe entrance motion
+- [#74](https://github.com/kosif199022-jpg/white-rose/pull/74) Render animated crosshatching inside polygon stencils
+- [#75](https://github.com/kosif199022-jpg/white-rose/pull/75) Freeze selected picture frames without moving the edit clock
+- [#76](https://github.com/kosif199022-jpg/white-rose/pull/76) Change picture cadence without retiming sound or captions
+- [#77](https://github.com/kosif199022-jpg/white-rose/pull/77) Composite round-lens and binocular apertures in production
+- [#78](https://github.com/kosif199022-jpg/white-rose/pull/78) Add deterministic handheld camera motion
+- [#79](https://github.com/kosif199022-jpg/white-rose/pull/79) Add two-ink risograph printing to photo shots
+- [#80](https://github.com/kosif199022-jpg/white-rose/pull/80) Measure and adjust soundtrack loudness at export
+- [#81](https://github.com/kosif199022-jpg/white-rose/pull/81) Review independent lyric timings before export
+- [#82](https://github.com/kosif199022-jpg/white-rose/pull/82) Assemble independently reviewed lyric chapters
+- [#83](https://github.com/kosif199022-jpg/white-rose/pull/83) Render timed pressure strokes in production
+- [#84](https://github.com/kosif199022-jpg/white-rose/pull/84) Composite animated pressure ink over video
+- [#85](https://github.com/kosif199022-jpg/white-rose/pull/85) Export pressure ink as editable OpenRaster layers
+- [#86](https://github.com/kosif199022-jpg/white-rose/pull/86) Combine seven creative techniques in one film
+- [#87](https://github.com/kosif199022-jpg/white-rose/pull/87) Render synchronized impact with native Rapier physics
+- [#88](https://github.com/kosif199022-jpg/white-rose/pull/88) Drive animated impacts with native Librosa onsets
+- [#89](https://github.com/kosif199022-jpg/white-rose/pull/89) Add measured dua delivery verification
+- [#90](https://github.com/kosif199022-jpg/white-rose/pull/90) Render dua backgrounds without reusing clips
+- [#91](https://github.com/kosif199022-jpg/white-rose/pull/91) Place approved dua graphics at exact frames
+- [#92](https://github.com/kosif199022-jpg/white-rose/pull/92) Run local dua reel assembly and verification
+- [#93](https://github.com/kosif199022-jpg/white-rose/pull/93) Recover verified dual-background dua artwork
+- [#94](https://github.com/kosif199022-jpg/white-rose/pull/94) Move dua layers along measured frame positions
+- [#95](https://github.com/kosif199022-jpg/white-rose/pull/95) Measure supplied dua plate motion from reference frames
+- [#96](https://github.com/kosif199022-jpg/white-rose/pull/96) Track longer Dua ornament motion without cut points
+- [#97](https://github.com/kosif199022-jpg/white-rose/pull/97) Render compiled screen camera tracks to MP4
+- [#98](https://github.com/kosif199022-jpg/white-rose/pull/98) Preserve approved AAC in screen camera exports
+- [#99](https://github.com/kosif199022-jpg/white-rose/pull/99) Add reviewed local tools from the owner bundle
+- [#100](https://github.com/kosif199022-jpg/white-rose/pull/100) Explain missing Pillow before starting White Rose
+- [#101](https://github.com/kosif199022-jpg/white-rose/pull/101) Reject remuxed duplicate backgrounds in dua reels
+- [#102](https://github.com/kosif199022-jpg/white-rose/pull/102) Export reviewed silence cuts as lossless WAV
+- [#103](https://github.com/kosif199022-jpg/white-rose/pull/103) Export retimed Arabic captions from reviewed edit plans
+- [#104](https://github.com/kosif199022-jpg/white-rose/pull/104) Render Tooncraft sprite rigs to MP4
+- [#105](https://github.com/kosif199022-jpg/white-rose/pull/105) Compare Arabic subtitle numerals without rewriting text
+- [#106](https://github.com/kosif199022-jpg/white-rose/pull/106) Keep repeated lyric words aligned to their recorded times
+- [#107](https://github.com/kosif199022-jpg/white-rose/pull/107) Export composited LayerForge poses as transparent PNG
+- [#108](https://github.com/kosif199022-jpg/white-rose/pull/108) Export PixVec animations as verified lossless APNG
+- [#109](https://github.com/kosif199022-jpg/white-rose/pull/109) Recover native pixel-art PNGs at the declared cell size
+- [#110](https://github.com/kosif199022-jpg/white-rose/pull/110) Export timed chapters for the chosen storyboard route
+- [#111](https://github.com/kosif199022-jpg/white-rose/pull/111) Render procedural sprite groups into a silent MP4 preview
+- [#112](https://github.com/kosif199022-jpg/white-rose/pull/112) Preview framing from the active LensBlock camera
+- [#113](https://github.com/kosif199022-jpg/white-rose/pull/113) Test decoded BoneDry poses instead of PNG encoder bytes
+- [#114](https://github.com/kosif199022-jpg/white-rose/pull/114) Render Foley chamber motion to stereo WAV
+- [#115](https://github.com/kosif199022-jpg/white-rose/pull/115) Export dated shooting schedules as iCalendar
+- [#116](https://github.com/kosif199022-jpg/white-rose/pull/116) Render ReelCue timing and dialogue ducking to WAV
+- [#117](https://github.com/kosif199022-jpg/white-rose/pull/117) Render scored event sounds into a timed stereo WAV
+- [#118](https://github.com/kosif199022-jpg/white-rose/pull/118) Package White Rose for any AI tool (Claude, Gemini, Copilot)
+- [#119](https://github.com/kosif199022-jpg/white-rose/pull/119) Build release archives only from allowlisted committed files
+- [#120](https://github.com/kosif199022-jpg/white-rose/pull/120) Render a color barcode from an existing local video
+- [#122](https://github.com/kosif199022-jpg/white-rose/pull/122) Render prepared X-sheet drawings as a transparent master
+- [#123](https://github.com/kosif199022-jpg/white-rose/pull/123) Export exposure sheets as transparent PNG sequences
+- [#124](https://github.com/kosif199022-jpg/white-rose/pull/124) Render cartoon exposure timing as transparent PNGs
+- [#125](https://github.com/kosif199022-jpg/white-rose/pull/125) Extract exact review stills from rendered PNG sequences
+- [#126](https://github.com/kosif199022-jpg/white-rose/pull/126) Render a smooth moving hold for prepared cartoon art
+- [#127](https://github.com/kosif199022-jpg/white-rose/pull/127) Audit sampled Blender clearance before rendering
+- [#128](https://github.com/kosif199022-jpg/white-rose/pull/128) Estimate shot render time using measured frames
+- [#129](https://github.com/kosif199022-jpg/white-rose/pull/129) Audit Blender clearance between whole frames
+- [#130](https://github.com/kosif199022-jpg/white-rose/pull/130) Verify existing PNG frames before resuming a render
+- [#131](https://github.com/kosif199022-jpg/white-rose/pull/131) Export a lossless master from verified render frames
+- [#132](https://github.com/kosif199022-jpg/white-rose/pull/132) Composite pooled watercolor pigment on textured paper
+- [#133](https://github.com/kosif199022-jpg/white-rose/pull/133) Integrate the native White Rose film skill
+- [#134](https://github.com/kosif199022-jpg/white-rose/pull/134) Animate watercolor brush paths by travel distance
+- [#135](https://github.com/kosif199022-jpg/white-rose/pull/135) Film styles in code, Blender step 0 check, and all language workers as capabilities
+- [#136](https://github.com/kosif199022-jpg/white-rose/pull/136) Verify Blender readiness with a real local render
+- [#137](https://github.com/kosif199022-jpg/white-rose/pull/137) Consult packaged lesson rules in the creative brief
+- [#138](https://github.com/kosif199022-jpg/white-rose/pull/138) Render a verified PhysX trajectory to SVG
+- [#139](https://github.com/kosif199022-jpg/white-rose/pull/139) Carry shot duration and style preferences into director plans
+- [#140](https://github.com/kosif199022-jpg/white-rose/pull/140) Draw verified libfive contours in White Rose
+- [#141](https://github.com/kosif199022-jpg/white-rose/pull/141) Draw a verified CindyScript curve as SVG
+- [#142](https://github.com/kosif199022-jpg/white-rose/pull/142) Export verified local NodeBox artwork to SVG
+- [#143](https://github.com/kosif199022-jpg/white-rose/pull/143) Render verified Pencil Code and DXOpal samples
+- [#144](https://github.com/kosif199022-jpg/white-rose/pull/144) Audit exact alpha overlap in layered animation
+- [#145](https://github.com/kosif199022-jpg/white-rose/pull/145) Require silhouette visibility during selected shots
+- [#146](https://github.com/kosif199022-jpg/white-rose/pull/146) Verify exported video cadence frame by frame
+- [#147](https://github.com/kosif199022-jpg/white-rose/pull/147) Validate temporal review on an actual cinematic cut
+- [#148](https://github.com/kosif199022-jpg/white-rose/pull/148) Detect editing cuts between equally bright colors
+- [#149](https://github.com/kosif199022-jpg/white-rose/pull/149) Add an offline storyboard for temporal review alerts
+- [#150](https://github.com/kosif199022-jpg/white-rose/pull/150) Gate delivery on audio and picture stream endpoints
+
+</details>
+
+### طريقة إضافة قيد
+
+أضف فوق آخر قيد التاريخ والهدف، الحالة، ما جُرّب ولماذا، الملفات والإصدارات، نتيجة الاختبار ومصدرها، الفشل والإصلاح، ما بقي وخطوة الاستئناف. اربط التصحيح بالقيد السابق. لا تنقل وسائط أو أسرارًا أو بيانات شخصية.

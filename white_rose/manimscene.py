@@ -32,7 +32,7 @@ import importlib.util
 import json
 import re
 import shutil
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.manimscene"
@@ -317,8 +317,8 @@ def manimscene_report(plan):
     return result
 
 
-def manimscene_text(plan):
-    return _gate_text("manimscene", manimscene_check, plan)
+manimscene_text = _gate_text_fn("manimscene",
+    manimscene_check, doc=None)
 
 
 

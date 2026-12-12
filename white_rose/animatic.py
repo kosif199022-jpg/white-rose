@@ -48,7 +48,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -655,10 +655,7 @@ def animatic_check(plan):
                        animatic_coverage, plan)
 
 
-def animatic_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(animatic_check,
-                        animatic_text, plan)
+animatic_report = _gate_report_fn("animatic", animatic_check)
 
 
 animatic_text = _gate_text_fn("animatic", animatic_check)

@@ -52,16 +52,92 @@ class GateReportTests(unittest.TestCase):
         self.assertIn("SHIPS", report["text"])
 
     def test_single_implementation(self):
+        # Audit run 192 fold: the 167 delegating
+        # *_report bodies are factory bindings now.
         root = pathlib.Path("white_rose")
         delegates = 0
+        bindings = 0
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_report(")
-        self.assertEqual(delegates, 152)
+            bindings += src.count("_report = _gate_report_fn(")
+        self.assertEqual(delegates, 0)
+        self.assertEqual(bindings, 171)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
+            shared.count("def gate_report_fn("), 1)
+        self.assertEqual(
             shared.count('by_code[finding["code"]]'), 1)
+
+    def test_gate_report_fn_factory_exact(self):
+        # Check/text resolve by name at call time in
+        # the gate module (text defined after report).
+        import sys
+        import types
+        module = types.ModuleType("demo_gate_mod")
+        sys.modules["demo_gate_mod"] = module
+        try:
+            def demo_check(plan):
+                return {"ok": True, "errors": 0,
+                        "warnings": 0, "demo_ready": True,
+                        "findings": [{"code": "a"}]}
+            demo_check.__module__ = "demo_gate_mod"
+            module.demo_check = demo_check
+            fn = gate_report.gate_report_fn(
+                "demo", demo_check)
+            self.assertEqual(fn.__name__, "demo_report")
+            self.assertEqual(fn.__qualname__,
+                             "demo_report")
+            self.assertEqual(
+                fn.__doc__,
+                "Gate result + per-code counts "
+                "for one job.")
+            self.assertEqual(fn.__module__,
+                             "demo_gate_mod")
+            with self.assertRaises(NameError):
+                fn({})
+            module.demo_text = lambda plan: "demo text"
+            out = fn({})
+            self.assertEqual(out["by_code"], {"a": 1})
+            self.assertEqual(out["text"], "demo text")
+            bare = gate_report.gate_report_fn(
+                "demo", demo_check, doc=None)
+            self.assertIsNone(bare.__doc__)
+            arabic = gate_report.gate_report_fn(
+                "demo", demo_check,
+                doc="نتيجة البوابة + عدّات لكل كود.")
+            self.assertEqual(
+                arabic.__doc__,
+                "نتيجة البوابة + عدّات لكل كود.")
+            self.assertEqual(arabic({}), fn({}))
+        finally:
+            del sys.modules["demo_gate_mod"]
+
+    def test_gate_report_fn_bindings_preserve_identity(self):
+        # Bound gates keep name/doc/module exactly as
+        # their delegating bodies had them (English,
+        # Arabic and no-doc flavours).
+        import white_rose.acctree as accttree
+        import white_rose.a11ytarget as a11ytarget
+        import white_rose.basmastamp as basmastamp
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__name__,
+            "a11ytarget_report")
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__doc__,
+            "Gate result + per-code counts "
+            "for one job.")
+        self.assertEqual(
+            a11ytarget.a11ytarget_report.__module__,
+            "white_rose.a11ytarget")
+        self.assertEqual(
+            accttree.accttree_report.__doc__,
+            "نتيجة البوابة + عدّات لكل كود.")
+        self.assertIsNone(
+            basmastamp.basmastamp_report.__doc__)
+        with self.assertRaises(ValueError):
+            a11ytarget.a11ytarget_report({})
 
     def test_gate_text_synthetic(self):
         def check(plan):
@@ -77,18 +153,73 @@ class GateReportTests(unittest.TestCase):
             "[a] m1\n[b] m2")
 
     def test_gate_text_single_implementation(self):
+        # Audit run 186 fold: the 158 delegating
+        # *_text bodies are factory bindings now.
         root = pathlib.Path("white_rose")
         delegates = 0
+        bindings = 0
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_text(")
-        self.assertEqual(delegates, 158)
+            bindings += src.count('= _gate_text_fn("')
+        self.assertEqual(delegates, 0)
+        self.assertEqual(bindings, 166)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
+        self.assertEqual(
+            shared.count("def gate_text_fn("), 1)
         self.assertEqual(
             shared.count('error(s), %d warning(s)'), 1)
         self.assertEqual(
             shared.count('result[kind + "_ready"]'), 1)
+
+    def test_gate_text_fn_factory_exact(self):
+        def check(plan):
+            return {"ok": True, "errors": 0,
+                    "warnings": 0, "demo_ready": True,
+                    "findings": []}
+        fn = gate_report.gate_text_fn("demo", check)
+        self.assertEqual(fn.__name__, "demo_text")
+        self.assertEqual(fn.__qualname__, "demo_text")
+        self.assertEqual(
+            fn.__doc__,
+            "One-line summary + one line per finding.")
+        self.assertEqual(fn.__module__, check.__module__)
+        self.assertEqual(
+            fn({}),
+            "demo: 0 error(s), 0 warning(s), "
+            "demo_ready=True — SHIPS")
+        bare = gate_report.gate_text_fn(
+            "demo", check, doc=None)
+        self.assertIsNone(bare.__doc__)
+        arabic = gate_report.gate_text_fn(
+            "demo", check,
+            doc="سطر ملخص + سطر لكل نتيجة.")
+        self.assertEqual(
+            arabic.__doc__, "سطر ملخص + سطر لكل نتيجة.")
+        self.assertEqual(arabic({}), fn({}))
+
+    def test_gate_text_fn_bindings_preserve_identity(self):
+        # Bound gates keep name/doc/module exactly as
+        # their delegating bodies had them (English,
+        # Arabic and no-doc flavours).
+        from white_rose import audiofeat, font_qa, htmltl
+        self.assertEqual(htmltl.htmltl_text.__name__,
+                         "htmltl_text")
+        self.assertEqual(
+            htmltl.htmltl_text.__doc__,
+            "ملخص سطر واحد + سطر لكل نتيجة.")
+        self.assertEqual(htmltl.htmltl_text.__module__,
+                         "white_rose.htmltl")
+        self.assertEqual(
+            font_qa.font_qa_text.__doc__,
+            "سطر ملخص + سطر لكل ملاحظة.")
+        self.assertIsNone(audiofeat.audiofeat_text.__doc__)
+        self.assertEqual(
+            openscreen.openscreen_text.__doc__,
+            "One-line summary + one line per finding.")
+        with self.assertRaises(ValueError):
+            htmltl.htmltl_text({})
 
     def test_gate_plan_synthetic(self):
         def normalise(d):
@@ -124,7 +255,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_plan(")
-        self.assertEqual(delegates, 148)
+        self.assertEqual(delegates, 167)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -183,7 +314,7 @@ class GateReportTests(unittest.TestCase):
         for path in root.glob("*.py"):
             src = path.read_text(encoding="utf-8")
             delegates += src.count("return _gate_check(")
-        self.assertEqual(delegates, 150)
+        self.assertEqual(delegates, 169)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -299,7 +430,7 @@ class GateReportTests(unittest.TestCase):
         # morph and project-bible inline) delegate
         # via the wording parameter; deadcode and
         # tinyvoca already delegated errors_first.
-        self.assertEqual(delegates, 157)
+        self.assertEqual(delegates, 172)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -439,7 +570,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_evaluate(")
-        self.assertEqual(delegates, 150)
+        self.assertEqual(delegates, 169)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -459,7 +590,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_coverage(")
-        self.assertEqual(delegates, 163)
+        self.assertEqual(delegates, 182)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -504,7 +635,7 @@ class GateReportTests(unittest.TestCase):
                 "add = _gate_finding_adder_declared"
                 "(findings)")
         self.assertEqual(required, 39)
-        self.assertEqual(declared, 112)
+        self.assertEqual(declared, 127)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
@@ -544,7 +675,7 @@ class GateReportTests(unittest.TestCase):
             src = path.read_text(encoding="utf-8")
             delegates += src.count(
                 "return _gate_normalise(")
-        self.assertEqual(delegates, 103)
+        self.assertEqual(delegates, 122)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(

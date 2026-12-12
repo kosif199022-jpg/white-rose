@@ -37,10 +37,10 @@ import io
 import json
 import math
 from xml.sax.saxutils import escape as _xml_escape
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -564,15 +564,10 @@ def particles_check(plan):
                        particles_coverage, plan)
 
 
-def particles_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(particles_check, particles_text,
-                        plan)
+particles_report = _gate_report_fn("particles", particles_check)
 
 
-def particles_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("particles", particles_check, plan)
+particles_text = _gate_text_fn("particles", particles_check)
 
 
 

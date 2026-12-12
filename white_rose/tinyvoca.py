@@ -41,10 +41,10 @@ import json
 import re
 
 from .phoneme_timing import arabic_phoneme_timing
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -449,14 +449,10 @@ def tinyvoca_check(plan):
                        tinyvoca_coverage, plan)
 
 
-def tinyvoca_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(tinyvoca_check, tinyvoca_text, plan)
+tinyvoca_report = _gate_report_fn("tinyvoca", tinyvoca_check)
 
 
-def tinyvoca_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("tinyvoca", tinyvoca_check, plan)
+tinyvoca_text = _gate_text_fn("tinyvoca", tinyvoca_check)
 
 
 

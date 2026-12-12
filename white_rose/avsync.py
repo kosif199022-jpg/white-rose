@@ -45,7 +45,7 @@
 import hashlib
 import json
 import statistics
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -487,9 +487,9 @@ def avsync_check(plan):
                        avsync_coverage, plan)
 
 
-def avsync_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لتشكيل واحد."""
-    return _gate_report(avsync_check, avsync_text, plan)
+avsync_report = _gate_report_fn(
+    "avsync", avsync_check,
+    doc="نتيجة البوابة + عدّ لكل كود لتشكيل واحد.")
 
 
 avsync_text = _gate_text_fn("avsync",

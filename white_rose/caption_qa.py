@@ -26,7 +26,7 @@
 """
 
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -384,9 +384,9 @@ def caption_qa_check(plan):
                        caption_qa_coverage, plan)
 
 
-def caption_qa_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل جودة ترجمة واحد."""
-    return _gate_report(caption_qa_check, caption_qa_text, plan)
+caption_qa_report = _gate_report_fn(
+    "caption_qa", caption_qa_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل جودة ترجمة واحد.")
 
 
 caption_qa_text = _gate_text_fn("caption_qa",

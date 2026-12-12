@@ -45,6 +45,17 @@ def advise(d):
             "rule_application_proven":False,
             "requires_review":bool(mix["missing_roles"]) or rules["no_match"] or bool(lessons["references"]),
             "status":"creative_brief_only"}
+    terms = knowledge.tokens(brief)
+    if "stormbound" in terms or (
+        terms.intersection({"تنين", "دب", "dragon", "bear"})
+        and terms.intersection({"هجوم", "يهاجم", "هجمة", "تفادي", "يتفادي",
+                                "مطر", "attack", "dodge", "rain", "lunge"})):
+        # Production experience is kept separate from counted book rules.
+        result["production_lessons"] = [{
+            "id": "WR-STORMBOUND-01", "source": "docs/STORMBOUND.md",
+            "rule": "ثبّت محور الحركة وراجع التفادي بعينات بين الإطارات. افحص قناعي الجسمين قبل الظلال والرذاذ.",
+        }]
+        result["requires_review"] = True
     if "words" in d:
         duration=d.get("duration_ms")
         result["word_shots"]=p.shot_beats({"words":d["words"],"duration_ms":duration,

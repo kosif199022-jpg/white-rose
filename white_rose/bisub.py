@@ -61,7 +61,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -110,7 +110,32 @@ BISUB_MAX_ITEMS = 65536
 _RGB = [(95, 209, 201), (150, 190, 255),
         (232, 179, 75), (200, 120, 220),
         (120, 220, 140), (240, 140, 140)]
-_NUMBERS = re.compile(r"\d+(?:[.,]\d+)?")
+_NUMBERS = re.compile(
+    r"[-\u2212]?[0-9\u0660-\u0669\u06f0-\u06f9]+"
+    r"(?:[\u066c,][0-9\u0660-\u0669\u06f0-\u06f9]+)*"
+    r"(?:[.\u066b][0-9\u0660-\u0669\u06f0-\u06f9]+)?")
+
+
+def _number_value(token):
+    """Canonical numeric value: Arabic-Indic/Eastern
+    digits, Arabic grouping/decimal separators and
+    U+2212 minus normalize to ASCII; invalid grouping
+    (groups after the first not exactly 3 digits)
+    stays unnormalized so it never silently matches."""
+    t = token.replace("\u2212", "-")
+    for base in (0x660, 0x6F0):
+        for d in range(10):
+            t = t.replace(chr(base + d), str(d))
+    t = t.replace("\u066b", ".")
+    if "\u066c" in t or "," in t:
+        int_part = t.lstrip("-").split(".")[0]
+        groups = re.split(r"[\u066c,]", int_part)
+        if any(len(g) != 3 for g in groups[1:]):
+            return token
+        t = t.replace("\u066c", "").replace(",", "")
+    if "." in t:
+        t = t.rstrip("0").rstrip(".")
+    return t
 
 
 _num = _gate_num_finite_named
@@ -239,7 +264,10 @@ def _pair_cues(source_cues, target_cues, glossary):
             "source_numbers": source["numbers"],
             "target_numbers": best["numbers"],
             "numbers_match":
-                source["numbers"] == best["numbers"],
+                [_number_value(n)
+                 for n in source["numbers"]] ==
+                [_number_value(n)
+                 for n in best["numbers"]],
             "glossary_hits": hits,
             "glossary_misses": misses,
             "empty_target": not best["text"],
@@ -922,10 +950,7 @@ def bisub_check(plan):
                        bisub_coverage, plan)
 
 
-def bisub_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(bisub_check,
-                        bisub_text, plan)
+bisub_report = _gate_report_fn("bisub", bisub_check)
 
 
 bisub_text = _gate_text_fn("bisub", bisub_check)

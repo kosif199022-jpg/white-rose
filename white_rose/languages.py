@@ -1,8 +1,8 @@
 """كل لغات البرمجة في الوردة كقدرات (render.languages / render.language_layers).
 
-الوردة تحمل 20 عاملًا أصليًا بلغات مختلفة تحت ``white_rose/workers``
+الوردة تحمل 23 عاملًا أصليًا بلغات مختلفة تحت ``white_rose/workers``
 (JavaScript وC وC++ وPerl وTcl وRuby وGo وRust وBash وAWK وJava وPython وjq
-وTypeScript وLua وFennel وNadesiko وMETAFONT وMetaPost وPostScript). كانت
+وTypeScript وLua وFennel وNadesiko وMETAFONT وMetaPost وPostScript وFortran وPHP وSQL). كانت
 متاحة من خط الإنتاج فقط؛ هنا تصير قدرات يطلبها أي وكيل ذكاء عبر
 ``python -m white_rose run`` أو أداة MCP ``white_rose_run``.
 
@@ -19,6 +19,7 @@
 
 import hashlib
 import json
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -65,8 +66,16 @@ def states(payload):
                         {"language": row["language"], "seed": seed}]}, tmp)
                 row.update(state="tested_ok", strokes=report[0]["strokes"],
                            stroke_sha256=report[0]["stroke_sha256"])
-            except (ValueError, OSError) as error:
+            except (ValueError, OSError, subprocess.TimeoutExpired) as error:
                 row.update(state="failed", error=str(error)[:300])
+        if row["state"] not in ("tested_ok", "detected_not_tested"):
+            hint = _ll.HOST_BIN.get(row["language"])
+            if hint:
+                row["host_variable"] = hint
+                row["help"] = "docs/LANGUAGES.md"
+            if row["language"] in ("nadesiko", "fennel"):
+                row["profile_variable"] = (_ll.NADESIKO_ENV if row["language"] == "nadesiko"
+                                           else _ll.FENNEL_ENV)
         rows.append(row)
     counts = {}
     for row in rows:
@@ -117,7 +126,7 @@ def layers(payload):
 
 HANDLERS = {CAPABILITY_STATES: states, CAPABILITY_LAYERS: layers}
 INFO = {
-    CAPABILITY_STATES: ("حالة كل لغات البرمجة العشرين في الوردة، واختبار حقيقي اختياري يشغّل عامل كل لغة متاحة ويعيد بصمة خطوطه",
+    CAPABILITY_STATES: ("حالة كل لغات البرمجة المسجّلة في الوردة، واختبار حقيقي اختياري يشغّل عامل كل لغة متاحة ويعيد بصمة خطوطه",
                         "test?, languages[]?, seed?"),
     CAPABILITY_LAYERS: ("رسم من طبقات بلغات برمجة مختلفة (1–8 لغات ببذور ونوافذ زمنية) إلى scene.json وفيلم MP4 مرسوم اختياري",
                         "scene{width, height, background?, layers[{language, seed, window?}]}, out_dir?, fps?, frames?, mp4?"),

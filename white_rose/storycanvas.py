@@ -51,8 +51,8 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_report_fn as _gate_report_fn
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -1013,16 +1013,12 @@ def storycanvas_check(plan):
                        storycanvas_coverage, plan)
 
 
-def storycanvas_report(plan):
-    """Gate result + per-code counts for one canvas."""
-    return _gate_report(storycanvas_check,
-                        storycanvas_text, plan)
+storycanvas_report = _gate_report_fn(
+    "storycanvas", storycanvas_check,
+    doc="Gate result + per-code counts for one canvas.")
 
 
-def storycanvas_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("storycanvas",
-                      storycanvas_check, plan)
+storycanvas_text = _gate_text_fn("storycanvas", storycanvas_check)
 
 
 def storycanvas_coverage():

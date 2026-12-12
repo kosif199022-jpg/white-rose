@@ -40,13 +40,13 @@ import json
 import math
 
 from .word_caption import word_caption_compile
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -542,14 +542,13 @@ def fusealign_check(plan):
                        fusealign_coverage, plan)
 
 
-def fusealign_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(fusealign_check, fusealign_text, plan)
+fusealign_report = _gate_report_fn(
+    "fusealign", fusealign_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
-def fusealign_text(plan):
-    """سطر ملخص + سطر لكل نتيجة."""
-    return _gate_text("fusealign", fusealign_check, plan)
+fusealign_text = _gate_text_fn("fusealign",
+    fusealign_check, doc='سطر ملخص + سطر لكل نتيجة.')
 
 
 

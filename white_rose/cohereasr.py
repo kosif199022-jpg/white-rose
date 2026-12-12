@@ -57,7 +57,7 @@ import json
 from .foldkey import arabic_fold_key
 from .word_caption import word_caption_compile
 from .numeric import gate_is_finite_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -632,9 +632,9 @@ def cohere_check(plan):
                        cohere_coverage, plan)
 
 
-def cohere_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(cohere_check, cohere_text, plan)
+cohere_report = _gate_report_fn(
+    "cohere", cohere_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 cohere_text = _gate_text_fn("cohere",

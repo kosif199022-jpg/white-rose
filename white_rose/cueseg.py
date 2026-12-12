@@ -44,7 +44,7 @@
 
 import hashlib
 import json
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -556,9 +556,9 @@ def cueseg_check(plan):
                        cueseg_coverage, plan)
 
 
-def cueseg_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لقطع واحد."""
-    return _gate_report(cueseg_check, cueseg_text, plan)
+cueseg_report = _gate_report_fn(
+    "cueseg", cueseg_check,
+    doc="نتيجة البوابة + عدّ لكل كود لقطع واحد.")
 
 
 cueseg_text = _gate_text_fn("cueseg",

@@ -1,0 +1,133 @@
+{
+ "capabilities": 313,
+ "renderfleet_failure": {
+  "by_code": {
+   "renderfleet-assignment": 1,
+   "renderfleet-workers": 1
+  },
+  "errors": 2,
+  "facts": {
+   "completion_share": 1.0,
+   "imbalance": 0.0,
+   "probes_passed": 2,
+   "sha256": "efd8c66a985930f5e7bc4aa274d1b6e1bb7e57e820ac9f2e0a9bf143fdcb113c",
+   "shards": 2,
+   "ship_ready": false,
+   "workers": 2
+  },
+  "ok": false,
+  "ready": false,
+  "warnings": 0
+ },
+ "renderfleet_success": {
+  "by_code": {},
+  "errors": 0,
+  "facts": {
+   "completion_share": 1.0,
+   "imbalance": 0.0,
+   "probes_passed": 2,
+   "sha256": "4ed70bf239954a6af4de1e81f867f34333bcf30c83fe25b8c823131d0550e112",
+   "shards": 2,
+   "ship_ready": true,
+   "workers": 2
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 0
+ },
+ "renderfleet_warnings": {
+  "by_code": {
+   "renderfleet-imbalance": 1
+  },
+  "errors": 0,
+  "facts": {
+   "completion_share": 1.0,
+   "imbalance": 0.666667,
+   "probes_passed": 2,
+   "sha256": "e7ee43ac8a6ee6a0efdfc0ab8c5e7de5f3426d96fa9115953b5cb082553a0173",
+   "shards": 2,
+   "ship_ready": true,
+   "workers": 2
+  },
+  "ok": true,
+  "ready": true,
+  "warnings": 1
+ },
+ "sample_application": {
+  "assignments": {
+   "a": "w1",
+   "b": "w2"
+  },
+  "board": {
+   "name": "renderfleet-demo"
+  },
+  "completed": [
+   {
+    "hash": "ha",
+    "shard_id": "a"
+   },
+   {
+    "hash": "hb",
+    "shard_id": "b"
+   }
+  ],
+  "leases": [
+   {
+    "attempts": 1,
+    "expires_in_s": 300,
+    "id": "l1",
+    "shard_id": "a",
+    "worker_id": "w1"
+   },
+   {
+    "attempts": 2,
+    "expires_in_s": 300,
+    "id": "l2",
+    "shard_id": "b",
+    "worker_id": "w2"
+   }
+  ],
+  "licence": "contract-only",
+  "probes": [
+   {
+    "expect_shard": "a",
+    "expect_worker": "w1",
+    "frame": 10
+   },
+   {
+    "expect_shard": "b",
+    "expect_worker": "w2",
+    "frame": 200
+   }
+  ],
+  "retry_budget": 3,
+  "shards": [
+   {
+    "end": 120,
+    "id": "a",
+    "start": 0
+   },
+   {
+    "end": 240,
+    "id": "b",
+    "start": 120
+   }
+  ],
+  "total_frames": 240,
+  "workers": [
+   {
+    "capacity": 150,
+    "heartbeat_age_s": 5,
+    "heartbeat_limit_s": 60,
+    "id": "w1"
+   },
+   {
+    "capacity": 150,
+    "heartbeat_age_s": 10,
+    "heartbeat_limit_s": 60,
+    "id": "w2"
+   }
+  ]
+ },
+ "sha256": "756524e342ef6b245c163ca74aa97e99dda21efe788fbe1ef4f13a366c8c11aa"
+}

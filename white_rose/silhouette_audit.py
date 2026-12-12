@@ -1,0 +1,137 @@
+"""Check overlap of two already-projected RGBA silhouette sequences in screen space."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+from PIL import Image, ImageChops
+
+_NAME = re.compile(r"frame_(\d{6})\.png", re.ASCII)
+_MAX_FRAMES = 2000
+_MAX_PIXELS = 16_777_216
+_MAX_PIXEL_FRAMES = 1_200_000_000
+
+
+def _sequence(folder):
+    folder = Path(folder)
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("choose a regular directory for each silhouette sequence")
+    frames = {}
+    for path in folder.iterdir():
+        if path.suffix.lower() != ".png":
+            continue
+        match = _NAME.fullmatch(path.name)
+        if not match or path.is_symlink() or not path.is_file():
+            raise ValueError("expected regular frame_000000.png-style inputs")
+        frames[int(match[1])] = path
+        if len(frames) > _MAX_FRAMES:
+            raise ValueError("frame count exceeds limit")
+    ids = sorted(frames)
+    if not ids or any(b != a+1 for a,b in zip(ids, ids[1:])):
+        raise ValueError("silhouette sequence must be nonempty and contiguous")
+    return frames
+
+
+def _coverage(path, size, frame_count, table):
+    with Image.open(path, formats=("PNG",)) as png:
+        w, h = png.size
+        area = w*h
+        if not 0 < area <= _MAX_PIXELS or area*frame_count > _MAX_PIXEL_FRAMES:
+            raise ValueError("silhouette pixel budget exceeded")
+        if size is not None and size != png.size:
+            raise ValueError("all frames and both silhouettes need the same canvas")
+        if png.mode != "RGBA" or getattr(png, "n_frames", 1) != 1:
+            raise ValueError("expected a single-frame RGBA PNG")
+        return png.size, png.getchannel("A").point(table)
+
+
+def _ranges(frames):
+    runs = []
+    for frame in frames:
+        if runs and frame == runs[-1][1]+1:
+            runs[-1][1] = frame
+        else:
+            runs.append([frame,frame])
+    return runs
+
+
+def _required_frames(spans, lo, hi):
+    if not isinstance(spans, (list, tuple)) or len(spans) > _MAX_FRAMES:
+        raise ValueError("expected a bounded list of required frame ranges")
+    required = set()
+    for span in spans:
+        if (not isinstance(span, (list, tuple)) or len(span) != 2
+                or any(type(n) is not int for n in span)
+                or not lo <= span[0] <= span[1] <= hi):
+            raise ValueError("required visibility range must fit inside the sequence")
+        required.update(range(span[0], span[1]+1))
+    return required
+
+
+def scan(left, right, *, threshold=160, allowed_overlap=0, require_visible=()):
+    if type(threshold) is not int or not 1 <= threshold <= 255:
+        raise ValueError("threshold must be an integer 1..255")
+    if type(allowed_overlap) is not int or not 0 <= allowed_overlap <= _MAX_PIXELS:
+        raise ValueError("allowed overlap must be a bounded pixel count")
+    a,b = _sequence(left),_sequence(right)
+    if a.keys() != b.keys():
+        raise ValueError("silhouette sequences must contain the same frame numbers")
+    ids=sorted(a)
+    required=_required_frames(require_visible,ids[0],ids[-1])
+    missing=[]
+    table=[255*(n>=threshold) for n in range(256)]
+    size=None
+    failures=[]
+    max_overlap=both=0
+    for i in ids:
+        size,u=_coverage(a[i],size,len(ids),table)
+        _,v=_coverage(b[i],size,len(ids),table)
+        box1,box2=u.getbbox(),v.getbbox()
+        if box1 is None or box2 is None:
+            if i in required:
+                missing.append(i)
+            continue
+        both+=1
+        x0,y0=max(box1[0],box2[0]),max(box1[1],box2[1])
+        x1,y1=min(box1[2],box2[2]),min(box1[3],box2[3])
+        if x0>=x1 or y0>=y1:
+            continue
+        roi=x0,y0,x1,y1
+        overlap=ImageChops.multiply(u.crop(roi),v.crop(roi))
+        count=overlap.histogram()[255]
+        max_overlap=max(max_overlap,count)
+        if count>allowed_overlap:
+            x,y,xx,yy=overlap.getbbox()
+            failures.append({"frame":i,"overlap_pixels":count,
+                             "bbox_xyxy":[x+x0,y+y0,xx+x0,yy+y0]})
+    status=("overlap" if failures else "required_visibility_missing" if missing
+            else "clear" if both else "no_common_visibility")
+    return {"schema":"white-rose.silhouette-audit.v1", "status":status,
+            "clear":status=="clear", "frame_count":len(ids), "frame_span":[ids[0],ids[-1]],
+            "frames_with_both":both, "canvas":list(size), "alpha_threshold":threshold,
+            "allowed_overlap_pixels":allowed_overlap, "max_overlap_pixels":max_overlap,
+            "required_visibility_ranges":_ranges(sorted(required)),
+            "missing_visibility_ranges":_ranges(missing),
+            "fail_ranges":_ranges(v["frame"] for v in failures),"violations":failures}
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("a",type=Path)
+    parser.add_argument("b",type=Path)
+    parser.add_argument("--threshold",type=int,default=160)
+    parser.add_argument("--allowed-overlap",type=int,default=0)
+    parser.add_argument("--require-visible",nargs=2,type=int,action="append",default=[],
+                        metavar=("START","END"),help="require both masks visible on inclusive frame IDs; repeatable")
+    opts=parser.parse_args(argv)
+    try:
+        report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap,
+                    require_visible=opts.require_visible)
+    except (OSError,ValueError,Image.DecompressionBombError) as exc:
+        parser.exit(2,f"{exc}\n")
+    print(json.dumps(report))
+    return 0 if report["clear"] else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

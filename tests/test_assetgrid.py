@@ -530,7 +530,7 @@ class AssetgridRegistryTests(unittest.TestCase):
         self.assertIn("film.assetgrid",
                       assetgrid.INFO)
         if "film.assetgrid" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 311)
+            self.assertEqual(len(core.HANDLERS), 338)
             plan = core.plan(
                 "شبكة أصول إصدارات إصدار حالي تصدير "
                 "بائت منشور بصمة مراجعة مسؤول "

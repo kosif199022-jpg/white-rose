@@ -44,7 +44,7 @@ import json
 
 from .font_qa import MARK_FEATURES, SHAPING_FEATURES
 from .font_qa import font_qa_probe, font_qa_required
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -447,9 +447,9 @@ def fontstack_check(plan):
                        fontstack_coverage, plan)
 
 
-def fontstack_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لحلّ مكدّس واحد."""
-    return _gate_report(fontstack_check, fontstack_text, plan)
+fontstack_report = _gate_report_fn(
+    "fontstack", fontstack_check,
+    doc="نتيجة البوابة + عدّ لكل كود لحلّ مكدّس واحد.")
 
 
 fontstack_text = _gate_text_fn("fontstack",

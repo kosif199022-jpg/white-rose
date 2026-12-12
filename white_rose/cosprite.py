@@ -39,7 +39,7 @@ import hashlib
 import io
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -746,9 +746,7 @@ def cosprite_check(plan):
                        cosprite_coverage, plan)
 
 
-def cosprite_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(cosprite_check, cosprite_text, plan)
+cosprite_report = _gate_report_fn("cosprite", cosprite_check)
 
 
 cosprite_text = _gate_text_fn("cosprite", cosprite_check)

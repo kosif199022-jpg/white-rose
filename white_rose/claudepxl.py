@@ -56,7 +56,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -866,10 +866,9 @@ def claudepxl_check(plan):
                        claudepxl_coverage, plan)
 
 
-def claudepxl_report(plan):
-    """Gate result + per-code counts for one program."""
-    return _gate_report(claudepxl_check,
-                        claudepxl_text, plan)
+claudepxl_report = _gate_report_fn(
+    "claudepxl", claudepxl_check,
+    doc="Gate result + per-code counts for one program.")
 
 
 claudepxl_text = _gate_text_fn("claudepxl", claudepxl_check)

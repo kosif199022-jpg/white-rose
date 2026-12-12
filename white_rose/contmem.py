@@ -60,7 +60,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1113,10 +1113,9 @@ def contmem_check(plan):
                        contmem_coverage, plan)
 
 
-def contmem_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(contmem_check,
-                        contmem_text, plan)
+contmem_report = _gate_report_fn(
+    "contmem", contmem_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 contmem_text = _gate_text_fn("contmem", contmem_check)
