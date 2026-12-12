@@ -157,8 +157,15 @@ def decode(path, *, chroma=False):
             raise ValueError("missing timestamp")
 
 
-def analyze(path, hold=0.5, planned_cuts=(), *, chroma=False):
-    return review(decode(path, chroma=chroma), hold, planned_cuts, chroma=chroma)
+def analyze(path, hold=0.5, planned_cuts=(), *, chroma=False, board=None):
+    source = Path(path).resolve(strict=True)
+    if board is not None:
+        from .temporal_board import fingerprint, render
+        expected = fingerprint(source)
+    report = review(decode(source, chroma=chroma), hold, planned_cuts, chroma=chroma)
+    if board is not None:
+        report["review_board"] = render(source, board, report, expected=expected)
+    return report
 
 
 if __name__ == "__main__":
@@ -167,9 +174,10 @@ if __name__ == "__main__":
     parser.add_argument("--hold", type=float, default=0.5)
     parser.add_argument("--planned-cut", action="append", type=int, default=[])
     parser.add_argument("--chroma", action="store_true", help="measure color-only discontinuities")
+    parser.add_argument("--board", help="write an offline HTML review board")
     options = parser.parse_args()
     try:
-        report = analyze(options.path, options.hold, options.planned_cut, chroma=options.chroma)
+        report = analyze(options.path, options.hold, options.planned_cut, chroma=options.chroma, board=options.board)
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         parser.exit(2, f"{exc}\n")
     print(json.dumps(report, indent=2))
@@ -177,8 +185,8 @@ if __name__ == "__main__":
 
 def handle(payload):
     return analyze(payload["path"], payload.get("hold", 0.5), payload.get("planned_cuts", ()),
-                   chroma=payload.get("chroma", False))
+                   chroma=payload.get("chroma", False), board=payload.get("board"))
 
 
 HANDLERS = {"video.temporal_review": handle}
-INFO = {"video.temporal_review": ("راجع كل إطار بعد الرندر وحدد الومضات والثبات والقطعات المحتملة عبر FFmpeg", "path, hold?, planned_cuts?, chroma?")}
+INFO = {"video.temporal_review": ("راجع كل إطار بعد الرندر وحدد الومضات والثبات والقطعات المحتملة عبر FFmpeg", "path, hold?, planned_cuts?, chroma?, board?")}
