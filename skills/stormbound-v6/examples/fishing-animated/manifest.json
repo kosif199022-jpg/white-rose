@@ -1,0 +1,146 @@
+{
+ "title": "الصياد بستايل الأنيميشن — تقرير التسليم",
+ "result": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 480,
+  "duration": 16,
+  "shots": 4,
+  "audio": "Stereo 48 kHz، ‎−15.1 LUFS",
+  "method": "2.5D من 4 صور مولّدة",
+  "links": [
+   {
+    "label": "صفحة التحميل (الملف الأصلي)",
+    "url": "https://claude.ai/artifact/U2L6FmEAk7vWC5NCD79hA5"
+   }
+  ]
+ },
+ "repos": [
+  {
+   "name": "الوردة البيضاء",
+   "url": "https://github.com/kosif199022-jpg/white-rose",
+   "use": "طريقة Stormbound V6، والذاكرة، ومحرك plate_motion"
+  },
+  {
+   "name": "الوردة الحمراء",
+   "url": "https://github.com/kosif199022-jpg/red-rose-outputs",
+   "use": "director_qa وsynth.rs وحفظ كود الفيلم"
+  },
+  {
+   "name": "التنين الذهبي",
+   "url": "https://github.com/kosif199022-jpg/black-dragon-skill",
+   "use": "صفحة التحميل video_page.py"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Ruby",
+   "group": "jp",
+   "role": "منحنيات الكاميرا للأربع لقطات",
+   "version": "ruby 3.3.6",
+   "artifact": "curves/camera.json"
+  },
+  {
+   "name": "Nadesiko3",
+   "group": "jp",
+   "role": "النفس، وميل الراس، والسنارة، وفرفرة السمكة، والبوص",
+   "version": "v3.8.12",
+   "artifact": "curves/body.json"
+  },
+  {
+   "name": "Tonyu2",
+   "group": "jp",
+   "role": "دورة الحركة"
+  },
+  {
+   "name": "Python + OpenCV 5.1",
+   "group": "world",
+   "role": "محرك plate_motion: التشويه، والكاميرا، والطبقات",
+   "version": "3.13 / 5.1.0",
+   "artifact": "spec.json"
+  },
+  {
+   "name": "Rust",
+   "group": "world",
+   "role": "توليد الصوت كله",
+   "version": "rustc 1.97",
+   "artifact": "audio.wav"
+  },
+  {
+   "name": "Higgsfield gpt_image_2_6",
+   "group": "lib",
+   "role": "4 صور بستايل الأنيميشن من صورة مرجعية",
+   "version": "gpt_image_2_6",
+   "artifact": "plates/env.png"
+  }
+ ],
+ "storyboard": [
+  {
+   "from": 0,
+   "to": 4,
+   "what": "البحيرة والمرسى، والكاميرا بتقرّب"
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "what": "الوقفة بالسنارة: نفس، وراس، وطُعم، ورمشة"
+  },
+  {
+   "from": 8,
+   "to": 12,
+   "what": "الشد: السمكة في الهوا والرذاذ والرجّة"
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "what": "المسكة: فرفرة وقطرات ورمشة"
+  }
+ ],
+ "qa": [
+  {
+   "check": "عدد الإطارات",
+   "result": 480,
+   "ok": true
+  },
+  {
+   "check": "director_qa",
+   "result": "عدّى، القطع عند 240",
+   "ok": true
+  },
+  {
+   "check": "مطابقة محرك المواصفات مع الفيلم الأصلي (PSNR)",
+   "result": "46.6 / 38.9 / 45.5 / 57.4 dB",
+   "ok": true
+  },
+  {
+   "check": "بصمات المنحنيات",
+   "result": "2 من 2",
+   "ok": true
+  }
+ ],
+ "rerun": [
+  "sh setup.sh",
+  "sh run.sh",
+  "TEST=1 BAKED=1 sh run.sh"
+ ],
+ "limits": [
+  "الحركة فوق صور ثابتة: مفيش رمية ولا مشي ولا لفّة جسم.",
+  "الرمشة شد للجفن على نفس الصورة، مش صورة عين مقفولة.",
+  "Tonyu2 ماتشغّلش."
+ ],
+ "proposed": [
+  {
+   "name": "Blender + Rigify",
+   "goal": "شخصية بعظام ومفاصل"
+  },
+  {
+   "name": "MediaPipe",
+   "goal": "استخراج الحركة من فيديو حقيقي"
+  },
+  {
+   "name": "Higgsfield image-to-video",
+   "goal": "حركة جسم كاملة لكل لقطة"
+  }
+ ]
+}
