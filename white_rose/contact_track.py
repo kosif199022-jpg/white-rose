@@ -1,17 +1,17 @@
-"""Check declared 2D contact anchors over exactly sampled frame windows."""
+"""Check declared 2D or 3D contact anchors over exactly sampled frame windows."""
 import argparse
 import json
-from math import hypot
+from math import dist, hypot
 from pathlib import Path
 
 MAX_FRAMES = 10_000
 MAX_INPUT = 16 * 1024 * 1024
 
 
-def point(value):
-    if (not isinstance(value, list) or len(value) != 2 or
+def point(value, dimensions=2):
+    if (not isinstance(value, list) or len(value) != dimensions or
             any(type(x) not in (int, float) or not -1e6 <= x <= 1e6 for x in value)):
-        raise ValueError("Expected two finite coordinates in the same pixel space")
+        raise ValueError(f"Expected {dimensions} finite coordinates in the declared space")
     return value
 
 
@@ -25,6 +25,11 @@ def span(ranges, frame):
 def audit(job):
     if not isinstance(job, dict):
         raise ValueError("Expected a contact audit object")
+    space = job.get("space", "image")
+    if space not in ("world", "image"):
+        raise ValueError("Unknown contact coordinate space")
+    world = space == "world"
+    dimensions = 3 if world else 2
     first = job.get("first_frame", 0)
     if type(first) is not int or not 0 <= first <= 10_000_000:
         raise ValueError("Invalid first frame")
@@ -42,7 +47,7 @@ def audit(job):
             raise ValueError("Track samples must cover the same frame window")
         for p in samples:
             if p is not None:
-                point(p)
+                point(p, dimensions)
     checks = job.get("checks")
     if not isinstance(checks, list) or not 1 <= len(checks) <= 128:
         raise ValueError("Declare 1–128 contact checks")
@@ -57,6 +62,8 @@ def audit(job):
             raise ValueError("Use a unique check ID and two distinct tracks")
         direction = None
         if "direction" in spec:
+            if world:
+                raise ValueError("A third marker is supported only in 2D image space")
             name = spec["direction"]
             if (not isinstance(name, str) or name in (anchor, follower)
                     or name not in tracks):
@@ -66,7 +73,7 @@ def audit(job):
         start, end = spec.get("start"), spec.get("end")
         if type(start) is not int or type(end) is not int or not first <= start < end <= first+count:
             raise ValueError("Contact end is exclusive and window must fit the sampled range")
-        ox, oy = point(spec.get("offset", [0, 0]))
+        offset = point(spec.get("offset", [0] * dimensions), dimensions)
         tol = spec.get("tolerance")
         if type(tol) not in (int, float) or not 0 <= tol <= 1e6:
             raise ValueError("Explicit nonnegative tolerance required")
@@ -77,7 +84,7 @@ def audit(job):
             if a is None or b is None:
                 span(missing, f)
                 continue
-            dx, dy = ox, oy
+            expected_offset = offset
             if direction is not None:
                 marker = direction[f-first]
                 if marker is None:
@@ -89,9 +96,10 @@ def audit(job):
                     span(missing, f)
                     continue
                 ux, uy = ux/length, uy/length
-                dx, dy = ox*ux - oy*uy, ox*uy + oy*ux
+                ox, oy = offset
+                expected_offset = (ox*ux - oy*uy, ox*uy + oy*ux)
             checked += 1
-            distance = hypot(b[0]-a[0]-dx, b[1]-a[1]-dy)
+            distance = dist([y - x for x, y in zip(a, b)], expected_offset)
             if maximum is None or distance > maximum:
                 maximum, worst = distance, f
             if distance > tol:
@@ -99,10 +107,10 @@ def audit(job):
         reports.append({"id": key, "checked_frames": checked,
                         "expected_frames": end-start, "max_error": maximum,
                         "worst_frame": worst, "slip_ranges": slips, "missing_ranges": missing,
-                        "offset_space": "anchor_local" if direction is not None else "image",
+                        "offset_space": "anchor_local" if direction is not None else space,
                         "passed": not missing and not slips})
-    return {"passed": all(r["passed"] for r in reports), "units": "pixels",
-            "method": "declared_relative_2d_contact", "checks": reports}
+    return {"passed": all(r["passed"] for r in reports), "units": "blender_units" if world else "pixels",
+            "method": "declared_relative_3d_contact" if world else "declared_relative_2d_contact", "checks": reports}
 
 
 def main():
