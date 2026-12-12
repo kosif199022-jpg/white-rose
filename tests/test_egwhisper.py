@@ -282,7 +282,7 @@ class EgwhisperGateTests(unittest.TestCase):
 class EgwhisperRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.egwhisper", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 293)
+        self.assertEqual(len(core.HANDLERS), 294)
 
     def test_measure_mode(self):
         payload = bundle()
