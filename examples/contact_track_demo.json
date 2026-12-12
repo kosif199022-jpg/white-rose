@@ -1,0 +1,47 @@
+{
+  "first_frame": 0,
+  "tracks": {
+    "hand": [
+      [
+        20,
+        20
+      ],
+      [
+        24,
+        23
+      ],
+      [
+        28,
+        25
+      ]
+    ],
+    "parcel": [
+      [
+        34,
+        20
+      ],
+      [
+        38,
+        23
+      ],
+      [
+        42,
+        25
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "id": "grip",
+      "anchor": "hand",
+      "follower": "parcel",
+      "start": 0,
+      "end": 3,
+      "offset": [
+        14,
+        0
+      ],
+      "tolerance": 1
+    }
+  ]
+}
