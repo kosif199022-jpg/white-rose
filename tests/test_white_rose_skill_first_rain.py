@@ -10,7 +10,7 @@ class WhiteRoseSkillTests(unittest.TestCase):
         body = skill.read_text(encoding="utf-8")
         self.assertTrue(body.startswith("---\nname: white-rose\n"))
         links = re.findall(r"\]\(\.\./\.\./docs/([A-Z-]+[.]md)\)", body)
-        self.assertEqual(len(links), 5)
+        self.assertEqual(len(links), 8)
         for name in links:
             self.assertTrue((root / "docs" / name).is_file(), name)
         vendor = root / "vendor" / "code-animation-film"
