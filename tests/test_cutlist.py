@@ -536,7 +536,7 @@ class CutlistRegistryTests(unittest.TestCase):
         self.assertIn("film.cutlist", cutlist.HANDLERS)
         self.assertIn("film.cutlist", cutlist.INFO)
         if "film.cutlist" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 371)
+            self.assertEqual(len(core.HANDLERS), 375)
             plan = core.plan(
                 "قائمة قص غير مدمرة مصادر بلا مساس "
                 "محذوف حشو cutlist scarlet")
