@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 342,
+ "count": 343,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 178,
+  "film": 179,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -501,6 +501,18 @@
    "external_calls": false,
    "payload_examples": "tests/test_barcut.py",
    "sample_output": "examples/barcut_demo.json"
+  },
+  {
+   "id": "film.motionstack",
+   "group": "film",
+   "module": "white_rose.motionstack",
+   "purpose": "بوابة عقد اختيار مكدّس الحركة محليًا: كل مهمة تعلن هدفًا ووظيفة حركة ومكدّسها يساوي التوصية المحسوبة (مكاني threejs وتفاعلي rive وفيديو مصيّر remotion وتمرير gsap وحلقة محمولة lottie وحالة واجهة motion)، ورموز توقيت مرتبة micro وstandard وemphasis وتخفيف cubic-bezier صالح وتدرّج محدود، وحركة مخفّضة معلنة تكرّم prefers-reduced-motion ولا تطول عن القياسي، وكتالوج كل مكدّس مستخدم يربط مصدره الأساسي بنبضة مؤرخة طازجة، ومهارات ممسوحة ومبصومة لا تُثبّت إلا لمهمة معلنة، وتدقيق حركة ويب animation وtransition وscroll وhover وreduced-motion وperformance، وروبرك متوسطه 4 على الأقل بلا محور تحت 3 والتقاط مبصوم لكل مهمة ومجسّات مكدّس تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (motionstack awesome motion design stack recommend tokens easing reduced catalog pulse scan audit rubric probes ship auditable)",
+   "inputs": "board{name}, licence, title, jobs, tokens, catalog, skills, audit, rubric, as_of?, captures?, probes?, rendered? | title+jobs+tokens+catalog+skills+audit+rubric, accepted?",
+   "doc": "حكم film.motionstack على حزمة معلنة.\n\nبحمولة فيها title وjobs وtokens وcatalog وskills\nوaudit وrubric بلا rendered يُجمَّع العقد هنا أولًا\n(mode: \"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_motionstack.py",
+   "sample_output": "examples/motionstack_demo.json"
   },
   {
    "id": "film.adplan",
