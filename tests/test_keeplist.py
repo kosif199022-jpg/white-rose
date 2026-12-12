@@ -510,7 +510,7 @@ class KeeplistRegistryTests(unittest.TestCase):
         self.assertIn("film.keeplist", keeplist.HANDLERS)
         self.assertIn("film.keeplist", keeplist.INFO)
         if "film.keeplist" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 347)
+            self.assertEqual(len(core.HANDLERS), 349)
             plan = core.plan(
                 "قائمة حفظ علامات ورقة سبرايت وجه "
                 "أولًا مؤكدة فقد إصلاح أقرب محتفظ "
