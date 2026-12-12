@@ -321,11 +321,8 @@ def make_scene(spec, folder):
     ink_schema(scene)
     return scene,reports
 
-def main():
-    import argparse
-    cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--check",action="store_true",required=True)
-    cli.parse_args()
+def runtime_states():
+    """State of every bundled language worker; runs nothing."""
     rows=[{"language":name,"command":worker[0],"state":
            "detected_not_tested" if _runtime(name, worker[0]) else "missing_or_not_on_path"}
           for name,worker in WORKERS.items() if name not in ("fennel","nadesiko")]
@@ -346,6 +343,14 @@ def main():
         except (OSError,ValueError):
             nadesiko_state="invalid_profile"
     rows.append({"language":"nadesiko","command":"node","state":nadesiko_state})
+    return rows
+
+def main():
+    import argparse
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check",action="store_true",required=True)
+    cli.parse_args()
+    rows=runtime_states()
     print(json.dumps(rows,ensure_ascii=False,indent=2))
     if any(x["state"] in ("missing_or_not_on_path","invalid_profile") for x in rows):
         return 2

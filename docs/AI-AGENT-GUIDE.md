@@ -58,6 +58,25 @@ optional, `[]` a list, `{}` an object, `|` an alternative payload shape),
 Payload files are limited to 2 MB. Results print as JSON on stdout; inputs are
 never modified.
 
+## Film styles, Blender step 0 and all programming languages
+
+- **Film styles made in code:** `film.style_library` lists 12 original
+  White Rose styles; `film.style_custom` checks a style the user writes
+  (palette contrast, no copied style text); `film.style_demo` renders a short
+  demo film frame by frame with Pillow (MP4 through FFmpeg when present).
+  See [`FILM-STYLES.md`](FILM-STYLES.md).
+- **Blender step 0:** before any 3D film, run `film.blender_connect`
+  (`{"run_test": true}`) and build only when it returns `"ready": true`. It
+  finds Blender, runs a real headless check, probes the local Blender MCP
+  port and gives the MCP registration command for your tool. It never
+  installs anything and never starts a file bridge. See
+  [`BLENDER-CONNECT.md`](BLENDER-CONNECT.md).
+- **Every programming language:** `render.languages` with `{"test": true}`
+  runs each of the 20 bundled language workers that has its program on this
+  machine and reports `tested_ok` or why not; `render.language_layers` draws
+  one scene from several languages. Call a language working only after
+  `tested_ok`. See [`LANGUAGES.md`](LANGUAGES.md).
+
 ## Working rules (summary of AGENTS.md)
 
 1. Before each request read the capability list and the real state of the
