@@ -34,7 +34,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -481,9 +481,9 @@ def basmastamp_check(plan):
                        basmastamp_coverage, plan)
 
 
-def basmastamp_report(plan):
-    return _gate_report(basmastamp_check,
-                        basmastamp_text, plan)
+basmastamp_report = _gate_report_fn(
+    "basmastamp", basmastamp_check,
+    doc=None)
 
 
 basmastamp_text = _gate_text_fn(

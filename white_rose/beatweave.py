@@ -61,7 +61,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1048,10 +1048,9 @@ def beatweave_check(plan):
                        beatweave_coverage, plan)
 
 
-def beatweave_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(beatweave_check,
-                        beatweave_text, plan)
+beatweave_report = _gate_report_fn(
+    "beatweave", beatweave_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 beatweave_text = _gate_text_fn("beatweave", beatweave_check)

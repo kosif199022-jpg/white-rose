@@ -40,7 +40,7 @@
 
 import hashlib
 import json
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -425,9 +425,9 @@ def arabic_fold_check(plan):
                        arabic_fold_coverage, plan)
 
 
-def arabic_fold_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل طيّ/بحث واحد."""
-    return _gate_report(arabic_fold_check, arabic_fold_text, plan)
+arabic_fold_report = _gate_report_fn(
+    "arabic_fold", arabic_fold_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل طيّ/بحث واحد.")
 
 
 arabic_fold_text = _gate_text_fn("arabic_fold",

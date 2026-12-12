@@ -44,7 +44,7 @@ import hashlib
 import io
 import json
 import re
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
@@ -847,9 +847,7 @@ def brushstudio_check(plan):
                        brushstudio_coverage, plan)
 
 
-def brushstudio_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(brushstudio_check, brushstudio_text, plan)
+brushstudio_report = _gate_report_fn("brushstudio", brushstudio_check)
 
 
 brushstudio_text = _gate_text_fn("brushstudio", brushstudio_check)

@@ -58,7 +58,7 @@ from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1226,10 +1226,9 @@ def bonedry_check(plan):
                        bonedry_coverage, plan)
 
 
-def bonedry_report(plan):
-    """Gate result + per-code counts for one rig."""
-    return _gate_report(bonedry_check,
-                        bonedry_text, plan)
+bonedry_report = _gate_report_fn(
+    "bonedry", bonedry_check,
+    doc="Gate result + per-code counts for one rig.")
 
 
 bonedry_text = _gate_text_fn("bonedry", bonedry_check)

@@ -35,7 +35,7 @@ import io
 import json
 import math
 
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
@@ -471,10 +471,7 @@ def algostory_check(plan):
                        algostory_coverage, plan)
 
 
-def algostory_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(algostory_check,
-                        algostory_text, plan)
+algostory_report = _gate_report_fn("algostory", algostory_check)
 
 
 algostory_text = _gate_text_fn("algostory", algostory_check)

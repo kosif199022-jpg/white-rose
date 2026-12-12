@@ -65,7 +65,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1055,11 +1055,9 @@ def bestcut_check(plan):
                        bestcut_coverage, plan)
 
 
-def bestcut_report(plan):
-    """Gate result + per-code counts for one
-    selection."""
-    return _gate_report(bestcut_check, bestcut_text,
-                        plan)
+bestcut_report = _gate_report_fn(
+    "bestcut", bestcut_check,
+    doc="Gate result + per-code counts for one\n    selection.")
 
 
 bestcut_text = _gate_text_fn("bestcut", bestcut_check)
