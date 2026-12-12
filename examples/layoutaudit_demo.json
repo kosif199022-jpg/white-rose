@@ -1,0 +1,270 @@
+{
+ "capabilities": 369,
+ "layoutaudit_failure": {
+  "by_code": {
+   "layoutaudit-licence": 1,
+   "layoutaudit-local": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "frame",
+    "overlap",
+    "textfit",
+    "voice",
+    "tiling",
+    "selective",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "every element box sits inside the safe frame margins of the ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "element boxes in a scene do not overlap beyond the declared ",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "declared text fits its box at the declared font size, recomp",
+     "stage": "textfit",
+     "status": "covered"
+    },
+    {
+     "note": "narration word count fits the scene duration at the declared",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the declared total duration with no gaps or over",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "the re-render set is exactly the scenes whose content hash c",
+     "stage": "selective",
+     "status": "covered"
+    },
+    {
+     "note": "renderer and voice are local; hosted or paid voice/render se",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "compile_hash": "950e1df186eca38efb75f052472f3f8afcf7c38424e1eb1e108aedb11015ddaf",
+   "elements": 7,
+   "layoutaudit_ready": false,
+   "rerender": 2,
+   "scenes": 3,
+   "total_s": 28.0
+  },
+  "findings": [
+   {
+    "code": "layoutaudit-licence",
+    "guarantee": "local",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Shrey-55/3b1b-explainer, MIT per listing as Pen documented 2026-12-12; explainer scenes, layout auditor, selective builds; house pattern contract-only, hosted/paid voice outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "layoutaudit-local",
+    "guarantee": "local",
+    "hint": "use a local renderer and voice",
+    "message": "voice 'paid-cloud' is not local (hosted/paid services block)",
+    "severity": "error"
+   }
+  ],
+  "layoutaudit_ready": false,
+  "layoutaudit_verified": true,
+  "ok": false,
+  "text": "layoutaudit: 2 error(s), 0 warning(s), layoutaudit_ready=False — BLOCKED\nlayoutaudit-licence [error] licence 'MIT' is not contract-only (Shrey-55/3b1b-explainer, MIT per listing as Pen documented 2026-12-12; explainer scenes, layout auditor, selective builds; house pattern contract-only, hosted/paid voice outside, no code or text copied)\nlayoutaudit-local [error] voice 'paid-cloud' is not local (hosted/paid services block)",
+  "waived": [],
+  "warnings": 0
+ },
+ "layoutaudit_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "frame",
+    "overlap",
+    "textfit",
+    "voice",
+    "tiling",
+    "selective",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "every element box sits inside the safe frame margins of the ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "element boxes in a scene do not overlap beyond the declared ",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "declared text fits its box at the declared font size, recomp",
+     "stage": "textfit",
+     "status": "covered"
+    },
+    {
+     "note": "narration word count fits the scene duration at the declared",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the declared total duration with no gaps or over",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "the re-render set is exactly the scenes whose content hash c",
+     "stage": "selective",
+     "status": "covered"
+    },
+    {
+     "note": "renderer and voice are local; hosted or paid voice/render se",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "950e1df186eca38efb75f052472f3f8afcf7c38424e1eb1e108aedb11015ddaf",
+   "elements": 7,
+   "layoutaudit_ready": true,
+   "rerender": 2,
+   "scenes": 3,
+   "total_s": 28.0
+  },
+  "findings": [],
+  "layoutaudit_ready": true,
+  "layoutaudit_verified": true,
+  "ok": true,
+  "text": "layoutaudit: 0 error(s), 0 warning(s), layoutaudit_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "layoutaudit_warnings": {
+  "by_code": {
+   "layoutaudit-no-rerender": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "frame",
+    "overlap",
+    "textfit",
+    "voice",
+    "tiling",
+    "selective",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "every element box sits inside the safe frame margins of the ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "element boxes in a scene do not overlap beyond the declared ",
+     "stage": "overlap",
+     "status": "covered"
+    },
+    {
+     "note": "declared text fits its box at the declared font size, recomp",
+     "stage": "textfit",
+     "status": "covered"
+    },
+    {
+     "note": "narration word count fits the scene duration at the declared",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "scenes tile the declared total duration with no gaps or over",
+     "stage": "tiling",
+     "status": "covered"
+    },
+    {
+     "note": "the re-render set is exactly the scenes whose content hash c",
+     "stage": "selective",
+     "status": "covered"
+    },
+    {
+     "note": "renderer and voice are local; hosted or paid voice/render se",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "d52c821833f7511bf60a6d9f1cd3f9759368e88a1be1f428d6722b6187b98004",
+   "elements": 7,
+   "layoutaudit_ready": true,
+   "rerender": 0,
+   "scenes": 3,
+   "total_s": 28.0
+  },
+  "findings": [
+   {
+    "code": "layoutaudit-no-rerender",
+    "guarantee": "selective",
+    "hint": "change a scene or accept the no-rerender bundle",
+    "message": "bundle re-renders nothing; the selective path is untested",
+    "severity": "warning"
+   }
+  ],
+  "layoutaudit_ready": true,
+  "layoutaudit_verified": true,
+  "ok": true,
+  "text": "layoutaudit: 0 error(s), 1 warning(s), layoutaudit_ready=True — SHIPS\nlayoutaudit-no-rerender [warning] bundle re-renders nothing; the selective path is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "compile_hash": "950e1df186eca38efb75f052472f3f8afcf7c38424e1eb1e108aedb11015ddaf",
+  "rerender": [
+   "derive",
+   "hook"
+  ],
+  "scenes": 3,
+  "title": "layoutaudit-lantern-demo",
+  "total_s": 28.0
+ },
+ "sha256": "623235b5943d795ef895d06770e12231508d8bc62bc5be07ba8cf5b093dce12c"
+}

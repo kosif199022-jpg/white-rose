@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 367,
+ "count": 369,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 203,
+  "film": 205,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -800,7 +800,31 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_wordsect.py",
-   "sample_output": null
+   "sample_output": "examples/wordsect_demo.json"
+  },
+  {
+   "id": "film.packcheck",
+   "group": "film",
+   "module": "white_rose.packcheck",
+   "purpose": "بوابة حزم مهارات موشن مفحوصة ذاتيًا: عدّات الحزم تجمع للكل المعلن وكل مهارة في حزمة واحدة بالضبط، ومجموعة التثبيت مهارات الحزم المختارة بالضبط لا شيء غير مختار يُثبَّت، وكل مجلد مهارة مثبت يحمل SKILL.md ومراجع وأدوات الفحص الذاتي تجميد/تماس/مسبار، وكل حقيقة على الشاشة تتبع لملف مصدر وسطر بصمته تعاد وفيه القيمة، وإطارات الرسم البياني المتحرك تعاد بدقة من صفوف البيانات وتهبط على القيم الحقيقية بلا تجاوز أبدًا، وبصمة إطار التجميد وعدد بلاطات ورقة التماس ومسبار المدة والإطارات والحجم تطابق التصيير المعلن، ورخص المهارات متساهلة وأوقات التشغيل محلية وأوقات الرخص المدفوعة والخدمات المستضافة تحظر، والتجميع يُشحن حرفيًا مبصومًا ولوحة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (packcheck packs select folder facts chart handover local ship motion skills self-check)",
+   "inputs": "board{name}, licence, title, packs, skills, selected_packs, install_set, sources, facts, chart, handover, rendered? | title+packs, accepted?",
+   "doc": "حكم film.packcheck على حزمة معلنة.\n\nبحمولة فيها title وpacks بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\")؛ حزمة داخل مفتاح bundle تُفك\nأولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_packcheck.py",
+   "sample_output": "examples/packcheck_demo.json"
+  },
+  {
+   "id": "film.layoutaudit",
+   "group": "film",
+   "module": "white_rose.layoutaudit",
+   "purpose": "بوابة مشاهد شرح مدقّقة التخطيط: كل صندوق عنصر داخل هوامش الإطار الآمن للوحة المعلنة، وصناديق عناصر المشهد لا تتداخل فوق التسامح المعلن إلا طبقيًا قصدًا، والنص المعلن يلائم صندوقه بحجم خطه معادًا سطرًا بسطر، وعدد كلمات السرد يلائم مدة المشهد بمعدل الكلام المعلن مع صمت رأس وذيل محفوظ، والمشاهد تبلّط المدة الكلية المعلنة بلا فجوات أو تداخل بالترتيب المعلن، ومجموعة إعادة التصيير المشاهد المتغيرة بصمة محتواها وتابعوها بالضبط، والمصيّر والصوت محليان وخدمات الصوت والتصيير المستضافة أو المدفوعة تحظر، والتجميع يُشحن حرفيًا مبصومًا ولوحة PNG وSVG وبيان وتصدير JSON وCSV قبل الشحن (layoutaudit frame overlap textfit voice tiling selective local ship explainer scenes manim)",
+   "inputs": "board{name}, licence, title, canvas, speaking_wps, voice_pad_s, renderer, voice, scenes, declared_total_s, previous_hashes, rerender_set, rendered? | title+scenes, accepted?",
+   "doc": "حكم film.layoutaudit على حزمة معلنة.\n\nبحمولة فيها title وscenes بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\")؛ حزمة داخل مفتاح bundle تُفك\nأولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_layoutaudit.py",
+   "sample_output": "examples/layoutaudit_demo.json"
   },
   {
    "id": "film.adplan",
