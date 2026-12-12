@@ -1,0 +1,619 @@
+{
+ "capabilities": 326,
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 2.5,
+    "start_s": 0.0,
+    "text": "The harbour wakes"
+   },
+   {
+    "end_s": 5.0,
+    "start_s": 2.5,
+    "text": "The bell rings twice"
+   },
+   {
+    "end_s": 7.5,
+    "start_s": 5.0,
+    "text": "We check the log"
+   },
+   {
+    "end_s": 10.0,
+    "start_s": 7.5,
+    "text": "The tide turned early"
+   }
+  ],
+  "cursor": 5,
+  "cuts": [
+   {
+    "end_s": 4.0,
+    "id": "c1",
+    "kind": "words",
+    "start_s": 3.0,
+    "word_ids": [
+     "w5"
+    ]
+   },
+   {
+    "end_s": 10.0,
+    "id": "c2",
+    "kind": "silence",
+    "start_s": 9.0,
+    "word_ids": []
+   }
+  ],
+  "duration_s": 10.0,
+  "exports": [
+   {
+    "fps": 24,
+    "frames": null,
+    "hash": "e-mp4",
+    "kind": "mp4",
+    "srt_hash": "",
+    "version": ""
+   },
+   {
+    "fps": null,
+    "frames": 240,
+    "hash": "e-fcp",
+    "kind": "fcpxml",
+    "srt_hash": "",
+    "version": "1.10"
+   },
+   {
+    "fps": null,
+    "frames": null,
+    "hash": "e-xml",
+    "kind": "xmeml",
+    "srt_hash": "e-srt",
+    "version": ""
+   }
+  ],
+  "fps": 24.0,
+  "frames": 240,
+  "probes": [
+   {
+    "expect_segment": "open",
+    "expect_word": "wakes",
+    "passed": true,
+    "segment": "open",
+    "t_s": 1.5,
+    "word": "wakes"
+   },
+   {
+    "expect_segment": "close",
+    "expect_word": "log",
+    "passed": true,
+    "segment": "close",
+    "t_s": 8.5,
+    "word": "log"
+   }
+  ],
+  "segments": [
+   {
+    "end_s": 3.0,
+    "id": "open",
+    "source_end_s": 3.0,
+    "source_start_s": 0.0,
+    "start_s": 0.0
+   },
+   {
+    "end_s": 8.0,
+    "id": "bell",
+    "source_end_s": 9.0,
+    "source_start_s": 4.0,
+    "start_s": 3.0
+   },
+   {
+    "end_s": 10.0,
+    "id": "close",
+    "source_end_s": 12.0,
+    "source_start_s": 10.0,
+    "start_s": 8.0
+   }
+  ],
+  "sha256": "cb3edc0281600435eb372865adc3305e7ea13905a59952602072af6cb8e32f91",
+  "source": {
+   "duration_s": 12.0,
+   "hash": "src1",
+   "local": true,
+   "workspace_confined": true
+  },
+  "stats": {
+   "accounted": [],
+   "bad_cursor": [],
+   "bad_cuts": [],
+   "bad_exports": [],
+   "bad_segments": [],
+   "bad_source": [],
+   "bad_steps": [],
+   "bad_transcript": [],
+   "bad_verification": [],
+   "bad_words": [],
+   "big_chunks": [],
+   "can_redo": false,
+   "can_undo": true,
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "chain_breaks": [],
+   "cursor": 5,
+   "cut_word_mismatch": [],
+   "cuts": 2,
+   "cuts_by_kind": {
+    "retake": 0,
+    "silence": 1,
+    "words": 1
+   },
+   "duplicate_segments": [],
+   "duplicate_words": [],
+   "duration_s": 10.0,
+   "export_kinds": [
+    "mp4",
+    "fcpxml",
+    "xmeml"
+   ],
+   "exports": 3,
+   "fast_captions": [],
+   "head_hash": "01b5070bc59d13aa",
+   "missing_fcpxml": false,
+   "missing_mp4": false,
+   "not_undoable": [],
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "removed_s": 2.0,
+   "segments": 3,
+   "ship_ready": true,
+   "source_duration_s": 12.0,
+   "steps": 5,
+   "tiling": [],
+   "timeline_outside": [],
+   "unlabelled": [],
+   "words": 14,
+   "words_kept": 13,
+   "words_removed": 1
+  },
+  "steps": [
+   {
+    "after_hash": "t1",
+    "before_hash": "src1",
+    "hash": "c5c0ac6f3c47eb32",
+    "kind": "transcribe",
+    "seq": 1,
+    "summary": "local word transcript",
+    "undoable": true
+   },
+   {
+    "after_hash": "t2",
+    "before_hash": "c5c0ac6f3c47eb32",
+    "hash": "95cd7993f9521c40",
+    "kind": "silence",
+    "seq": 2,
+    "summary": "drop the pause",
+    "undoable": true
+   },
+   {
+    "after_hash": "t3",
+    "before_hash": "95cd7993f9521c40",
+    "hash": "a3e14b6a5186d9fb",
+    "kind": "cut-words",
+    "seq": 3,
+    "summary": "drop the filler take",
+    "undoable": true
+   },
+   {
+    "after_hash": "t4",
+    "before_hash": "a3e14b6a5186d9fb",
+    "hash": "f1327708c38a3fea",
+    "kind": "captions",
+    "seq": 4,
+    "summary": "caption the cut",
+    "undoable": true
+   },
+   {
+    "after_hash": "t5",
+    "before_hash": "f1327708c38a3fea",
+    "hash": "01b5070bc59d13aa",
+    "kind": "export",
+    "seq": 5,
+    "summary": "mp4 plus FCPXML",
+    "undoable": true
+   }
+  ],
+  "title": "txedit-demo",
+  "transcript": {
+   "engine": "whisper.cpp",
+   "language": "en",
+   "local": true,
+   "model_hash": "m1"
+  },
+  "verification": {
+   "aspect": "9:16",
+   "cut_flags": 0,
+   "frames": 240,
+   "hash": "e-mp4",
+   "loudness_lufs": -14.5,
+   "verified": true
+  },
+  "words": [
+   {
+    "end_s": 0.6,
+    "id": "w1",
+    "speaker": "host",
+    "start_s": 0.0,
+    "text": "The"
+   },
+   {
+    "end_s": 1.3,
+    "id": "w2",
+    "speaker": "host",
+    "start_s": 0.7,
+    "text": "harbour"
+   },
+   {
+    "end_s": 2.0,
+    "id": "w3",
+    "speaker": "host",
+    "start_s": 1.4,
+    "text": "wakes"
+   },
+   {
+    "end_s": 2.7,
+    "id": "w4",
+    "speaker": "host",
+    "start_s": 2.1,
+    "text": "slowly"
+   },
+   {
+    "end_s": 3.6,
+    "id": "w5",
+    "speaker": "host",
+    "start_s": 3.0,
+    "text": "um"
+   },
+   {
+    "end_s": 4.6,
+    "id": "w6",
+    "speaker": "host",
+    "start_s": 4.0,
+    "text": "the"
+   },
+   {
+    "end_s": 5.3,
+    "id": "w7",
+    "speaker": "host",
+    "start_s": 4.7,
+    "text": "bell"
+   },
+   {
+    "end_s": 6.0,
+    "id": "w8",
+    "speaker": "host",
+    "start_s": 5.4,
+    "text": "rings"
+   },
+   {
+    "end_s": 6.7,
+    "id": "w9",
+    "speaker": "host",
+    "start_s": 6.1,
+    "text": "twice"
+   },
+   {
+    "end_s": 7.6,
+    "id": "w10",
+    "speaker": "host",
+    "start_s": 7.0,
+    "text": "we"
+   },
+   {
+    "end_s": 8.3,
+    "id": "w11",
+    "speaker": "host",
+    "start_s": 7.7,
+    "text": "check"
+   },
+   {
+    "end_s": 9.0,
+    "id": "w12",
+    "speaker": "host",
+    "start_s": 8.4,
+    "text": "the"
+   },
+   {
+    "end_s": 10.8,
+    "id": "w13",
+    "speaker": "host",
+    "start_s": 10.2,
+    "text": "log"
+   },
+   {
+    "end_s": 11.6,
+    "id": "w14",
+    "speaker": "host",
+    "start_s": 11.0,
+    "text": "now"
+   }
+  ]
+ },
+ "sha256": "594fd420f8695b82e61aeef04a98f2f37f2be48a7b45a8f5a3fbef1a1eeff1a0",
+ "txedit_failure": {
+  "by_code": {
+   "txedit-caption-coverage": 1,
+   "txedit-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "transcript",
+    "cuts",
+    "steps",
+    "nle",
+    "cutcheck",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "local confined source, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local word-level transcript, ordered words",
+     "stage": "transcript",
+     "status": "covered"
+    },
+    {
+     "note": "word/silence/retake cuts, accounted segments",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "undoable step hash chain, cursor",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 plus FCPXML 1.10 and xmeml/SRT",
+     "stage": "nle",
+     "status": "covered"
+    },
+    {
+     "note": "frames, hash, loudness, aspect, no clipped word",
+     "stage": "cutcheck",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "caption_coverage": 0.0,
+   "cuts": 2,
+   "cuts_by_kind": {
+    "retake": 0,
+    "silence": 1,
+    "words": 1
+   },
+   "export_kinds": [
+    "mp4",
+    "fcpxml",
+    "xmeml"
+   ],
+   "frames": 240,
+   "removed_s": 2.0,
+   "segments": 3,
+   "ship_ready": false,
+   "steps": 5,
+   "words": 14,
+   "words_kept": 13,
+   "words_removed": 1
+  },
+  "findings": [
+   {
+    "code": "txedit-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (MakeMyClip/editor, MIT per listing; transcript-edit contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "txedit-caption-coverage",
+    "guarantee": "totals",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "txedit: 2 error(s), 0 warning(s), txedit_ready=False — BLOCKED\n[txedit-licence] licence 'MIT' is not contract-only (MakeMyClip/editor, MIT per listing; transcript-edit contract; house pattern contract-only, host outside, no code or text copied)\n[txedit-caption-coverage] captions cover only 0% of the piece",
+  "txedit_ready": false,
+  "txedit_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "txedit_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "transcript",
+    "cuts",
+    "steps",
+    "nle",
+    "cutcheck",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "local confined source, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local word-level transcript, ordered words",
+     "stage": "transcript",
+     "status": "covered"
+    },
+    {
+     "note": "word/silence/retake cuts, accounted segments",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "undoable step hash chain, cursor",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 plus FCPXML 1.10 and xmeml/SRT",
+     "stage": "nle",
+     "status": "covered"
+    },
+    {
+     "note": "frames, hash, loudness, aspect, no clipped word",
+     "stage": "cutcheck",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "cuts": 2,
+   "cuts_by_kind": {
+    "retake": 0,
+    "silence": 1,
+    "words": 1
+   },
+   "export_kinds": [
+    "mp4",
+    "fcpxml",
+    "xmeml"
+   ],
+   "frames": 240,
+   "removed_s": 2.0,
+   "segments": 3,
+   "ship_ready": true,
+   "steps": 5,
+   "words": 14,
+   "words_kept": 13,
+   "words_removed": 1
+  },
+  "findings": [],
+  "ok": true,
+  "text": "txedit: 0 error(s), 0 warning(s), txedit_ready=True — SHIPS",
+  "txedit_ready": true,
+  "txedit_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "txedit_warnings": {
+  "by_code": {
+   "txedit-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "transcript",
+    "cuts",
+    "steps",
+    "nle",
+    "cutcheck",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "local confined source, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "local word-level transcript, ordered words",
+     "stage": "transcript",
+     "status": "covered"
+    },
+    {
+     "note": "word/silence/retake cuts, accounted segments",
+     "stage": "cuts",
+     "status": "covered"
+    },
+    {
+     "note": "undoable step hash chain, cursor",
+     "stage": "steps",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 plus FCPXML 1.10 and xmeml/SRT",
+     "stage": "nle",
+     "status": "covered"
+    },
+    {
+     "note": "frames, hash, loudness, aspect, no clipped word",
+     "stage": "cutcheck",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "cuts": 2,
+   "cuts_by_kind": {
+    "retake": 0,
+    "silence": 1,
+    "words": 1
+   },
+   "export_kinds": [
+    "mp4",
+    "fcpxml",
+    "xmeml"
+   ],
+   "frames": 240,
+   "removed_s": 2.0,
+   "segments": 3,
+   "ship_ready": true,
+   "steps": 5,
+   "words": 14,
+   "words_kept": 13,
+   "words_removed": 1
+  },
+  "findings": [
+   {
+    "code": "txedit-unlabelled",
+    "guarantee": "transcript",
+    "hint": "label every speaker",
+    "message": "words without a speaker ['w1']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "txedit: 0 error(s), 1 warning(s), txedit_ready=True — SHIPS\n[txedit-unlabelled] words without a speaker ['w1']",
+  "txedit_ready": true,
+  "txedit_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}

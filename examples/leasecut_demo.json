@@ -1,0 +1,580 @@
+{
+ "capabilities": 326,
+ "leasecut_failure": {
+  "by_code": {
+   "leasecut-caption-coverage": 1,
+   "leasecut-licence": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "leases",
+    "proposals",
+    "preview",
+    "evidence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "clips tile the piece on known tracks",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "one active lease, takeovers, history flags",
+     "stage": "leases",
+     "status": "covered"
+    },
+    {
+     "note": "versioned proposals under the active lease",
+     "stage": "proposals",
+     "status": "covered"
+    },
+    {
+     "note": "hashed command preview before commit",
+     "stage": "preview",
+     "status": "covered"
+    },
+    {
+     "note": "passing rendered-frame evidence",
+     "stage": "evidence",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "caption_coverage": 0.0,
+   "clips": 4,
+   "current_holder": "agent-1",
+   "current_version": 4,
+   "evidence": 3,
+   "frames": 288,
+   "leases": 3,
+   "previews": 4,
+   "proposals": 5,
+   "proposals_by_status": {
+    "approved": 0,
+    "committed": 3,
+    "proposed": 1,
+    "rejected": 1
+   },
+   "ship_ready": false,
+   "takeovers": 2
+  },
+  "findings": [
+   {
+    "code": "leasecut-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (frankShan001/CutVoke, MIT verified in discovery log; editing-lease contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "leasecut-caption-coverage",
+    "guarantee": "ship",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "leasecut_ready": false,
+  "leasecut_verified": true,
+  "ok": false,
+  "text": "leasecut: 2 error(s), 0 warning(s), leasecut_ready=False — BLOCKED\n[leasecut-licence] licence 'MIT' is not contract-only (frankShan001/CutVoke, MIT verified in discovery log; editing-lease contract; house pattern contract-only, host outside, no code or text copied)\n[leasecut-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "leasecut_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "leases",
+    "proposals",
+    "preview",
+    "evidence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "clips tile the piece on known tracks",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "one active lease, takeovers, history flags",
+     "stage": "leases",
+     "status": "covered"
+    },
+    {
+     "note": "versioned proposals under the active lease",
+     "stage": "proposals",
+     "status": "covered"
+    },
+    {
+     "note": "hashed command preview before commit",
+     "stage": "preview",
+     "status": "covered"
+    },
+    {
+     "note": "passing rendered-frame evidence",
+     "stage": "evidence",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "current_holder": "agent-1",
+   "current_version": 4,
+   "evidence": 3,
+   "frames": 288,
+   "leases": 3,
+   "previews": 4,
+   "proposals": 5,
+   "proposals_by_status": {
+    "approved": 0,
+    "committed": 3,
+    "proposed": 1,
+    "rejected": 1
+   },
+   "ship_ready": true,
+   "takeovers": 2
+  },
+  "findings": [],
+  "leasecut_ready": true,
+  "leasecut_verified": true,
+  "ok": true,
+  "text": "leasecut: 0 error(s), 0 warning(s), leasecut_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "leasecut_warnings": {
+  "by_code": {
+   "leasecut-unlabelled": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "timeline",
+    "leases",
+    "proposals",
+    "preview",
+    "evidence",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "contract-only licence declared",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "clips tile the piece on known tracks",
+     "stage": "timeline",
+     "status": "covered"
+    },
+    {
+     "note": "one active lease, takeovers, history flags",
+     "stage": "leases",
+     "status": "covered"
+    },
+    {
+     "note": "versioned proposals under the active lease",
+     "stage": "proposals",
+     "status": "covered"
+    },
+    {
+     "note": "hashed command preview before commit",
+     "stage": "preview",
+     "status": "covered"
+    },
+    {
+     "note": "passing rendered-frame evidence",
+     "stage": "evidence",
+     "status": "covered"
+    },
+    {
+     "note": "mp4 verification, captions, probes, hashed state",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "current_holder": "agent-1",
+   "current_version": 4,
+   "evidence": 3,
+   "frames": 288,
+   "leases": 3,
+   "previews": 4,
+   "proposals": 5,
+   "proposals_by_status": {
+    "approved": 0,
+    "committed": 3,
+    "proposed": 1,
+    "rejected": 1
+   },
+   "ship_ready": true,
+   "takeovers": 2
+  },
+  "findings": [
+   {
+    "code": "leasecut-unlabelled",
+    "guarantee": "timeline",
+    "hint": "label every clip",
+    "message": "clips without a label ['open']",
+    "severity": "warning"
+   }
+  ],
+  "leasecut_ready": true,
+  "leasecut_verified": true,
+  "ok": true,
+  "text": "leasecut: 0 error(s), 1 warning(s), leasecut_ready=True — SHIPS\n[leasecut-unlabelled] clips without a label ['open']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "The harbour wakes"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "The bell rings twice"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "We check the log"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "The tide turned early"
+   }
+  ],
+  "clips": [
+   {
+    "end_s": 3.0,
+    "id": "open",
+    "label": "Harbour opening",
+    "start_s": 0.0,
+    "track": "video"
+   },
+   {
+    "end_s": 7.0,
+    "id": "bell",
+    "label": "Bell rings",
+    "start_s": 3.0,
+    "track": "video"
+   },
+   {
+    "end_s": 10.0,
+    "id": "log",
+    "label": "Log check",
+    "start_s": 7.0,
+    "track": "audio"
+   },
+   {
+    "end_s": 12.0,
+    "id": "tide",
+    "label": "Tide grade",
+    "start_s": 10.0,
+    "track": "adjustment"
+   }
+  ],
+  "duration_s": 12.0,
+  "evidence": [
+   {
+    "frame_t_s": 1.5,
+    "image_hash": "img1",
+    "proposal_id": "p1",
+    "verdict": "pass"
+   },
+   {
+    "frame_t_s": 5.5,
+    "image_hash": "img2",
+    "proposal_id": "p2",
+    "verdict": "pass"
+   },
+   {
+    "frame_t_s": 11.0,
+    "image_hash": "img3",
+    "proposal_id": "p3",
+    "verdict": "pass"
+   }
+  ],
+  "exports": [
+   {
+    "fps": 24,
+    "hash": "e-mp4",
+    "kind": "mp4"
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "leases": [
+   {
+    "acquired_s": 0.0,
+    "expires_s": 5.0,
+    "history_available": false,
+    "holder": "agent-1",
+    "holder_kind": "agent",
+    "id": "L1",
+    "taken_over_at_s": 5.0,
+    "taken_over_by": "human-1"
+   },
+   {
+    "acquired_s": 5.0,
+    "expires_s": 9.0,
+    "history_available": false,
+    "holder": "human-1",
+    "holder_kind": "human",
+    "id": "L2",
+    "taken_over_at_s": 9.0,
+    "taken_over_by": "agent-1"
+   },
+   {
+    "acquired_s": 9.0,
+    "expires_s": 12.0,
+    "history_available": true,
+    "holder": "agent-1",
+    "holder_kind": "agent",
+    "id": "L3",
+    "taken_over_at_s": null,
+    "taken_over_by": ""
+   }
+  ],
+  "previews": [
+   {
+    "affected_clip_ids": [
+     "open"
+    ],
+    "hash": "6e62ef9774a83308",
+    "proposal_id": "p1",
+    "summary": "preview p1"
+   },
+   {
+    "affected_clip_ids": [
+     "bell"
+    ],
+    "hash": "3077a828ee4f0039",
+    "proposal_id": "p2",
+    "summary": "preview p2"
+   },
+   {
+    "affected_clip_ids": [
+     "tide"
+    ],
+    "hash": "e6be9423ab0f1e52",
+    "proposal_id": "p3",
+    "summary": "preview p3"
+   },
+   {
+    "affected_clip_ids": [
+     "log"
+    ],
+    "hash": "8eb0dbbba327a1f5",
+    "proposal_id": "p4",
+    "summary": "preview p4"
+   }
+  ],
+  "probes": [
+   {
+    "clip": "open",
+    "expect_clip": "open",
+    "expect_lease_holder": "agent-1",
+    "lease_holder": "agent-1",
+    "passed": true,
+    "t_s": 1.5
+   },
+   {
+    "clip": "bell",
+    "expect_clip": "bell",
+    "expect_lease_holder": "human-1",
+    "lease_holder": "human-1",
+    "passed": true,
+    "t_s": 6.5
+   },
+   {
+    "clip": "tide",
+    "expect_clip": "tide",
+    "expect_lease_holder": "agent-1",
+    "lease_holder": "agent-1",
+    "passed": true,
+    "t_s": 11.0
+   }
+  ],
+  "proposals": [
+   {
+    "affected_clip_ids": [
+     "open"
+    ],
+    "approved": true,
+    "at_s": 1.0,
+    "base_version": 1,
+    "id": "p1",
+    "kind": "trim",
+    "lease_id": "L1",
+    "status": "committed",
+    "version": 2
+   },
+   {
+    "affected_clip_ids": [
+     "bell"
+    ],
+    "approved": true,
+    "at_s": 6.0,
+    "base_version": 2,
+    "id": "p2",
+    "kind": "caption",
+    "lease_id": "L2",
+    "status": "committed",
+    "version": 3
+   },
+   {
+    "affected_clip_ids": [
+     "tide"
+    ],
+    "approved": true,
+    "at_s": 10.0,
+    "base_version": 3,
+    "id": "p3",
+    "kind": "grade",
+    "lease_id": "L3",
+    "status": "committed",
+    "version": 4
+   },
+   {
+    "affected_clip_ids": [
+     "log"
+    ],
+    "approved": false,
+    "at_s": 10.5,
+    "base_version": 4,
+    "id": "p4",
+    "kind": "move",
+    "lease_id": "L3",
+    "status": "proposed",
+    "version": null
+   },
+   {
+    "affected_clip_ids": [
+     "log"
+    ],
+    "approved": false,
+    "at_s": 7.0,
+    "base_version": 2,
+    "id": "p5",
+    "kind": "cut",
+    "lease_id": "L2",
+    "status": "rejected",
+    "version": null
+   }
+  ],
+  "sha256": "8271f5abde7213a46b2b8fe886f30bd87e47d197f29b8ae996e74ca610f5d8cc",
+  "stats": {
+   "bad_clips": [],
+   "bad_commits": [],
+   "bad_evidence": [],
+   "bad_exports": [],
+   "bad_history": [],
+   "bad_leases": [],
+   "bad_previews": [],
+   "bad_proposal_lease": [],
+   "bad_proposals": [],
+   "bad_takeovers": [],
+   "bad_verification": [],
+   "bad_versions": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "clips": 4,
+   "current_holder": "agent-1",
+   "current_lease": "L3",
+   "current_version": 4,
+   "duplicate_clips": [],
+   "duplicate_leases": [],
+   "duplicate_proposals": [],
+   "duration_s": 12.0,
+   "evidence": 3,
+   "exports": 1,
+   "fast_captions": [],
+   "initial_version": 1,
+   "lease_overlap": [],
+   "leases": 3,
+   "missing_evidence": [],
+   "missing_mp4": false,
+   "missing_preview": [],
+   "previews": 4,
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "proposals": 5,
+   "proposals_by_status": {
+    "approved": 0,
+    "committed": 3,
+    "proposed": 1,
+    "rejected": 1
+   },
+   "ship_ready": true,
+   "stale_proposals": [],
+   "takeovers": 2,
+   "tiling": [],
+   "timeline_outside": [],
+   "tracks": [
+    "adjustment",
+    "audio",
+    "video"
+   ],
+   "unlabelled": []
+  },
+  "title": "leasecut-demo",
+  "verification": {
+   "frames": 288,
+   "hash": "e-mp4",
+   "verified": true
+  }
+ },
+ "sha256": "b388a62baca8f8bcfa4be8c4c7dcc8c7edb99b570f83fa288d4b65aaab479ca4"
+}

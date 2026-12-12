@@ -1,0 +1,532 @@
+{
+ "capabilities": 326,
+ "coedit_failure": {
+  "by_code": {
+   "coedit-caption-coverage": 1,
+   "coedit-licence": 1
+  },
+  "coedit_ready": false,
+  "coedit_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "registry",
+    "oplog",
+    "clips",
+    "recording",
+    "render",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "human + agent actors, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one verb registry, same hash on every surface",
+     "stage": "registry",
+     "status": "covered"
+    },
+    {
+     "note": "append-only hash chain, rationale, undoable",
+     "stage": "oplog",
+     "status": "covered"
+    },
+    {
+     "note": "tiling clips attributed to last op",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "local, consented, hashed",
+     "stage": "recording",
+     "status": "covered"
+    },
+    {
+     "note": "verified frames and hash",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "actors": 2,
+   "caption_coverage": 0.0,
+   "clips": 3,
+   "frames": 288,
+   "head_hash": "e3f5ed40ffd6bb66",
+   "ops": 5,
+   "ops_by_kind": {
+    "agent": 3,
+    "human": 2
+   },
+   "registry_hash": "c7156115564aa777",
+   "ship_ready": false,
+   "surfaces": 4,
+   "verbs": 5
+  },
+  "findings": [
+   {
+    "code": "coedit-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (martinsbrezauckis/shellx-cut, MIT; human+agent co-edit contract; house pattern contract-only, host outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "coedit-caption-coverage",
+    "guarantee": "totals",
+    "hint": "caption at least half the piece",
+    "message": "captions cover only 0% of the piece",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "coedit: 2 error(s), 0 warning(s), coedit_ready=False — BLOCKED\n[coedit-licence] licence 'MIT' is not contract-only (martinsbrezauckis/shellx-cut, MIT; human+agent co-edit contract; house pattern contract-only, host outside, no code or text copied)\n[coedit-caption-coverage] captions cover only 0% of the piece",
+  "waived": [],
+  "warnings": 0
+ },
+ "coedit_success": {
+  "by_code": {},
+  "coedit_ready": true,
+  "coedit_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "registry",
+    "oplog",
+    "clips",
+    "recording",
+    "render",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "human + agent actors, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one verb registry, same hash on every surface",
+     "stage": "registry",
+     "status": "covered"
+    },
+    {
+     "note": "append-only hash chain, rationale, undoable",
+     "stage": "oplog",
+     "status": "covered"
+    },
+    {
+     "note": "tiling clips attributed to last op",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "local, consented, hashed",
+     "stage": "recording",
+     "status": "covered"
+    },
+    {
+     "note": "verified frames and hash",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "caption_coverage": 1.0,
+   "clips": 3,
+   "frames": 288,
+   "head_hash": "e3f5ed40ffd6bb66",
+   "ops": 5,
+   "ops_by_kind": {
+    "agent": 3,
+    "human": 2
+   },
+   "registry_hash": "c7156115564aa777",
+   "ship_ready": true,
+   "surfaces": 4,
+   "verbs": 5
+  },
+  "findings": [],
+  "ok": true,
+  "text": "coedit: 0 error(s), 0 warning(s), coedit_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "coedit_warnings": {
+  "by_code": {
+   "coedit-unlabelled": 1
+  },
+  "coedit_ready": true,
+  "coedit_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "declared",
+    "registry",
+    "oplog",
+    "clips",
+    "recording",
+    "render",
+    "totals"
+   ],
+   "pipeline": [
+    {
+     "note": "human + agent actors, contract-only licence",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "one verb registry, same hash on every surface",
+     "stage": "registry",
+     "status": "covered"
+    },
+    {
+     "note": "append-only hash chain, rationale, undoable",
+     "stage": "oplog",
+     "status": "covered"
+    },
+    {
+     "note": "tiling clips attributed to last op",
+     "stage": "clips",
+     "status": "covered"
+    },
+    {
+     "note": "local, consented, hashed",
+     "stage": "recording",
+     "status": "covered"
+    },
+    {
+     "note": "verified frames and hash",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "captions, probes, hashed state",
+     "stage": "totals",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "actors": 2,
+   "caption_coverage": 1.0,
+   "clips": 3,
+   "frames": 288,
+   "head_hash": "e3f5ed40ffd6bb66",
+   "ops": 5,
+   "ops_by_kind": {
+    "agent": 3,
+    "human": 2
+   },
+   "registry_hash": "c7156115564aa777",
+   "ship_ready": true,
+   "surfaces": 4,
+   "verbs": 5
+  },
+  "findings": [
+   {
+    "code": "coedit-unlabelled",
+    "guarantee": "declared",
+    "hint": "label every actor",
+    "message": "unlabelled actor ['owner']",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "coedit: 0 error(s), 1 warning(s), coedit_ready=True — SHIPS\n[coedit-unlabelled] unlabelled actor ['owner']",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "actors": [
+   {
+    "id": "owner",
+    "kind": "human",
+    "label": "Owner"
+   },
+   {
+    "id": "agent",
+    "kind": "agent",
+    "label": "Coding agent"
+   }
+  ],
+  "captions": [
+   {
+    "end_s": 3.0,
+    "start_s": 0.0,
+    "text": "The harbour wakes"
+   },
+   {
+    "end_s": 6.0,
+    "start_s": 3.0,
+    "text": "The bell rings twice"
+   },
+   {
+    "end_s": 9.0,
+    "start_s": 6.0,
+    "text": "We check the log"
+   },
+   {
+    "end_s": 12.0,
+    "start_s": 9.0,
+    "text": "The tide turned early"
+   }
+  ],
+  "clips": [
+   {
+    "end_s": 4.0,
+    "id": "open",
+    "last_actor": "agent",
+    "last_op": 2,
+    "last_verb": "clip.trim",
+    "source_hash": "s1",
+    "start_s": 0.0
+   },
+   {
+    "end_s": 8.0,
+    "id": "bell",
+    "last_actor": "agent",
+    "last_op": 3,
+    "last_verb": "caption.set",
+    "source_hash": "s2",
+    "start_s": 4.0
+   },
+   {
+    "end_s": 12.0,
+    "id": "close",
+    "last_actor": "owner",
+    "last_op": 1,
+    "last_verb": "clip.add",
+    "source_hash": "s3",
+    "start_s": 8.0
+   }
+  ],
+  "duration_s": 12.0,
+  "exports": [
+   {
+    "fps": 24,
+    "hash": "e-mp4",
+    "id": "film",
+    "kind": "mp4"
+   }
+  ],
+  "fps": 24.0,
+  "frames": 288,
+  "ops": [
+   {
+    "actor": "owner",
+    "actor_kind": "human",
+    "args_hash": "a1",
+    "confirmed": false,
+    "hash": "66345df810f4c173",
+    "prev_hash": "genesis",
+    "rationale": "open on the harbour",
+    "seq": 1,
+    "undoable": true,
+    "verb": "clip.add"
+   },
+   {
+    "actor": "agent",
+    "actor_kind": "agent",
+    "args_hash": "a2",
+    "confirmed": false,
+    "hash": "00d2bc49c25456e6",
+    "prev_hash": "66345df810f4c173",
+    "rationale": "tighten the opening",
+    "seq": 2,
+    "undoable": true,
+    "verb": "clip.trim"
+   },
+   {
+    "actor": "agent",
+    "actor_kind": "agent",
+    "args_hash": "a3",
+    "confirmed": false,
+    "hash": "9df9662b76349cce",
+    "prev_hash": "00d2bc49c25456e6",
+    "rationale": "caption the bell",
+    "seq": 3,
+    "undoable": true,
+    "verb": "caption.set"
+   },
+   {
+    "actor": "owner",
+    "actor_kind": "human",
+    "args_hash": "a4",
+    "confirmed": true,
+    "hash": "47e25fa0ddabe606",
+    "prev_hash": "9df9662b76349cce",
+    "rationale": "drop the duplicate take",
+    "seq": 4,
+    "undoable": true,
+    "verb": "clip.delete"
+   },
+   {
+    "actor": "agent",
+    "actor_kind": "agent",
+    "args_hash": "a5",
+    "confirmed": false,
+    "hash": "e3f5ed40ffd6bb66",
+    "prev_hash": "47e25fa0ddabe606",
+    "rationale": "verified render",
+    "seq": 5,
+    "undoable": true,
+    "verb": "render.export"
+   }
+  ],
+  "probes": [
+   {
+    "clip": "open",
+    "expect_actor": "agent",
+    "expect_clip": "open",
+    "last_actor": "agent",
+    "passed": true,
+    "t_s": 1.5
+   },
+   {
+    "clip": "close",
+    "expect_actor": "owner",
+    "expect_clip": "close",
+    "last_actor": "owner",
+    "passed": true,
+    "t_s": 10.0
+   }
+  ],
+  "recording": {
+   "consent": true,
+   "hash": "rec1",
+   "local": true
+  },
+  "sha256": "a60f7a0d1500f15cd703e0e43aa8b54ea6a7a5507e69d7042c62438dcdb1fc7f",
+  "stats": {
+   "actors": 2,
+   "agents": 1,
+   "bad_actors": [],
+   "bad_clips": [],
+   "bad_exports": [],
+   "bad_ops": [],
+   "bad_recording": [],
+   "bad_surfaces": [],
+   "bad_verbs": [],
+   "bad_verification": [],
+   "big_chunks": [],
+   "caption_chunks": 4,
+   "caption_coverage": 1.0,
+   "chain_breaks": [],
+   "clips": 3,
+   "duplicate_actors": [],
+   "duplicate_clips": [],
+   "duplicate_verbs": [],
+   "duration_s": 12.0,
+   "exports": 1,
+   "fast_captions": [],
+   "head_hash": "e3f5ed40ffd6bb66",
+   "humans": 1,
+   "missing_exports": false,
+   "no_agent": false,
+   "no_agent_surface": false,
+   "no_human": false,
+   "no_rationale": [],
+   "no_timeline_surface": false,
+   "ops": 5,
+   "ops_by_kind": {
+    "agent": 3,
+    "human": 2
+   },
+   "probe_mismatches": [],
+   "probe_unknown": [],
+   "registry_hash": "c7156115564aa777",
+   "registry_mismatch": [],
+   "ship_ready": true,
+   "surfaces": 4,
+   "tiling": [],
+   "timeline_outside": [],
+   "unconfirmed_verbs": [],
+   "unlabelled": [],
+   "unsafe_ops": [],
+   "verbs": 5
+  },
+  "surfaces": [
+   {
+    "kind": "timeline",
+    "registry_hash": "c7156115564aa777"
+   },
+   {
+    "kind": "text",
+    "registry_hash": "c7156115564aa777"
+   },
+   {
+    "kind": "rest",
+    "registry_hash": "c7156115564aa777"
+   },
+   {
+    "kind": "mcp",
+    "registry_hash": "c7156115564aa777"
+   }
+  ],
+  "title": "coedit-demo",
+  "verbs": [
+   {
+    "confirm": false,
+    "destructive": false,
+    "domain": "timeline",
+    "verb": "clip.trim"
+   },
+   {
+    "confirm": false,
+    "destructive": false,
+    "domain": "timeline",
+    "verb": "clip.add"
+   },
+   {
+    "confirm": false,
+    "destructive": false,
+    "domain": "captions",
+    "verb": "caption.set"
+   },
+   {
+    "confirm": true,
+    "destructive": true,
+    "domain": "timeline",
+    "verb": "clip.delete"
+   },
+   {
+    "confirm": false,
+    "destructive": false,
+    "domain": "render",
+    "verb": "render.export"
+   }
+  ],
+  "verification": {
+   "frames": 288,
+   "hash": "e-mp4",
+   "verified": true
+  }
+ },
+ "sha256": "0686b40b4349640c25038fbd458fcb6bdf89b815e9bcdf7912a2285ad1b9153b"
+}
