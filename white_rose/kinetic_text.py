@@ -41,7 +41,7 @@
 import hashlib
 import json
 from .numeric import gate_is_finite_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -377,9 +377,9 @@ def kinetic_text_check(plan):
                        kinetic_text_coverage, plan)
 
 
-def kinetic_text_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل عيّنة واحد."""
-    return _gate_report(kinetic_text_check, kinetic_text_text, plan)
+kinetic_text_report = _gate_report_fn(
+    "kinetic_text", kinetic_text_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل عيّنة واحد.")
 
 
 kinetic_text_text = _gate_text_fn("kinetic_text",

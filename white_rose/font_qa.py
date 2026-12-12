@@ -25,7 +25,7 @@
 """
 
 import struct
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -447,9 +447,9 @@ def font_qa_check(plan):
     return result
 
 
-def font_qa_report(plan):
-    """نتيجة البوابة + عدّ لكل كود + النص الملخص."""
-    return _gate_report(font_qa_check, font_qa_text, plan)
+font_qa_report = _gate_report_fn(
+    "font_qa", font_qa_check,
+    doc="نتيجة البوابة + عدّ لكل كود + النص الملخص.")
 
 
 font_qa_text = _gate_text_fn("font_qa",

@@ -190,9 +190,27 @@ collapse`` حتى ``4bfd0b7``؛ في القلم 172 ربطًا):
 وحداتها كما في القلم. لا قدرة جديدة — إعادة
 تنظيم داخلية بمخرجات مطابقة حرفيًا (بصمة
 158 دالة قبل/بعد الطيّ متطابقة).
+
+تدقيق gate-report factory (2026-12-12، مقابل
+شريحة القلم run 192 ``gate report factory``
+حتى ``60d3efd``؛ في القلم 185 ربطًا): أجسام
+``*_report`` المفوّضة المتبقية (167 جسمًا؛
+تعريف + توثيق + تفويض إلى :func:`gate_report`)
+طُويت في المصنع :func:`gate_report_fn` أدناه؛
+كل بوابة تربط نوعها وفحصها مرة واحدة وتحتفظ
+باسمها وتوثيقها حرفيًا (إنجليزي/عربي/بلا
+توثيق) ووحدتها، ويُحلّ الفحص والنص بالاسم
+وقت الاستدعاء كما كانت الأجسام تحلّهما
+(النص يُعرَّف بعد التقرير في كل وحدة)، فلا
+يبقى جسم مفوّض منسوخ. التقارير ذات الشكل
+المختلف تبقى منفصلة في وحداتها كما في القلم.
+لا قدرة جديدة — إعادة تنظيم داخلية بمخرجات
+مطابقة حرفيًا (بصمة 167 دالة قبل/بعد الطيّ
+متطابقة).
 """
 
 import math as _math
+import sys as _sys
 
 
 def gate_num_finite_named(value, what):
@@ -221,6 +239,38 @@ def gate_report(check, text, plan):
     result["by_code"] = by_code
     result["text"] = text(plan)
     return result
+
+
+def gate_report_fn(kind, check,
+                   doc="Gate result + per-code "
+                       "counts for one job."):
+    """Factory for the templated gate ``*_report``
+    wrappers: each gate binds its kind/check once
+    and gets the shared check + per-code counts +
+    text report, keeping its own name, docstring
+    (``doc``; ``None`` for the gates that had
+    none) and module, so no copied delegating
+    body remains. Check and text resolve by name
+    in the gate module at call time, exactly as
+    the wrappers resolved them (every text is
+    defined after its report)."""
+    def report(plan):
+        namespace = _sys.modules[
+            check.__module__].__dict__
+        try:
+            resolved_check = namespace[kind + "_check"]
+            resolved_text = namespace[kind + "_text"]
+        except KeyError as exc:
+            raise NameError(
+                "name %r is not defined"
+                % (exc.args[0],)) from None
+        return gate_report(resolved_check,
+                           resolved_text, plan)
+    report.__name__ = kind + "_report"
+    report.__qualname__ = kind + "_report"
+    report.__doc__ = doc
+    report.__module__ = check.__module__
+    return report
 
 
 def gate_text(kind, check, plan):

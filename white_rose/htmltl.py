@@ -50,7 +50,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -933,10 +933,9 @@ def htmltl_check(plan):
                        htmltl_coverage, plan)
 
 
-def htmltl_report(plan):
-    """نتيجة البوابة + عدّات لكل كود لفيلم واحد."""
-    return _gate_report(htmltl_check, htmltl_text,
-                        plan)
+htmltl_report = _gate_report_fn(
+    "htmltl", htmltl_check,
+    doc="نتيجة البوابة + عدّات لكل كود لفيلم واحد.")
 
 
 htmltl_text = _gate_text_fn("htmltl",

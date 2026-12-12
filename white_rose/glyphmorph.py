@@ -43,7 +43,7 @@ import io
 import json
 import math
 import os
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -673,9 +673,9 @@ def glyphmorph_check(plan):
                        glyphmorph_coverage, plan)
 
 
-def glyphmorph_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(glyphmorph_check, glyphmorph_text, plan)
+glyphmorph_report = _gate_report_fn(
+    "glyphmorph", glyphmorph_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 glyphmorph_text = _gate_text_fn("glyphmorph",

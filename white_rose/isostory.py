@@ -55,7 +55,7 @@ Felix140/tritone مدروس منها (MIT per listing،
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1206,10 +1206,9 @@ def isostory_check(plan):
                        isostory_coverage, plan)
 
 
-def isostory_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(isostory_check, isostory_text,
-                        plan)
+isostory_report = _gate_report_fn(
+    "isostory", isostory_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 isostory_text = _gate_text_fn("isostory", isostory_check)

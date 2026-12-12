@@ -53,7 +53,7 @@ import hashlib
 import json
 
 from .wordcaps import caption_doc_build
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -576,9 +576,9 @@ def handtime_check(plan):
                        handtime_coverage, plan)
 
 
-def handtime_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لدمج توقيت واحد."""
-    return _gate_report(handtime_check, handtime_text, plan)
+handtime_report = _gate_report_fn(
+    "handtime", handtime_check,
+    doc="نتيجة البوابة + عدّ لكل كود لدمج توقيت واحد.")
 
 
 handtime_text = _gate_text_fn("handtime",

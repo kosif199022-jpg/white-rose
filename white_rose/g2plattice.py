@@ -48,7 +48,7 @@ import json
 import math
 
 from .phoneme_timing import PHONEME_DIALECTS, arabic_phoneme_timing
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -514,9 +514,9 @@ def g2p_check(plan):
                        g2p_coverage, plan)
 
 
-def g2p_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(g2p_check, g2p_text, plan)
+g2p_report = _gate_report_fn(
+    "g2p", g2p_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 g2p_text = _gate_text_fn("g2p",

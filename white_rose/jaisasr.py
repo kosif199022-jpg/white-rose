@@ -43,7 +43,7 @@ import hashlib
 import io
 import json
 from .numeric import gate_is_finite_num
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -647,9 +647,9 @@ def jais_check(plan):
                        jais_coverage, plan)
 
 
-def jais_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(jais_check, jais_text, plan)
+jais_report = _gate_report_fn(
+    "jais", jais_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 jais_text = _gate_text_fn("jais",

@@ -66,7 +66,7 @@ import json
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1099,10 +1099,9 @@ def keeplist_check(plan):
                        keeplist_coverage, plan)
 
 
-def keeplist_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(keeplist_check, keeplist_text,
-                        plan)
+keeplist_report = _gate_report_fn(
+    "keeplist", keeplist_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 keeplist_text = _gate_text_fn("keeplist", keeplist_check)

@@ -15,7 +15,7 @@
 
 import bisect
 import math
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -401,9 +401,9 @@ def morph_check(plan):
             "facts": facts, "coverage": morph_coverage()}
 
 
-def morph_report(plan):
-    """حكم البوابة + عدّ لكل كود + نص ملخص."""
-    return _gate_report(morph_check, morph_text, plan)
+morph_report = _gate_report_fn(
+    "morph", morph_check,
+    doc="حكم البوابة + عدّ لكل كود + نص ملخص.")
 
 
 def morph_text(plan):

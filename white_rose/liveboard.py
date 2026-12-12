@@ -37,7 +37,7 @@ import io
 import json
 import math
 
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
@@ -542,10 +542,7 @@ def liveboard_check(plan):
                        liveboard_coverage, plan)
 
 
-def liveboard_report(plan):
-    """Gate result + per-code counts for one job."""
-    return _gate_report(liveboard_check,
-                        liveboard_text, plan)
+liveboard_report = _gate_report_fn("liveboard", liveboard_check)
 
 
 liveboard_text = _gate_text_fn("liveboard", liveboard_check)

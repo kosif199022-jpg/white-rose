@@ -57,7 +57,7 @@ import math
 
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_check as _gate_check
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -1009,9 +1009,9 @@ def liveface_check(plan):
                        liveface_coverage, plan)
 
 
-def liveface_report(plan):
-    """Gate result + per-code counts for one piece."""
-    return _gate_report(liveface_check, liveface_text, plan)
+liveface_report = _gate_report_fn(
+    "liveface", liveface_check,
+    doc="Gate result + per-code counts for one piece.")
 
 
 liveface_text = _gate_text_fn("liveface", liveface_check)

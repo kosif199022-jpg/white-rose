@@ -50,7 +50,7 @@ import hashlib
 import io
 import json
 import math
-from .gate_report import gate_report as _gate_report
+from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
@@ -670,9 +670,9 @@ def keylib_check(plan):
                        keylib_coverage, plan)
 
 
-def keylib_report(plan):
-    """نتيجة البوابة + عدّ لكل كود لشغل واحد."""
-    return _gate_report(keylib_check, keylib_text, plan)
+keylib_report = _gate_report_fn(
+    "keylib", keylib_check,
+    doc="نتيجة البوابة + عدّ لكل كود لشغل واحد.")
 
 
 keylib_text = _gate_text_fn("keylib",
