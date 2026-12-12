@@ -55,7 +55,20 @@ def _ranges(frames):
     return runs
 
 
-def scan(left, right, *, threshold=160, allowed_overlap=0):
+def _required_frames(spans, lo, hi):
+    if not isinstance(spans, (list, tuple)) or len(spans) > _MAX_FRAMES:
+        raise ValueError("expected a bounded list of required frame ranges")
+    required = set()
+    for span in spans:
+        if (not isinstance(span, (list, tuple)) or len(span) != 2
+                or any(type(n) is not int for n in span)
+                or not lo <= span[0] <= span[1] <= hi):
+            raise ValueError("required visibility range must fit inside the sequence")
+        required.update(range(span[0], span[1]+1))
+    return required
+
+
+def scan(left, right, *, threshold=160, allowed_overlap=0, require_visible=()):
     if type(threshold) is not int or not 1 <= threshold <= 255:
         raise ValueError("threshold must be an integer 1..255")
     if type(allowed_overlap) is not int or not 0 <= allowed_overlap <= _MAX_PIXELS:
@@ -64,6 +77,8 @@ def scan(left, right, *, threshold=160, allowed_overlap=0):
     if a.keys() != b.keys():
         raise ValueError("silhouette sequences must contain the same frame numbers")
     ids=sorted(a)
+    required=_required_frames(require_visible,ids[0],ids[-1])
+    missing=[]
     table=[255*(n>=threshold) for n in range(256)]
     size=None
     failures=[]
@@ -73,6 +88,8 @@ def scan(left, right, *, threshold=160, allowed_overlap=0):
         _,v=_coverage(b[i],size,len(ids),table)
         box1,box2=u.getbbox(),v.getbbox()
         if box1 is None or box2 is None:
+            if i in required:
+                missing.append(i)
             continue
         both+=1
         x0,y0=max(box1[0],box2[0]),max(box1[1],box2[1])
@@ -87,11 +104,14 @@ def scan(left, right, *, threshold=160, allowed_overlap=0):
             x,y,xx,yy=overlap.getbbox()
             failures.append({"frame":i,"overlap_pixels":count,
                              "bbox_xyxy":[x+x0,y+y0,xx+x0,yy+y0]})
-    status="overlap" if failures else ("clear" if both else "no_common_visibility")
+    status=("overlap" if failures else "required_visibility_missing" if missing
+            else "clear" if both else "no_common_visibility")
     return {"schema":"white-rose.silhouette-audit.v1", "status":status,
             "clear":status=="clear", "frame_count":len(ids), "frame_span":[ids[0],ids[-1]],
             "frames_with_both":both, "canvas":list(size), "alpha_threshold":threshold,
             "allowed_overlap_pixels":allowed_overlap, "max_overlap_pixels":max_overlap,
+            "required_visibility_ranges":_ranges(sorted(required)),
+            "missing_visibility_ranges":_ranges(missing),
             "fail_ranges":_ranges(v["frame"] for v in failures),"violations":failures}
 
 
@@ -101,9 +121,12 @@ def main(argv=None):
     parser.add_argument("b",type=Path)
     parser.add_argument("--threshold",type=int,default=160)
     parser.add_argument("--allowed-overlap",type=int,default=0)
+    parser.add_argument("--require-visible",nargs=2,type=int,action="append",default=[],
+                        metavar=("START","END"),help="require both masks visible on inclusive frame IDs; repeatable")
     opts=parser.parse_args(argv)
     try:
-        report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap)
+        report=scan(opts.a,opts.b,threshold=opts.threshold,allowed_overlap=opts.allowed_overlap,
+                    require_visible=opts.require_visible)
     except (OSError,ValueError,Image.DecompressionBombError) as exc:
         parser.exit(2,f"{exc}\n")
     print(json.dumps(report))
