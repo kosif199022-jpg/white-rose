@@ -1,0 +1,272 @@
+{
+ "capabilities": 369,
+ "packcheck_failure": {
+  "by_code": {
+   "packcheck-licence": 1,
+   "packcheck-local": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "packs",
+    "select",
+    "folder",
+    "facts",
+    "chart",
+    "handover",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "pack skill counts sum to the declared total and every skill ",
+     "stage": "packs",
+     "status": "covered"
+    },
+    {
+     "note": "the install set is exactly the skills of the selected packs ",
+     "stage": "select",
+     "status": "covered"
+    },
+    {
+     "note": "every installed skill folder carries SKILL.md, references an",
+     "stage": "folder",
+     "status": "covered"
+    },
+    {
+     "note": "every on-screen fact traces to a source file and line whose ",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "animated chart frames recompute exactly from the data rows a",
+     "stage": "chart",
+     "status": "covered"
+    },
+    {
+     "note": "freeze-frame hash, contact-sheet tile count and probe durati",
+     "stage": "handover",
+     "status": "covered"
+    },
+    {
+     "note": "skill licences are permissive and runtimes are local; paid-l",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 2,
+  "facts": {
+   "compile_hash": "be2af1d4eb85de960e23f6ea0865e33b3bea367bca1e75131e6dc3cbc5718ef3",
+   "facts": 3,
+   "installed": 4,
+   "packcheck_ready": false,
+   "packs": 3,
+   "skills": 5
+  },
+  "findings": [
+   {
+    "code": "packcheck-licence",
+    "guarantee": "local",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (iart-ai/motion-skills, MIT as Pen documented 2026-12-12; motion-skill packs, self-checked folders, traced facts; house pattern contract-only, hosted paid service outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "packcheck-local",
+    "guarantee": "local",
+    "hint": "use a local runtime",
+    "message": "skill beat-cuts runtime 'paid-hosted' is not local (paid-licence or hosted runtimes block)",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "packcheck_ready": false,
+  "packcheck_verified": true,
+  "text": "packcheck: 2 error(s), 0 warning(s), packcheck_ready=False — BLOCKED\npackcheck-licence [error] licence 'MIT' is not contract-only (iart-ai/motion-skills, MIT as Pen documented 2026-12-12; motion-skill packs, self-checked folders, traced facts; house pattern contract-only, hosted paid service outside, no code or text copied)\npackcheck-local [error] skill beat-cuts runtime 'paid-hosted' is not local (paid-licence or hosted runtimes block)",
+  "waived": [],
+  "warnings": 0
+ },
+ "packcheck_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "packs",
+    "select",
+    "folder",
+    "facts",
+    "chart",
+    "handover",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "pack skill counts sum to the declared total and every skill ",
+     "stage": "packs",
+     "status": "covered"
+    },
+    {
+     "note": "the install set is exactly the skills of the selected packs ",
+     "stage": "select",
+     "status": "covered"
+    },
+    {
+     "note": "every installed skill folder carries SKILL.md, references an",
+     "stage": "folder",
+     "status": "covered"
+    },
+    {
+     "note": "every on-screen fact traces to a source file and line whose ",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "animated chart frames recompute exactly from the data rows a",
+     "stage": "chart",
+     "status": "covered"
+    },
+    {
+     "note": "freeze-frame hash, contact-sheet tile count and probe durati",
+     "stage": "handover",
+     "status": "covered"
+    },
+    {
+     "note": "skill licences are permissive and runtimes are local; paid-l",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "be2af1d4eb85de960e23f6ea0865e33b3bea367bca1e75131e6dc3cbc5718ef3",
+   "facts": 3,
+   "installed": 4,
+   "packcheck_ready": true,
+   "packs": 3,
+   "skills": 5
+  },
+  "findings": [],
+  "ok": true,
+  "packcheck_ready": true,
+  "packcheck_verified": true,
+  "text": "packcheck: 0 error(s), 0 warning(s), packcheck_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "packcheck_warnings": {
+  "by_code": {
+   "packcheck-all-selected": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 8,
+   "guarantees": [
+    "packs",
+    "select",
+    "folder",
+    "facts",
+    "chart",
+    "handover",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "pack skill counts sum to the declared total and every skill ",
+     "stage": "packs",
+     "status": "covered"
+    },
+    {
+     "note": "the install set is exactly the skills of the selected packs ",
+     "stage": "select",
+     "status": "covered"
+    },
+    {
+     "note": "every installed skill folder carries SKILL.md, references an",
+     "stage": "folder",
+     "status": "covered"
+    },
+    {
+     "note": "every on-screen fact traces to a source file and line whose ",
+     "stage": "facts",
+     "status": "covered"
+    },
+    {
+     "note": "animated chart frames recompute exactly from the data rows a",
+     "stage": "chart",
+     "status": "covered"
+    },
+    {
+     "note": "freeze-frame hash, contact-sheet tile count and probe durati",
+     "stage": "handover",
+     "status": "covered"
+    },
+    {
+     "note": "skill licences are permissive and runtimes are local; paid-l",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 8
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "7e674e6cda187c6480e39d3bd6521423bed84728636fb7149850e88c38d33e5d",
+   "facts": 3,
+   "installed": 5,
+   "packcheck_ready": true,
+   "packs": 3,
+   "skills": 5
+  },
+  "findings": [
+   {
+    "code": "packcheck-all-selected",
+    "guarantee": "select",
+    "hint": "select a subset or accept the all-selected bundle",
+    "message": "bundle selects every pack; the install-only-what-you-selected path is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "packcheck_ready": true,
+  "packcheck_verified": true,
+  "text": "packcheck: 0 error(s), 1 warning(s), packcheck_ready=True — SHIPS\npackcheck-all-selected [warning] bundle selects every pack; the install-only-what-you-selected path is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "compile_hash": "be2af1d4eb85de960e23f6ea0865e33b3bea367bca1e75131e6dc3cbc5718ef3",
+  "facts": 3,
+  "install_set": [
+   "beat-cuts",
+   "caption-pop",
+   "chart-exact",
+   "counter-cards"
+  ],
+  "title": "packcheck-lantern-demo",
+  "total_skills": 5
+ },
+ "sha256": "d3641fbab8cbf67142593226ba56115ffe7a556aa33969d1d1a67ece86d28aec"
+}
