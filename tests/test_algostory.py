@@ -333,7 +333,7 @@ class AlgostoryGateTests(unittest.TestCase):
 class AlgostoryRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.algostory", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 295)
+        self.assertEqual(len(core.HANDLERS), 296)
 
     def test_measure_mode(self):
         payload = bundle()
