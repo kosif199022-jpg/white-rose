@@ -469,7 +469,7 @@ class TalkheadRegistryTests(unittest.TestCase):
         self.assertIn("film.talkhead", talkhead.HANDLERS)
         self.assertIn("film.talkhead", talkhead.INFO)
         if "film.talkhead" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 303)
+            self.assertEqual(len(core.HANDLERS), 309)
             plan_dict = core.plan(
                 "رأس متكلم محلي ريل مصدر بلا مساس "
                 "كلمات إزالة صمت مقاطع قص وجه جهارة "
