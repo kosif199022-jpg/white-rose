@@ -49,7 +49,7 @@ from .gate_report import \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -661,9 +661,7 @@ def animatic_report(plan):
                         animatic_text, plan)
 
 
-def animatic_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("animatic", animatic_check, plan)
+animatic_text = _gate_text_fn("animatic", animatic_check)
 
 
 def animatic_coverage():

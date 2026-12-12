@@ -34,7 +34,7 @@ import json
 import math
 import struct
 import wave
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_coverage as _gate_coverage
 
 CAPABILITY = "film.audiofeat"
@@ -328,8 +328,7 @@ def audiofeat_report(plan):
     return result
 
 
-def audiofeat_text(plan):
-    return _gate_text("audiofeat", audiofeat_check, plan)
+audiofeat_text = _gate_text_fn("audiofeat", audiofeat_check, doc=None)
 
 
 

@@ -49,7 +49,7 @@ from .gate_report import \
     _gate_num_finite_named
 from .gate_report import gate_check as _gate_check
 from .gate_report import gate_report as _gate_report
-from .gate_report import gate_text as _gate_text
+from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
 from .gate_report import \
@@ -672,9 +672,7 @@ def aidemo_report(plan):
     return _gate_report(aidemo_check, aidemo_text, plan)
 
 
-def aidemo_text(plan):
-    """One-line summary + one line per finding."""
-    return _gate_text("aidemo", aidemo_check, plan)
+aidemo_text = _gate_text_fn("aidemo", aidemo_check)
 
 
 def aidemo_coverage():
