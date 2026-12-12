@@ -439,7 +439,7 @@ class WinfollowGateTests(unittest.TestCase):
 
 class WinfollowRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 301)
+        self.assertEqual(len(core.HANDLERS), 303)
         self.assertIn("film.winfollow", core.HANDLERS)
 
     def test_plan_selects(self):
