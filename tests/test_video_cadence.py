@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -52,3 +53,23 @@ class CadenceTests(unittest.TestCase):
             self.read([0,1,2],base="1/24")
         with self.assertRaises(ValueError):
             self.read([0,1,2],fps="0/1")
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                         "optional FFmpeg toolchain")
+    def test_real_video_cadence_with_generated_gap(self):
+        for style in ("exact","gap"):
+            with self.subTest(style=style):
+                path = self.path.with_name(style+".mkv")
+                extra = (["-vf",r"setpts=PTS+if(gte(N\,5)\,2\,0)",
+                          "-fps_mode","vfr"] if style=="gap" else [])
+                subprocess.run(
+                    ["ffmpeg","-v","error","-f","lavfi","-i",
+                     "testsrc2=s=64x64:r=24:d=0.5",*extra,
+                     "-c:v","ffv1",str(path)],check=True,timeout=20)
+                report = check(path,fps=24,expected_frames=12)
+                self.assertTrue(report["frame_count_ok"])
+                if style=="gap":
+                    self.assertFalse(report["ok"])
+                    self.assertEqual(report["first_bad_frame_indices"][0],5)
+                else:
+                    self.assertTrue(report["ok"])
