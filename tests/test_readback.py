@@ -303,7 +303,7 @@ class ReadbackGateTests(unittest.TestCase):
 class ReadbackRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.readback", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 299)
+        self.assertEqual(len(core.HANDLERS), 301)
 
     def test_measure_mode(self):
         payload = bundle()

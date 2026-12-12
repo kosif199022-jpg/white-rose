@@ -402,7 +402,7 @@ class GateTests(unittest.TestCase):
 class RegistrationTests(unittest.TestCase):
     def test_registered_164(self):
         self.assertIn("film.phoneme_timing", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 299)
+        self.assertEqual(len(core.HANDLERS), 301)
 
     def test_plan_trigger(self):
         steps = core.plan("فونيمات منطوق phoneme")["steps"]

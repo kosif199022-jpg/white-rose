@@ -475,7 +475,7 @@ class MotionenergyRegistryTests(unittest.TestCase):
         self.assertIn("film.motionenergy",
                       motionenergy.INFO)
         if "film.motionenergy" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 299)
+            self.assertEqual(len(core.HANDLERS), 301)
             plan = core.plan(
                 "طاقة حركة إطارات مفتاحية عناصر "
                 "motionenergy motion energy keyframes "

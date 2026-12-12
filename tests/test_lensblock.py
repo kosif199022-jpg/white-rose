@@ -565,7 +565,7 @@ class LensblockRegistryTests(unittest.TestCase):
                       lensblock.HANDLERS)
         self.assertIn("film.lensblock", lensblock.INFO)
         if "film.lensblock" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 299)
+            self.assertEqual(len(core.HANDLERS), 301)
             plan = core.plan(
                 "بريفيز رسم عقد كاميرا إطالة إطار "
                 "lensblock previs frustum")

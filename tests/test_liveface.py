@@ -478,7 +478,7 @@ class LivefaceRegistryTests(unittest.TestCase):
         self.assertIn("film.liveface",
                       liveface.INFO)
         if "film.liveface" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 299)
+            self.assertEqual(len(core.HANDLERS), 301)
             plan = core.plan(
                 "وجه حي متدفق إطارات شكل فم رمش "
                 "حواجب نظرة تزامن شفاه استباق كمون "

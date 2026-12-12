@@ -476,7 +476,7 @@ class GridforgeRegistryTests(unittest.TestCase):
                       gridforge.HANDLERS)
         self.assertIn("film.gridforge", gridforge.INFO)
         if "film.gridforge" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 299)
+            self.assertEqual(len(core.HANDLERS), 301)
             plan = core.plan(
                 "شبكة أصلية التقاط سبرايت "
                 "gridforge native grid snap quantise")
