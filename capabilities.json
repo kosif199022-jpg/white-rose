@@ -2,14 +2,14 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 375,
+ "count": 377,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
   "direct": 22,
   "edit": 21,
-  "film": 211,
+  "film": 213,
   "fx": 1,
   "jp": 2,
   "look": 10,
@@ -897,6 +897,30 @@
    "external_calls": false,
    "payload_examples": "tests/test_noteforge.py",
    "sample_output": "examples/noteforge_demo.json"
+  },
+  {
+   "id": "film.weftcut",
+   "group": "film",
+   "module": "white_rose.weftcut",
+   "purpose": "بوابة خط زمني محلي يقوده وكيل خارجي: صفوف A/B-roll وترجمات وعناوين وموتيفات وموسيقى وصوت ومقاطع محاذاة بالإطار بلا تداخل على صف وأزواج صوت وفيديو مرتبطة تشارك امتدادًا واحدًا، وجلسة وكيل تبدأ من نقطة تفتيش وعملياتها تطبّق فعلًا على ما قبل الخط الزمني وتهبط على المقاطع المشحونة ونطاقات فرق changed/new/gone تعاد الحساب والتراجع يستعيد بصمة نقطة التفتيش، وتراكبات كود دالة نقية في الإطار بمعاملات معلنة وبلا ساعة حائط ولا عشوائية ولا مؤقتات ولا مراجع بعيدة والإطار نفسه بالبصمة نفسها في المعاينة والتصدير، ومكدس رأس تشغيل يسرد كل طبقة نشطة عند الإطار الأعلى أولًا معادًا من الامتدادات وترتيب z، وقصّات لقطات تهبط على تغيرات مكتشفة داخل A-roll وإزالة الصمت تغلق الفجوات والمدة وخريطة الإطار الجديدتان تعادان، وسطح أدوات يغطي الخط الزمني والحركة والترجمات والصوت والتحليل والموتيف والتاريخ والمراجعة والتصدير بربط حلقة محلية ومصادقة bearer وبلا نموذج مدمج والوكيل يبقى خارجًا، وتصدير محلي بحجم المشروع وfps وعدد إطارات يساوي نهاية الخط وبصمات مشروع ولوحة وCSV تعاد من البايتات الحقيقية، وتحرير وتحليل وتصدير محلية ونسخ بمحرك محلي أو لا شيء وبلا حساب ولا قياس عن بُعد ولا أصل بعيد، والتجميع يُشحن حرفيًا مبصومًا ولوحة خط زمني PNG وبيان وتصدير JSON وCSV قبل الشحن (weftcut timeline diff motif playhead analysis tools export local ship agent checkpoint undo captions)",
+   "inputs": "board{name}, licence, title, stem, fps, width, height, before_clips, clips, motifs, session, motif_samples, playhead, analysis, tools, export, renderer, transcription, account, telemetry, api_key, outputs, compile_hash, rendered? | title+clips, accepted?",
+   "doc": "حكم film.weftcut على حزمة معلنة.\n\nبحمولة فيها title وclips بلا rendered يُجمَّع\nالعقد هنا أولًا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\")؛ حزمة\nداخل مفتاح bundle تُفك أولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_weftcut.py",
+   "sample_output": "examples/weftcut_demo.json"
+  },
+  {
+   "id": "film.glyphflip",
+   "group": "film",
+   "module": "white_rose.glyphflip",
+   "purpose": "بوابة كل إطار فيها حرف: كل حركة صف متصل من نقاط ترميز الاستخدام الخاص والصفوف لا تتداخل أبدًا وحرف واحد لكل رسم، وكل حرف يشارك عرض تقدم واحدًا على em واحد فتبديل الإطارات لا يحرّك النص المحيط أبدًا، ومكوثات موقوتة يدويًا تتوسع إلى نبضات عند fps المعلن والإطار عند النبضة ومجاميع الحلقة تعاد الحساب، والهيكل مخبوز عند البناء فالمفاصل تبقى داخل صندوق em وأطوال العظام تثبت عبر الإطارات، ومتغير أطراف فقط يحذف الرأس والجذع فيكون أي حرف هو الجسد ونقاط الإرفاق معلنة، والنسب والأسلوب مبصومان في الخبز وتغييرهما بلا إعادة خبز يحظر، وعقد كود MIT وخط OFL منفصلان وبلا ملف خط مدمج أو منسوخ هنا، وتخصيص وتوقيت وتخطيط محلية وبلا حساب ولا قياس عن بُعد ولا خط بعيد، والتجميع يُشحن حرفيًا مبصومًا ولوحة حركات PNG وبيان وتصدير JSON وCSV قبل الشحن (glyphflip glyphs advance timing pose limbs rebake licence local ship private-use codepoint stick figure)",
+   "inputs": "board{name}, licence, title, stem, fps, em, advance, pua_start, proportions, style, bone_tolerance, actions, limbs_variant, font_licence, renderer, account, telemetry, api_key, remote_font, rows, sequences, timing, frame_probes, layout_probes, bake_hash, outputs, compile_hash, rendered? | title+actions, accepted?",
+   "doc": "حكم film.glyphflip على حزمة معلنة.\n\nبحمولة فيها title وactions بلا rendered يُجمَّع\nالعقد هنا أولًا (mode: \"measure\")؛ بلا مخرج\nتُحكم الحزمة كما هي (mode: \"declared\")؛ حزمة\nداخل مفتاح bundle تُفك أولًا.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_glyphflip.py",
+   "sample_output": "examples/glyphflip_demo.json"
   },
   {
    "id": "film.adplan",
