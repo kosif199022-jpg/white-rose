@@ -44,7 +44,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_plan as _gate_plan
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -609,12 +609,7 @@ def vertfilm_plan(d):
                       _evaluate, d)
 
 
-def vertfilm_check(plan):
-    """Validate a :func:`vertfilm_plan` dict; findings
-    are re-derived, never trusted from the plan."""
-    return _gate_check("vertfilm", "a", _evaluate,
-                       vertfilm_coverage, plan)
-
+vertfilm_check = _gate_check_fn("vertfilm", "a", _evaluate, "vertfilm_coverage", doc='Validate a :func:`vertfilm_plan` dict; findings\n    are re-derived, never trusted from the plan.')
 
 vertfilm_report = _gate_report_fn("vertfilm", vertfilm_check)
 

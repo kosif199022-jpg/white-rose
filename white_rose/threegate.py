@@ -63,7 +63,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1007,13 +1007,7 @@ def threegate_plan(d):
                       _threegate_evaluate, d)
 
 
-def threegate_check(plan):
-    """Validate a :func:`threegate_plan` dict; findings
-    are re-derived, never trusted."""
-    return _gate_check("threegate", "a",
-                       _threegate_evaluate,
-                       threegate_coverage, plan)
-
+threegate_check = _gate_check_fn("threegate", "a", _threegate_evaluate, "threegate_coverage", doc='Validate a :func:`threegate_plan` dict; findings\n    are re-derived, never trusted.')
 
 threegate_report = _gate_report_fn(
     "threegate", threegate_check,

@@ -58,7 +58,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -990,12 +990,7 @@ def voiceprof_plan(d):
                       _evaluate, d)
 
 
-def voiceprof_check(plan):
-    """Validate a :func:`voiceprof_plan` dict;
-    findings are re-derived, never trusted."""
-    return _gate_check("voiceprof", "a", _evaluate,
-                       voiceprof_coverage, plan)
-
+voiceprof_check = _gate_check_fn("voiceprof", "a", _evaluate, "voiceprof_coverage", doc='Validate a :func:`voiceprof_plan` dict;\n    findings are re-derived, never trusted.')
 
 voiceprof_report = _gate_report_fn("voiceprof", voiceprof_check)
 

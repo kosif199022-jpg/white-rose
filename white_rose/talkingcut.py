@@ -63,7 +63,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1039,12 +1039,7 @@ def talkingcut_plan(d):
                       _evaluate, d)
 
 
-def talkingcut_check(plan):
-    """Validate a :func:`talkingcut_plan` dict;
-    findings are re-derived, never trusted."""
-    return _gate_check("talkingcut", "a", _evaluate,
-                       talkingcut_coverage, plan)
-
+talkingcut_check = _gate_check_fn("talkingcut", "a", _evaluate, "talkingcut_coverage", doc='Validate a :func:`talkingcut_plan` dict;\n    findings are re-derived, never trusted.')
 
 talkingcut_report = _gate_report_fn("talkingcut", talkingcut_check)
 

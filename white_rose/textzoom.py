@@ -65,7 +65,7 @@ from .gate_report import gate_plan as _gate_plan
 from .gate_report import \
     gate_num_finite_named as \
     _gate_num_finite_named
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -843,12 +843,7 @@ def textzoom_plan(d):
                       _evaluate, d)
 
 
-def textzoom_check(plan):
-    """Validate a :func:`textzoom_plan` dict;
-    findings are re-derived, never trusted."""
-    return _gate_check("textzoom", "a", _evaluate,
-                       textzoom_coverage, plan)
-
+textzoom_check = _gate_check_fn("textzoom", "a", _evaluate, "textzoom_coverage", doc='Validate a :func:`textzoom_plan` dict;\n    findings are re-derived, never trusted.')
 
 textzoom_report = _gate_report_fn("textzoom", textzoom_check)
 

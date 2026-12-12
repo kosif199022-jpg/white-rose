@@ -28,7 +28,7 @@ import json
 import re
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import gate_apply_accepted as _gate_apply_accepted
@@ -408,10 +408,7 @@ def workforceprobe_plan(d):
     return _gate_plan("workforceprobe", _normalise, _evaluate, d)
 
 
-def workforceprobe_check(plan):
-    return _gate_check("workforceprobe", "a", _evaluate,
-                       workforceprobe_coverage, plan)
-
+workforceprobe_check = _gate_check_fn("workforceprobe", "a", _evaluate, "workforceprobe_coverage")
 
 workforceprobe_report = _gate_report_fn(
     "workforceprobe", workforceprobe_check,

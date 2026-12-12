@@ -58,7 +58,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1115,13 +1115,7 @@ def truedoc_plan(d):
                       _truedoc_evaluate, d)
 
 
-def truedoc_check(plan):
-    """تتحقق من قاموس :func:`truedoc_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("truedoc", "a",
-                       _truedoc_evaluate,
-                       truedoc_coverage, plan)
-
+truedoc_check = _gate_check_fn("truedoc", "a", _truedoc_evaluate, "truedoc_coverage", doc='تتحقق من قاموس :func:`truedoc_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 truedoc_report = _gate_report_fn(
     "truedoc", truedoc_check,
