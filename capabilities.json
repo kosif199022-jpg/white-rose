@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 301,
+ "count": 303,
  "groups": {
   "audio": 7,
   "audit": 12,
   "direct": 21,
   "edit": 21,
-  "film": 158,
+  "film": 160,
   "fx": 1,
   "look": 10,
   "motion": 12,
@@ -190,6 +190,30 @@
    "external_calls": false,
    "payload_examples": null,
    "sample_output": null
+  },
+  {
+   "id": "film.adplan",
+   "group": "film",
+   "module": "white_rose.adplan",
+   "purpose": "بوابة عقد إعلان الجملة الواحدة: موجز جملة ومنتج وجمهور ودعوة ووصفة وسؤالا استقبال مجابان، ولقطات ستوري بورد تبلط القطعة بنص وصورة ثابتة رخيصة ببصمة وانتقال معلن، ومعاينة الصور والتكلفة معتمدتان قبل أي أصل مولّد والتكلفة الكلية داخل المعتمدة، وأصول مولّدة لقطة وموسيقى وصوت ومؤثر ببصمات وتكاليف مرتبطة بلقطات معروفة، وتعليقات تغطي القطعة، ومجسات لقطة عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (adplan one-sentence ad brief intake questions storyboard stills preview cost approval generated assets captions transitions ship auditable cutkit)",
+   "inputs": "board{name}, licence, title, brief, shots, duration_s?, fps?, questions?, approvals?, assets?, captions?, exports?, probes?, rendered? | title+brief+shots, accepted?",
+   "doc": "حكم film.adplan على حزمة معلنة.\n\nبحمولة فيها title وbrief وshots بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_adplan.py",
+   "sample_output": "examples/adplan_demo.json"
+  },
+  {
+   "id": "film.mockedit",
+   "group": "film",
+   "module": "white_rose.mockedit",
+   "purpose": "بوابة عقد جلسة التحرير بالوكيل: مأخذ مصدر محلي بلا مساس ببصمة والسحابة والرفع والتعديل يحظران، وسجل مكالمات أدوات MCP مرتب ببصمات وسائط والمدمّرة قابلة للتراجع، وقص على حدود الكلمات باعتماد المستخدم والمرفوض أو المعلّق لا يطبّق، ومقاطع محفوظة تبلط الخرج بمدة وضغط محسوبين، ومفاتيح تأطير متكلم بقص 9:16 داخل الإطار، وقطع تعليقات بأسلوب معلن من الكلمات المحفوظة، وجهارة ضد هدف معلن، ومجسات مقطع وكلمة عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (mockedit agent-edit session MCP tool calls args hash undoable word-boundary approved cuts speaker framing caption style loudness ship auditable mockingbird)",
+   "inputs": "board{name}, licence, title, source, words, duration_s?, fps?, cuts?, tool_calls?, framing?, caption_style?, captions?, loudness?, exports?, probes?, boundary_tolerance_s?, rendered? | title+source+words, accepted?",
+   "doc": "حكم film.mockedit على حزمة معلنة.\n\nبحمولة فيها title وsource وwords بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛ بلا\nمخرج تُحكم الحزمة كما هي (mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_mockedit.py",
+   "sample_output": "examples/mockedit_demo.json"
   },
   {
    "id": "film.talkhead",
