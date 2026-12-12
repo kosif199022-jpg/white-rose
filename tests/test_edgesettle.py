@@ -328,7 +328,7 @@ class EdgesettleGateTests(unittest.TestCase):
 
 class EdgesettleRegistryTests(unittest.TestCase):
     def test_registered(self):
-        self.assertEqual(len(core.HANDLERS), 298)
+        self.assertEqual(len(core.HANDLERS), 299)
         self.assertIn("film.edgesettle", core.HANDLERS)
 
     def test_plan_selects(self):
