@@ -538,7 +538,7 @@ class TackdiffRegistryTests(unittest.TestCase):
         self.assertIn("film.tackdiff", tackdiff.HANDLERS)
         self.assertIn("film.tackdiff", tackdiff.INFO)
         if "film.tackdiff" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 382)
+            self.assertEqual(len(core.HANDLERS), 389)
             plan = core.plan(
                 "فرق تعديلات وكيل نقطة استعادة "
                 "دبابيس موتيفات tackdiff weftcut")
