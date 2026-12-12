@@ -1,0 +1,10 @@
+{
+  "space": "world",
+  "first_frame": 1,
+  "frame_count": 12,
+  "objects": {"grip": "Grip", "prop": "Prop"},
+  "checks": [
+    {"id": "hold", "anchor": "grip", "follower": "prop",
+     "start": 1, "end": 13, "tolerance": 0.05}
+  ]
+}

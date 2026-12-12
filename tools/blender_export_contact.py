@@ -1,4 +1,4 @@
-"""Project named Blender markers to a JSON job for white_rose.contact_track."""
+"""Sample named Blender markers to a JSON job for white_rose.contact_track."""
 
 import argparse
 import json
@@ -29,15 +29,17 @@ def sample(job):
     if not isinstance(job, dict):
         raise ValueError("Expected a Blender contact job")
     scene = bpy.context.scene
-    if scene.render.use_border:
+    space = job.get("space", "image")
+    if space not in ("world", "image"):
+        raise ValueError("Unknown contact coordinate space")
+    world = space == "world"
+    if not world and scene.render.use_border:
         raise ValueError("Disable render borders before measuring")
     start, count = job.get("first_frame"), job.get("frame_count")
     if not (type(start) is type(count) is int and 0 <= start <= 10_000_000
             and 1 <= count <= 10_000 and scene.frame_start <= start
             and start + count - 1 <= scene.frame_end):
         raise ValueError("Frame range must fit the Blender timeline")
-    width, height = pixel_size(scene.render.resolution_x, scene.render.resolution_y,
-                               scene.render.resolution_percentage)
     names = job.get("objects")
     if not isinstance(names, dict) or not 2 <= len(names) <= 32:
         raise ValueError("Define 2–32 track-to-object mappings")
@@ -50,19 +52,29 @@ def sample(job):
         raise ValueError("Every named marker must be present in the scene")
 
     out = {"first_frame": start, "tracks": {key: [] for key in names},
-           "checks": job.get("checks"), "canvas": [width, height]}
+           "checks": job.get("checks")}
+    if world:
+        out["space"] = "world"
+    else:
+        width, height = pixel_size(scene.render.resolution_x, scene.render.resolution_y,
+                                   scene.render.resolution_percentage)
+        out["canvas"] = [width, height]
     old_frame, old_sub = scene.frame_current, scene.frame_subframe
     try:
         for frame in range(start, start + count):
             scene.frame_set(frame)
             graph = bpy.context.evaluated_depsgraph_get()
-            if scene.camera is None:
-                raise ValueError(f"Frame {frame}: no active camera")
-            camera = scene.camera.evaluated_get(graph)
-            if camera.data.type not in ("PERSP", "ORTHO"):
-                raise ValueError(f"Frame {frame}: camera is not perspective or orthographic")
+            if not world:
+                if scene.camera is None:
+                    raise ValueError(f"Frame {frame}: no active camera")
+                camera = scene.camera.evaluated_get(graph)
+                if camera.data.type not in ("PERSP", "ORTHO"):
+                    raise ValueError(f"Frame {frame}: camera is not perspective or orthographic")
             for key, obj in objects.items():
                 xyz = obj.evaluated_get(graph).matrix_world.translation
+                if world:
+                    out["tracks"][key].append(list(xyz) if all(map(isfinite, xyz)) else None)
+                    continue
                 ndc = world_to_camera_view(scene, camera, xyz)
                 out["tracks"][key].append(to_pixels(ndc, width, height,
                                                      camera.data.clip_start,
