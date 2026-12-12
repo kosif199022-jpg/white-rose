@@ -55,6 +55,13 @@ def audit(job):
                 not isinstance(anchor, str) or not isinstance(follower, str) or
                 anchor == follower or anchor not in tracks or follower not in tracks):
             raise ValueError("Use a unique check ID and two distinct tracks")
+        direction = None
+        if "direction" in spec:
+            name = spec["direction"]
+            if (not isinstance(name, str) or name in (anchor, follower)
+                    or name not in tracks):
+                raise ValueError("Direction must name a third, distinct track")
+            direction = tracks[name]
         seen.add(key)
         start, end = spec.get("start"), spec.get("end")
         if type(start) is not int or type(end) is not int or not first <= start < end <= first+count:
@@ -70,8 +77,21 @@ def audit(job):
             if a is None or b is None:
                 span(missing, f)
                 continue
+            dx, dy = ox, oy
+            if direction is not None:
+                marker = direction[f-first]
+                if marker is None:
+                    span(missing, f)
+                    continue
+                ux, uy = marker[0]-a[0], marker[1]-a[1]
+                length = hypot(ux, uy)
+                if length < 1:
+                    span(missing, f)
+                    continue
+                ux, uy = ux/length, uy/length
+                dx, dy = ox*ux - oy*uy, ox*uy + oy*ux
             checked += 1
-            distance = hypot(b[0]-a[0]-ox, b[1]-a[1]-oy)
+            distance = hypot(b[0]-a[0]-dx, b[1]-a[1]-dy)
             if maximum is None or distance > maximum:
                 maximum, worst = distance, f
             if distance > tol:
@@ -79,6 +99,7 @@ def audit(job):
         reports.append({"id": key, "checked_frames": checked,
                         "expected_frames": end-start, "max_error": maximum,
                         "worst_frame": worst, "slip_ranges": slips, "missing_ranges": missing,
+                        "offset_space": "anchor_local" if direction is not None else "image",
                         "passed": not missing and not slips})
     return {"passed": all(r["passed"] for r in reports), "units": "pixels",
             "method": "declared_relative_2d_contact", "checks": reports}

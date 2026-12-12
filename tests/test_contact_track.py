@@ -39,3 +39,35 @@ class ContactTrackTests(unittest.TestCase):
         job["checks"][0]["end"] = 13
         with self.assertRaises(ValueError):
             audit(job)
+
+    def test_rotation_does_not_create_sliding(self):
+        job = self.rotating()
+        self.assertTrue(audit(job)["passed"])
+        del job["checks"][0]["direction"]
+        self.assertFalse(audit(job)["passed"])
+
+    def test_degenerate_direction_and_slip_are_distinct(self):
+        job = self.rotating()
+        job["tracks"]["knuckle"][2] = job["tracks"]["hand"][2]
+        job["tracks"]["prop"][3][0] += 3
+        row = audit(job)["checks"][0]
+        self.assertEqual(row["missing_ranges"], [[14, 14]])
+        self.assertEqual(row["slip_ranges"], [[15, 15]])
+        self.assertEqual(row["checked_frames"], 3)
+        self.assertEqual(row["offset_space"], "anchor_local")
+
+    def test_direction_must_be_a_distinct_existing_track(self):
+        for direction in (None, [], "hand", "prop", "unknown"):
+            job = self.rotating()
+            job["checks"][0]["direction"] = direction
+            with self.subTest(direction=direction), self.assertRaises(ValueError):
+                audit(job)
+
+    @staticmethod
+    def rotating():
+        job = scene()
+        job["tracks"]["knuckle"] = [None, [129, 89], [138, 107],
+                                     [130, 84], [180, 40], None]
+        job["tracks"]["prop"][1:5] = [[123, 92], [135, 91], [156, 81], [183, 76]]
+        job["checks"][0].update(offset=[4, 3], direction="knuckle")
+        return job
