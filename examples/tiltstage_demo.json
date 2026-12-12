@@ -1,0 +1,294 @@
+{
+  "capabilities": 381,
+  "sample_application": {
+    "assets": 9,
+    "compile_hash": "4d2a1dca579f1a9d24c1744c6d54966386985089aa2dc96a7e403ac8eb2adc0c",
+    "frames": 19,
+    "kinds": 7,
+    "outputs": {
+      "atlas": "tiltstage/harbour_atlas.csv",
+      "sheet": "tiltstage/harbour_sheet.png"
+    },
+    "overlaps": 0,
+    "sheet": [
+      480,
+      512
+    ],
+    "title": "tiltstage-harbour-demo"
+  },
+  "sha256": "9e35b289d01a1d114f33c2f68afc05d02d0cfbaf9ce2e61b5419f3f23fbf362b",
+  "tiltstage_failure": {
+    "by_code": {
+      "tiltstage-licence": 1,
+      "tiltstage-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "camera",
+        "profile",
+        "atlas",
+        "deterministic",
+        "quality",
+        "folders",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one shared tilted camera and light: an asset declaring its o",
+          "stage": "camera",
+          "status": "covered"
+        },
+        {
+          "note": "space profile really sizes the stage: cell px, character/wal",
+          "stage": "profile",
+          "status": "covered"
+        },
+        {
+          "note": "every frame packs into the sheet; atlas rects are measured f",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "same source, same pixels: the sheet is rendered twice and th",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "the look is the project's own theme, but the engine keeps a ",
+          "stage": "quality",
+          "status": "covered"
+        },
+        {
+          "note": "every folder one job: src/ and sheets/ are versioned, assets",
+          "stage": "folders",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, theme or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "projection, packing and sheet render run locally; no account",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "assets": 9,
+      "compile_hash": "4d2a1dca579f1a9d24c1744c6d54966386985089aa2dc96a7e403ac8eb2adc0c",
+      "frames": 19,
+      "kinds": 7,
+      "overlaps": 0,
+      "tiltstage_ready": false
+    },
+    "findings": [
+      {
+        "code": "tiltstage-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (leduardo99/diorama, MIT as Pen documented 2026-12-12; 2.5D assets as code on one tilted stage; house pattern contract-only, host renderer/viewer/theme outside, no code or text copied)",
+        "severity": "error"
+      },
+      {
+        "code": "tiltstage-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-tiltstage' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "tiltstage: 2 error(s), 0 warning(s), tiltstage_ready=False — BLOCKED\ntiltstage-licence [error] licence 'MIT' is not contract-only (leduardo99/diorama, MIT as Pen documented 2026-12-12; 2.5D assets as code on one tilted stage; house pattern contract-only, host renderer/viewer/theme outside, no code or text copied)\ntiltstage-local [error] renderer 'cloud-tiltstage' is not local",
+    "tiltstage_ready": false,
+    "tiltstage_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tiltstage_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "camera",
+        "profile",
+        "atlas",
+        "deterministic",
+        "quality",
+        "folders",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one shared tilted camera and light: an asset declaring its o",
+          "stage": "camera",
+          "status": "covered"
+        },
+        {
+          "note": "space profile really sizes the stage: cell px, character/wal",
+          "stage": "profile",
+          "status": "covered"
+        },
+        {
+          "note": "every frame packs into the sheet; atlas rects are measured f",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "same source, same pixels: the sheet is rendered twice and th",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "the look is the project's own theme, but the engine keeps a ",
+          "stage": "quality",
+          "status": "covered"
+        },
+        {
+          "note": "every folder one job: src/ and sheets/ are versioned, assets",
+          "stage": "folders",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, theme or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "projection, packing and sheet render run locally; no account",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "assets": 9,
+      "compile_hash": "4d2a1dca579f1a9d24c1744c6d54966386985089aa2dc96a7e403ac8eb2adc0c",
+      "frames": 19,
+      "kinds": 7,
+      "overlaps": 0,
+      "tiltstage_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "tiltstage: 0 error(s), 0 warning(s), tiltstage_ready=True — SHIPS",
+    "tiltstage_ready": true,
+    "tiltstage_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tiltstage_warnings": {
+    "by_code": {
+      "tiltstage-extreme-tilt": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "camera",
+        "profile",
+        "atlas",
+        "deterministic",
+        "quality",
+        "folders",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "one shared tilted camera and light: an asset declaring its o",
+          "stage": "camera",
+          "status": "covered"
+        },
+        {
+          "note": "space profile really sizes the stage: cell px, character/wal",
+          "stage": "profile",
+          "status": "covered"
+        },
+        {
+          "note": "every frame packs into the sheet; atlas rects are measured f",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "same source, same pixels: the sheet is rendered twice and th",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "the look is the project's own theme, but the engine keeps a ",
+          "stage": "quality",
+          "status": "covered"
+        },
+        {
+          "note": "every folder one job: src/ and sheets/ are versioned, assets",
+          "stage": "folders",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, theme or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "projection, packing and sheet render run locally; no account",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "assets": 9,
+      "compile_hash": "4d2a1dca579f1a9d24c1744c6d54966386985089aa2dc96a7e403ac8eb2adc0c",
+      "frames": 19,
+      "kinds": 7,
+      "overlaps": 0,
+      "tiltstage_ready": true
+    },
+    "findings": [
+      {
+        "code": "tiltstage-extreme-tilt",
+        "guarantee": "camera",
+        "hint": "keep the tilt within 20..50 degrees or accept the extreme stage",
+        "message": "tilt 55.0 is near the stage limit; depth foreshortening is extreme",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "tiltstage: 0 error(s), 1 warning(s), tiltstage_ready=True — SHIPS\ntiltstage-extreme-tilt [warning] tilt 55.0 is near the stage limit; depth foreshortening is extreme",
+    "tiltstage_ready": true,
+    "tiltstage_verified": true,
+    "waived": [],
+    "warnings": 1
+  }
+}

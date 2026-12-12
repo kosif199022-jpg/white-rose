@@ -1,0 +1,281 @@
+{
+  "capabilities": 381,
+  "clayset_failure": {
+    "by_code": {
+      "clayset-licence": 1,
+      "clayset-local": 1
+    },
+    "clayset_ready": false,
+    "clayset_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "sculpt",
+        "material",
+        "time",
+        "set",
+        "contact",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "pieces are signed-distance shapes melted with a smooth-min j",
+          "stage": "sculpt",
+          "status": "covered"
+        },
+        {
+          "note": "clay is waxy and matte; only eyes and beads are allowed to s",
+          "stage": "material",
+          "status": "covered"
+        },
+        {
+          "note": "poses step 12 times a second, held not interpolated, surface",
+          "stage": "time",
+          "status": "covered"
+        },
+        {
+          "note": "miniature set: paper backdrop, warm key light, tilt-shift ba",
+          "stage": "set",
+          "status": "covered"
+        },
+        {
+          "note": "the figure touches the ground and fills the frame measurably",
+          "stage": "contact",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no model, texture or scene file bundled or cop",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "sculpt, timing and measurement run locally; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "clayset_ready": false,
+      "compile_hash": "578306872fcf7e25c7ade1e8c88b6b76b1289be7ce8e8a1c560ab8a712760c4c",
+      "crawl_mean": 0.003797,
+      "pieces": 10,
+      "poses": 6
+    },
+    "findings": [
+      {
+        "code": "clayset-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (fournarin/claymation, MIT as Pen documented 2026-12-12; stop-motion clay sculpted in code; house pattern contract-only, host three.js scene outside, no code, text, scene or drawing copied)",
+        "severity": "error"
+      },
+      {
+        "code": "clayset-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-clayset' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "clayset: 2 error(s), 0 warning(s), clayset_ready=False — BLOCKED\nclayset-licence [error] licence 'MIT' is not contract-only (fournarin/claymation, MIT as Pen documented 2026-12-12; stop-motion clay sculpted in code; house pattern contract-only, host three.js scene outside, no code, text, scene or drawing copied)\nclayset-local [error] renderer 'cloud-clayset' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "clayset_success": {
+    "by_code": {},
+    "clayset_ready": true,
+    "clayset_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "sculpt",
+        "material",
+        "time",
+        "set",
+        "contact",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "pieces are signed-distance shapes melted with a smooth-min j",
+          "stage": "sculpt",
+          "status": "covered"
+        },
+        {
+          "note": "clay is waxy and matte; only eyes and beads are allowed to s",
+          "stage": "material",
+          "status": "covered"
+        },
+        {
+          "note": "poses step 12 times a second, held not interpolated, surface",
+          "stage": "time",
+          "status": "covered"
+        },
+        {
+          "note": "miniature set: paper backdrop, warm key light, tilt-shift ba",
+          "stage": "set",
+          "status": "covered"
+        },
+        {
+          "note": "the figure touches the ground and fills the frame measurably",
+          "stage": "contact",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no model, texture or scene file bundled or cop",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "sculpt, timing and measurement run locally; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "clayset_ready": true,
+      "compile_hash": "578306872fcf7e25c7ade1e8c88b6b76b1289be7ce8e8a1c560ab8a712760c4c",
+      "crawl_mean": 0.003797,
+      "pieces": 10,
+      "poses": 6
+    },
+    "findings": [],
+    "ok": true,
+    "text": "clayset: 0 error(s), 0 warning(s), clayset_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "clayset_warnings": {
+    "by_code": {
+      "clayset-heavy-grain": 1
+    },
+    "clayset_ready": true,
+    "clayset_verified": true,
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "sculpt",
+        "material",
+        "time",
+        "set",
+        "contact",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "pieces are signed-distance shapes melted with a smooth-min j",
+          "stage": "sculpt",
+          "status": "covered"
+        },
+        {
+          "note": "clay is waxy and matte; only eyes and beads are allowed to s",
+          "stage": "material",
+          "status": "covered"
+        },
+        {
+          "note": "poses step 12 times a second, held not interpolated, surface",
+          "stage": "time",
+          "status": "covered"
+        },
+        {
+          "note": "miniature set: paper backdrop, warm key light, tilt-shift ba",
+          "stage": "set",
+          "status": "covered"
+        },
+        {
+          "note": "the figure touches the ground and fills the frame measurably",
+          "stage": "contact",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no model, texture or scene file bundled or cop",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "sculpt, timing and measurement run locally; no account, no t",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "clayset_ready": true,
+      "compile_hash": "578306872fcf7e25c7ade1e8c88b6b76b1289be7ce8e8a1c560ab8a712760c4c",
+      "crawl_mean": 0.003797,
+      "pieces": 10,
+      "poses": 6
+    },
+    "findings": [
+      {
+        "code": "clayset-heavy-grain",
+        "guarantee": "set",
+        "hint": "lighten the grain or accept the heavy-grained bundle",
+        "message": "grain 0.12 is heavy; it hides the clay surface the gate measures",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "clayset: 0 error(s), 1 warning(s), clayset_ready=True — SHIPS\nclayset-heavy-grain [warning] grain 0.12 is heavy; it hides the clay surface the gate measures",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "compile_hash": "578306872fcf7e25c7ade1e8c88b6b76b1289be7ce8e8a1c560ab8a712760c4c",
+    "coverage": [
+      0.23323,
+      0.233746,
+      0.231166,
+      0.231166,
+      0.235294,
+      0.236842
+    ],
+    "crawl": {
+      "max": 0.008768,
+      "mean": 0.003797,
+      "probes": 5
+    },
+    "outputs": {
+      "poses": "clay/harbour-wave_poses.csv",
+      "scene": "clay/harbour-wave.clay.json",
+      "sheet": "clay/harbour-wave_sheet.png"
+    },
+    "pieces": 10,
+    "poses": 6,
+    "title": "clayset-harbour-demo"
+  },
+  "sha256": "3c8208b0978fe71c58453ac51dd9e8ef4700d5dc8809fa1221e3450fdeb18484"
+}

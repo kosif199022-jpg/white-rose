@@ -1,0 +1,279 @@
+{
+  "capabilities": 381,
+  "sample_application": {
+    "compile_hash": "f55623e353484eaf30042055c503e2959327dbfa88f18d72725c9040b92b4f3f",
+    "folded": 0,
+    "fps": 12,
+    "frames": 7,
+    "max_jump": 0.05537,
+    "outputs": {
+      "board": "tween/wing_board.png",
+      "frames": "tween/wing_frames.csv",
+      "gif": "tween/wing.gif"
+    },
+    "points": 11,
+    "spacing_ratio": 3.25,
+    "timing": "smooth",
+    "title": "tweenflow-wing-demo"
+  },
+  "sha256": "098a98fd52d1f970a7771eb7fbeb6bad848bb5fb9ae9a1c6dfe0d7d4cd2bcfbb",
+  "tweenflow_failure": {
+    "by_code": {
+      "tweenflow-licence": 1,
+      "tweenflow-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "match",
+        "timing",
+        "jump",
+        "warp",
+        "gif",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "two key drawings, stroke for stroke and point for point; unm",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "in-betweens are really interpolated, linear or smoothstep, a",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "no point teleports: the largest per-frame jump is measured a",
+          "stage": "jump",
+          "status": "covered"
+        },
+        {
+          "note": "the dragged grid warps triangle by triangle; a folded triang",
+          "stage": "warp",
+          "status": "covered"
+        },
+        {
+          "note": "a real animated GIF is written locally and its frame count r",
+          "stage": "gif",
+          "status": "covered"
+        },
+        {
+          "note": "upstream licence unverified: contract-only, no code, sample ",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "interpolation, warp and GIF run locally; no account, no tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "f55623e353484eaf30042055c503e2959327dbfa88f18d72725c9040b92b4f3f",
+      "folded": 0,
+      "frames": 7,
+      "max_jump": 0.05537,
+      "points": 11,
+      "spacing_ratio": 3.25,
+      "tweenflow_ready": false
+    },
+    "findings": [
+      {
+        "code": "tweenflow-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (FrameFlow hackathon lead, upstream licence unverified as Pen documented 2026-12-12; in-betweens from two keys; house pattern contract-only, host outside, no code, text, sample or asset copied)",
+        "severity": "error"
+      },
+      {
+        "code": "tweenflow-local",
+        "guarantee": "local",
+        "hint": "render locally",
+        "message": "renderer 'cloud-tweenflow' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "tweenflow: 2 error(s), 0 warning(s), tweenflow_ready=False — BLOCKED\ntweenflow-licence [error] licence 'MIT' is not contract-only (FrameFlow hackathon lead, upstream licence unverified as Pen documented 2026-12-12; in-betweens from two keys; house pattern contract-only, host outside, no code, text, sample or asset copied)\ntweenflow-local [error] renderer 'cloud-tweenflow' is not local",
+    "tweenflow_ready": false,
+    "tweenflow_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tweenflow_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "match",
+        "timing",
+        "jump",
+        "warp",
+        "gif",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "two key drawings, stroke for stroke and point for point; unm",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "in-betweens are really interpolated, linear or smoothstep, a",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "no point teleports: the largest per-frame jump is measured a",
+          "stage": "jump",
+          "status": "covered"
+        },
+        {
+          "note": "the dragged grid warps triangle by triangle; a folded triang",
+          "stage": "warp",
+          "status": "covered"
+        },
+        {
+          "note": "a real animated GIF is written locally and its frame count r",
+          "stage": "gif",
+          "status": "covered"
+        },
+        {
+          "note": "upstream licence unverified: contract-only, no code, sample ",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "interpolation, warp and GIF run locally; no account, no tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "f55623e353484eaf30042055c503e2959327dbfa88f18d72725c9040b92b4f3f",
+      "folded": 0,
+      "frames": 7,
+      "max_jump": 0.05537,
+      "points": 11,
+      "spacing_ratio": 3.25,
+      "tweenflow_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "tweenflow: 0 error(s), 0 warning(s), tweenflow_ready=True — SHIPS",
+    "tweenflow_ready": true,
+    "tweenflow_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "tweenflow_warnings": {
+    "by_code": {
+      "tweenflow-mock-renderer": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 8,
+      "guarantees": [
+        "match",
+        "timing",
+        "jump",
+        "warp",
+        "gif",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "two key drawings, stroke for stroke and point for point; unm",
+          "stage": "match",
+          "status": "covered"
+        },
+        {
+          "note": "in-betweens are really interpolated, linear or smoothstep, a",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "no point teleports: the largest per-frame jump is measured a",
+          "stage": "jump",
+          "status": "covered"
+        },
+        {
+          "note": "the dragged grid warps triangle by triangle; a folded triang",
+          "stage": "warp",
+          "status": "covered"
+        },
+        {
+          "note": "a real animated GIF is written locally and its frame count r",
+          "stage": "gif",
+          "status": "covered"
+        },
+        {
+          "note": "upstream licence unverified: contract-only, no code, sample ",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "interpolation, warp and GIF run locally; no account, no tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "compile shipped verbatim and hashed",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 8
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "f55623e353484eaf30042055c503e2959327dbfa88f18d72725c9040b92b4f3f",
+      "folded": 0,
+      "frames": 7,
+      "max_jump": 0.05537,
+      "points": 11,
+      "spacing_ratio": 3.25,
+      "tweenflow_ready": true
+    },
+    "findings": [
+      {
+        "code": "tweenflow-mock-renderer",
+        "guarantee": "local",
+        "hint": "declare a real local renderer or accept the mock bundle",
+        "message": "mock renderer declared; the real render path is untested",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "tweenflow: 0 error(s), 1 warning(s), tweenflow_ready=True — SHIPS\ntweenflow-mock-renderer [warning] mock renderer declared; the real render path is untested",
+    "tweenflow_ready": true,
+    "tweenflow_verified": true,
+    "waived": [],
+    "warnings": 1
+  }
+}
