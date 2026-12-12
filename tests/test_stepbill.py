@@ -507,7 +507,7 @@ class StepbillRegistryTests(unittest.TestCase):
                       stepbill.HANDLERS)
         self.assertIn("film.stepbill", stepbill.INFO)
         if "film.stepbill" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 295)
+            self.assertEqual(len(core.HANDLERS), 296)
             plan = core.plan(
                 "فاتورة خطوات إنتاج دفتر مراحل سقوف "
                 "محاولات تكلفة وحدة هدر إعادات "

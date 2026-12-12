@@ -502,7 +502,7 @@ class ToontimeRegistryTests(unittest.TestCase):
         self.assertIn("film.toontime",
                       toontime.INFO)
         if "film.toontime" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 295)
+            self.assertEqual(len(core.HANDLERS), 296)
             plan = core.plan(
                 "توقيت كرتون جدول مراحل ترقب تجاوز "
                 "استقرار تعريض مسافات قوس انضغاط "
