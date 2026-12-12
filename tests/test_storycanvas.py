@@ -561,7 +561,7 @@ class StorycanvasRegistryTests(unittest.TestCase):
         self.assertIn("film.storycanvas",
                       storycanvas.INFO)
         if "film.storycanvas" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 349)
+            self.assertEqual(len(core.HANDLERS), 352)
             plan = core.plan(
                 "كانفس ستوري بورد عقد طوبولوجي "
                 "storycanvas canvas node topological")

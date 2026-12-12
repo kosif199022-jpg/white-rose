@@ -561,7 +561,7 @@ class ThreegateRegistryTests(unittest.TestCase):
         self.assertIn("film.threegate", threegate.HANDLERS)
         self.assertIn("film.threegate", threegate.INFO)
         if "film.threegate" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 349)
+            self.assertEqual(len(core.HANDLERS), 352)
             plan = core.plan(
                 "بوابات مخرج ثلاث بطاقات مفهوم اختيار "
                 "ستوري بورد صوت أولا فحص ذاتي مراجعة "
