@@ -420,7 +420,7 @@ class TracklayRegistrationTests(unittest.TestCase):
         # Parent registers film.tracklay (and one more
         # slice) in core; 222 total after integration.
         self.assertIn("film.tracklay", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 342)
+        self.assertEqual(len(core.HANDLERS), 343)
 
     def test_measure_mode(self):
         payload = bundle()
