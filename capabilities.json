@@ -2,13 +2,13 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 323,
+ "count": 326,
  "groups": {
   "audio": 7,
   "audit": 16,
   "direct": 22,
   "edit": 21,
-  "film": 167,
+  "film": 170,
   "fx": 1,
   "look": 10,
   "media": 1,
@@ -365,6 +365,42 @@
    "external_calls": false,
    "payload_examples": "tests/test_truedoc.py",
    "sample_output": "examples/truedoc_demo.json"
+  },
+  {
+   "id": "film.coedit",
+   "group": "film",
+   "module": "white_rose.coedit",
+   "purpose": "بوابة عقد التحرير المشترك إنسان+وكيل: فاعلان إنسان ووكيل على الأقل، وسجل أفعال واحد بمجالات وتأكيد للمدمّر تحمل كل الأسطح (timeline/text/rest/mcp/cli) بصمته نفسها، وسجل عمليات append-only متسلسل بسلسلة بصمات وسبب لكل عملية والمدمّرة مؤكدة وقابلة للتراجع، ومقاطع تبلّط القطعة منسوبة لآخر عملية، وتسجيل شاشة محلي مبصوم وبموافقة، وتصدير MP4 متحقق الإطارات والبصمة، ومجسات مقطع وفاعل عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (coedit human agent co-edit verb registry surfaces append-only op log hash chain rationale undoable attributed clips local recording verified render captions probes ship auditable shellx-cut)",
+   "inputs": "board{name}, licence, title, actors, verbs, surfaces?, ops?, clips?, duration_s?, fps?, recording?, exports?, verification?, captions?, probes?, rendered? | title+actors+verbs, accepted?",
+   "doc": "حكم film.coedit على حزمة معلنة.\n\nبحمولة فيها title وactors وverbs بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_coedit.py",
+   "sample_output": "examples/coedit_demo.json"
+  },
+  {
+   "id": "film.txedit",
+   "group": "film",
+   "module": "white_rose.txedit",
+   "purpose": "بوابة عقد تحرير النص المفرّغ وتصدير NLE: مصدر محلي محصور ومبصوم، وتفريغ محلي على مستوى الكلمة بمحرك وبصمة نموذج، وقصّ صمت وإعادة ونطاقات كلمات يسمّي الكلمات المزالة بالضبط ولا يقصّ كلمة، ومقاطع خرج تبلط القطعة وتحاسب عن كل ثانية محذوفة، وكل تعديل خطوة قابلة للتراجع بسلسلة بصمات ومؤشر تراجع وإعادة، وتصدير MP4 وFCPXML 1.10 وxmeml ببصمة SRT، وفحص قصّ متحقق بالإطارات والبصمة والجهارة والمقاس، ومجسات كلمة ومقطع عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (txedit transcript editing word cuts silence retake undoable steps FCPXML xmeml NLE export cut check captions probes ship auditable MakeMyClip editor)",
+   "inputs": "board{name}, licence, title, words, segments, source?, transcript?, cuts?, steps?, cursor?, exports?, verification?, captions?, probes?, duration_s?, fps?, rendered? | title+words+segments, accepted?",
+   "doc": "حكم film.txedit على حزمة معلنة.\n\nبحمولة فيها title وwords وsegments بلا\nrendered يُجمَّع العقد هنا أولًا (mode:\n\"measure\")؛ بلا مخرج تُحكم الحزمة كما هي\n(mode: \"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_txedit.py",
+   "sample_output": "examples/txedit_demo.json"
+  },
+  {
+   "id": "film.leasecut",
+   "group": "film",
+   "module": "white_rose.leasecut",
+   "purpose": "بوابة عقد عقدة التحرير والمعاينة والدليل: مقاطع تبلط القطعة على مسارات معروفة، وعقدة تحرير واحدة نشطة في أي لحظة بين إنسان ووكيل مع تولٍّ صريح يسمّي من أخذها ومتى وتاريخ غير متاح للعقود المنتهية، ومقترحات مُصدَّرة تحت العقدة النشطة تزيد إصداراتها المثبتة واحدًا واحدًا بلا قاعدة قديمة ولا تثبيت بلا اعتماد، ومعاينة أمر مبصومة قبل التثبيت تسمّي المقاطع المتأثرة بالضبط، ودليل إطار مُصيَّر ناجح داخل المدى المتأثر قبل التثبيت، وتصدير MP4 مبصوم وتحقق إطارات وبصمة، ومجسات مقطع وحامل عقدة عند زمن تتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (leasecut editing lease takeover versioned proposals command preview rendered frame evidence approval commit captions probes ship auditable CutVoke)",
+   "inputs": "board{name}, licence, title, clips, leases, proposals?, previews?, evidence?, exports?, verification?, captions?, probes?, duration_s?, fps?, initial_version?, current_version?, rendered? | title+clips+leases, accepted?",
+   "doc": "حكم film.leasecut على حزمة معلنة.\n\nبحمولة فيها title وclips وleases بلا rendered\nيُجمَّع العقد هنا أولًا (mode: \"measure\")؛\nبلا مخرج تُحكم الحزمة كما هي (mode:\n\"declared\").",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_leasecut.py",
+   "sample_output": "examples/leasecut_demo.json"
   },
   {
    "id": "film.adplan",
