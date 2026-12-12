@@ -64,7 +64,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1047,13 +1047,7 @@ def bestcut_plan(d):
                       _bestcut_evaluate, d)
 
 
-def bestcut_check(plan):
-    """Validate a bestcut_plan dict; findings are
-    re-derived, never trusted."""
-    return _gate_check("bestcut", "a",
-                       _bestcut_evaluate,
-                       bestcut_coverage, plan)
-
+bestcut_check = _gate_check_fn("bestcut", "a", _bestcut_evaluate, "bestcut_coverage", doc='Validate a bestcut_plan dict; findings are\n    re-derived, never trusted.')
 
 bestcut_report = _gate_report_fn(
     "bestcut", bestcut_check,

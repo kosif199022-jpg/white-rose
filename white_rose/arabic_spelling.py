@@ -32,7 +32,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -390,11 +390,7 @@ def arabic_spell_plan(bundle):
     return plan
 
 
-def arabic_spell_check(plan):
-    """تحقق من dict خطة؛ الملاحظات تُشتق من جديد ولا تُوثق."""
-    return _gate_check("arabic_spell", "an", _evaluate,
-                       arabic_spell_coverage, plan)
-
+arabic_spell_check = _gate_check_fn("arabic_spell", "an", _evaluate, "arabic_spell_coverage", doc='تحقق من dict خطة؛ الملاحظات تُشتق من جديد ولا تُوثق.')
 
 arabic_spell_report = _gate_report_fn(
     "arabic_spell", arabic_spell_check,

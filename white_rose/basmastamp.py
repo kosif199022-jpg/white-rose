@@ -33,7 +33,7 @@ import hashlib
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -476,10 +476,7 @@ def basmastamp_plan(d):
                       _evaluate, d)
 
 
-def basmastamp_check(plan):
-    return _gate_check("basmastamp", "a", _evaluate,
-                       basmastamp_coverage, plan)
-
+basmastamp_check = _gate_check_fn("basmastamp", "a", _evaluate, "basmastamp_coverage")
 
 basmastamp_report = _gate_report_fn(
     "basmastamp", basmastamp_check,

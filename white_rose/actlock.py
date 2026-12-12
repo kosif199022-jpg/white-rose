@@ -63,7 +63,7 @@ import io
 import json
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -1091,13 +1091,7 @@ def actlock_plan(d):
                       _actlock_evaluate, d)
 
 
-def actlock_check(plan):
-    """Validate an :func:`actlock_plan` dict; findings
-    are re-derived, never trusted."""
-    return _gate_check("actlock", "an",
-                       _actlock_evaluate,
-                       actlock_coverage, plan)
-
+actlock_check = _gate_check_fn("actlock", "an", _actlock_evaluate, "actlock_coverage", doc='Validate an :func:`actlock_plan` dict; findings\n    are re-derived, never trusted.')
 
 actlock_report = _gate_report_fn(
     "actlock", actlock_check,

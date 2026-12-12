@@ -30,7 +30,7 @@ from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import \
     gate_accepted_list as \
     _gate_accepted_list
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
     gate_apply_accepted as _gate_apply_accepted
@@ -378,11 +378,7 @@ def caption_qa_plan(bundle):
     return plan
 
 
-def caption_qa_check(plan):
-    """تحقق من dict خطة؛ الملاحظات تُشتق من جديد ولا تُوثق."""
-    return _gate_check("caption_qa", "a", _evaluate,
-                       caption_qa_coverage, plan)
-
+caption_qa_check = _gate_check_fn("caption_qa", "a", _evaluate, "caption_qa_coverage", doc='تحقق من dict خطة؛ الملاحظات تُشتق من جديد ولا تُوثق.')
 
 caption_qa_report = _gate_report_fn(
     "caption_qa", caption_qa_check,

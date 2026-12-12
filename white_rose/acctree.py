@@ -42,7 +42,7 @@ import json
 from decimal import Decimal, InvalidOperation
 
 from .gate_report import gate_plan as _gate_plan
-from .gate_report import gate_check as _gate_check
+from .gate_report import gate_check_fn as _gate_check_fn
 from .gate_report import gate_report_fn as _gate_report_fn
 from .gate_report import gate_text_fn as _gate_text_fn
 from .gate_report import \
@@ -495,13 +495,7 @@ def accttree_plan(d):
                       _accttree_evaluate, d)
 
 
-def accttree_check(plan):
-    """تتحقق من قاموس :func:`accttree_plan`؛
-    النتائج تُشتق من جديد ولا تُوثق."""
-    return _gate_check("accttree", "an",
-                       _accttree_evaluate,
-                       accttree_coverage, plan)
-
+accttree_check = _gate_check_fn("accttree", "an", _accttree_evaluate, "accttree_coverage", doc='تتحقق من قاموس :func:`accttree_plan`؛\n    النتائج تُشتق من جديد ولا تُوثق.')
 
 accttree_report = _gate_report_fn(
     "accttree", accttree_check,
