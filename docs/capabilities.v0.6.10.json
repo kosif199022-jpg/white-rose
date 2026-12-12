@@ -63,6 +63,13 @@
   "external_calls": false
  },
  {
+  "id": "film.tackdiff",
+  "purpose": "بوابة فرق تعديلات الوكيل: نقطة استعادة قبل الجلسة قابلة للاسترجاع بنقرة، وفرق خط زمني مضاف/محذوف/معدَّل بتفصيل قبل/بعد ومديات متأثرة مدمجة وتغطية مقاسة، وكل تعديل في سجل التراجع، وقرار اعتماد الكل أو إلغاء الكل، ودبابيس ملاحظة/سؤال/مشكلة على مديات زمنية، وموتيفات حتمية إطارًا بإطار، ومجسّات تعديل/دبوس نشط عند زمن تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (tackdiff agent edit diff checkpoint approve revert tacks motifs undo ship auditable)",
+  "inputs": "board{name}, licence, title, checkpoint, edits, duration_s, fps?, tacks?, motifs?, decision?, export_claimed?, probes?, captions?, rendered? | title+checkpoint+edits+duration_s, accepted?",
+  "status": "implemented_unverified",
+  "external_calls": false
+ },
+ {
   "id": "film.threegate",
   "purpose": "بوابة بوابات المخرج الثلاث: بطاقات مفهوم 2-3 باختيار واحد يحسم الفكرة والشكل والخطّاف قبل الكود، وستوري بورد بإطار مفتاحي ومأخذ لكل لقطة وبوابة ثانية شرطية فوق 90 ثانية أو 3D ثقيل أو خدمة مدفوعة، وصوت أولًا تعلَّق عليه بدايات اللقطات بتعليق مقاس، وفحص ذاتي 20 نقطة بإصلاح مسمّى ومراجعة سياق جديد 8 محاور، وبوابة مسودة بورقة اتصال وأقل ما يعجب أو 2-3 نسخ، ومجسّات لقطة نشطة عند زمن تُتحقق ضد المحسوب، وورقة PNG وأشرطة SVG وفصول وبيان وتصدير JSON وCSV قبل الشحن (threegate three director gates concept cards storyboard sound first self-check review draft ship auditable)",
   "inputs": "board{name}, licence, title, cards, shots, duration_s, fps?, cues?, sound_first?, heavy_3d?, paid_service?, gate2_approved?, checks?, review?, draft?, probes?, captions?, rendered? | title+cards+shots+duration_s, accepted?",
