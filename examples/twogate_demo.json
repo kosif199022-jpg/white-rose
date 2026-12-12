@@ -1,0 +1,515 @@
+{
+ "capabilities": 367,
+ "sample_application": {
+  "beat_rows": [
+   {
+    "carrier_from": "dot",
+    "carrier_to": "crescent",
+    "duration_s": 4.0,
+    "end_s": 4.0,
+    "hash": "99dbb7c3f55914789c5f7164c7fa7dabadb639a5f33aa2ca869806d17d343adf",
+    "name": "hook",
+    "start_s": 0.0,
+    "transform": "grow",
+    "transition": "morph"
+   },
+   {
+    "carrier_from": "crescent",
+    "carrier_to": "word",
+    "duration_s": 6.0,
+    "end_s": 10.0,
+    "hash": "3702b54010de5cd304fa17b81c7a32f69f874960d9a744ba60573b81e6b73311",
+    "name": "word",
+    "start_s": 4.0,
+    "transform": "write",
+    "transition": "trace"
+   },
+   {
+    "carrier_from": "word",
+    "carrier_to": "lantern",
+    "duration_s": 6.0,
+    "end_s": 16.0,
+    "hash": "53b89f5cca2b1bf9d495b23bec5304472e91bf13c02bfd20ff9deacc034cc861",
+    "name": "lantern",
+    "start_s": 10.0,
+    "transform": "become",
+    "transition": "unfold"
+   },
+   {
+    "carrier_from": "lantern",
+    "carrier_to": "dome",
+    "duration_s": 4.0,
+    "end_s": 20.0,
+    "hash": "eb3189cf372500ebaef0004c3f8395c423c92d3c56f1eea6081fb6d66fc53f9d",
+    "name": "dome",
+    "start_s": 16.0,
+    "transform": "unfold",
+    "transition": "orbit"
+   },
+   {
+    "carrier_from": "dome",
+    "carrier_to": "hands",
+    "duration_s": 4.0,
+    "end_s": 24.0,
+    "hash": "fd78980c1f93385c21e5f34eb3f0aae42d5fe703b0053742fc10358a23e2a426",
+    "name": "hands",
+    "start_s": 20.0,
+    "transform": "morph",
+    "transition": "morph"
+   }
+  ],
+  "beats": [
+   {
+    "carrier_from": "dot",
+    "carrier_to": "crescent",
+    "end_s": 4.0,
+    "name": "hook",
+    "start_s": 0.0,
+    "transform": "grow",
+    "transition": "morph"
+   },
+   {
+    "carrier_from": "crescent",
+    "carrier_to": "word",
+    "end_s": 10.0,
+    "name": "word",
+    "start_s": 4.0,
+    "transform": "write",
+    "transition": "trace"
+   },
+   {
+    "carrier_from": "word",
+    "carrier_to": "lantern",
+    "end_s": 16.0,
+    "name": "lantern",
+    "start_s": 10.0,
+    "transform": "become",
+    "transition": "unfold"
+   },
+   {
+    "carrier_from": "lantern",
+    "carrier_to": "dome",
+    "end_s": 20.0,
+    "name": "dome",
+    "start_s": 16.0,
+    "transform": "unfold",
+    "transition": "orbit"
+   },
+   {
+    "carrier_from": "dome",
+    "carrier_to": "hands",
+    "end_s": 24.0,
+    "name": "hands",
+    "start_s": 20.0,
+    "transform": "morph",
+    "transition": "morph"
+   }
+  ],
+  "height": 960,
+  "kind": "twogate-compile",
+  "render_sha256": "e8411b9f28d88d2d40c341db71375acf8cadbacd7a0a589ea47ce3ec8417e023",
+  "session": {
+   "animatic": {
+    "at": 200,
+    "critic_pass": true,
+    "duration_s": 24.0,
+    "height": 960,
+    "qa_pass": true,
+    "sound_mix_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "width": 540
+   },
+   "brief": {
+    "aspect": "9:16",
+    "duration_s": 24.0,
+    "kind": "dua",
+    "mode": "full"
+   },
+   "concept": {
+    "bpm": 60,
+    "camera_path": "slow push-in, one shot",
+    "carrier": "crescent of light",
+    "design": {
+     "easing": {
+      "value": "ease-in-out",
+      "why": "no slide-deck snap"
+     },
+     "light": {
+      "value": "soft glow",
+      "why": "carrier reads as light"
+     },
+     "palette": {
+      "value": "deep indigo + gold",
+      "why": "night dua calm"
+     },
+     "type": {
+      "value": "Amiri bold",
+      "why": "Arabic first"
+     }
+    }
+   },
+   "gate1": {
+    "approved": true,
+    "approved_at": 100
+   },
+   "gate2": {
+    "approved": true,
+    "approved_at": 300
+   },
+   "model_sha256": "f50f530d7ccda975406d99841a1027ae3fd0cb090fde41181413d169f1e5f04b",
+   "render": {
+    "at": 400,
+    "backend": "local",
+    "cloud": false,
+    "fps": 30,
+    "frames": 720,
+    "height": 1920,
+    "local": true,
+    "paid": false,
+    "width": 1080
+   },
+   "style_frames": [
+    {
+     "beat": "hook",
+     "quality": "final",
+     "sha256": "94d9aa9cb60f627c9711b8d6bb436b9df55d26be8f7d5bbd261b829eda8f8eb7",
+     "time_s": 2.0
+    },
+    {
+     "beat": "word",
+     "quality": "final",
+     "sha256": "0064340832c76169b39a7faace9405d12d4270dc01a6a51f0c88cee57b1692e8",
+     "time_s": 7.0
+    },
+    {
+     "beat": "lantern",
+     "quality": "final",
+     "sha256": "73749b8b9191b22b0df7c820577c54c1c915958d7caeeb6b46f2e7d80be0bcd1",
+     "time_s": 13.0
+    },
+    {
+     "beat": "dome",
+     "quality": "final",
+     "sha256": "afb3522c1904df91502b50424cd66bc05f409b9f59d5b4581a99d043dbc65f44",
+     "time_s": 18.0
+    }
+   ]
+  },
+  "sha256": "8f72aa1ec007d6223b4ce7eb41ec84e126eba024b6b5011af447813b74c9e582",
+  "stats": {
+   "beats": 5,
+   "bpm": 60.0,
+   "duration_s": 24.0,
+   "fps": 30.0,
+   "frames": 720,
+   "mode": "full",
+   "problems": {
+    "animatic": [],
+    "beats": [],
+    "brief": [],
+    "carrier": [],
+    "concept": [],
+    "gate1": [],
+    "gate2": [],
+    "render": []
+   },
+   "style_frames": 4,
+   "transform_share": 1.0,
+   "twogate_ready": true
+  },
+  "title": "twogate-dua-kinetic",
+  "width": 540
+ },
+ "sha256": "5222788b063853587d0f1faa31677b7e9ea65a487068750e1ef146211a4a0fd7",
+ "twogate_failure": {
+  "by_code": {
+   "twogate-licence": 1,
+   "twogate-render": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "brief",
+    "concept",
+    "beats",
+    "carrier",
+    "gate1",
+    "animatic",
+    "gate2",
+    "render",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "10-120 s, aspect 9:16/16:9/1:1, known kind, mode full or ske",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "carrier, camera path and a design file (palette/type/light/e",
+     "stage": "concept",
+     "status": "covered"
+    },
+    {
+     "note": "at least four beats tiling the duration, starts on the music",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "anti-slideshow recomputed: at least 70% of beats transform t",
+     "stage": "carrier",
+     "status": "covered"
+    },
+    {
+     "note": "3-5 style frames at final quality inside their beats, hashes",
+     "stage": "gate1",
+     "status": "covered"
+    },
+    {
+     "note": "half the final size, real sound mix hash, full duration, aut",
+     "stage": "animatic",
+     "status": "covered"
+    },
+    {
+     "note": "approved after the animatic and before the final render (ful",
+     "stage": "gate2",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid final at 1080-class size, fps in 24/25/30/60, f",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed; model hash recom",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "beats": 5,
+   "duration_s": 24.0,
+   "frames": 719,
+   "style_frames": 4,
+   "transform_share": 1.0,
+   "twogate_ready": false
+  },
+  "findings": [
+   {
+    "code": "twogate-licence",
+    "guarantee": "declared",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (bypshkn/emaki, MIT verified 2026-12-12; style-frame gate, half-size animatic with real sound, second gate, one continuous carrier shot, sketch mode; house pattern contract-only, host renderer outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "twogate-render",
+    "guarantee": "render",
+    "hint": "local unpaid 1080-class final, frames and model hash recomputed",
+    "message": "render problems ['bad-final-frames']",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "twogate: 2 error(s), 0 warning(s), twogate_ready=False — BLOCKED\ntwogate-licence [error] licence 'MIT' is not contract-only (bypshkn/emaki, MIT verified 2026-12-12; style-frame gate, half-size animatic with real sound, second gate, one continuous carrier shot, sketch mode; house pattern contract-only, host renderer outside, no code or text copied)\ntwogate-render [error] render problems ['bad-final-frames']",
+  "twogate_ready": false,
+  "twogate_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "twogate_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "brief",
+    "concept",
+    "beats",
+    "carrier",
+    "gate1",
+    "animatic",
+    "gate2",
+    "render",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "10-120 s, aspect 9:16/16:9/1:1, known kind, mode full or ske",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "carrier, camera path and a design file (palette/type/light/e",
+     "stage": "concept",
+     "status": "covered"
+    },
+    {
+     "note": "at least four beats tiling the duration, starts on the music",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "anti-slideshow recomputed: at least 70% of beats transform t",
+     "stage": "carrier",
+     "status": "covered"
+    },
+    {
+     "note": "3-5 style frames at final quality inside their beats, hashes",
+     "stage": "gate1",
+     "status": "covered"
+    },
+    {
+     "note": "half the final size, real sound mix hash, full duration, aut",
+     "stage": "animatic",
+     "status": "covered"
+    },
+    {
+     "note": "approved after the animatic and before the final render (ful",
+     "stage": "gate2",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid final at 1080-class size, fps in 24/25/30/60, f",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed; model hash recom",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 5,
+   "duration_s": 24.0,
+   "frames": 720,
+   "style_frames": 4,
+   "transform_share": 1.0,
+   "twogate_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "twogate: 0 error(s), 0 warning(s), twogate_ready=True — SHIPS",
+  "twogate_ready": true,
+  "twogate_verified": true,
+  "waived": [],
+  "warnings": 0
+ },
+ "twogate_warnings": {
+  "by_code": {
+   "twogate-sketch-mode": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "declared",
+    "brief",
+    "concept",
+    "beats",
+    "carrier",
+    "gate1",
+    "animatic",
+    "gate2",
+    "render",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "title and contract-only licence declared; a claimed non-cont",
+     "stage": "declared",
+     "status": "covered"
+    },
+    {
+     "note": "10-120 s, aspect 9:16/16:9/1:1, known kind, mode full or ske",
+     "stage": "brief",
+     "status": "covered"
+    },
+    {
+     "note": "carrier, camera path and a design file (palette/type/light/e",
+     "stage": "concept",
+     "status": "covered"
+    },
+    {
+     "note": "at least four beats tiling the duration, starts on the music",
+     "stage": "beats",
+     "status": "covered"
+    },
+    {
+     "note": "anti-slideshow recomputed: at least 70% of beats transform t",
+     "stage": "carrier",
+     "status": "covered"
+    },
+    {
+     "note": "3-5 style frames at final quality inside their beats, hashes",
+     "stage": "gate1",
+     "status": "covered"
+    },
+    {
+     "note": "half the final size, real sound mix hash, full duration, aut",
+     "stage": "animatic",
+     "status": "covered"
+    },
+    {
+     "note": "approved after the animatic and before the final render (ful",
+     "stage": "gate2",
+     "status": "covered"
+    },
+    {
+     "note": "local unpaid final at 1080-class size, fps in 24/25/30/60, f",
+     "stage": "render",
+     "status": "covered"
+    },
+    {
+     "note": "the compile is shipped verbatim and hashed; model hash recom",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "beats": 5,
+   "duration_s": 24.0,
+   "frames": 720,
+   "style_frames": 4,
+   "transform_share": 1.0,
+   "twogate_ready": true
+  },
+  "findings": [
+   {
+    "code": "twogate-sketch-mode",
+    "guarantee": "gate2",
+    "hint": "run full mode before the final render",
+    "message": "sketch mode skips both approval gates; the look and animatic are unapproved",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "twogate: 0 error(s), 1 warning(s), twogate_ready=True — SHIPS\ntwogate-sketch-mode [warning] sketch mode skips both approval gates; the look and animatic are unapproved",
+  "twogate_ready": true,
+  "twogate_verified": true,
+  "waived": [],
+  "warnings": 1
+ }
+}

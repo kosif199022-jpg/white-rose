@@ -1,0 +1,440 @@
+{
+ "capabilities": 367,
+ "comicdrama_failure": {
+  "by_code": {
+   "comicdrama-licence": 1,
+   "comicdrama-mock": 1
+  },
+  "comicdrama_ready": false,
+  "comicdrama_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "handoff",
+    "bible",
+    "audit",
+    "mock",
+    "frame",
+    "voice",
+    "budget",
+    "season",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "role chain in declared order, each handoff hash-chained to t",
+     "stage": "handoff",
+     "status": "covered"
+    },
+    {
+     "note": "every shot character matches the locked character-bible trai",
+     "stage": "bible",
+     "status": "covered"
+    },
+    {
+     "note": "vision-audit scores: shots below the floor are queued for re",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "mock/placeholder artifacts are labelled mock and can never s",
+     "stage": "mock",
+     "status": "covered"
+    },
+    {
+     "note": "rendered frame size equals the declared frame exactly (9:16 ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "per-character voice fingerprint recomputed from the lines; t",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "per-scene shot/emotion budget sums exactly to the declared t",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "novel chapters split into episodes by word budget with no ch",
+     "stage": "season",
+     "status": "covered"
+    },
+    {
+     "note": "every stage provider is local or mock; a cloud/paid provider",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 2,
+  "facts": {
+   "comicdrama_ready": false,
+   "compile_hash": "5e3571d08af075bd7851d6f94151efb41c3789f61e61f926fbce84a1c4fde3e5",
+   "duration_s": 13.0,
+   "episodes": 3,
+   "shots": 4,
+   "voices": 2
+  },
+  "findings": [
+   {
+    "code": "comicdrama-licence",
+    "guarantee": "local",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (ChrisChen667788/wind-comic, MIT as Pen documented 2026-12-12; multi-agent short-drama handoffs, character bible, vision-audit retry, mock labelling, frame contract, season split, voice fingerprints, per-scene budget; house pattern contract-only, host agents/providers outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "comicdrama-mock",
+    "guarantee": "mock",
+    "hint": "do not ship mock as final",
+    "message": "mock artifact cannot ship as final",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "comicdrama: 2 error(s), 0 warning(s), comicdrama_ready=False — BLOCKED\ncomicdrama-licence [error] licence 'MIT' is not contract-only (ChrisChen667788/wind-comic, MIT as Pen documented 2026-12-12; multi-agent short-drama handoffs, character bible, vision-audit retry, mock labelling, frame contract, season split, voice fingerprints, per-scene budget; house pattern contract-only, host agents/providers outside, no code or text copied)\ncomicdrama-mock [error] mock artifact cannot ship as final",
+  "waived": [],
+  "warnings": 0
+ },
+ "comicdrama_success": {
+  "by_code": {},
+  "comicdrama_ready": true,
+  "comicdrama_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "handoff",
+    "bible",
+    "audit",
+    "mock",
+    "frame",
+    "voice",
+    "budget",
+    "season",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "role chain in declared order, each handoff hash-chained to t",
+     "stage": "handoff",
+     "status": "covered"
+    },
+    {
+     "note": "every shot character matches the locked character-bible trai",
+     "stage": "bible",
+     "status": "covered"
+    },
+    {
+     "note": "vision-audit scores: shots below the floor are queued for re",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "mock/placeholder artifacts are labelled mock and can never s",
+     "stage": "mock",
+     "status": "covered"
+    },
+    {
+     "note": "rendered frame size equals the declared frame exactly (9:16 ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "per-character voice fingerprint recomputed from the lines; t",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "per-scene shot/emotion budget sums exactly to the declared t",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "novel chapters split into episodes by word budget with no ch",
+     "stage": "season",
+     "status": "covered"
+    },
+    {
+     "note": "every stage provider is local or mock; a cloud/paid provider",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "comicdrama_ready": true,
+   "compile_hash": "b6a32f5d049d128a250e118f76bf7c92ca81a1ea4deb6c1f82cbbe31a80bda35",
+   "duration_s": 13.0,
+   "episodes": 3,
+   "shots": 4,
+   "voices": 2
+  },
+  "findings": [],
+  "ok": true,
+  "text": "comicdrama: 0 error(s), 0 warning(s), comicdrama_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "comicdrama_warnings": {
+  "by_code": {
+   "comicdrama-no-chapters": 1
+  },
+  "comicdrama_ready": true,
+  "comicdrama_verified": true,
+  "complete": true,
+  "coverage": {
+   "enforced": 10,
+   "guarantees": [
+    "handoff",
+    "bible",
+    "audit",
+    "mock",
+    "frame",
+    "voice",
+    "budget",
+    "season",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "role chain in declared order, each handoff hash-chained to t",
+     "stage": "handoff",
+     "status": "covered"
+    },
+    {
+     "note": "every shot character matches the locked character-bible trai",
+     "stage": "bible",
+     "status": "covered"
+    },
+    {
+     "note": "vision-audit scores: shots below the floor are queued for re",
+     "stage": "audit",
+     "status": "covered"
+    },
+    {
+     "note": "mock/placeholder artifacts are labelled mock and can never s",
+     "stage": "mock",
+     "status": "covered"
+    },
+    {
+     "note": "rendered frame size equals the declared frame exactly (9:16 ",
+     "stage": "frame",
+     "status": "covered"
+    },
+    {
+     "note": "per-character voice fingerprint recomputed from the lines; t",
+     "stage": "voice",
+     "status": "covered"
+    },
+    {
+     "note": "per-scene shot/emotion budget sums exactly to the declared t",
+     "stage": "budget",
+     "status": "covered"
+    },
+    {
+     "note": "novel chapters split into episodes by word budget with no ch",
+     "stage": "season",
+     "status": "covered"
+    },
+    {
+     "note": "every stage provider is local or mock; a cloud/paid provider",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 10
+  },
+  "errors": 0,
+  "facts": {
+   "comicdrama_ready": true,
+   "compile_hash": "de623aa05a8d7dad2d920d5903d260bd5476c160d4444e2258c7b717a2b0735f",
+   "duration_s": 13.0,
+   "episodes": 0,
+   "shots": 4,
+   "voices": 2
+  },
+  "findings": [
+   {
+    "code": "comicdrama-no-chapters",
+    "guarantee": "season",
+    "hint": "declare chapters or accept the single-piece bundle",
+    "message": "bundle declares no chapters; the season split path is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "comicdrama: 0 error(s), 1 warning(s), comicdrama_ready=True — SHIPS\ncomicdrama-no-chapters [warning] bundle declares no chapters; the season split path is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "audit": {
+   "blocked": [],
+   "floor": 70,
+   "max_attempts": 3,
+   "ok": true,
+   "retry": []
+  },
+  "bible_hash": "6bdae16fee32ffe3d691e9288ab37304800eadfc3e391f7f8a9fd4d8e67db672",
+  "budget": {
+   "emotion": 1.5,
+   "ok": true,
+   "shots": 4
+  },
+  "compile_hash": "b6a32f5d049d128a250e118f76bf7c92ca81a1ea4deb6c1f82cbbe31a80bda35",
+  "drift": {
+   "max_drift": 0.0,
+   "offenders": [],
+   "ok": true
+  },
+  "duration_s": 13.0,
+  "episodes": [
+   {
+    "chapters": [
+     "ch1"
+    ],
+    "words": 3200
+   },
+   {
+    "chapters": [
+     "ch2",
+     "ch3"
+    ],
+    "words": 6900
+   },
+   {
+    "chapters": [
+     "ch4"
+    ],
+    "words": 3900
+   }
+  ],
+  "floor": 70,
+  "frame": [
+   1080,
+   1920
+  ],
+  "handoff": [
+   {
+    "hash": "8fc2287b823ed9779ffed1be1a7d858e52a8725909c3902afe17c175240cfbee",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "provider": "local",
+    "role": "writer",
+    "summary": "writer stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "a8fb77e1f117a262c3d2e4c44b052aca880df5d2700f7dfe74a0567bc7e1668b",
+    "prev": "8fc2287b823ed9779ffed1be1a7d858e52a8725909c3902afe17c175240cfbee",
+    "provider": "local",
+    "role": "director",
+    "summary": "director stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "1581e77cb7b2746d7f54907e005b70234bd770438f61f19e42f89e2c53d8f6c2",
+    "prev": "a8fb77e1f117a262c3d2e4c44b052aca880df5d2700f7dfe74a0567bc7e1668b",
+    "provider": "local",
+    "role": "style",
+    "summary": "style stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "9fb4e1d320b719a953fe5617ddf0939ffd638d71d12381b93377d1c7ca07ab68",
+    "prev": "1581e77cb7b2746d7f54907e005b70234bd770438f61f19e42f89e2c53d8f6c2",
+    "provider": "local",
+    "role": "character",
+    "summary": "character stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "66a5896d0fb074b3f5c51b2185a622504c0cabab04a954585dbaf375e284c981",
+    "prev": "9fb4e1d320b719a953fe5617ddf0939ffd638d71d12381b93377d1c7ca07ab68",
+    "provider": "local",
+    "role": "scene",
+    "summary": "scene stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "1d6f3de1671d571586967064b5397baed985729a6dfe5cf7210600ab48a5b223",
+    "prev": "66a5896d0fb074b3f5c51b2185a622504c0cabab04a954585dbaf375e284c981",
+    "provider": "local",
+    "role": "storyboard",
+    "summary": "storyboard stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "0f788ba6ef403e0432404c4378f41211b1ac5b33456c75c9d8171ad708bf7635",
+    "prev": "1d6f3de1671d571586967064b5397baed985729a6dfe5cf7210600ab48a5b223",
+    "provider": "local",
+    "role": "video",
+    "summary": "video stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "f08f9f32900efbd1bd377e58606de0ac8b359763048ce5e1d37d8c53d56be01c",
+    "prev": "0f788ba6ef403e0432404c4378f41211b1ac5b33456c75c9d8171ad708bf7635",
+    "provider": "local",
+    "role": "tts",
+    "summary": "tts stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "3abfd7825010a96596e9836c4a37a4bb7410f93a425552692ae677196d86b33d",
+    "prev": "f08f9f32900efbd1bd377e58606de0ac8b359763048ce5e1d37d8c53d56be01c",
+    "provider": "local",
+    "role": "lipsync",
+    "summary": "lipsync stage for comicdrama-lantern-demo"
+   },
+   {
+    "hash": "bad9cf850ad088dc59d0319b3bf07159feff9a6df773cf90e6c041ecad5ff222",
+    "prev": "3abfd7825010a96596e9836c4a37a4bb7410f93a425552692ae677196d86b33d",
+    "provider": "local",
+    "role": "editor",
+    "summary": "editor stage for comicdrama-lantern-demo"
+   }
+  ],
+  "label": "final",
+  "max_attempts": 3,
+  "mock": false,
+  "premise": "Two friends walk home by lantern light before dawn.",
+  "rendered": [
+   1080,
+   1920
+  ],
+  "shots": 4,
+  "title": "comicdrama-lantern-demo",
+  "voices": {
+   "boy": {
+    "avg_words": 5.0,
+    "lines": 2,
+    "punct_per_line": 1.0,
+    "question_share": 0.0
+   },
+   "girl": {
+    "avg_words": 5.0,
+    "lines": 2,
+    "punct_per_line": 2.0,
+    "question_share": 0.5
+   }
+  }
+ },
+ "sha256": "0e11d74cacdda16b2062528afd2d114e59cf534b0cc07e1393fa97483a00497b"
+}

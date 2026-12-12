@@ -1,0 +1,487 @@
+{
+ "capabilities": 367,
+ "sample_application": {
+  "compile_hash": "10184146c10b9ef6c635da218e9781cf08882b544c7eb59f6cc1b69b512ffc09",
+  "duration_s": 14.21,
+  "joins": [
+   {
+    "closing_shown": [
+     "lantern-glow",
+     "harbour-line"
+    ],
+    "from": "hook",
+    "gap_s": 0.0,
+    "opening_inherits": [
+     "lantern-glow",
+     "harbour-line"
+    ],
+    "seamless": true,
+    "to": "turn"
+   },
+   {
+    "closing_shown": [
+     "boat-lights",
+     "light-bloom"
+    ],
+    "from": "turn",
+    "gap_s": 0.0,
+    "opening_inherits": [
+     "boat-lights",
+     "light-bloom"
+    ],
+    "seamless": true,
+    "to": "close"
+   }
+  ],
+  "providers": {
+   "render": "ffmpeg",
+   "voice": "local"
+  },
+  "sections": [
+   {
+    "cues": [
+     {
+      "at": 0.46,
+      "element": "lantern-glow",
+      "word": "lantern"
+     },
+     {
+      "at": 3.11,
+      "element": "harbour-line",
+      "word": "harbour"
+     }
+    ],
+    "end": 4.64,
+    "id": "hook",
+    "inherits": [],
+    "sfx": [
+     {
+      "at": 0.41,
+      "name": "soft-chime"
+     }
+    ],
+    "start": 0.0,
+    "words": [
+     {
+      "end": 0.35,
+      "start": 0.0,
+      "text": "a"
+     },
+     {
+      "end": 0.94,
+      "start": 0.41,
+      "text": "lantern"
+     },
+     {
+      "end": 1.47,
+      "start": 1.0,
+      "text": "wakes"
+     },
+     {
+      "end": 2.0,
+      "start": 1.53,
+      "text": "above"
+     },
+     {
+      "end": 2.47,
+      "start": 2.06,
+      "text": "the"
+     },
+     {
+      "end": 3.0,
+      "start": 2.53,
+      "text": "quiet"
+     },
+     {
+      "end": 3.59,
+      "start": 3.06,
+      "text": "harbour"
+     },
+     {
+      "end": 4.18,
+      "start": 3.65,
+      "text": "tonight"
+     }
+    ]
+   },
+   {
+    "cues": [
+     {
+      "at": 5.72,
+      "element": "boat-lights",
+      "word": "boat"
+     },
+     {
+      "at": 8.78,
+      "element": "light-bloom",
+      "word": "light"
+     }
+    ],
+    "end": 9.66,
+    "id": "turn",
+    "inherits": [
+     "lantern-glow",
+     "harbour-line"
+    ],
+    "sfx": [
+     {
+      "at": 5.67,
+      "name": "paper-pop"
+     }
+    ],
+    "start": 4.64,
+    "words": [
+     {
+      "end": 5.08,
+      "start": 4.64,
+      "text": "then"
+     },
+     {
+      "end": 5.61,
+      "start": 5.14,
+      "text": "every"
+     },
+     {
+      "end": 6.11,
+      "start": 5.67,
+      "text": "boat"
+     },
+     {
+      "end": 6.7,
+      "start": 6.17,
+      "text": "answers"
+     },
+     {
+      "end": 7.2,
+      "start": 6.76,
+      "text": "with"
+     },
+     {
+      "end": 7.67,
+      "start": 7.26,
+      "text": "its"
+     },
+     {
+      "end": 8.14,
+      "start": 7.73,
+      "text": "own"
+     },
+     {
+      "end": 8.67,
+      "start": 8.2,
+      "text": "small"
+     },
+     {
+      "end": 9.2,
+      "start": 8.73,
+      "text": "light"
+     }
+    ]
+   },
+   {
+    "cues": [
+     {
+      "at": 11.18,
+      "element": "shore-wide",
+      "word": "shore"
+     }
+    ],
+    "end": 14.21,
+    "id": "close",
+    "inherits": [
+     "boat-lights",
+     "light-bloom"
+    ],
+    "sfx": [
+     {
+      "at": 12.66,
+      "name": "warm-swell"
+     }
+    ],
+    "start": 9.66,
+    "words": [
+     {
+      "end": 10.07,
+      "start": 9.66,
+      "text": "and"
+     },
+     {
+      "end": 10.54,
+      "start": 10.13,
+      "text": "the"
+     },
+     {
+      "end": 11.07,
+      "start": 10.6,
+      "text": "whole"
+     },
+     {
+      "end": 11.6,
+      "start": 11.13,
+      "text": "shore"
+     },
+     {
+      "end": 12.16,
+      "start": 11.66,
+      "text": "learns"
+     },
+     {
+      "end": 12.6,
+      "start": 12.22,
+      "text": "to"
+     },
+     {
+      "end": 13.13,
+      "start": 12.66,
+      "text": "shine"
+     },
+     {
+      "end": 13.75,
+      "start": 13.19,
+      "text": "together"
+     }
+    ]
+   }
+  ],
+  "title": "wordsect-lantern-demo"
+ },
+ "sha256": "d48d1b5d031da4a30c469b1026a07584bb94b75d163f13088cba4adedeb6ba16",
+ "wordsect_failure": {
+  "by_code": {
+   "wordsect-licence": 1,
+   "wordsect-local": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "words",
+    "cues",
+    "pure",
+    "join",
+    "sfx",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "narration words are ordered, non-overlapping and tile each s",
+     "stage": "words",
+     "status": "covered"
+    },
+    {
+     "note": "every visual cue lands inside its named word's span, so visu",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "frame state is a pure function of time: frames re-evaluated ",
+     "stage": "pure",
+     "status": "covered"
+    },
+    {
+     "note": "each section opens from the exact closing frame state of the",
+     "stage": "join",
+     "status": "covered"
+    },
+    {
+     "note": "sound cues align to a word start within tolerance",
+     "stage": "sfx",
+     "status": "covered"
+    },
+    {
+     "note": "voice and render providers are local or mock; paid voice ser",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 2,
+  "facts": {
+   "compile_hash": "d024ec89a0d3ae4b4f1bc1c1d87f6aa327fc631e8db42d8ab49f03fc8a6f3d27",
+   "duration_s": 14.21,
+   "joins": 2,
+   "sections": 3,
+   "words": 25,
+   "wordsect_ready": false
+  },
+  "findings": [
+   {
+    "code": "wordsect-licence",
+    "guarantee": "local",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (kineticvideo/kinetic-skill, MIT as Pen documented 2026-12-12; word-timed sections, seamless joins, pure render functions; house pattern contract-only, paid voice services outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "wordsect-local",
+    "guarantee": "local",
+    "hint": "use a local or mock provider",
+    "message": "voice provider 'paid-cloud' is not local",
+    "severity": "error"
+   }
+  ],
+  "ok": false,
+  "text": "wordsect: 2 error(s), 0 warning(s), wordsect_ready=False — BLOCKED\nwordsect-licence [error] licence 'MIT' is not contract-only (kineticvideo/kinetic-skill, MIT as Pen documented 2026-12-12; word-timed sections, seamless joins, pure render functions; house pattern contract-only, paid voice services outside, no code or text copied)\nwordsect-local [error] voice provider 'paid-cloud' is not local",
+  "waived": [],
+  "warnings": 0,
+  "wordsect_ready": false,
+  "wordsect_verified": true
+ },
+ "wordsect_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "words",
+    "cues",
+    "pure",
+    "join",
+    "sfx",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "narration words are ordered, non-overlapping and tile each s",
+     "stage": "words",
+     "status": "covered"
+    },
+    {
+     "note": "every visual cue lands inside its named word's span, so visu",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "frame state is a pure function of time: frames re-evaluated ",
+     "stage": "pure",
+     "status": "covered"
+    },
+    {
+     "note": "each section opens from the exact closing frame state of the",
+     "stage": "join",
+     "status": "covered"
+    },
+    {
+     "note": "sound cues align to a word start within tolerance",
+     "stage": "sfx",
+     "status": "covered"
+    },
+    {
+     "note": "voice and render providers are local or mock; paid voice ser",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "10184146c10b9ef6c635da218e9781cf08882b544c7eb59f6cc1b69b512ffc09",
+   "duration_s": 14.21,
+   "joins": 2,
+   "sections": 3,
+   "words": 25,
+   "wordsect_ready": true
+  },
+  "findings": [],
+  "ok": true,
+  "text": "wordsect: 0 error(s), 0 warning(s), wordsect_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0,
+  "wordsect_ready": true,
+  "wordsect_verified": true
+ },
+ "wordsect_warnings": {
+  "by_code": {
+   "wordsect-single-section": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 7,
+   "guarantees": [
+    "words",
+    "cues",
+    "pure",
+    "join",
+    "sfx",
+    "local",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "narration words are ordered, non-overlapping and tile each s",
+     "stage": "words",
+     "status": "covered"
+    },
+    {
+     "note": "every visual cue lands inside its named word's span, so visu",
+     "stage": "cues",
+     "status": "covered"
+    },
+    {
+     "note": "frame state is a pure function of time: frames re-evaluated ",
+     "stage": "pure",
+     "status": "covered"
+    },
+    {
+     "note": "each section opens from the exact closing frame state of the",
+     "stage": "join",
+     "status": "covered"
+    },
+    {
+     "note": "sound cues align to a word start within tolerance",
+     "stage": "sfx",
+     "status": "covered"
+    },
+    {
+     "note": "voice and render providers are local or mock; paid voice ser",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 7
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "0eb0d460063a45b56d24f5ed6e4b07b499db4257e6631162f0cad7d733ed1e32",
+   "duration_s": 4.64,
+   "joins": 0,
+   "sections": 1,
+   "words": 8,
+   "wordsect_ready": true
+  },
+  "findings": [
+   {
+    "code": "wordsect-single-section",
+    "guarantee": "join",
+    "hint": "declare two-plus sections or accept the single-section bundle",
+    "message": "bundle declares a single section; the join path is untested",
+    "severity": "warning"
+   }
+  ],
+  "ok": true,
+  "text": "wordsect: 0 error(s), 1 warning(s), wordsect_ready=True — SHIPS\nwordsect-single-section [warning] bundle declares a single section; the join path is untested",
+  "waived": [],
+  "warnings": 1,
+  "wordsect_ready": true,
+  "wordsect_verified": true
+ }
+}

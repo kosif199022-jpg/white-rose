@@ -1,20 +1,97 @@
 {
+ "capabilities": 367,
+ "meshdirector_failure": {
+  "errors": 1,
+  "findings": [
+   {
+    "code": "curve",
+    "message": "curve lock does not recompute",
+    "severity": "error"
+   }
+  ],
+  "guarantees": [
+   "curve",
+   "fabrik",
+   "slip",
+   "twoview",
+   "clearance",
+   "flash",
+   "rain",
+   "lut",
+   "parity",
+   "tools",
+   "ship"
+  ],
+  "ok": false,
+  "text": "meshdirector meshdirector-roar-demo frames=92 fps=48 lock=000000000000",
+  "warnings": 0
+ },
+ "meshdirector_success": {
   "errors": 0,
   "findings": [],
   "guarantees": [
-    "curve",
-    "fabrik",
-    "slip",
-    "twoview",
-    "clearance",
-    "flash",
-    "rain",
-    "lut",
-    "parity",
-    "tools",
-    "ship"
+   "curve",
+   "fabrik",
+   "slip",
+   "twoview",
+   "clearance",
+   "flash",
+   "rain",
+   "lut",
+   "parity",
+   "tools",
+   "ship"
   ],
   "ok": true,
   "text": "meshdirector meshdirector-roar-demo frames=92 fps=48 lock=0cddf348cf09",
   "warnings": 0
+ },
+ "sample_application": {
+  "curve_lock": "0cddf348cf091ce83e53725bab62655029880628d02413eff4de09022e321b6e",
+  "fabrik_end": [
+   69.9999994496954,
+   44.9999992455506
+  ],
+  "fabrik_iters": 55,
+  "fps": 48,
+  "frames": 92,
+  "jaw_peak": 0.999972103560416,
+  "lut": {
+   "entries": 4913,
+   "ok": true,
+   "size": 17
+  },
+  "rain_lock": "9ef000ec1fb110d5e03bc4f877c59874afb05b0d9f801740b7f8a76f4777881b",
+  "terminal_velocity_2mm": 6.547699617304318,
+  "title": "meshdirector-roar-demo",
+  "tools": [
+   {
+    "covers": [
+     "curve",
+     "fabrik",
+     "rain"
+    ],
+    "name": "living-pen"
+   },
+   {
+    "covers": [
+     "grade"
+    ],
+    "name": "ffmpeg"
+   },
+   {
+    "covers": [
+     "curve"
+    ],
+    "name": "nadesiko3"
+   },
+   {
+    "covers": [
+     "curve"
+    ],
+    "name": "ruby"
+   }
+  ]
+ },
+ "sha256": "f6712b7b21921b20040205775e4e8c942dc8d1d2db59a9b0215bfca688b25dd2"
 }

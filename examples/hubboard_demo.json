@@ -1,0 +1,448 @@
+{
+ "capabilities": 367,
+ "hubboard_failure": {
+  "by_code": {
+   "hubboard-licence": 1,
+   "hubboard-spoke": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "hub",
+    "board",
+    "namespace",
+    "spoke",
+    "reads",
+    "secret",
+    "local",
+    "resume",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "one master director dispatches every stage in declared order",
+     "stage": "hub",
+     "status": "covered"
+    },
+    {
+     "note": "blackboard entries are sequence-numbered, versioned per name",
+     "stage": "board",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke writes only its own stage namespace; the hub writes ",
+     "stage": "namespace",
+     "status": "covered"
+    },
+    {
+     "note": "no spoke-to-spoke messages: every message goes through the b",
+     "stage": "spoke",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke reads only namespaces of earlier stages (no reading ",
+     "stage": "reads",
+     "status": "covered"
+    },
+    {
+     "note": "credentials are keyring references only; a secret-looking va",
+     "stage": "secret",
+     "status": "covered"
+    },
+    {
+     "note": "project data stays in a relative local path and every provid",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "snapshot hash recomputes and the resume point is the first i",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 2,
+  "facts": {
+   "compile_hash": "c45958259b333fff03fc8b44bfa9ad3332b1b920ca441f2f78df275dced1876a",
+   "completed": 3,
+   "entries": 13,
+   "hubboard_ready": false,
+   "resume": "audio"
+  },
+  "findings": [
+   {
+    "code": "hubboard-licence",
+    "guarantee": "local",
+    "hint": "declare contract-only; no code copied",
+    "message": "licence 'MIT' is not contract-only (Agions/kineo, MIT as Pen documented 2026-12-12; master-director hub, shared blackboard, local project data, keyring credentials; house pattern contract-only, host agents/keyring outside, no code or text copied)",
+    "severity": "error"
+   },
+   {
+    "code": "hubboard-spoke",
+    "guarantee": "spoke",
+    "hint": "route every message via the blackboard",
+    "message": "direct spoke message agent-audio -> agent-render",
+    "severity": "error"
+   }
+  ],
+  "hubboard_ready": false,
+  "hubboard_verified": true,
+  "ok": false,
+  "text": "hubboard: 2 error(s), 0 warning(s), hubboard_ready=False — BLOCKED\nhubboard-licence [error] licence 'MIT' is not contract-only (Agions/kineo, MIT as Pen documented 2026-12-12; master-director hub, shared blackboard, local project data, keyring credentials; house pattern contract-only, host agents/keyring outside, no code or text copied)\nhubboard-spoke [error] direct spoke message agent-audio -> agent-render",
+  "waived": [],
+  "warnings": 0
+ },
+ "hubboard_success": {
+  "by_code": {},
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "hub",
+    "board",
+    "namespace",
+    "spoke",
+    "reads",
+    "secret",
+    "local",
+    "resume",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "one master director dispatches every stage in declared order",
+     "stage": "hub",
+     "status": "covered"
+    },
+    {
+     "note": "blackboard entries are sequence-numbered, versioned per name",
+     "stage": "board",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke writes only its own stage namespace; the hub writes ",
+     "stage": "namespace",
+     "status": "covered"
+    },
+    {
+     "note": "no spoke-to-spoke messages: every message goes through the b",
+     "stage": "spoke",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke reads only namespaces of earlier stages (no reading ",
+     "stage": "reads",
+     "status": "covered"
+    },
+    {
+     "note": "credentials are keyring references only; a secret-looking va",
+     "stage": "secret",
+     "status": "covered"
+    },
+    {
+     "note": "project data stays in a relative local path and every provid",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "snapshot hash recomputes and the resume point is the first i",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "4b0d404f0e4fcc7b3cf9a6d57ff34413a279c4e3418366b0b05f41b0f0276774",
+   "completed": 3,
+   "entries": 13,
+   "hubboard_ready": true,
+   "resume": "audio"
+  },
+  "findings": [],
+  "hubboard_ready": true,
+  "hubboard_verified": true,
+  "ok": true,
+  "text": "hubboard: 0 error(s), 0 warning(s), hubboard_ready=True — SHIPS",
+  "waived": [],
+  "warnings": 0
+ },
+ "hubboard_warnings": {
+  "by_code": {
+   "hubboard-no-completed": 1
+  },
+  "complete": true,
+  "coverage": {
+   "enforced": 9,
+   "guarantees": [
+    "hub",
+    "board",
+    "namespace",
+    "spoke",
+    "reads",
+    "secret",
+    "local",
+    "resume",
+    "ship"
+   ],
+   "pipeline": [
+    {
+     "note": "one master director dispatches every stage in declared order",
+     "stage": "hub",
+     "status": "covered"
+    },
+    {
+     "note": "blackboard entries are sequence-numbered, versioned per name",
+     "stage": "board",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke writes only its own stage namespace; the hub writes ",
+     "stage": "namespace",
+     "status": "covered"
+    },
+    {
+     "note": "no spoke-to-spoke messages: every message goes through the b",
+     "stage": "spoke",
+     "status": "covered"
+    },
+    {
+     "note": "a spoke reads only namespaces of earlier stages (no reading ",
+     "stage": "reads",
+     "status": "covered"
+    },
+    {
+     "note": "credentials are keyring references only; a secret-looking va",
+     "stage": "secret",
+     "status": "covered"
+    },
+    {
+     "note": "project data stays in a relative local path and every provid",
+     "stage": "local",
+     "status": "covered"
+    },
+    {
+     "note": "snapshot hash recomputes and the resume point is the first i",
+     "stage": "resume",
+     "status": "covered"
+    },
+    {
+     "note": "compile shipped verbatim and hashed",
+     "stage": "ship",
+     "status": "covered"
+    }
+   ],
+   "total": 9
+  },
+  "errors": 0,
+  "facts": {
+   "compile_hash": "ffddba3b4a514d91b3178933acb318a3d4f6cfaefd5d72113e22fdbcce84c469",
+   "completed": 0,
+   "entries": 10,
+   "hubboard_ready": true,
+   "resume": "ingestion"
+  },
+  "findings": [
+   {
+    "code": "hubboard-no-completed",
+    "guarantee": "resume",
+    "hint": "complete a stage or accept the fresh-start bundle",
+    "message": "bundle completes no stage; the resume path is untested",
+    "severity": "warning"
+   }
+  ],
+  "hubboard_ready": true,
+  "hubboard_verified": true,
+  "ok": true,
+  "text": "hubboard: 0 error(s), 1 warning(s), hubboard_ready=True — SHIPS\nhubboard-no-completed [warning] bundle completes no stage; the resume path is untested",
+  "waived": [],
+  "warnings": 1
+ },
+ "sample_application": {
+  "board": [
+   {
+    "author": "master-director",
+    "hash": "4ebf52363823601ae94ef419a35b179e57bd873fca75d5df04742fe0242976eb",
+    "kind": "dispatch",
+    "namespace": "ingestion",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "seq": 1,
+    "summary": "dispatch ingestion",
+    "version": 1
+   },
+   {
+    "author": "agent-ingestion",
+    "hash": "b90b663b3d13476cee218bd33ac18b7afe531862da7ce5a8443018c5e6ce67f3",
+    "kind": "result",
+    "namespace": "ingestion",
+    "prev": "4ebf52363823601ae94ef419a35b179e57bd873fca75d5df04742fe0242976eb",
+    "seq": 2,
+    "summary": "novel split into 12 scenes",
+    "version": 2
+   },
+   {
+    "author": "master-director",
+    "hash": "1a77619118d95fa1971c02b7a31dbf1b58011f36cf9c5395103ecda1a8ba336b",
+    "kind": "dispatch",
+    "namespace": "character",
+    "prev": "b90b663b3d13476cee218bd33ac18b7afe531862da7ce5a8443018c5e6ce67f3",
+    "seq": 3,
+    "summary": "dispatch character",
+    "version": 1
+   },
+   {
+    "author": "agent-character",
+    "hash": "2da190bcfffb10558fe0d05e28af9d25485a5c545f3f675be6c34dcb05769e71",
+    "kind": "result",
+    "namespace": "character",
+    "prev": "1a77619118d95fa1971c02b7a31dbf1b58011f36cf9c5395103ecda1a8ba336b",
+    "seq": 4,
+    "summary": "two locked character sheets",
+    "version": 2
+   },
+   {
+    "author": "master-director",
+    "hash": "8083442801170186b809320aa7d1afce4c4fe33e01310d1362ac20bdd7ee1f3f",
+    "kind": "dispatch",
+    "namespace": "storyboard",
+    "prev": "2da190bcfffb10558fe0d05e28af9d25485a5c545f3f675be6c34dcb05769e71",
+    "seq": 5,
+    "summary": "dispatch storyboard",
+    "version": 1
+   },
+   {
+    "author": "agent-storyboard",
+    "hash": "8ec1b32ddc8592498be0bc864db4f237f5001d62c9ee86d2bfaaa2d7ae51eb68",
+    "kind": "result",
+    "namespace": "storyboard",
+    "prev": "8083442801170186b809320aa7d1afce4c4fe33e01310d1362ac20bdd7ee1f3f",
+    "seq": 6,
+    "summary": "24 shots boarded",
+    "version": 2
+   },
+   {
+    "author": "master-director",
+    "hash": "b79e1c53347d3a48fd881f340d7a8ae6898ceb75de20dfcb84db12ccfdc75e46",
+    "kind": "dispatch",
+    "namespace": "audio",
+    "prev": "8ec1b32ddc8592498be0bc864db4f237f5001d62c9ee86d2bfaaa2d7ae51eb68",
+    "seq": 7,
+    "summary": "dispatch audio",
+    "version": 1
+   },
+   {
+    "author": "agent-audio",
+    "hash": "e8c0587386658ce2cc93193a46cb23b6a61a6e4d31f012fde04937fe0abff71e",
+    "kind": "result",
+    "namespace": "audio",
+    "prev": "b79e1c53347d3a48fd881f340d7a8ae6898ceb75de20dfcb84db12ccfdc75e46",
+    "seq": 8,
+    "summary": "local narration timed per shot",
+    "version": 2
+   },
+   {
+    "author": "master-director",
+    "hash": "b28b3147a7aac78b51f5c68b07108a6a6be6f35d9685ee40c67e0c565aa48a59",
+    "kind": "dispatch",
+    "namespace": "render",
+    "prev": "e8c0587386658ce2cc93193a46cb23b6a61a6e4d31f012fde04937fe0abff71e",
+    "seq": 9,
+    "summary": "dispatch render",
+    "version": 1
+   },
+   {
+    "author": "agent-render",
+    "hash": "3acb3df17da1c8219e3899b519b00093d5c6f715196118972c478a09f8088093",
+    "kind": "result",
+    "namespace": "render",
+    "prev": "b28b3147a7aac78b51f5c68b07108a6a6be6f35d9685ee40c67e0c565aa48a59",
+    "seq": 10,
+    "summary": "1080x1920 local render queued",
+    "version": 2
+   },
+   {
+    "author": "master-director",
+    "hash": "854fd956c22fff6f81273df45b97a6651f6d27fcf413fa990745277ead5d8ba1",
+    "kind": "approve",
+    "namespace": "ingestion",
+    "prev": "3acb3df17da1c8219e3899b519b00093d5c6f715196118972c478a09f8088093",
+    "seq": 11,
+    "summary": "approved ingestion",
+    "version": 3
+   },
+   {
+    "author": "master-director",
+    "hash": "bc5050de7d3eae7054fc8e63eec8c0735aab473375867037b9c3bd4494485d63",
+    "kind": "approve",
+    "namespace": "character",
+    "prev": "854fd956c22fff6f81273df45b97a6651f6d27fcf413fa990745277ead5d8ba1",
+    "seq": 12,
+    "summary": "approved character",
+    "version": 3
+   },
+   {
+    "author": "master-director",
+    "hash": "35058eb8e3d90208d7ca9da611207ae77f747c9d1b630eb108711a096c4238fc",
+    "kind": "approve",
+    "namespace": "storyboard",
+    "prev": "bc5050de7d3eae7054fc8e63eec8c0735aab473375867037b9c3bd4494485d63",
+    "seq": 13,
+    "summary": "approved storyboard",
+    "version": 3
+   }
+  ],
+  "compile_hash": "4b0d404f0e4fcc7b3cf9a6d57ff34413a279c4e3418366b0b05f41b0f0276774",
+  "completed": [
+   "ingestion",
+   "character",
+   "storyboard"
+  ],
+  "credentials": [
+   "keyring:living-pen-local"
+  ],
+  "hub": "master-director",
+  "messages": 5,
+  "project_dir": "projects/lantern",
+  "providers": {
+   "audio": "local",
+   "character": "local",
+   "ingestion": "local",
+   "render": "local",
+   "storyboard": "local"
+  },
+  "resume": "audio",
+  "snapshot": {
+   "completed": [
+    "ingestion",
+    "character",
+    "storyboard"
+   ],
+   "entries": 13,
+   "hash": "34521a5ba08e5ed914bf088219256c1a17eb837b3a124512349d4a7751d41afb",
+   "head": "35058eb8e3d90208d7ca9da611207ae77f747c9d1b630eb108711a096c4238fc"
+  },
+  "source_kind": "novel",
+  "spokes": {
+   "audio": "agent-audio",
+   "character": "agent-character",
+   "ingestion": "agent-ingestion",
+   "render": "agent-render",
+   "storyboard": "agent-storyboard"
+  },
+  "title": "hubboard-lantern-demo"
+ },
+ "sha256": "f37d97e35cc1f2d8bdbdde93edd573592de69bfe908f4dba0f5959218cb08eab"
+}
