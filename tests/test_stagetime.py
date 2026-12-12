@@ -509,7 +509,7 @@ class StagetimeRegistryTests(unittest.TestCase):
         self.assertIn("film.stagetime", stagetime.HANDLERS)
         self.assertIn("film.stagetime", stagetime.INFO)
         if "film.stagetime" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 323)
+            self.assertEqual(len(core.HANDLERS), 326)
             plan_dict = core.plan(
                 "زمن مسرح رسوم محلي طبقات رسم حجز "
                 "مفاتيح حركة أداء إيمائي stagetime "
