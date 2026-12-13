@@ -8,7 +8,8 @@ from . import pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black
 _EXTENSIONS += (pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose)
 from . import local_html_capture
 from . import drawing_dynamics
-_EXTENSIONS += (local_html_capture, drawing_dynamics)
+from . import paper_surface
+_EXTENSIONS += (local_html_capture, drawing_dynamics, paper_surface)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -799,6 +800,8 @@ def plan(task, available=None):
         add("motion.area_preserving_squash","حافظ على مساحة الشكل أثناء التشوه.")
     if anyof("sphere كرة تظليل"):
         add("visual.value_sphere","ابدأ بدراسة القيمة الضوئية قبل اللون.")
+    if anyof("procedural paper texture paper_surface washi parchment ورق ملمس"):
+        add("visual.procedural_paper_surface","Generate a seeded paper surface and pigment mobility map.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,

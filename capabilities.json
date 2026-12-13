@@ -2,7 +2,7 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 411,
+ "count": 412,
  "groups": {
   "audio": 7,
   "audit": 16,
@@ -26,7 +26,7 @@
   "three": 1,
   "tools": 1,
   "video": 1,
-  "visual": 23
+  "visual": 24
  },
  "rules": "AGENTS.md",
  "agent_guide": "docs/AI-AGENT-GUIDE.md",
@@ -5027,6 +5027,18 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_drawing_dynamics.py",
+   "sample_output": null
+  },
+  {
+   "id": "visual.procedural_paper_surface",
+   "group": "visual",
+   "module": "white_rose.paper_surface",
+   "purpose": "Generate seeded paper texture and grayscale pigment mobility map",
+   "inputs": "width?, height?, seed?, profile?",
+   "doc": null,
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_paper_surface.py",
    "sample_output": null
   }
  ]

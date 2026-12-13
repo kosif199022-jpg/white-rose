@@ -541,7 +541,7 @@ class AxislineRegistryTests(unittest.TestCase):
                       axisline.HANDLERS)
         self.assertIn("film.axisline", axisline.INFO)
         if "film.axisline" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 411)
+            self.assertEqual(len(core.HANDLERS), 412)
             plan = core.plan(
                 "خط محور قاعدة 180 عبور كاميرا جانب "
                 "شاشة اتجاه خط نظر محايدة إعادة "
