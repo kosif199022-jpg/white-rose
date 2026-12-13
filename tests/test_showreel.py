@@ -407,7 +407,7 @@ class ShowreelRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.showreel", showreel.HANDLERS)
         self.assertIn("film.showreel", showreel.INFO)
-        self.assertEqual(len(core.HANDLERS), 399)
+        self.assertEqual(len(core.HANDLERS), 407)
         plan_dict = core.plan(
             "شوريل كود حتمي نقاط تحقق التقاط "
             "showreel deterministic checkpoints capture")

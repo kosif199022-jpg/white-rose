@@ -532,7 +532,7 @@ class TaggifRegistryTests(unittest.TestCase):
         self.assertIn("film.taggif", taggif.INFO)
         self.assertEqual(taggif.CAPABILITY, "film.taggif")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 399)
+        self.assertEqual(len(core.HANDLERS), 407)
         self.assertIn("film.taggif", core.HANDLERS)
 
         self.assertEqual(taggif.taggif_check.__name__,
