@@ -973,7 +973,7 @@ class GateReportTests(unittest.TestCase):
             gate_report.gate_num_finite_named(2, "x"),
             2.0)
         for bad in (True, "2", None, float("inf"),
-                    float("nan")):
+                    float("nan"), 10 ** 400, -(10 ** 400)):
             with self.assertRaises(ValueError):
                 gate_report.gate_num_finite_named(
                     bad, "x")
@@ -991,7 +991,7 @@ class GateReportTests(unittest.TestCase):
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
         self.assertEqual(
-            shared.count("must be a finite number"), 3)
+            shared.count("must be a finite number"), 4)
 
 if __name__ == "__main__":
     unittest.main()
