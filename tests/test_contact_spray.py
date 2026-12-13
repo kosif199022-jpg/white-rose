@@ -27,3 +27,25 @@ class ContactSprayTests(unittest.TestCase):
         plan=m.make_plan((160,120),24,[{"frame":8,"x":80,"y":92,"speed":3,"seed":1}])
         with self.assertRaises(ValueError):
             m.render_frame(plan,11,Image.new("L",(159,120)))
+
+    def test_invalid_late_mask_does_not_leave_partial_output(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        project={"size":[160,120],"fps":24,"frames":3,
+                 "contacts":[{"frame":1,"x":80,"y":92,"speed":3.1,"seed":1}]}
+        with TemporaryDirectory() as work:
+            root=Path(work)
+            masks=root/"masks"
+            masks.mkdir()
+            for index in range(3):
+                size=(159,120) if index==2 else (160,120)
+                Image.new("L",size,0).save(masks/f"frame_{index:06}.png")
+            with self.assertRaisesRegex(ValueError,"frame 2"):
+                m.export(project,root/"result",masks)
+            self.assertFalse((root/"result").exists())
+            self.assertEqual(set(root.iterdir()),{masks})
+            Image.new("L",(160,120),0).save(masks/"frame_000002.png")
+            receipt=m.export(project,root/"result",masks)
+            self.assertEqual([s["visible"] for s in receipt["samples"]],[False,True,True])
+            with self.assertRaises(FileExistsError):
+                m.export(project,root/"result",masks)

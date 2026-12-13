@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageDraw
 
@@ -90,23 +91,30 @@ def export(project, target, masks=None):
             raise ValueError("output must be separate from masks")
         if any(not (mask_root/f"frame_{i:06}.png").is_file() for i in range(n)):
             raise ValueError("missing expected mask frame")
-    target.mkdir()
-    samples = []
-    for i in range(n):
-        mask = None
-        if mask_root:
-            with Image.open(mask_root/f"frame_{i:06}.png",formats=["PNG"]) as source:
-                if source.size != plan.size or source.mode not in {"L","RGBA"}:
-                    raise ValueError(f"invalid mask for frame {i}")
-                mask = source.copy()
-        image = render_frame(plan,i,mask)
-        out = target/f"frame_{i:06}.png"
-        image.save(out)
-        samples.append({"frame":i,"visible":image.getbbox() is not None,
-                        "sha256":hashlib.sha256(out.read_bytes()).hexdigest()})
-    report = {"fps":plan.fps,"frames":n,"size":plan.size,"contacts":[list(c[:4]) for c in plan.contacts],
-              "masks":mask_root is not None,"samples":samples}
-    (target/"receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+    if target.exists():
+        raise FileExistsError("output directory already exists")
+    with TemporaryDirectory(prefix=".spray-",dir=target.parent) as tmp:
+        staging = Path(tmp)/"result"
+        staging.mkdir()
+        samples = []
+        for i in range(n):
+            mask = None
+            if mask_root:
+                with Image.open(mask_root/f"frame_{i:06}.png",formats=["PNG"]) as source:
+                    if source.size != plan.size or source.mode not in {"L","RGBA"}:
+                        raise ValueError(f"invalid mask for frame {i}")
+                    mask = source.copy()
+            image = render_frame(plan,i,mask)
+            out = staging/f"frame_{i:06}.png"
+            image.save(out)
+            samples.append({"frame":i,"visible":image.getbbox() is not None,
+                            "sha256":hashlib.sha256(out.read_bytes()).hexdigest()})
+        report = {"fps":plan.fps,"frames":n,"size":plan.size,"contacts":[list(c[:4]) for c in plan.contacts],
+                  "masks":mask_root is not None,"samples":samples}
+        (staging/"receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+        if target.exists():
+            raise FileExistsError("output directory already exists")
+        staging.rename(target)
     return report
 
 
