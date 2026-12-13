@@ -391,7 +391,7 @@ class CapsuleclaimRegistryTests(unittest.TestCase):
         self.assertEqual(capsuleclaim.CAPABILITY,
                          "film.capsuleclaim")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 399)
+        self.assertEqual(len(core.HANDLERS), 407)
         self.assertIn("film.capsuleclaim", core.HANDLERS)
 
     def test_factory_binding(self):
