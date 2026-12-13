@@ -1,4 +1,4 @@
-﻿# Living Pen paper surface integration (2026-12-13)
+# Living Pen paper surface integration (2026-12-13)
 
 Source study: engine/living_pen/paper_surface.py, from the verified transfer. Independent Pillow-only implementation of multi-scale paper tooth, directional fibers, seeded texture, and an artistic pigment mobility map. Five profiles. No original images or external calls. The grayscale mobility map is an output for later compositing, not yet coupled to the ink solver. No claim of calibrated physical behavior.
 
@@ -8,3 +8,5 @@ Validation on Windows: 3 new tests, 5 drawing regression tests, 27 brush, 23 ink
 
 Structural audit of the remaining transfer is a separate task; this change is not evidence of complete semantic integration.
 
+
+Static audit completed: 5,381 files; see LIVING-PEN-STRUCTURE-AUDIT.json. Per-file ledger remains local. No assertion of semantic or runtime completeness.
