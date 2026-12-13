@@ -1,0 +1,13 @@
+{
+  "capability": "visual.svg_export",
+  "cases_sha256": "b00a70bfc0a03bb381fc35abb7906cc152c89d70bef192e92939f3a6ba615582",
+  "fix": "precision=0 keeps integer zeros and maps -0 to 0 (was 10.0->1, -0.4->'-')",
+  "input_svg": "<svg viewBox=\"0 0 100 100\"><rect x=\"10.0\" y=\"100.0\" width=\"20.0\" height=\"5.0\"/><path d=\"M -10.0 -0.4 L 0.0 20.5\"/></svg>",
+  "optimized_by_precision": {
+    "0": "<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"100\" width=\"20\" height=\"5\"/><path d=\"M -10 0 L 0 20\"/></svg>",
+    "1": "<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"100\" width=\"20\" height=\"5\"/><path d=\"M -10 -0.4 L 0 20.5\"/></svg>",
+    "2": "<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"100\" width=\"20\" height=\"5\"/><path d=\"M -10 -0.4 L 0 20.5\"/></svg>"
+  },
+  "pen_delta": "living-pen 9e5c7b4..e680944 run304 svg number formatting",
+  "svg_export_precision_0_ok": "<svg viewBox=\"0 0 100 100\"><rect x=\"10\" y=\"100\" width=\"20\" height=\"5\"/><path d=\"M -10 0 L 0 20\"/></svg>"
+}
