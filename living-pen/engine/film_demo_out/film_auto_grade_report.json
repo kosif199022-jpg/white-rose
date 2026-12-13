@@ -1,0 +1,375 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "auto_grade_ready": true,
+    "complete": true,
+    "auto_grade_verified": true,
+    "facts": {
+      "samples": 100,
+      "strength": 1.0,
+      "target_mid": 0.42,
+      "cast_before": 0.623083,
+      "cast_after": 0.021648,
+      "median_before": 0.406228,
+      "median_after": 0.43329,
+      "clipped_share": 0.0,
+      "recipe": {
+        "exposure_ev": 0.23731,
+        "contrast": 1.2,
+        "saturation": 0.85,
+        "temperature": 0.0,
+        "tint": 0.0,
+        "slope": [
+          0.745402,
+          0.963875,
+          1.391837
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "power": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "sha256": "05a9b5cb86b044fc16eabfadefc96b72aaafbf4cbc1ceb74e1dbbb64d3d45562"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "correction",
+        "neutrality",
+        "exposure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and still declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "shades-of-grey illuminant + luma"
+        },
+        {
+          "stage": "correction",
+          "status": "covered",
+          "note": "gains/EV/contrast/saturation solved"
+        },
+        {
+          "stage": "neutrality",
+          "status": "covered",
+          "note": "cast re-measured after correction"
+        },
+        {
+          "stage": "exposure",
+          "status": "covered",
+          "note": "median + clipping re-measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "recipe sha256 pinned"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "recipe feeds grade_lut_compile"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "creative look stays the owner's"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "auto_grade: 0 error(s), 0 warning(s), auto_grade_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "auto-grade-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "auto-grade-source-undeclared",
+        "severity": "error",
+        "message": "source still not declared",
+        "hint": "declare source.still",
+        "guarantee": "declared"
+      },
+      {
+        "code": "auto-grade-too-few-samples",
+        "severity": "error",
+        "message": "only 12 still pixels measured (min 100)",
+        "hint": "measure a real still, not a handful of pixels",
+        "guarantee": "measured"
+      },
+      {
+        "code": "auto-grade-strength-invalid",
+        "severity": "error",
+        "message": "strength 1.4 is not in (0, 1]",
+        "hint": "blend the correction with strength in (0, 1]",
+        "guarantee": "correction"
+      },
+      {
+        "code": "auto-grade-gain-out-of-range",
+        "severity": "error",
+        "message": "white-balance gains [0.7, 1.0, 1.9] outside 0.50..1.50",
+        "hint": "a gain that large is a lighting problem, not a grade",
+        "guarantee": "correction"
+      },
+      {
+        "code": "auto-grade-cast-remains",
+        "severity": "error",
+        "message": "cast 0.340 remains after correction (max 0.08)",
+        "hint": "the illuminant estimate did not neutralise",
+        "guarantee": "neutrality"
+      },
+      {
+        "code": "auto-grade-cast-not-improved",
+        "severity": "error",
+        "message": "cast 0.300 -> 0.340: correction made it no better",
+        "hint": "re-measure; do not ship a correction that does not correct",
+        "guarantee": "neutrality"
+      },
+      {
+        "code": "auto-grade-output-failed",
+        "severity": "error",
+        "message": "the auto-grade job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "auto_grade_ready": false,
+    "complete": false,
+    "auto_grade_verified": false,
+    "facts": {
+      "samples": 12,
+      "strength": 1.4,
+      "target_mid": 0.42,
+      "cast_before": 0.3,
+      "cast_after": 0.34,
+      "median_before": 0.4,
+      "median_after": 0.42,
+      "clipped_share": 0.0,
+      "recipe": {
+        "exposure_ev": 0.2,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "temperature": 0.0,
+        "tint": 0.0,
+        "slope": [
+          0.7,
+          1.0,
+          1.9
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "power": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "sha256": "deadbeef"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "correction",
+        "neutrality",
+        "exposure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and still declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "shades-of-grey illuminant + luma"
+        },
+        {
+          "stage": "correction",
+          "status": "covered",
+          "note": "gains/EV/contrast/saturation solved"
+        },
+        {
+          "stage": "neutrality",
+          "status": "covered",
+          "note": "cast re-measured after correction"
+        },
+        {
+          "stage": "exposure",
+          "status": "covered",
+          "note": "median + clipping re-measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "recipe sha256 pinned"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "recipe feeds grade_lut_compile"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "creative look stays the owner's"
+        }
+      ]
+    },
+    "by_code": {
+      "auto-grade-film-undeclared": 1,
+      "auto-grade-source-undeclared": 1,
+      "auto-grade-too-few-samples": 1,
+      "auto-grade-strength-invalid": 1,
+      "auto-grade-gain-out-of-range": 1,
+      "auto-grade-cast-remains": 1,
+      "auto-grade-cast-not-improved": 1,
+      "auto-grade-output-failed": 1
+    },
+    "text": "auto_grade: 8 error(s), 0 warning(s), auto_grade_ready=False — BLOCKED\n[auto-grade-film-undeclared] film name not declared\n[auto-grade-source-undeclared] source still not declared\n[auto-grade-too-few-samples] only 12 still pixels measured (min 100)\n[auto-grade-strength-invalid] strength 1.4 is not in (0, 1]\n[auto-grade-gain-out-of-range] white-balance gains [0.7, 1.0, 1.9] outside 0.50..1.50\n[auto-grade-cast-remains] cast 0.340 remains after correction (max 0.08)\n[auto-grade-cast-not-improved] cast 0.300 -> 0.340: correction made it no better\n[auto-grade-output-failed] the auto-grade job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "auto-grade-cast-warn",
+        "severity": "warning",
+        "message": "cast 0.046 remains after correction",
+        "hint": "check skin tones on the still",
+        "guarantee": "neutrality"
+      }
+    ],
+    "waived": [],
+    "auto_grade_ready": false,
+    "complete": true,
+    "auto_grade_verified": false,
+    "facts": {
+      "samples": 100,
+      "strength": 0.9,
+      "target_mid": 0.42,
+      "cast_before": 0.623083,
+      "cast_after": 0.046483,
+      "median_before": 0.406228,
+      "median_after": 0.424847,
+      "clipped_share": 0.0,
+      "recipe": {
+        "exposure_ev": 0.201126,
+        "contrast": 1.18,
+        "saturation": 0.865,
+        "temperature": 0.0,
+        "tint": 0.0,
+        "slope": [
+          0.770862,
+          0.967487,
+          1.352653
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "power": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "sha256": "60b81ffd28c2e00ed220de2af8f4046a8521587029712e5222e0e17a84ed4a09"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "correction",
+        "neutrality",
+        "exposure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and still declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "shades-of-grey illuminant + luma"
+        },
+        {
+          "stage": "correction",
+          "status": "covered",
+          "note": "gains/EV/contrast/saturation solved"
+        },
+        {
+          "stage": "neutrality",
+          "status": "covered",
+          "note": "cast re-measured after correction"
+        },
+        {
+          "stage": "exposure",
+          "status": "covered",
+          "note": "median + clipping re-measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "recipe sha256 pinned"
+        },
+        {
+          "stage": "bake",
+          "status": "covered",
+          "note": "recipe feeds grade_lut_compile"
+        },
+        {
+          "stage": "look",
+          "status": "new",
+          "note": "creative look stays the owner's"
+        }
+      ]
+    },
+    "by_code": {
+      "auto-grade-cast-warn": 1
+    },
+    "text": "auto_grade: 0 error(s), 1 warning(s), auto_grade_ready=False — SHIPS\n[auto-grade-cast-warn] cast 0.046 remains after correction"
+  }
+}

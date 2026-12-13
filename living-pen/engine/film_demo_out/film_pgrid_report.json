@@ -1,0 +1,238 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "pgrid_ready": true,
+    "complete": true,
+    "pgrid_verified": true,
+    "facts": {
+      "width": 14,
+      "height": 16,
+      "ink_cells": 136,
+      "coverage": 0.6071,
+      "orphan_count": 0,
+      "sha256": "ea9f4308ac5f919c70b204435ec684c57a1ea43cec55e8f316248595fd0415ba"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "grid",
+        "palette",
+        "orphans",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and sprite source declared"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "rectangular, budgets refuse"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "locked #RRGGBB/transparent, unknown chars refused"
+        },
+        {
+          "stage": "orphans",
+          "status": "covered",
+          "note": "same-char strays measured, threshold enforced"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "integer-scale nearest PNG"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "pgrid: 0 error(s), 0 warning(s), pgrid_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "pgrid-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "pgrid-licence-unknown",
+        "severity": "error",
+        "message": "sprite licence 'unknown' unknown/unlicensed",
+        "hint": "declare a known licence for the sprite",
+        "guarantee": "declared"
+      },
+      {
+        "code": "pgrid-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped sprite is not the re-derived .pgrid sprite",
+        "hint": "ship pgrid_compile(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "pgrid-output-failed",
+        "severity": "error",
+        "message": "the .pgrid sprite job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "pgrid_ready": false,
+    "complete": false,
+    "pgrid_verified": false,
+    "facts": {
+      "width": 14,
+      "height": 16,
+      "ink_cells": 136,
+      "coverage": 0.6071,
+      "orphan_count": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "grid",
+        "palette",
+        "orphans",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and sprite source declared"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "rectangular, budgets refuse"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "locked #RRGGBB/transparent, unknown chars refused"
+        },
+        {
+          "stage": "orphans",
+          "status": "covered",
+          "note": "same-char strays measured, threshold enforced"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "integer-scale nearest PNG"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "pgrid-film-undeclared": 1,
+      "pgrid-licence-unknown": 1,
+      "pgrid-rendered-mismatch": 1,
+      "pgrid-output-failed": 1
+    },
+    "text": "pgrid: 4 error(s), 0 warning(s), pgrid_ready=False — BLOCKED\n[pgrid-film-undeclared] film not declared\n[pgrid-licence-unknown] sprite licence 'unknown' unknown/unlicensed\n[pgrid-rendered-mismatch] shipped sprite is not the re-derived .pgrid sprite\n[pgrid-output-failed] the .pgrid sprite job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "pgrid-orphans-present",
+        "severity": "warning",
+        "message": "1 orphan pixel(s) inside the declared threshold: [{'x': 0, 'y': 0, 'char': 'Y'}]",
+        "hint": "a stray pixel is usually a typo; confirm it is a spark, not a slip",
+        "guarantee": "orphans"
+      }
+    ],
+    "waived": [],
+    "pgrid_ready": false,
+    "complete": true,
+    "pgrid_verified": false,
+    "facts": {
+      "width": 14,
+      "height": 16,
+      "ink_cells": 137,
+      "coverage": 0.6116,
+      "orphan_count": 1,
+      "sha256": "fd826d487fc2187877b2ca3b1fe9eda66b86eae206e42e8022c65ff61ae1e8f3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "grid",
+        "palette",
+        "orphans",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and sprite source declared"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "rectangular, budgets refuse"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "locked #RRGGBB/transparent, unknown chars refused"
+        },
+        {
+          "stage": "orphans",
+          "status": "covered",
+          "note": "same-char strays measured, threshold enforced"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "integer-scale nearest PNG"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "pgrid-orphans-present": 1
+    },
+    "text": "pgrid: 0 error(s), 1 warning(s), pgrid_ready=False — SHIPS\n[pgrid-orphans-present] 1 orphan pixel(s) inside the declared threshold: [{'x': 0, 'y': 0, 'char': 'Y'}]"
+  }
+}

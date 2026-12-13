@@ -1,0 +1,308 @@
+{
+  "title": "room-demo",
+  "duration_s": 6.0,
+  "fps": 24,
+  "sensor_mm": [
+    36.0,
+    24.0
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "label": "hero actor",
+      "height": 1.7,
+      "radius": 0.35,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            -1.5,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.0,
+          "position": [
+            -0.75,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "path_length": 1.5,
+      "max_speed": 0.25,
+      "mean_speed": 0.25
+    },
+    {
+      "id": "partner",
+      "label": "partner actor",
+      "height": 1.65,
+      "radius": 0.35,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [
+            1.5,
+            0.0,
+            -0.5
+          ]
+        },
+        {
+          "t": 6.0,
+          "position": [
+            1.0,
+            0.0,
+            -0.5
+          ]
+        }
+      ],
+      "path_length": 0.5,
+      "max_speed": 0.083333,
+      "mean_speed": 0.083333
+    }
+  ],
+  "cameras": [
+    {
+      "id": "wide",
+      "label": "wide camera",
+      "position": [
+        0.0,
+        1.6,
+        8.0
+      ],
+      "look_at": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "focal_mm": 24.0,
+      "hfov_deg": 73.739795,
+      "vfov_deg": 53.130102,
+      "forward": [
+        0.0,
+        -0.087167,
+        -0.996194
+      ]
+    },
+    {
+      "id": "close",
+      "label": "close camera",
+      "position": [
+        1.8,
+        1.6,
+        4.5
+      ],
+      "look_at": [
+        -0.4,
+        0.9,
+        0.0
+      ],
+      "focal_mm": 50.0,
+      "hfov_deg": 39.597753,
+      "vfov_deg": 26.991467,
+      "forward": [
+        -0.434983,
+        -0.138404,
+        -0.889738
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "label": "wide two shot",
+      "camera": "wide",
+      "focal_mm": 24.0,
+      "subjects": [
+        "hero",
+        "partner"
+      ],
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0,
+      "start_frame": 0,
+      "end_frame": 72,
+      "frames": 72,
+      "framing": [
+        {
+          "actor": "hero",
+          "samples": [
+            {
+              "t": 0.0,
+              "distance": 8.173891,
+              "angle_deg": 10.580148,
+              "frame_fraction": 0.223483,
+              "in_frame": true
+            },
+            {
+              "t": 1.5,
+              "distance": 8.113453,
+              "angle_deg": 7.977974,
+              "frame_fraction": 0.225135,
+              "in_frame": true
+            },
+            {
+              "t": 2.999999,
+              "distance": 8.070006,
+              "angle_deg": 5.344184,
+              "frame_fraction": 0.226339,
+              "in_frame": true
+            }
+          ],
+          "in_frame": true,
+          "min_distance": 8.070006,
+          "max_angle_deg": 10.580148,
+          "frame_fraction": 0.224986
+        },
+        {
+          "actor": "partner",
+          "samples": [
+            {
+              "t": 0.0,
+              "distance": 8.666062,
+              "angle_deg": 9.969544,
+              "frame_fraction": 0.204709,
+              "in_frame": true
+            },
+            {
+              "t": 1.5,
+              "distance": 8.645302,
+              "angle_deg": 9.153786,
+              "frame_fraction": 0.205198,
+              "in_frame": true
+            },
+            {
+              "t": 2.999999,
+              "distance": 8.626304,
+              "angle_deg": 8.334304,
+              "frame_fraction": 0.205647,
+              "in_frame": true
+            }
+          ],
+          "in_frame": true,
+          "min_distance": 8.626304,
+          "max_angle_deg": 9.969544,
+          "frame_fraction": 0.205185
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "hero close shot",
+      "camera": "close",
+      "focal_mm": 50.0,
+      "subjects": [
+        "hero"
+      ],
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "duration_s": 3.0,
+      "start_frame": 72,
+      "end_frame": 144,
+      "frames": 72,
+      "framing": [
+        {
+          "actor": "hero",
+          "samples": [
+            {
+              "t": 3.0,
+              "distance": 5.226375,
+              "angle_deg": 3.463268,
+              "frame_fraction": 0.684476,
+              "in_frame": true
+            },
+            {
+              "t": 4.5,
+              "distance": 5.054021,
+              "angle_deg": 0.633221,
+              "frame_fraction": 0.707396,
+              "in_frame": true
+            },
+            {
+              "t": 5.999999,
+              "distance": 4.904335,
+              "angle_deg": 4.290074,
+              "frame_fraction": 0.728571,
+              "in_frame": true
+            }
+          ],
+          "in_frame": true,
+          "min_distance": 4.904335,
+          "max_angle_deg": 4.290074,
+          "frame_fraction": 0.706814
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "actors": [
+        "hero",
+        "partner"
+      ],
+      "min_distance": 1.118034,
+      "at_s": 6.0,
+      "collision": false
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "text": "they meet in room",
+      "words_per_s": 1.333333
+    },
+    {
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "text": "hero steps closer now",
+      "words_per_s": 1.333333
+    }
+  ],
+  "stats": {
+    "actors": 2,
+    "cameras": 2,
+    "shots": 2,
+    "keyframes": 5,
+    "total_frames": 144,
+    "shot_frames": 144,
+    "sampled_frames": 145,
+    "queue_s": 6.0,
+    "min_distance": 1.118034,
+    "bad_actors": [],
+    "bad_keyframes": [],
+    "bad_focal": [],
+    "bad_cameras": [],
+    "duplicate_actors": [],
+    "duplicate_cameras": [],
+    "duplicate_shots": [],
+    "unknown_actors": [],
+    "unknown_cameras": [],
+    "invalid_shots": [],
+    "queue_issues": [],
+    "collisions": [],
+    "out_of_frame": [],
+    "timeline_outside": [],
+    "fast_actors": [],
+    "tight_framing": [],
+    "small_subjects": [],
+    "unused": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_actors": false,
+    "no_cameras": false,
+    "no_shots": false
+  },
+  "sha256": "3c5f3ed48269c21692a890750e4ef9fd845f1e3301cb62f52b0e476dedbdd635"
+}

@@ -1,0 +1,151 @@
+{
+  "good": {
+    "ok": true,
+    "issues": [],
+    "warns": [],
+    "not_checked": [
+      "manual visual review (no human looked at the pixels)",
+      "word-level audio alignment (no captions/audio verified)",
+      "motion-graphics presence in a real video file (still images carry only a declared flag)",
+      "glyph shaping correctness (no shaping engine run on the text)"
+    ],
+    "details": {
+      "size": [
+        1080,
+        1920
+      ],
+      "aspect": 0.5625,
+      "safe_margins_px": [
+        54.0,
+        96.0
+      ],
+      "contrast:القلم الحي": 8.8,
+      "dominant_colours": [
+        [
+          "#1a120b",
+          0.982
+        ],
+        [
+          "#493a17",
+          0.018
+        ]
+      ]
+    }
+  },
+  "good2": {
+    "ok": true,
+    "issues": [],
+    "warns": [],
+    "not_checked": [
+      "manual visual review (no human looked at the pixels)",
+      "word-level audio alignment (no captions/audio verified)",
+      "motion-graphics presence in a real video file (still images carry only a declared flag)",
+      "glyph shaping correctness (no shaping engine run on the text)"
+    ],
+    "details": {
+      "size": [
+        1080,
+        1920
+      ],
+      "aspect": 0.5625,
+      "safe_margins_px": [
+        54.0,
+        96.0
+      ],
+      "contrast:الوردة الحمراء": 8.8,
+      "dominant_colours": [
+        [
+          "#1a120b",
+          0.981
+        ],
+        [
+          "#463616",
+          0.019
+        ]
+      ]
+    }
+  },
+  "bad": {
+    "ok": false,
+    "issues": [
+      "size 1081x1920 != reference 1080x1920",
+      "odd dimension 1081x1920: video encoders require even width and height (yuv420p)",
+      "text 'القلم الحي' escapes safe margins: bbox (2, 909, 569, 1075) vs margins x>=54 y>=96 x<=1027 y<=1824",
+      "text 'القلم الحي' contrast 1.11 < 4.5 (WCAG AA)",
+      "motion graphics present but reference forbids them"
+    ],
+    "warns": [],
+    "not_checked": [
+      "manual visual review (no human looked at the pixels)",
+      "word-level audio alignment (no captions/audio verified)",
+      "motion-graphics presence in a real video file (still images carry only a declared flag)",
+      "glyph shaping correctness (no shaping engine run on the text)"
+    ],
+    "details": {
+      "size": [
+        1081,
+        1920
+      ],
+      "aspect": 0.563,
+      "safe_margins_px": [
+        54.1,
+        96.0
+      ],
+      "contrast:القلم الحي": 1.11,
+      "dominant_colours": [
+        [
+          "#c8be96",
+          0.946
+        ],
+        [
+          "#bbad7f",
+          0.054
+        ]
+      ]
+    }
+  },
+  "set_good": {
+    "ok": true,
+    "issues": [],
+    "warns": [],
+    "not_checked": [
+      "manual visual review (no human looked at the pixels)",
+      "word-level audio alignment (no captions/audio verified)",
+      "motion-graphics presence in a real video file (still images carry only a declared flag)",
+      "glyph shaping correctness (no shaping engine run on the text)"
+    ],
+    "details": {
+      "series_size": [
+        1080,
+        1920
+      ],
+      "series_font": "Noto Naskh Arabic",
+      "n_pieces": 2
+    }
+  },
+  "set_bad": {
+    "ok": false,
+    "issues": [
+      "bad.png: size 1081x1920 != series 1080x1920",
+      "bad.png: motion-graphics flag differs within series"
+    ],
+    "warns": [
+      "bad.png: dominant colour #c8be96 drifts from series palette",
+      "bad.png: dominant colour #bbad7f drifts from series palette"
+    ],
+    "not_checked": [
+      "manual visual review (no human looked at the pixels)",
+      "word-level audio alignment (no captions/audio verified)",
+      "motion-graphics presence in a real video file (still images carry only a declared flag)",
+      "glyph shaping correctness (no shaping engine run on the text)"
+    ],
+    "details": {
+      "series_size": [
+        1080,
+        1920
+      ],
+      "series_font": "Noto Naskh Arabic",
+      "n_pieces": 2
+    }
+  }
+}

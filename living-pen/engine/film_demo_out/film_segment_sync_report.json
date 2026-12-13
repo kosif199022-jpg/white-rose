@@ -1,0 +1,318 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "segment_sync_ready": true,
+    "done": true,
+    "audio_s": 30.0,
+    "total_declared_s": 30.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "segments",
+        "total",
+        "measured",
+        "coverage",
+        "done",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "every narration segment is declared with a name and a positive duration"
+        },
+        {
+          "stage": "total",
+          "status": "covered",
+          "note": "the declared segment durations sum to the measured audio duration within 0.10 s"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "every segment carries a measured duration matching its declared duration within 0.05 s"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "segments cover the whole audio with no gaps and no overlaps, from 0 to the audio end"
+        },
+        {
+          "stage": "done",
+          "status": "covered",
+          "note": "the scene signalled done and its last frame reaches the audio end"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a finding is waived only with its exact code and a reason"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared durations; measuring the audio and the segments is the film_audio / film_render job"
+        },
+        {
+          "stage": "observe",
+          "status": "new",
+          "note": "the gate trusts the declared done signal; observing the scene finish is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "segment_sync: 0 error(s), 0 warning(s), segment_sync_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "segment_sync-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "segments"
+      },
+      {
+        "code": "segment_sync-segment-drift",
+        "severity": "error",
+        "message": "segment 'intro' drifts by 0.30 s (declared 5.00 s, measured 5.30 s)",
+        "hint": "re-time the segment to its measured duration or re-render it",
+        "guarantee": "measured"
+      },
+      {
+        "code": "segment_sync-segment-drift",
+        "severity": "error",
+        "message": "segment 'verse' drifts by 1.00 s (declared 10.00 s, measured 9.00 s)",
+        "hint": "re-time the segment to its measured duration or re-render it",
+        "guarantee": "measured"
+      },
+      {
+        "code": "segment_sync-no-measured",
+        "severity": "error",
+        "message": "segment 'outro' carries no measured duration",
+        "hint": "measure the segment from the rendered frames or the audio and record it",
+        "guarantee": "measured"
+      },
+      {
+        "code": "segment_sync-total-drift",
+        "severity": "error",
+        "message": "segment durations sum to 27.00 s but the audio is 30.00 s (drift 3.00 s)",
+        "hint": "make the segments sum to the audio duration",
+        "guarantee": "total"
+      },
+      {
+        "code": "segment_sync-overlap",
+        "severity": "error",
+        "message": "segment 'verse' starts at 4.50 s, 0.50 s before segment 'intro' ends",
+        "hint": "move the segment to start where the previous one ends",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "segment_sync-gap",
+        "severity": "error",
+        "message": "1.50 s of audio sit uncovered between segment 'verse' and segment 'outro'",
+        "hint": "close the gap or declare the silence as its own segment",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "segment_sync-uncovered-tail",
+        "severity": "error",
+        "message": "the last segment ends at 28.00 s but the audio ends at 30.00 s",
+        "hint": "extend the segments to the audio end",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "segment_sync-not-done",
+        "severity": "error",
+        "message": "the scene never signalled done",
+        "hint": "signal done only when the animation has finished",
+        "guarantee": "done"
+      },
+      {
+        "code": "segment_sync-early-end",
+        "severity": "error",
+        "message": "the last rendered frame is at 26.00 s but the audio ends at 30.00 s",
+        "hint": "render through the end of the audio",
+        "guarantee": "done"
+      },
+      {
+        "code": "segment_sync-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'segment_sync-wrong-code' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "segment_sync-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'segment_sync-nonexistent' matches no finding on this render",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "segment_sync_ready": false,
+    "done": false,
+    "audio_s": 30.0,
+    "total_declared_s": 27.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "segments",
+        "total",
+        "measured",
+        "coverage",
+        "done",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "every narration segment is declared with a name and a positive duration"
+        },
+        {
+          "stage": "total",
+          "status": "covered",
+          "note": "the declared segment durations sum to the measured audio duration within 0.10 s"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "every segment carries a measured duration matching its declared duration within 0.05 s"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "segments cover the whole audio with no gaps and no overlaps, from 0 to the audio end"
+        },
+        {
+          "stage": "done",
+          "status": "covered",
+          "note": "the scene signalled done and its last frame reaches the audio end"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a finding is waived only with its exact code and a reason"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared durations; measuring the audio and the segments is the film_audio / film_render job"
+        },
+        {
+          "stage": "observe",
+          "status": "new",
+          "note": "the gate trusts the declared done signal; observing the scene finish is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {
+      "segment_sync-no-film": 1,
+      "segment_sync-segment-drift": 2,
+      "segment_sync-no-measured": 1,
+      "segment_sync-total-drift": 1,
+      "segment_sync-overlap": 1,
+      "segment_sync-gap": 1,
+      "segment_sync-uncovered-tail": 1,
+      "segment_sync-not-done": 1,
+      "segment_sync-early-end": 1,
+      "segment_sync-accept-no-reason": 1,
+      "segment_sync-accept-unknown-code": 1
+    },
+    "text": "segment_sync: 12 error(s), 0 warning(s), segment_sync_ready=False — BLOCKED\n[segment_sync-no-film] no film name is declared\n[segment_sync-segment-drift] segment 'intro' drifts by 0.30 s (declared 5.00 s, measured 5.30 s)\n[segment_sync-segment-drift] segment 'verse' drifts by 1.00 s (declared 10.00 s, measured 9.00 s)\n[segment_sync-no-measured] segment 'outro' carries no measured duration\n[segment_sync-total-drift] segment durations sum to 27.00 s but the audio is 30.00 s (drift 3.00 s)\n[segment_sync-overlap] segment 'verse' starts at 4.50 s, 0.50 s before segment 'intro' ends\n[segment_sync-gap] 1.50 s of audio sit uncovered between segment 'verse' and segment 'outro'\n[segment_sync-uncovered-tail] the last segment ends at 28.00 s but the audio ends at 30.00 s\n[segment_sync-not-done] the scene never signalled done\n[segment_sync-early-end] the last rendered frame is at 26.00 s but the audio ends at 30.00 s\n[segment_sync-accept-no-reason] finding 'segment_sync-wrong-code' is accepted with no reason\n[segment_sync-accept-unknown-code] accepted code 'segment_sync-nonexistent' matches no finding on this render"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "segment_sync-segment-drift-warn",
+        "severity": "warning",
+        "message": "segment 'intro' drifts by 0.03 s (declared 10.00 s, measured 10.03 s)",
+        "hint": "watch the drift; re-time the segment if it grows",
+        "guarantee": "measured"
+      },
+      {
+        "code": "segment_sync-unnamed-segment",
+        "severity": "warning",
+        "message": "segment 2 has no name",
+        "hint": "name every segment so a drift names what slipped",
+        "guarantee": "segments"
+      }
+    ],
+    "waived": [],
+    "segment_sync_ready": true,
+    "done": true,
+    "audio_s": 30.0,
+    "total_declared_s": 30.0,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "segments",
+        "total",
+        "measured",
+        "coverage",
+        "done",
+        "accepted"
+      ],
+      "pipeline": [
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "every narration segment is declared with a name and a positive duration"
+        },
+        {
+          "stage": "total",
+          "status": "covered",
+          "note": "the declared segment durations sum to the measured audio duration within 0.10 s"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "every segment carries a measured duration matching its declared duration within 0.05 s"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "segments cover the whole audio with no gaps and no overlaps, from 0 to the audio end"
+        },
+        {
+          "stage": "done",
+          "status": "covered",
+          "note": "the scene signalled done and its last frame reaches the audio end"
+        },
+        {
+          "stage": "accepted",
+          "status": "covered",
+          "note": "a finding is waived only with its exact code and a reason"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared durations; measuring the audio and the segments is the film_audio / film_render job"
+        },
+        {
+          "stage": "observe",
+          "status": "new",
+          "note": "the gate trusts the declared done signal; observing the scene finish is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {
+      "segment_sync-segment-drift-warn": 1,
+      "segment_sync-unnamed-segment": 1
+    },
+    "text": "segment_sync: 0 error(s), 2 warning(s), segment_sync_ready=True — SHIPS\n[segment_sync-segment-drift-warn] segment 'intro' drifts by 0.03 s (declared 10.00 s, measured 10.03 s)\n[segment_sync-unnamed-segment] segment 2 has no name"
+  }
+}

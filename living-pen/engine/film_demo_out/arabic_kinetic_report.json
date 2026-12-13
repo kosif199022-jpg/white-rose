@@ -1,0 +1,64 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "words": 4,
+    "lines": 1,
+    "by_code": {},
+    "text": "arabic kinetic: 4 word(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 5,
+    "warnings": 0,
+    "findings": [
+      {
+        "line": 0,
+        "code": "kinetic-out-of-order",
+        "severity": "error",
+        "message": "words are not in logical order [0, 2, 1, 3]",
+        "hint": "keep the words in spoken (logical) order; a Latin term or a question mark that jumped place blocks shipping"
+      },
+      {
+        "line": 0,
+        "code": "kinetic-letter-split",
+        "severity": "error",
+        "message": "word 0 'يا' uses 'letter-split'",
+        "hint": "animate the whole word, never split it into letters — splitting disconnects the joins"
+      },
+      {
+        "line": 0,
+        "code": "kinetic-wrong-slide-side",
+        "severity": "error",
+        "message": "word 1 'رب' slides from the left, not the right",
+        "hint": "a slide enters from the reading-start side: right for Arabic, left for Latin"
+      },
+      {
+        "line": 0,
+        "code": "kinetic-short-word",
+        "severity": "error",
+        "message": "word 2 'اغفر' is on screen 0.20s, under 0.35s",
+        "hint": "cut words, do not speed the line up"
+      },
+      {
+        "line": 0,
+        "code": "kinetic-orphan-punctuation",
+        "severity": "error",
+        "message": "word 3 '؟' is punctuation on its own",
+        "hint": "keep punctuation attached to its word, or it lands mid-sentence on export"
+      }
+    ],
+    "words": 4,
+    "lines": 1,
+    "by_code": {
+      "kinetic-out-of-order": 1,
+      "kinetic-letter-split": 1,
+      "kinetic-wrong-slide-side": 1,
+      "kinetic-short-word": 1,
+      "kinetic-orphan-punctuation": 1
+    },
+    "text": "arabic kinetic: 4 word(s), 5 error(s), 0 warning(s) — BLOCKED\nline 0 [kinetic-out-of-order] words are not in logical order [0, 2, 1, 3]\nline 0 [kinetic-letter-split] word 0 'يا' uses 'letter-split'\nline 0 [kinetic-wrong-slide-side] word 1 'رب' slides from the left, not the right\nline 0 [kinetic-short-word] word 2 'اغفر' is on screen 0.20s, under 0.35s\nline 0 [kinetic-orphan-punctuation] word 3 '؟' is punctuation on its own"
+  }
+}

@@ -1,0 +1,14 @@
+# bonedry bone-demo 4.000s 9 bones 2 chains 1 clips 25 frames @6fps captions 100% sha 5820a1cc0389d9e2
+bone pelvis parent root length 0.30 rest 90.0 limits [60.0, 120.0] range [90.0, 95.0] pelvis bone
+bone spine parent pelvis length 0.40 rest 0.0 limits [-30.0, 30.0] range [0.0, 6.0] spine bone
+bone chest parent spine length 0.35 rest 0.0 limits [-30.0, 30.0] range [-6.375, 2.375] chest bone
+bone head parent chest length 0.30 rest 0.0 limits [-40.0, 40.0] range [0.0, 8.907407] head bone
+bone upper_arm parent chest length 0.30 rest -70.0 limits [-120.0, -20.0] range [-70.0, -45.0] upper arm bone
+bone forearm parent upper_arm length 0.28 rest -20.0 limits [-90.0, 10.0] range [-50.0, -20.0] forearm bone
+bone thigh parent pelvis length 0.45 rest 170.0 limits [120.0, 210.0] range [170.0, 185.0] thigh bone
+bone shin parent thigh length 0.45 rest 10.0 limits [-10.0, 60.0] range [-10.0, 10.0] shin bone
+bone foot parent shin length 0.18 rest 80.0 limits [40.0, 120.0] range [80.0, 90.0] foot bone
+chain arm bones upper_arm>forearm target [0.45, 1.83] reach 0.58 arm chain
+chain leg bones thigh>shin>foot target [0.1, 0.0] reach 1.08 leg chain
+clip step 0.000..4.000s 27 keys 2 drivers step clip
+limit-violations none unreachable none slides none

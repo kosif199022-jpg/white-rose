@@ -1,0 +1,254 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cohere_ready": true,
+    "complete": true,
+    "cohere_verified": true,
+    "facts": {
+      "mode": "clean",
+      "language": "ar",
+      "word_count": 12,
+      "off_grid_share": 0.0,
+      "deletion_share": 0.083333,
+      "sha256": "5f3a98eb3a3a08943ba110ff18cf20aba6ad4798ea2c9f28576e3b7f3770e36f"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mode",
+        "language",
+        "grid",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, engine, licence, WER declared"
+        },
+        {
+          "stage": "mode",
+          "status": "covered",
+          "note": "clean diff measured, inventions surfaced"
+        },
+        {
+          "stage": "language",
+          "status": "covered",
+          "note": "explicit under 4s, agreement measured"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "runtime grid deviation measured"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, in-audio, gaps measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "transcript + VTT re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cohere: 0 error(s), 0 warning(s), cohere_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "cohere-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cohere-licence-unknown",
+        "severity": "error",
+        "message": "ASR licence 'unknown' unknown/unlicensed",
+        "hint": "declare a known licence for the ASR model",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cohere-wer-high",
+        "severity": "error",
+        "message": "declared WER 38.0% over the 30% ceiling",
+        "hint": "this model mishears too much to caption from",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cohere-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped transcript is not the re-derived cohere_asr_compile output",
+        "hint": "ship cohere_asr_compile(...) verbatim",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "cohere_ready": false,
+    "complete": false,
+    "cohere_verified": false,
+    "facts": {
+      "mode": "clean",
+      "language": "ar",
+      "word_count": 12,
+      "off_grid_share": 0.0,
+      "deletion_share": 0.083333,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mode",
+        "language",
+        "grid",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, engine, licence, WER declared"
+        },
+        {
+          "stage": "mode",
+          "status": "covered",
+          "note": "clean diff measured, inventions surfaced"
+        },
+        {
+          "stage": "language",
+          "status": "covered",
+          "note": "explicit under 4s, agreement measured"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "runtime grid deviation measured"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, in-audio, gaps measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "transcript + VTT re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "cohere-film-undeclared": 1,
+      "cohere-licence-unknown": 1,
+      "cohere-wer-high": 1,
+      "cohere-rendered-mismatch": 1
+    },
+    "text": "cohere: 4 error(s), 0 warning(s), cohere_ready=False — BLOCKED\n[cohere-film-undeclared] film not declared\n[cohere-licence-unknown] ASR licence 'unknown' unknown/unlicensed\n[cohere-wer-high] declared WER 38.0% over the 30% ceiling\n[cohere-rendered-mismatch] shipped transcript is not the re-derived cohere_asr_compile output"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "cohere-wer-elevated",
+        "severity": "warning",
+        "message": "declared WER 24.0% is elevated",
+        "hint": "check the transcript against the audio",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cohere-clean-deletes-many",
+        "severity": "warning",
+        "message": "clean text deletes 17% of verbatim words",
+        "hint": "check the deleted words by ear",
+        "guarantee": "mode"
+      },
+      {
+        "code": "cohere-clean-deletes-content",
+        "severity": "warning",
+        "message": "clean text deletes non-filler word(s): عقدة",
+        "hint": "only fillers/repeats should vanish",
+        "guarantee": "mode"
+      }
+    ],
+    "waived": [],
+    "cohere_ready": false,
+    "complete": true,
+    "cohere_verified": false,
+    "facts": {
+      "mode": "clean",
+      "language": "ar",
+      "word_count": 12,
+      "off_grid_share": 0.0,
+      "deletion_share": 0.166667,
+      "sha256": "4b155d0fdef0ce00a19196b2399d7914ee26890de2a668460a494db8dbd3d4d3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mode",
+        "language",
+        "grid",
+        "timing",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, engine, licence, WER declared"
+        },
+        {
+          "stage": "mode",
+          "status": "covered",
+          "note": "clean diff measured, inventions surfaced"
+        },
+        {
+          "stage": "language",
+          "status": "covered",
+          "note": "explicit under 4s, agreement measured"
+        },
+        {
+          "stage": "grid",
+          "status": "covered",
+          "note": "runtime grid deviation measured"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "ordered, in-audio, gaps measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "transcript + VTT re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "cohere-wer-elevated": 1,
+      "cohere-clean-deletes-many": 1,
+      "cohere-clean-deletes-content": 1
+    },
+    "text": "cohere: 0 error(s), 3 warning(s), cohere_ready=False — SHIPS\n[cohere-wer-elevated] declared WER 24.0% is elevated\n[cohere-clean-deletes-many] clean text deletes 17% of verbatim words\n[cohere-clean-deletes-content] clean text deletes non-filler word(s): عقدة"
+  }
+}

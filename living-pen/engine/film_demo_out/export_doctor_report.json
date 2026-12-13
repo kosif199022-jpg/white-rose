@@ -1,0 +1,71 @@
+{
+  "apps": {
+    "blender": false,
+    "krita": false,
+    "manim": false,
+    "natron": false,
+    "opentoonz": false,
+    "synfig": false
+  },
+  "components": {
+    "encoders": {
+      "aac": true,
+      "libx264": true,
+      "libx265": true
+    },
+    "ffmpeg": "8.1.2",
+    "ffprobe": "8.1.2",
+    "filters": {
+      "loudnorm": true,
+      "select": true,
+      "tmix": true,
+      "unsharp": true
+    }
+  },
+  "findings": [],
+  "notes": [],
+  "ok": true,
+  "summary": "8/8 export tools usable (ffmpeg 8.1.2, ffprobe 8.1.2)",
+  "tools": {
+    "calibrate_render_time": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "delivery_loudnorm": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "ffprobe_info": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "frames_to_mp4": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "mux_audio": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "tiktok_hd": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "verify_output": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    },
+    "youtube_export": {
+      "missing": [],
+      "unknown": [],
+      "usable": true
+    }
+  }
+}

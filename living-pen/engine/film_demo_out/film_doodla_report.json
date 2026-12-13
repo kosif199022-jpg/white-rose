@@ -1,0 +1,241 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "doodla_ready": true,
+    "complete": true,
+    "doodla_verified": true,
+    "facts": {
+      "stroke_count": 6,
+      "strokes_drawn": 6,
+      "ink_pixels": 5128,
+      "ink_share": 0.034776,
+      "ink_ratio": 4.3746,
+      "length_doc": 1379.242,
+      "sha256": "0cff7758fbba3ded8f75e7ce2e519ce08bedc5a1565740c2422f489f4c3858e4"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "scale",
+        "facts",
+        "ink",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, props, seed, time"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "seeded jitter, byte-identical PNG"
+        },
+        {
+          "stage": "scale",
+          "status": "covered",
+          "note": "preview/final ink ratio ~4"
+        },
+        {
+          "stage": "facts",
+          "status": "covered",
+          "note": "ink/bbox/length re-derived"
+        },
+        {
+          "stage": "ink",
+          "status": "covered",
+          "note": "empty/flood/jitter checked"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "doodla: 0 error(s), 0 warning(s), doodla_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "doodla-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "doodla-source-undeclared",
+        "severity": "error",
+        "message": "sketch source not declared",
+        "hint": "declare source (props origin + date)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "doodla-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped pixels are not the re-derived props+seed+time render",
+        "hint": "ship sketch_proof(...) verbatim",
+        "guarantee": "deterministic"
+      },
+      {
+        "code": "doodla-output-failed",
+        "severity": "error",
+        "message": "the sketch render job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "doodla_ready": false,
+    "complete": false,
+    "doodla_verified": false,
+    "facts": {
+      "stroke_count": 6,
+      "strokes_drawn": 6,
+      "ink_pixels": 5128,
+      "ink_share": 0.034776,
+      "ink_ratio": 4.3746,
+      "length_doc": 1379.242,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "scale",
+        "facts",
+        "ink",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, props, seed, time"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "seeded jitter, byte-identical PNG"
+        },
+        {
+          "stage": "scale",
+          "status": "covered",
+          "note": "preview/final ink ratio ~4"
+        },
+        {
+          "stage": "facts",
+          "status": "covered",
+          "note": "ink/bbox/length re-derived"
+        },
+        {
+          "stage": "ink",
+          "status": "covered",
+          "note": "empty/flood/jitter checked"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "doodla-film-undeclared": 1,
+      "doodla-source-undeclared": 1,
+      "doodla-rendered-mismatch": 1,
+      "doodla-output-failed": 1
+    },
+    "text": "doodla: 4 error(s), 0 warning(s), doodla_ready=False — BLOCKED\n[doodla-film-undeclared] film not declared\n[doodla-source-undeclared] sketch source not declared\n[doodla-rendered-mismatch] shipped pixels are not the re-derived props+seed+time render\n[doodla-output-failed] the sketch render job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "doodla-jitter-high",
+        "severity": "warning",
+        "message": "jitter 12.0 doc units may swallow the drawing",
+        "hint": "keep jitter <= 8",
+        "guarantee": "ink"
+      }
+    ],
+    "waived": [],
+    "doodla_ready": false,
+    "complete": true,
+    "doodla_verified": false,
+    "facts": {
+      "stroke_count": 6,
+      "strokes_drawn": 6,
+      "ink_pixels": 6607,
+      "ink_share": 0.044807,
+      "ink_ratio": 4.313,
+      "length_doc": 1379.242,
+      "sha256": "c3034aff92766e8fefa2661511468f59a9a62441fb563600cb1b45201dd818a4"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "scale",
+        "facts",
+        "ink",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, props, seed, time"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "seeded jitter, byte-identical PNG"
+        },
+        {
+          "stage": "scale",
+          "status": "covered",
+          "note": "preview/final ink ratio ~4"
+        },
+        {
+          "stage": "facts",
+          "status": "covered",
+          "note": "ink/bbox/length re-derived"
+        },
+        {
+          "stage": "ink",
+          "status": "covered",
+          "note": "empty/flood/jitter checked"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "doodla-jitter-high": 1
+    },
+    "text": "doodla: 0 error(s), 1 warning(s), doodla_ready=False — SHIPS\n[doodla-jitter-high] jitter 12.0 doc units may swallow the drawing"
+  }
+}

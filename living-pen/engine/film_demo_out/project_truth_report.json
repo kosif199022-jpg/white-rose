@@ -1,0 +1,389 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "project": {
+      "name": "dua-rajab",
+      "version": 2,
+      "current_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "shots": [
+        {
+          "id": "s1",
+          "start_s": 0.0,
+          "duration_s": 4.0,
+          "source": "dua.mp4",
+          "kind": "video",
+          "edited_by": "human",
+          "edited_version": null,
+          "template": "",
+          "layers": []
+        },
+        {
+          "id": "s2",
+          "start_s": 4.0,
+          "duration_s": 3.0,
+          "source": "title",
+          "kind": "generated",
+          "edited_by": "agent",
+          "edited_version": 2,
+          "template": "title",
+          "layers": [
+            "background",
+            "graphics",
+            "text"
+          ]
+        }
+      ],
+      "text_clips": [
+        {
+          "id": "t1",
+          "shot_id": "s1",
+          "words": [
+            {
+              "text": "اللهم",
+              "start_s": 0.0,
+              "end_s": 1.0
+            },
+            {
+              "text": "صل",
+              "start_s": 1.0,
+              "end_s": 2.0
+            }
+          ],
+          "no_word_times": false
+        }
+      ],
+      "snapshots": [
+        {
+          "version": 1,
+          "timestamp": "2026-12-09T10:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "version": 2,
+          "timestamp": "2026-12-09T10:05:00Z",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "export": {
+        "format": "mp4",
+        "loudness_lufs": -14.0
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "single-source",
+        "atomic-snapshots",
+        "undoable-agent-edits",
+        "split-generated-layers",
+        "word-times",
+        "export-loudness"
+      ]
+    },
+    "shots": 2,
+    "snapshots": 2,
+    "words": 2,
+    "by_code": {},
+    "text": "project truth: 'dua-rajab' v2, 2 shot(s), 2 snapshot(s), 2 word(s) -- SHIPS (0 error(s), 0 warning(s)); guarantees 6/6 enforced"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 18,
+    "warnings": 0,
+    "findings": [
+      {
+        "severity": "error",
+        "code": "project-truth-no-name",
+        "message": "the project names no name",
+        "hint": "give the manifest a non-empty name"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-bad-version",
+        "message": "project version is 0, not a positive integer",
+        "hint": "start at version 1 and bump it on every saved change"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-duplicate-shot-id",
+        "message": "shot id 'a' appears 2 times",
+        "hint": "keep every shot id unique so snapshots can name it"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-generated-no-template",
+        "message": "generated shot 'a' names no template",
+        "hint": "name the template the clip was generated from"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-generated-no-layers",
+        "message": "generated shot 'a' lists no layers",
+        "hint": "split the generated clip into its editable layers (background, graphics, text, ...)"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-shot-no-source",
+        "message": "shot 'c' names no source",
+        "hint": "name the media file, kind or generator for the shot"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-shot-bad-kind",
+        "message": "shot 'c' kind 'hologram' is not one of video, image, generated, audio, text",
+        "hint": "declare the shot kind so the renderer knows what to draw"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-shot-overlap",
+        "message": "shot 'a' starts at 3.000 s, before shot 'a' ends at 4.000 s",
+        "hint": "shots in one manifest abut; overlapping shots need separate tracks"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-shot-gap",
+        "message": "shot 'c' starts at 6.000 s, 1.000 s after shot 'a' ends (dead time between shots)",
+        "hint": "start the next shot when the previous one ends, or declare the gap as its own shot"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-snapshot-bad-hash",
+        "message": "a snapshot sha256 is 'not-a-hash', not 64 hex characters",
+        "hint": "hash the manifest state with sha256 for the snapshot"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-snapshot-not-increasing",
+        "message": "snapshot versions [1, 1] do not increase",
+        "hint": "version snapshots in order, one higher each time"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-snapshot-stale",
+        "message": "latest snapshot is version 1 but the project is version 0",
+        "hint": "snapshot the current state so the manifest and the last snapshot agree"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-hash-mismatch",
+        "message": "latest snapshot hash does not match the current manifest hash",
+        "hint": "the manifest changed since the last snapshot; snapshot it again before rendering"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-agent-edit-no-snapshot",
+        "message": "agent-edited shot 'a' (version 5) has no snapshot at or after its edit",
+        "hint": "snapshot after every agent edit so it stays undoable"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-text-no-shot",
+        "message": "text clip 't1' names unknown shot 'zzz'",
+        "hint": "attach every text clip to a shot in the manifest"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-word-bad-span",
+        "message": "word 'x' in text clip 't1' spans 0.000..0.000 s",
+        "hint": "a word needs end_s after start_s"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-export-no-format",
+        "message": "the export names no format",
+        "hint": "declare the export format (mp4, ...)"
+      },
+      {
+        "severity": "error",
+        "code": "project-truth-export-no-loudness",
+        "message": "the export names no loudness target",
+        "hint": "declare the export loudness in LUFS (the Pen exports at -14 LUFS)"
+      }
+    ],
+    "project": {
+      "name": "",
+      "version": 0,
+      "current_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "shots": [
+        {
+          "id": "a",
+          "start_s": 0.0,
+          "duration_s": 4.0,
+          "source": "dua.mp4",
+          "kind": "video",
+          "edited_by": "agent",
+          "edited_version": 5,
+          "template": "",
+          "layers": []
+        },
+        {
+          "id": "a",
+          "start_s": 3.0,
+          "duration_s": 2.0,
+          "source": "gen",
+          "kind": "generated",
+          "edited_by": "human",
+          "edited_version": null,
+          "template": "",
+          "layers": []
+        },
+        {
+          "id": "c",
+          "start_s": 6.0,
+          "duration_s": 2.0,
+          "source": "",
+          "kind": "hologram",
+          "edited_by": "human",
+          "edited_version": null,
+          "template": "",
+          "layers": []
+        }
+      ],
+      "text_clips": [
+        {
+          "id": "t1",
+          "shot_id": "zzz",
+          "words": [
+            {
+              "text": "x",
+              "start_s": 0.0,
+              "end_s": 0.0
+            }
+          ],
+          "no_word_times": false
+        }
+      ],
+      "snapshots": [
+        {
+          "version": 1,
+          "timestamp": "2026-12-09T10:00:00Z",
+          "sha256": "not-a-hash"
+        },
+        {
+          "version": 1,
+          "timestamp": "2026-12-09T10:05:00Z",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "export": {
+        "format": ""
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "single-source",
+        "atomic-snapshots",
+        "undoable-agent-edits",
+        "split-generated-layers",
+        "word-times",
+        "export-loudness"
+      ]
+    },
+    "shots": 3,
+    "snapshots": 2,
+    "words": 1,
+    "by_code": {
+      "project-truth-no-name": 1,
+      "project-truth-bad-version": 1,
+      "project-truth-duplicate-shot-id": 1,
+      "project-truth-generated-no-template": 1,
+      "project-truth-generated-no-layers": 1,
+      "project-truth-shot-no-source": 1,
+      "project-truth-shot-bad-kind": 1,
+      "project-truth-shot-overlap": 1,
+      "project-truth-shot-gap": 1,
+      "project-truth-snapshot-bad-hash": 1,
+      "project-truth-snapshot-not-increasing": 1,
+      "project-truth-snapshot-stale": 1,
+      "project-truth-hash-mismatch": 1,
+      "project-truth-agent-edit-no-snapshot": 1,
+      "project-truth-text-no-shot": 1,
+      "project-truth-word-bad-span": 1,
+      "project-truth-export-no-format": 1,
+      "project-truth-export-no-loudness": 1
+    },
+    "text": "project truth: '' v0, 3 shot(s), 2 snapshot(s), 1 word(s) -- BLOCKED (18 error(s), 0 warning(s)); guarantees 6/6 enforced\n[project-truth-no-name] the project names no name\n[project-truth-bad-version] project version is 0, not a positive integer\n[project-truth-duplicate-shot-id] shot id 'a' appears 2 times\n[project-truth-generated-no-template] generated shot 'a' names no template\n[project-truth-generated-no-layers] generated shot 'a' lists no layers\n[project-truth-shot-no-source] shot 'c' names no source\n[project-truth-shot-bad-kind] shot 'c' kind 'hologram' is not one of video, image, generated, audio, text\n[project-truth-shot-overlap] shot 'a' starts at 3.000 s, before shot 'a' ends at 4.000 s\n[project-truth-shot-gap] shot 'c' starts at 6.000 s, 1.000 s after shot 'a' ends (dead time between shots)\n[project-truth-snapshot-bad-hash] a snapshot sha256 is 'not-a-hash', not 64 hex characters\n[project-truth-snapshot-not-increasing] snapshot versions [1, 1] do not increase\n[project-truth-snapshot-stale] latest snapshot is version 1 but the project is version 0\n[project-truth-hash-mismatch] latest snapshot hash does not match the current manifest hash\n[project-truth-agent-edit-no-snapshot] agent-edited shot 'a' (version 5) has no snapshot at or after its edit\n[project-truth-text-no-shot] text clip 't1' names unknown shot 'zzz'\n[project-truth-word-bad-span] word 'x' in text clip 't1' spans 0.000..0.000 s\n[project-truth-export-no-format] the export names no format\n[project-truth-export-no-loudness] the export names no loudness target"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "severity": "warning",
+        "code": "project-truth-text-no-word-times",
+        "message": "text clip 't1' declares no per-word times",
+        "hint": "declared and honest: the words fill steadily, never word by word"
+      },
+      {
+        "severity": "warning",
+        "code": "project-truth-loudness-outside",
+        "message": "export loudness is -13.0 LUFS, outside -16..-14 LUFS",
+        "hint": "the Pen exports at -14 LUFS; the mix itself is checked by the explainer rubric at export"
+      }
+    ],
+    "project": {
+      "name": "dua-rajab",
+      "version": 1,
+      "current_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "shots": [
+        {
+          "id": "s1",
+          "start_s": 0.0,
+          "duration_s": 4.0,
+          "source": "dua.mp4",
+          "kind": "video",
+          "edited_by": "human",
+          "edited_version": null,
+          "template": "",
+          "layers": []
+        }
+      ],
+      "text_clips": [
+        {
+          "id": "t1",
+          "shot_id": "s1",
+          "words": [],
+          "no_word_times": true
+        }
+      ],
+      "snapshots": [
+        {
+          "version": 1,
+          "timestamp": "2026-12-09T10:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "export": {
+        "format": "mp4",
+        "loudness_lufs": -13.0
+      }
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "single-source",
+        "atomic-snapshots",
+        "undoable-agent-edits",
+        "split-generated-layers",
+        "word-times",
+        "export-loudness"
+      ]
+    },
+    "shots": 1,
+    "snapshots": 1,
+    "words": 0,
+    "by_code": {
+      "project-truth-text-no-word-times": 1,
+      "project-truth-loudness-outside": 1
+    },
+    "text": "project truth: 'dua-rajab' v1, 1 shot(s), 1 snapshot(s), 0 word(s) -- SHIPS (0 error(s), 2 warning(s)); guarantees 6/6 enforced\n[project-truth-text-no-word-times] text clip 't1' declares no per-word times\n[project-truth-loudness-outside] export loudness is -13.0 LUFS, outside -16..-14 LUFS"
+  }
+}

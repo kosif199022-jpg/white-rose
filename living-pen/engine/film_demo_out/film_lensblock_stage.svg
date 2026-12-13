@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520">
+<rect width="1100" height="520" fill="#181820"/>
+<rect id="stage" x="40" y="40" width="660" height="390" fill="none" stroke="#c8c8d7"/>
+<line id="view-camA" x1="80.0" y1="380.0" x2="305.0" y2="80.0" stroke="#b03040"/>
+<circle id="camera-camA" cx="80.0" cy="380.0" r="6" fill="#b03040"/>
+<line id="view-camA" x1="155.0" y1="342.5" x2="305.0" y2="80.0" stroke="#b03040"/>
+<circle id="camera-camA" cx="155.0" cy="342.5" r="6" fill="#b03040"/>
+<line id="view-camB" x1="530.0" y1="380.0" x2="380.0" y2="80.0" stroke="#3e9b4f"/>
+<circle id="camera-camB" cx="530.0" cy="380.0" r="6" fill="#3e9b4f"/>
+<line id="view-camB" x1="492.5" y1="342.5" x2="361.2" y2="98.8" stroke="#3e9b4f"/>
+<circle id="camera-camB" cx="492.5" cy="342.5" r="6" fill="#3e9b4f"/>
+<circle id="object-hero" cx="305.0" cy="80.0" r="26.0" fill="#b03040"/>
+<text x="334.0" y="84.0" fill="#e6e6ee" font-size="11">hero</text>
+<circle id="object-partner" cx="380.0" cy="80.0" r="26.0" fill="#3e9b4f"/>
+<text x="409.0" y="84.0" fill="#e6e6ee" font-size="11">partner</text>
+<circle id="object-lantern" cx="342.5" cy="117.5" r="26.0" fill="#f2c230"/>
+<text x="371.5" y="121.5" fill="#e6e6ee" font-size="11">lantern</text>
+<text x="730" y="60" fill="#e6e6ee" font-size="11">start start 0.0..0.0s</text>
+<text x="730" y="80" fill="#e6e6ee" font-size="11">shot1 shot 0.0..2.0s</text>
+<text x="730" y="100" fill="#e6e6ee" font-size="11">move1 camera-move 2.0..3.0s</text>
+<text x="730" y="120" fill="#e6e6ee" font-size="11">shot2 shot 3.0..5.0s</text>
+<text x="730" y="140" fill="#e6e6ee" font-size="11">cut1 cut 5.0..5.0s</text>
+<text x="730" y="160" fill="#e6e6ee" font-size="11">shot3 shot 5.0..6.0s</text>
+<text x="730" y="180" fill="#e6e6ee" font-size="11">end end 6.0..6.0s</text>
+<text x="30" y="490" fill="#b4f0c8" font-size="13">lensblock lens-demo: 3 objects, 2 cameras, 7 nodes, 3 shots framed</text>
+</svg>

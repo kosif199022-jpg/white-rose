@@ -1,0 +1,309 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "stitch_ready": true,
+    "complete": true,
+    "stitch_verified": true,
+    "facts": {
+      "coverage": 1.0,
+      "min_overlap": [
+        0.5,
+        "left",
+        "mid"
+      ],
+      "worst_reproj_px": 0.0,
+      "worst_seam_diff": 1.74116523668191e-15,
+      "min_blend_px": 64.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sources",
+        "overlap",
+        "alignment",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and panorama declared"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "2+ named sources inside the plate"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "consecutive overlap computed"
+        },
+        {
+          "stage": "alignment",
+          "status": "covered",
+          "note": "reprojection error judged"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam difference + blend width judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "exact union coverage + job status"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "feature matching / homography is the stitcher's job"
+        },
+        {
+          "stage": "blend",
+          "status": "new",
+          "note": "pixel blending is the stitcher's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "stitch: 0 error(s), 0 warning(s), stitch_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "stitch-no-name",
+        "severity": "error",
+        "message": "no panorama name is declared",
+        "hint": "name the plate so shots can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "stitch-source-outside",
+        "severity": "error",
+        "message": "source right at (520,0) 600x400 leaves the 1000x400 plate",
+        "hint": "crop or re-place it inside the plate",
+        "guarantee": "sources"
+      },
+      {
+        "code": "stitch-overlap-too-small",
+        "severity": "error",
+        "message": "left/right overlap 13.3% of the narrower source, under 15%: nothing to align on",
+        "hint": "shoot or place with more overlap",
+        "guarantee": "overlap"
+      },
+      {
+        "code": "stitch-reproj-high",
+        "severity": "error",
+        "message": "seam left/right reprojection error 5.00 px, past 3.0: doubled edges",
+        "hint": "re-align this pair",
+        "guarantee": "alignment"
+      },
+      {
+        "code": "stitch-seam-visible",
+        "severity": "error",
+        "message": "seam left/right difference 20.0, past 12: the join shows",
+        "hint": "match exposure or widen the blend",
+        "guarantee": "seams"
+      },
+      {
+        "code": "stitch-blend-too-narrow",
+        "severity": "error",
+        "message": "seam left/right blend width 2 px, under 4: a hard cut",
+        "hint": "blend across at least 16 px",
+        "guarantee": "seams"
+      },
+      {
+        "code": "stitch-job-failed",
+        "severity": "error",
+        "message": "the stitch job failed",
+        "hint": "fix the failure before shipping the plate",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "stitch_ready": false,
+    "complete": false,
+    "stitch_verified": false,
+    "facts": {
+      "coverage": 1.0,
+      "min_overlap": [
+        0.13333333333333333,
+        "left",
+        "right"
+      ],
+      "worst_reproj_px": 5.0,
+      "worst_seam_diff": 20.0,
+      "min_blend_px": null
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sources",
+        "overlap",
+        "alignment",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and panorama declared"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "2+ named sources inside the plate"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "consecutive overlap computed"
+        },
+        {
+          "stage": "alignment",
+          "status": "covered",
+          "note": "reprojection error judged"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam difference + blend width judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "exact union coverage + job status"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "feature matching / homography is the stitcher's job"
+        },
+        {
+          "stage": "blend",
+          "status": "new",
+          "note": "pixel blending is the stitcher's job"
+        }
+      ]
+    },
+    "by_code": {
+      "stitch-no-name": 1,
+      "stitch-source-outside": 1,
+      "stitch-overlap-too-small": 1,
+      "stitch-reproj-high": 1,
+      "stitch-seam-visible": 1,
+      "stitch-blend-too-narrow": 1,
+      "stitch-job-failed": 1
+    },
+    "text": "stitch: 7 error(s), 0 warning(s), stitch_ready=False — BLOCKED\n[stitch-no-name] no panorama name is declared\n[stitch-source-outside] source right at (520,0) 600x400 leaves the 1000x400 plate\n[stitch-overlap-too-small] left/right overlap 13.3% of the narrower source, under 15%: nothing to align on\n[stitch-reproj-high] seam left/right reprojection error 5.00 px, past 3.0: doubled edges\n[stitch-seam-visible] seam left/right difference 20.0, past 12: the join shows\n[stitch-blend-too-narrow] seam left/right blend width 2 px, under 4: a hard cut\n[stitch-job-failed] the stitch job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "stitch-overlap-thin",
+        "severity": "warning",
+        "message": "left/right overlap only 21.9%",
+        "hint": "25% or more aligns reliably",
+        "guarantee": "overlap"
+      },
+      {
+        "code": "stitch-seam-soft",
+        "severity": "warning",
+        "message": "seam left/right difference 6.0",
+        "hint": "4 or less disappears",
+        "guarantee": "seams"
+      }
+    ],
+    "waived": [],
+    "stitch_ready": false,
+    "complete": true,
+    "stitch_verified": false,
+    "facts": {
+      "coverage": 1.0,
+      "min_overlap": [
+        0.21875,
+        "left",
+        "right"
+      ],
+      "worst_reproj_px": 0.5,
+      "worst_seam_diff": 6.0,
+      "min_blend_px": 64.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sources",
+        "overlap",
+        "alignment",
+        "seams",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and panorama declared"
+        },
+        {
+          "stage": "sources",
+          "status": "covered",
+          "note": "2+ named sources inside the plate"
+        },
+        {
+          "stage": "overlap",
+          "status": "covered",
+          "note": "consecutive overlap computed"
+        },
+        {
+          "stage": "alignment",
+          "status": "covered",
+          "note": "reprojection error judged"
+        },
+        {
+          "stage": "seams",
+          "status": "covered",
+          "note": "seam difference + blend width judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "exact union coverage + job status"
+        },
+        {
+          "stage": "align",
+          "status": "new",
+          "note": "feature matching / homography is the stitcher's job"
+        },
+        {
+          "stage": "blend",
+          "status": "new",
+          "note": "pixel blending is the stitcher's job"
+        }
+      ]
+    },
+    "by_code": {
+      "stitch-overlap-thin": 1,
+      "stitch-seam-soft": 1
+    },
+    "text": "stitch: 0 error(s), 2 warning(s), stitch_ready=False — SHIPS\n[stitch-overlap-thin] left/right overlap only 21.9%\n[stitch-seam-soft] seam left/right difference 6.0"
+  }
+}

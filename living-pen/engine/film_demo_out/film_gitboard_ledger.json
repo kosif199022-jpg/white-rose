@@ -1,0 +1,151 @@
+{
+  "title": "board-demo",
+  "duration_s": 12.0,
+  "fps": 24,
+  "print_ready": true,
+  "printed_cost": 31.0,
+  "total_cost": 46.0,
+  "sha256": "19d03d6210540776a070362d947f6ce68f111a266f7a27769e6f3fd6909c6a4a",
+  "board": [
+    {
+      "shot": "s1",
+      "label": "opening",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "frames": 96,
+      "candidates": [
+        "t1",
+        "t2"
+      ],
+      "best_take": "t1",
+      "best_score": 0.92,
+      "printed_takes": [
+        "t1"
+      ],
+      "printed_take": "t1",
+      "print_ready": true
+    },
+    {
+      "shot": "s2",
+      "label": "crossing",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "frames": 96,
+      "candidates": [
+        "t3",
+        "t4"
+      ],
+      "best_take": "t3",
+      "best_score": 0.88,
+      "printed_takes": [
+        "t3"
+      ],
+      "printed_take": "t3",
+      "print_ready": true
+    },
+    {
+      "shot": "s3",
+      "label": "arrival",
+      "start_s": 8.0,
+      "end_s": 12.0,
+      "frames": 96,
+      "candidates": [
+        "t5",
+        "t6"
+      ],
+      "best_take": "t5",
+      "best_score": 0.95,
+      "printed_takes": [
+        "t5"
+      ],
+      "printed_take": "t5",
+      "print_ready": true
+    }
+  ],
+  "ledger": [
+    {
+      "job": "JOB-001",
+      "take": "t1",
+      "shot": "s1",
+      "branch": "cell/s1/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.92,
+      "continuity": 0.95,
+      "continuity_ok": true,
+      "cost": 10.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-002",
+      "take": "t2",
+      "shot": "s1",
+      "branch": "cell/s1/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.8,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "cost": 6.0,
+      "is_best": false,
+      "is_printed": false
+    },
+    {
+      "job": "JOB-003",
+      "take": "t3",
+      "shot": "s2",
+      "branch": "cell/s2/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.88,
+      "continuity": 0.9,
+      "continuity_ok": true,
+      "cost": 12.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-004",
+      "take": "t4",
+      "shot": "s2",
+      "branch": "cell/s2/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.75,
+      "continuity": 0.8,
+      "continuity_ok": true,
+      "cost": 5.0,
+      "is_best": false,
+      "is_printed": false
+    },
+    {
+      "job": "JOB-005",
+      "take": "t5",
+      "shot": "s3",
+      "branch": "cell/s3/take-1",
+      "state": "printed",
+      "status": "printed",
+      "score": 0.95,
+      "continuity": 1.0,
+      "continuity_ok": true,
+      "cost": 9.0,
+      "is_best": true,
+      "is_printed": true
+    },
+    {
+      "job": "JOB-006",
+      "take": "t6",
+      "shot": "s3",
+      "branch": "cell/s3/take-2",
+      "state": "open",
+      "status": "candidate",
+      "score": 0.7,
+      "continuity": 0.6,
+      "continuity_ok": true,
+      "cost": 4.0,
+      "is_best": false,
+      "is_printed": false
+    }
+  ]
+}

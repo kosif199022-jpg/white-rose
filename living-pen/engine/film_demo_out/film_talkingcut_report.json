@@ -1,0 +1,268 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "talkingcut_ready": true,
+    "complete": true,
+    "talkingcut_verified": true,
+    "facts": {
+      "segments": 8,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 4.6,
+      "output_duration_s": 15.4,
+      "drop_fraction": 0.191667,
+      "head_coverage": 0.87013,
+      "sha256": "63b2dfe6199ceec6c5ac0fb80bacfbf8a0ae45b49e3f2a9b593aaa044b0385bf"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "classified",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "transcript segments declared"
+        },
+        {
+          "stage": "classified",
+          "status": "covered",
+          "note": "talking/typing/silence/filler/retake"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "realtime talk, sped typing, drops, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, head"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "talkingcut: 0 error(s), 0 warning(s), talkingcut_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "talkingcut-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (Screencast Director licence unverified; contract only, host outside)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "talkingcut-segment-outside",
+        "severity": "error",
+        "message": "segment(s) ['s8'] outside the clip",
+        "hint": "keep segments inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "talkingcut_ready": false,
+    "complete": true,
+    "talkingcut_verified": true,
+    "facts": {
+      "segments": 8,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 4.6,
+      "output_duration_s": 15.4,
+      "drop_fraction": 0.191667,
+      "head_coverage": 0.87013,
+      "sha256": "6e12a923c40f9b017767ba5a367155dccc0d282f5bd24f358bc84ca0686828f7"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "classified",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "transcript segments declared"
+        },
+        {
+          "stage": "classified",
+          "status": "covered",
+          "note": "talking/typing/silence/filler/retake"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "realtime talk, sped typing, drops, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, head"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "talkingcut-licence": 1,
+      "talkingcut-segment-outside": 1
+    },
+    "text": "talkingcut: 2 error(s), 0 warning(s), talkingcut_ready=False — BLOCKED\n[talkingcut-licence] licence 'MIT' is not contract-only (Screencast Director licence unverified; contract only, host outside)\n[talkingcut-segment-outside] segment(s) ['s8'] outside the clip"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "talkingcut-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled segment(s) ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']",
+        "hint": "label every segment",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "talkingcut_ready": true,
+    "complete": true,
+    "talkingcut_verified": true,
+    "facts": {
+      "segments": 8,
+      "kept_segments": 5,
+      "dropped_segments": 3,
+      "dropped_s": 4.6,
+      "output_duration_s": 15.4,
+      "drop_fraction": 0.191667,
+      "head_coverage": 0.87013,
+      "sha256": "d02d7395f7e7ac85f7e91245e60e8151c68bd5692bfdd78fe447e05201d4c180"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "classified",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "transcript segments declared"
+        },
+        {
+          "stage": "classified",
+          "status": "covered",
+          "note": "talking/typing/silence/filler/retake"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "realtime talk, sped typing, drops, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, head"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "talkingcut-unlabelled": 1
+    },
+    "text": "talkingcut: 0 error(s), 1 warning(s), talkingcut_ready=True — SHIPS\n[talkingcut-unlabelled] unlabelled segment(s) ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']"
+  },
+  "at_10_0": {
+    "direction": "source",
+    "source_s": 10.0,
+    "output_s": 5.4,
+    "kept": true,
+    "segment_id": "s5",
+    "keep_id": "keep-2",
+    "drop_id": null,
+    "kind": "talking",
+    "speed": 1.0
+  },
+  "at_6_0_drop": {
+    "direction": "source",
+    "source_s": 6.0,
+    "output_s": 4.0,
+    "kept": false,
+    "segment_id": "s3",
+    "keep_id": null,
+    "drop_id": "drop-2",
+    "kind": "talking",
+    "reason": "retake-superseded"
+  }
+}

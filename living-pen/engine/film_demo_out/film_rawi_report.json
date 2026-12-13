@@ -1,0 +1,289 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "rawi_ready": true,
+    "complete": true,
+    "rawi_verified": true,
+    "facts": {
+      "model_count": 2,
+      "job_count": 2,
+      "download_mb": 229.0,
+      "used_models": [
+        "stt-msa",
+        "tts-eg"
+      ],
+      "unused_models": [],
+      "sha256": "f5ceed2693312bfcf102aac7c60370ea90fde1d24937a69e2e4c7914ce16d265"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "licence",
+        "dialect",
+        "disclosure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and runtime declared"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "revision+sha256+size per model"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "copyleft isolated, restricted refused"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "task+dialect match per job"
+        },
+        {
+          "stage": "disclosure",
+          "status": "covered",
+          "note": "synthetic voice disclosed"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "requests re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "rawi: 0 error(s), 0 warning(s), rawi_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 9,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "rawi-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "rawi-runtime-undeclared",
+        "severity": "error",
+        "message": "speech runtime not declared",
+        "hint": "declare source.runtime",
+        "guarantee": "declared"
+      },
+      {
+        "code": "rawi-output-bad",
+        "severity": "error",
+        "message": "shipped manifest/requests are not the declared pins+jobs compiled",
+        "hint": "ship speech_runtime_compile(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "rawi-copyleft-not-isolated",
+        "severity": "error",
+        "message": "model tts-eg route is GPL-3.0 and not isolated",
+        "hint": "run copyleft routes as a separate process, never embedded",
+        "guarantee": "licence"
+      },
+      {
+        "code": "rawi-licence-uncleared",
+        "severity": "error",
+        "message": "model stt-msa licence 'OpenRAIL-M' is restricted, not cleared",
+        "hint": "use a permissive-licence model or verify the licence first",
+        "guarantee": "licence"
+      },
+      {
+        "code": "rawi-dialect-mismatch",
+        "severity": "error",
+        "message": "job dua-voice dialect saudi but model tts-eg is egyptian",
+        "hint": "pick a model for the job dialect",
+        "guarantee": "dialect"
+      },
+      {
+        "code": "rawi-disclosure-missing",
+        "severity": "error",
+        "message": "tts job dua-voice has no synthetic-voice disclosure",
+        "hint": "disclose the synthetic voice in the caption/credits",
+        "guarantee": "disclosure"
+      },
+      {
+        "code": "rawi-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin manifest+requests",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "rawi-output-failed",
+        "severity": "error",
+        "message": "the speech runtime compile failed",
+        "hint": "fix the compile before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "rawi_ready": false,
+    "complete": false,
+    "rawi_verified": false,
+    "facts": {
+      "model_count": 2,
+      "job_count": 2,
+      "download_mb": 229.0,
+      "used_models": [
+        "stt-msa",
+        "tts-eg"
+      ],
+      "unused_models": [],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "licence",
+        "dialect",
+        "disclosure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and runtime declared"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "revision+sha256+size per model"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "copyleft isolated, restricted refused"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "task+dialect match per job"
+        },
+        {
+          "stage": "disclosure",
+          "status": "covered",
+          "note": "synthetic voice disclosed"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "requests re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "rawi-film-undeclared": 1,
+      "rawi-runtime-undeclared": 1,
+      "rawi-output-bad": 1,
+      "rawi-copyleft-not-isolated": 1,
+      "rawi-licence-uncleared": 1,
+      "rawi-dialect-mismatch": 1,
+      "rawi-disclosure-missing": 1,
+      "rawi-sha-mismatch": 1,
+      "rawi-output-failed": 1
+    },
+    "text": "rawi: 9 error(s), 0 warning(s), rawi_ready=False — BLOCKED\n[rawi-film-undeclared] film name not declared\n[rawi-runtime-undeclared] speech runtime not declared\n[rawi-output-bad] shipped manifest/requests are not the declared pins+jobs compiled\n[rawi-copyleft-not-isolated] model tts-eg route is GPL-3.0 and not isolated\n[rawi-licence-uncleared] model stt-msa licence 'OpenRAIL-M' is restricted, not cleared\n[rawi-dialect-mismatch] job dua-voice dialect saudi but model tts-eg is egyptian\n[rawi-disclosure-missing] tts job dua-voice has no synthetic-voice disclosure\n[rawi-sha-mismatch] sha256 does not pin manifest+requests\n[rawi-output-failed] the speech runtime compile failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "rawi-model-unused",
+        "severity": "warning",
+        "message": "model tts-iq pinned but no job uses it",
+        "hint": "drop it from the download set or use it",
+        "guarantee": "pinned"
+      }
+    ],
+    "waived": [],
+    "rawi_ready": false,
+    "complete": true,
+    "rawi_verified": false,
+    "facts": {
+      "model_count": 3,
+      "job_count": 2,
+      "download_mb": 229.0,
+      "used_models": [
+        "stt-msa",
+        "tts-eg"
+      ],
+      "unused_models": [
+        "tts-iq"
+      ],
+      "sha256": "8d0604b1a75f77e37d0adb8d79b9d8a32aca06135385118416f09b2f14b2b472"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "licence",
+        "dialect",
+        "disclosure",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and runtime declared"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "revision+sha256+size per model"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "copyleft isolated, restricted refused"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "task+dialect match per job"
+        },
+        {
+          "stage": "disclosure",
+          "status": "covered",
+          "note": "synthetic voice disclosed"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "requests re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "rawi-model-unused": 1
+    },
+    "text": "rawi: 0 error(s), 1 warning(s), rawi_ready=False — SHIPS\n[rawi-model-unused] model tts-iq pinned but no job uses it"
+  }
+}

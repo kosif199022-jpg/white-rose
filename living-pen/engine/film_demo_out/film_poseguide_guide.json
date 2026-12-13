@@ -1,0 +1,243 @@
+{
+  "width": 720,
+  "height": 1280,
+  "style": "realistic",
+  "style_range": [
+    6.8,
+    8.2
+  ],
+  "joint_count": 17,
+  "joints": {
+    "ankle_l": [
+      0.43,
+      0.95
+    ],
+    "ankle_r": [
+      0.57,
+      0.95
+    ],
+    "chest": [
+      0.5,
+      0.32
+    ],
+    "chin": [
+      0.5,
+      0.175
+    ],
+    "elbow_l": [
+      0.34,
+      0.345
+    ],
+    "elbow_r": [
+      0.66,
+      0.345
+    ],
+    "head_top": [
+      0.5,
+      0.05
+    ],
+    "hip_l": [
+      0.44,
+      0.54
+    ],
+    "hip_r": [
+      0.56,
+      0.54
+    ],
+    "knee_l": [
+      0.43,
+      0.74
+    ],
+    "knee_r": [
+      0.57,
+      0.74
+    ],
+    "neck": [
+      0.5,
+      0.2
+    ],
+    "pelvis": [
+      0.5,
+      0.52
+    ],
+    "shoulder_l": [
+      0.38,
+      0.22
+    ],
+    "shoulder_r": [
+      0.62,
+      0.22
+    ],
+    "wrist_l": [
+      0.32,
+      0.47
+    ],
+    "wrist_r": [
+      0.68,
+      0.47
+    ]
+  },
+  "bones": [
+    [
+      "head_top",
+      "chin"
+    ],
+    [
+      "chin",
+      "neck"
+    ],
+    [
+      "neck",
+      "chest"
+    ],
+    [
+      "chest",
+      "pelvis"
+    ],
+    [
+      "neck",
+      "shoulder_l"
+    ],
+    [
+      "neck",
+      "shoulder_r"
+    ],
+    [
+      "shoulder_l",
+      "elbow_l"
+    ],
+    [
+      "elbow_l",
+      "wrist_l"
+    ],
+    [
+      "shoulder_r",
+      "elbow_r"
+    ],
+    [
+      "elbow_r",
+      "wrist_r"
+    ],
+    [
+      "pelvis",
+      "hip_l"
+    ],
+    [
+      "pelvis",
+      "hip_r"
+    ],
+    [
+      "hip_l",
+      "knee_l"
+    ],
+    [
+      "knee_l",
+      "ankle_l"
+    ],
+    [
+      "hip_r",
+      "knee_r"
+    ],
+    [
+      "knee_r",
+      "ankle_r"
+    ]
+  ],
+  "bone_count": 16,
+  "head_unit_px": 160.0,
+  "height_head_units": 7.2,
+  "proportion_ok": true,
+  "segments": {
+    "upper_arm": {
+      "left_head_units": 1.0161,
+      "right_head_units": 1.0161,
+      "band": [
+        0.8,
+        1.5
+      ]
+    },
+    "forearm": {
+      "left_head_units": 1.004,
+      "right_head_units": 1.004,
+      "band": [
+        0.7,
+        1.4
+      ]
+    },
+    "thigh": {
+      "left_head_units": 1.6006,
+      "right_head_units": 1.6006,
+      "band": [
+        1.2,
+        2.1
+      ]
+    },
+    "shin": {
+      "left_head_units": 1.68,
+      "right_head_units": 1.68,
+      "band": [
+        1.2,
+        2.1
+      ]
+    }
+  },
+  "asymmetry": {
+    "upper_arm": 0.0,
+    "forearm": 0.0,
+    "thigh": 0.0,
+    "shin": 0.0
+  },
+  "max_asymmetry": 0.0,
+  "angles_deg": {
+    "elbow_l": 174.94,
+    "elbow_r": 174.94,
+    "knee_l": 178.39,
+    "knee_r": 178.39,
+    "shoulder_l": 116.71,
+    "shoulder_r": 116.71,
+    "hip_l": 122.26,
+    "hip_r": 122.26
+  },
+  "folded_joints": [],
+  "foreshortened": [],
+  "balance_offset_head_units": 0.0,
+  "ankle_mid_x": 0.5,
+  "ground_y": 0.95,
+  "horizon_y": 0.45,
+  "ground_gap": 0.0,
+  "grid_lines": [
+    {
+      "head_index": 0,
+      "y": 0.05
+    },
+    {
+      "head_index": 1,
+      "y": 0.175
+    },
+    {
+      "head_index": 2,
+      "y": 0.3
+    },
+    {
+      "head_index": 3,
+      "y": 0.425
+    },
+    {
+      "head_index": 4,
+      "y": 0.55
+    },
+    {
+      "head_index": 5,
+      "y": 0.675
+    },
+    {
+      "head_index": 6,
+      "y": 0.8
+    },
+    {
+      "head_index": 7,
+      "y": 0.925
+    }
+  ],
+  "sha256": "99f9bfbf84c5edf5310ca439da271a3aba2e957f1a11cf8192c76747b106d1e4"
+}

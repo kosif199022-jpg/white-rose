@@ -1,0 +1,228 @@
+{
+  "title": "dawn-demo",
+  "duration_s": 8.0,
+  "source_lang": "ar",
+  "target_lang": "en",
+  "max_cps": 20.0,
+  "max_offset_s": 0.5,
+  "min_char_ratio": 0.4,
+  "max_char_ratio": 2.5,
+  "source_cues": [
+    {
+      "id": "s1",
+      "label": "greeting",
+      "text": "sabah al-khayr, ya sadiqi",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "slot_s": 3.0,
+      "outside": false,
+      "chars": 25,
+      "cps": 8.333333,
+      "numbers": []
+    },
+    {
+      "id": "s2",
+      "label": "promise",
+      "text": "sa-ataallam 3 khutuwat bi-l-qalam",
+      "start_s": 3.0,
+      "end_s": 5.5,
+      "slot_s": 2.5,
+      "outside": false,
+      "chars": 33,
+      "cps": 13.2,
+      "numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "close",
+      "text": "ila al-liqa ghadan",
+      "start_s": 5.5,
+      "end_s": 8.0,
+      "slot_s": 2.5,
+      "outside": false,
+      "chars": 18,
+      "cps": 7.2,
+      "numbers": []
+    }
+  ],
+  "target_cues": [
+    {
+      "id": "t1",
+      "label": "greeting",
+      "text": "Good morning, my friend",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "slot_s": 3.0,
+      "outside": false,
+      "chars": 23,
+      "cps": 7.666667,
+      "numbers": []
+    },
+    {
+      "id": "t2",
+      "label": "promise",
+      "text": "I will learn 3 steps with the pen",
+      "start_s": 3.0,
+      "end_s": 5.5,
+      "slot_s": 2.5,
+      "outside": false,
+      "chars": 33,
+      "cps": 13.2,
+      "numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "t3",
+      "label": "close",
+      "text": "See you tomorrow",
+      "start_s": 5.5,
+      "end_s": 8.0,
+      "slot_s": 2.5,
+      "outside": false,
+      "chars": 16,
+      "cps": 6.4,
+      "numbers": []
+    }
+  ],
+  "glossary": [
+    {
+      "source": "qalam",
+      "target": "pen"
+    }
+  ],
+  "pairs": [
+    {
+      "source": "s1",
+      "target": "t1",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "source_text": "sabah al-khayr, ya sadiqi",
+      "target_text": "Good morning, my friend",
+      "overlap_s": 3.0,
+      "overlap_ratio": 1.0,
+      "start_offset_s": 0.0,
+      "end_offset_s": 0.0,
+      "duration_ratio": 1.0,
+      "char_ratio": 0.92,
+      "source_cps": 8.333333,
+      "target_cps": 7.666667,
+      "source_numbers": [],
+      "target_numbers": [],
+      "numbers_match": true,
+      "glossary_hits": [],
+      "glossary_misses": [],
+      "empty_target": false,
+      "untranslated": false
+    },
+    {
+      "source": "s2",
+      "target": "t2",
+      "start_s": 3.0,
+      "end_s": 5.5,
+      "source_text": "sa-ataallam 3 khutuwat bi-l-qalam",
+      "target_text": "I will learn 3 steps with the pen",
+      "overlap_s": 2.5,
+      "overlap_ratio": 1.0,
+      "start_offset_s": 0.0,
+      "end_offset_s": 0.0,
+      "duration_ratio": 1.0,
+      "char_ratio": 1.0,
+      "source_cps": 13.2,
+      "target_cps": 13.2,
+      "source_numbers": [
+        "3"
+      ],
+      "target_numbers": [
+        "3"
+      ],
+      "numbers_match": true,
+      "glossary_hits": [
+        "qalam"
+      ],
+      "glossary_misses": [],
+      "empty_target": false,
+      "untranslated": false
+    },
+    {
+      "source": "s3",
+      "target": "t3",
+      "start_s": 5.5,
+      "end_s": 8.0,
+      "source_text": "ila al-liqa ghadan",
+      "target_text": "See you tomorrow",
+      "overlap_s": 2.5,
+      "overlap_ratio": 1.0,
+      "start_offset_s": 0.0,
+      "end_offset_s": 0.0,
+      "duration_ratio": 1.0,
+      "char_ratio": 0.888889,
+      "source_cps": 7.2,
+      "target_cps": 6.4,
+      "source_numbers": [],
+      "target_numbers": [],
+      "numbers_match": true,
+      "glossary_hits": [],
+      "glossary_misses": [],
+      "empty_target": false,
+      "untranslated": false
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "text": "good morning friend"
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "text": "learn steps see you"
+    }
+  ],
+  "stats": {
+    "source_cues": 3,
+    "target_cues": 3,
+    "pairs": 3,
+    "glossary_terms": 1,
+    "paired_source_coverage": 1.0,
+    "paired_target_coverage": 1.0,
+    "source_coverage": 1.0,
+    "target_coverage": 1.0,
+    "unpaired_source": [],
+    "unpaired_target": [],
+    "empty_source": [],
+    "empty_target": [],
+    "untranslated": [],
+    "offset_pairs": [],
+    "max_abs_offset_s": 0.0,
+    "duration_ratio_out": [],
+    "char_ratio_out": [],
+    "number_mismatch": [],
+    "glossary_misses": [],
+    "glossary_hits": 1,
+    "fast_source": [],
+    "fast_target": [],
+    "max_source_cps": 13.2,
+    "max_target_cps": 13.2,
+    "source_overlaps": [],
+    "target_overlaps": [],
+    "outside_source": [],
+    "outside_target": [],
+    "duplicate_source": [],
+    "duplicate_target": [],
+    "unlabelled_source": [],
+    "unlabelled_target": [],
+    "captions": 2,
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "duplicate_starts": 0,
+    "out_of_order": 0,
+    "no_source": false,
+    "no_target": false,
+    "no_pairs": false
+  },
+  "sha256": "6dd9ed575da28342eb795385d05fccbcbcd704707bf5e4cb01b940cf8ab39f63"
+}

@@ -1,0 +1,261 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "camdirector_ready": true,
+    "complete": true,
+    "camdirector_verified": true,
+    "facts": {
+      "stage": 3,
+      "masks": 3,
+      "shots": 2,
+      "total_frames": 144,
+      "sha256": "72110a7539276e1d0fa10171be346105205915c2ddf5d7bf652d3cf55069e23d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "camera",
+        "masks",
+        "shots",
+        "track",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "stage coordinates, subject projection"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "eased keyframes, focal, path, pan, zoom"
+        },
+        {
+          "stage": "masks",
+          "status": "covered",
+          "note": "mask rectangles, containment, margin"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "sequential queue, reference frames"
+        },
+        {
+          "stage": "track",
+          "status": "covered",
+          "note": "per-frame JSON and CSV camera track"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "camdirector: 0 error(s), 0 warning(s), camdirector_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "camdirector-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (ideasglow/ideasglow-studio licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "camdirector-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "camdirector_ready": false,
+    "complete": true,
+    "camdirector_verified": true,
+    "facts": {
+      "stage": 3,
+      "masks": 3,
+      "shots": 2,
+      "total_frames": 144,
+      "sha256": "6834d815da0f189637afdab961aac86769a800a627ac83558fa1df79a2e106a1"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "camera",
+        "masks",
+        "shots",
+        "track",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "stage coordinates, subject projection"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "eased keyframes, focal, path, pan, zoom"
+        },
+        {
+          "stage": "masks",
+          "status": "covered",
+          "note": "mask rectangles, containment, margin"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "sequential queue, reference frames"
+        },
+        {
+          "stage": "track",
+          "status": "covered",
+          "note": "per-frame JSON and CSV camera track"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "camdirector-licence": 1,
+      "camdirector-caption-coverage": 1
+    },
+    "text": "camdirector: 2 error(s), 0 warning(s), camdirector_ready=False — BLOCKED\n[camdirector-licence] licence 'MIT' is not contract-only (ideasglow/ideasglow-studio licence unverified; host outside, no code copied)\n[camdirector-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "camdirector-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['hero', 'partner', 'table']",
+        "hint": "label every stage item, mask and shot",
+        "guarantee": "stage"
+      }
+    ],
+    "waived": [],
+    "camdirector_ready": true,
+    "complete": true,
+    "camdirector_verified": true,
+    "facts": {
+      "stage": 3,
+      "masks": 3,
+      "shots": 2,
+      "total_frames": 144,
+      "sha256": "482e26cd1b2b2b1428617b2ba20fec90bdfa718a762140a4b2dc52fc6368ef7f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "camera",
+        "masks",
+        "shots",
+        "track",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "stage coordinates, subject projection"
+        },
+        {
+          "stage": "camera",
+          "status": "covered",
+          "note": "eased keyframes, focal, path, pan, zoom"
+        },
+        {
+          "stage": "masks",
+          "status": "covered",
+          "note": "mask rectangles, containment, margin"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "sequential queue, reference frames"
+        },
+        {
+          "stage": "track",
+          "status": "covered",
+          "note": "per-frame JSON and CSV camera track"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "camdirector-unlabelled": 1
+    },
+    "text": "camdirector: 0 error(s), 1 warning(s), camdirector_ready=True — SHIPS\n[camdirector-unlabelled] unlabelled id(s) ['hero', 'partner', 'table']"
+  },
+  "at_4s": {
+    "t": 4.0,
+    "shot": "s2",
+    "subjects": [
+      "hero"
+    ],
+    "masks": [
+      "wide",
+      "square"
+    ],
+    "camera": [
+      1.933333,
+      1.555556,
+      6.233333
+    ],
+    "look_at": [
+      -1.0,
+      0.9,
+      0.0
+    ],
+    "focal_mm": 35.555556,
+    "progress": 0.333333,
+    "frame": 96
+  }
+}

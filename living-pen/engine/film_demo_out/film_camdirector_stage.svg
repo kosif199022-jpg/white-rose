@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640">
+<rect width="1100" height="640" fill="#181820"/>
+<circle id="stage-hero" cx="175.4" cy="126.7" r="8" fill="#f2c230"/>
+<circle id="stage-partner" cx="406.2" cy="110.0" r="8" fill="#78dca0"/>
+<circle id="stage-table" cx="290.8" cy="93.3" r="8" fill="#f082a0"/>
+<polyline id="camera-s1" points="290.8,426.7 348.5,376.7" fill="none" stroke="#78dca0" stroke-width="4"/>
+<text x="300.8" y="426.7" fill="#b4c8ff" font-size="12">s1 24mm</text>
+<text x="358.5" y="376.7" fill="#b4c8ff" font-size="12">s1 28mm</text>
+<polyline id="camera-s2" points="544.6,343.3 510.0,333.3 475.4,326.7" fill="none" stroke="#f082a0" stroke-width="4"/>
+<text x="554.6" y="343.3" fill="#b4c8ff" font-size="12">s2 32mm</text>
+<text x="520.0" y="333.3" fill="#b4c8ff" font-size="12">s2 36mm</text>
+<text x="485.4" y="326.7" fill="#b4c8ff" font-size="12">s2 40mm</text>
+<rect id="frame" x="710" y="60" width="350" height="197" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+<rect id="mask-wide" x="727.5" y="92.6" width="315.0" height="131.9" fill="none" stroke="#f2c230" stroke-width="3"/>
+<rect id="mask-vertical" x="835.2" y="69.8" width="99.7" height="177.3" fill="none" stroke="#78dca0" stroke-width="3"/>
+<rect id="mask-square" x="796.4" y="69.8" width="177.2" height="177.3" fill="none" stroke="#f082a0" stroke-width="3"/>
+<rect id="shot-s1" x="30.0" y="490" width="520.0" height="24" fill="#34486e"/>
+<text x="38.0" y="506" fill="#f0f0f5" font-size="12">s1 masks wide+vertical 72 frames</text>
+<rect id="shot-s2" x="550.0" y="524" width="520.0" height="24" fill="#34486e"/>
+<text x="558.0" y="540" fill="#f0f0f5" font-size="12">s2 masks wide+square 72 frames</text>
+<text x="30" y="620" fill="#b4f0c8" font-size="13">camdirector director-demo: 3 stage, 3 masks, 2 shots, 144 frames</text>
+</svg>

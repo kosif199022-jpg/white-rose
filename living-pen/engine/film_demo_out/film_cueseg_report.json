@@ -1,0 +1,281 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cueseg_ready": true,
+    "complete": true,
+    "cueseg_verified": true,
+    "facts": {
+      "cue_count": 2,
+      "word_count": 13,
+      "max_cps": 12.0,
+      "max_lines_used": 2,
+      "sentence_breaks": 1,
+      "total_cost": 2.242444,
+      "sha256": "28df615d6d5010aa6050da985cf13b2dda7964339ecad2aadd0d741f0549f7ab"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "readable",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, words, params"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "exact DP cheapest cut"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "lines/chars/cps capped"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "duration + gap honoured"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "words tile the input"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "cues re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cueseg: 0 error(s), 0 warning(s), cueseg_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "cueseg-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cueseg-source-undeclared",
+        "severity": "error",
+        "message": "timing source not declared",
+        "hint": "declare source (aligned words)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cueseg-measured-mismatch",
+        "severity": "error",
+        "message": "shipped cues are not the cheapest readable cut of the declared words",
+        "hint": "ship cue_segment(...) verbatim",
+        "guarantee": "segmented"
+      },
+      {
+        "code": "cueseg-line-overflow",
+        "severity": "error",
+        "message": "cue 0 has a word wider than 32 chars",
+        "hint": "widen the line or shorten the word; never split it silently",
+        "guarantee": "readable"
+      },
+      {
+        "code": "cueseg-reading-too-fast",
+        "severity": "error",
+        "message": "cue 0 reads at 63.5 chars/s over 20.0",
+        "hint": "cut earlier or hold the cue longer",
+        "guarantee": "readable"
+      },
+      {
+        "code": "cueseg-duration-short",
+        "severity": "warning",
+        "message": "cue 0 shows 0.52s under the 1.0s floor",
+        "hint": "dense speech; check it can be read",
+        "guarantee": "timing"
+      },
+      {
+        "code": "cueseg-orphan-cues",
+        "severity": "warning",
+        "message": "1 single-word cue(s) mid-phrase",
+        "hint": "orphans flash; merge if timing allows",
+        "guarantee": "readable"
+      },
+      {
+        "code": "cueseg-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin words+params+cues",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "cueseg-output-failed",
+        "severity": "error",
+        "message": "the cue segmentation failed",
+        "hint": "fix the segmentation before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "cueseg_ready": false,
+    "complete": false,
+    "cueseg_verified": false,
+    "facts": {
+      "cue_count": 2,
+      "word_count": 2,
+      "max_cps": 63.461538,
+      "max_lines_used": 1,
+      "sentence_breaks": 0,
+      "total_cost": 37.076834,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "readable",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, words, params"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "exact DP cheapest cut"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "lines/chars/cps capped"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "duration + gap honoured"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "words tile the input"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "cues re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "cueseg-film-undeclared": 1,
+      "cueseg-source-undeclared": 1,
+      "cueseg-measured-mismatch": 1,
+      "cueseg-line-overflow": 1,
+      "cueseg-reading-too-fast": 1,
+      "cueseg-duration-short": 1,
+      "cueseg-orphan-cues": 1,
+      "cueseg-sha-mismatch": 1,
+      "cueseg-output-failed": 1
+    },
+    "text": "cueseg: 7 error(s), 2 warning(s), cueseg_ready=False — BLOCKED\n[cueseg-film-undeclared] film name not declared\n[cueseg-source-undeclared] timing source not declared\n[cueseg-measured-mismatch] shipped cues are not the cheapest readable cut of the declared words\n[cueseg-line-overflow] cue 0 has a word wider than 32 chars\n[cueseg-reading-too-fast] cue 0 reads at 63.5 chars/s over 20.0\n[cueseg-duration-short] cue 0 shows 0.52s under the 1.0s floor\n[cueseg-orphan-cues] 1 single-word cue(s) mid-phrase\n[cueseg-sha-mismatch] sha256 does not pin words+params+cues\n[cueseg-output-failed] the cue segmentation failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "cueseg-reading-fast",
+        "severity": "warning",
+        "message": "cue 1 reads at 17.1 chars/s",
+        "hint": "near the reading-speed cap",
+        "guarantee": "readable"
+      }
+    ],
+    "waived": [],
+    "cueseg_ready": false,
+    "complete": true,
+    "cueseg_verified": false,
+    "facts": {
+      "cue_count": 2,
+      "word_count": 13,
+      "max_cps": 17.142857,
+      "max_lines_used": 2,
+      "sentence_breaks": 1,
+      "total_cost": 3.665701,
+      "sha256": "795da8d8cef3de2509f4ea44aeafa7e45f7be415832973599fa75a7ebebb0088"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "segmented",
+        "readable",
+        "timing",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, words, params"
+        },
+        {
+          "stage": "segmented",
+          "status": "covered",
+          "note": "exact DP cheapest cut"
+        },
+        {
+          "stage": "readable",
+          "status": "covered",
+          "note": "lines/chars/cps capped"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "duration + gap honoured"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "words tile the input"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "cues re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "cueseg-reading-fast": 1
+    },
+    "text": "cueseg: 0 error(s), 1 warning(s), cueseg_ready=False — SHIPS\n[cueseg-reading-fast] cue 1 reads at 17.1 chars/s"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "export_ready": true,
+    "coverage": {
+      "total": 8,
+      "enforced": 8,
+      "guarantees": [
+        "lengths",
+        "frames",
+        "loudness",
+        "sfx",
+        "fresh",
+        "checksum",
+        "beats",
+        "taste"
+      ],
+      "pipeline": [
+        {
+          "stage": "lengths",
+          "status": "covered",
+          "note": "measured audio and video durations agree within 0.10 s"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "no black frames inside the film (measured interior count is 0)"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS and true peak is at most -1 dBTP"
+        },
+        {
+          "stage": "sfx",
+          "status": "covered",
+          "note": "every declared SFX is really in the measured mix"
+        },
+        {
+          "stage": "fresh",
+          "status": "covered",
+          "note": "the film file is newer than every input it was built from"
+        },
+        {
+          "stage": "checksum",
+          "status": "covered",
+          "note": "the SHA-256 recorded beside the film matches the file's actual SHA-256"
+        },
+        {
+          "stage": "beats",
+          "status": "covered",
+          "note": "the per-beat sheet holds the first and last frame of every beat, was read before reporting done, and a human approved it; unconfirmed items are listed, never guessed"
+        },
+        {
+          "stage": "taste",
+          "status": "covered",
+          "note": "taste issues are listed as warnings and never fail the film"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe and scanning frames on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "sheet frames are declared present; extracting them from the actual MP4 is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "export check: 0 error(s), 0 warning(s), export_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 13,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "export-av-length-mismatch",
+        "severity": "error",
+        "message": "audio 8.00 s and video 7.40 s differ by more than 0.10 s",
+        "hint": "re-render so audio and video end together",
+        "guarantee": "lengths"
+      },
+      {
+        "code": "export-black-frames",
+        "severity": "error",
+        "message": "3 black frame(s) inside the film",
+        "hint": "cut the black frames out of the export",
+        "guarantee": "frames"
+      },
+      {
+        "code": "export-loudness-out-of-range",
+        "severity": "error",
+        "message": "measured loudness -13.0 LUFS is outside -16..-14 LUFS",
+        "hint": "normalise the mix to -16..-14 LUFS",
+        "guarantee": "loudness"
+      },
+      {
+        "code": "export-true-peak-high",
+        "severity": "error",
+        "message": "measured true peak -0.2 dBTP is above -1.0 dBTP",
+        "hint": "pull the master down so true peak stays at or below -1 dBTP",
+        "guarantee": "loudness"
+      },
+      {
+        "code": "export-sfx-missing",
+        "severity": "error",
+        "message": "declared SFX 'whoosh' is not in the measured mix",
+        "hint": "mix the SFX in or drop it from the declaration",
+        "guarantee": "sfx"
+      },
+      {
+        "code": "export-stale-film",
+        "severity": "error",
+        "message": "the film (mtime 1000) predates its input 'scene.py' (mtime 1500) — the export is stale",
+        "hint": "re-render after the latest input change",
+        "guarantee": "fresh"
+      },
+      {
+        "code": "export-checksum-mismatch",
+        "severity": "error",
+        "message": "recorded SHA-256 bbbbbbbbbbbb does not match the file's aaaaaaaaaaaa — a different file would be uploaded",
+        "hint": "re-hash the exported file and record the true SHA-256",
+        "guarantee": "checksum"
+      },
+      {
+        "code": "export-beat-missing-frame",
+        "severity": "error",
+        "message": "beat 'b2' has no last frame in the check sheet",
+        "hint": "put the beat's last frame in the check sheet",
+        "guarantee": "beats"
+      },
+      {
+        "code": "export-beat-missing-frame",
+        "severity": "error",
+        "message": "beat 'b3' has no first frame in the check sheet",
+        "hint": "put the beat's first frame in the check sheet",
+        "guarantee": "beats"
+      },
+      {
+        "code": "export-sheet-not-read",
+        "severity": "error",
+        "message": "upload requested before the check sheet was read",
+        "hint": "read the first+last frames of every beat before uploading",
+        "guarantee": "beats"
+      },
+      {
+        "code": "export-sheet-not-approved",
+        "severity": "error",
+        "message": "upload requested with no human approval of the check sheet",
+        "hint": "have a human approve the beat sheet before uploading",
+        "guarantee": "beats"
+      },
+      {
+        "code": "export-taste-opening-hold",
+        "severity": "warning",
+        "message": "the opening holds one picture for 6.5 s (over 5.0 s) — a taste issue, the film still ships",
+        "hint": "cut the opening sooner, or leave it — taste never blocks",
+        "guarantee": "taste"
+      },
+      {
+        "code": "export-taste-generated-share",
+        "severity": "warning",
+        "message": "generated shots are 70% of the film (over 50%) — a taste issue, the film still ships",
+        "hint": "swap in more code-drawn shots, or leave it — taste never blocks",
+        "guarantee": "taste"
+      },
+      {
+        "code": "export-taste-too-close",
+        "severity": "warning",
+        "message": "this episode is 0.90 similar to the previous ones (over 0.80) — a taste issue, the film still ships",
+        "hint": "vary the shots, or leave it — taste never blocks",
+        "guarantee": "taste"
+      },
+      {
+        "code": "export-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'export-black-frames' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "export-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'export-nonexistent' matches no finding on this export",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "export_ready": false,
+    "coverage": {
+      "total": 8,
+      "enforced": 8,
+      "guarantees": [
+        "lengths",
+        "frames",
+        "loudness",
+        "sfx",
+        "fresh",
+        "checksum",
+        "beats",
+        "taste"
+      ],
+      "pipeline": [
+        {
+          "stage": "lengths",
+          "status": "covered",
+          "note": "measured audio and video durations agree within 0.10 s"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "no black frames inside the film (measured interior count is 0)"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS and true peak is at most -1 dBTP"
+        },
+        {
+          "stage": "sfx",
+          "status": "covered",
+          "note": "every declared SFX is really in the measured mix"
+        },
+        {
+          "stage": "fresh",
+          "status": "covered",
+          "note": "the film file is newer than every input it was built from"
+        },
+        {
+          "stage": "checksum",
+          "status": "covered",
+          "note": "the SHA-256 recorded beside the film matches the file's actual SHA-256"
+        },
+        {
+          "stage": "beats",
+          "status": "covered",
+          "note": "the per-beat sheet holds the first and last frame of every beat, was read before reporting done, and a human approved it; unconfirmed items are listed, never guessed"
+        },
+        {
+          "stage": "taste",
+          "status": "covered",
+          "note": "taste issues are listed as warnings and never fail the film"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe and scanning frames on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "sheet frames are declared present; extracting them from the actual MP4 is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "export-av-length-mismatch": 1,
+      "export-black-frames": 1,
+      "export-loudness-out-of-range": 1,
+      "export-true-peak-high": 1,
+      "export-sfx-missing": 1,
+      "export-stale-film": 1,
+      "export-checksum-mismatch": 1,
+      "export-beat-missing-frame": 2,
+      "export-sheet-not-read": 1,
+      "export-sheet-not-approved": 1,
+      "export-taste-opening-hold": 1,
+      "export-taste-generated-share": 1,
+      "export-taste-too-close": 1,
+      "export-accept-no-reason": 1,
+      "export-accept-unknown-code": 1
+    },
+    "text": "export check: 13 error(s), 3 warning(s), export_ready=False — BLOCKED\n[export-av-length-mismatch] audio 8.00 s and video 7.40 s differ by more than 0.10 s\n[export-black-frames] 3 black frame(s) inside the film\n[export-loudness-out-of-range] measured loudness -13.0 LUFS is outside -16..-14 LUFS\n[export-true-peak-high] measured true peak -0.2 dBTP is above -1.0 dBTP\n[export-sfx-missing] declared SFX 'whoosh' is not in the measured mix\n[export-stale-film] the film (mtime 1000) predates its input 'scene.py' (mtime 1500) — the export is stale\n[export-checksum-mismatch] recorded SHA-256 bbbbbbbbbbbb does not match the file's aaaaaaaaaaaa — a different file would be uploaded\n[export-beat-missing-frame] beat 'b2' has no last frame in the check sheet\n[export-beat-missing-frame] beat 'b3' has no first frame in the check sheet\n[export-sheet-not-read] upload requested before the check sheet was read\n[export-sheet-not-approved] upload requested with no human approval of the check sheet\n[export-taste-opening-hold] the opening holds one picture for 6.5 s (over 5.0 s) — a taste issue, the film still ships\n[export-taste-generated-share] generated shots are 70% of the film (over 50%) — a taste issue, the film still ships\n[export-taste-too-close] this episode is 0.90 similar to the previous ones (over 0.80) — a taste issue, the film still ships\n[export-accept-no-reason] finding 'export-black-frames' is accepted with no reason\n[export-accept-unknown-code] accepted code 'export-nonexistent' matches no finding on this export"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "export-sheet-no-reviewer",
+        "severity": "warning",
+        "message": "beat sheet approved but names no reviewer",
+        "hint": "record who read the check sheet",
+        "guarantee": "beats"
+      },
+      {
+        "code": "export-taste-opening-hold",
+        "severity": "warning",
+        "message": "the opening holds one picture for 6.0 s (over 5.0 s) — a taste issue, the film still ships",
+        "hint": "cut the opening sooner, or leave it — taste never blocks",
+        "guarantee": "taste"
+      }
+    ],
+    "waived": [
+      "export-loudness-out-of-range"
+    ],
+    "export_ready": true,
+    "coverage": {
+      "total": 8,
+      "enforced": 8,
+      "guarantees": [
+        "lengths",
+        "frames",
+        "loudness",
+        "sfx",
+        "fresh",
+        "checksum",
+        "beats",
+        "taste"
+      ],
+      "pipeline": [
+        {
+          "stage": "lengths",
+          "status": "covered",
+          "note": "measured audio and video durations agree within 0.10 s"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "no black frames inside the film (measured interior count is 0)"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "measured loudness sits inside -16..-14 LUFS and true peak is at most -1 dBTP"
+        },
+        {
+          "stage": "sfx",
+          "status": "covered",
+          "note": "every declared SFX is really in the measured mix"
+        },
+        {
+          "stage": "fresh",
+          "status": "covered",
+          "note": "the film file is newer than every input it was built from"
+        },
+        {
+          "stage": "checksum",
+          "status": "covered",
+          "note": "the SHA-256 recorded beside the film matches the file's actual SHA-256"
+        },
+        {
+          "stage": "beats",
+          "status": "covered",
+          "note": "the per-beat sheet holds the first and last frame of every beat, was read before reporting done, and a human approved it; unconfirmed items are listed, never guessed"
+        },
+        {
+          "stage": "taste",
+          "status": "covered",
+          "note": "taste issues are listed as warnings and never fail the film"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; running ffprobe and scanning frames on the MP4 is not in the Pen yet"
+        },
+        {
+          "stage": "frame_extract",
+          "status": "new",
+          "note": "sheet frames are declared present; extracting them from the actual MP4 is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "export-sheet-no-reviewer": 1,
+      "export-taste-opening-hold": 1
+    },
+    "text": "export check: 0 error(s), 2 warning(s), export_ready=True — SHIPS\n[export-sheet-no-reviewer] beat sheet approved but names no reviewer\n[export-taste-opening-hold] the opening holds one picture for 6.0 s (over 5.0 s) — a taste issue, the film still ships"
+  }
+}

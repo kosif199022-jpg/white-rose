@@ -1,0 +1,250 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "retake_ready": true,
+    "complete": true,
+    "retake_verified": true,
+    "facts": {
+      "words": 4,
+      "takes_used": [
+        "take-1",
+        "take-2"
+      ],
+      "duration_s": 1.674,
+      "peak": 0.4,
+      "max_join_jump": 0.0,
+      "min_confidence": 0.93,
+      "sha256": "6551e5f3edc5b2ca76e204cb47eae1f8f250dcb2604abb50c0a3aa6714613f94"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "confidence",
+        "cuts",
+        "joins",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, script, takes"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every script word in some take"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "best take per word, floor gated"
+        },
+        {
+          "stage": "cuts",
+          "status": "covered",
+          "note": "pause-midpoint cuts, RMS match"
+        },
+        {
+          "stage": "joins",
+          "status": "covered",
+          "note": "equal-power crossfade, jump/clip"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "retake: 0 error(s), 0 warning(s), retake_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "retake-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "retake-source-undeclared",
+        "severity": "error",
+        "message": "takes source not declared",
+        "hint": "declare source (takes origin + date)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "retake-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped audio is not the re-derived best-take splice",
+        "hint": "ship retake_splice(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "retake-output-failed",
+        "severity": "error",
+        "message": "the retake splice job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "retake_ready": false,
+    "complete": false,
+    "retake_verified": false,
+    "facts": {
+      "words": 4,
+      "takes_used": [
+        "take-1",
+        "take-2"
+      ],
+      "duration_s": 1.674,
+      "peak": 0.4,
+      "max_join_jump": 0.0,
+      "min_confidence": 0.93,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "confidence",
+        "cuts",
+        "joins",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, script, takes"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every script word in some take"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "best take per word, floor gated"
+        },
+        {
+          "stage": "cuts",
+          "status": "covered",
+          "note": "pause-midpoint cuts, RMS match"
+        },
+        {
+          "stage": "joins",
+          "status": "covered",
+          "note": "equal-power crossfade, jump/clip"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "retake-film-undeclared": 1,
+      "retake-source-undeclared": 1,
+      "retake-rendered-mismatch": 1,
+      "retake-output-failed": 1
+    },
+    "text": "retake: 4 error(s), 0 warning(s), retake_ready=False — BLOCKED\n[retake-film-undeclared] film not declared\n[retake-source-undeclared] takes source not declared\n[retake-rendered-mismatch] shipped audio is not the re-derived best-take splice\n[retake-output-failed] the retake splice job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "retake-confidence-thin",
+        "severity": "warning",
+        "message": "weakest chosen word 0.70 confident",
+        "hint": "prefer takes >= 0.75",
+        "guarantee": "confidence"
+      }
+    ],
+    "waived": [],
+    "retake_ready": false,
+    "complete": true,
+    "retake_verified": false,
+    "facts": {
+      "words": 4,
+      "takes_used": [
+        "take-1",
+        "take-2"
+      ],
+      "duration_s": 1.674,
+      "peak": 0.4,
+      "max_join_jump": 0.0,
+      "min_confidence": 0.7,
+      "sha256": "cab7332b6597cbb623223e912bed16243518d3ca2cf87ee75b4d32aa8b495d74"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "confidence",
+        "cuts",
+        "joins",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, script, takes"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every script word in some take"
+        },
+        {
+          "stage": "confidence",
+          "status": "covered",
+          "note": "best take per word, floor gated"
+        },
+        {
+          "stage": "cuts",
+          "status": "covered",
+          "note": "pause-midpoint cuts, RMS match"
+        },
+        {
+          "stage": "joins",
+          "status": "covered",
+          "note": "equal-power crossfade, jump/clip"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "retake-confidence-thin": 1
+    },
+    "text": "retake: 0 error(s), 1 warning(s), retake_ready=False — SHIPS\n[retake-confidence-thin] weakest chosen word 0.70 confident"
+  }
+}

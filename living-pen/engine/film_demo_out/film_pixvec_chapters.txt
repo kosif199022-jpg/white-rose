@@ -1,0 +1,6 @@
+layer z0 backdrop ink 192 rects 2 merge 96.00 paths 2 occluded 78
+layer z1 hero ink 70 rects 14 merge 5.00 paths 4 occluded 0
+layer z2 sparkles ink 8 rects 2 merge 4.00 paths 1 occluded 0
+frame idle 0.000..3.000s offsets {}
+frame hop 3.000..5.000s offsets {'hero': [0, -1], 'sparkles': [1, 0]}
+frame settle 5.000..8.000s offsets {}

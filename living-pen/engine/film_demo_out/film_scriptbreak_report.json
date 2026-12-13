@@ -1,0 +1,285 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "scriptbreak_ready": true,
+    "complete": true,
+    "scriptbreak_verified": true,
+    "facts": {
+      "scenes": 6,
+      "total_pages": 17.0,
+      "total_eighths": 136.0,
+      "elements": 13,
+      "coverage_shots": 9,
+      "sha256": "a47251f995a8b07f45ca74b8f1ef456f1405b7abe44836859d23f50815d9928e"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "breakdown, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "sluglines, pages/eighths, mix"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "presence lanes, spans, gaps"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "categories, evidence, scenes each"
+        },
+        {
+          "stage": "bibles",
+          "status": "covered",
+          "note": "character/location/hero coverage"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "script/starter shots, zero blocks"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "scriptbreak: 0 error(s), 0 warning(s), scriptbreak_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "scriptbreak-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (wassermanproductions/scriptbreak, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "scriptbreak-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "scriptbreak_ready": false,
+    "complete": true,
+    "scriptbreak_verified": true,
+    "facts": {
+      "scenes": 6,
+      "total_pages": 17.0,
+      "total_eighths": 136.0,
+      "elements": 13,
+      "coverage_shots": 9,
+      "sha256": "cc32575d9132c6d96f99bdd1df0aba80934250bd6a9f5a695bbce3483b2a0a41"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "breakdown, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "sluglines, pages/eighths, mix"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "presence lanes, spans, gaps"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "categories, evidence, scenes each"
+        },
+        {
+          "stage": "bibles",
+          "status": "covered",
+          "note": "character/location/hero coverage"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "script/starter shots, zero blocks"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "scriptbreak-licence": 1,
+      "scriptbreak-caption-coverage": 1
+    },
+    "text": "scriptbreak: 2 error(s), 0 warning(s), scriptbreak_ready=False — BLOCKED\n[scriptbreak-licence] licence 'MIT' is not contract-only (wassermanproductions/scriptbreak, licence UNVERIFIED, record-only lead; house pattern keeps the host outside, no code copied)\n[scriptbreak-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "scriptbreak-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']",
+        "hint": "label every scene/character/location/hero prop/coverage shot",
+        "guarantee": "scenes"
+      }
+    ],
+    "waived": [],
+    "scriptbreak_ready": true,
+    "complete": true,
+    "scriptbreak_verified": true,
+    "facts": {
+      "scenes": 6,
+      "total_pages": 17.0,
+      "total_eighths": 136.0,
+      "elements": 13,
+      "coverage_shots": 9,
+      "sha256": "75932e0f587739f3a18deb1bb875b853f2baca1eec21626839d4f5a878fbf6bb"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "cast",
+        "elements",
+        "bibles",
+        "coverage",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "breakdown, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "sluglines, pages/eighths, mix"
+        },
+        {
+          "stage": "cast",
+          "status": "covered",
+          "note": "presence lanes, spans, gaps"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "categories, evidence, scenes each"
+        },
+        {
+          "stage": "bibles",
+          "status": "covered",
+          "note": "character/location/hero coverage"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "script/starter shots, zero blocks"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "scriptbreak-unlabelled": 1
+    },
+    "text": "scriptbreak: 0 error(s), 1 warning(s), scriptbreak_ready=True — SHIPS\n[scriptbreak-unlabelled] unlabelled id(s) ['s1', 's2', 's3', 's4', 's5', 's6']"
+  },
+  "at_s3": {
+    "scene": {
+      "id": "s3",
+      "label": "market chase",
+      "index": 2,
+      "int_ext": "EXT",
+      "location": "market",
+      "day_night": "DAY",
+      "slugline": "EXT. market - DAY",
+      "pages": 4.0,
+      "eighths": 32.0,
+      "cast": [
+        "omar",
+        "layla"
+      ],
+      "elements": [
+        {
+          "id": "market_shawl",
+          "category": "wardrobe",
+          "label": "market shawl",
+          "evidence": "shawl snags on a hook",
+          "hero": false
+        },
+        {
+          "id": "market_crowd",
+          "category": "background",
+          "label": "market crowd",
+          "evidence": "crowd parts",
+          "hero": false
+        },
+        {
+          "id": "hand_cart",
+          "category": "vehicle",
+          "label": "hand cart",
+          "evidence": "cart tips over",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c4",
+        "c5"
+      ],
+      "coverage_count": 2
+    }
+  }
+}

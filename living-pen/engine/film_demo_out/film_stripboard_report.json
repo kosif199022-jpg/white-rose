@@ -1,0 +1,286 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "stripboard_ready": true,
+    "complete": true,
+    "stripboard_verified": true,
+    "facts": {
+      "scenes": 6,
+      "days": 3,
+      "strips": 6,
+      "sha256": "1ecf9c549dce48fbec9274173f3863bab4ca261869ba2fbca266c4b7127ef0e7"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "days",
+        "strips",
+        "turnaround",
+        "dod",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "location, INT/EXT, pages, cast, hours"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "capacity, start hour, strip order"
+        },
+        {
+          "stage": "strips",
+          "status": "covered",
+          "note": "exactly-once, company moves"
+        },
+        {
+          "stage": "turnaround",
+          "status": "covered",
+          "note": "capacity, wrap, twelve-hour minimum"
+        },
+        {
+          "stage": "dod",
+          "status": "covered",
+          "note": "work/hold/span, JSON and CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "stripboard: 0 error(s), 0 warning(s), stripboard_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "stripboard-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (Method Schedule/methodschedule licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "stripboard-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "stripboard_ready": false,
+    "complete": true,
+    "stripboard_verified": true,
+    "facts": {
+      "scenes": 6,
+      "days": 3,
+      "strips": 6,
+      "sha256": "8e60cba6679be408c28afda419e10a26a3df2c1144cf8deb65c1871b7d29b996"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "days",
+        "strips",
+        "turnaround",
+        "dod",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "location, INT/EXT, pages, cast, hours"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "capacity, start hour, strip order"
+        },
+        {
+          "stage": "strips",
+          "status": "covered",
+          "note": "exactly-once, company moves"
+        },
+        {
+          "stage": "turnaround",
+          "status": "covered",
+          "note": "capacity, wrap, twelve-hour minimum"
+        },
+        {
+          "stage": "dod",
+          "status": "covered",
+          "note": "work/hold/span, JSON and CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "stripboard-licence": 1,
+      "stripboard-caption-coverage": 1
+    },
+    "text": "stripboard: 2 error(s), 0 warning(s), stripboard_ready=False — BLOCKED\n[stripboard-licence] licence 'MIT' is not contract-only (Method Schedule/methodschedule licence unverified; host outside, no code copied)\n[stripboard-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "stripboard-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['sc1', 'sc2', 'sc3', 'sc4', 'sc5', 'sc6']",
+        "hint": "label every scene, day and cast element",
+        "guarantee": "scenes"
+      }
+    ],
+    "waived": [],
+    "stripboard_ready": true,
+    "complete": true,
+    "stripboard_verified": true,
+    "facts": {
+      "scenes": 6,
+      "days": 3,
+      "strips": 6,
+      "sha256": "16e99e5e75907529e25b44e32414d2630f02d80157feb9a671a5312b866b7822"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scenes",
+        "days",
+        "strips",
+        "turnaround",
+        "dod",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scenes",
+          "status": "covered",
+          "note": "location, INT/EXT, pages, cast, hours"
+        },
+        {
+          "stage": "days",
+          "status": "covered",
+          "note": "capacity, start hour, strip order"
+        },
+        {
+          "stage": "strips",
+          "status": "covered",
+          "note": "exactly-once, company moves"
+        },
+        {
+          "stage": "turnaround",
+          "status": "covered",
+          "note": "capacity, wrap, twelve-hour minimum"
+        },
+        {
+          "stage": "dod",
+          "status": "covered",
+          "note": "work/hold/span, JSON and CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "stripboard-unlabelled": 1
+    },
+    "text": "stripboard: 0 error(s), 1 warning(s), stripboard_ready=True — SHIPS\n[stripboard-unlabelled] unlabelled id(s) ['sc1', 'sc2', 'sc3', 'sc4', 'sc5', 'sc6']"
+  },
+  "day_1": {
+    "day_index": 1,
+    "day": "d2",
+    "label": "day two",
+    "t": null,
+    "scenes": [
+      "sc4",
+      "sc5"
+    ],
+    "strips": [
+      {
+        "scene": "sc4",
+        "sequence": 1,
+        "location": "street",
+        "int_ext": "EXT",
+        "day_night": "NIGHT",
+        "pages": 1.0,
+        "est_hours": 2.0,
+        "cast": [
+          "partner",
+          "support"
+        ]
+      },
+      {
+        "scene": "sc5",
+        "sequence": 2,
+        "location": "office",
+        "int_ext": "INT",
+        "day_night": "DAY",
+        "pages": 3.0,
+        "est_hours": 5.0,
+        "cast": [
+          "lead",
+          "partner",
+          "support"
+        ]
+      }
+    ],
+    "cast": [
+      "lead",
+      "partner",
+      "support"
+    ],
+    "pages": 4.0,
+    "pages_eighths": 32,
+    "est_hours": 7.0,
+    "capacity_hours": 10.0,
+    "moves": 1,
+    "cross_day_move": 0,
+    "start_hour": 7.0,
+    "wrap_hour": 14.0
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "scatter_ready": true,
+    "complete": true,
+    "scatter_verified": true,
+    "facts": {
+      "placed": 220,
+      "requested": 220,
+      "shortfall_frac": 0.0,
+      "min_pair_distance": 28.0146,
+      "band_counts": [
+        54,
+        69,
+        97
+      ],
+      "band_densities": [
+        2.1512,
+        2.7487,
+        3.8642
+      ],
+      "exclusion_violations": 0,
+      "size_y_correlation": 0.598,
+      "sha256": "7063c79dc3bda0545014815c3acedcedd3b40968d2c66f04599d3fe6b55c7296"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "spacing",
+        "falloff-exclusions",
+        "variation-perspective",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 in-code PRNG, sha256 placements"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "grid min-distance rejection, shortfall measured"
+        },
+        {
+          "stage": "falloff-exclusions",
+          "status": "covered",
+          "note": "band densities + exclusion violations counted"
+        },
+        {
+          "stage": "variation-perspective",
+          "status": "covered",
+          "note": "ranges + size-y correlation"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG per point"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "scatter: 0 error(s), 0 warning(s), scatter_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "scatter-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the studio host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "scatter-shortfall",
+        "severity": "error",
+        "message": "placed 17/220 (92% short); the region cannot hold this density",
+        "hint": "lower count/min_distance or widen the region",
+        "guarantee": "spacing"
+      }
+    ],
+    "waived": [],
+    "scatter_ready": false,
+    "complete": true,
+    "scatter_verified": true,
+    "facts": {
+      "placed": 17,
+      "requested": 220,
+      "shortfall_frac": 0.9227,
+      "min_pair_distance": 220.0331,
+      "band_counts": [
+        6,
+        6,
+        5
+      ],
+      "band_densities": [
+        0.239,
+        0.239,
+        0.1992
+      ],
+      "exclusion_violations": 0,
+      "size_y_correlation": 0.8161,
+      "sha256": "9ad5f4e0606e03093001056ea050716c5c7551f3aa543d88433bef1732513bed"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "spacing",
+        "falloff-exclusions",
+        "variation-perspective",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 in-code PRNG, sha256 placements"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "grid min-distance rejection, shortfall measured"
+        },
+        {
+          "stage": "falloff-exclusions",
+          "status": "covered",
+          "note": "band densities + exclusion violations counted"
+        },
+        {
+          "stage": "variation-perspective",
+          "status": "covered",
+          "note": "ranges + size-y correlation"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG per point"
+        }
+      ]
+    },
+    "by_code": {
+      "scatter-licence": 1,
+      "scatter-shortfall": 1
+    },
+    "text": "scatter: 2 error(s), 0 warning(s), scatter_ready=False — BLOCKED\n[scatter-licence] licence 'GPL-3.0' is not the declared MIT\n[scatter-shortfall] placed 17/220 (92% short); the region cannot hold this density"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "scatter-no-exclusions",
+        "severity": "warning",
+        "message": "no exclusion rects; scatter may cross the characters",
+        "hint": "declare exclusions over the subject",
+        "guarantee": "falloff-exclusions"
+      }
+    ],
+    "waived": [],
+    "scatter_ready": true,
+    "complete": true,
+    "scatter_verified": true,
+    "facts": {
+      "placed": 220,
+      "requested": 220,
+      "shortfall_frac": 0.0,
+      "min_pair_distance": 28.4037,
+      "band_counts": [
+        50,
+        79,
+        91
+      ],
+      "band_densities": [
+        1.9918,
+        3.1471,
+        3.6252
+      ],
+      "exclusion_violations": 0,
+      "size_y_correlation": 0.6421,
+      "sha256": "3d8075af7bcefb684ec9e2fa24a7ff938f603dd12f9515c1cac8c924e366762d"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "spacing",
+        "falloff-exclusions",
+        "variation-perspective",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 in-code PRNG, sha256 placements"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "grid min-distance rejection, shortfall measured"
+        },
+        {
+          "stage": "falloff-exclusions",
+          "status": "covered",
+          "note": "band densities + exclusion violations counted"
+        },
+        {
+          "stage": "variation-perspective",
+          "status": "covered",
+          "note": "ranges + size-y correlation"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG per point"
+        }
+      ]
+    },
+    "by_code": {
+      "scatter-no-exclusions": 1
+    },
+    "text": "scatter: 0 error(s), 1 warning(s), scatter_ready=True — SHIPS\n[scatter-no-exclusions] no exclusion rects; scatter may cross the characters"
+  }
+}

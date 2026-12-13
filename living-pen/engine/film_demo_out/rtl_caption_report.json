@@ -1,0 +1,64 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "words": 4,
+    "lines": 1,
+    "by_code": {},
+    "text": "rtl caption: 4 word(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 5,
+    "warnings": 0,
+    "findings": [
+      {
+        "line": 0,
+        "code": "rtl-unshaped-export",
+        "severity": "error",
+        "message": "rendered text is the raw logical string",
+        "hint": "burn rtl_caption_ffmpeg_text(text) instead — the raw string renders disconnected and reversed in ffmpeg drawtext"
+      },
+      {
+        "line": 1,
+        "code": "rtl-orphan-punctuation",
+        "severity": "error",
+        "message": "word 3 '؟' is punctuation on its own",
+        "hint": "keep punctuation attached to its word — a lone ؟ lands mid-sentence in the render"
+      },
+      {
+        "line": 2,
+        "code": "rtl-line-too-long",
+        "severity": "error",
+        "message": "line is 52 chars, over the 50-char stretch limit",
+        "hint": "re-wrap with wrap_caption so the line fits 42 chars"
+      },
+      {
+        "line": 3,
+        "code": "rtl-order-mismatch",
+        "severity": "error",
+        "message": "rendered order ['هل', 'جربت', 'TikTok', 'تطبيق', 'اليوم؟'] does not match the expected visual order ['؟ﻡﻮﻴﻟﺍ', 'TikTok', 'ﻖﻴﺒﻄﺗ', 'ﺖﺑﺮﺟ', 'ﻞﻫ']",
+        "hint": "re-render from rtl_caption_ffmpeg_text(text); a Latin term or a ؟ that jumped place blocks shipping"
+      },
+      {
+        "line": 4,
+        "code": "rtl-bidi-control",
+        "severity": "error",
+        "message": "line contains a bidi control character",
+        "hint": "remove the explicit bidi controls — direction comes from the first strong letter, never from controls"
+      }
+    ],
+    "words": 29,
+    "lines": 5,
+    "by_code": {
+      "rtl-unshaped-export": 1,
+      "rtl-orphan-punctuation": 1,
+      "rtl-line-too-long": 1,
+      "rtl-order-mismatch": 1,
+      "rtl-bidi-control": 1
+    },
+    "text": "rtl caption: 29 word(s), 5 error(s), 0 warning(s) — BLOCKED\nline 0 [rtl-unshaped-export] rendered text is the raw logical string\nline 1 [rtl-orphan-punctuation] word 3 '؟' is punctuation on its own\nline 2 [rtl-line-too-long] line is 52 chars, over the 50-char stretch limit\nline 3 [rtl-order-mismatch] rendered order ['هل', 'جربت', 'TikTok', 'تطبيق', 'اليوم؟'] does not match the expected visual order ['؟ﻡﻮﻴﻟﺍ', 'TikTok', 'ﻖﻴﺒﻄﺗ', 'ﺖﺑﺮﺟ', 'ﻞﻫ']\nline 4 [rtl-bidi-control] line contains a bidi control character"
+  }
+}

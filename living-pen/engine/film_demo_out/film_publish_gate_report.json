@@ -1,0 +1,315 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "publish_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "format",
+        "audio",
+        "licence",
+        "captions",
+        "visual",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "format",
+          "status": "covered",
+          "note": "container, resolution, fps, duration and aspect are gated from the declared master"
+        },
+        {
+          "stage": "audio",
+          "status": "covered",
+          "note": "tracks present and named; loudness declared inside -16..-14 LUFS"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "every asset names a licence; unlicensed and copyleft assets block publishing"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "spoken words need captions inside the film"
+        },
+        {
+          "stage": "visual",
+          "status": "covered",
+          "note": "a human must approve the final render; auto checks alone never publish"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "other gates' errors need a fix or a reasoned waiver"
+        },
+        {
+          "stage": "decode",
+          "status": "new",
+          "note": "the gate trusts the declared master; FFprobe/full-decode verification is not in the Pen yet"
+        },
+        {
+          "stage": "platform_limits",
+          "status": "new",
+          "note": "platform caps are declared, not fetched live"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "publish gate: 0 error(s), 0 warning(s), publish_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "publish-no-title",
+        "severity": "error",
+        "message": "film has no title",
+        "hint": "name the film in 'title'",
+        "guarantee": "format"
+      },
+      {
+        "code": "publish-bad-duration",
+        "severity": "error",
+        "message": "duration_s is 0.0, not a positive number",
+        "hint": "give the film its rendered duration in seconds",
+        "guarantee": "format"
+      },
+      {
+        "code": "publish-bad-aspect",
+        "severity": "error",
+        "message": "master is 1000x1000, neither 9:16 nor 16:9",
+        "hint": "render a 9:16 vertical or a 16:9 master",
+        "guarantee": "format"
+      },
+      {
+        "code": "publish-bad-fps",
+        "severity": "error",
+        "message": "fps is 29.0, not one of 24/25/30/60",
+        "hint": "render at 24, 25, 30 or 60 fps",
+        "guarantee": "format"
+      },
+      {
+        "code": "publish-bad-container",
+        "severity": "error",
+        "message": "container 'mov' is not mp4",
+        "hint": "export the master as mp4",
+        "guarantee": "format"
+      },
+      {
+        "code": "publish-no-audio",
+        "severity": "error",
+        "message": "film has no audio tracks",
+        "hint": "declare at least one audio track (voiceover/music/sfx)",
+        "guarantee": "audio"
+      },
+      {
+        "code": "publish-asset-blocked-licence",
+        "severity": "error",
+        "message": "asset 'song.mp3' is 'unlicensed' — unlicensed or copyleft, must not ship",
+        "hint": "use a licensed asset or the reference's own audio with its source named",
+        "guarantee": "licence"
+      },
+      {
+        "code": "publish-asset-no-licence",
+        "severity": "error",
+        "message": "asset 'ref.mp4' names no licence",
+        "hint": "declare every asset's licence in 'licence'",
+        "guarantee": "licence"
+      },
+      {
+        "code": "publish-asset-no-source",
+        "severity": "error",
+        "message": "reference-audio asset 'ref.mp4' names no source",
+        "hint": "name the reference (creator/handle) in 'source'",
+        "guarantee": "licence"
+      },
+      {
+        "code": "publish-words-no-captions",
+        "severity": "error",
+        "message": "film has spoken words but no captions",
+        "hint": "add captions timed to the spoken words",
+        "guarantee": "captions"
+      },
+      {
+        "code": "publish-visual-missing",
+        "severity": "error",
+        "message": "publish requested with no human visual review",
+        "hint": "a human must look at the final render and approve it before publishing",
+        "guarantee": "visual"
+      },
+      {
+        "code": "publish-unresolved-finding",
+        "severity": "error",
+        "message": "other gate blocked 'lyric-story-word-overlap' and it is not waived",
+        "hint": "fix the finding or waive it with a reason",
+        "guarantee": "review"
+      },
+      {
+        "code": "publish-waiver-unknown-code",
+        "severity": "warning",
+        "message": "waiver for 'other-code' matches no blocked finding",
+        "hint": "waive only codes the other gates actually raised",
+        "guarantee": "review"
+      }
+    ],
+    "publish_ready": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "format",
+        "audio",
+        "licence",
+        "captions",
+        "visual",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "format",
+          "status": "covered",
+          "note": "container, resolution, fps, duration and aspect are gated from the declared master"
+        },
+        {
+          "stage": "audio",
+          "status": "covered",
+          "note": "tracks present and named; loudness declared inside -16..-14 LUFS"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "every asset names a licence; unlicensed and copyleft assets block publishing"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "spoken words need captions inside the film"
+        },
+        {
+          "stage": "visual",
+          "status": "covered",
+          "note": "a human must approve the final render; auto checks alone never publish"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "other gates' errors need a fix or a reasoned waiver"
+        },
+        {
+          "stage": "decode",
+          "status": "new",
+          "note": "the gate trusts the declared master; FFprobe/full-decode verification is not in the Pen yet"
+        },
+        {
+          "stage": "platform_limits",
+          "status": "new",
+          "note": "platform caps are declared, not fetched live"
+        }
+      ]
+    },
+    "by_code": {
+      "publish-no-title": 1,
+      "publish-bad-duration": 1,
+      "publish-bad-aspect": 1,
+      "publish-bad-fps": 1,
+      "publish-bad-container": 1,
+      "publish-no-audio": 1,
+      "publish-asset-blocked-licence": 1,
+      "publish-asset-no-licence": 1,
+      "publish-asset-no-source": 1,
+      "publish-words-no-captions": 1,
+      "publish-visual-missing": 1,
+      "publish-unresolved-finding": 1,
+      "publish-waiver-unknown-code": 1
+    },
+    "text": "publish gate: 12 error(s), 1 warning(s), publish_ready=False — BLOCKED\n[publish-no-title] film has no title\n[publish-bad-duration] duration_s is 0.0, not a positive number\n[publish-bad-aspect] master is 1000x1000, neither 9:16 nor 16:9\n[publish-bad-fps] fps is 29.0, not one of 24/25/30/60\n[publish-bad-container] container 'mov' is not mp4\n[publish-no-audio] film has no audio tracks\n[publish-asset-blocked-licence] asset 'song.mp3' is 'unlicensed' — unlicensed or copyleft, must not ship\n[publish-asset-no-licence] asset 'ref.mp4' names no licence\n[publish-asset-no-source] reference-audio asset 'ref.mp4' names no source\n[publish-words-no-captions] film has spoken words but no captions\n[publish-visual-missing] publish requested with no human visual review\n[publish-unresolved-finding] other gate blocked 'lyric-story-word-overlap' and it is not waived\n[publish-waiver-unknown-code] waiver for 'other-code' matches no blocked finding"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "publish-loudness-outside",
+        "severity": "warning",
+        "message": "audio track 'voiceover' is -13.0 LUFS, outside -16..-14",
+        "hint": "mix the track to -16..-14 LUFS; platforms normalise anyway",
+        "guarantee": "audio"
+      },
+      {
+        "code": "publish-visual-no-reviewer",
+        "severity": "warning",
+        "message": "visual review approved but names no reviewer",
+        "hint": "record who approved the render",
+        "guarantee": "visual"
+      }
+    ],
+    "publish_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "format",
+        "audio",
+        "licence",
+        "captions",
+        "visual",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "format",
+          "status": "covered",
+          "note": "container, resolution, fps, duration and aspect are gated from the declared master"
+        },
+        {
+          "stage": "audio",
+          "status": "covered",
+          "note": "tracks present and named; loudness declared inside -16..-14 LUFS"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "every asset names a licence; unlicensed and copyleft assets block publishing"
+        },
+        {
+          "stage": "captions",
+          "status": "covered",
+          "note": "spoken words need captions inside the film"
+        },
+        {
+          "stage": "visual",
+          "status": "covered",
+          "note": "a human must approve the final render; auto checks alone never publish"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "other gates' errors need a fix or a reasoned waiver"
+        },
+        {
+          "stage": "decode",
+          "status": "new",
+          "note": "the gate trusts the declared master; FFprobe/full-decode verification is not in the Pen yet"
+        },
+        {
+          "stage": "platform_limits",
+          "status": "new",
+          "note": "platform caps are declared, not fetched live"
+        }
+      ]
+    },
+    "by_code": {
+      "publish-loudness-outside": 1,
+      "publish-visual-no-reviewer": 1
+    },
+    "text": "publish gate: 0 error(s), 2 warning(s), publish_ready=True — SHIPS\n[publish-loudness-outside] audio track 'voiceover' is -13.0 LUFS, outside -16..-14\n[publish-visual-no-reviewer] visual review approved but names no reviewer"
+  }
+}

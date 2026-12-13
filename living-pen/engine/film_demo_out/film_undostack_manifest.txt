@@ -1,0 +1,20 @@
+# undostack dawn-demo 24.000s -> 19.000s dropped 5.000s (21%) 5 kept 3 dropped undo 1 redo 1 cleared 0 captions 100% sha 4c0309ccb24409aa
+step 1 apply o1 applied kept 22.000s
+step 2 apply o2 applied kept 20.000s
+step 3 undo o2 undone kept 22.000s
+step 4 redo o2 redone kept 20.000s
+step 5 apply o3 applied kept 20.000s
+step 6 apply o4 applied kept 19.000s
+drop drop-1 o1 cut src 4.000..6.000
+drop drop-2 o2 skip src 10.000..12.000
+drop drop-3 o4 cut src 18.000..19.000
+keep keep-1 src 0.000..4.000 out 0.000..4.000 
+keep keep-2 src 6.000..10.000 out 4.000..8.000 
+keep keep-3 src 12.000..16.000 out 8.000..12.000 
+keep keep-4 src 16.000..18.000 out 12.000..14.000 
+keep keep-5 src 19.000..24.000 out 14.000..19.000 
+caption out 0.000..4.000 welcome to the build
+caption out 4.000..8.000 we open the editor
+caption out 8.000..14.000 the tests go green
+caption out 14.000..19.000 ship the film tonight
+applied ['o1', 'o2', 'o3', 'o4'] redo-cleared [] undo-exact True

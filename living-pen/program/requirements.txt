@@ -1,0 +1,18 @@
+# Living Pen — pinned Python dependencies.
+# Verified on 2026-12-03 on Python 3.12.3 (Debian): these exact versions
+# install and pass the bundled test suites. Do not "upgrade to latest"
+# blindly: the latest OpenCV needs NumPy >= 2.0, while this pin set is
+# built around NumPy 1.26.4 (the version Debian ships and pip cannot
+# replace on some systems). Python supported: 3.10, 3.11, 3.12.
+# Python 3.13+ is NOT covered by this pin set (NumPy 1.26.4 has no
+# 3.13 wheel); on 3.13 use numpy>=2.0 and the latest opencv-python-headless
+# instead, and expect the optics compat patch to be unnecessary.
+numpy==1.26.4
+Pillow==10.2.0
+opencv-python-headless==4.9.0.80
+
+# System packages (NOT pip — install with your OS package manager):
+#   ffmpeg + ffprobe  (video export and verification)
+#   git               (fetching the teaching lessons from GitHub)
+#   Debian/Ubuntu: sudo apt install ffmpeg git
+#   macOS (Homebrew): brew install ffmpeg git

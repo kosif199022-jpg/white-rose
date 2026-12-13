@@ -1,0 +1,267 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "blockout_ready": true,
+    "complete": true,
+    "blockout_verified": true,
+    "facts": {
+      "pieces": 2,
+      "actors": 2,
+      "marks": 6,
+      "beats": 3,
+      "cameras": 3,
+      "axis_side": "right",
+      "sha256": "be742d2632f83d280e3f446416e4b3ca84f667734e67be39da7d0a2c94c360ba"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "blocking",
+        "cameras",
+        "continuity",
+        "depth",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "pieces, actors, marks, positions"
+        },
+        {
+          "stage": "blocking",
+          "status": "covered",
+          "note": "mark-to-mark moves, speed, collision"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "setup per beat, frustum, distance"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "axis side, eyeline, screen direction"
+        },
+        {
+          "stage": "depth",
+          "status": "covered",
+          "note": "near-to-far order, overlap, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "blockout: 0 error(s), 0 warning(s), blockout_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "blockout-licence",
+        "severity": "error",
+        "message": "licence 'Apache-2.0' is not contract-only (Blockout Apache-2.0 per comparison listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "blockout-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "blockout_ready": false,
+    "complete": true,
+    "blockout_verified": true,
+    "facts": {
+      "pieces": 2,
+      "actors": 2,
+      "marks": 6,
+      "beats": 3,
+      "cameras": 3,
+      "axis_side": "right",
+      "sha256": "651cdaa3124b15d028ef5bd81713d207900512203fa67474d9cc110a0a191fbf"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "blocking",
+        "cameras",
+        "continuity",
+        "depth",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "pieces, actors, marks, positions"
+        },
+        {
+          "stage": "blocking",
+          "status": "covered",
+          "note": "mark-to-mark moves, speed, collision"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "setup per beat, frustum, distance"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "axis side, eyeline, screen direction"
+        },
+        {
+          "stage": "depth",
+          "status": "covered",
+          "note": "near-to-far order, overlap, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "blockout-licence": 1,
+      "blockout-caption-coverage": 1
+    },
+    "text": "blockout: 2 error(s), 0 warning(s), blockout_ready=False — BLOCKED\n[blockout-licence] licence 'Apache-2.0' is not contract-only (Blockout Apache-2.0 per comparison listing only, licence unverified; host outside, no code copied)\n[blockout-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "blockout-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['table', 'door']",
+        "hint": "label every stage item",
+        "guarantee": "stage"
+      }
+    ],
+    "waived": [],
+    "blockout_ready": true,
+    "complete": true,
+    "blockout_verified": true,
+    "facts": {
+      "pieces": 2,
+      "actors": 2,
+      "marks": 6,
+      "beats": 3,
+      "cameras": 3,
+      "axis_side": "right",
+      "sha256": "dae566cafb01e0d80cae5a9eff30e5c86f5112d7cb81b55af05b599158b76642"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "stage",
+        "blocking",
+        "cameras",
+        "continuity",
+        "depth",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "stage",
+          "status": "covered",
+          "note": "pieces, actors, marks, positions"
+        },
+        {
+          "stage": "blocking",
+          "status": "covered",
+          "note": "mark-to-mark moves, speed, collision"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "setup per beat, frustum, distance"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "axis side, eyeline, screen direction"
+        },
+        {
+          "stage": "depth",
+          "status": "covered",
+          "note": "near-to-far order, overlap, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "blockout-unlabelled": 1
+    },
+    "text": "blockout: 0 error(s), 1 warning(s), blockout_ready=True — SHIPS\n[blockout-unlabelled] unlabelled id(s) ['table', 'door']"
+  },
+  "at_1s": {
+    "t": 1.0,
+    "beat": "beat1",
+    "camera": "camA",
+    "positions": {
+      "hero": [
+        -1.05,
+        0.0,
+        0.1
+      ],
+      "partner": [
+        1.2,
+        0.0,
+        0.05
+      ]
+    },
+    "depth_order": [
+      "hero",
+      "partner",
+      "table",
+      "door"
+    ],
+    "progress": 0.5
+  }
+}

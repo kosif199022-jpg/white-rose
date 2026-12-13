@@ -1,0 +1,109 @@
+{
+  "good": {
+    "plan": {
+      "ok": true,
+      "errors": [],
+      "kind": "picture_sound_delay",
+      "fps": 30.0,
+      "ref_distance_m": 1.0,
+      "speed_of_sound_m_s": 343.0,
+      "events": [
+        {
+          "name": "cannon",
+          "distance_m": 343.0,
+          "picture_time_s": 2.0,
+          "lateral_m": 0.0,
+          "level_db": 0.0,
+          "delay_s": 1.0,
+          "heard_time_s": 3.0,
+          "pan": 0.0,
+          "heard_level_db": -50.705882
+        },
+        {
+          "name": "gallop",
+          "distance_m": 68.6,
+          "picture_time_s": 1.0,
+          "lateral_m": 34.3,
+          "level_db": -6.0,
+          "delay_s": 0.2,
+          "heard_time_s": 1.2,
+          "pan": 0.5,
+          "heard_level_db": -42.726482
+        }
+      ],
+      "local_only": true,
+      "paid_routes": false
+    },
+    "issues": [],
+    "passes": true,
+    "errors": 0,
+    "warnings": 0,
+    "cues": 2,
+    "events": 2,
+    "max_delay_s": 1.0,
+    "max_heard_time_s": 3.0
+  },
+  "bad": {
+    "plan": {
+      "ok": true,
+      "errors": [],
+      "kind": "picture_sound_delay",
+      "fps": 30.0,
+      "ref_distance_m": 1.0,
+      "speed_of_sound_m_s": 343.0,
+      "events": [
+        {
+          "name": "cannon",
+          "distance_m": 343.0,
+          "picture_time_s": 2.0,
+          "lateral_m": 0.0,
+          "level_db": 0.0,
+          "delay_s": 1.0,
+          "heard_time_s": 3.0,
+          "pan": 0.0,
+          "heard_level_db": -50.705882
+        },
+        {
+          "name": "gallop",
+          "distance_m": 68.6,
+          "picture_time_s": 1.0,
+          "lateral_m": 34.3,
+          "level_db": -6.0,
+          "delay_s": 0.2,
+          "heard_time_s": 1.2,
+          "pan": 0.5,
+          "heard_level_db": -42.726482
+        }
+      ],
+      "local_only": true,
+      "paid_routes": false
+    },
+    "issues": [
+      {
+        "severity": "error",
+        "code": "picture-sound-unknown-cue",
+        "message": "cues for unknown events: thunder",
+        "hint": "Drop the stray cues or add the events to the plan."
+      },
+      {
+        "severity": "error",
+        "code": "picture-sound-missing-cue",
+        "message": "no cue placed for: gallop",
+        "hint": "Place one cue per planned event, at its derived heard time."
+      },
+      {
+        "severity": "error",
+        "code": "picture-sound-heard-time",
+        "message": "cannon heard 2.500 s, picture says 3.000 s",
+        "hint": "Heard time is picture time + distance / 343 m/s; a bang on the flash is wrong by the whole delay."
+      }
+    ],
+    "passes": false,
+    "errors": 3,
+    "warnings": 0,
+    "cues": 2,
+    "events": 2,
+    "max_delay_s": 1.0,
+    "max_heard_time_s": 3.0
+  }
+}

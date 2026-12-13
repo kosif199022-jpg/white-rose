@@ -1,0 +1,287 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "morph_ready": true,
+    "complete": true,
+    "morph_verified": true,
+    "facts": {
+      "frame_count": 9,
+      "point_count": 64,
+      "diag": 342.04342193806235,
+      "endpoint_error": 0.0,
+      "area_ratio_min": 0.7063995841626822,
+      "self_intersections": 0,
+      "step_max": 0.021470227254742572
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "shapes",
+        "frames",
+        "endpoints",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and morph declared"
+        },
+        {
+          "stage": "shapes",
+          "status": "covered",
+          "note": "endpoint polygons judged"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frame set judged"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "landing measured vs resampled shapes"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "crossings and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "travel and status judged"
+        },
+        {
+          "stage": "morph",
+          "status": "covered",
+          "note": "morph_shapes morphs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "filling the outline is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "morph: 0 error(s), 0 warning(s), morph_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 6,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "morph-no-name",
+        "severity": "error",
+        "message": "no morph name is declared",
+        "hint": "name the morph so shots can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "morph-endpoint-miss",
+        "severity": "error",
+        "message": "first/last frame sits 37.5% of the diagonal from its endpoint shape",
+        "hint": "the morph must start and land on its shapes",
+        "guarantee": "endpoints"
+      },
+      {
+        "code": "morph-self-intersecting",
+        "severity": "error",
+        "message": "18 frame edge crossing(s): the shape folds through itself",
+        "hint": "realign the start point or add frames",
+        "guarantee": "topology"
+      },
+      {
+        "code": "morph-area-collapse",
+        "severity": "error",
+        "message": "a frame keeps only 1% of the endpoint area",
+        "hint": "the shape must not collapse mid-morph",
+        "guarantee": "topology"
+      },
+      {
+        "code": "morph-step-jump",
+        "severity": "error",
+        "message": "a point jumps 41% of the diagonal in one frame",
+        "hint": "add frames so the eye can follow",
+        "guarantee": "output"
+      },
+      {
+        "code": "morph-job-failed",
+        "severity": "error",
+        "message": "the morph job failed",
+        "hint": "fix the failure before shipping the morph",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "morph_ready": false,
+    "complete": false,
+    "morph_verified": false,
+    "facts": {
+      "frame_count": 5,
+      "point_count": 32,
+      "diag": 325.03508595394646,
+      "endpoint_error": 0.3753440944442715,
+      "area_ratio_min": 0.0053006052009645106,
+      "self_intersections": 18,
+      "step_max": 0.4100091601944133
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "shapes",
+        "frames",
+        "endpoints",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and morph declared"
+        },
+        {
+          "stage": "shapes",
+          "status": "covered",
+          "note": "endpoint polygons judged"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frame set judged"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "landing measured vs resampled shapes"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "crossings and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "travel and status judged"
+        },
+        {
+          "stage": "morph",
+          "status": "covered",
+          "note": "morph_shapes morphs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "filling the outline is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "morph-no-name": 1,
+      "morph-endpoint-miss": 1,
+      "morph-self-intersecting": 1,
+      "morph-area-collapse": 1,
+      "morph-step-jump": 1,
+      "morph-job-failed": 1
+    },
+    "text": "morph: 6 error(s), 0 warning(s), morph_ready=False — BLOCKED\n[morph-no-name] no morph name is declared\n[morph-endpoint-miss] first/last frame sits 37.5% of the diagonal from its endpoint shape\n[morph-self-intersecting] 18 frame edge crossing(s): the shape folds through itself\n[morph-area-collapse] a frame keeps only 1% of the endpoint area\n[morph-step-jump] a point jumps 41% of the diagonal in one frame\n[morph-job-failed] the morph job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "morph-area-thin",
+        "severity": "warning",
+        "message": "thinnest frame keeps 46% of endpoint area",
+        "hint": "watch the pinch at the thinnest frame",
+        "guarantee": "topology"
+      }
+    ],
+    "waived": [],
+    "morph_ready": false,
+    "complete": true,
+    "morph_verified": false,
+    "facts": {
+      "frame_count": 9,
+      "point_count": 64,
+      "diag": 340.9862127986764,
+      "endpoint_error": 0.0,
+      "area_ratio_min": 0.45531898895626843,
+      "self_intersections": 0,
+      "step_max": 0.034997291098821416
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "shapes",
+        "frames",
+        "endpoints",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and morph declared"
+        },
+        {
+          "stage": "shapes",
+          "status": "covered",
+          "note": "endpoint polygons judged"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "frame set judged"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "landing measured vs resampled shapes"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "crossings and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "travel and status judged"
+        },
+        {
+          "stage": "morph",
+          "status": "covered",
+          "note": "morph_shapes morphs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "filling the outline is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "morph-area-thin": 1
+    },
+    "text": "morph: 0 error(s), 1 warning(s), morph_ready=False — SHIPS\n[morph-area-thin] thinnest frame keeps 46% of endpoint area"
+  }
+}

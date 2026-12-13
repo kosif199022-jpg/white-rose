@@ -1,0 +1,18 @@
+# blockout block-demo 6.000s 2 pieces 2 actors 6 marks 3 beats 3 cameras axis hero>partner side right captions 100% sha be742d2632f83d28
+piece table set pos [0.0, 0.5, -1.5] radius 1.60 table set
+piece door door pos [3.0, 1.0, -2.0] radius 1.20 door piece
+actor hero height 1.70 radius 0.35 moved 2.05m hero actor
+actor partner height 1.65 radius 0.35 moved 1.87m partner actor
+mark hero_start pos [-1.5, 0.0, 0.0] hero start mark
+mark hero_mid pos [-0.6, 0.0, 0.2] hero mid mark
+mark hero_end pos [-0.2, 0.0, 0.6] hero end mark
+mark partner_start pos [1.5, 0.0, 0.0] partner start mark
+mark partner_mid pos [0.9, 0.0, 0.1] partner mid mark
+mark partner_end pos [0.7, 0.0, 0.7] partner end mark
+camera camA pos [0.0, 1.6, 8.0] look [0.0, 1.0, 0.0] fov 50.0 wide camera
+camera camB pos [-3.0, 1.7, 6.0] look [-0.2, 1.0, 0.2] fov 50.0 hero camera
+camera camC pos [3.0, 1.8, 6.0] look [0.25, 1.0, 0.65] fov 50.0 partner camera
+beat beat1 0.000..2.000s camera camA depth hero>partner>table>door
+beat beat2 2.000..4.000s camera camB depth hero>partner>table>door
+beat beat3 4.000..6.000s camera camC depth partner>hero>door>table
+axis-crossed none eyeline-mismatch none occlusions none collisions none

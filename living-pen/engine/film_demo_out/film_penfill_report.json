@@ -1,0 +1,364 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "penfill_ready": true,
+    "complete": true,
+    "penfill_verified": true,
+    "facts": {
+      "segment_count": 17,
+      "line_count": 17,
+      "total_length": 2540.4526,
+      "pen_up_travel": 400.3562,
+      "area": 35550.0,
+      "ink_coverage": 0.2144,
+      "sha256": "19d42a57672a458d984d1e31985be03e79114316633ad56280fe11c2ab7d1a94"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and polygon declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "simple outline, real area"
+        },
+        {
+          "stage": "params",
+          "status": "covered",
+          "note": "spacing/angle/stroke in range"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "even-odd clipped, boustrophedon"
+        },
+        {
+          "stage": "containment",
+          "status": "covered",
+          "note": "endpoints/midpoints inside"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "ink coverage, sha256 pinned"
+        },
+        {
+          "stage": "crosshatch",
+          "status": "new",
+          "note": "second pass at +90 degrees"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "penfill: 0 error(s), 0 warning(s), penfill_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "penfill-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "penfill-geometry-bad",
+        "severity": "error",
+        "message": "polygon has <3 points, area <100, or self-intersecting outline",
+        "hint": "declare one simple closed outline",
+        "guarantee": "geometry"
+      },
+      {
+        "code": "penfill-params-bad",
+        "severity": "error",
+        "message": "spacing/angle/stroke out of range",
+        "hint": "spacing 2..200, stroke 0.5..50",
+        "guarantee": "params"
+      },
+      {
+        "code": "penfill-segments-bad",
+        "severity": "error",
+        "message": "segments empty or not the clipped hatch of the declared polygon/params",
+        "hint": "ship penfill_hatch(...) verbatim",
+        "guarantee": "segments"
+      },
+      {
+        "code": "penfill-containment-bad",
+        "severity": "error",
+        "message": "a stroke endpoint/midpoint lies outside the polygon",
+        "hint": "clip every stroke to the outline",
+        "guarantee": "containment"
+      },
+      {
+        "code": "penfill-ink-bad",
+        "severity": "error",
+        "message": "ink coverage 1.000 is not a hatch (0.01..0.90)",
+        "hint": "widen spacing or thin the stroke",
+        "guarantee": "output"
+      },
+      {
+        "code": "penfill-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the hatch",
+        "hint": "pin the exact hatch shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "penfill-output-failed",
+        "severity": "error",
+        "message": "the hatch job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "penfill_ready": false,
+    "complete": false,
+    "penfill_verified": false,
+    "facts": {
+      "segment_count": 1,
+      "line_count": null,
+      "total_length": 777.8175,
+      "pen_up_travel": null,
+      "area": 0.0,
+      "ink_coverage": 1.0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and polygon declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "simple outline, real area"
+        },
+        {
+          "stage": "params",
+          "status": "covered",
+          "note": "spacing/angle/stroke in range"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "even-odd clipped, boustrophedon"
+        },
+        {
+          "stage": "containment",
+          "status": "covered",
+          "note": "endpoints/midpoints inside"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "ink coverage, sha256 pinned"
+        },
+        {
+          "stage": "crosshatch",
+          "status": "new",
+          "note": "second pass at +90 degrees"
+        }
+      ]
+    },
+    "by_code": {
+      "penfill-film-undeclared": 1,
+      "penfill-geometry-bad": 1,
+      "penfill-params-bad": 1,
+      "penfill-segments-bad": 1,
+      "penfill-containment-bad": 1,
+      "penfill-ink-bad": 1,
+      "penfill-sha-mismatch": 1,
+      "penfill-output-failed": 1
+    },
+    "text": "penfill: 8 error(s), 0 warning(s), penfill_ready=False — BLOCKED\n[penfill-film-undeclared] film name not declared\n[penfill-geometry-bad] polygon has <3 points, area <100, or self-intersecting outline\n[penfill-params-bad] spacing/angle/stroke out of range\n[penfill-segments-bad] segments empty or not the clipped hatch of the declared polygon/params\n[penfill-containment-bad] a stroke endpoint/midpoint lies outside the polygon\n[penfill-ink-bad] ink coverage 1.000 is not a hatch (0.01..0.90)\n[penfill-sha-mismatch] sha256 does not pin the hatch\n[penfill-output-failed] the hatch job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "penfill-ink-dense",
+        "severity": "warning",
+        "message": "ink coverage 64.3% reads near-solid",
+        "hint": "check the hatch still reads as strokes",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "penfill_ready": false,
+    "complete": true,
+    "penfill_verified": false,
+    "facts": {
+      "segment_count": 17,
+      "line_count": 17,
+      "total_length": 2540.4526,
+      "pen_up_travel": 400.3562,
+      "area": 35550.0,
+      "ink_coverage": 0.6432,
+      "sha256": "ef8fde3d839446ece9c2244a6487e5ae513f2502a6997e67ab650ef0bb03c25f"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and polygon declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "simple outline, real area"
+        },
+        {
+          "stage": "params",
+          "status": "covered",
+          "note": "spacing/angle/stroke in range"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "even-odd clipped, boustrophedon"
+        },
+        {
+          "stage": "containment",
+          "status": "covered",
+          "note": "endpoints/midpoints inside"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "ink coverage, sha256 pinned"
+        },
+        {
+          "stage": "crosshatch",
+          "status": "new",
+          "note": "second pass at +90 degrees"
+        }
+      ]
+    },
+    "by_code": {
+      "penfill-ink-dense": 1
+    },
+    "text": "penfill: 0 error(s), 1 warning(s), penfill_ready=False — SHIPS\n[penfill-ink-dense] ink coverage 64.3% reads near-solid"
+  },
+  "holes_crosshatch": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "penfill_ready": true,
+    "complete": true,
+    "penfill_verified": true,
+    "facts": {
+      "segment_count": 47,
+      "line_count": 34,
+      "total_length": 4341.3119,
+      "pen_up_travel": 1667.5019,
+      "area": 30510.0,
+      "ink_coverage": 0.4269,
+      "sha256": "6984cad2429d7c8f31aaeff081a85924778e6a90ca34cd6b44cc3174b2f669b2",
+      "hole_count": 1,
+      "passes": 2,
+      "pass_segment_counts": [
+        23,
+        24
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "geometry",
+        "params",
+        "segments",
+        "containment",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and polygon declared"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "simple outline, real area"
+        },
+        {
+          "stage": "params",
+          "status": "covered",
+          "note": "spacing/angle/stroke in range"
+        },
+        {
+          "stage": "segments",
+          "status": "covered",
+          "note": "even-odd clipped, boustrophedon"
+        },
+        {
+          "stage": "containment",
+          "status": "covered",
+          "note": "endpoints/midpoints inside"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "ink coverage, sha256 pinned"
+        },
+        {
+          "stage": "crosshatch",
+          "status": "new",
+          "note": "second pass at +90 degrees"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "penfill: 0 error(s), 0 warning(s), penfill_ready=True — SHIPS"
+  }
+}

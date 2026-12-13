@@ -1,0 +1,260 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "gitboard_ready": true,
+    "complete": true,
+    "gitboard_verified": true,
+    "facts": {
+      "shots": 3,
+      "takes": 6,
+      "printed": 3,
+      "print_ready": true,
+      "sha256": "19d03d6210540776a070362d947f6ce68f111a266f7a27769e6f3fd6909c6a4a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "tiling, gaps, overlaps, duplicate checks"
+        },
+        {
+          "stage": "takes",
+          "status": "covered",
+          "note": "branch, score, continuity, status, cost"
+        },
+        {
+          "stage": "print",
+          "status": "covered",
+          "note": "exactly one printed take per shot"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "bool/score gating, rejected best"
+        },
+        {
+          "stage": "ledger",
+          "status": "covered",
+          "note": "jobs ledger, costs, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "gitboard: 0 error(s), 0 warning(s), gitboard_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "gitboard-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (patricktoohey/storyboard MIT verified in the discovery log STUDIED 311; house pattern keeps the host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "gitboard-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "gitboard_ready": false,
+    "complete": true,
+    "gitboard_verified": true,
+    "facts": {
+      "shots": 3,
+      "takes": 6,
+      "printed": 3,
+      "print_ready": true,
+      "sha256": "576d84880c6f749cc02880ae4ff41d534652f6be0b4c01c41fd6230839ae01f5"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "tiling, gaps, overlaps, duplicate checks"
+        },
+        {
+          "stage": "takes",
+          "status": "covered",
+          "note": "branch, score, continuity, status, cost"
+        },
+        {
+          "stage": "print",
+          "status": "covered",
+          "note": "exactly one printed take per shot"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "bool/score gating, rejected best"
+        },
+        {
+          "stage": "ledger",
+          "status": "covered",
+          "note": "jobs ledger, costs, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "gitboard-licence": 1,
+      "gitboard-caption-coverage": 1
+    },
+    "text": "gitboard: 2 error(s), 0 warning(s), gitboard_ready=False — BLOCKED\n[gitboard-licence] licence 'MIT' is not contract-only (patricktoohey/storyboard MIT verified in the discovery log STUDIED 311; house pattern keeps the host outside, no code copied)\n[gitboard-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "gitboard-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['s1', 's2', 's3']",
+        "hint": "label every shot and take",
+        "guarantee": "shots"
+      }
+    ],
+    "waived": [],
+    "gitboard_ready": true,
+    "complete": true,
+    "gitboard_verified": true,
+    "facts": {
+      "shots": 3,
+      "takes": 6,
+      "printed": 3,
+      "print_ready": true,
+      "sha256": "b6347abc5f2dd8b3d310db7dc268e9094acd20308ea0b871b0851e4b92304dc1"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "shots",
+        "takes",
+        "print",
+        "continuity",
+        "ledger",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "tiling, gaps, overlaps, duplicate checks"
+        },
+        {
+          "stage": "takes",
+          "status": "covered",
+          "note": "branch, score, continuity, status, cost"
+        },
+        {
+          "stage": "print",
+          "status": "covered",
+          "note": "exactly one printed take per shot"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "bool/score gating, rejected best"
+        },
+        {
+          "stage": "ledger",
+          "status": "covered",
+          "note": "jobs ledger, costs, JSON/CSV export"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "gitboard-unlabelled": 1
+    },
+    "text": "gitboard: 0 error(s), 1 warning(s), gitboard_ready=True — SHIPS\n[gitboard-unlabelled] unlabelled id(s) ['s1', 's2', 's3']"
+  },
+  "at_5s": {
+    "t": 5.0,
+    "frame": 120,
+    "shot": "s2",
+    "printed_take": "t3",
+    "printed": {
+      "id": "t3",
+      "label": "s2 hero",
+      "shot": "s2",
+      "branch": "cell/s2/take-1",
+      "score": 0.88,
+      "continuity": 0.9,
+      "continuity_ok": true,
+      "status": "printed",
+      "cost": 12.0
+    },
+    "best_take": "t3",
+    "candidates": [
+      "t3",
+      "t4"
+    ],
+    "print_ready": true
+  }
+}

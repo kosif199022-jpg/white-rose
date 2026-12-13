@@ -1,0 +1,668 @@
+{
+  "title": "dawn-demo",
+  "canvas": {
+    "width": 1000,
+    "height": 1000
+  },
+  "duration_s": 8.0,
+  "min_confidence": 0.7,
+  "max_binding_px": 120.0,
+  "layers": [
+    {
+      "id": "hair-back",
+      "label": "back hair",
+      "role": "hair_back",
+      "z": 0,
+      "bbox": [
+        200.0,
+        80.0,
+        600.0,
+        700.0
+      ],
+      "pivot": [
+        500.0,
+        150.0
+      ],
+      "parent": null,
+      "confidence": 0.95,
+      "occluded": true,
+      "inpaint": true,
+      "bindings": {
+        "angle_x": [
+          -30.0,
+          0.0,
+          -2.0
+        ]
+      },
+      "area": 420000.0,
+      "centre": [
+        500.0,
+        430.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "body",
+      "label": "body",
+      "role": "body",
+      "z": 1,
+      "bbox": [
+        300.0,
+        650.0,
+        400.0,
+        350.0
+      ],
+      "pivot": [
+        500.0,
+        700.0
+      ],
+      "parent": null,
+      "confidence": 0.97,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "breath": [
+          0.0,
+          -6.0,
+          0.0
+        ]
+      },
+      "area": 140000.0,
+      "centre": [
+        500.0,
+        825.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "face",
+      "label": "face",
+      "role": "face",
+      "z": 2,
+      "bbox": [
+        300.0,
+        150.0,
+        400.0,
+        450.0
+      ],
+      "pivot": [
+        500.0,
+        600.0
+      ],
+      "parent": "body",
+      "confidence": 0.98,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "angle_x": [
+          40.0,
+          0.0,
+          3.0
+        ],
+        "angle_y": [
+          0.0,
+          25.0,
+          0.0
+        ]
+      },
+      "area": 180000.0,
+      "centre": [
+        500.0,
+        375.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "eye-left",
+      "label": "left eye",
+      "role": "eye_left",
+      "z": 5,
+      "bbox": [
+        360.0,
+        320.0,
+        80.0,
+        40.0
+      ],
+      "pivot": [
+        400.0,
+        340.0
+      ],
+      "parent": "face",
+      "confidence": 0.96,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "eye_open": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "gaze_x": [
+          12.0,
+          0.0,
+          0.0
+        ]
+      },
+      "area": 3200.0,
+      "centre": [
+        400.0,
+        340.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "eye-right",
+      "label": "right eye",
+      "role": "eye_right",
+      "z": 6,
+      "bbox": [
+        560.0,
+        320.0,
+        80.0,
+        40.0
+      ],
+      "pivot": [
+        600.0,
+        340.0
+      ],
+      "parent": "face",
+      "confidence": 0.96,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "eye_open": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "gaze_x": [
+          12.0,
+          0.0,
+          0.0
+        ]
+      },
+      "area": 3200.0,
+      "centre": [
+        600.0,
+        340.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "mouth",
+      "label": "mouth",
+      "role": "mouth",
+      "z": 7,
+      "bbox": [
+        450.0,
+        480.0,
+        100.0,
+        40.0
+      ],
+      "pivot": [
+        500.0,
+        500.0
+      ],
+      "parent": "face",
+      "confidence": 0.94,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "mouth_open": [
+          0.0,
+          10.0,
+          0.0
+        ]
+      },
+      "area": 4000.0,
+      "centre": [
+        500.0,
+        500.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    },
+    {
+      "id": "hair-front",
+      "label": "front hair",
+      "role": "hair_front",
+      "z": 8,
+      "bbox": [
+        280.0,
+        90.0,
+        440.0,
+        220.0
+      ],
+      "pivot": [
+        500.0,
+        140.0
+      ],
+      "parent": "face",
+      "confidence": 0.93,
+      "occluded": false,
+      "inpaint": false,
+      "bindings": {
+        "angle_x": [
+          45.0,
+          0.0,
+          3.0
+        ],
+        "hair_sway": [
+          20.0,
+          0.0,
+          2.0
+        ]
+      },
+      "area": 96800.0,
+      "centre": [
+        500.0,
+        200.0
+      ],
+      "outside": false,
+      "pivot_outside": false
+    }
+  ],
+  "parameters": [
+    {
+      "id": "angle_x",
+      "label": "head angle x",
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    {
+      "id": "angle_y",
+      "label": "head angle y",
+      "min": -20.0,
+      "max": 20.0,
+      "default": 0.0
+    },
+    {
+      "id": "eye_open",
+      "label": "eye open",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    {
+      "id": "mouth_open",
+      "label": "mouth open",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "hair_sway",
+      "label": "hair sway",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "breath",
+      "label": "breath",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "gaze_x",
+      "label": "gaze x",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    }
+  ],
+  "poses": [
+    {
+      "id": "neutral",
+      "label": "neutral",
+      "at_s": 0.0,
+      "values": {},
+      "outside": false,
+      "transforms": [
+        {
+          "id": "hair-back",
+          "role": "hair_back",
+          "z": 0,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            150.0
+          ]
+        },
+        {
+          "id": "body",
+          "role": "body",
+          "z": 1,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            700.0
+          ]
+        },
+        {
+          "id": "face",
+          "role": "face",
+          "z": 2,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            600.0
+          ]
+        },
+        {
+          "id": "eye-left",
+          "role": "eye_left",
+          "z": 5,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            400.0,
+            340.0
+          ]
+        },
+        {
+          "id": "eye-right",
+          "role": "eye_right",
+          "z": 6,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            600.0,
+            340.0
+          ]
+        },
+        {
+          "id": "mouth",
+          "role": "mouth",
+          "z": 7,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            500.0
+          ]
+        },
+        {
+          "id": "hair-front",
+          "role": "hair_front",
+          "z": 8,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            140.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speak",
+      "label": "speaking turn",
+      "at_s": 4.0,
+      "values": {
+        "angle_x": 30.0,
+        "hair_sway": 1.0,
+        "mouth_open": 1.0
+      },
+      "outside": false,
+      "transforms": [
+        {
+          "id": "hair-back",
+          "role": "hair_back",
+          "z": 0,
+          "dx": -15.0,
+          "dy": 0.0,
+          "rot_deg": -1.0,
+          "pivot_moved": [
+            485.0,
+            150.0
+          ]
+        },
+        {
+          "id": "body",
+          "role": "body",
+          "z": 1,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            700.0
+          ]
+        },
+        {
+          "id": "face",
+          "role": "face",
+          "z": 2,
+          "dx": 20.0,
+          "dy": 0.0,
+          "rot_deg": 1.5,
+          "pivot_moved": [
+            520.0,
+            600.0
+          ]
+        },
+        {
+          "id": "eye-left",
+          "role": "eye_left",
+          "z": 5,
+          "dx": 20.0,
+          "dy": 0.0,
+          "rot_deg": 1.5,
+          "pivot_moved": [
+            420.0,
+            340.0
+          ]
+        },
+        {
+          "id": "eye-right",
+          "role": "eye_right",
+          "z": 6,
+          "dx": 20.0,
+          "dy": 0.0,
+          "rot_deg": 1.5,
+          "pivot_moved": [
+            620.0,
+            340.0
+          ]
+        },
+        {
+          "id": "mouth",
+          "role": "mouth",
+          "z": 7,
+          "dx": 20.0,
+          "dy": 10.0,
+          "rot_deg": 1.5,
+          "pivot_moved": [
+            520.0,
+            510.0
+          ]
+        },
+        {
+          "id": "hair-front",
+          "role": "hair_front",
+          "z": 8,
+          "dx": 52.5,
+          "dy": 0.0,
+          "rot_deg": 4.0,
+          "pivot_moved": [
+            552.5,
+            140.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "label": "rest",
+      "at_s": 8.0,
+      "values": {},
+      "outside": false,
+      "transforms": [
+        {
+          "id": "hair-back",
+          "role": "hair_back",
+          "z": 0,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            150.0
+          ]
+        },
+        {
+          "id": "body",
+          "role": "body",
+          "z": 1,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            700.0
+          ]
+        },
+        {
+          "id": "face",
+          "role": "face",
+          "z": 2,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            600.0
+          ]
+        },
+        {
+          "id": "eye-left",
+          "role": "eye_left",
+          "z": 5,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            400.0,
+            340.0
+          ]
+        },
+        {
+          "id": "eye-right",
+          "role": "eye_right",
+          "z": 6,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            600.0,
+            340.0
+          ]
+        },
+        {
+          "id": "mouth",
+          "role": "mouth",
+          "z": 7,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            500.0
+          ]
+        },
+        {
+          "id": "hair-front",
+          "role": "hair_front",
+          "z": 8,
+          "dx": 0.0,
+          "dy": 0.0,
+          "rot_deg": 0.0,
+          "pivot_moved": [
+            500.0,
+            140.0
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "text": "one drawing learns to speak",
+      "words_per_s": 1.25
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "text": "layers move with every word",
+      "words_per_s": 1.25
+    }
+  ],
+  "stats": {
+    "layers": 7,
+    "parameters": 7,
+    "poses": 3,
+    "roles": [
+      "body",
+      "eye_left",
+      "eye_right",
+      "face",
+      "hair_back",
+      "hair_front",
+      "mouth"
+    ],
+    "missing_roles": [],
+    "unknown_roles": [],
+    "duplicate_layers": [],
+    "duplicate_parameters": [],
+    "duplicate_poses": [],
+    "duplicate_z": [],
+    "outside": [],
+    "pivot_outside": [],
+    "unknown_parents": [],
+    "parent_cycles": [],
+    "unknown_parameters": [],
+    "unused_parameters": [],
+    "unbound": [],
+    "low_confidence": [],
+    "min_confidence_seen": 0.93,
+    "occluded_no_inpaint": [],
+    "inpaint_layers": [
+      "hair-back"
+    ],
+    "large_bindings": [],
+    "clamped": [],
+    "pose_outside": [],
+    "canvas_coverage": 0.508,
+    "union_area": 508000.0,
+    "symmetry_error_px": 0.0,
+    "eye_area_ratio": 1.0,
+    "mouth_offset_px": 0.0,
+    "unlabelled": [],
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "poses_out_of_order": 0,
+    "duplicate_pose_times": 0,
+    "no_layers": false
+  },
+  "sha256": "864c19aee15cba912264d8093cdf34cb7dde852d3e32dc66f1d43090aa323eaf"
+}

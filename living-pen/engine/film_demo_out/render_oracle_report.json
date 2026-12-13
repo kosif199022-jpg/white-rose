@@ -1,0 +1,106 @@
+{
+  "good": {
+    "ok": true,
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "failed": [],
+    "telemetry": "oracle hero.png: frame=1.00 clear=0.42m clip=0 occl=0.98 Y50=0.41 blk=1.2% blow=0.3% nan=0 inf=0 var=0.0011 — PASS",
+    "ship": true,
+    "text": "Render oracle hero.png: 9/9 invariants pass, all 9 invariants pass — SHIPS",
+    "measurements": {
+      "hero_in_frame": 1.0,
+      "min_clearance_m": 0.42,
+      "clipped_faces": 0,
+      "hero_visible": 0.98,
+      "y_p50": 0.41,
+      "black_pct": 1.2,
+      "blown_pct": 0.3,
+      "nan_pixels": 0,
+      "inf_pixels": 0,
+      "sample_variance": 0.0011
+    },
+    "frame": "hero.png"
+  },
+  "bad": {
+    "ok": false,
+    "findings": [
+      {
+        "file": "render_oracle",
+        "line": 1,
+        "kind": "render-oracle-failed",
+        "severity": "error",
+        "where": "framing",
+        "amount_units": 1.0,
+        "message": "oracle:1: error(render-oracle-failed): Framing failed — hero in frame 0.93 (need >= 0.99)",
+        "ways": [
+          "fix framing before shipping (re-render the frame and re-run the oracle)",
+          "check the oracle telemetry line for the exact measured value"
+        ]
+      },
+      {
+        "file": "render_oracle",
+        "line": 4,
+        "kind": "render-oracle-failed",
+        "severity": "error",
+        "where": "hero_occlusion",
+        "amount_units": 1.0,
+        "message": "oracle:4: error(render-oracle-failed): Hero occlusion failed — hero visible 0.62 (need >= 0.95), blocked by pipe",
+        "ways": [
+          "fix hero occlusion before shipping (re-render the frame and re-run the oracle)",
+          "check the oracle telemetry line for the exact measured value"
+        ]
+      },
+      {
+        "file": "render_oracle",
+        "line": 7,
+        "kind": "render-oracle-failed",
+        "severity": "error",
+        "where": "exposure_blown",
+        "amount_units": 1.0,
+        "message": "oracle:7: error(render-oracle-failed): Blown highlights failed — blown 12.5% (need <= 5.0%)",
+        "ways": [
+          "fix blown highlights before shipping (re-render the frame and re-run the oracle)",
+          "check the oracle telemetry line for the exact measured value"
+        ]
+      },
+      {
+        "file": "render_oracle",
+        "line": 9,
+        "kind": "render-oracle-failed",
+        "severity": "error",
+        "where": "convergence",
+        "amount_units": 1.0,
+        "message": "oracle:9: error(render-oracle-failed): Convergence failed — sample variance 0.0090 (need <= 0.002)",
+        "ways": [
+          "fix convergence before shipping (re-render the frame and re-run the oracle)",
+          "check the oracle telemetry line for the exact measured value"
+        ]
+      }
+    ],
+    "errors": 4,
+    "warnings": 0,
+    "failed": [
+      "framing",
+      "hero_occlusion",
+      "exposure_blown",
+      "convergence"
+    ],
+    "telemetry": "oracle hero.png: frame=0.93 clear=0.42m clip=0 occl=0.62 (pipe) Y50=0.41 blk=1.2% blow=12.5% nan=0 inf=0 var=0.0090 — FAIL",
+    "ship": false,
+    "text": "Render oracle hero.png: 5/9 invariants pass, failed: framing (hero in frame 0.93 (need >= 0.99)), hero_occlusion (hero visible 0.62 (need >= 0.95), blocked by pipe), exposure_blown (blown 12.5% (need <= 5.0%)), convergence (sample variance 0.0090 (need <= 0.002)) — DOES NOT SHIP",
+    "measurements": {
+      "hero_in_frame": 0.93,
+      "min_clearance_m": 0.42,
+      "clipped_faces": 0,
+      "hero_visible": 0.62,
+      "y_p50": 0.41,
+      "black_pct": 1.2,
+      "blown_pct": 12.5,
+      "nan_pixels": 0,
+      "inf_pixels": 0,
+      "sample_variance": 0.009
+    },
+    "frame": "hero.png"
+  }
+}

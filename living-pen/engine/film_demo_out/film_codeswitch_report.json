@@ -1,0 +1,339 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "codeswitch_ready": true,
+    "complete": true,
+    "codeswitch_verified": true,
+    "facts": {
+      "span_count": 3,
+      "switch_count": 2,
+      "word_count": 8,
+      "duration_s": 3.786,
+      "arabic_share": 0.875,
+      "latin_share": 0.125,
+      "vocal_ratio": 1.0,
+      "digit_count": 0,
+      "dialect": "egyptian",
+      "langs": [
+        "ar-EG",
+        "en",
+        "ar-EG"
+      ],
+      "sha256": "e926adc4a764eca4aa6bde0f4a1b8b1671c55b325ab22bf3013dbd5ebba03e59"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "verbatim",
+        "timing",
+        "density",
+        "balance",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, dialect"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "spans tile the input exactly"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme + grapheme + digit model"
+        },
+        {
+          "stage": "density",
+          "status": "covered",
+          "note": "switch count/density bounded"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "Arabic-first, vocalisation seen"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "spans re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "codeswitch: 0 error(s), 0 warning(s), codeswitch_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 9,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "codeswitch-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "codeswitch-source-undeclared",
+        "severity": "error",
+        "message": "text source not declared",
+        "hint": "declare source (lyric/dua sheet)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "codeswitch-verbatim-broken",
+        "severity": "error",
+        "message": "shipped span texts do not reproduce the declared text verbatim",
+        "hint": "ship codeswitch_spans(...) verbatim",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "codeswitch-span-offsets",
+        "severity": "error",
+        "message": "1 shipped span(s) break the offset tiling of the text",
+        "hint": "offsets tile [0, len(text)) in order",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "codeswitch-measured-mismatch",
+        "severity": "error",
+        "message": "shipped spans are not the declared text's segmentation/timing",
+        "hint": "ship codeswitch_spans(...) verbatim",
+        "guarantee": "timing"
+      },
+      {
+        "code": "codeswitch-switch-density",
+        "severity": "error",
+        "message": "9 language switches over 14 words is too dense to sing/read",
+        "hint": "keep one language per phrase",
+        "guarantee": "density"
+      },
+      {
+        "code": "codeswitch-latin-heavy",
+        "severity": "error",
+        "message": "Latin is 64% of words (max 60%): this production is Arabic-first",
+        "hint": "translate or trim the English",
+        "guarantee": "balance"
+      },
+      {
+        "code": "codeswitch-unvocalised-arabic",
+        "severity": "warning",
+        "message": "only 13% of Arabic letters vocalised: span timing is approximate",
+        "hint": "vocalise the Arabic (tashkeel)",
+        "guarantee": "balance"
+      },
+      {
+        "code": "codeswitch-digits-present",
+        "severity": "warning",
+        "message": "3 digit(s) present: spoken form must be confirmed",
+        "hint": "spell digits as they are sung",
+        "guarantee": "balance"
+      },
+      {
+        "code": "codeswitch-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin text+spans+switches",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "codeswitch-output-failed",
+        "severity": "error",
+        "message": "the codeswitch segmentation failed",
+        "hint": "fix the segmentation before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "codeswitch_ready": false,
+    "complete": false,
+    "codeswitch_verified": false,
+    "facts": {
+      "span_count": 10,
+      "switch_count": 9,
+      "word_count": 14,
+      "duration_s": 5.75,
+      "arabic_share": 0.285714,
+      "latin_share": 0.642857,
+      "vocal_ratio": 0.133333,
+      "digit_count": 3,
+      "dialect": "egyptian",
+      "langs": [
+        "en",
+        "ar-EG",
+        "en",
+        "ar-EG",
+        "en",
+        "ar-EG",
+        "en",
+        "ar-EG",
+        "num",
+        "en"
+      ],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "verbatim",
+        "timing",
+        "density",
+        "balance",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, dialect"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "spans tile the input exactly"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme + grapheme + digit model"
+        },
+        {
+          "stage": "density",
+          "status": "covered",
+          "note": "switch count/density bounded"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "Arabic-first, vocalisation seen"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "spans re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "codeswitch-film-undeclared": 1,
+      "codeswitch-source-undeclared": 1,
+      "codeswitch-verbatim-broken": 1,
+      "codeswitch-span-offsets": 1,
+      "codeswitch-measured-mismatch": 1,
+      "codeswitch-switch-density": 1,
+      "codeswitch-latin-heavy": 1,
+      "codeswitch-unvocalised-arabic": 1,
+      "codeswitch-digits-present": 1,
+      "codeswitch-sha-mismatch": 1,
+      "codeswitch-output-failed": 1
+    },
+    "text": "codeswitch: 9 error(s), 2 warning(s), codeswitch_ready=False — BLOCKED\n[codeswitch-film-undeclared] film name not declared\n[codeswitch-source-undeclared] text source not declared\n[codeswitch-verbatim-broken] shipped span texts do not reproduce the declared text verbatim\n[codeswitch-span-offsets] 1 shipped span(s) break the offset tiling of the text\n[codeswitch-measured-mismatch] shipped spans are not the declared text's segmentation/timing\n[codeswitch-switch-density] 9 language switches over 14 words is too dense to sing/read\n[codeswitch-latin-heavy] Latin is 64% of words (max 60%): this production is Arabic-first\n[codeswitch-unvocalised-arabic] only 13% of Arabic letters vocalised: span timing is approximate\n[codeswitch-digits-present] 3 digit(s) present: spoken form must be confirmed\n[codeswitch-sha-mismatch] sha256 does not pin text+spans+switches\n[codeswitch-output-failed] the codeswitch segmentation failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "codeswitch-many-switches",
+        "severity": "warning",
+        "message": "5 language switches in one line",
+        "hint": "check each switch is intentional",
+        "guarantee": "density"
+      },
+      {
+        "code": "codeswitch-latin-share",
+        "severity": "warning",
+        "message": "Latin is 40% of words",
+        "hint": "check the Arabic-first balance",
+        "guarantee": "balance"
+      }
+    ],
+    "waived": [],
+    "codeswitch_ready": false,
+    "complete": true,
+    "codeswitch_verified": false,
+    "facts": {
+      "span_count": 6,
+      "switch_count": 5,
+      "word_count": 10,
+      "duration_s": 4.476,
+      "arabic_share": 0.6,
+      "latin_share": 0.4,
+      "vocal_ratio": 1.0,
+      "digit_count": 0,
+      "dialect": "egyptian",
+      "langs": [
+        "ar-EG",
+        "en",
+        "ar-EG",
+        "en",
+        "ar-EG",
+        "en"
+      ],
+      "sha256": "ef75905d47c63f246200d7b912440a508449f9cb9baff2feff2d2810583592db"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "verbatim",
+        "timing",
+        "density",
+        "balance",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, text, dialect"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "spans tile the input exactly"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme + grapheme + digit model"
+        },
+        {
+          "stage": "density",
+          "status": "covered",
+          "note": "switch count/density bounded"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "Arabic-first, vocalisation seen"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "spans re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "codeswitch-many-switches": 1,
+      "codeswitch-latin-share": 1
+    },
+    "text": "codeswitch: 0 error(s), 2 warning(s), codeswitch_ready=False — SHIPS\n[codeswitch-many-switches] 5 language switches in one line\n[codeswitch-latin-share] Latin is 40% of words"
+  }
+}

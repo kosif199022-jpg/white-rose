@@ -1,0 +1,6 @@
+cue c1 0.000..3.000s source squeak pan -0.67..0.33 path 4.24m peak 0.456 frames 72 squeak crosses
+cue c2 2.000..5.000s source steps pan 0.13..0.67 path 5.25m peak 0.480 frames 72 steps approach
+cue c3 4.200..5.200s source bell pan -0.13..0.00 path 1.08m peak 0.209 frames 24 bell by door
+source squeak kind foley gain 0.70 cabinet squeak
+source steps kind foley gain 0.60 footsteps
+source bell kind prop gain 0.50 small bell

@@ -1,0 +1,284 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "audio_health_ready": true,
+    "complete": true,
+    "bounce_ok": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "loudness",
+        "peak",
+        "clean",
+        "balance",
+        "bounce"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film and mix are declared with a real duration, sample rate and channel count"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "integrated loudness sits in the -16 to -14 LUFS publish band"
+        },
+        {
+          "stage": "peak",
+          "status": "covered",
+          "note": "true peak stays at or below -1.5 dBTP and no sample clips"
+        },
+        {
+          "stage": "clean",
+          "status": "covered",
+          "note": "no DC offset and no long silence inside the mix"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "stereo channels stay balanced within 3 dB"
+        },
+        {
+          "stage": "bounce",
+          "status": "covered",
+          "note": "the bounce matches the mix loudness within 0.5 LU and its own peak stays in bounds"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring a real render is the film_audio job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the audio-health contract only; turning a mix into frames is the film_pipeline / film_audio job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "audio_health: 0 error(s), 0 warning(s), audio_health_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "audio-health-loudness-outside-band",
+        "severity": "error",
+        "message": "mix loudness -11.2 LUFS is outside the -16 to -14 LUFS publish band",
+        "hint": "re-mix to -16 to -14 LUFS (target -14)",
+        "guarantee": "loudness"
+      },
+      {
+        "code": "audio-health-true-peak-over",
+        "severity": "error",
+        "message": "true peak -0.3 dB exceeds the -1.5 dB ceiling",
+        "hint": "bring the true peak to -1.5 dB or lower",
+        "guarantee": "peak"
+      },
+      {
+        "code": "audio-health-clipped",
+        "severity": "error",
+        "message": "412 sample(s) clip at full scale",
+        "hint": "lower the mix until nothing clips",
+        "guarantee": "peak"
+      },
+      {
+        "code": "audio-health-dc-offset",
+        "severity": "error",
+        "message": "DC offset 0.0300 is past the 0.01 limit",
+        "hint": "remove the DC offset before the bounce",
+        "guarantee": "clean"
+      },
+      {
+        "code": "audio-health-long-silence",
+        "severity": "error",
+        "message": "a 6.5 s silence inside the mix is past the 5.0 s limit",
+        "hint": "cut the dead air or check the missing audio",
+        "guarantee": "clean"
+      },
+      {
+        "code": "audio-health-stereo-imbalance",
+        "severity": "error",
+        "message": "stereo channels sit 5.2 dB apart, past the 3.0 dB limit",
+        "hint": "re-balance the stereo channels",
+        "guarantee": "balance"
+      },
+      {
+        "code": "audio-health-bounce-loudness-drift",
+        "severity": "error",
+        "message": "bounce loudness -13.0 LUFS sits 1.8 LU from the mix -11.2 LUFS, past the 0.5 LU tolerance",
+        "hint": "re-bounce from the same mix",
+        "guarantee": "bounce"
+      },
+      {
+        "code": "audio-health-bounce-true-peak-over",
+        "severity": "error",
+        "message": "bounce true peak -0.8 dB exceeds the -1.5 dB ceiling",
+        "hint": "bring the bounce true peak to -1.5 dB or lower",
+        "guarantee": "bounce"
+      }
+    ],
+    "waived": [],
+    "audio_health_ready": false,
+    "complete": true,
+    "bounce_ok": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "loudness",
+        "peak",
+        "clean",
+        "balance",
+        "bounce"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film and mix are declared with a real duration, sample rate and channel count"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "integrated loudness sits in the -16 to -14 LUFS publish band"
+        },
+        {
+          "stage": "peak",
+          "status": "covered",
+          "note": "true peak stays at or below -1.5 dBTP and no sample clips"
+        },
+        {
+          "stage": "clean",
+          "status": "covered",
+          "note": "no DC offset and no long silence inside the mix"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "stereo channels stay balanced within 3 dB"
+        },
+        {
+          "stage": "bounce",
+          "status": "covered",
+          "note": "the bounce matches the mix loudness within 0.5 LU and its own peak stays in bounds"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring a real render is the film_audio job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the audio-health contract only; turning a mix into frames is the film_pipeline / film_audio job"
+        }
+      ]
+    },
+    "by_code": {
+      "audio-health-loudness-outside-band": 1,
+      "audio-health-true-peak-over": 1,
+      "audio-health-clipped": 1,
+      "audio-health-dc-offset": 1,
+      "audio-health-long-silence": 1,
+      "audio-health-stereo-imbalance": 1,
+      "audio-health-bounce-loudness-drift": 1,
+      "audio-health-bounce-true-peak-over": 1
+    },
+    "text": "audio_health: 8 error(s), 0 warning(s), audio_health_ready=False — BLOCKED\n[audio-health-loudness-outside-band] mix loudness -11.2 LUFS is outside the -16 to -14 LUFS publish band\n[audio-health-true-peak-over] true peak -0.3 dB exceeds the -1.5 dB ceiling\n[audio-health-clipped] 412 sample(s) clip at full scale\n[audio-health-dc-offset] DC offset 0.0300 is past the 0.01 limit\n[audio-health-long-silence] a 6.5 s silence inside the mix is past the 5.0 s limit\n[audio-health-stereo-imbalance] stereo channels sit 5.2 dB apart, past the 3.0 dB limit\n[audio-health-bounce-loudness-drift] bounce loudness -13.0 LUFS sits 1.8 LU from the mix -11.2 LUFS, past the 0.5 LU tolerance\n[audio-health-bounce-true-peak-over] bounce true peak -0.8 dB exceeds the -1.5 dB ceiling"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "audio-health-silence-gap",
+        "severity": "warning",
+        "message": "a 3.0 s silence inside the mix is past the 2.0 s warning line",
+        "hint": "check the gap is a real pause, not lost audio",
+        "guarantee": "clean"
+      },
+      {
+        "code": "audio-health-no-bounce",
+        "severity": "warning",
+        "message": "no bounce is declared, so nothing proves the shipped file matches the mix",
+        "hint": "bounce the mix and measure it",
+        "guarantee": "bounce"
+      }
+    ],
+    "waived": [],
+    "audio_health_ready": false,
+    "complete": true,
+    "bounce_ok": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "loudness",
+        "peak",
+        "clean",
+        "balance",
+        "bounce"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "the film and mix are declared with a real duration, sample rate and channel count"
+        },
+        {
+          "stage": "loudness",
+          "status": "covered",
+          "note": "integrated loudness sits in the -16 to -14 LUFS publish band"
+        },
+        {
+          "stage": "peak",
+          "status": "covered",
+          "note": "true peak stays at or below -1.5 dBTP and no sample clips"
+        },
+        {
+          "stage": "clean",
+          "status": "covered",
+          "note": "no DC offset and no long silence inside the mix"
+        },
+        {
+          "stage": "balance",
+          "status": "covered",
+          "note": "stereo channels stay balanced within 3 dB"
+        },
+        {
+          "stage": "bounce",
+          "status": "covered",
+          "note": "the bounce matches the mix loudness within 0.5 LU and its own peak stays in bounds"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared measurements; measuring a real render is the film_audio job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the audio-health contract only; turning a mix into frames is the film_pipeline / film_audio job"
+        }
+      ]
+    },
+    "by_code": {
+      "audio-health-silence-gap": 1,
+      "audio-health-no-bounce": 1
+    },
+    "text": "audio_health: 0 error(s), 2 warning(s), audio_health_ready=False — SHIPS\n[audio-health-silence-gap] a 3.0 s silence inside the mix is past the 2.0 s warning line\n[audio-health-no-bounce] no bounce is declared, so nothing proves the shipped file matches the mix"
+  }
+}

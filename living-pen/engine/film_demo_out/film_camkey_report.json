@@ -1,0 +1,248 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "camkey_ready": true,
+    "complete": true,
+    "camkey_verified": true,
+    "facts": {
+      "keyframes": 7,
+      "segments": 6,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "c991d4b3c18425ae33fdfcebb0886ede2d1cf17af29cf25a3e11c9fd8dd34cf1"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keyframed",
+        "interpolated",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "keyframed",
+          "status": "covered",
+          "note": "declared spatial keyframes"
+        },
+        {
+          "stage": "interpolated",
+          "status": "covered",
+          "note": "per-segment easing, log-zoom"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "clamped crop, dwell, path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "camkey: 0 error(s), 0 warning(s), camkey_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "camkey-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT (tilo-motion-studio per listing); host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "camkey-keyframe-outside",
+        "severity": "error",
+        "message": "keyframe centre(s) ['kf-7'] / focus ['kf-7'] outside the frame",
+        "hint": "keep centres and focus in frame",
+        "guarantee": "keyframed"
+      },
+      {
+        "code": "camkey-clamped-centre",
+        "severity": "warning",
+        "message": "crop clamped off declared centre on 44 frame(s)",
+        "hint": "move centres in from the edges",
+        "guarantee": "framed"
+      }
+    ],
+    "waived": [],
+    "camkey_ready": false,
+    "complete": true,
+    "camkey_verified": true,
+    "facts": {
+      "keyframes": 8,
+      "segments": 7,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "d00e280fc2e21e675724a8fbf8ed58cdf19e28158d388c20a635db52d6f3ab19"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keyframed",
+        "interpolated",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "keyframed",
+          "status": "covered",
+          "note": "declared spatial keyframes"
+        },
+        {
+          "stage": "interpolated",
+          "status": "covered",
+          "note": "per-segment easing, log-zoom"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "clamped crop, dwell, path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "camkey-licence": 1,
+      "camkey-keyframe-outside": 1,
+      "camkey-clamped-centre": 1
+    },
+    "text": "camkey: 2 error(s), 1 warning(s), camkey_ready=False — BLOCKED\n[camkey-licence] licence 'GPL-3.0' is not MIT\n[camkey-keyframe-outside] keyframe centre(s) ['kf-7'] / focus ['kf-7'] outside the frame\n[camkey-clamped-centre] crop clamped off declared centre on 44 frame(s)"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "camkey-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled keyframe(s) ['kf-1', 'kf-2', 'kf-3', 'kf-4', 'kf-5', 'kf-6', 'kf-7']",
+        "hint": "label every keyframe",
+        "guarantee": "keyframed"
+      }
+    ],
+    "waived": [],
+    "camkey_ready": true,
+    "complete": true,
+    "camkey_verified": true,
+    "facts": {
+      "keyframes": 7,
+      "segments": 6,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "f3debadfc06117224c4156995f33e860f37a203af34d10192ff50e8873fed573"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keyframed",
+        "interpolated",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "keyframed",
+          "status": "covered",
+          "note": "declared spatial keyframes"
+        },
+        {
+          "stage": "interpolated",
+          "status": "covered",
+          "note": "per-segment easing, log-zoom"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "clamped crop, dwell, path"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "camkey-unlabelled": 1
+    },
+    "text": "camkey: 0 error(s), 1 warning(s), camkey_ready=True — SHIPS\n[camkey-unlabelled] unlabelled keyframe(s) ['kf-1', 'kf-2', 'kf-3', 'kf-4', 'kf-5', 'kf-6', 'kf-7']"
+  },
+  "at_6_0": {
+    "time_s": 6.0,
+    "frame": 180,
+    "zoom": 1.8,
+    "rotation_deg": -4.0,
+    "centre": [
+      560.0,
+      360.0
+    ],
+    "crop": [
+      26.667,
+      60.0,
+      1066.667,
+      600.0
+    ],
+    "focus": [
+      560.0,
+      360.0
+    ],
+    "segment": "seg-3"
+  }
+}

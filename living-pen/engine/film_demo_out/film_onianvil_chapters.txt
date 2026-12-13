@@ -1,0 +1,12 @@
+frame f0 0.000..0.500s canonical f0 alias False atlas 0,0 32x32 tags idle
+frame f1 0.500..1.000s canonical f0 alias True atlas 0,0 32x32 tags idle
+frame f2 1.000..1.500s canonical f2 alias False atlas 34,0 32x32 tags step
+frame f3 1.500..2.000s canonical f2 alias True atlas 34,0 32x32 tags step
+frame f4 2.000..2.500s canonical f4 alias False atlas 68,0 16x16 tags fx
+frame f5 2.500..3.000s canonical f4 alias True atlas 68,0 16x16 tags fx
+frame f6 3.000..3.500s canonical f6 alias False atlas 86,0 32x32 tags cape
+frame f7 3.500..4.000s canonical f7 alias False atlas 0,34 32x32 tags cape
+  tag idle 0..1 idle tag frames f0,f1
+  tag step 2..3 step tag frames f2,f3
+  tag fx 4..5 fx tag frames f4,f5
+  tag cape 6..7 cape tag frames f6,f7

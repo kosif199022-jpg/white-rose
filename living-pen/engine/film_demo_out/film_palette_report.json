@@ -1,0 +1,320 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "palette_ready": true,
+    "complete": true,
+    "palette_verified": true,
+    "facts": {
+      "closest_pair": [
+        0.2813080312589614,
+        "ember",
+        "sea"
+      ],
+      "contrasts": {
+        "text": 15.598466291004524,
+        "accent": 6.281869271212604
+      },
+      "lightness_spread": 0.7477311618030797,
+      "worst_measured_deviation": [
+        0.0,
+        "sea"
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roles",
+        "shares",
+        "distinct",
+        "contrast",
+        "measured"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and palette declared"
+        },
+        {
+          "stage": "roles",
+          "status": "covered",
+          "note": "background/text/accent present"
+        },
+        {
+          "stage": "shares",
+          "status": "covered",
+          "note": "shares positive, sum to 1"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "closest OKLab pair measured"
+        },
+        {
+          "stage": "contrast",
+          "status": "covered",
+          "note": "WCAG text/accent contrast + lightness spread"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "frame shares vs declared shares"
+        },
+        {
+          "stage": "extract",
+          "status": "new",
+          "note": "extracting a palette from an image is the analyser's job"
+        },
+        {
+          "stage": "taste",
+          "status": "new",
+          "note": "whether it is beautiful is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "palette: 0 error(s), 0 warning(s), palette_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "palette-no-name",
+        "severity": "error",
+        "message": "no palette name is declared",
+        "hint": "name the palette so frames can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "palette-roles",
+        "severity": "error",
+        "message": "roles ['background', 'text', 'accent', 'glow'] miss background/text/accent or carry an unknown role",
+        "hint": "roles come from ('background', 'text', 'accent', 'secondary', 'highlight') with background, text and accent present",
+        "guarantee": "roles"
+      },
+      {
+        "code": "palette-shares",
+        "severity": "error",
+        "message": "shares [0.4, 0.2, 0.1, 0.1] are not positive parts of 1",
+        "hint": "shares must be positive and sum to 1",
+        "guarantee": "shares"
+      },
+      {
+        "code": "palette-colors-too-close",
+        "severity": "error",
+        "message": "ink and soot are 0.013 apart in OKLab, under 0.06: one colour wearing two names",
+        "hint": "merge them or move one until the eye can tell them apart",
+        "guarantee": "distinct"
+      },
+      {
+        "code": "palette-text-contrast",
+        "severity": "error",
+        "message": "text on background is 1.57:1, under 4.5:1",
+        "hint": "lighten the text or darken the background",
+        "guarantee": "contrast"
+      },
+      {
+        "code": "palette-accent-contrast",
+        "severity": "error",
+        "message": "accent on background is 1.04:1, under 3.0:1",
+        "hint": "the accent must survive on the background",
+        "guarantee": "contrast"
+      },
+      {
+        "code": "palette-flat-lightness",
+        "severity": "error",
+        "message": "OKLab lightness spread 0.128 is under 0.30: no hierarchy",
+        "hint": "a palette needs a dark and a light end",
+        "guarantee": "contrast"
+      }
+    ],
+    "waived": [],
+    "palette_ready": false,
+    "complete": false,
+    "palette_verified": false,
+    "facts": {
+      "closest_pair": [
+        0.01261856626997974,
+        "ink",
+        "soot"
+      ],
+      "contrasts": {
+        "text": 1.5714372812515416,
+        "accent": 1.0366758409322772
+      },
+      "lightness_spread": 0.12796020294009966,
+      "worst_measured_deviation": null
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roles",
+        "shares",
+        "distinct",
+        "contrast",
+        "measured"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and palette declared"
+        },
+        {
+          "stage": "roles",
+          "status": "covered",
+          "note": "background/text/accent present"
+        },
+        {
+          "stage": "shares",
+          "status": "covered",
+          "note": "shares positive, sum to 1"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "closest OKLab pair measured"
+        },
+        {
+          "stage": "contrast",
+          "status": "covered",
+          "note": "WCAG text/accent contrast + lightness spread"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "frame shares vs declared shares"
+        },
+        {
+          "stage": "extract",
+          "status": "new",
+          "note": "extracting a palette from an image is the analyser's job"
+        },
+        {
+          "stage": "taste",
+          "status": "new",
+          "note": "whether it is beautiful is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {
+      "palette-no-name": 1,
+      "palette-roles": 1,
+      "palette-shares": 1,
+      "palette-colors-too-close": 1,
+      "palette-text-contrast": 1,
+      "palette-accent-contrast": 1,
+      "palette-flat-lightness": 1
+    },
+    "text": "palette: 7 error(s), 0 warning(s), palette_ready=False — BLOCKED\n[palette-no-name] no palette name is declared\n[palette-roles] roles ['background', 'text', 'accent', 'glow'] miss background/text/accent or carry an unknown role\n[palette-shares] shares [0.4, 0.2, 0.1, 0.1] are not positive parts of 1\n[palette-colors-too-close] ink and soot are 0.013 apart in OKLab, under 0.06: one colour wearing two names\n[palette-text-contrast] text on background is 1.57:1, under 4.5:1\n[palette-accent-contrast] accent on background is 1.04:1, under 3.0:1\n[palette-flat-lightness] OKLab lightness spread 0.128 is under 0.30: no hierarchy"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "palette-measured-drift",
+        "severity": "warning",
+        "message": "ink measures 0.510 of the frame, declared 0.550",
+        "hint": "drift past 0.03 stops being the palette",
+        "guarantee": "measured"
+      },
+      {
+        "code": "palette-measured-drift",
+        "severity": "warning",
+        "message": "ember measures 0.190 of the frame, declared 0.150",
+        "hint": "drift past 0.03 stops being the palette",
+        "guarantee": "measured"
+      }
+    ],
+    "waived": [],
+    "palette_ready": false,
+    "complete": true,
+    "palette_verified": false,
+    "facts": {
+      "closest_pair": [
+        0.2813080312589614,
+        "ember",
+        "sea"
+      ],
+      "contrasts": {
+        "text": 15.598466291004524,
+        "accent": 6.281869271212604
+      },
+      "lightness_spread": 0.7477311618030797,
+      "worst_measured_deviation": [
+        0.040000000000000036,
+        "ink"
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "roles",
+        "shares",
+        "distinct",
+        "contrast",
+        "measured"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and palette declared"
+        },
+        {
+          "stage": "roles",
+          "status": "covered",
+          "note": "background/text/accent present"
+        },
+        {
+          "stage": "shares",
+          "status": "covered",
+          "note": "shares positive, sum to 1"
+        },
+        {
+          "stage": "distinct",
+          "status": "covered",
+          "note": "closest OKLab pair measured"
+        },
+        {
+          "stage": "contrast",
+          "status": "covered",
+          "note": "WCAG text/accent contrast + lightness spread"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "frame shares vs declared shares"
+        },
+        {
+          "stage": "extract",
+          "status": "new",
+          "note": "extracting a palette from an image is the analyser's job"
+        },
+        {
+          "stage": "taste",
+          "status": "new",
+          "note": "whether it is beautiful is a human / critic call"
+        }
+      ]
+    },
+    "by_code": {
+      "palette-measured-drift": 2
+    },
+    "text": "palette: 0 error(s), 2 warning(s), palette_ready=False — SHIPS\n[palette-measured-drift] ink measures 0.510 of the frame, declared 0.550\n[palette-measured-drift] ember measures 0.190 of the frame, declared 0.150"
+  }
+}

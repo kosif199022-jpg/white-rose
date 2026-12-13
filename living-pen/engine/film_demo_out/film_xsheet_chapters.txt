@@ -1,0 +1,10 @@
+segment s1 layer hero sequence 0.00-4.00 frames 96 step 2 drawings h1,h2,h3,h4 hero walk in
+segment s2 layer hero cycle 4.00-8.00 frames 96 step 2 drawings h3,h4,h5,h6 hero swing cycle
+segment s3 layer hero boil 8.00-12.00 frames 96 step 3 drawings h1,h2,h3 hero boil settle
+segment s4 layer bg sequence 0.00-6.00 frames 144 step 3 drawings b1,b2,b3 bg pan in
+segment s5 layer bg cycle 6.00-12.00 frames 144 step 3 drawings b1,b2,b3 bg swing drift
+segment s6 layer fx tween 0.00-4.00 frames 96 step 1 drawings f1,f2 fx tween in
+segment s7 layer fx cycle 4.00-8.00 frames 96 step 3 drawings f3,f2,f1,f3,f2,f1 fx loop stretched
+segment s8 layer fx hold 8.00-10.00 frames 48 step 1 drawings f3 fx hold out
+segment s9 layer fx sequence 10.00-12.00 frames 48 step 2 drawings f1,f2,f3,f2 fx mirror tail
+frames 288 drawings-used 12 unused none holds 169 longest-hold 48 boil-repeats 5

@@ -1,0 +1,298 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "motionenergy_ready": true,
+    "complete": true,
+    "motionenergy_verified": true,
+    "facts": {
+      "elements": 4,
+      "frames": 288,
+      "mean_energy": 0.188483,
+      "peak_energy": 0.190516,
+      "sha256": "8d1e0c323af7a5076c3f690674771e45ea0ffe5ea3a5c55f72336303fd976693"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "elements",
+        "keyframes",
+        "energy",
+        "deadzones",
+        "stills",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "weight, keyframes, duplicate/static checks"
+        },
+        {
+          "stage": "keyframes",
+          "status": "covered",
+          "note": "normalised x/y/scale/opacity, order, bounds"
+        },
+        {
+          "stage": "energy",
+          "status": "covered",
+          "note": "per-frame speed/scale/opacity energy track"
+        },
+        {
+          "stage": "deadzones",
+          "status": "covered",
+          "note": "dead zones, long blocks, spikes"
+        },
+        {
+          "stage": "stills",
+          "status": "covered",
+          "note": "timecoded stills, onion offsets, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "motionenergy: 0 error(s), 0 warning(s), motionenergy_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "motionenergy-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (litterthanlit/continuity Apache-2.0 per listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "motionenergy-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "motionenergy_ready": false,
+    "complete": true,
+    "motionenergy_verified": true,
+    "facts": {
+      "elements": 4,
+      "frames": 288,
+      "mean_energy": 0.188483,
+      "peak_energy": 0.190516,
+      "sha256": "eabc6c355251fac275f3e2e05d063e874d64cd36d6cd305595c57e9824d54748"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "elements",
+        "keyframes",
+        "energy",
+        "deadzones",
+        "stills",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "weight, keyframes, duplicate/static checks"
+        },
+        {
+          "stage": "keyframes",
+          "status": "covered",
+          "note": "normalised x/y/scale/opacity, order, bounds"
+        },
+        {
+          "stage": "energy",
+          "status": "covered",
+          "note": "per-frame speed/scale/opacity energy track"
+        },
+        {
+          "stage": "deadzones",
+          "status": "covered",
+          "note": "dead zones, long blocks, spikes"
+        },
+        {
+          "stage": "stills",
+          "status": "covered",
+          "note": "timecoded stills, onion offsets, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "motionenergy-licence": 1,
+      "motionenergy-caption-coverage": 1
+    },
+    "text": "motionenergy: 2 error(s), 0 warning(s), motionenergy_ready=False — BLOCKED\n[motionenergy-licence] licence 'MIT' is not contract-only (litterthanlit/continuity Apache-2.0 per listing only, licence unverified; host outside, no code copied)\n[motionenergy-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "motionenergy-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['hero', 'companion', 'prop', 'backdrop']",
+        "hint": "label every element",
+        "guarantee": "elements"
+      }
+    ],
+    "waived": [],
+    "motionenergy_ready": true,
+    "complete": true,
+    "motionenergy_verified": true,
+    "facts": {
+      "elements": 4,
+      "frames": 288,
+      "mean_energy": 0.188483,
+      "peak_energy": 0.190516,
+      "sha256": "8f914d2d2790ebc289666310b6d991a44642ef7e392f0dbdac34725942f00089"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "elements",
+        "keyframes",
+        "energy",
+        "deadzones",
+        "stills",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "elements",
+          "status": "covered",
+          "note": "weight, keyframes, duplicate/static checks"
+        },
+        {
+          "stage": "keyframes",
+          "status": "covered",
+          "note": "normalised x/y/scale/opacity, order, bounds"
+        },
+        {
+          "stage": "energy",
+          "status": "covered",
+          "note": "per-frame speed/scale/opacity energy track"
+        },
+        {
+          "stage": "deadzones",
+          "status": "covered",
+          "note": "dead zones, long blocks, spikes"
+        },
+        {
+          "stage": "stills",
+          "status": "covered",
+          "note": "timecoded stills, onion offsets, JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "motionenergy-unlabelled": 1
+    },
+    "text": "motionenergy: 0 error(s), 1 warning(s), motionenergy_ready=True — SHIPS\n[motionenergy-unlabelled] unlabelled id(s) ['hero', 'companion', 'prop', 'backdrop']"
+  },
+  "at_3s": {
+    "t": 3.0,
+    "frame": 72,
+    "energy": 0.190516,
+    "mean_energy": 0.188483,
+    "peak_energy": 0.190516,
+    "elements": {
+      "hero": {
+        "id": "hero",
+        "x": 0.3,
+        "y": 0.45,
+        "scale": 1.1,
+        "opacity": 1.0,
+        "speed": 0.068718,
+        "scale_rate": 0.033333,
+        "opacity_rate": 0.0,
+        "energy": 0.085385
+      },
+      "companion": {
+        "id": "companion",
+        "x": 0.35,
+        "y": 0.675,
+        "scale": 1.0,
+        "opacity": 1.0,
+        "speed": 0.05069,
+        "scale_rate": 0.033333,
+        "opacity_rate": 0.0,
+        "energy": 0.053885
+      },
+      "prop": {
+        "id": "prop",
+        "x": 0.425,
+        "y": 0.325,
+        "scale": 0.9,
+        "opacity": 0.9,
+        "speed": 0.042492,
+        "scale_rate": 0.033333,
+        "opacity_rate": 0.033333,
+        "energy": 0.046246
+      },
+      "backdrop": {
+        "id": "backdrop",
+        "x": 0.5125,
+        "y": 0.5,
+        "scale": 1.025,
+        "opacity": 0.625,
+        "speed": 0.004167,
+        "scale_rate": 0.008333,
+        "opacity_rate": 0.008333,
+        "energy": 0.005
+      }
+    },
+    "in_dead_zone": false,
+    "next_still": {
+      "index": 3,
+      "t": 3.5,
+      "frame": 84,
+      "timecode": "00:00:03:12",
+      "energy": 0.190516
+    }
+  }
+}

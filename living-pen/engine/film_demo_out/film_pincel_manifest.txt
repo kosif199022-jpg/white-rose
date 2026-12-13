@@ -1,0 +1,14 @@
+# pincel anim-demo 5.000s 8 frames 2 tags 20 ticks 4 loops schedule 5.000s tag-cover 100% captions 100% sha 32007b431ecd38b8
+frame f0 250ms frame 0
+frame f1 250ms frame 1
+frame f2 250ms frame 2
+frame f3 250ms frame 3
+frame f4 250ms frame 4
+frame f5 250ms frame 5
+frame f6 250ms frame 6
+frame f7 250ms frame 7
+tag idle 0..3 pingpong play f0,f1,f2,f3,f2,f1 1500ms
+tag wave 4..7 forward play f4,f5,f6,f7 1000ms
+play idle loops 2 ticks 12
+play wave loops 2 ticks 8
+untagged none overlaps 0 unused none

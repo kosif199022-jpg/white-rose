@@ -1,0 +1,322 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "spookygroup_ready": true,
+    "complete": true,
+    "spookygroup_verified": true,
+    "facts": {
+      "parts": 5,
+      "groups": 5,
+      "frames": 181,
+      "animated_parts": [
+        "arm-left",
+        "arm-right",
+        "body",
+        "head",
+        "scarf"
+      ],
+      "conflict_count": 0,
+      "sha256": "fed6dca953e85b063c1390d0b413e9fe3afae4e2cf8bbde5aaab02e1607b5fde"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "parts",
+        "groups",
+        "compiled",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "parts",
+          "status": "covered",
+          "note": "parents, pivots, static parts"
+        },
+        {
+          "stage": "groups",
+          "status": "covered",
+          "note": "kinds, easings, targets, periods"
+        },
+        {
+          "stage": "compiled",
+          "status": "covered",
+          "note": "per-frame transforms, conflicts, peaks"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "windows inside, union coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "spookygroup: 0 error(s), 0 warning(s), spookygroup_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "spookygroup-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (SpookyGhost2D/SpookyGhost MIT per listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "spookygroup-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "spookygroup_ready": false,
+    "complete": true,
+    "spookygroup_verified": true,
+    "facts": {
+      "parts": 5,
+      "groups": 5,
+      "frames": 181,
+      "animated_parts": [
+        "arm-left",
+        "arm-right",
+        "body",
+        "head",
+        "scarf"
+      ],
+      "conflict_count": 0,
+      "sha256": "16219c0836c54f777dcaa0a94d1d7407b5ccf5e4d7042ec18762a2880881cf05"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "parts",
+        "groups",
+        "compiled",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "parts",
+          "status": "covered",
+          "note": "parents, pivots, static parts"
+        },
+        {
+          "stage": "groups",
+          "status": "covered",
+          "note": "kinds, easings, targets, periods"
+        },
+        {
+          "stage": "compiled",
+          "status": "covered",
+          "note": "per-frame transforms, conflicts, peaks"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "windows inside, union coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "spookygroup-licence": 1,
+      "spookygroup-caption-coverage": 1
+    },
+    "text": "spookygroup: 2 error(s), 0 warning(s), spookygroup_ready=False — BLOCKED\n[spookygroup-licence] licence 'MIT' is not contract-only (SpookyGhost2D/SpookyGhost MIT per listing only, licence unverified; host outside, no code copied)\n[spookygroup-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "spookygroup-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled part/group id(s) ['body', 'head', 'arm-left', 'arm-right', 'scarf']",
+        "hint": "label every part and group",
+        "guarantee": "parts"
+      }
+    ],
+    "waived": [],
+    "spookygroup_ready": true,
+    "complete": true,
+    "spookygroup_verified": true,
+    "facts": {
+      "parts": 5,
+      "groups": 5,
+      "frames": 181,
+      "animated_parts": [
+        "arm-left",
+        "arm-right",
+        "body",
+        "head",
+        "scarf"
+      ],
+      "conflict_count": 0,
+      "sha256": "6dfd0811c02a9d0c3cc5e01a096f6762385fe2310165068ada9d4c87a245d1b7"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "parts",
+        "groups",
+        "compiled",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "parts",
+          "status": "covered",
+          "note": "parents, pivots, static parts"
+        },
+        {
+          "stage": "groups",
+          "status": "covered",
+          "note": "kinds, easings, targets, periods"
+        },
+        {
+          "stage": "compiled",
+          "status": "covered",
+          "note": "per-frame transforms, conflicts, peaks"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "windows inside, union coverage"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "spookygroup-unlabelled": 1
+    },
+    "text": "spookygroup: 0 error(s), 1 warning(s), spookygroup_ready=True — SHIPS\n[spookygroup-unlabelled] unlabelled part/group id(s) ['body', 'head', 'arm-left', 'arm-right', 'scarf']"
+  },
+  "at_1_0s": {
+    "t": 1.0,
+    "frame": 30,
+    "frame_frac": 0.0,
+    "active_groups": [
+      "g-sway",
+      "g-bob",
+      "g-wave",
+      "g-pulse",
+      "g-drift"
+    ],
+    "transforms": {
+      "body": {
+        "rotation_deg": 6.0,
+        "dx": 0.0,
+        "dy": -10.0,
+        "scale": 1.0,
+        "world_rotation_deg": 6.0,
+        "world_dx": 0.0,
+        "world_dy": -10.0,
+        "world_scale": 1.0
+      },
+      "head": {
+        "rotation_deg": 0.0,
+        "dx": 0.0,
+        "dy": -10.0,
+        "scale": 1.0,
+        "world_rotation_deg": 6.0,
+        "world_dx": 0.0,
+        "world_dy": -20.0,
+        "world_scale": 1.0
+      },
+      "arm-left": {
+        "rotation_deg": 8.078385,
+        "dx": 0.0,
+        "dy": 0.0,
+        "scale": 1.0,
+        "world_rotation_deg": 14.078385,
+        "world_dx": 0.0,
+        "world_dy": -10.0,
+        "world_scale": 1.0
+      },
+      "arm-right": {
+        "rotation_deg": 8.078385,
+        "dx": 0.0,
+        "dy": 0.0,
+        "scale": 1.0,
+        "world_rotation_deg": 14.078385,
+        "world_dx": 0.0,
+        "world_dy": -10.0,
+        "world_scale": 1.0
+      },
+      "scarf": {
+        "rotation_deg": 0.0,
+        "dx": 12.798937,
+        "dy": 0.0,
+        "scale": 1.0,
+        "world_rotation_deg": 6.0,
+        "world_dx": 12.798937,
+        "world_dy": -20.0,
+        "world_scale": 1.0
+      }
+    }
+  }
+}

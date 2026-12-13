@@ -1,0 +1,273 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "foldkey_ready": true,
+    "complete": true,
+    "foldkey_verified": true,
+    "facts": {
+      "item_count": 8,
+      "unique_count": 6,
+      "duplicate_count": 2,
+      "duplicate_share": 0.25,
+      "near_pair_count": 0,
+      "largest_group": 2,
+      "sha256": "545b9b60f7027069bd8fdab00fa96c5f563def20b539a2f289d8565af48ec958"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keys",
+        "duplicates",
+        "near",
+        "display",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, items"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "folded key per item"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "exact-key groups, first wins"
+        },
+        {
+          "stage": "near",
+          "status": "covered",
+          "note": "Jaccard pairs surfaced"
+        },
+        {
+          "stage": "display",
+          "status": "covered",
+          "note": "original text byte-identical"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "foldkey: 0 error(s), 0 warning(s), foldkey_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "foldkey-film-undeclared",
+        "severity": "error",
+        "message": "film/corpus name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "foldkey-source-undeclared",
+        "severity": "error",
+        "message": "corpus source not declared",
+        "hint": "declare source (collection + date)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "foldkey-threshold-loose",
+        "severity": "error",
+        "message": "near threshold 0.60 merges unlike texts by accident",
+        "hint": "keep near_threshold >= 0.70",
+        "guarantee": "near"
+      },
+      {
+        "code": "foldkey-measured-mismatch",
+        "severity": "error",
+        "message": "shipped index is not the folded-key grouping of the declared items",
+        "hint": "ship arabic_dedupe_index(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "foldkey-display-mutated",
+        "severity": "error",
+        "message": "display text differs from the declared items; folding must never edit display",
+        "hint": "carry original text byte-identical",
+        "guarantee": "display"
+      },
+      {
+        "code": "foldkey-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin items+groups",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "foldkey-output-failed",
+        "severity": "error",
+        "message": "the dedupe index job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "foldkey_ready": false,
+    "complete": false,
+    "foldkey_verified": false,
+    "facts": {
+      "item_count": 8,
+      "unique_count": 6,
+      "duplicate_count": 2,
+      "duplicate_share": 0.25,
+      "near_pair_count": 0,
+      "largest_group": 2,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keys",
+        "duplicates",
+        "near",
+        "display",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, items"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "folded key per item"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "exact-key groups, first wins"
+        },
+        {
+          "stage": "near",
+          "status": "covered",
+          "note": "Jaccard pairs surfaced"
+        },
+        {
+          "stage": "display",
+          "status": "covered",
+          "note": "original text byte-identical"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "foldkey-film-undeclared": 1,
+      "foldkey-source-undeclared": 1,
+      "foldkey-threshold-loose": 1,
+      "foldkey-measured-mismatch": 1,
+      "foldkey-display-mutated": 1,
+      "foldkey-sha-mismatch": 1,
+      "foldkey-output-failed": 1
+    },
+    "text": "foldkey: 7 error(s), 0 warning(s), foldkey_ready=False — BLOCKED\n[foldkey-film-undeclared] film/corpus name not declared\n[foldkey-source-undeclared] corpus source not declared\n[foldkey-threshold-loose] near threshold 0.60 merges unlike texts by accident\n[foldkey-measured-mismatch] shipped index is not the folded-key grouping of the declared items\n[foldkey-display-mutated] display text differs from the declared items; folding must never edit display\n[foldkey-sha-mismatch] sha256 does not pin items+groups\n[foldkey-output-failed] the dedupe index job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "foldkey-threshold-noticeable",
+        "severity": "warning",
+        "message": "near threshold 0.75 is loose",
+        "hint": "tighten toward 0.90",
+        "guarantee": "near"
+      },
+      {
+        "code": "foldkey-near-pairs",
+        "severity": "warning",
+        "message": "1 near-duplicate pair(s) surfaced, not auto-merged",
+        "hint": "confirm each pair is truly distinct",
+        "guarantee": "near"
+      }
+    ],
+    "waived": [],
+    "foldkey_ready": false,
+    "complete": true,
+    "foldkey_verified": false,
+    "facts": {
+      "item_count": 7,
+      "unique_count": 5,
+      "duplicate_count": 2,
+      "duplicate_share": 0.285714,
+      "near_pair_count": 1,
+      "largest_group": 2,
+      "sha256": "606af92c6717f40ed210de5ab08ed0431cc8aa4d7650e8c8c5e9cc6283b9f831"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "keys",
+        "duplicates",
+        "near",
+        "display",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, items"
+        },
+        {
+          "stage": "keys",
+          "status": "covered",
+          "note": "folded key per item"
+        },
+        {
+          "stage": "duplicates",
+          "status": "covered",
+          "note": "exact-key groups, first wins"
+        },
+        {
+          "stage": "near",
+          "status": "covered",
+          "note": "Jaccard pairs surfaced"
+        },
+        {
+          "stage": "display",
+          "status": "covered",
+          "note": "original text byte-identical"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "foldkey-threshold-noticeable": 1,
+      "foldkey-near-pairs": 1
+    },
+    "text": "foldkey: 0 error(s), 2 warning(s), foldkey_ready=False — SHIPS\n[foldkey-threshold-noticeable] near threshold 0.75 is loose\n[foldkey-near-pairs] 1 near-duplicate pair(s) surfaced, not auto-merged"
+  }
+}

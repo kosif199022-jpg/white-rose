@@ -1,0 +1,15 @@
+# talkingcut dawn-demo 24.000s -> 15.400s dropped 4.600s (19%) compressed 4.000s 5 kept 3 dropped captions 100% head 87% sha 63b2dfe6199ceec6
+drop drop-1 s2 filler src 4.000..4.600 um uh
+drop drop-2 s3 retake-superseded src 4.600..7.600 we open the editor
+drop drop-3 s4 silence src 7.600..8.600 
+keep keep-1 s1 src 0.000..4.000 out 0.000..4.000 1.0x welcome to the harbour build
+keep keep-2 s5 src 8.600..11.600 out 4.000..7.000 1.0x we open the editor
+keep keep-3 s6 src 11.600..17.600 out 7.000..9.000 3.0x typing the fix
+keep keep-4 s7 src 17.600..21.000 out 9.000..12.400 1.0x the tests go green today
+keep keep-5 s8 src 21.000..24.000 out 12.400..15.400 1.0x ship the film tonight
+caption out 0.000..4.000 welcome to the harbour build
+caption out 4.000..7.000 we open the editor
+caption out 7.000..9.000 typing the fix
+caption out 9.000..12.400 the tests go green today
+caption out 12.400..15.400 ship the film tonight
+retakes ['s3'] fillers ['s2'] speedup 1.56x

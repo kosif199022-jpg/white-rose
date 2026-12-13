@@ -1,0 +1,20 @@
+# wordsync dawn-demo 8.000s 8 script 8 heard matched 8 missed 0 extra 0 mean-abs-error 50.0ms drift 0.0ms highlight 99% captions 100% sha 75401a77bf63ecf5
+word w1 Good target 0.0..1.0 heard good 0.05..1.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w2 morning target 1.0..2.0 heard morning 1.05..2.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w3 friend target 2.0..3.0 heard friend 2.05..3.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w4 learn target 3.0..4.0 heard learn 3.05..4.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w5 three target 4.0..5.0 heard three 4.05..5.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w6 steps target 5.0..6.0 heard steps 5.05..6.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w7 today target 6.0..7.0 heard today 6.05..7.05 error 50.0ms end-error 50.0ms span-ratio 1.0 on_time
+word w8 now target 7.0..8.0 heard now 7.05..8.0 error 50.0ms end-error 0.0ms span-ratio 0.95 on_time
+highlight w1 Good 0.050..1.050 frames 1..31
+highlight w2 morning 1.050..2.050 frames 31..61
+highlight w3 friend 2.050..3.050 frames 61..91
+highlight w4 learn 3.050..4.050 frames 91..121
+highlight w5 three 4.050..5.050 frames 121..151
+highlight w6 steps 5.050..6.050 frames 151..181
+highlight w7 today 6.050..7.050 frames 181..211
+highlight w8 now 7.050..8.000 frames 211..239
+caption 0.000..4.000 good morning friend learn
+caption 4.000..8.000 three steps today now
+missed [] extra [] substituted [] early [] late []

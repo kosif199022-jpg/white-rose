@@ -1,0 +1,251 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "snaplook_ready": true,
+    "complete": true,
+    "snaplook_verified": true,
+    "facts": {
+      "looks": 3,
+      "steps": 7,
+      "final_looked": true,
+      "mean_change_coverage": 1.0,
+      "sha256": "a27ad7eda1ff7973f804f5bff45f8601e1b56f55c9cac34767d9787d8c47c815"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "looked",
+          "status": "covered",
+          "note": "crop hash from actual pixels"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "crop vs change bbox measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "zoom + display size measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "ink/dominant/edge/blank"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG overlay"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "snaplook: 0 error(s), 0 warning(s), snaplook_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "snaplook-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+        "hint": "declare contract-only; the paint host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "snaplook-final-not-looked",
+        "severity": "error",
+        "message": "no look at the final picture; the agent never saw what it ships",
+        "hint": "snapshot-and-look after the last step",
+        "guarantee": "looked"
+      },
+      {
+        "code": "snaplook-change-uncovered",
+        "severity": "error",
+        "message": "looks cover only 0.00 of the changes they follow",
+        "hint": "crop around the changed pixels",
+        "guarantee": "covered"
+      },
+      {
+        "code": "snaplook-all-blank",
+        "severity": "error",
+        "message": "every look is blank background",
+        "hint": "look where the ink is",
+        "guarantee": "measured"
+      },
+      {
+        "code": "snaplook-unlooked-changes",
+        "severity": "warning",
+        "message": "changed steps never covered by a later look: [0, 1, 3, 5, 6]",
+        "hint": "look at each changed region",
+        "guarantee": "covered"
+      },
+      {
+        "code": "snaplook-single-look",
+        "severity": "warning",
+        "message": "one look for 7 steps",
+        "hint": "look as you paint, not only at the end",
+        "guarantee": "looked"
+      }
+    ],
+    "waived": [],
+    "snaplook_ready": false,
+    "complete": true,
+    "snaplook_verified": true,
+    "facts": {
+      "looks": 1,
+      "steps": 7,
+      "final_looked": false,
+      "mean_change_coverage": 0.0,
+      "sha256": "35efdbc25134dd7fe980a1fa6606a4d43c10db019bde50076092d1a9a0eb7024"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "looked",
+          "status": "covered",
+          "note": "crop hash from actual pixels"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "crop vs change bbox measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "zoom + display size measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "ink/dominant/edge/blank"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG overlay"
+        }
+      ]
+    },
+    "by_code": {
+      "snaplook-licence": 1,
+      "snaplook-final-not-looked": 1,
+      "snaplook-change-uncovered": 1,
+      "snaplook-all-blank": 1,
+      "snaplook-unlooked-changes": 1,
+      "snaplook-single-look": 1
+    },
+    "text": "snaplook: 4 error(s), 2 warning(s), snaplook_ready=False — BLOCKED\n[snaplook-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[snaplook-final-not-looked] no look at the final picture; the agent never saw what it ships\n[snaplook-change-uncovered] looks cover only 0.00 of the changes they follow\n[snaplook-all-blank] every look is blank background\n[snaplook-unlooked-changes] changed steps never covered by a later look: [0, 1, 3, 5, 6]\n[snaplook-single-look] one look for 7 steps"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "snaplook-low-zoom",
+        "severity": "warning",
+        "message": "1 look(s) below zoom 2.0",
+        "hint": "zoom in so pixels are legible",
+        "guarantee": "zoomed"
+      }
+    ],
+    "waived": [],
+    "snaplook_ready": true,
+    "complete": true,
+    "snaplook_verified": true,
+    "facts": {
+      "looks": 3,
+      "steps": 7,
+      "final_looked": true,
+      "mean_change_coverage": 1.0,
+      "sha256": "d58233c494a38e061781da84a9d4eca3f410e8c3f349d003b27d71f573fdc038"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "looked",
+        "covered",
+        "zoomed",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "looked",
+          "status": "covered",
+          "note": "crop hash from actual pixels"
+        },
+        {
+          "stage": "covered",
+          "status": "covered",
+          "note": "crop vs change bbox measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "zoom + display size measured"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "ink/dominant/edge/blank"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG overlay"
+        }
+      ]
+    },
+    "by_code": {
+      "snaplook-low-zoom": 1
+    },
+    "text": "snaplook: 0 error(s), 1 warning(s), snaplook_ready=True — SHIPS\n[snaplook-low-zoom] 1 look(s) below zoom 2.0"
+  }
+}

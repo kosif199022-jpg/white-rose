@@ -1,0 +1,30 @@
+Jane Eyre progress
+L0-951: Preface, Ch I-III. Gateshead, John Reed abuse, red-room, Mr Lloyd, Bessie songs.
+L951-2215: Ch III-IV: Mr Lloyd, parents dead typhus, Brocklehurst interview, Jane denounces Mrs Reed (truth speech, vengeance/fire then remorse), leaves Gateshead 19 Jan. Ch V: Lowood arrival, Miss Temple, Miss Miller, burnt porridge.
+L2215-3145: Ch V-VII: Miss Temple bread/cheese, Helen Burns (Rasselas, endurance vs Jane resistance, love enemies, life too short for animosity), Brocklehurst visit, burnt porridge, hypocrisy.
+L3145-3755: Ch VII-VIII: Brocklehurst denounces Jane as liar on stool, Helen smile sustains her, Helen conscience doctrine, Miss Temple tea/seed-cake, Jane defends herself, Lloyd corroborates, Jane cleared, studies French/drawing.
+L3755-4359: Ch IX-X: typhus, Helen consumption, night farewell in Miss Temple room, Helen dead Resurgam, Lowood reformed, 8 years pass (6 pupil 2 teacher), Miss Temple marries/leaves, Jane longs liberty, advertises governess.
+L4359-4999: Ch X-XI: Bessie visit (uncle Eyre Madeira), Thornfield arrival, Mrs Fairfax kind, Adela Varens pupil, house eerie gallery.
+L4999-5587: Ch XI-XII: Thornfield tour, Rochester owner absent, Adele French, third-storey laugh Grace Poole, Jane restlessness women feel as men.
+L5587-6207: Ch XII-XIII: Rochester Gytrash/horse fall, Pilot, Rochester arrives, first tea interview, governess dialogue, praise as cadeau.
+L6207-6875: Ch XIII-XIV: Jane watercolours (cormorant, Evening Star, iceberg), Rochester family injustice, fireside interrogation, handsome? No sir, conscience/India-rubber.
+L6875-7781: Ch XIV-XV: Rochester remorse/reformation, Celine Varens betrayal, Adele not his daughter, Jane clings closer, night fire in Rochester bed, Jane saves him, Grace Poole blamed, debt scene.
+L7781-8390: Ch XV-XVII: Grace Poole cross-questioning, Rochester gone to Leas, Blanche Ingram described, Jane self-trial two portraits governess vs Blanche, party in 3 days.
+L8390-8980: Ch XVII: Grace Poole mystery wages, party arrives Blanche/Ingrams/Eshtons, Jane in drawing-room, Blanche proud/satirical, Jane admits love for Rochester.
+L8980-9588: Ch XVII-XVIII: Ingrams mock governesses, Corsair duet, charades Bride/Eliezer-Rebecca/Bridewell, Jane: Ingram cannot charm him, she could not charm him either? pain.
+L9588-10219: Ch XVIII-XIX: Mason from Jamaica arrives, gypsy fortune-teller (Rochester disguised) tells Blanche, then Jane: cold/sick/silly, near happiness.
+L10219-11197: Ch XIX-XX: gypsy unmasked, Mason shock, night scream, Mason bitten/torn by she in third storey, Jane locked nursing him, Mason sent away, orchard rose, crater-crust danger.
+L11197-11849: Ch XX-XXI: Rochester parable error/regeneration, Jane conscience answer, child dreams, John Reed suicide, Mrs Reed stroke summons Jane, leave, Gateshead sisters grown.
+L12129-12709: Ch XXI-XXII: Eliza/Georgiana foils, Mrs Reed confesses John Eyre Madeira letter, lied Jane dead typhus, Jane forgives, Mrs Reed dies, Eliza convent Georgiana rich marriage, Jane returns Thornfield, Rochester at stile teasing Mrs Rochester carriage.
+L12709-13349: Ch XXII-XXIV: return, fortnight calm, Midsummer orchard proposal, equal souls speech, string under ribs, chestnut split by lightning, engagement morning.
+L13349-14911: Ch XXIV-XXVI: engagement month, jewels refused, Mrs Fairfax warnings, Millcote dresses, song, Jane keeps governess role; Ch XXV dreams (child, ruined Thornfield), Bertha rips veil, Rochester blames Grace Poole; wedding morning.
+L14911-15801: Ch XXVI-XXVII: wedding interrupted by Briggs/Mason, Bertha Mason wife living at Thornfield, Rochester confession, Jane conscience vs passion, refuses mistress role in France, his history begins.
+L15801-16663: Ch XXVII: Rochester history (Jamaica marriage, Bertha madness, 10y wandering, Celine/Giacinta/Clara), Jane refuses, mother dream "flee temptation", dawn flight from Thornfield with 20s.
+L16663-17571: Ch XXVIII-XXIX: coach to Whitcross, destitute on moors, Moor House, Diana/Mary Rivers + St John, alias Jane Elliott, taken in.
+L17571-18505: Ch XXIX-XXX: recovery at Moor House, St John Rivers, Diana/Mary, German lessons, Morton village school mistress post offered L30/yr, Jane accepts.
+L18505-19095: Ch XXX-XXXII: uncle John Eyre dead, fortune to other relation; Morton school opens, St John missionary resolve, Rosamond Oliver, Jane dreams of Rochester.
+L19095-20037: Ch XXXII-XXXIII: St John renounces Rosamond, slip "JANE EYRE" reveals identity, inheritance L20,000, Rivers are Jane cousins (mother Eyre).
+L20037-20633: Ch XXXIII-XXXIV: fortune split L5,000 each, Moor House Christmas reunion, Rosamond to marry Granby, St John studies Eastern tongue.
+L20633-21215: Ch XXXIV-XXXV: Hindostanee lessons, St John proposes India as missionary wife, Jane offers sisterhood only, refuses loveless marriage.
+L21215-21832: Ch XXXIV-XXXV: Jane refuses marriage to St John, his cold punishment, Diana supports refusal, Revelation prayer, Jane nearly yields.
+L21832-23958 (W6-17 resume, 2026-12-02, 7 windows, ~45s gaps, no 429): Ch XXXV end — midnight voice summons "Jane! Jane! Jane!", Jane breaks from St John, prays, resolves; Ch XXXVI — 1 June, St John note, coach to Thornfield, ruin found (blackened walls, fire), innkeeper retells: Bertha set fire, leapt from roof dead, Rochester saved servants, blind (one eye out, other inflamed) + left hand amputated, at Ferndean; Ch XXXVII — Ferndean reunion (Pilot, touch/voice recognition), independence £5,000, nurse proposal, supper/cheer, jealousy cross-examination re St John (Apollo vs Vulcan), proposal "will you marry me?" Yes x3, Rochester prayer + mutual voice mystery (both heard each other Monday midnight, Jane withholds her side); Ch XXXVIII Conclusion — quiet wedding, Adele rescued to kinder school, 10 years married, Rochester sight partly restored in one eye, first-born son, Diana/Mary married, St John in India dying, ends on his letter. Novel text ends L23636; L23637-23958 Gutenberg licence boilerplate. LESSON DONE: teach/novels/jane-eyre-bronte.md (35 rules, 10 exercises) + jane_eyre_demo.py (exit 0) + jane_eyre_arc.png.

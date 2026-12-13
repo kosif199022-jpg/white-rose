@@ -1,0 +1,280 @@
+{
+  "title": "shootcal-demo",
+  "duration_s": 12.0,
+  "max_day_minutes": 840.0,
+  "lunch_after_minutes": 360.0,
+  "days": [
+    {
+      "id": "d1",
+      "label": "river bank",
+      "date": "2026-12-14",
+      "milestones": {
+        "general_call": "06:00",
+        "lunch": "12:00",
+        "snack": "15:00",
+        "wrap": "18:00",
+        "basecamp": "05:30"
+      },
+      "milestone_minutes": {
+        "general_call": 360.0,
+        "lunch": 720.0,
+        "snack": 900.0,
+        "wrap": 1080.0,
+        "basecamp": 330.0
+      },
+      "day_length_minutes": 720.0,
+      "lunch_gap_minutes": 360.0,
+      "scene_ids": [
+        "s1",
+        "s2"
+      ],
+      "scene_count": 2,
+      "pages": 5.5,
+      "est_minutes": 270.0,
+      "cast_ids": [
+        "ana",
+        "omar"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "d2",
+      "label": "market street",
+      "date": "2026-12-15",
+      "milestones": {
+        "general_call": "07:00",
+        "lunch": "13:00",
+        "snack": "16:00",
+        "wrap": "19:00",
+        "basecamp": "06:30"
+      },
+      "milestone_minutes": {
+        "general_call": 420.0,
+        "lunch": 780.0,
+        "snack": 960.0,
+        "wrap": 1140.0,
+        "basecamp": 390.0
+      },
+      "day_length_minutes": 720.0,
+      "lunch_gap_minutes": 360.0,
+      "scene_ids": [
+        "s3",
+        "s4"
+      ],
+      "scene_count": 2,
+      "pages": 6.0,
+      "est_minutes": 270.0,
+      "cast_ids": [
+        "omar",
+        "layla"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "d3",
+      "label": "garden house",
+      "date": "2026-12-16",
+      "milestones": {
+        "general_call": "06:30",
+        "lunch": "12:30",
+        "snack": "15:30",
+        "wrap": "18:30",
+        "basecamp": "06:00"
+      },
+      "milestone_minutes": {
+        "general_call": 390.0,
+        "lunch": 750.0,
+        "snack": 930.0,
+        "wrap": 1110.0,
+        "basecamp": 360.0
+      },
+      "day_length_minutes": 720.0,
+      "lunch_gap_minutes": 360.0,
+      "scene_ids": [
+        "s5",
+        "s6"
+      ],
+      "scene_count": 2,
+      "pages": 5.5,
+      "est_minutes": 250.0,
+      "cast_ids": [
+        "ana",
+        "layla"
+      ],
+      "conflicts": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "dawn arrival",
+      "pages": 2.5,
+      "est_minutes": 120.0,
+      "cast": [
+        "ana",
+        "omar"
+      ],
+      "day": "d1",
+      "boneyard": false
+    },
+    {
+      "id": "s2",
+      "label": "river crossing",
+      "pages": 3.0,
+      "est_minutes": 150.0,
+      "cast": [
+        "ana"
+      ],
+      "day": "d1",
+      "boneyard": false
+    },
+    {
+      "id": "s3",
+      "label": "market chase",
+      "pages": 4.0,
+      "est_minutes": 180.0,
+      "cast": [
+        "omar",
+        "layla"
+      ],
+      "day": "d2",
+      "boneyard": false
+    },
+    {
+      "id": "s4",
+      "label": "stall bargain",
+      "pages": 2.0,
+      "est_minutes": 90.0,
+      "cast": [
+        "layla"
+      ],
+      "day": "d2",
+      "boneyard": false
+    },
+    {
+      "id": "s5",
+      "label": "garden tea",
+      "pages": 2.5,
+      "est_minutes": 110.0,
+      "cast": [
+        "ana",
+        "layla"
+      ],
+      "day": "d3",
+      "boneyard": false
+    },
+    {
+      "id": "s6",
+      "label": "sunset farewell",
+      "pages": 3.0,
+      "est_minutes": 140.0,
+      "cast": [
+        "ana",
+        "layla"
+      ],
+      "day": "d3",
+      "boneyard": false
+    }
+  ],
+  "cast": [
+    {
+      "id": "ana",
+      "label": "Ana lead",
+      "unavailable": [],
+      "blackout": [],
+      "scheduled_days": [
+        "d1",
+        "d3"
+      ],
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "omar",
+      "label": "Omar second",
+      "unavailable": [
+        "d3"
+      ],
+      "blackout": [],
+      "scheduled_days": [
+        "d1",
+        "d2"
+      ],
+      "scene_ids": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "layla",
+      "label": "Layla third",
+      "unavailable": [],
+      "blackout": [
+        "d1"
+      ],
+      "scheduled_days": [
+        "d2",
+        "d3"
+      ],
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "text": "three shoot days on the calendar",
+      "words_per_s": 1.0
+    },
+    {
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "text": "call sheets ready for wrap",
+      "words_per_s": 0.833333
+    }
+  ],
+  "stats": {
+    "days": 3,
+    "scenes": 6,
+    "cast": 3,
+    "scheduled_scenes": 6,
+    "boneyard_scenes": [],
+    "boneyard_pages": 0,
+    "boneyard_est_minutes": 0,
+    "total_pages": 17.0,
+    "scheduled_pages": 17.0,
+    "total_est_minutes": 790.0,
+    "conflicts": [],
+    "unknown_days": [],
+    "unknown_cast": [],
+    "double_booked": [],
+    "milestone_order": [],
+    "long_days": [],
+    "late_lunch": [],
+    "overfull_days": [],
+    "empty_days": [],
+    "bad_days": [],
+    "bad_scenes": [],
+    "bad_cast": [],
+    "duplicate_days": [],
+    "duplicate_scenes": [],
+    "duplicate_cast": [],
+    "timeline_outside": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_days": false,
+    "no_scenes": false
+  },
+  "sha256": "bb186102383975caf42794258900777747e1fc38832ea32e56190a1c50289cee"
+}

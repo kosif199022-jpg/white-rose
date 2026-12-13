@@ -1,0 +1,284 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "winfollow_ready": true,
+    "complete": true,
+    "winfollow_verified": true,
+    "facts": {
+      "windows": 4,
+      "segments": 4,
+      "switches": 3,
+      "follow_coverage": 1.0,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "a1ff6d8de69b95209a09c760900453908792dbf883b4865c926e75b9f582419a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "followed",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "window log declared"
+        },
+        {
+          "stage": "followed",
+          "status": "covered",
+          "note": "topmost active, minimized skipped"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "padding margin, fit zoom, clamped crop"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep focus switches"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "winfollow: 0 error(s), 0 warning(s), winfollow_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "winfollow-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not Apache-2.0",
+        "hint": "declare Apache-2.0 (Screen-Motion-Lab per listing); host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "winfollow-window-outside",
+        "severity": "error",
+        "message": "window(s) ['preview'] outside the frame",
+        "hint": "keep window rects in frame",
+        "guarantee": "tracked"
+      },
+      {
+        "code": "winfollow-rapid-switch",
+        "severity": "warning",
+        "message": "segment(s) ['seg-3', 'seg-4'] dwell under 1.2s",
+        "hint": "hold each window long enough to read",
+        "guarantee": "eased"
+      },
+      {
+        "code": "winfollow-fast-camera",
+        "severity": "warning",
+        "message": "camera peak 4154px/s",
+        "hint": "lengthen the transition",
+        "guarantee": "eased"
+      },
+      {
+        "code": "winfollow-clamped-centre",
+        "severity": "warning",
+        "message": "crop clamped off window centre on 9 frame(s)",
+        "hint": "keep windows in from the edges",
+        "guarantee": "framed"
+      }
+    ],
+    "waived": [],
+    "winfollow_ready": false,
+    "complete": true,
+    "winfollow_verified": true,
+    "facts": {
+      "windows": 4,
+      "segments": 4,
+      "switches": 3,
+      "follow_coverage": 1.0,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "1cd2d612e8a94d95726e6424436c92ed34fb10cc7e5dc594df7dd946de50237f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "followed",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "window log declared"
+        },
+        {
+          "stage": "followed",
+          "status": "covered",
+          "note": "topmost active, minimized skipped"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "padding margin, fit zoom, clamped crop"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep focus switches"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "winfollow-licence": 1,
+      "winfollow-window-outside": 1,
+      "winfollow-rapid-switch": 1,
+      "winfollow-fast-camera": 1,
+      "winfollow-clamped-centre": 1
+    },
+    "text": "winfollow: 2 error(s), 3 warning(s), winfollow_ready=False — BLOCKED\n[winfollow-licence] licence 'GPL-3.0' is not Apache-2.0\n[winfollow-window-outside] window(s) ['preview'] outside the frame\n[winfollow-rapid-switch] segment(s) ['seg-3', 'seg-4'] dwell under 1.2s\n[winfollow-fast-camera] camera peak 4154px/s\n[winfollow-clamped-centre] crop clamped off window centre on 9 frame(s)"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "winfollow-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled window(s) ['editor', 'browser', 'terminal', 'preview']",
+        "hint": "label every window",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "winfollow_ready": true,
+    "complete": true,
+    "winfollow_verified": true,
+    "facts": {
+      "windows": 4,
+      "segments": 4,
+      "switches": 3,
+      "follow_coverage": 1.0,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "5304e64bfc024553e4e7933470abbc72984f06e1c53b236f3f7522ae5ff3d65f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "followed",
+        "framed",
+        "eased",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, Apache-2.0 licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "window log declared"
+        },
+        {
+          "stage": "followed",
+          "status": "covered",
+          "note": "topmost active, minimized skipped"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "padding margin, fit zoom, clamped crop"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "smoothstep focus switches"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "winfollow-unlabelled": 1
+    },
+    "text": "winfollow: 0 error(s), 1 warning(s), winfollow_ready=True — SHIPS\n[winfollow-unlabelled] unlabelled window(s) ['editor', 'browser', 'terminal', 'preview']"
+  },
+  "at_9_5": {
+    "time_s": 9.5,
+    "frame": 285,
+    "zoom": 1.753247,
+    "centre": [
+      750.0,
+      680.0
+    ],
+    "crop": [
+      202.445,
+      372.0,
+      1095.111,
+      616.0
+    ],
+    "window_id": "terminal",
+    "segment_id": "seg-3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image": "arm.png",
+  "bones": [
+    {"name": "upper", "parent": null, "head": [24, 60], "tail": [128, 60]},
+    {"name": "fore", "parent": "upper", "head": [128, 60], "tail": [226, 60]},
+    {"name": "hand", "parent": "fore", "head": [226, 60], "tail": [250, 60]}
+  ],
+  "pose": {"upper": -0.15, "fore": -0.75, "hand": 0.5},
+  "root_offset": [0, 40],
+  "pad": 70,
+  "step": 6,
+  "refine": true
+}

@@ -1,0 +1,82 @@
+{
+  "good": {
+    "plan": {
+      "ok": true,
+      "errors": [],
+      "kind": "gait_solver",
+      "fingerprint": "9d15c248e2be00c64da0b091c46de27d566b49a1041837e116f38ea39add4e73",
+      "stance_fraction": 0.6,
+      "local_only": true,
+      "paid_routes": false,
+      "leg_length": 100.0,
+      "thigh": 50.0,
+      "shin": 50.0,
+      "stride_length": 60.0,
+      "steps_per_second": 2.0,
+      "ground_y": 0.0,
+      "foot_lift": 8.0
+    },
+    "issues": [],
+    "passes": true,
+    "errors": 0,
+    "warnings": 0,
+    "samples": 41,
+    "hip_min": 93.486042,
+    "hip_max": 97.998834,
+    "max_foot_lift": 7.994129,
+    "leg_length": 100.0,
+    "stride_length": 60.0,
+    "steps_per_second": 2.0
+  },
+  "bad": {
+    "plan": {
+      "ok": true,
+      "errors": [],
+      "kind": "gait_solver",
+      "fingerprint": "9d15c248e2be00c64da0b091c46de27d566b49a1041837e116f38ea39add4e73",
+      "stance_fraction": 0.6,
+      "local_only": true,
+      "paid_routes": false,
+      "leg_length": 100.0,
+      "thigh": 50.0,
+      "shin": 50.0,
+      "stride_length": 60.0,
+      "steps_per_second": 2.0,
+      "ground_y": 0.0,
+      "foot_lift": 8.0
+    },
+    "issues": [
+      {
+        "code": "gait-foot-below-ground",
+        "severity": "error",
+        "phase": 0.0,
+        "message": "left foot at y -5.00 is below the ground (0.00) at phase 0.00",
+        "hint": "lift the swing foot or shorten the stride so the foot never goes under the floor"
+      },
+      {
+        "code": "gait-foot-pitch",
+        "severity": "error",
+        "phase": 0.25,
+        "message": "left foot pitched -60.0 deg at phase 0.25, past the 45 deg limit",
+        "hint": "keep the heel-peel pitch inside -45..+45 deg"
+      },
+      {
+        "code": "gait-knee-flex",
+        "severity": "error",
+        "phase": 0.5,
+        "message": "left knee flex 0.0 deg at phase 0.50 is outside (0, 150]",
+        "hint": "a locked (0 deg) or over-bent knee means the stride is unreachable for these legs"
+      }
+    ],
+    "passes": false,
+    "errors": 3,
+    "warnings": 0,
+    "samples": 4,
+    "hip_min": 93.486042,
+    "hip_max": 97.877423,
+    "max_foot_lift": 7.391036,
+    "leg_length": 100.0,
+    "stride_length": 60.0,
+    "steps_per_second": 2.0
+  }
+}

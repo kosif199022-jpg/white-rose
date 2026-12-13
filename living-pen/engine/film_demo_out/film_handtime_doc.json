@@ -1,0 +1,190 @@
+{
+  "doc": {
+    "kind": "caption_doc",
+    "version": 1,
+    "words": [
+      {
+        "id": "w0001",
+        "word": "اللهم",
+        "start_s": 0.02,
+        "end_s": 0.47
+      },
+      {
+        "id": "w0002",
+        "word": "اشرح",
+        "start_s": 0.52,
+        "end_s": 0.97
+      },
+      {
+        "id": "w0003",
+        "word": "لي",
+        "start_s": 0.97,
+        "end_s": 1.5
+      },
+      {
+        "id": "w0004",
+        "word": "صدري",
+        "start_s": 1.5,
+        "end_s": 1.95,
+        "hand": true
+      },
+      {
+        "id": "w0005",
+        "word": "ويسر",
+        "start_s": 1.95,
+        "end_s": 2.42
+      },
+      {
+        "id": "w0006",
+        "word": "لي",
+        "start_s": 2.45,
+        "end_s": 3.0
+      },
+      {
+        "id": "w0007",
+        "word": "أمري",
+        "start_s": 3.0,
+        "end_s": 3.45,
+        "hand": true
+      }
+    ],
+    "speech_segments": []
+  },
+  "audit": [
+    {
+      "id": "w0001",
+      "action": "retimed",
+      "hand": false,
+      "before": {
+        "start_s": 0.0,
+        "end_s": 0.45
+      },
+      "auto": {
+        "start_s": 0.02,
+        "end_s": 0.47
+      },
+      "after": {
+        "start_s": 0.02,
+        "end_s": 0.47
+      },
+      "trimmed_s": 0.0
+    },
+    {
+      "id": "w0002",
+      "action": "retimed",
+      "hand": false,
+      "before": {
+        "start_s": 0.5,
+        "end_s": 0.95
+      },
+      "auto": {
+        "start_s": 0.52,
+        "end_s": 0.97
+      },
+      "after": {
+        "start_s": 0.52,
+        "end_s": 0.97
+      },
+      "trimmed_s": 0.0
+    },
+    {
+      "id": "w0003",
+      "action": "trimmed-edge",
+      "hand": false,
+      "before": {
+        "start_s": 1.0,
+        "end_s": 1.45
+      },
+      "auto": {
+        "start_s": 0.95,
+        "end_s": 1.62
+      },
+      "after": {
+        "start_s": 0.97,
+        "end_s": 1.5
+      },
+      "trimmed_s": 0.14
+    },
+    {
+      "id": "w0004",
+      "action": "kept-hand",
+      "hand": true,
+      "before": {
+        "start_s": 1.5,
+        "end_s": 1.95
+      },
+      "auto": {
+        "start_s": 1.35,
+        "end_s": 2.1
+      },
+      "after": {
+        "start_s": 1.5,
+        "end_s": 1.95
+      },
+      "trimmed_s": 0.0,
+      "auto_ignored": true
+    },
+    {
+      "id": "w0005",
+      "action": "trimmed-edge",
+      "hand": false,
+      "before": {
+        "start_s": 2.0,
+        "end_s": 2.45
+      },
+      "auto": {
+        "start_s": 1.85,
+        "end_s": 2.42
+      },
+      "after": {
+        "start_s": 1.95,
+        "end_s": 2.42
+      },
+      "trimmed_s": 0.1
+    },
+    {
+      "id": "w0006",
+      "action": "trimmed-edge",
+      "hand": false,
+      "before": {
+        "start_s": 2.5,
+        "end_s": 2.95
+      },
+      "auto": {
+        "start_s": 2.45,
+        "end_s": 3.12
+      },
+      "after": {
+        "start_s": 2.45,
+        "end_s": 3.0
+      },
+      "trimmed_s": 0.12
+    },
+    {
+      "id": "w0007",
+      "action": "kept-hand",
+      "hand": true,
+      "before": {
+        "start_s": 3.0,
+        "end_s": 3.45
+      },
+      "auto": {
+        "start_s": 2.85,
+        "end_s": 3.6
+      },
+      "after": {
+        "start_s": 3.0,
+        "end_s": 3.45
+      },
+      "trimmed_s": 0.0,
+      "auto_ignored": true
+    }
+  ],
+  "conflicts": [],
+  "hand_ids": [
+    "w0004",
+    "w0007"
+  ],
+  "hand_sha256": "f4e1c107fa9b05abddc86d0420a757aec68b9778ac6fcf8be3c5a183faf8336d",
+  "sha256": "f6d6e49e19ed0fcc1a0f65c2462b0717f70aa022dd4a2826dd17eb3efcf216db"
+}

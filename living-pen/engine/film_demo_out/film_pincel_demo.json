@@ -1,0 +1,380 @@
+{
+  "title": "anim-demo",
+  "duration_s": 5.0,
+  "max_ticks": 100000,
+  "playlist_declared": true,
+  "frames": [
+    {
+      "index": 0,
+      "id": "f0",
+      "label": "frame 0",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 1,
+      "id": "f1",
+      "label": "frame 1",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 2,
+      "id": "f2",
+      "label": "frame 2",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 3,
+      "id": "f3",
+      "label": "frame 3",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 4,
+      "id": "f4",
+      "label": "frame 4",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 5,
+      "id": "f5",
+      "label": "frame 5",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 6,
+      "id": "f6",
+      "label": "frame 6",
+      "duration_ms": 250.0
+    },
+    {
+      "index": 7,
+      "id": "f7",
+      "label": "frame 7",
+      "duration_ms": 250.0
+    }
+  ],
+  "tags": [
+    {
+      "name": "idle",
+      "label": "idle sway",
+      "from": 0,
+      "to": 3,
+      "mode": "pingpong",
+      "valid": true,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "frame_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f2",
+        "f1"
+      ],
+      "play_ms": 1500.0
+    },
+    {
+      "name": "wave",
+      "label": "wave hello",
+      "from": 4,
+      "to": 7,
+      "mode": "forward",
+      "valid": true,
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame_ids": [
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "play_ms": 1000.0
+    }
+  ],
+  "playlist": [
+    {
+      "tag": "idle",
+      "loops": 2,
+      "known": true,
+      "ticks": 12,
+      "duration_ms": 3000.0,
+      "start_s": 0.0,
+      "end_s": 3.0
+    },
+    {
+      "tag": "wave",
+      "loops": 2,
+      "known": true,
+      "ticks": 8,
+      "duration_ms": 2000.0,
+      "start_s": 3.0,
+      "end_s": 5.0
+    }
+  ],
+  "ticks": [
+    {
+      "tick": 0,
+      "frame_index": 0,
+      "frame": "f0",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 1,
+      "frame_index": 1,
+      "frame": "f1",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 2,
+      "frame_index": 2,
+      "frame": "f2",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 3,
+      "frame_index": 3,
+      "frame": "f3",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 4,
+      "frame_index": 2,
+      "frame": "f2",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 1.0,
+      "end_s": 1.25,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 5,
+      "frame_index": 1,
+      "frame": "f1",
+      "tag": "idle",
+      "loop": 1,
+      "start_s": 1.25,
+      "end_s": 1.5,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 6,
+      "frame_index": 0,
+      "frame": "f0",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 1.5,
+      "end_s": 1.75,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 7,
+      "frame_index": 1,
+      "frame": "f1",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 1.75,
+      "end_s": 2.0,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 8,
+      "frame_index": 2,
+      "frame": "f2",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 2.0,
+      "end_s": 2.25,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 9,
+      "frame_index": 3,
+      "frame": "f3",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 2.25,
+      "end_s": 2.5,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 10,
+      "frame_index": 2,
+      "frame": "f2",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 2.5,
+      "end_s": 2.75,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 11,
+      "frame_index": 1,
+      "frame": "f1",
+      "tag": "idle",
+      "loop": 2,
+      "start_s": 2.75,
+      "end_s": 3.0,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 12,
+      "frame_index": 4,
+      "frame": "f4",
+      "tag": "wave",
+      "loop": 1,
+      "start_s": 3.0,
+      "end_s": 3.25,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 13,
+      "frame_index": 5,
+      "frame": "f5",
+      "tag": "wave",
+      "loop": 1,
+      "start_s": 3.25,
+      "end_s": 3.5,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 14,
+      "frame_index": 6,
+      "frame": "f6",
+      "tag": "wave",
+      "loop": 1,
+      "start_s": 3.5,
+      "end_s": 3.75,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 15,
+      "frame_index": 7,
+      "frame": "f7",
+      "tag": "wave",
+      "loop": 1,
+      "start_s": 3.75,
+      "end_s": 4.0,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 16,
+      "frame_index": 4,
+      "frame": "f4",
+      "tag": "wave",
+      "loop": 2,
+      "start_s": 4.0,
+      "end_s": 4.25,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 17,
+      "frame_index": 5,
+      "frame": "f5",
+      "tag": "wave",
+      "loop": 2,
+      "start_s": 4.25,
+      "end_s": 4.5,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 18,
+      "frame_index": 6,
+      "frame": "f6",
+      "tag": "wave",
+      "loop": 2,
+      "start_s": 4.5,
+      "end_s": 4.75,
+      "duration_ms": 250.0
+    },
+    {
+      "tick": 19,
+      "frame_index": 7,
+      "frame": "f7",
+      "tag": "wave",
+      "loop": 2,
+      "start_s": 4.75,
+      "end_s": 5.0,
+      "duration_ms": 250.0
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 2.5,
+      "text": "idle sway ping pong",
+      "words_per_s": 1.6
+    },
+    {
+      "start_s": 2.5,
+      "end_s": 5.0,
+      "text": "wave forward twice now",
+      "words_per_s": 1.6
+    }
+  ],
+  "stats": {
+    "frames": 8,
+    "tags": 2,
+    "playlist_entries": 2,
+    "ticks": 20,
+    "loops_total": 4,
+    "schedule_s": 5.0,
+    "timeline_s": 5.0,
+    "timeline_coverage": 1.0,
+    "timeline_outside": false,
+    "modes": [
+      "forward",
+      "pingpong"
+    ],
+    "pingpong_tags": [
+      "idle"
+    ],
+    "tag_coverage": 1.0,
+    "untagged_frames": [],
+    "overlapping_frames": [],
+    "overlap_count": 0,
+    "duplicate_frames": [],
+    "duplicate_tags": [],
+    "bad_ranges": [],
+    "unknown_modes": [],
+    "unknown_playlist_tags": [],
+    "unused_tags": [],
+    "single_frame_tags": [],
+    "adjacent_repeats": 0,
+    "slow_frames": [],
+    "fast_frames": [],
+    "unlabelled": [],
+    "over_ticks": false,
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_frames": false,
+    "no_tags": false,
+    "no_playlist": false
+  },
+  "sha256": "32007b431ecd38b8e4b2d49ff78f98b6a8700ec5f0016e9ca14b9569b6796b15"
+}

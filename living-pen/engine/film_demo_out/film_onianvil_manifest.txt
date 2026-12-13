@@ -1,0 +1,10 @@
+# onianvil anvil-demo 4.000s 8 frames 5 unique 3 aliases dedup 38% saved 2304px 9216B atlas 128x128 pad 2 shelves 2 captions 100% sha 86a692ed6b3c702f
+frame f0 hash 111111111111 32x32 trim 0,0 32x32 canonical f0 alias False atlas 0,0 hold 0.500s tags idle idle a
+frame f1 hash 111111111111 32x32 trim 0,0 32x32 canonical f0 alias True atlas 0,0 hold 0.500s tags idle idle b
+frame f2 hash 222222222222 32x32 trim 0,0 32x32 canonical f2 alias False atlas 34,0 hold 0.500s tags step step a
+frame f3 hash 222222222222 32x32 trim 0,0 32x32 canonical f2 alias True atlas 34,0 hold 0.500s tags step step b
+frame f4 hash 333333333333 16x16 trim 2,2 12x12 canonical f4 alias False atlas 68,0 hold 0.500s tags fx spark a
+frame f5 hash 333333333333 16x16 trim 0,0 16x16 canonical f4 alias True atlas 68,0 hold 0.500s tags fx spark b
+frame f6 hash 444444444444 32x32 trim 0,0 32x32 canonical f6 alias False atlas 86,0 hold 0.500s tags cape cape a
+frame f7 hash 555555555555 32x32 trim 0,0 32x32 canonical f7 alias False atlas 0,34 hold 0.500s tags cape cape b
+overflow none unused-tags none occupancy 27% timeline 4.000s

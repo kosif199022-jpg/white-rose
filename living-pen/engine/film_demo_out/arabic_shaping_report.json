@@ -1,0 +1,52 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "probes": 15,
+    "passed": 15,
+    "findings": [],
+    "by_code": {},
+    "reference": {
+      "harfara_line_breaks": "19346/19346",
+      "harfara_word_breaks": "1944/1944",
+      "harfara_sentence_breaks": "512/512",
+      "source": "harfara/harfara (MIT), HarfBuzz-diffed"
+    },
+    "text": "arabic shaping: 15/15 probes pass, 0 error(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "probes": 15,
+    "passed": 13,
+    "findings": [
+      {
+        "probe": 0,
+        "code": "joining-form",
+        "severity": "error",
+        "message": "'سلام' shaped to U+FEB3, U+FEE1, U+FEFC, expected U+FEB3",
+        "hint": "fix the joining table in arabic_shape; the probe is hand-verified against the Unicode joining rules"
+      },
+      {
+        "probe": 0,
+        "code": "line-break-count",
+        "severity": "error",
+        "message": "2 line(s) for 'السلام عليكم ورحمة الله وبركاته' at 20 chars, expected 3",
+        "hint": "fix wrap_caption; the expected wrap is hand-computed from its documented rules"
+      }
+    ],
+    "by_code": {
+      "joining-form": 1,
+      "line-break-count": 1
+    },
+    "reference": {
+      "harfara_line_breaks": "19346/19346",
+      "harfara_word_breaks": "1944/1944",
+      "harfara_sentence_breaks": "512/512",
+      "source": "harfara/harfara (MIT), HarfBuzz-diffed"
+    },
+    "text": "arabic shaping: 13/15 probes pass, 2 error(s) — BLOCKED\nprobe 0 [joining-form] 'سلام' shaped to U+FEB3, U+FEE1, U+FEFC, expected U+FEB3\nprobe 0 [line-break-count] 2 line(s) for 'السلام عليكم ورحمة الله وبركاته' at 20 chars, expected 3"
+  }
+}

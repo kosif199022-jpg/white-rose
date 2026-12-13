@@ -1,0 +1,408 @@
+{
+  "good": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "threshold": 0.1,
+    "source": {
+      "engine": "living-pen presence aligner (own code)",
+      "licence": "Apache-2.0"
+    },
+    "word_count": 10,
+    "placed_count": 9,
+    "unplaced_count": 1,
+    "unplaced_share": 0.1,
+    "unplaced_words": [
+      "واحلل"
+    ],
+    "longest_unplaced_run": 1,
+    "borderline_words": [],
+    "mean_presence_placed": 0.9178,
+    "mean_presence_unplaced": 0.04,
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "presence": 0.97,
+        "placed": true,
+        "start_s": 0.0,
+        "end_s": 0.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "presence": 0.93,
+        "placed": true,
+        "start_s": 0.4,
+        "end_s": 0.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "presence": 0.9,
+        "placed": true,
+        "start_s": 0.8,
+        "end_s": 1.12,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "presence": 0.95,
+        "placed": true,
+        "start_s": 1.2,
+        "end_s": 1.52,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 4,
+        "word": "ويسر",
+        "presence": 0.88,
+        "placed": true,
+        "start_s": 1.6,
+        "end_s": 1.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 5,
+        "word": "لي",
+        "presence": 0.91,
+        "placed": true,
+        "start_s": 2.0,
+        "end_s": 2.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 6,
+        "word": "أمري",
+        "presence": 0.94,
+        "placed": true,
+        "start_s": 2.4,
+        "end_s": 2.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 7,
+        "word": "واحلل",
+        "presence": 0.04,
+        "placed": false,
+        "start_s": null,
+        "end_s": null,
+        "estimated": true,
+        "estimated_start_s": 2.72,
+        "estimated_end_s": 3.2
+      },
+      {
+        "index": 8,
+        "word": "عقدة",
+        "presence": 0.86,
+        "placed": true,
+        "start_s": 3.2,
+        "end_s": 3.52,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 9,
+        "word": "لساني",
+        "presence": 0.92,
+        "placed": true,
+        "start_s": 3.6,
+        "end_s": 3.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> ويسر <00:00:02.000> لي\n\n00:00:02.400 --> 00:00:03.920\nأمري <00:00:03.200> عقدة <00:00:03.600> لساني\n",
+    "caption_word_count": 9,
+    "sha256": "cf0957419fcf0cd58b074a18d04240f3b8c6164d12265f66a99e103a7844a801"
+  },
+  "warn": {
+    "status": "completed",
+    "duration_s": 4.2,
+    "threshold": 0.1,
+    "source": {
+      "engine": "living-pen presence aligner (own code)",
+      "licence": "Apache-2.0"
+    },
+    "word_count": 10,
+    "placed_count": 8,
+    "unplaced_count": 2,
+    "unplaced_share": 0.2,
+    "unplaced_words": [
+      "واحلل",
+      "عقدة"
+    ],
+    "longest_unplaced_run": 2,
+    "borderline_words": [],
+    "mean_presence_placed": 0.925,
+    "mean_presence_unplaced": 0.035,
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "presence": 0.97,
+        "placed": true,
+        "start_s": 0.0,
+        "end_s": 0.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "presence": 0.93,
+        "placed": true,
+        "start_s": 0.4,
+        "end_s": 0.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "presence": 0.9,
+        "placed": true,
+        "start_s": 0.8,
+        "end_s": 1.12,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "presence": 0.95,
+        "placed": true,
+        "start_s": 1.2,
+        "end_s": 1.52,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 4,
+        "word": "ويسر",
+        "presence": 0.88,
+        "placed": true,
+        "start_s": 1.6,
+        "end_s": 1.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 5,
+        "word": "لي",
+        "presence": 0.91,
+        "placed": true,
+        "start_s": 2.0,
+        "end_s": 2.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 6,
+        "word": "أمري",
+        "presence": 0.94,
+        "placed": true,
+        "start_s": 2.4,
+        "end_s": 2.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 7,
+        "word": "واحلل",
+        "presence": 0.04,
+        "placed": false,
+        "start_s": null,
+        "end_s": null,
+        "estimated": true,
+        "estimated_start_s": 2.72,
+        "estimated_end_s": 3.16
+      },
+      {
+        "index": 8,
+        "word": "عقدة",
+        "presence": 0.03,
+        "placed": false,
+        "start_s": null,
+        "end_s": null,
+        "estimated": true,
+        "estimated_start_s": 3.16,
+        "estimated_end_s": 3.6
+      },
+      {
+        "index": 9,
+        "word": "لساني",
+        "presence": 0.92,
+        "placed": true,
+        "start_s": 3.6,
+        "end_s": 3.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> ويسر <00:00:02.000> لي\n\n00:00:02.400 --> 00:00:02.720\nأمري\n\n00:00:03.600 --> 00:00:03.920\nلساني\n",
+    "caption_word_count": 8,
+    "sha256": "3975bfa5b99a8aa4ac047b3ac5330d55dcc85b07368aeadef2cb026cfc949ed2"
+  },
+  "bad": {
+    "status": "failed",
+    "duration_s": 4.2,
+    "threshold": 0.1,
+    "source": {
+      "engine": "living-pen presence aligner (own code)",
+      "licence": "Apache-2.0"
+    },
+    "word_count": 10,
+    "placed_count": 9,
+    "unplaced_count": 1,
+    "unplaced_share": 0.1,
+    "unplaced_words": [
+      "واحلل"
+    ],
+    "longest_unplaced_run": 1,
+    "borderline_words": [],
+    "mean_presence_placed": 0.9178,
+    "mean_presence_unplaced": 0.04,
+    "records": [
+      {
+        "index": 0,
+        "word": "اللهم",
+        "presence": 0.97,
+        "placed": true,
+        "start_s": 0.0,
+        "end_s": 0.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 1,
+        "word": "اشرح",
+        "presence": 0.93,
+        "placed": true,
+        "start_s": 0.4,
+        "end_s": 0.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 2,
+        "word": "لي",
+        "presence": 0.9,
+        "placed": true,
+        "start_s": 0.8,
+        "end_s": 1.12,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 3,
+        "word": "صدري",
+        "presence": 0.95,
+        "placed": true,
+        "start_s": 1.2,
+        "end_s": 1.52,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 4,
+        "word": "ويسر",
+        "presence": 0.88,
+        "placed": true,
+        "start_s": 1.6,
+        "end_s": 1.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 5,
+        "word": "لي",
+        "presence": 0.91,
+        "placed": true,
+        "start_s": 2.0,
+        "end_s": 2.32,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 6,
+        "word": "أمري",
+        "presence": 0.94,
+        "placed": true,
+        "start_s": 2.4,
+        "end_s": 2.72,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 7,
+        "word": "واحلل",
+        "presence": 0.04,
+        "placed": false,
+        "start_s": null,
+        "end_s": null,
+        "estimated": true,
+        "estimated_start_s": 2.72,
+        "estimated_end_s": 3.2
+      },
+      {
+        "index": 8,
+        "word": "عقدة",
+        "presence": 0.86,
+        "placed": true,
+        "start_s": 3.2,
+        "end_s": 3.52,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      },
+      {
+        "index": 9,
+        "word": "لساني",
+        "presence": 0.92,
+        "placed": true,
+        "start_s": 3.6,
+        "end_s": 3.92,
+        "estimated": false,
+        "estimated_start_s": null,
+        "estimated_end_s": null
+      }
+    ],
+    "captions_vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nاللهم <00:00:00.400> اشرح <00:00:00.800> لي <00:00:01.200> صدري <00:00:01.600> ويسر <00:00:02.000> لي\n\n00:00:02.400 --> 00:00:03.920\nأمري <00:00:03.200> عقدة <00:00:03.600> لساني\n",
+    "caption_word_count": 9,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "algostory_ready": true,
+    "complete": true,
+    "algostory_verified": true,
+    "facts": {
+      "steps": 11,
+      "duration_s": 13.2,
+      "final_sorted": true,
+      "sha256": "4d7a54636fc09968450e0d5d8a0daa63197a18629813ca8bcd5995efb47c40c3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "replayed",
+        "honest",
+        "finished",
+        "narrated",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "replayed",
+          "status": "covered",
+          "note": "steps run on the real array"
+        },
+        {
+          "stage": "honest",
+          "status": "covered",
+          "note": "no-ops named"
+        },
+        {
+          "stage": "finished",
+          "status": "covered",
+          "note": "sorted ending enforced"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "algostory: 0 error(s), 0 warning(s), algostory_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "algostory-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the atlas host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "algostory-not-sorted",
+        "severity": "error",
+        "message": "story expects sorted but ends [2.0, 5.0, 4.0, 1.0] (4 inversions left)",
+        "hint": "add the steps that finish the sort",
+        "guarantee": "finished"
+      }
+    ],
+    "waived": [],
+    "algostory_ready": false,
+    "complete": true,
+    "algostory_verified": true,
+    "facts": {
+      "steps": 2,
+      "duration_s": 2.4,
+      "final_sorted": false,
+      "sha256": "527a6e1c1135c3e4c1a4a2a0f51b1b64ba2e01077f237cdc8ef1c4df73769895"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "replayed",
+        "honest",
+        "finished",
+        "narrated",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "replayed",
+          "status": "covered",
+          "note": "steps run on the real array"
+        },
+        {
+          "stage": "honest",
+          "status": "covered",
+          "note": "no-ops named"
+        },
+        {
+          "stage": "finished",
+          "status": "covered",
+          "note": "sorted ending enforced"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "algostory-licence": 1,
+      "algostory-not-sorted": 1
+    },
+    "text": "algostory: 2 error(s), 0 warning(s), algostory_ready=False — BLOCKED\n[algostory-licence] licence 'GPL-3.0' is not MIT\n[algostory-not-sorted] story expects sorted but ends [2.0, 5.0, 4.0, 1.0] (4 inversions left)"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "algostory-silent",
+        "severity": "warning",
+        "message": "frame(s) without narration: ['c1']",
+        "hint": "give every frame a line",
+        "guarantee": "narrated"
+      }
+    ],
+    "waived": [],
+    "algostory_ready": true,
+    "complete": true,
+    "algostory_verified": true,
+    "facts": {
+      "steps": 11,
+      "duration_s": 13.2,
+      "final_sorted": true,
+      "sha256": "1ca186c94af4a0b524dfc380dd0d90b32000d1534b6c8353c974e9b87f63b8de"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "replayed",
+        "honest",
+        "finished",
+        "narrated",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, MIT licence"
+        },
+        {
+          "stage": "replayed",
+          "status": "covered",
+          "note": "steps run on the real array"
+        },
+        {
+          "stage": "honest",
+          "status": "covered",
+          "note": "no-ops named"
+        },
+        {
+          "stage": "finished",
+          "status": "covered",
+          "note": "sorted ending enforced"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "coverage + reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "algostory-silent": 1
+    },
+    "text": "algostory: 0 error(s), 1 warning(s), algostory_ready=True — SHIPS\n[algostory-silent] frame(s) without narration: ['c1']"
+  }
+}

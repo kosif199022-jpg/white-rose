@@ -1,0 +1,11 @@
+# scriptbreak scriptbreak-demo 12.000s 6 scenes pages 17.00 eighths 136 elements 13 coverage 9 captions 100% sha a47251f995a8b07f
+scene s1 EXT. river_bank - DAWN pages 2.50 cast ana,omar elements prop:brass_key,wardrobe:rain_coat,background:river_mist coverage c1,c2 dawn arrival
+scene s2 EXT. river_bank - DAY pages 3.00 cast ana elements vehicle:rowboat,vfx:rising_water,prop:brass_key coverage c3 river crossing
+scene s3 EXT. market - DAY pages 4.00 cast omar,layla elements wardrobe:market_shawl,background:market_crowd,vehicle:hand_cart coverage c4,c5 market chase
+scene s4 INT. market - DAY pages 2.00 cast layla elements prop:ledger,set_dressing:stall coverage c6 stall bargain
+scene s5 INT. garden_house - DAY pages 2.50 cast ana,layla elements prop:teapot,wardrobe:garden_dress coverage c7 garden tea
+scene s6 EXT. garden_house - DUSK pages 3.00 cast ana,layla elements prop:brass_key,background:sunset coverage c8,c9 sunset farewell
+lane ana scenes s1,s2,s5,s6 first s1 last s6 span 6 gaps s3,s4
+lane omar scenes s1,s3 first s1 last s3 span 3 gaps s2
+lane layla scenes s3,s4,s5,s6 first s3 last s6 span 4 gaps none
+categories {'background': 3, 'prop': 5, 'set_dressing': 1, 'vehicle': 2, 'vfx': 1, 'wardrobe': 3} missing-bible none unused-bible none no-coverage none

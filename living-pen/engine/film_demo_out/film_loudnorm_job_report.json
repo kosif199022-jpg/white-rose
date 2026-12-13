@@ -1,0 +1,282 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "loudnorm_job_ready": true,
+    "complete": true,
+    "output_verified": true,
+    "expected_gain_db": 9.34,
+    "predicted_peak_db": -9.08,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "decision",
+        "gain",
+        "output",
+        "status"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source and EBU R128 target declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "first-pass input_i/tp/lra/thresh recorded"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "skip only at target, linear only when the peak stays in bounds"
+        },
+        {
+          "stage": "gain",
+          "status": "covered",
+          "note": "gain is target minus measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "shipped output re-measured on target, or a proven skip"
+        },
+        {
+          "stage": "status",
+          "status": "covered",
+          "note": "status matches the mode"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running loudnorm is film_audio / audio_v25"
+        },
+        {
+          "stage": "health",
+          "status": "new",
+          "note": "mix health (clipping, DC, silence, balance) is audio_health"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "loudnorm_job: 0 error(s), 0 warning(s), loudnorm_job_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "loudnorm-job-bad-sample-rate",
+        "severity": "error",
+        "message": "source sample rate 8000 is not 44100, 48000 or 96000",
+        "hint": "normalise at 44100, 48000 or 96000 Hz",
+        "guarantee": "declared"
+      },
+      {
+        "code": "loudnorm-job-bad-channels",
+        "severity": "error",
+        "message": "source channels 6 is not 1 or 2",
+        "hint": "declare mono or stereo",
+        "guarantee": "declared"
+      },
+      {
+        "code": "loudnorm-job-bad-true-peak",
+        "severity": "error",
+        "message": "true-peak ceiling -0.5 is above -1.0 dBTP",
+        "hint": "leave codec headroom: ceiling at or below -1.0 dBTP",
+        "guarantee": "declared"
+      },
+      {
+        "code": "loudnorm-job-skip-not-at-target",
+        "severity": "error",
+        "message": "skipped, but input -23.34 LUFS / -18.42 dBTP is not at the -14.0 LUFS / -0.5 dBTP target",
+        "hint": "skip only an input already at target; otherwise normalise it",
+        "guarantee": "decision"
+      },
+      {
+        "code": "loudnorm-job-gain-math",
+        "severity": "error",
+        "message": "declared gain 3.00 dB is not target minus measured (0.00 dB)",
+        "hint": "the gain is arithmetic, not a guess: target - input_i",
+        "guarantee": "gain"
+      },
+      {
+        "code": "loudnorm-job-skip-changed",
+        "severity": "error",
+        "message": "skipped job ships -10.00 LUFS, not the measured input -23.34 LUFS",
+        "hint": "a skip ships the input unchanged",
+        "guarantee": "output"
+      },
+      {
+        "code": "loudnorm-job-status-mismatch",
+        "severity": "error",
+        "message": "status 'normalized' does not match mode 'skip' (want 'skipped')",
+        "hint": "the status must say what was actually done",
+        "guarantee": "status"
+      }
+    ],
+    "waived": [],
+    "loudnorm_job_ready": false,
+    "complete": false,
+    "output_verified": false,
+    "expected_gain_db": 9.34,
+    "predicted_peak_db": -15.42,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "decision",
+        "gain",
+        "output",
+        "status"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source and EBU R128 target declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "first-pass input_i/tp/lra/thresh recorded"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "skip only at target, linear only when the peak stays in bounds"
+        },
+        {
+          "stage": "gain",
+          "status": "covered",
+          "note": "gain is target minus measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "shipped output re-measured on target, or a proven skip"
+        },
+        {
+          "stage": "status",
+          "status": "covered",
+          "note": "status matches the mode"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running loudnorm is film_audio / audio_v25"
+        },
+        {
+          "stage": "health",
+          "status": "new",
+          "note": "mix health (clipping, DC, silence, balance) is audio_health"
+        }
+      ]
+    },
+    "by_code": {
+      "loudnorm-job-bad-sample-rate": 1,
+      "loudnorm-job-bad-channels": 1,
+      "loudnorm-job-bad-true-peak": 1,
+      "loudnorm-job-skip-not-at-target": 1,
+      "loudnorm-job-gain-math": 1,
+      "loudnorm-job-skip-changed": 1,
+      "loudnorm-job-status-mismatch": 1
+    },
+    "text": "loudnorm_job: 7 error(s), 0 warning(s), loudnorm_job_ready=False — BLOCKED\n[loudnorm-job-bad-sample-rate] source sample rate 8000 is not 44100, 48000 or 96000\n[loudnorm-job-bad-channels] source channels 6 is not 1 or 2\n[loudnorm-job-bad-true-peak] true-peak ceiling -0.5 is above -1.0 dBTP\n[loudnorm-job-skip-not-at-target] skipped, but input -23.34 LUFS / -18.42 dBTP is not at the -14.0 LUFS / -0.5 dBTP target\n[loudnorm-job-gain-math] declared gain 3.00 dB is not target minus measured (0.00 dB)\n[loudnorm-job-skip-changed] skipped job ships -10.00 LUFS, not the measured input -23.34 LUFS\n[loudnorm-job-status-mismatch] status 'normalized' does not match mode 'skip' (want 'skipped')"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "loudnorm-job-dynamic-needless",
+        "severity": "warning",
+        "message": "dynamic mode used although linear gain 9.34 dB keeps the peak in bounds",
+        "hint": "prefer linear: dynamic changes the dynamics of the mix",
+        "guarantee": "decision"
+      },
+      {
+        "code": "loudnorm-job-output-drift",
+        "severity": "warning",
+        "message": "output measures -14.70 LUFS, 0.70 LU off the -14.0 target",
+        "hint": "close, but not on target: check the measured values fed to pass two",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "loudnorm_job_ready": false,
+    "complete": true,
+    "output_verified": false,
+    "expected_gain_db": 9.34,
+    "predicted_peak_db": -9.08,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "measured",
+        "decision",
+        "gain",
+        "output",
+        "status"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source and EBU R128 target declared"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "first-pass input_i/tp/lra/thresh recorded"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "skip only at target, linear only when the peak stays in bounds"
+        },
+        {
+          "stage": "gain",
+          "status": "covered",
+          "note": "gain is target minus measured"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "shipped output re-measured on target, or a proven skip"
+        },
+        {
+          "stage": "status",
+          "status": "covered",
+          "note": "status matches the mode"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts the job record; running loudnorm is film_audio / audio_v25"
+        },
+        {
+          "stage": "health",
+          "status": "new",
+          "note": "mix health (clipping, DC, silence, balance) is audio_health"
+        }
+      ]
+    },
+    "by_code": {
+      "loudnorm-job-dynamic-needless": 1,
+      "loudnorm-job-output-drift": 1
+    },
+    "text": "loudnorm_job: 0 error(s), 2 warning(s), loudnorm_job_ready=False — SHIPS\n[loudnorm-job-dynamic-needless] dynamic mode used although linear gain 9.34 dB keeps the peak in bounds\n[loudnorm-job-output-drift] output measures -14.70 LUFS, 0.70 LU off the -14.0 target"
+  }
+}

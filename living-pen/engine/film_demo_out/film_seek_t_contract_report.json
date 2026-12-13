@@ -1,0 +1,339 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "seek_t_ready": true,
+    "pure_verified": true,
+    "ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "pure",
+        "seeded",
+        "pops",
+        "loop",
+        "ready",
+        "frames"
+      ],
+      "pipeline": [
+        {
+          "stage": "pure",
+          "status": "covered",
+          "note": "the scene is a pure function of time: seek(a, b, a) returns identical pixels"
+        },
+        {
+          "stage": "seeded",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed and the scene source carries no forbidden time or state source"
+        },
+        {
+          "stage": "pops",
+          "status": "covered",
+          "note": "no frame-diff spike or single-frame flash above the threshold except at a declared cut"
+        },
+        {
+          "stage": "loop",
+          "status": "covered",
+          "note": "a looping scene's seam matches in position AND velocity"
+        },
+        {
+          "stage": "ready",
+          "status": "covered",
+          "note": "fonts and assets are loaded before the first frame"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "fps is declared, the frame count equals duration x fps, and every declared time lies inside the scene"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared diffs, seam and flash measurements; measuring pixels is the seek_gates / loop_seam / flash_audit job"
+        },
+        {
+          "stage": "scan",
+          "status": "new",
+          "note": "the gate trusts the declared forbidden-source list; scanning the scene source is the author's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "seek_t_contract: 0 error(s), 0 warning(s), seek_t_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 14,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "seek-t-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "pure"
+      },
+      {
+        "code": "seek-t-no-seed",
+        "severity": "error",
+        "message": "no seed is declared",
+        "hint": "declare the seed every random draw is seeded from",
+        "guarantee": "seeded"
+      },
+      {
+        "code": "seek-t-forbidden-source",
+        "severity": "error",
+        "message": "the scene source uses Math.random",
+        "hint": "remove Math.random — seek(t) must be a pure function of time, with no wall clock, timers or carried state",
+        "guarantee": "seeded"
+      },
+      {
+        "code": "seek-t-forbidden-source",
+        "severity": "error",
+        "message": "the scene source uses Date",
+        "hint": "remove Date — seek(t) must be a pure function of time, with no wall clock, timers or carried state",
+        "guarantee": "seeded"
+      },
+      {
+        "code": "seek-t-not-ready",
+        "severity": "error",
+        "message": "the scene is not ready",
+        "hint": "load fonts and assets, then set ready before the first frame",
+        "guarantee": "ready"
+      },
+      {
+        "code": "seek-t-fonts-not-loaded",
+        "severity": "warning",
+        "message": "the fonts are not loaded",
+        "hint": "load the fonts before the first frame — unloaded fonts fall back and frames can differ between machines",
+        "guarantee": "ready"
+      },
+      {
+        "code": "seek-t-frame-count",
+        "severity": "error",
+        "message": "the frame count is 119, not 120 (duration 4.00 s x 30.00 fps)",
+        "hint": "declare the frame count that duration x fps gives",
+        "guarantee": "frames"
+      },
+      {
+        "code": "seek-t-cut-outside",
+        "severity": "error",
+        "message": "the declared cut at 5.00 s lies outside the scene (0 to 4.00 s)",
+        "hint": "declare cuts only inside the scene",
+        "guarantee": "frames"
+      },
+      {
+        "code": "seek-t-not-pure",
+        "severity": "error",
+        "message": "seek(a, b, a) returns different pixels for the two a frames",
+        "hint": "make the scene a pure function of t: no Date, no timers, no carried state, seeded random only",
+        "guarantee": "pure"
+      },
+      {
+        "code": "seek-t-pop",
+        "severity": "error",
+        "message": "a frame-diff spike of 0.42 at 1.20 s (off beat)",
+        "hint": "smooth the motion at 1.20 s, or declare a cut there",
+        "guarantee": "pops"
+      },
+      {
+        "code": "seek-t-flash",
+        "severity": "error",
+        "message": "a single-frame flash at 3.10 s",
+        "hint": "find what flashes for one frame at 3.10 s and hold it",
+        "guarantee": "pops"
+      },
+      {
+        "code": "seek-t-loop-pos",
+        "severity": "error",
+        "message": "the loop seam jumps 0.45 in position",
+        "hint": "close the seam: the last frame must meet the first",
+        "guarantee": "loop"
+      },
+      {
+        "code": "seek-t-loop-vel",
+        "severity": "error",
+        "message": "the loop seam velocity jumps from 1.00 to 0.50",
+        "hint": "match the velocity across the seam — position alone still pops",
+        "guarantee": "loop"
+      },
+      {
+        "code": "seek-t-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'seek-t-wrong-code' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "seek-t-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'seek-t-nonexistent' matches no finding on this render",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "seek_t_ready": false,
+    "pure_verified": false,
+    "ready": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "pure",
+        "seeded",
+        "pops",
+        "loop",
+        "ready",
+        "frames"
+      ],
+      "pipeline": [
+        {
+          "stage": "pure",
+          "status": "covered",
+          "note": "the scene is a pure function of time: seek(a, b, a) returns identical pixels"
+        },
+        {
+          "stage": "seeded",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed and the scene source carries no forbidden time or state source"
+        },
+        {
+          "stage": "pops",
+          "status": "covered",
+          "note": "no frame-diff spike or single-frame flash above the threshold except at a declared cut"
+        },
+        {
+          "stage": "loop",
+          "status": "covered",
+          "note": "a looping scene's seam matches in position AND velocity"
+        },
+        {
+          "stage": "ready",
+          "status": "covered",
+          "note": "fonts and assets are loaded before the first frame"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "fps is declared, the frame count equals duration x fps, and every declared time lies inside the scene"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared diffs, seam and flash measurements; measuring pixels is the seek_gates / loop_seam / flash_audit job"
+        },
+        {
+          "stage": "scan",
+          "status": "new",
+          "note": "the gate trusts the declared forbidden-source list; scanning the scene source is the author's job"
+        }
+      ]
+    },
+    "by_code": {
+      "seek-t-no-film": 1,
+      "seek-t-no-seed": 1,
+      "seek-t-forbidden-source": 2,
+      "seek-t-not-ready": 1,
+      "seek-t-fonts-not-loaded": 1,
+      "seek-t-frame-count": 1,
+      "seek-t-cut-outside": 1,
+      "seek-t-not-pure": 1,
+      "seek-t-pop": 1,
+      "seek-t-flash": 1,
+      "seek-t-loop-pos": 1,
+      "seek-t-loop-vel": 1,
+      "seek-t-accept-no-reason": 1,
+      "seek-t-accept-unknown-code": 1
+    },
+    "text": "seek_t_contract: 14 error(s), 1 warning(s), seek_t_ready=False — BLOCKED\n[seek-t-no-film] no film name is declared\n[seek-t-no-seed] no seed is declared\n[seek-t-forbidden-source] the scene source uses Math.random\n[seek-t-forbidden-source] the scene source uses Date\n[seek-t-not-ready] the scene is not ready\n[seek-t-fonts-not-loaded] the fonts are not loaded\n[seek-t-frame-count] the frame count is 119, not 120 (duration 4.00 s x 30.00 fps)\n[seek-t-cut-outside] the declared cut at 5.00 s lies outside the scene (0 to 4.00 s)\n[seek-t-not-pure] seek(a, b, a) returns different pixels for the two a frames\n[seek-t-pop] a frame-diff spike of 0.42 at 1.20 s (off beat)\n[seek-t-flash] a single-frame flash at 3.10 s\n[seek-t-loop-pos] the loop seam jumps 0.45 in position\n[seek-t-loop-vel] the loop seam velocity jumps from 1.00 to 0.50\n[seek-t-accept-no-reason] finding 'seek-t-wrong-code' is accepted with no reason\n[seek-t-accept-unknown-code] accepted code 'seek-t-nonexistent' matches no finding on this render"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "seek-t-fonts-not-loaded",
+        "severity": "warning",
+        "message": "the fonts are not loaded",
+        "hint": "load the fonts before the first frame — unloaded fonts fall back and frames can differ between machines",
+        "guarantee": "ready"
+      },
+      {
+        "code": "seek-t-pop-warn",
+        "severity": "warning",
+        "message": "a visible frame step of 0.20 at 1.00 s",
+        "hint": "check the motion at 1.00 s — a step this large reads as a pop",
+        "guarantee": "pops"
+      }
+    ],
+    "waived": [],
+    "seek_t_ready": true,
+    "pure_verified": true,
+    "ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "pure",
+        "seeded",
+        "pops",
+        "loop",
+        "ready",
+        "frames"
+      ],
+      "pipeline": [
+        {
+          "stage": "pure",
+          "status": "covered",
+          "note": "the scene is a pure function of time: seek(a, b, a) returns identical pixels"
+        },
+        {
+          "stage": "seeded",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed and the scene source carries no forbidden time or state source"
+        },
+        {
+          "stage": "pops",
+          "status": "covered",
+          "note": "no frame-diff spike or single-frame flash above the threshold except at a declared cut"
+        },
+        {
+          "stage": "loop",
+          "status": "covered",
+          "note": "a looping scene's seam matches in position AND velocity"
+        },
+        {
+          "stage": "ready",
+          "status": "covered",
+          "note": "fonts and assets are loaded before the first frame"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "fps is declared, the frame count equals duration x fps, and every declared time lies inside the scene"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared diffs, seam and flash measurements; measuring pixels is the seek_gates / loop_seam / flash_audit job"
+        },
+        {
+          "stage": "scan",
+          "status": "new",
+          "note": "the gate trusts the declared forbidden-source list; scanning the scene source is the author's job"
+        }
+      ]
+    },
+    "by_code": {
+      "seek-t-fonts-not-loaded": 1,
+      "seek-t-pop-warn": 1
+    },
+    "text": "seek_t_contract: 0 error(s), 2 warning(s), seek_t_ready=True — SHIPS\n[seek-t-fonts-not-loaded] the fonts are not loaded\n[seek-t-pop-warn] a visible frame step of 0.20 at 1.00 s"
+  }
+}

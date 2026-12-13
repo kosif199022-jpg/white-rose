@@ -1,0 +1,292 @@
+{
+  "title": "board-demo",
+  "duration_s": 7.0,
+  "canvas": {
+    "width": 1200.0,
+    "height": 700.0
+  },
+  "nodes": [
+    {
+      "index": 0,
+      "id": "start",
+      "label": "begin",
+      "kind": "start",
+      "x": 20.0,
+      "y": 300.0,
+      "width": 140.0,
+      "height": 90.0,
+      "duration_s": 0.0
+    },
+    {
+      "index": 1,
+      "id": "opening",
+      "label": "opening shot",
+      "kind": "shot",
+      "x": 220.0,
+      "y": 290.0,
+      "width": 220.0,
+      "height": 140.0,
+      "duration_s": 2.0
+    },
+    {
+      "index": 2,
+      "id": "choice",
+      "label": "choose path",
+      "kind": "decision",
+      "x": 500.0,
+      "y": 300.0,
+      "width": 180.0,
+      "height": 120.0,
+      "duration_s": 1.0
+    },
+    {
+      "index": 3,
+      "id": "left",
+      "label": "left path",
+      "kind": "shot",
+      "x": 740.0,
+      "y": 140.0,
+      "width": 220.0,
+      "height": 140.0,
+      "duration_s": 2.0
+    },
+    {
+      "index": 4,
+      "id": "right",
+      "label": "right path",
+      "kind": "shot",
+      "x": 740.0,
+      "y": 460.0,
+      "width": 220.0,
+      "height": 140.0,
+      "duration_s": 2.0
+    },
+    {
+      "index": 5,
+      "id": "finale",
+      "label": "finale",
+      "kind": "end",
+      "x": 1020.0,
+      "y": 300.0,
+      "width": 140.0,
+      "height": 90.0,
+      "duration_s": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "index": 0,
+      "id": "e1",
+      "from": "start",
+      "to": "opening",
+      "kind": "flow",
+      "label": "open",
+      "known": true
+    },
+    {
+      "index": 1,
+      "id": "e2",
+      "from": "opening",
+      "to": "choice",
+      "kind": "flow",
+      "label": "decide",
+      "known": true
+    },
+    {
+      "index": 2,
+      "id": "e3",
+      "from": "choice",
+      "to": "left",
+      "kind": "branch",
+      "label": "go left",
+      "known": true
+    },
+    {
+      "index": 3,
+      "id": "e4",
+      "from": "choice",
+      "to": "right",
+      "kind": "branch",
+      "label": "go right",
+      "known": true
+    },
+    {
+      "index": 4,
+      "id": "e5",
+      "from": "left",
+      "to": "finale",
+      "kind": "merge",
+      "label": "join left",
+      "known": true
+    },
+    {
+      "index": 5,
+      "id": "e6",
+      "from": "right",
+      "to": "finale",
+      "kind": "merge",
+      "label": "join right",
+      "known": true
+    }
+  ],
+  "order": [
+    "start",
+    "opening",
+    "choice",
+    "left",
+    "right",
+    "finale"
+  ],
+  "timeline": [
+    {
+      "step": 0,
+      "node": "start",
+      "kind": "start",
+      "label": "begin",
+      "depth": 0,
+      "start_s": 0.0,
+      "end_s": 0.0,
+      "duration_s": 0.0
+    },
+    {
+      "step": 1,
+      "node": "opening",
+      "kind": "shot",
+      "label": "opening shot",
+      "depth": 1,
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "duration_s": 2.0
+    },
+    {
+      "step": 2,
+      "node": "choice",
+      "kind": "decision",
+      "label": "choose path",
+      "depth": 2,
+      "start_s": 2.0,
+      "end_s": 3.0,
+      "duration_s": 1.0
+    },
+    {
+      "step": 3,
+      "node": "left",
+      "kind": "shot",
+      "label": "left path",
+      "depth": 3,
+      "start_s": 3.0,
+      "end_s": 5.0,
+      "duration_s": 2.0
+    },
+    {
+      "step": 4,
+      "node": "right",
+      "kind": "shot",
+      "label": "right path",
+      "depth": 3,
+      "start_s": 5.0,
+      "end_s": 7.0,
+      "duration_s": 2.0
+    },
+    {
+      "step": 5,
+      "node": "finale",
+      "kind": "end",
+      "label": "finale",
+      "depth": 4,
+      "start_s": 7.0,
+      "end_s": 7.0,
+      "duration_s": 0.0
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.5,
+      "text": "opening choice paths",
+      "words_per_s": 0.857143
+    },
+    {
+      "start_s": 3.5,
+      "end_s": 7.0,
+      "text": "left right finale",
+      "words_per_s": 0.857143
+    }
+  ],
+  "stats": {
+    "nodes": 6,
+    "edges": 6,
+    "known_edges": 6,
+    "order": [
+      "start",
+      "opening",
+      "choice",
+      "left",
+      "right",
+      "finale"
+    ],
+    "in_cycle": [],
+    "starts": [
+      "start"
+    ],
+    "roots": [
+      "start"
+    ],
+    "ends": [
+      "finale"
+    ],
+    "reachable": [
+      "choice",
+      "finale",
+      "left",
+      "opening",
+      "right",
+      "start"
+    ],
+    "unreachable": [],
+    "orphans": [],
+    "dead_ends": [],
+    "branches": [
+      "choice"
+    ],
+    "merges": [
+      "finale"
+    ],
+    "branch_unlabelled": [],
+    "max_depth": 4,
+    "longest_path": [
+      "start",
+      "opening",
+      "choice",
+      "left",
+      "finale"
+    ],
+    "longest_path_s": 5.0,
+    "timeline_s": 7.0,
+    "timeline_coverage": 1.0,
+    "timeline_outside": false,
+    "out_of_bounds": [],
+    "overlaps": [],
+    "overlap_count": 0,
+    "overlap_area": 0.0,
+    "crossings": 0,
+    "duplicate_nodes": [],
+    "duplicate_edges": [],
+    "unknown_node_kinds": [],
+    "unknown_edge_kinds": [],
+    "unknown_endpoints": [],
+    "self_loops": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "zero_duration_shots": [],
+    "long_nodes": [],
+    "node_area": 139200.0,
+    "canvas_coverage": 0.165714,
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_nodes": false,
+    "no_edges": false,
+    "no_start": false
+  },
+  "sha256": "99e7c1bf9faa487db3bf261749d45829c5c95e721dcef115d74f95c07fed5346"
+}

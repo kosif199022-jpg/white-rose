@@ -1,0 +1,11 @@
+# claudepxl pxl-demo 4.000s canvas 24x16 6 colours 3 frames 24 ops captions 100% sha c02699702b9b39aa
+colour sky . #87ceeb sky blue
+colour grass g #3e9b4f grass green
+colour sun s #f2c230 sun yellow
+colour wall w #f4ead8 wall cream
+colour roof r #b03040 roof red
+colour door d #7a4a21 door brown
+frame dawn 0.000..1.500s ops 8 ink 154 overdrawn 7 dawn frame
+frame noon 1.500..3.000s ops 8 ink 152 overdrawn 9 noon frame
+frame dusk 3.000..4.000s ops 8 ink 154 overdrawn 7 dusk frame
+clipped 0 overdraw 0.048 replay True unknown-ops none unknown-colours none

@@ -1,0 +1,348 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "words": 4,
+    "chunks": 2,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "words",
+        "marks",
+        "events",
+        "typing",
+        "style",
+        "look"
+      ],
+      "pipeline": [
+        {
+          "stage": "prepare",
+          "status": "partial",
+          "note": "Pen aligns words (beat_sync/lyric_align); Whisper transcription stays outside"
+        },
+        {
+          "stage": "story_contract",
+          "status": "covered",
+          "note": "lyric_story_plan/check gates the story.json contract"
+        },
+        {
+          "stage": "look_gate",
+          "status": "covered",
+          "note": "6 stills + 8 s preview + approval gate the final render"
+        },
+        {
+          "stage": "engine",
+          "status": "partial",
+          "note": "Pen renders per-frame from plans; no JS engine.js port"
+        },
+        {
+          "stage": "presets",
+          "status": "recipe",
+          "note": "15 preset slugs named; style keys gated, presets not rendered"
+        },
+        {
+          "stage": "tap_along",
+          "status": "new",
+          "note": "no tap-along manual timing in the Pen"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "lyric story: 2 chunk(s), 4 word(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 17,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "lyric-story-no-title",
+        "severity": "error",
+        "message": "story has no title",
+        "hint": "name the song/story in 'title'",
+        "chunk": null,
+        "word": null
+      },
+      {
+        "code": "lyric-story-unknown-preset",
+        "severity": "error",
+        "message": "preset 'neon' is not one of the 15",
+        "hint": "pick one of the 15 preset slugs, e.g. 'vscode-dark'",
+        "chunk": null,
+        "word": null
+      },
+      {
+        "code": "lyric-story-word-overlap",
+        "severity": "error",
+        "message": "chunk 'c1' word 'w2' starts at 0.80 s, before the previous word ends at 1.00 s",
+        "hint": "order words by time with no overlap",
+        "chunk": "c1",
+        "word": "w2"
+      },
+      {
+        "code": "lyric-story-word-bad-span",
+        "severity": "error",
+        "message": "chunk 'c1' word 'w3' spans 2.00-2.00 s",
+        "hint": "every word needs end_s after start_s",
+        "chunk": "c1",
+        "word": "w3"
+      },
+      {
+        "code": "lyric-story-word-no-id",
+        "severity": "error",
+        "message": "chunk 'c1' word 3 has no id",
+        "hint": "give every word an id; highlights and squiggles refer to words by id",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-highlight-unknown-word",
+        "severity": "error",
+        "message": "chunk 'c1' highlights word 'wX', which is not one of its words",
+        "hint": "highlight only words the chunk actually has",
+        "chunk": "c1",
+        "word": "wX"
+      },
+      {
+        "code": "lyric-story-squiggle-unknown-word",
+        "severity": "error",
+        "message": "chunk 'c1' squiggles word 'wY', which is not one of its words",
+        "hint": "squiggle only words the chunk actually has",
+        "chunk": "c1",
+        "word": "wY"
+      },
+      {
+        "code": "lyric-story-typing-even-spread",
+        "severity": "error",
+        "message": "chunk 'c1' types its words on an even spread over the phrase",
+        "hint": "set typing to 'per-word' so each word types on its own start/end",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-event-unknown-kind",
+        "severity": "error",
+        "message": "chunk 'c1' event kind 'explode' is not one of autocomplete/glitch/bug",
+        "hint": "use autocomplete, glitch or bug",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-event-outside",
+        "severity": "error",
+        "message": "chunk 'c1' event 'glitch' at 9.0 s sits outside its chunk 0.00-3.00 s",
+        "hint": "place every event inside its chunk",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-zoom-outside",
+        "severity": "error",
+        "message": "chunk 'c1' zoom window 5.0-7.0 s sits outside the film",
+        "hint": "keep every zoom-out window inside 0..duration_s",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-zoom-overlap",
+        "severity": "error",
+        "message": "chunk 'c1' zoom window starts at 5.50 s, before the previous one ends at 7.00 s",
+        "hint": "order zoom-out windows by time with no overlap",
+        "chunk": "c1",
+        "word": null
+      },
+      {
+        "code": "lyric-story-chunk-overlap",
+        "severity": "error",
+        "message": "chunk 'c2' starts at 2.50 s, before the previous chunk ends at 3.00 s",
+        "hint": "order chunks by time with no overlap",
+        "chunk": "c2",
+        "word": null
+      },
+      {
+        "code": "lyric-story-chunk-no-words",
+        "severity": "error",
+        "message": "chunk 'c2' has no words",
+        "hint": "give every chunk its word ranges ('w')",
+        "chunk": "c2",
+        "word": null
+      },
+      {
+        "code": "lyric-story-chunk-outside",
+        "severity": "error",
+        "message": "chunk 'c3' spans 5.00-7.00 s, outside the 6.00 s film",
+        "hint": "keep every chunk inside 0..duration_s",
+        "chunk": "c3",
+        "word": null
+      },
+      {
+        "code": "lyric-story-style-unknown-key",
+        "severity": "error",
+        "message": "style override 'font_family_x' is not a known style key",
+        "hint": "override only background, caret_color, font, font_px, highlight_color, line_spacing, text_color, window",
+        "chunk": null,
+        "word": null
+      },
+      {
+        "code": "lyric-story-look-missing",
+        "severity": "error",
+        "message": "final render requested with no look sheet — render 6 stills + a 8 s preview first",
+        "hint": "run the look check (render --preview) and approve it before the final render",
+        "chunk": null,
+        "word": null
+      }
+    ],
+    "words": 5,
+    "chunks": 3,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "words",
+        "marks",
+        "events",
+        "typing",
+        "style",
+        "look"
+      ],
+      "pipeline": [
+        {
+          "stage": "prepare",
+          "status": "partial",
+          "note": "Pen aligns words (beat_sync/lyric_align); Whisper transcription stays outside"
+        },
+        {
+          "stage": "story_contract",
+          "status": "covered",
+          "note": "lyric_story_plan/check gates the story.json contract"
+        },
+        {
+          "stage": "look_gate",
+          "status": "covered",
+          "note": "6 stills + 8 s preview + approval gate the final render"
+        },
+        {
+          "stage": "engine",
+          "status": "partial",
+          "note": "Pen renders per-frame from plans; no JS engine.js port"
+        },
+        {
+          "stage": "presets",
+          "status": "recipe",
+          "note": "15 preset slugs named; style keys gated, presets not rendered"
+        },
+        {
+          "stage": "tap_along",
+          "status": "new",
+          "note": "no tap-along manual timing in the Pen"
+        }
+      ]
+    },
+    "by_code": {
+      "lyric-story-no-title": 1,
+      "lyric-story-unknown-preset": 1,
+      "lyric-story-word-overlap": 1,
+      "lyric-story-word-bad-span": 1,
+      "lyric-story-word-no-id": 1,
+      "lyric-story-highlight-unknown-word": 1,
+      "lyric-story-squiggle-unknown-word": 1,
+      "lyric-story-typing-even-spread": 1,
+      "lyric-story-event-unknown-kind": 1,
+      "lyric-story-event-outside": 1,
+      "lyric-story-zoom-outside": 1,
+      "lyric-story-zoom-overlap": 1,
+      "lyric-story-chunk-overlap": 1,
+      "lyric-story-chunk-no-words": 1,
+      "lyric-story-chunk-outside": 1,
+      "lyric-story-style-unknown-key": 1,
+      "lyric-story-look-missing": 1
+    },
+    "text": "lyric story: 3 chunk(s), 5 word(s), 17 error(s), 0 warning(s) — BLOCKED\n[lyric-story-no-title] story has no title\n[lyric-story-unknown-preset] preset 'neon' is not one of the 15\n[lyric-story-word-overlap] chunk 'c1' word 'w2' starts at 0.80 s, before the previous word ends at 1.00 s\n[lyric-story-word-bad-span] chunk 'c1' word 'w3' spans 2.00-2.00 s\n[lyric-story-word-no-id] chunk 'c1' word 3 has no id\n[lyric-story-highlight-unknown-word] chunk 'c1' highlights word 'wX', which is not one of its words\n[lyric-story-squiggle-unknown-word] chunk 'c1' squiggles word 'wY', which is not one of its words\n[lyric-story-typing-even-spread] chunk 'c1' types its words on an even spread over the phrase\n[lyric-story-event-unknown-kind] chunk 'c1' event kind 'explode' is not one of autocomplete/glitch/bug\n[lyric-story-event-outside] chunk 'c1' event 'glitch' at 9.0 s sits outside its chunk 0.00-3.00 s\n[lyric-story-zoom-outside] chunk 'c1' zoom window 5.0-7.0 s sits outside the film\n[lyric-story-zoom-overlap] chunk 'c1' zoom window starts at 5.50 s, before the previous one ends at 7.00 s\n[lyric-story-chunk-overlap] chunk 'c2' starts at 2.50 s, before the previous chunk ends at 3.00 s\n[lyric-story-chunk-no-words] chunk 'c2' has no words\n[lyric-story-chunk-outside] chunk 'c3' spans 5.00-7.00 s, outside the 6.00 s film\n[lyric-story-style-unknown-key] style override 'font_family_x' is not a known style key\n[lyric-story-look-missing] final render requested with no look sheet — render 6 stills + a 8 s preview first"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 3,
+    "findings": [
+      {
+        "code": "lyric-story-preset-default",
+        "severity": "warning",
+        "message": "no preset declared; using 'vscode-dark'",
+        "hint": "declare one of the 15 presets in 'preset'",
+        "chunk": null,
+        "word": null
+      },
+      {
+        "code": "lyric-story-word-very-short",
+        "severity": "warning",
+        "message": "chunk 'c1' word 'w2' lasts 0.05 s, too fast to type and read",
+        "hint": "a word under 0.08 s is unreadable; check the alignment",
+        "chunk": "c1",
+        "word": "w2"
+      },
+      {
+        "code": "lyric-story-look-pending",
+        "severity": "warning",
+        "message": "look sheet not rendered yet — render 6 stills + a 8 s preview before the final render",
+        "hint": "run the look check before the final render",
+        "chunk": null,
+        "word": null
+      }
+    ],
+    "words": 2,
+    "chunks": 1,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "words",
+        "marks",
+        "events",
+        "typing",
+        "style",
+        "look"
+      ],
+      "pipeline": [
+        {
+          "stage": "prepare",
+          "status": "partial",
+          "note": "Pen aligns words (beat_sync/lyric_align); Whisper transcription stays outside"
+        },
+        {
+          "stage": "story_contract",
+          "status": "covered",
+          "note": "lyric_story_plan/check gates the story.json contract"
+        },
+        {
+          "stage": "look_gate",
+          "status": "covered",
+          "note": "6 stills + 8 s preview + approval gate the final render"
+        },
+        {
+          "stage": "engine",
+          "status": "partial",
+          "note": "Pen renders per-frame from plans; no JS engine.js port"
+        },
+        {
+          "stage": "presets",
+          "status": "recipe",
+          "note": "15 preset slugs named; style keys gated, presets not rendered"
+        },
+        {
+          "stage": "tap_along",
+          "status": "new",
+          "note": "no tap-along manual timing in the Pen"
+        }
+      ]
+    },
+    "by_code": {
+      "lyric-story-preset-default": 1,
+      "lyric-story-word-very-short": 1,
+      "lyric-story-look-pending": 1
+    },
+    "text": "lyric story: 1 chunk(s), 2 word(s), 0 error(s), 3 warning(s) — SHIPS\n[lyric-story-preset-default] no preset declared; using 'vscode-dark'\n[lyric-story-word-very-short] chunk 'c1' word 'w2' lasts 0.05 s, too fast to type and read\n[lyric-story-look-pending] look sheet not rendered yet — render 6 stills + a 8 s preview before the final render"
+  }
+}

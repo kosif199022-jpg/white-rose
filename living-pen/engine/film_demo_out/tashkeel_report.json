@@ -1,0 +1,74 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "marks": 15,
+    "ligatures": 4,
+    "lines": 1,
+    "by_code": {},
+    "text": "tashkeel: 15 mark(s), 4 ligature(s) in 1 line(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 6,
+    "warnings": 0,
+    "findings": [
+      {
+        "line": 0,
+        "code": "tashkeel-leading-mark",
+        "severity": "error",
+        "message": "mark FATHATAN at the start of word 'ًالسلام' has no base letter",
+        "hint": "a tashkeel mark sits on a letter — move it after its base letter"
+      },
+      {
+        "line": 1,
+        "code": "tashkeel-double-vocalisation",
+        "severity": "error",
+        "message": "base 'م' carries two vocalisations in word 'مُِحمد'",
+        "hint": "one base letter takes one vocalisation — keep the one the recitation needs and drop the other"
+      },
+      {
+        "line": 2,
+        "code": "tashkeel-shadda-after-vowel",
+        "severity": "error",
+        "message": "base 'م' has its vowel before its shadda in word 'مَّ'",
+        "hint": "canonical order is shadda first, then the vowel — that is the order the U+FC5E–U+FC63 ligatures are defined for"
+      },
+      {
+        "line": 3,
+        "code": "tashkeel-unknown-mark",
+        "severity": "error",
+        "message": "mark U+0659 on base 'م' is not in the 14-mark tashkeel table",
+        "hint": "check the mark against the tashkeel table — an unlisted combining mark is a font gamble"
+      },
+      {
+        "line": 4,
+        "code": "tashkeel-double-shadda",
+        "severity": "error",
+        "message": "base 'م' carries two shaddas in word 'مّّ'",
+        "hint": "one shadda per base letter — drop the duplicate"
+      },
+      {
+        "line": 5,
+        "code": "tashkeel-mark-on-non-letter",
+        "severity": "error",
+        "message": "mark FATHA sits on 'A', which is not an Arabic letter",
+        "hint": "tashkeel belongs on Arabic letters only — drop the mark or fix the base letter"
+      }
+    ],
+    "marks": 9,
+    "ligatures": 1,
+    "lines": 6,
+    "by_code": {
+      "tashkeel-leading-mark": 1,
+      "tashkeel-double-vocalisation": 1,
+      "tashkeel-shadda-after-vowel": 1,
+      "tashkeel-unknown-mark": 1,
+      "tashkeel-double-shadda": 1,
+      "tashkeel-mark-on-non-letter": 1
+    },
+    "text": "tashkeel: 9 mark(s), 1 ligature(s) in 6 line(s), 6 error(s), 0 warning(s) — BLOCKED\nline 0 [tashkeel-leading-mark] mark FATHATAN at the start of word 'ًالسلام' has no base letter\nline 1 [tashkeel-double-vocalisation] base 'م' carries two vocalisations in word 'مُِحمد'\nline 2 [tashkeel-shadda-after-vowel] base 'م' has its vowel before its shadda in word 'مَّ'\nline 3 [tashkeel-unknown-mark] mark U+0659 on base 'م' is not in the 14-mark tashkeel table\nline 4 [tashkeel-double-shadda] base 'م' carries two shaddas in word 'مّّ'\nline 5 [tashkeel-mark-on-non-letter] mark FATHA sits on 'A', which is not an Arabic letter"
+  }
+}

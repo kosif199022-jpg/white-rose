@@ -1,0 +1,249 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "pincel_ready": true,
+    "complete": true,
+    "pincel_verified": true,
+    "facts": {
+      "frames": 8,
+      "tags": 2,
+      "ticks": 20,
+      "loops_total": 4,
+      "schedule_s": 5.0,
+      "sha256": "32007b431ecd38b8e4b2d49ff78f98b6a8700ec5f0016e9ca14b9569b6796b15"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "framed",
+        "tagged",
+        "played",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frame ids, hold durations"
+        },
+        {
+          "stage": "tagged",
+          "status": "covered",
+          "note": "ranges, modes, coverage, overlaps"
+        },
+        {
+          "stage": "played",
+          "status": "covered",
+          "note": "playlist loops, tick expansion"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "schedule tiling, tick times"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "pincel: 0 error(s), 0 warning(s), pincel_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "pincel-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (amigo-labs/pincel MIT/Apache-2.0 per site listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "pincel-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "pincel_ready": false,
+    "complete": true,
+    "pincel_verified": true,
+    "facts": {
+      "frames": 8,
+      "tags": 2,
+      "ticks": 20,
+      "loops_total": 4,
+      "schedule_s": 5.0,
+      "sha256": "6f0b760d8a042b18e26f86a76dcbfbcaa4cf371bbf8185161e349c65cab4637d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "framed",
+        "tagged",
+        "played",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frame ids, hold durations"
+        },
+        {
+          "stage": "tagged",
+          "status": "covered",
+          "note": "ranges, modes, coverage, overlaps"
+        },
+        {
+          "stage": "played",
+          "status": "covered",
+          "note": "playlist loops, tick expansion"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "schedule tiling, tick times"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "pincel-licence": 1,
+      "pincel-caption-coverage": 1
+    },
+    "text": "pincel: 2 error(s), 0 warning(s), pincel_ready=False — BLOCKED\n[pincel-licence] licence 'MIT' is not contract-only (amigo-labs/pincel MIT/Apache-2.0 per site listing only, unverified; host outside, no code copied)\n[pincel-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "pincel-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'idle', 'wave']",
+        "hint": "label every frame and tag",
+        "guarantee": "framed"
+      }
+    ],
+    "waived": [],
+    "pincel_ready": true,
+    "complete": true,
+    "pincel_verified": true,
+    "facts": {
+      "frames": 8,
+      "tags": 2,
+      "ticks": 20,
+      "loops_total": 4,
+      "schedule_s": 5.0,
+      "sha256": "0bad0ba64b9adfd67ea2f9210cbebc09cf0e2bed41928be1fdc9853c512dd066"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "framed",
+        "tagged",
+        "played",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "frame ids, hold durations"
+        },
+        {
+          "stage": "tagged",
+          "status": "covered",
+          "note": "ranges, modes, coverage, overlaps"
+        },
+        {
+          "stage": "played",
+          "status": "covered",
+          "note": "playlist loops, tick expansion"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "schedule tiling, tick times"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "pincel-unlabelled": 1
+    },
+    "text": "pincel: 0 error(s), 1 warning(s), pincel_ready=True — SHIPS\n[pincel-unlabelled] unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'idle', 'wave']"
+  },
+  "at_1_6s": {
+    "t": 1.6,
+    "tick": 6,
+    "frame": "f0",
+    "frame_index": 0,
+    "tag": "idle",
+    "loop": 2,
+    "progress": 0.4
+  }
+}

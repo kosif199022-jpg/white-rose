@@ -1,0 +1,222 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "particles_ready": true,
+    "complete": true,
+    "particles_verified": true,
+    "facts": {
+      "spawned": 200,
+      "peak_alive": 150,
+      "alive_end": 144,
+      "frames": 49,
+      "distinct_frames": 49,
+      "sha256": "fb1abe6278b01068954009b8693da5dd389270a4b646aa3679ac7fe6a3ebd6dc"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "simulated",
+        "bounded",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 seed, frame hashes"
+        },
+        {
+          "stage": "simulated",
+          "status": "covered",
+          "note": "gravity/wind/drag/life/ramps"
+        },
+        {
+          "stage": "bounded",
+          "status": "covered",
+          "note": "kill/bounce/wrap counted, peak budget"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "spawned/peak/empty/distinct"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG last frame"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "particles: 0 error(s), 0 warning(s), particles_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "particles-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the preset host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "particles-peak-over-budget",
+        "severity": "error",
+        "message": "peak alive 150 over budget 10",
+        "hint": "lower rate/life or raise max_alive",
+        "guarantee": "bounded"
+      }
+    ],
+    "waived": [],
+    "particles_ready": false,
+    "complete": true,
+    "particles_verified": true,
+    "facts": {
+      "spawned": 200,
+      "peak_alive": 150,
+      "alive_end": 144,
+      "frames": 49,
+      "distinct_frames": 49,
+      "sha256": "77248f69d9155cae2374d465224f84df8697b1558ac34e048e7eb9fccfbaee77"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "simulated",
+        "bounded",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 seed, frame hashes"
+        },
+        {
+          "stage": "simulated",
+          "status": "covered",
+          "note": "gravity/wind/drag/life/ramps"
+        },
+        {
+          "stage": "bounded",
+          "status": "covered",
+          "note": "kill/bounce/wrap counted, peak budget"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "spawned/peak/empty/distinct"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG last frame"
+        }
+      ]
+    },
+    "by_code": {
+      "particles-licence": 1,
+      "particles-peak-over-budget": 1
+    },
+    "text": "particles: 2 error(s), 0 warning(s), particles_ready=False — BLOCKED\n[particles-licence] licence 'GPL-3.0' is not the declared MIT\n[particles-peak-over-budget] peak alive 150 over budget 10"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "particles-seed-undeclared",
+        "severity": "warning",
+        "message": "no seed declared; default seed used",
+        "hint": "declare a seed so frames reproduce",
+        "guarantee": "deterministic"
+      }
+    ],
+    "waived": [],
+    "particles_ready": true,
+    "complete": true,
+    "particles_verified": true,
+    "facts": {
+      "spawned": 200,
+      "peak_alive": 146,
+      "alive_end": 144,
+      "frames": 49,
+      "distinct_frames": 49,
+      "sha256": "b9fb5ede40d561c776132abe2c597730955637b5142773d797b505dae686c433"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "deterministic",
+        "simulated",
+        "bounded",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "deterministic",
+          "status": "covered",
+          "note": "splitmix64 seed, frame hashes"
+        },
+        {
+          "stage": "simulated",
+          "status": "covered",
+          "note": "gravity/wind/drag/life/ramps"
+        },
+        {
+          "stage": "bounded",
+          "status": "covered",
+          "note": "kill/bounce/wrap counted, peak budget"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "spawned/peak/empty/distinct"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG last frame"
+        }
+      ]
+    },
+    "by_code": {
+      "particles-seed-undeclared": 1
+    },
+    "text": "particles: 0 error(s), 1 warning(s), particles_ready=True — SHIPS\n[particles-seed-undeclared] no seed declared; default seed used"
+  }
+}

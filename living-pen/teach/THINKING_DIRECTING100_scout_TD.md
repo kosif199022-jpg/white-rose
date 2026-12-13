@@ -1,0 +1,69 @@
+# Wave 10 — THINKING Scout TD: game theory, negotiation, leadership, influence, forecasting, problem-solving (Scribd)
+
+**Scout:** W10-79 (discovery only — no books read, no lessons written)
+**Date:** 2026-12-03
+**Area:** THINKING — game theory, negotiation, leadership, influence/persuasion, forecasting, structured problem-solving
+**Method:** `browser.search` with `site:scribd.com/document` queries (several phrasings per title), then `browser.open` on each chosen document page, fetched sequentially. No HTTP 429 encountered. Line counts are total lines in the fetched document text.
+**Overlap check:** every title/author below was grepped in `PROGRESS.md`, `PLANNING_THINKING.md`, `DRAWING.md`, `TOP30_DRAWING.md`, `DRAWING100_CANON.md`, `scribd/THINKING2_SCOUT.md`, `scribd/THINKING3_SCOUT.md`. Zero hits = NEW. Three titles below were listed as **not-found gaps** in THINKING3 — they are NEW as candidates because this scout is the first to find a Scribd record for them.
+
+## Verdict key
+- **READABLE (full book)** — complete book text in the fetch (head + end-of-book confirmed where stated).
+- **READABLE (summary / book notes)** — a complete chapter-by-chapter summary or book-notes doc, not the original text; teachable, but the lesson must be labelled "taught from the summary/notes", per the full-read rule.
+- **READABLE (partial)** — real book text, but only part of the work.
+
+## Already scouted — NOT re-listed (assign from their reports, not from here)
+THINKING2: Superforecasting (277483466, full book), Thinking in Bets notes (410009051), Great Mental Models Vol. 1 (855789993), Decisive summary (621581867), Steal Like an Artist (558530256), Creative Confidence (613977390), Super Thinking summary (484345342), Made to Stick summary (989162600), Mindset summary (800624192), Nudge-theory article (490240485). THINKING3: Evidence Based Habit Building (506845424, full book), Cognitive Biases in a Nutshell (685115476, full book), Getting to Yes summary (391463525), Never Split the Difference summary (724394801), Make It Stick summary (947075742), Atomic Habits abstract (478396010), Influence summary (702911835), Harnessing the Science of Persuasion HBR (783103875), Bartering With Desperate People (478863111, full book), How to Win Friends summary (431604751), Invisible Gorilla excerpt (27659107), Architecture of Choice paper (1097338800). None of these has a lesson file yet (checked `teach/planning-thinking/` and `teach/thinking/`) — they are scouted-but-untaught, not NEW.
+
+## NEW candidates (13)
+
+| # | Title | Author | Scribd doc | Verdict | Lines | Status | Teaching notes |
+|---|---|---|---|---|---|---|---|
+| 1 | The Art of Strategy: A Game Theorist's Guide to Success in Business & Life | Avinash K. Dixit & Barry J. Nalebuff | https://www.scribd.com/doc/235999518/92734999-Game-Theory | READABLE (full book) | ~22,356 | NEW | **Flagship of this round.** The revised/expanded version of Thinking Strategically (1991). All 14 chapters in fetch: backward reasoning, prisoners' dilemmas, Nash equilibrium, choice & chance, strategic moves, credibility, information, cooperation & coordination, auctions, bargaining, voting, incentives, case studies. End-of-book confirmed: Notes for Ch. 10–14 + About the Authors at L21900–22293. Game-theory core the program still lacks (only scattered sections in the mental-models compendium so far). Executable demos natural: payoff matrices, backward induction, auctions. |
+| 2 | The Evolution of Cooperation (Revised Edition, 2006) | Robert Axelrod | https://www.scribd.com/document/370678548/The-Evolution-of-Cooperation-Revised-Edition | READABLE (full book) | ~11,709 | NEW | Iterated Prisoner's Dilemma tournaments, Tit-for-Tat (nice / retaliatory / forgiving / clear), evolution of cooperation, applications to business, politics, biology. Preface + Dawkins foreword in fetch. Pairs directly with #1 (cooperation half of game theory). Demo natural: tournament simulation. |
+| 3 | Difficult Conversations: How to Discuss What Matters Most | Douglas Stone, Bruce Patton & Sheila Heen (Harvard Negotiation Project) | https://www.scribd.com/document/922597153/Stone-Patton-Heen-Hard-Conversations | READABLE (full book) | ~4,223 | NEW | **Was a THINKING3 gap (no doc found) — now found.** Prologue by Roger Fisher + Introduction + Ch. 1 in fetch; the three conversations (What happened? / feelings / identity), listening, expressing. Caution: the upload is an English rendering of a translated edition (UNTREF VIRTUAL watermark, some awkward phrasing, e.g. Getting to Yes rendered "Yes... Alright!") — reader must note edition quality in the Honesty Note. |
+| 4 | Crucial Conversations: Tools for Talking When Stakes Are High (3rd Edition, 2022) | Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler & Emily Gregory | https://www.scribd.com/document/1062679837/High-Quality-Crucial-Conversations-Tools-for-Talking-When-Stakes-are-High-3rd-Edition-Grenny | READABLE (full book) | ~4,493 | NEW | **Was a THINKING3 gap (no doc found) — now found.** Full 3rd-edition text: contents Ch. 1–13 (Start with Heart, Master My Stories, Learn to Look, Make It Safe, STATE My Path, Explore Others' Paths, Move to Action) + preface + Ch. 1 in fetch. Caution: front matter is a pirate download-store header ("type the link in your browser…") — the book text itself is present and complete; reader to confirm the fetch runs to the index. |
+| 5 | Getting Past No: Negotiating in Difficult Situations | William Ury | https://www.scribd.com/document/705641111/Getting-Past-No-Book-Summary | READABLE (summary) | ~376 | NEW | **Was a THINKING3 gap (no doc found) — now found (as a summary).** Complete summary: the 5 barriers + the 5-step Breakthrough Strategy (Don't React / go to the balcony, Step to Their Side, Reframe / Change the Game, Build a Golden Bridge, Use Power to Educate) + FAQ. The direct sequel to Getting to Yes (THINKING3 #3) — assign after it. |
+| 6 | Start with No: The Negotiating Tools That the Pros Don't Want You to Know | Jim Camp | https://www.scribd.com/document/500916194/Start-With-No-The-Negotiating-Tools-That-the-Pros-Don-t-Want-You-to-Know | READABLE (book notes) | ~1,161 | NEW | Detailed chapter-by-chapter book notes, all chapters incl. conclusion + 33 rules: decision-based negotiation, dangers of neediness, Columbo effect ("be not okay"), mission & purpose, questions as fuel, pain, real budget (time/energy/money/emotion), shell game / real decision makers. The contrarian counterpoint to Getting to Yes — explicitly rejects win-win. |
+| 7 | Bargaining for Advantage: Negotiation Strategies for Reasonable People | G. Richard Shell | https://www.scribd.com/document/495907705/Bargaining-for-Advantage-Free-Summary-by-G-Richard-Shell | READABLE (summary) | ~565 | NEW | getAbstract summary (10 pp.): the six foundations (know yourself / goals / norms / relationships / their objectives / leverage), five styles (avoid / compromise / accommodate / compete / collaborate), process stages, openings & concessions, endgame. The academic (Wharton) complement to Voss/Camp tactics. |
+| 8 | The Pyramid Principle: Logic in Writing and Thinking | Barbara Minto | https://www.scribd.com/doc/265706740/The-Pyramid-Principle | READABLE (partial — 5-page excerpt/condensation) | ~428 | NEW | Real book text (pyramid structure, SCQA storyline, deduction / induction / abduction, logic trees, MECE) but only 5 pages — an excerpt/condensation, NOT the full book. Best paired with a fuller Minto source if one surfaces; otherwise teach as a short structured-thinking lesson labelled partial. Also useful: doc 493538647 (summary) and presentation 514132723 (storytelling deck) — not opened. |
+| 9 | Good to Great: Why Some Companies Make the Leap… and Others Don't | Jim Collins | https://www.scribd.com/document/253147341/Good-to-Great | READABLE (summary) | ~1,288 | NEW | Wisdom-in-a-Nutshell chapter-by-chapter summary: Level 5 Leadership, First Who Then What, Confront the Brutal Facts, Hedgehog Concept, Culture of Discipline, Technology Accelerators, Flywheel. The leadership canon's empirical core; first leadership book in the program (leadership was previously covered only via the Carnegie principles summary). |
+| 10 | Leaders Eat Last: Why Some Teams Pull Together and Others Don't | Simon Sinek | https://www.scribd.com/document/455084486/LEADERS-EAT-LAST | READABLE (summary/guide) | ~784 | NEW | Chapter-by-chapter guide, Parts 1–5 / Ch. 1–14+: Circle of Safety, EDSO chemicals (endorphins / dopamine / serotonin / oxytocin), cortisol & abstraction, leadership as service. Caution: the summariser inserts dissenting "My Note" asides (e.g. "I have to call BS on this one") — the reader must filter those out and teach Sinek, not the summariser. Alternate: FlashBooks summary 759264354, Paul Minors summary 375036608 — not opened. |
+| 11 | Start with Why: How Great Leaders Inspire Everyone to Take Action | Simon Sinek | https://www.scribd.com/document/492799767/Start-with-Why | READABLE (Blinkist summary) | ~495 | NEW | Blinkist summary ("The Power of Purpose in Leadership"): Golden Circle (Why/How/What), manipulation vs inspiration, limbic brain, Law of Diffusion (Rogers), losing the why. Pairs with #10 as the Sinek pair; assign #11 before #10 (Why before Circle of Safety). |
+| 12 | The 21 Irrefutable Laws of Leadership: Follow Them and People Will Follow You | John C. Maxwell | https://www.scribd.com/document/500271745/21-Irrefutable-Laws-of-Leadership-by-John-Maxwell | READABLE (summary) | ~360 | NEW | Two-column scanned summary covering all 21 laws (Lid, Influence, Process, Navigation, Addition, Solid Ground, Respect, Intuition, Magnetism, Connection, Inner Circle, Empowerment, Picture, Buy-In, Victory, Big Mo, Priorities, Sacrifice, Timing, Explosive Growth, Legacy). Short but complete as a law-by-law source. Alternate: SUCCESS summary 49973920 — not opened. |
+| 13 | Turn the Ship Around! A True Story of Turning Followers into Leaders | L. David Marquet | https://www.scribd.com/document/972434621/Turn-the-Ship-Around-PDF | READABLE (Bookey summary) | ~1,539 | NEW | Bookey chapter-by-chapter summary (Ch. 1 Starting Over, Ch. 2 Control, Ch. 3 Competence, Ch. 4 Clarity +): leader-leader model, "I intend to…", move authority to information, deliberate action, specify goals not methods. The empowerment/leadership case study; pairs with #9/#10. |
+
+## Best 5 to assign first
+1. **The Art of Strategy** (Dixit & Nalebuff, 235999518) — full book, 22,356 lines; the game-theory flagship the program has never had.
+2. **The Evolution of Cooperation** (Axelrod, 370678548) — full book, 11,709 lines; Tit-for-Tat + tournament simulation demos.
+3. **Crucial Conversations** (Patterson et al., 1062679837) — full 3rd-edition book, 4,493 lines; closes a THINKING3 gap with the complete dialogue framework.
+4. **Difficult Conversations** (Stone/Patton/Heen, 922597153) — full book, 4,223 lines; closes a THINKING3 gap; Harvard Negotiation Project companion to Getting to Yes.
+5. **Good to Great** (Collins, 253147341) — summary, 1,288 lines; Level 5 leadership + flywheel, the leadership canon's empirical core.
+
+Next in line: Start with No (#6, Camp's contrarian system), Getting Past No (#5, Ury's breakthrough sequel), Bargaining for Advantage (#7, Wharton foundations), Start with Why (#11) + Leaders Eat Last (#10) as the Sinek pair, 21 Laws (#12), Turn the Ship Around (#13), Pyramid Principle (#8, partial — short lesson or hold for a fuller source).
+
+## Do NOT assign separately (duplicates / alternates)
+- **Thinking Strategically** (Dixit & Nalebuff, 1991) — docs 487286879 (full text in search snippet) and 371378915 (50 pp., partial). This is the earlier edition of #1 (The Art of Strategy is its substantial revision, per the book's own preface). Assign #1 only.
+- **Crucial Conversations** alternate doc 975338267 ("Full Book Access" guide) — same book as #4, not opened; use #4.
+- **Difficult Conversations** 3rd-ed ebook listing doc 1035113883 — a sales listing, not opened; use #3.
+
+## Supplementary (not a book — assign only if a worker needs it)
+- **Persuasion 101** (doc 619130385) — a persuasion-techniques guide summarising Influence, Pre-Suasion, Made to Stick and Contagious in 10 points each. Useful as a companion while Pre-Suasion itself remains unfound; not a book lesson.
+
+## Gaps — searched, no standalone Scribd document surfaced (flag for the parent's signed-in Scribd internal search)
+- **Pre-Suasion** (Cialdini) — still no standalone doc (same as THINKING2/THINKING3); only mentions inside other docs. The 7th principle (Unity) is covered in the Persuasion 101 compendium above.
+- **The Signal and the Noise** (Nate Silver) — only list mentions + a Guardian article; no book doc.
+- **The Wisdom of Crowds** (James Surowiecki) — only citations/reviews/theses; no book doc.
+- **How to Measure Anything** (Douglas Hubbard) — only citations/mentions; no book doc.
+- **Bulletproof Problem Solving** (Conn & McLean) — only a citation in a student paper; no book doc.
+- **Co-opetition** (Brandenburger & Nalebuff) — only citations and framework cards (e.g. the Leadership Playbook doc 1097892927 covers the Value Net card); no book doc.
+- **Negotiation Genius** (Malhotra & Bazerman) and **3-D Negotiation** (Lax & Sebenius) — not searched this round (time); open for a follow-up scout.
+
+## Counts
+- Search queries run: 15 (game theory ×4, negotiation ×5, leadership ×4, forecasting/influence/problem-solving ×2 rounds of follow-ups)
+- Candidate docs opened and judged: **13**
+- READABLE (full book): **4** (#1, #2, #3, #4)
+- READABLE (summary / book notes): **8** (#5, #6, #7, #9, #10, #11, #12, #13)
+- READABLE (partial): **1** (#8, 5-page Minto excerpt)
+- METADATA-ONLY / NOT FOUND (of opened pages): **0**
+- NEW candidates: **13** (target 10–15 met)
+- Rate-limit hits (429): **0**

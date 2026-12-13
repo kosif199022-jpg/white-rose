@@ -1,0 +1,252 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "feedback_ready": true,
+    "complete": true,
+    "feedback_verified": true,
+    "facts": {
+      "total": 4,
+      "resolved": 4,
+      "open": 0,
+      "open_must": 0,
+      "stale_open": 0,
+      "evidence_missing": 0,
+      "resolution_rate": 1.0,
+      "sha256": "6fc7c666fde0395f774078ffe86d3c6feaef72bce3ce4a5dde06b9f378a71417"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "picture sha per item, stale counted"
+        },
+        {
+          "stage": "evidence",
+          "status": "covered",
+          "note": "changed picture / reason / duplicate target"
+        },
+        {
+          "stage": "open-blocks",
+          "status": "covered",
+          "note": "open must blocks, rest warns"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "rates, ages, near-duplicates"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG markers"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "feedback: 0 error(s), 0 warning(s), feedback_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 3,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "feedback-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the preview host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "feedback-open-must",
+        "severity": "error",
+        "message": "1 open must-fix item(s) block shipping",
+        "hint": "fix them or resolve with evidence",
+        "guarantee": "open-blocks"
+      },
+      {
+        "code": "feedback-open-items",
+        "severity": "warning",
+        "message": "2 open should/nice item(s) remain",
+        "hint": "resolve or consciously carry them",
+        "guarantee": "open-blocks"
+      },
+      {
+        "code": "feedback-evidence",
+        "severity": "error",
+        "message": "1 resolution(s) lack evidence (fixed without a changed picture, wontfix without a reason, or duplicate of nothing)",
+        "hint": "attach after_picture_sha / reason / duplicate_of",
+        "guarantee": "evidence"
+      },
+      {
+        "code": "feedback-stale-open",
+        "severity": "warning",
+        "message": "3 open item(s) were left on an older picture",
+        "hint": "re-check them against the current picture",
+        "guarantee": "pinned"
+      }
+    ],
+    "waived": [],
+    "feedback_ready": false,
+    "complete": true,
+    "feedback_verified": true,
+    "facts": {
+      "total": 4,
+      "resolved": 1,
+      "open": 3,
+      "open_must": 1,
+      "stale_open": 3,
+      "evidence_missing": 1,
+      "resolution_rate": 0.25,
+      "sha256": "5ab83088742d485e9476ca5b3ac29ec2f16a08a65a00465f207f0259f184b07a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "picture sha per item, stale counted"
+        },
+        {
+          "stage": "evidence",
+          "status": "covered",
+          "note": "changed picture / reason / duplicate target"
+        },
+        {
+          "stage": "open-blocks",
+          "status": "covered",
+          "note": "open must blocks, rest warns"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "rates, ages, near-duplicates"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG markers"
+        }
+      ]
+    },
+    "by_code": {
+      "feedback-licence": 1,
+      "feedback-open-must": 1,
+      "feedback-open-items": 1,
+      "feedback-evidence": 1,
+      "feedback-stale-open": 1
+    },
+    "text": "feedback: 3 error(s), 2 warning(s), feedback_ready=False — BLOCKED\n[feedback-licence] licence 'GPL-3.0' is not the declared MIT\n[feedback-open-must] 1 open must-fix item(s) block shipping\n[feedback-open-items] 2 open should/nice item(s) remain\n[feedback-evidence] 1 resolution(s) lack evidence (fixed without a changed picture, wontfix without a reason, or duplicate of nothing)\n[feedback-stale-open] 3 open item(s) were left on an older picture"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "feedback-open-items",
+        "severity": "warning",
+        "message": "1 open should/nice item(s) remain",
+        "hint": "resolve or consciously carry them",
+        "guarantee": "open-blocks"
+      }
+    ],
+    "waived": [],
+    "feedback_ready": true,
+    "complete": true,
+    "feedback_verified": true,
+    "facts": {
+      "total": 4,
+      "resolved": 3,
+      "open": 1,
+      "open_must": 0,
+      "stale_open": 0,
+      "evidence_missing": 0,
+      "resolution_rate": 0.75,
+      "sha256": "2f7569d6194a8fceb975e99185f3becbe452bdddf4fcc03ccb77a713118f9980"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pinned",
+        "evidence",
+        "open-blocks",
+        "measured",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "pinned",
+          "status": "covered",
+          "note": "picture sha per item, stale counted"
+        },
+        {
+          "stage": "evidence",
+          "status": "covered",
+          "note": "changed picture / reason / duplicate target"
+        },
+        {
+          "stage": "open-blocks",
+          "status": "covered",
+          "note": "open must blocks, rest warns"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "rates, ages, near-duplicates"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG markers"
+        }
+      ]
+    },
+    "by_code": {
+      "feedback-open-items": 1
+    },
+    "text": "feedback: 0 error(s), 1 warning(s), feedback_ready=True — SHIPS\n[feedback-open-items] 1 open should/nice item(s) remain"
+  }
+}

@@ -1,0 +1,4 @@
+clip step 0.000..4.000s keys chest,foot,forearm,head,pelvis,shin,spine,thigh,upper_arm drivers chest:sway,head:bob step clip
+chain arm reach 0.580 target-dist 0.564 end-error 0.012..0.124
+chain leg reach 1.080 target-dist 0.932 end-error 0.001..0.136
+contact foot 0.000..2.000s slide 0.000m/s min-height 0.001

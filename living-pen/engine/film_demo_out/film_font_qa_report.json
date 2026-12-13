@@ -1,0 +1,373 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "font_qa_ready": true,
+    "complete": true,
+    "font_qa_verified": true,
+    "facts": {
+      "required": 23,
+      "present": 23,
+      "missing": [],
+      "coverage": 1.0,
+      "features": [
+        "ccmp",
+        "curs",
+        "dnom",
+        "fina",
+        "init",
+        "kern",
+        "liga",
+        "locl",
+        "mark",
+        "medi",
+        "mkmk",
+        "numr",
+        "pnum",
+        "rlig",
+        "rtlm",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ],
+      "marks_in_text": 6,
+      "presentation_forms": [],
+      "family": "Amiri",
+      "units_per_em": 1000,
+      "num_glyphs": 6551,
+      "cmap_count": 1548
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and font declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "required codepoints measured"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "init/medi/fina + liga judged"
+        },
+        {
+          "stage": "marks",
+          "status": "covered",
+          "note": "mark/mkmk vs tashkeel in text"
+        },
+        {
+          "stage": "metrics",
+          "status": "covered",
+          "note": "upem/glyphs/cmap sanity"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "family match, job completed"
+        },
+        {
+          "stage": "probe",
+          "status": "covered",
+          "note": "font_qa_probe reads sfnt/cmap"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "setting the type is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "font_qa: 0 error(s), 0 warning(s), font_qa_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "font-qa-film-unnamed",
+        "severity": "error",
+        "message": "the film is not named",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "font-qa-font-undeclared",
+        "severity": "error",
+        "message": "font family/path not declared",
+        "hint": "declare font.family and font.path",
+        "guarantee": "declared"
+      },
+      {
+        "code": "font-qa-missing-glyphs",
+        "severity": "error",
+        "message": "6 required codepoint(s) have no glyph: U+0645, U+0647, U+064E, U+064F, U+0651, U+FDF2",
+        "hint": "pick a font covering the words, or fix the words",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "font-qa-presentation-forms",
+        "severity": "error",
+        "message": "source text uses presentation-form codepoints: U+FDF2",
+        "hint": "store logical-order Arabic, let shaping form it",
+        "guarantee": "shaping"
+      },
+      {
+        "code": "font-qa-shaping-features-missing",
+        "severity": "error",
+        "message": "shaping feature(s) missing: init, medi, fina — joins will break",
+        "hint": "use a properly shaped Arabic font",
+        "guarantee": "shaping"
+      },
+      {
+        "code": "font-qa-mark-features-missing",
+        "severity": "error",
+        "message": "text carries 3 tashkeel mark(s) but feature(s) missing: mark, mkmk",
+        "hint": "tashkeel needs mark/mkmk positioning",
+        "guarantee": "marks"
+      },
+      {
+        "code": "font-qa-output-failed",
+        "severity": "error",
+        "message": "the font QA job failed",
+        "hint": "fix the probe before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "font_qa_ready": false,
+    "complete": false,
+    "font_qa_verified": false,
+    "facts": {
+      "required": 9,
+      "present": 3,
+      "missing": [
+        "U+0645",
+        "U+0647",
+        "U+064E",
+        "U+064F",
+        "U+0651",
+        "U+FDF2"
+      ],
+      "coverage": 0.333333,
+      "features": [
+        "liga"
+      ],
+      "marks_in_text": 3,
+      "presentation_forms": [
+        "U+FDF2"
+      ],
+      "family": "Fake Arabic",
+      "units_per_em": 1000,
+      "num_glyphs": 120,
+      "cmap_count": 40
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and font declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "required codepoints measured"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "init/medi/fina + liga judged"
+        },
+        {
+          "stage": "marks",
+          "status": "covered",
+          "note": "mark/mkmk vs tashkeel in text"
+        },
+        {
+          "stage": "metrics",
+          "status": "covered",
+          "note": "upem/glyphs/cmap sanity"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "family match, job completed"
+        },
+        {
+          "stage": "probe",
+          "status": "covered",
+          "note": "font_qa_probe reads sfnt/cmap"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "setting the type is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "font-qa-film-unnamed": 1,
+      "font-qa-font-undeclared": 1,
+      "font-qa-missing-glyphs": 1,
+      "font-qa-presentation-forms": 1,
+      "font-qa-shaping-features-missing": 1,
+      "font-qa-mark-features-missing": 1,
+      "font-qa-output-failed": 1
+    },
+    "text": "font_qa: 7 error(s), 0 warning(s), font_qa_ready=False — BLOCKED\n[font-qa-film-unnamed] the film is not named\n[font-qa-font-undeclared] font family/path not declared\n[font-qa-missing-glyphs] 6 required codepoint(s) have no glyph: U+0645, U+0647, U+064E, U+064F, U+0651, U+FDF2\n[font-qa-presentation-forms] source text uses presentation-form codepoints: U+FDF2\n[font-qa-shaping-features-missing] shaping feature(s) missing: init, medi, fina — joins will break\n[font-qa-mark-features-missing] text carries 3 tashkeel mark(s) but feature(s) missing: mark, mkmk\n[font-qa-output-failed] the font QA job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "font-qa-no-ligatures",
+        "severity": "warning",
+        "message": "no liga feature: lam-alef will not ligate",
+        "hint": "prefer a font with liga for dua typography",
+        "guarantee": "shaping"
+      },
+      {
+        "code": "font-qa-family-mismatch",
+        "severity": "warning",
+        "message": "declared family 'Amiri Bold', measured 'Amiri'",
+        "hint": "declare the font actually probed",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "font_qa_ready": false,
+    "complete": true,
+    "font_qa_verified": false,
+    "facts": {
+      "required": 23,
+      "present": 23,
+      "missing": [],
+      "coverage": 1.0,
+      "features": [
+        "ccmp",
+        "curs",
+        "dnom",
+        "fina",
+        "init",
+        "kern",
+        "locl",
+        "mark",
+        "medi",
+        "mkmk",
+        "numr",
+        "pnum",
+        "rlig",
+        "rtlm",
+        "ss01",
+        "ss02",
+        "ss03",
+        "ss04",
+        "ss05",
+        "ss06",
+        "ss07",
+        "ss08"
+      ],
+      "marks_in_text": 6,
+      "presentation_forms": [],
+      "family": "Amiri",
+      "units_per_em": 1000,
+      "num_glyphs": 6551,
+      "cmap_count": 1548
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "shaping",
+        "marks",
+        "metrics",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and font declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "required codepoints measured"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "init/medi/fina + liga judged"
+        },
+        {
+          "stage": "marks",
+          "status": "covered",
+          "note": "mark/mkmk vs tashkeel in text"
+        },
+        {
+          "stage": "metrics",
+          "status": "covered",
+          "note": "upem/glyphs/cmap sanity"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "family match, job completed"
+        },
+        {
+          "stage": "probe",
+          "status": "covered",
+          "note": "font_qa_probe reads sfnt/cmap"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "setting the type is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "font-qa-no-ligatures": 1,
+      "font-qa-family-mismatch": 1
+    },
+    "text": "font_qa: 0 error(s), 2 warning(s), font_qa_ready=False — SHIPS\n[font-qa-no-ligatures] no liga feature: lam-alef will not ligate\n[font-qa-family-mismatch] declared family 'Amiri Bold', measured 'Amiri'"
+  }
+}

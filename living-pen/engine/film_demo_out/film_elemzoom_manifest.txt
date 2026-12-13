@@ -1,0 +1,8 @@
+# elemzoom dawn-demo 14.000s 420 frames 3 regions 3 elements 3 clicks zoom 39% max 2.10x contained 100% captions 100% sha 167f05f4e56dd8ac
+element search-box Search box 520x90+600+220 conf 0.97 fit 2.17x scale 2.17x
+element export-btn Export button 520x110+1150+760 conf 0.95 fit 2.17x scale 2.17x
+element caption-field Caption field 640x120+420+620 conf 0.93 fit 1.76x scale 1.76x
+region zoom-1 1.400..3.200 search-box Search box clicks 1
+region zoom-2 5.900..7.700 export-btn Export button clicks 1
+region zoom-3 9.900..11.700 caption-field Caption field clicks 1
+camera travel 2151px peak 1506px/s hold frames 57 zoom frames 265

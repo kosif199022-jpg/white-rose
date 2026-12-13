@@ -1,0 +1,294 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "text_path_ready": true,
+    "complete": true,
+    "text_path_verified": true,
+    "facts": {
+      "word_count": 5,
+      "path_length_px": 974.63,
+      "text_width_px": 501.85,
+      "overflow_px": 0.0,
+      "coverage": 0.5149,
+      "max_angle_deg": 21.07,
+      "max_turn_deg": 12.32,
+      "direction": "rtl",
+      "sha256": "d7481f085c220b2c1fcd40b6f2aec870deb22cb62e741b1c4faf2a78a32af6b2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fit",
+        "spacing",
+        "angle",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and path declared"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "arc-length fit, overflow measured"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "no overlap, coverage bound"
+        },
+        {
+          "stage": "angle",
+          "status": "covered",
+          "note": "tangent and turn bounds"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "whole words, shaping intact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "placement sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rotated word sprites downstream"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "text_path: 0 error(s), 0 warning(s), text_path_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "text-path-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "text-path-path-undeclared",
+        "severity": "error",
+        "message": "path source not declared",
+        "hint": "declare source.path",
+        "guarantee": "declared"
+      },
+      {
+        "code": "text-path-overflow",
+        "severity": "error",
+        "message": "text overflows the path by 220.0 px",
+        "hint": "shorten text, shrink font, or lengthen path",
+        "guarantee": "fit"
+      },
+      {
+        "code": "text-path-angle-steep",
+        "severity": "error",
+        "message": "max tangent angle 80.0 deg is unreadable",
+        "hint": "flatten the path where words sit",
+        "guarantee": "angle"
+      },
+      {
+        "code": "text-path-turn-sharp",
+        "severity": "error",
+        "message": "angle jumps 70.0 deg between words",
+        "hint": "smooth the path curve",
+        "guarantee": "angle"
+      },
+      {
+        "code": "text-path-verbatim-mismatch",
+        "severity": "error",
+        "message": "placed words are not the declared words exactly",
+        "hint": "ship the owner's words verbatim",
+        "guarantee": "verbatim"
+      },
+      {
+        "code": "text-path-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin the placements",
+        "hint": "pin the exact layout shipped",
+        "guarantee": "output"
+      },
+      {
+        "code": "text-path-output-failed",
+        "severity": "error",
+        "message": "the text-on-path layout failed",
+        "hint": "fix the layout before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "text_path_ready": false,
+    "complete": false,
+    "text_path_verified": false,
+    "facts": {
+      "word_count": 5,
+      "path_length_px": 300.0,
+      "text_width_px": 520.0,
+      "overflow_px": 220.0,
+      "coverage": 1.73,
+      "max_angle_deg": 80.0,
+      "max_turn_deg": 70.0,
+      "direction": "rtl",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fit",
+        "spacing",
+        "angle",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and path declared"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "arc-length fit, overflow measured"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "no overlap, coverage bound"
+        },
+        {
+          "stage": "angle",
+          "status": "covered",
+          "note": "tangent and turn bounds"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "whole words, shaping intact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "placement sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rotated word sprites downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "text-path-film-undeclared": 1,
+      "text-path-path-undeclared": 1,
+      "text-path-overflow": 1,
+      "text-path-angle-steep": 1,
+      "text-path-turn-sharp": 1,
+      "text-path-verbatim-mismatch": 1,
+      "text-path-sha-mismatch": 1,
+      "text-path-output-failed": 1
+    },
+    "text": "text_path: 8 error(s), 0 warning(s), text_path_ready=False — BLOCKED\n[text-path-film-undeclared] film name not declared\n[text-path-path-undeclared] path source not declared\n[text-path-overflow] text overflows the path by 220.0 px\n[text-path-angle-steep] max tangent angle 80.0 deg is unreadable\n[text-path-turn-sharp] angle jumps 70.0 deg between words\n[text-path-verbatim-mismatch] placed words are not the declared words exactly\n[text-path-sha-mismatch] sha256 does not pin the placements\n[text-path-output-failed] the text-on-path layout failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "text-path-coverage-tight",
+        "severity": "warning",
+        "message": "text covers 94% of the path",
+        "hint": "leave breathing room at both ends",
+        "guarantee": "spacing"
+      }
+    ],
+    "waived": [],
+    "text_path_ready": false,
+    "complete": true,
+    "text_path_verified": false,
+    "facts": {
+      "word_count": 5,
+      "path_length_px": 536.68,
+      "text_width_px": 501.85,
+      "overflow_px": 0.0,
+      "coverage": 0.9351,
+      "max_angle_deg": 18.86,
+      "max_turn_deg": 12.65,
+      "direction": "rtl",
+      "sha256": "bac0e8422d2b2c4296b5231570e4628ba3567875df7b74990e80acbcd4fa69fe"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "fit",
+        "spacing",
+        "angle",
+        "verbatim",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, words and path declared"
+        },
+        {
+          "stage": "fit",
+          "status": "covered",
+          "note": "arc-length fit, overflow measured"
+        },
+        {
+          "stage": "spacing",
+          "status": "covered",
+          "note": "no overlap, coverage bound"
+        },
+        {
+          "stage": "angle",
+          "status": "covered",
+          "note": "tangent and turn bounds"
+        },
+        {
+          "stage": "verbatim",
+          "status": "covered",
+          "note": "whole words, shaping intact"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "placement sha256 pinned"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "rotated word sprites downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "text-path-coverage-tight": 1
+    },
+    "text": "text_path: 0 error(s), 1 warning(s), text_path_ready=False — SHIPS\n[text-path-coverage-tight] text covers 94% of the path"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "title": "schedule-demo",
+  "duration_s": 6.0,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "sc1",
+      "label": "kitchen arrival",
+      "location": "house",
+      "int_ext": "INT",
+      "day_night": "DAY",
+      "pages_eighths": 16,
+      "pages": 2.0,
+      "cast": [
+        "lead",
+        "partner"
+      ],
+      "est_hours": 3.0,
+      "scheduled_day": "d1",
+      "sequence": 1
+    },
+    {
+      "id": "sc2",
+      "label": "house search",
+      "location": "house",
+      "int_ext": "INT",
+      "day_night": "DAY",
+      "pages_eighths": 12,
+      "pages": 1.5,
+      "cast": [
+        "lead"
+      ],
+      "est_hours": 2.0,
+      "scheduled_day": "d1",
+      "sequence": 2
+    },
+    {
+      "id": "sc3",
+      "label": "street chase",
+      "location": "street",
+      "int_ext": "EXT",
+      "day_night": "DAY",
+      "pages_eighths": 20,
+      "pages": 2.5,
+      "cast": [
+        "lead",
+        "support"
+      ],
+      "est_hours": 4.0,
+      "scheduled_day": "d1",
+      "sequence": 3
+    },
+    {
+      "id": "sc4",
+      "label": "street meeting",
+      "location": "street",
+      "int_ext": "EXT",
+      "day_night": "NIGHT",
+      "pages_eighths": 8,
+      "pages": 1.0,
+      "cast": [
+        "partner",
+        "support"
+      ],
+      "est_hours": 2.0,
+      "scheduled_day": "d2",
+      "sequence": 1
+    },
+    {
+      "id": "sc5",
+      "label": "office reveal",
+      "location": "office",
+      "int_ext": "INT",
+      "day_night": "DAY",
+      "pages_eighths": 24,
+      "pages": 3.0,
+      "cast": [
+        "lead",
+        "partner",
+        "support"
+      ],
+      "est_hours": 5.0,
+      "scheduled_day": "d2",
+      "sequence": 2
+    },
+    {
+      "id": "sc6",
+      "label": "office farewell",
+      "location": "office",
+      "int_ext": "INT",
+      "day_night": "NIGHT",
+      "pages_eighths": 16,
+      "pages": 2.0,
+      "cast": [
+        "lead",
+        "partner"
+      ],
+      "est_hours": 3.0,
+      "scheduled_day": "d3",
+      "sequence": 1
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "label": "day one",
+      "index": 0,
+      "capacity_hours": 10.0,
+      "start_hour": 7.0,
+      "scenes": [
+        "sc1",
+        "sc2",
+        "sc3"
+      ],
+      "strips": [
+        {
+          "scene": "sc1",
+          "sequence": 1
+        },
+        {
+          "scene": "sc2",
+          "sequence": 2
+        },
+        {
+          "scene": "sc3",
+          "sequence": 3
+        }
+      ],
+      "pages_eighths": 48,
+      "pages": 6.0,
+      "est_hours": 9.0,
+      "remaining_hours": 1.0,
+      "over_hours": 0.0,
+      "utilisation": 0.9,
+      "moves": 1,
+      "cross_day_move": 0,
+      "locations": [
+        "house",
+        "street"
+      ],
+      "day_scenes": 3,
+      "night_scenes": 0,
+      "int_scenes": 2,
+      "ext_scenes": 1,
+      "cast": [
+        "lead",
+        "partner",
+        "support"
+      ],
+      "wrap_hour": 16.0
+    },
+    {
+      "id": "d2",
+      "label": "day two",
+      "index": 1,
+      "capacity_hours": 10.0,
+      "start_hour": 7.0,
+      "scenes": [
+        "sc4",
+        "sc5"
+      ],
+      "strips": [
+        {
+          "scene": "sc4",
+          "sequence": 1
+        },
+        {
+          "scene": "sc5",
+          "sequence": 2
+        }
+      ],
+      "pages_eighths": 32,
+      "pages": 4.0,
+      "est_hours": 7.0,
+      "remaining_hours": 3.0,
+      "over_hours": 0.0,
+      "utilisation": 0.7,
+      "moves": 1,
+      "cross_day_move": 0,
+      "locations": [
+        "office",
+        "street"
+      ],
+      "day_scenes": 1,
+      "night_scenes": 1,
+      "int_scenes": 1,
+      "ext_scenes": 1,
+      "cast": [
+        "lead",
+        "partner",
+        "support"
+      ],
+      "wrap_hour": 14.0
+    },
+    {
+      "id": "d3",
+      "label": "day three",
+      "index": 2,
+      "capacity_hours": 8.0,
+      "start_hour": 8.0,
+      "scenes": [
+        "sc6"
+      ],
+      "strips": [
+        {
+          "scene": "sc6",
+          "sequence": 1
+        }
+      ],
+      "pages_eighths": 16,
+      "pages": 2.0,
+      "est_hours": 3.0,
+      "remaining_hours": 5.0,
+      "over_hours": 0.0,
+      "utilisation": 0.375,
+      "moves": 0,
+      "cross_day_move": 0,
+      "locations": [
+        "office"
+      ],
+      "day_scenes": 0,
+      "night_scenes": 1,
+      "int_scenes": 1,
+      "ext_scenes": 0,
+      "cast": [
+        "lead",
+        "partner"
+      ],
+      "wrap_hour": 11.0
+    }
+  ],
+  "strips": [
+    {
+      "scene": "sc1",
+      "day": "d1",
+      "sequence": 1
+    },
+    {
+      "scene": "sc2",
+      "day": "d1",
+      "sequence": 2
+    },
+    {
+      "scene": "sc3",
+      "day": "d1",
+      "sequence": 3
+    },
+    {
+      "scene": "sc4",
+      "day": "d2",
+      "sequence": 1
+    },
+    {
+      "scene": "sc5",
+      "day": "d2",
+      "sequence": 2
+    },
+    {
+      "scene": "sc6",
+      "day": "d3",
+      "sequence": 1
+    }
+  ],
+  "cast": [
+    {
+      "id": "lead",
+      "label": "lead role"
+    },
+    {
+      "id": "partner",
+      "label": "partner role"
+    },
+    {
+      "id": "support",
+      "label": "support role"
+    }
+  ],
+  "dod": [
+    {
+      "id": "lead",
+      "label": "lead role",
+      "first_day": "d1",
+      "last_day": "d3",
+      "first_index": 0,
+      "last_index": 2,
+      "work_days": 3,
+      "work_day_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "hold_days": 0,
+      "span_days": 3,
+      "scenes": 5
+    },
+    {
+      "id": "partner",
+      "label": "partner role",
+      "first_day": "d1",
+      "last_day": "d3",
+      "first_index": 0,
+      "last_index": 2,
+      "work_days": 3,
+      "work_day_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "hold_days": 0,
+      "span_days": 3,
+      "scenes": 4
+    },
+    {
+      "id": "support",
+      "label": "support role",
+      "first_day": "d1",
+      "last_day": "d2",
+      "first_index": 0,
+      "last_index": 1,
+      "work_days": 2,
+      "work_day_ids": [
+        "d1",
+        "d2"
+      ],
+      "hold_days": 0,
+      "span_days": 2,
+      "scenes": 3
+    }
+  ],
+  "turnarounds": [
+    {
+      "from_day": "d1",
+      "to_day": "d2",
+      "hours": 15.0
+    },
+    {
+      "from_day": "d2",
+      "to_day": "d3",
+      "hours": 18.0
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "text": "the schedule opens at house",
+      "words_per_s": 1.666667
+    },
+    {
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "text": "then office farewell closes",
+      "words_per_s": 1.333333
+    }
+  ],
+  "stats": {
+    "scenes": 6,
+    "days": 3,
+    "strips": 6,
+    "cast": 3,
+    "total_frames": 144,
+    "pages_eighths": 96,
+    "total_pages": 12.0,
+    "scheduled_pages": 12.0,
+    "total_hours": 19.0,
+    "capacity_hours": 28.0,
+    "company_moves": 2,
+    "day_scenes": 4,
+    "night_scenes": 2,
+    "min_turnaround": 15.0,
+    "max_hold_days": 0,
+    "bad_scenes": [],
+    "bad_days": [],
+    "bad_cast": [],
+    "bad_strips": [],
+    "duplicate_scenes": [],
+    "duplicate_days": [],
+    "duplicate_cast": [],
+    "unknown_scenes": [],
+    "unknown_days": [],
+    "unknown_cast": [],
+    "double_scheduled": [],
+    "unscheduled": [],
+    "over_capacity": [],
+    "turnaround_short": [],
+    "timeline_outside": [],
+    "company_move_heavy": [],
+    "night_heavy": [],
+    "long_hold": [],
+    "tight_capacity": [],
+    "empty_days": [],
+    "unused": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_scenes": false,
+    "no_days": false,
+    "no_strips": false
+  },
+  "sha256": "1ecf9c549dce48fbec9274173f3863bab4ca261869ba2fbca266c4b7127ef0e7"
+}

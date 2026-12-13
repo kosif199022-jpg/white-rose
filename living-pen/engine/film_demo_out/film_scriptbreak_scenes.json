@@ -1,0 +1,554 @@
+{
+  "title": "scriptbreak-demo",
+  "duration_s": 12.0,
+  "scenes": 6,
+  "total_pages": 17.0,
+  "total_eighths": 136.0,
+  "int_ext_mix": {
+    "EXT": 4,
+    "INT": 2
+  },
+  "day_night_mix": {
+    "DAWN": 1,
+    "DAY": 4,
+    "DUSK": 1
+  },
+  "category_counts": {
+    "background": 3,
+    "prop": 5,
+    "set_dressing": 1,
+    "vehicle": 2,
+    "vfx": 1,
+    "wardrobe": 3
+  },
+  "no_coverage": [],
+  "sha256": "a47251f995a8b07f45ca74b8f1ef456f1405b7abe44836859d23f50815d9928e",
+  "scene_rows": [
+    {
+      "id": "s1",
+      "label": "dawn arrival",
+      "index": 0,
+      "int_ext": "EXT",
+      "location": "river_bank",
+      "day_night": "DAWN",
+      "slugline": "EXT. river_bank - DAWN",
+      "pages": 2.5,
+      "eighths": 20.0,
+      "cast": [
+        "ana",
+        "omar"
+      ],
+      "elements": [
+        {
+          "id": "brass_key",
+          "category": "prop",
+          "label": "brass key",
+          "evidence": "Ana lifts the brass key",
+          "hero": true
+        },
+        {
+          "id": "rain_coat",
+          "category": "wardrobe",
+          "label": "rain coat",
+          "evidence": "her rain coat drips",
+          "hero": false
+        },
+        {
+          "id": "river_mist",
+          "category": "background",
+          "label": "river mist",
+          "evidence": "mist over the river",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c1",
+        "c2"
+      ],
+      "coverage_count": 2
+    },
+    {
+      "id": "s2",
+      "label": "river crossing",
+      "index": 1,
+      "int_ext": "EXT",
+      "location": "river_bank",
+      "day_night": "DAY",
+      "slugline": "EXT. river_bank - DAY",
+      "pages": 3.0,
+      "eighths": 24.0,
+      "cast": [
+        "ana"
+      ],
+      "elements": [
+        {
+          "id": "rowboat",
+          "category": "vehicle",
+          "label": "rowboat",
+          "evidence": "the rowboat pushes off",
+          "hero": false
+        },
+        {
+          "id": "rising_water",
+          "category": "vfx",
+          "label": "rising water",
+          "evidence": "water rises fast",
+          "hero": false
+        },
+        {
+          "id": "brass_key",
+          "category": "prop",
+          "label": "brass key",
+          "evidence": "key clenched in her fist",
+          "hero": true
+        }
+      ],
+      "coverage_ids": [
+        "c3"
+      ],
+      "coverage_count": 1
+    },
+    {
+      "id": "s3",
+      "label": "market chase",
+      "index": 2,
+      "int_ext": "EXT",
+      "location": "market",
+      "day_night": "DAY",
+      "slugline": "EXT. market - DAY",
+      "pages": 4.0,
+      "eighths": 32.0,
+      "cast": [
+        "omar",
+        "layla"
+      ],
+      "elements": [
+        {
+          "id": "market_shawl",
+          "category": "wardrobe",
+          "label": "market shawl",
+          "evidence": "shawl snags on a hook",
+          "hero": false
+        },
+        {
+          "id": "market_crowd",
+          "category": "background",
+          "label": "market crowd",
+          "evidence": "crowd parts",
+          "hero": false
+        },
+        {
+          "id": "hand_cart",
+          "category": "vehicle",
+          "label": "hand cart",
+          "evidence": "cart tips over",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c4",
+        "c5"
+      ],
+      "coverage_count": 2
+    },
+    {
+      "id": "s4",
+      "label": "stall bargain",
+      "index": 3,
+      "int_ext": "INT",
+      "location": "market",
+      "day_night": "DAY",
+      "slugline": "INT. market - DAY",
+      "pages": 2.0,
+      "eighths": 16.0,
+      "cast": [
+        "layla"
+      ],
+      "elements": [
+        {
+          "id": "ledger",
+          "category": "prop",
+          "label": "ledger",
+          "evidence": "ledger slams shut",
+          "hero": false
+        },
+        {
+          "id": "stall",
+          "category": "set_dressing",
+          "label": "stall",
+          "evidence": "stall awning flaps",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c6"
+      ],
+      "coverage_count": 1
+    },
+    {
+      "id": "s5",
+      "label": "garden tea",
+      "index": 4,
+      "int_ext": "INT",
+      "location": "garden_house",
+      "day_night": "DAY",
+      "slugline": "INT. garden_house - DAY",
+      "pages": 2.5,
+      "eighths": 20.0,
+      "cast": [
+        "ana",
+        "layla"
+      ],
+      "elements": [
+        {
+          "id": "teapot",
+          "category": "prop",
+          "label": "teapot",
+          "evidence": "teapot steams",
+          "hero": false
+        },
+        {
+          "id": "garden_dress",
+          "category": "wardrobe",
+          "label": "garden dress",
+          "evidence": "dress hem in the dew",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c7"
+      ],
+      "coverage_count": 1
+    },
+    {
+      "id": "s6",
+      "label": "sunset farewell",
+      "index": 5,
+      "int_ext": "EXT",
+      "location": "garden_house",
+      "day_night": "DUSK",
+      "slugline": "EXT. garden_house - DUSK",
+      "pages": 3.0,
+      "eighths": 24.0,
+      "cast": [
+        "ana",
+        "layla"
+      ],
+      "elements": [
+        {
+          "id": "brass_key",
+          "category": "prop",
+          "label": "brass key",
+          "evidence": "she returns the key",
+          "hero": true
+        },
+        {
+          "id": "sunset",
+          "category": "background",
+          "label": "sunset",
+          "evidence": "sun drops behind hedge",
+          "hero": false
+        }
+      ],
+      "coverage_ids": [
+        "c8",
+        "c9"
+      ],
+      "coverage_count": 2
+    }
+  ],
+  "lanes": [
+    {
+      "id": "ana",
+      "label": "Ana lead",
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "scene_count": 4,
+      "first": "s1",
+      "last": "s6",
+      "span": 6,
+      "gaps": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "omar",
+      "label": "Omar second",
+      "scene_ids": [
+        "s1",
+        "s3"
+      ],
+      "scene_count": 2,
+      "first": "s1",
+      "last": "s3",
+      "span": 3,
+      "gaps": [
+        "s2"
+      ]
+    },
+    {
+      "id": "layla",
+      "label": "Layla third",
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "scene_count": 4,
+      "first": "s3",
+      "last": "s6",
+      "span": 4,
+      "gaps": []
+    }
+  ],
+  "element_rows": [
+    {
+      "id": "market_crowd",
+      "category": "background",
+      "label": "market crowd",
+      "hero": false,
+      "scene_ids": [
+        "s3"
+      ]
+    },
+    {
+      "id": "river_mist",
+      "category": "background",
+      "label": "river mist",
+      "hero": false,
+      "scene_ids": [
+        "s1"
+      ]
+    },
+    {
+      "id": "sunset",
+      "category": "background",
+      "label": "sunset",
+      "hero": false,
+      "scene_ids": [
+        "s6"
+      ]
+    },
+    {
+      "id": "brass_key",
+      "category": "prop",
+      "label": "brass key",
+      "hero": true,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s6"
+      ]
+    },
+    {
+      "id": "ledger",
+      "category": "prop",
+      "label": "ledger",
+      "hero": false,
+      "scene_ids": [
+        "s4"
+      ]
+    },
+    {
+      "id": "teapot",
+      "category": "prop",
+      "label": "teapot",
+      "hero": false,
+      "scene_ids": [
+        "s5"
+      ]
+    },
+    {
+      "id": "stall",
+      "category": "set_dressing",
+      "label": "stall",
+      "hero": false,
+      "scene_ids": [
+        "s4"
+      ]
+    },
+    {
+      "id": "hand_cart",
+      "category": "vehicle",
+      "label": "hand cart",
+      "hero": false,
+      "scene_ids": [
+        "s3"
+      ]
+    },
+    {
+      "id": "rowboat",
+      "category": "vehicle",
+      "label": "rowboat",
+      "hero": false,
+      "scene_ids": [
+        "s2"
+      ]
+    },
+    {
+      "id": "rising_water",
+      "category": "vfx",
+      "label": "rising water",
+      "hero": false,
+      "scene_ids": [
+        "s2"
+      ]
+    },
+    {
+      "id": "garden_dress",
+      "category": "wardrobe",
+      "label": "garden dress",
+      "hero": false,
+      "scene_ids": [
+        "s5"
+      ]
+    },
+    {
+      "id": "market_shawl",
+      "category": "wardrobe",
+      "label": "market shawl",
+      "hero": false,
+      "scene_ids": [
+        "s3"
+      ]
+    },
+    {
+      "id": "rain_coat",
+      "category": "wardrobe",
+      "label": "rain coat",
+      "hero": false,
+      "scene_ids": [
+        "s1"
+      ]
+    }
+  ],
+  "bibles": {
+    "characters": {
+      "declared": 3,
+      "with_bible": [
+        "ana",
+        "omar",
+        "layla"
+      ],
+      "without_bible": [],
+      "used": [
+        "ana",
+        "omar",
+        "layla"
+      ],
+      "used_without_bible": [],
+      "unused_bible": [],
+      "unused": []
+    },
+    "locations": {
+      "declared": 3,
+      "with_bible": [
+        "river_bank",
+        "market",
+        "garden_house"
+      ],
+      "without_bible": [],
+      "used": [
+        "river_bank",
+        "market",
+        "garden_house"
+      ],
+      "used_without_bible": [],
+      "unused_bible": [],
+      "unused": []
+    },
+    "hero_props": {
+      "declared": 1,
+      "with_bible": [
+        "brass_key"
+      ],
+      "without_bible": [],
+      "used": [
+        "brass_key"
+      ],
+      "used_without_bible": [],
+      "unused_bible": [],
+      "unused": []
+    }
+  },
+  "coverage_rows": [
+    {
+      "id": "c1",
+      "label": "s1 wide",
+      "scene": "s1",
+      "source": "script",
+      "shot": "wide",
+      "elements": []
+    },
+    {
+      "id": "c2",
+      "label": "s1 key close",
+      "scene": "s1",
+      "source": "starter",
+      "shot": "close-up",
+      "elements": []
+    },
+    {
+      "id": "c3",
+      "label": "s2 boat wide",
+      "scene": "s2",
+      "source": "script",
+      "shot": "wide",
+      "elements": []
+    },
+    {
+      "id": "c4",
+      "label": "s3 chase tracking",
+      "scene": "s3",
+      "source": "script",
+      "shot": "tracking",
+      "elements": []
+    },
+    {
+      "id": "c5",
+      "label": "s3 crowd insert",
+      "scene": "s3",
+      "source": "starter",
+      "shot": "insert",
+      "elements": []
+    },
+    {
+      "id": "c6",
+      "label": "s4 bargain two-shot",
+      "scene": "s4",
+      "source": "script",
+      "shot": "two-shot",
+      "elements": []
+    },
+    {
+      "id": "c7",
+      "label": "s5 tea close",
+      "scene": "s5",
+      "source": "script",
+      "shot": "close-up",
+      "elements": []
+    },
+    {
+      "id": "c8",
+      "label": "s6 farewell wide",
+      "scene": "s6",
+      "source": "script",
+      "shot": "wide",
+      "elements": []
+    },
+    {
+      "id": "c9",
+      "label": "s6 key insert",
+      "scene": "s6",
+      "source": "starter",
+      "shot": "insert",
+      "elements": []
+    }
+  ]
+}

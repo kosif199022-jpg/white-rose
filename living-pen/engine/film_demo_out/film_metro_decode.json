@@ -1,0 +1,96 @@
+{
+  "model": "Metro-ASR-Small",
+  "mode": "beam",
+  "beam_width": 8,
+  "alpha": 0.5,
+  "beta": 0.0,
+  "frame_seconds": 0.04,
+  "frame_count": 15,
+  "duration_s": 0.6,
+  "tokens": [
+    "اللهم",
+    "اشرح",
+    "لي",
+    "صدري",
+    "ok"
+  ],
+  "text": "اللهم اشرح لي صدري ok",
+  "greedy_text": "اللهم اشرح لي صدري ok",
+  "lm_changed": false,
+  "spans": [
+    {
+      "token": "اللهم",
+      "script": "ar",
+      "start_frame": 0,
+      "end_frame": 1,
+      "start_s": 0.0,
+      "end_s": 0.08
+    },
+    {
+      "token": "اشرح",
+      "script": "ar",
+      "start_frame": 3,
+      "end_frame": 4,
+      "start_s": 0.12,
+      "end_s": 0.2
+    },
+    {
+      "token": "لي",
+      "script": "ar",
+      "start_frame": 6,
+      "end_frame": 7,
+      "start_s": 0.24,
+      "end_s": 0.32
+    },
+    {
+      "token": "صدري",
+      "script": "ar",
+      "start_frame": 9,
+      "end_frame": 10,
+      "start_s": 0.36,
+      "end_s": 0.44
+    },
+    {
+      "token": "ok",
+      "script": "latin",
+      "start_frame": 12,
+      "end_frame": 13,
+      "start_s": 0.48,
+      "end_s": 0.56
+    }
+  ],
+  "token_count": 5,
+  "arabic_tokens": 4,
+  "latin_tokens": 1,
+  "latin_share": 0.2,
+  "code_switches": 1,
+  "acoustic_score": -17.5554,
+  "lm_score": -2.8,
+  "total_score": -18.9554,
+  "beam_final": 8,
+  "language_head": {
+    "name": "dua-eg-5gram",
+    "domain": "dua",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "order": 5
+  },
+  "swap": {
+    "from": {
+      "name": "general-eg-5gram",
+      "domain": "general",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "order": 5
+    },
+    "to": {
+      "name": "dua-eg-5gram",
+      "domain": "dua",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "order": 5
+    },
+    "acoustic_sha256": "ae1105fa74bdda9ff5edcf5e6c16a13e8ecf6ef38aa288d776f2631c72bafd80",
+    "head_changed": true
+  },
+  "acoustic_sha256": "ae1105fa74bdda9ff5edcf5e6c16a13e8ecf6ef38aa288d776f2631c72bafd80",
+  "weights_embedded": false,
+  "sha256": "b963084648ef20c9d74751582801717f482a797e88134c49b90e6845c49f48b0"
+}

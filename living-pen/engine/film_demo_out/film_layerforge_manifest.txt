@@ -1,0 +1,19 @@
+# layerforge dawn-demo canvas 1000x1000 8.000s 7 layers 7 parameters 3 poses coverage 51% captions 100% sha 864c19aee15cba91
+layer hair-back z0 hair_back bbox [200.0, 80.0, 600.0, 700.0] parent - conf 0.95 inpaint
+layer body z1 body bbox [300.0, 650.0, 400.0, 350.0] parent - conf 0.97
+layer face z2 face bbox [300.0, 150.0, 400.0, 450.0] parent body conf 0.98
+layer eye-left z5 eye_left bbox [360.0, 320.0, 80.0, 40.0] parent face conf 0.96
+layer eye-right z6 eye_right bbox [560.0, 320.0, 80.0, 40.0] parent face conf 0.96
+layer mouth z7 mouth bbox [450.0, 480.0, 100.0, 40.0] parent face conf 0.94
+layer hair-front z8 hair_front bbox [280.0, 90.0, 440.0, 220.0] parent face conf 0.93
+parameter angle_x -30..30 default 0
+parameter angle_y -20..20 default 0
+parameter eye_open 0..1 default 1
+parameter mouth_open 0..1 default 0
+parameter hair_sway -1..1 default 0
+parameter breath 0..1 default 0
+parameter gaze_x -1..1 default 0
+pose neutral at 0.000s values {}
+pose speak at 4.000s values {'angle_x': 30.0, 'hair_sway': 1.0, 'mouth_open': 1.0}
+pose rest at 8.000s values {}
+missing none symmetry 0.0px mouth 0.0px clamped none

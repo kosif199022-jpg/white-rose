@@ -1,0 +1,329 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "bonedry_ready": true,
+    "complete": true,
+    "bonedry_verified": true,
+    "facts": {
+      "bones": 9,
+      "chains": 2,
+      "clips": 1,
+      "frames": 25,
+      "sha256": "5820a1cc0389d9e2a380180059b04b6078958591bf4623789bdf0c3ff5916c12"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "clips",
+        "kinematics",
+        "chains",
+        "contacts",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "parents, lengths, rest, limits, cycles"
+        },
+        {
+          "stage": "clips",
+          "status": "covered",
+          "note": "eased keys, sway/bob drivers, conflicts"
+        },
+        {
+          "stage": "kinematics",
+          "status": "covered",
+          "note": "per-frame FK joints, limit violations"
+        },
+        {
+          "stage": "chains",
+          "status": "covered",
+          "note": "parent-linked IK reach, end error"
+        },
+        {
+          "stage": "contacts",
+          "status": "covered",
+          "note": "planted-foot slide, floating contact"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "bonedry: 0 error(s), 0 warning(s), bonedry_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "bonedry-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (wrong-nebula/bonedry MIT per listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "bonedry-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "bonedry_ready": false,
+    "complete": true,
+    "bonedry_verified": true,
+    "facts": {
+      "bones": 9,
+      "chains": 2,
+      "clips": 1,
+      "frames": 25,
+      "sha256": "6439a08b4d368ea74583ed4f625bc44f6fee95bebb4504412c309640dab87bc6"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "clips",
+        "kinematics",
+        "chains",
+        "contacts",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "parents, lengths, rest, limits, cycles"
+        },
+        {
+          "stage": "clips",
+          "status": "covered",
+          "note": "eased keys, sway/bob drivers, conflicts"
+        },
+        {
+          "stage": "kinematics",
+          "status": "covered",
+          "note": "per-frame FK joints, limit violations"
+        },
+        {
+          "stage": "chains",
+          "status": "covered",
+          "note": "parent-linked IK reach, end error"
+        },
+        {
+          "stage": "contacts",
+          "status": "covered",
+          "note": "planted-foot slide, floating contact"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "bonedry-licence": 1,
+      "bonedry-caption-coverage": 1
+    },
+    "text": "bonedry: 2 error(s), 0 warning(s), bonedry_ready=False — BLOCKED\n[bonedry-licence] licence 'MIT' is not contract-only (wrong-nebula/bonedry MIT per listing only, licence unverified; host outside, no code copied)\n[bonedry-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "bonedry-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['pelvis', 'spine', 'chest', 'head', 'upper_arm', 'forearm', 'thigh', 'shin', 'foot']",
+        "hint": "label every rig item",
+        "guarantee": "skeleton"
+      }
+    ],
+    "waived": [],
+    "bonedry_ready": true,
+    "complete": true,
+    "bonedry_verified": true,
+    "facts": {
+      "bones": 9,
+      "chains": 2,
+      "clips": 1,
+      "frames": 25,
+      "sha256": "6480632c21a0010de7d6ea123267d3718e9ad1d49eea4eb1e75ac912ed7d77dd"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "clips",
+        "kinematics",
+        "chains",
+        "contacts",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "parents, lengths, rest, limits, cycles"
+        },
+        {
+          "stage": "clips",
+          "status": "covered",
+          "note": "eased keys, sway/bob drivers, conflicts"
+        },
+        {
+          "stage": "kinematics",
+          "status": "covered",
+          "note": "per-frame FK joints, limit violations"
+        },
+        {
+          "stage": "chains",
+          "status": "covered",
+          "note": "parent-linked IK reach, end error"
+        },
+        {
+          "stage": "contacts",
+          "status": "covered",
+          "note": "planted-foot slide, floating contact"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "bonedry-unlabelled": 1
+    },
+    "text": "bonedry: 0 error(s), 1 warning(s), bonedry_ready=True — SHIPS\n[bonedry-unlabelled] unlabelled id(s) ['pelvis', 'spine', 'chest', 'head', 'upper_arm', 'forearm', 'thigh', 'shin', 'foot']"
+  },
+  "at_1s": {
+    "t": 1.0,
+    "frame": 6,
+    "progress": 0.0,
+    "angles": {
+      "pelvis": 90.0,
+      "spine": 3.0,
+      "thigh": 170.0,
+      "chest": -2.0,
+      "shin": 10.0,
+      "head": 4.0,
+      "upper_arm": -57.5,
+      "foot": 80.0,
+      "forearm": -35.0
+    },
+    "joints": {
+      "pelvis": [
+        0.0,
+        0.625
+      ],
+      "spine": [
+        0.0,
+        0.925
+      ],
+      "thigh": [
+        0.0,
+        0.925
+      ],
+      "chest": [
+        -0.020934,
+        1.324452
+      ],
+      "shin": [
+        -0.078142,
+        0.481837
+      ],
+      "head": [
+        -0.027042,
+        1.674399
+      ],
+      "upper_arm": [
+        -0.027042,
+        1.674399
+      ],
+      "foot": [
+        -0.078142,
+        0.031837
+      ],
+      "forearm": [
+        0.223124,
+        1.83998
+      ]
+    },
+    "tips": {
+      "pelvis": [
+        0.0,
+        0.925
+      ],
+      "spine": [
+        -0.020934,
+        1.324452
+      ],
+      "thigh": [
+        -0.078142,
+        0.481837
+      ],
+      "chest": [
+        -0.027042,
+        1.674399
+      ],
+      "shin": [
+        -0.078142,
+        0.031837
+      ],
+      "head": [
+        -0.053189,
+        1.973257
+      ],
+      "upper_arm": [
+        0.223124,
+        1.83998
+      ],
+      "foot": [
+        0.099123,
+        0.00058
+      ],
+      "forearm": [
+        0.503028,
+        1.83265
+      ]
+    }
+  }
+}

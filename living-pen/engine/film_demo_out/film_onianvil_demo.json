@@ -1,0 +1,532 @@
+{
+  "title": "anvil-demo",
+  "duration_s": 4.0,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "padding": 2
+  },
+  "frames": [
+    {
+      "index": 0,
+      "id": "f0",
+      "label": "idle a",
+      "hash": "1111111111111111",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "idle"
+      ],
+      "slices": [
+        {
+          "id": "hitbox",
+          "label": "hit box",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "width": 24,
+            "height": 24
+          },
+          "in_bounds": true
+        }
+      ],
+      "hold_s": 0.5,
+      "canonical": "f0",
+      "is_alias": false,
+      "atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "index": 1,
+      "id": "f1",
+      "label": "idle b",
+      "hash": "1111111111111111",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "idle"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f0",
+      "is_alias": true,
+      "atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "index": 2,
+      "id": "f2",
+      "label": "step a",
+      "hash": "2222222222222222",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "step"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f2",
+      "is_alias": false,
+      "atlas_rect": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "index": 3,
+      "id": "f3",
+      "label": "step b",
+      "hash": "2222222222222222",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "step"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f2",
+      "is_alias": true,
+      "atlas_rect": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "index": 4,
+      "id": "f4",
+      "label": "spark a",
+      "hash": "3333333333333333",
+      "width": 16,
+      "height": 16,
+      "trim": {
+        "x": 2,
+        "y": 2,
+        "width": 12,
+        "height": 12
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "fx"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f4",
+      "is_alias": false,
+      "atlas_rect": {
+        "x": 68,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "index": 5,
+      "id": "f5",
+      "label": "spark b",
+      "hash": "3333333333333333",
+      "width": 16,
+      "height": 16,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "fx"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f4",
+      "is_alias": true,
+      "atlas_rect": {
+        "x": 68,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "index": 6,
+      "id": "f6",
+      "label": "cape a",
+      "hash": "4444444444444444",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "cape"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f6",
+      "is_alias": false,
+      "atlas_rect": {
+        "x": 86,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "index": 7,
+      "id": "f7",
+      "label": "cape b",
+      "hash": "5555555555555555",
+      "width": 32,
+      "height": 32,
+      "trim": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "trim_in_bounds": true,
+      "tags": [
+        "cape"
+      ],
+      "slices": [],
+      "hold_s": 0.5,
+      "canonical": "f7",
+      "is_alias": false,
+      "atlas_rect": {
+        "x": 0,
+        "y": 34,
+        "width": 32,
+        "height": 32
+      }
+    }
+  ],
+  "tags": [
+    {
+      "id": "idle",
+      "label": "idle tag",
+      "from": 0,
+      "to": 1,
+      "frames": [
+        "f0",
+        "f1"
+      ]
+    },
+    {
+      "id": "step",
+      "label": "step tag",
+      "from": 2,
+      "to": 3,
+      "frames": [
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "id": "fx",
+      "label": "fx tag",
+      "from": 4,
+      "to": 5,
+      "frames": [
+        "f4",
+        "f5"
+      ]
+    },
+    {
+      "id": "cape",
+      "label": "cape tag",
+      "from": 6,
+      "to": 7,
+      "frames": [
+        "f6",
+        "f7"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "index": 0,
+      "frame": "f0",
+      "canonical": "f0",
+      "is_alias": false,
+      "start_s": 0.0,
+      "end_s": 0.5,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "idle"
+      ]
+    },
+    {
+      "index": 1,
+      "frame": "f1",
+      "canonical": "f0",
+      "is_alias": true,
+      "start_s": 0.5,
+      "end_s": 1.0,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "idle"
+      ]
+    },
+    {
+      "index": 2,
+      "frame": "f2",
+      "canonical": "f2",
+      "is_alias": false,
+      "start_s": 1.0,
+      "end_s": 1.5,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "step"
+      ]
+    },
+    {
+      "index": 3,
+      "frame": "f3",
+      "canonical": "f2",
+      "is_alias": true,
+      "start_s": 1.5,
+      "end_s": 2.0,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 34,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "step"
+      ]
+    },
+    {
+      "index": 4,
+      "frame": "f4",
+      "canonical": "f4",
+      "is_alias": false,
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 68,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      },
+      "tags": [
+        "fx"
+      ]
+    },
+    {
+      "index": 5,
+      "frame": "f5",
+      "canonical": "f4",
+      "is_alias": true,
+      "start_s": 2.5,
+      "end_s": 3.0,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 68,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      },
+      "tags": [
+        "fx"
+      ]
+    },
+    {
+      "index": 6,
+      "frame": "f6",
+      "canonical": "f6",
+      "is_alias": false,
+      "start_s": 3.0,
+      "end_s": 3.5,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 86,
+        "y": 0,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "cape"
+      ]
+    },
+    {
+      "index": 7,
+      "frame": "f7",
+      "canonical": "f7",
+      "is_alias": false,
+      "start_s": 3.5,
+      "end_s": 4.0,
+      "hold_s": 0.5,
+      "atlas_rect": {
+        "x": 0,
+        "y": 34,
+        "width": 32,
+        "height": 32
+      },
+      "tags": [
+        "cape"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "text": "idle step spark",
+      "words_per_s": 1.5
+    },
+    {
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "text": "cape settles down",
+      "words_per_s": 1.5
+    }
+  ],
+  "alias_map": {
+    "f0": "f0",
+    "f1": "f0",
+    "f2": "f2",
+    "f3": "f2",
+    "f4": "f4",
+    "f5": "f4",
+    "f6": "f6",
+    "f7": "f7"
+  },
+  "placements": {
+    "f0": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "f2": {
+      "x": 34,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "f4": {
+      "x": 68,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "f6": {
+      "x": 86,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "f7": {
+      "x": 0,
+      "y": 34,
+      "width": 32,
+      "height": 32
+    }
+  },
+  "stats": {
+    "frames": 8,
+    "unique_frames": 5,
+    "aliases": 3,
+    "alias_ids": [
+      "f1",
+      "f3",
+      "f5"
+    ],
+    "dedup_ratio": 0.375,
+    "total_pixels": 6656,
+    "unique_pixels": 4352,
+    "saved_pixels": 2304,
+    "saved_bytes": 9216,
+    "savings_ratio": 0.346154,
+    "atlas_occupancy": 0.265625,
+    "shelves": 2,
+    "overflow": [],
+    "tags": 4,
+    "tagged_frames": 8,
+    "tag_coverage": 1.0,
+    "slices": 1,
+    "timeline_s": 4.0,
+    "timeline_coverage": 1.0,
+    "timeline_outside": false,
+    "invalid_holds": [],
+    "duplicate_frames": [],
+    "duplicate_tags": [],
+    "bad_hashes": [],
+    "bad_trims": [],
+    "bad_slices": [],
+    "unknown_tag_ranges": [],
+    "unused_tags": [],
+    "empty_frames": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_frames": false
+  },
+  "sha256": "86a692ed6b3c702fd7416a8dea6339d6eded2817cda842bc04bd7b20aa204ae1"
+}

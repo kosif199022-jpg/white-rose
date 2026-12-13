@@ -1,0 +1,8 @@
+node start start 0.000..0.000s camera none subject none framed - max-angle 0.0 min-dist 0.00 start node
+node shot1 shot 0.000..2.000s camera camA subject hero framed True max-angle 0.0 min-dist 8.75 hero wide
+node move1 camera-move 2.000..3.000s camera camA subject none framed - max-angle 0.0 min-dist 0.00 push in
+node shot2 shot 3.000..5.000s camera camB subject partner framed True max-angle 3.4 min-dist 8.10 partner close
+node cut1 cut 5.000..5.000s camera none subject none framed - max-angle 0.0 min-dist 0.00 hard cut
+node shot3 shot 5.000..6.000s camera camB subject lantern framed True max-angle 7.3 min-dist 7.33 lantern insert
+node end end 6.000..6.000s camera none subject none framed - max-angle 0.0 min-dist 0.00 end node
+order start>shot1>move1>shot2>cut1>shot3>end

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "living-pen"
+version = "1.1.0"
+description = "Living Pen (القلم الحي) — deterministic drawing, thinking and code engine, Stage 1."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy==1.26.4",
+  "Pillow==10.2.0",
+  "opencv-python-headless==4.9.0.80",
+]
+authors = [
+  { name = "kosif199022-jpg" },
+]
+
+[project.scripts]
+pen = "living_pen.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["living_pen"]
+
+[tool.hatch.build.force-include]
+# Top-level engine modules shipped as flat modules next to the package.
+# (hatchling 1.33 ignores `py-modules` here, so force-include it is.)
+# Clean Pen modules used by the integration/skill tests:
+"anatomy.py" = "anatomy.py"
+"character_build.py" = "character_build.py"
+"colour.py" = "colour.py"
+"cove.py" = "cove.py"
+"delivery.py" = "delivery.py"
+"deterministic.py" = "deterministic.py"
+"gesture.py" = "gesture.py"
+"painting.py" = "painting.py"
+"perspective.py" = "perspective.py"
+"risk_gate.py" = "risk_gate.py"
+"squash_stretch.py" = "squash_stretch.py"
+# V75 pen-math / V77 pen-science CLI adapters:
+"rose_pen_math_v75.py" = "rose_pen_math_v75.py"
+"rose_pen_science_v77.py" = "rose_pen_science_v77.py"
+
+# Runtime data (living_pen/science/LESSONS.json, living_pen/workers/,
+# living_pen/runtime_profiles/) is included automatically: hatchling
+# ships the whole living_pen package tree by default.

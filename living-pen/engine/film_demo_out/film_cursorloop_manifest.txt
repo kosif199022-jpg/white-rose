@@ -1,0 +1,10 @@
+# cursorloop dawn-demo 16.000s 4 segments 160 frames closure 0.0px bounces 3 sway 11.1px path 6495px peak 888px/s captions 100% sha 900bbc417f278814
+segment s1 0.000..4.000 repeat loops 1 points 5 closure 0.0px seam 500px/s orbit
+segment s2 4.000..8.000 pingpong loops 1 points 2 closure 0.0px seam 300px/s sweep
+segment s3 8.000..12.000 bounce loops 2 points 2 closure 0.0px seam 600px/s bounce
+segment s4 12.000..16.000 sway loops 1 points 5 closure 0.0px seam 583px/s sway
+caption 0.000..4.000 watch the cursor loop
+caption 4.000..8.000 watch the cursor loop
+caption 8.000..12.000 watch the cursor loop
+caption 12.000..16.000 watch the cursor loop
+idle 0.000s fast-cursor False

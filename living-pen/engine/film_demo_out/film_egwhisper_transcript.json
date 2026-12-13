@@ -1,0 +1,183 @@
+{
+  "model": "whisper-large-v3-ar-eg-timestamps",
+  "predict_timestamps": true,
+  "timestamp_mix_pct": 23.4,
+  "grid_s": 0.02,
+  "group_gap_s": 0.8,
+  "max_cue_s": 7.0,
+  "max_cue_chars": 42,
+  "speakers": 1,
+  "register": "formal",
+  "purpose": "navigation",
+  "words": [
+    {
+      "index": 0,
+      "word": "اللهم",
+      "start_s": 0.0,
+      "end_s": 0.4,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 1,
+      "word": "اشرح",
+      "start_s": 0.44,
+      "end_s": 0.84,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 2,
+      "word": "لي",
+      "start_s": 0.88,
+      "end_s": 1.08,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 3,
+      "word": "صدري",
+      "start_s": 1.12,
+      "end_s": 1.52,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 4,
+      "word": "ويسر",
+      "start_s": 1.56,
+      "end_s": 1.96,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 5,
+      "word": "أمري",
+      "start_s": 2.0,
+      "end_s": 2.4,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 6,
+      "word": "واحلل",
+      "start_s": null,
+      "end_s": null,
+      "dropped": true
+    },
+    {
+      "index": 7,
+      "word": "وارزقني",
+      "start_s": 3.6,
+      "end_s": 4.0,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 8,
+      "word": "من",
+      "start_s": 4.04,
+      "end_s": 4.24,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 9,
+      "word": "حيث",
+      "start_s": 4.28,
+      "end_s": 4.56,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 10,
+      "word": "لا",
+      "start_s": 4.6,
+      "end_s": 4.8,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    },
+    {
+      "index": 11,
+      "word": "أحتسب",
+      "start_s": 4.84,
+      "end_s": 5.24,
+      "dropped": false,
+      "grid_deviation_s": 0.0
+    }
+  ],
+  "text": "اللهم اشرح لي صدري ويسر أمري واحلل وارزقني من حيث لا أحتسب",
+  "word_count": 12,
+  "timed_count": 11,
+  "dropped_count": 1,
+  "dropped_share": 0.0833,
+  "dropped": [
+    {
+      "index": 6,
+      "word": "واحلل",
+      "estimated_start_s": 2.4,
+      "estimated_end_s": 3.6,
+      "estimated": true
+    }
+  ],
+  "off_grid_count": 0,
+  "off_grid_share": 0.0,
+  "max_grid_deviation_s": 0.0,
+  "cues": [
+    {
+      "index": 0,
+      "start_s": 0.0,
+      "end_s": 2.4,
+      "duration_s": 2.4,
+      "text": "اللهم اشرح لي صدري ويسر أمري واحلل",
+      "timed_text": "اللهم اشرح لي صدري ويسر أمري",
+      "word_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "timed_count": 6,
+      "dropped_count": 1,
+      "chars": 34,
+      "cps": 14.1667
+    },
+    {
+      "index": 1,
+      "start_s": 3.6,
+      "end_s": 5.24,
+      "duration_s": 1.64,
+      "text": "وارزقني من حيث لا أحتسب",
+      "timed_text": "وارزقني من حيث لا أحتسب",
+      "word_indices": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "timed_count": 5,
+      "dropped_count": 0,
+      "chars": 23,
+      "cps": 14.0244
+    }
+  ],
+  "cue_count": 2,
+  "segments_ignored": true,
+  "duration_s": 5.24,
+  "tashkeel_marks": 0,
+  "tashkeel_words": [],
+  "tashkeel_share": 0.0,
+  "digit_tokens": [],
+  "latin_share": 0.0,
+  "vtt": "WEBVTT\n\nNOTE dropped-alignment words kept in transcript, excluded from timed cues: 6:واحلل\n\n00:00:00.000 --> 00:00:02.400\nاللهم اشرح لي صدري ويسر أمري\n\n00:00:03.600 --> 00:00:05.240\nوارزقني من حيث لا أحتسب\n",
+  "vtt_cue_count": 2,
+  "vtt_parse_errors": [],
+  "weights_embedded": false,
+  "is_forced_alignment": false,
+  "navigation_aid_only": true,
+  "sha256": "4523d9a2f58c8183de6ba6b495c4bff63ee3540a3b98614910d2b77029ee5749"
+}

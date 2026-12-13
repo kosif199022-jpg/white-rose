@@ -1,0 +1,353 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "events": 7,
+    "states": 8,
+    "total_s": 30.0,
+    "autoplay": false,
+    "steps": [
+      {
+        "n": 1,
+        "from": "queued",
+        "to": "fetching",
+        "caption": "the job is fetched, because the queue hands it to a worker (queue.ts:112)",
+        "words": 13,
+        "token": "job",
+        "value": null,
+        "start_s": 0.0,
+        "duration_s": 5.2,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 2,
+        "from": "fetching",
+        "to": "beats",
+        "caption": "beats are detected, because the cut needs the tempo first (beat_sync.py:88)",
+        "words": 11,
+        "token": "job",
+        "value": null,
+        "start_s": 5.2,
+        "duration_s": 4.4,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 3,
+        "from": "beats",
+        "to": "frames",
+        "caption": "frames are drawn, because every beat gets its picture (film_pipeline.py:214)",
+        "words": 10,
+        "token": "clip",
+        "value": null,
+        "start_s": 9.6,
+        "duration_s": 4.0,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 4,
+        "from": "frames",
+        "to": "captions",
+        "caption": "captions are timed, because words must land on the beat (beat_sync.py:301)",
+        "words": 11,
+        "token": "clip",
+        "value": null,
+        "start_s": 13.6,
+        "duration_s": 4.4,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 5,
+        "from": "captions",
+        "to": "mux",
+        "caption": "sound is muxed, because the reel needs its voice (film_export.py:167)",
+        "words": 10,
+        "token": "reel",
+        "value": null,
+        "start_s": 18.0,
+        "duration_s": 4.0,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 6,
+        "from": "mux",
+        "to": "qa",
+        "caption": "the reel is checked, because a bad frame must not ship (film_check.py:240)",
+        "words": 12,
+        "token": "reel",
+        "value": null,
+        "start_s": 22.0,
+        "duration_s": 4.8,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 7,
+        "from": "qa",
+        "to": "published",
+        "caption": "the reel ships, because every check passed (film_check.py:512)",
+        "words": 8,
+        "token": "reel",
+        "value": null,
+        "start_s": 26.8,
+        "duration_s": 3.2,
+        "token_run_s": 0.9
+      }
+    ],
+    "findings": [],
+    "text": "7 events, 8 states, 30.0 s total, autoplay off -- opens on the complete picture, Play replays from step 1.\n  1. queued -> fetching: the job is fetched, because the queue hands it to a worker (queue.ts:112) [job, 0.0-5.2 s]\n  2. fetching -> beats: beats are detected, because the cut needs the tempo first (beat_sync.py:88) [job, 5.2-9.6 s]\n  3. beats -> frames: frames are drawn, because every beat gets its picture (film_pipeline.py:214) [clip, 9.6-13.6 s]\n  4. frames -> captions: captions are timed, because words must land on the beat (beat_sync.py:301) [clip, 13.6-18.0 s]\n  5. captions -> mux: sound is muxed, because the reel needs its voice (film_export.py:167) [reel, 18.0-22.0 s]\n  6. mux -> qa: the reel is checked, because a bad frame must not ship (film_check.py:240) [reel, 22.0-26.8 s]\n  7. qa -> published: the reel ships, because every check passed (film_check.py:512) [reel, 26.8-30.0 s]\nNo findings: the replay opens complete and every step carries one cited claim."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 1,
+    "warnings": 2,
+    "events": 7,
+    "states": 9,
+    "total_s": 37.2,
+    "autoplay": false,
+    "steps": [
+      {
+        "n": 1,
+        "from": "queued",
+        "to": "fetching",
+        "caption": "the job is fetched, because the queue hands it to a worker (queue.ts:112)",
+        "words": 13,
+        "token": "job",
+        "value": null,
+        "start_s": 0.0,
+        "duration_s": 5.2,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 2,
+        "from": "fetching",
+        "to": "beats",
+        "caption": "beats are detected, because the cut needs the tempo first (when ready)",
+        "words": 12,
+        "token": "job",
+        "value": null,
+        "start_s": 5.2,
+        "duration_s": 4.8,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 3,
+        "from": "beats",
+        "to": "frames",
+        "caption": "frames are drawn, because every beat gets its picture (film_pipeline.py:214)",
+        "words": 10,
+        "token": "clip",
+        "value": null,
+        "start_s": 10.0,
+        "duration_s": 4.0,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 4,
+        "from": "frames",
+        "to": "captions",
+        "caption": "captions are timed, because words must land on the beat (beat_sync.py:301)",
+        "words": 11,
+        "token": "clip",
+        "value": null,
+        "start_s": 14.0,
+        "duration_s": 4.4,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 5,
+        "from": "captions",
+        "to": "mux",
+        "caption": "sound is muxed, because the reel needs its voice (film_export.py:167)",
+        "words": 10,
+        "token": "reel",
+        "value": null,
+        "start_s": 18.4,
+        "duration_s": 4.0,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 6,
+        "from": "mux",
+        "to": "qa",
+        "caption": "the reel is checked again and again and again and again and again and again and again and again and again, because a bad frame must not ship (film_check.py:240)",
+        "words": 29,
+        "token": "reel",
+        "value": null,
+        "start_s": 22.4,
+        "duration_s": 11.6,
+        "token_run_s": 0.9
+      },
+      {
+        "n": 7,
+        "from": "qa",
+        "to": "published",
+        "caption": "the reel ships, because every check passed (film_check.py:512)",
+        "words": 8,
+        "token": "reel",
+        "value": null,
+        "start_s": 34.0,
+        "duration_s": 3.2,
+        "token_run_s": 0.9
+      }
+    ],
+    "findings": [
+      {
+        "file": "replay.state-machine",
+        "line": 0,
+        "kind": "not-full-picture",
+        "severity": "error",
+        "where": "state archive",
+        "amount_units": 1.0,
+        "message": "replay.state-machine:0: error(not-full-picture): state 'archive' is never visited -- the last step is not the full picture",
+        "ways": [
+          "add an event that visits archive",
+          "drop archive from the machine"
+        ]
+      },
+      {
+        "file": "replay.state-machine",
+        "line": 2,
+        "kind": "guard-not-cited",
+        "severity": "warning",
+        "where": "event 2",
+        "amount_units": null,
+        "message": "replay.state-machine:2: warning(guard-not-cited): event 2 guard 'when ready' cites no source -- the \"because\" must name the branch that fired, never invented",
+        "ways": [
+          "cite the guard as file:line, e.g. \"cache.ts:48\"",
+          "drop the event if no guard fired"
+        ]
+      },
+      {
+        "file": "replay.state-machine",
+        "line": 6,
+        "kind": "caption-long",
+        "severity": "warning",
+        "where": "event 6",
+        "amount_units": 4.0,
+        "message": "replay.state-machine:6: warning(caption-long): event 6 caption is 29 words -- one idea per sentence, mostly under 20 words",
+        "ways": [
+          "split event 6 into two steps",
+          "cut event 6 to the one claim it carries"
+        ]
+      }
+    ],
+    "text": "7 events, 9 states, 37.2 s total, autoplay off -- opens on the complete picture, Play replays from step 1.\n  1. queued -> fetching: the job is fetched, because the queue hands it to a worker (queue.ts:112) [job, 0.0-5.2 s]\n  2. fetching -> beats: beats are detected, because the cut needs the tempo first (when ready) [job, 5.2-10.0 s]\n  3. beats -> frames: frames are drawn, because every beat gets its picture (film_pipeline.py:214) [clip, 10.0-14.0 s]\n  4. frames -> captions: captions are timed, because words must land on the beat (beat_sync.py:301) [clip, 14.0-18.4 s]\n  5. captions -> mux: sound is muxed, because the reel needs its voice (film_export.py:167) [reel, 18.4-22.4 s]\n  6. mux -> qa: the reel is checked again and again and again and again and again and again and again and again and again, because a bad frame must not ship (film_check.py:240) [reel, 22.4-34.0 s]\n  7. qa -> published: the reel ships, because every check passed (film_check.py:512) [reel, 34.0-37.2 s]\n1 errors, 2 warnings:\n  replay.state-machine:0: error(not-full-picture): state 'archive' is never visited -- the last step is not the full picture\n  replay.state-machine:2: warning(guard-not-cited): event 2 guard 'when ready' cites no source -- the \"because\" must name the branch that fired, never invented\n  replay.state-machine:6: warning(caption-long): event 6 caption is 29 words -- one idea per sentence, mostly under 20 words"
+  },
+  "frames": {
+    "opened": {
+      "t": 0.0,
+      "step": 0,
+      "opened": true,
+      "lit_events": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lit_nodes": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames",
+        "captions",
+        "mux",
+        "qa",
+        "published"
+      ],
+      "visible_states": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames",
+        "captions",
+        "mux",
+        "qa",
+        "published"
+      ],
+      "caption": "",
+      "value": null,
+      "token": null
+    },
+    "mid_step_3": {
+      "t": 10.05,
+      "step": 3,
+      "opened": false,
+      "lit_events": [
+        1,
+        2,
+        3
+      ],
+      "lit_nodes": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames"
+      ],
+      "visible_states": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames",
+        "captions",
+        "mux",
+        "qa",
+        "published"
+      ],
+      "caption": "frames are drawn, because every beat gets its picture (film_pipeline.py:214)",
+      "value": null,
+      "token": {
+        "event": 3,
+        "name": "clip",
+        "from": "beats",
+        "to": "frames",
+        "progress": 0.5
+      }
+    },
+    "ended": {
+      "t": 30.0,
+      "step": 7,
+      "opened": false,
+      "lit_events": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lit_nodes": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames",
+        "captions",
+        "mux",
+        "qa",
+        "published"
+      ],
+      "visible_states": [
+        "queued",
+        "fetching",
+        "beats",
+        "frames",
+        "captions",
+        "mux",
+        "qa",
+        "published"
+      ],
+      "caption": "the reel ships, because every check passed (film_check.py:512)",
+      "value": null,
+      "token": {
+        "event": 7,
+        "name": "reel",
+        "from": "qa",
+        "to": "published",
+        "progress": 1.0
+      }
+    }
+  }
+}

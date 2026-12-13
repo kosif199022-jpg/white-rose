@@ -1,0 +1,40 @@
+{
+  "title": "room-demo",
+  "duration_s": 6.0,
+  "fps": 24,
+  "total_frames": 144,
+  "sha256": "3c5f3ed48269c21692a890750e4ef9fd845f1e3301cb62f52b0e476dedbdd635",
+  "shots": [
+    {
+      "shot": "s1",
+      "label": "wide two shot",
+      "camera": "wide",
+      "focal_mm": 24.0,
+      "subjects": [
+        "hero",
+        "partner"
+      ],
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0,
+      "start_frame": 0,
+      "end_frame": 72,
+      "frames": 72
+    },
+    {
+      "shot": "s2",
+      "label": "hero close shot",
+      "camera": "close",
+      "focal_mm": 50.0,
+      "subjects": [
+        "hero"
+      ],
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "duration_s": 3.0,
+      "start_frame": 72,
+      "end_frame": 144,
+      "frames": 72
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "focuszone_ready": true,
+    "complete": true,
+    "focuszone_verified": true,
+    "facts": {
+      "beats": 4,
+      "frames": 420,
+      "duration_s": 14.0,
+      "focus_beats": 2,
+      "sha256": "d5fcd45f11bf15dd6dccf011ad16356ec81d2333d8b96d77a5f47c0cb371eb9a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "captured",
+        "zoned",
+        "contained",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "captured",
+          "status": "covered",
+          "note": "capture fps hard fail"
+        },
+        {
+          "stage": "zoned",
+          "status": "covered",
+          "note": "focus/wide beats tile output"
+        },
+        {
+          "stage": "contained",
+          "status": "covered",
+          "note": "crop containment + margins"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, silent beats named"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "focuszone: 0 error(s), 0 warning(s), focuszone_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "focuszone-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only",
+        "hint": "declare contract-only; the demo-studio host stays outside until its licence is verified",
+        "guarantee": "declared"
+      },
+      {
+        "code": "focuszone-capture-fps",
+        "severity": "error",
+        "message": "capture 15 fps below required 30 fps (deficit 15)",
+        "hint": "recapture at or above the required fps; this is a hard fail",
+        "guarantee": "captured"
+      }
+    ],
+    "waived": [],
+    "focuszone_ready": false,
+    "complete": true,
+    "focuszone_verified": true,
+    "facts": {
+      "beats": 4,
+      "frames": 420,
+      "duration_s": 14.0,
+      "focus_beats": 2,
+      "sha256": "991adb93a8d4c1703efe2599a2fc77cb8734df1e041757635cd24eb3440728d3"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "captured",
+        "zoned",
+        "contained",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "captured",
+          "status": "covered",
+          "note": "capture fps hard fail"
+        },
+        {
+          "stage": "zoned",
+          "status": "covered",
+          "note": "focus/wide beats tile output"
+        },
+        {
+          "stage": "contained",
+          "status": "covered",
+          "note": "crop containment + margins"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, silent beats named"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "focuszone-licence": 1,
+      "focuszone-capture-fps": 1
+    },
+    "text": "focuszone: 2 error(s), 0 warning(s), focuszone_ready=False — BLOCKED\n[focuszone-licence] licence 'GPL-3.0' is not contract-only\n[focuszone-capture-fps] capture 15 fps below required 30 fps (deficit 15)"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "focuszone-unlabelled-beat",
+        "severity": "warning",
+        "message": "beat(s) with no label: ['intro']",
+        "hint": "label every beat for chapters",
+        "guarantee": "zoned"
+      },
+      {
+        "code": "focuszone-silent-beat",
+        "severity": "warning",
+        "message": "silent beat(s) with no caption: ['intro']",
+        "hint": "caption silent beats or accept them",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "focuszone_ready": true,
+    "complete": true,
+    "focuszone_verified": true,
+    "facts": {
+      "beats": 4,
+      "frames": 420,
+      "duration_s": 14.0,
+      "focus_beats": 2,
+      "sha256": "0ad58c10fa45e96f4e95a177e0438c113fa58ac949c321483532dc43ba9858ea"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "captured",
+        "zoned",
+        "contained",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "captured",
+          "status": "covered",
+          "note": "capture fps hard fail"
+        },
+        {
+          "stage": "zoned",
+          "status": "covered",
+          "note": "focus/wide beats tile output"
+        },
+        {
+          "stage": "contained",
+          "status": "covered",
+          "note": "crop containment + margins"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, silent beats named"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "focuszone-unlabelled-beat": 1,
+      "focuszone-silent-beat": 1
+    },
+    "text": "focuszone: 0 error(s), 2 warning(s), focuszone_ready=True — SHIPS\n[focuszone-unlabelled-beat] beat(s) with no label: ['intro']\n[focuszone-silent-beat] silent beat(s) with no caption: ['intro']"
+  },
+  "at_3_3": {
+    "time_s": 3.3,
+    "frame": 99,
+    "beat": "build",
+    "label": "Build",
+    "zone": "focus",
+    "local_s": 0.3,
+    "camera_centre": [
+      900.0,
+      487.5
+    ],
+    "scale": 1.5,
+    "crop_rect": {
+      "x": 260.0,
+      "y": 127.5,
+      "w": 1280.0,
+      "h": 720.0
+    },
+    "focus_rect": {
+      "x": 600.0,
+      "y": 300.0,
+      "w": 480.0,
+      "h": 270.0
+    },
+    "transition_factor": 0.5,
+    "containment": 1.0,
+    "caption": "build the focus zone here"
+  }
+}

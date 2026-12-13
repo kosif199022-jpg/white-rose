@@ -1,0 +1,7 @@
+# camdirector director-demo 6.000s 24fps 144 frames 3 stage 3 masks 2 shots captions 100% sha 72110a7539276e1d
+mask wide aspect 2.390 rect [0.05, 0.165272, 0.95, 0.834728] 2.39 wide mask
+mask vertical aspect 0.562 rect [0.357617, 0.05, 0.642383, 0.95] 9:16 vertical mask
+mask square aspect 1.000 rect [0.246875, 0.05, 0.753125, 0.95] 1:1 square mask
+shot s1 0.000..3.000s subjects hero+partner+table masks wide+vertical path 1.581m zoom 1.17 frames 72 wide push in
+shot s2 3.000..6.000s subjects hero masks wide+square path 0.791m zoom 1.25 frames 72 hero close move
+min-mask-margin 0.02631 out-of-mask none out-of-frame none queue tiles

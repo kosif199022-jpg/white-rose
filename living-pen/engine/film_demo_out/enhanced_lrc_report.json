@@ -1,0 +1,39 @@
+{
+  "good": {
+    "kind": "living-pen-enhanced-lrc/1",
+    "line_count": 2,
+    "word_count": 7,
+    "timed_words": 7,
+    "dropped_open_words": 0,
+    "errors": 0,
+    "warnings": 0,
+    "ok": true,
+    "findings": []
+  },
+  "bad": {
+    "kind": "living-pen-enhanced-lrc/1",
+    "line_count": 2,
+    "word_count": 6,
+    "timed_words": 5,
+    "dropped_open_words": 1,
+    "errors": 1,
+    "warnings": 1,
+    "ok": false,
+    "findings": [
+      {
+        "line": null,
+        "code": "karaoke-timing",
+        "severity": "error",
+        "message": "even-split karaoke: all words share one duration — re-transcribe for real word timings, never fake them",
+        "hint": "re-transcribe for real word timings, never fake them"
+      },
+      {
+        "line": null,
+        "code": "open-final-word",
+        "severity": "warning",
+        "message": "1 final word(s) have no end time and were dropped from the karaoke timings",
+        "hint": "end the file with a lone [mm:ss.xx] line to close the last word"
+      }
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "caretzoom_ready": true,
+    "complete": true,
+    "caretzoom_verified": true,
+    "facts": {
+      "regions": 2,
+      "bursts": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "3ab2cd476f9cea2ffc0a3affde2911725d0680921ab844fbdcefc70092993b3c"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "regioned",
+        "tracked",
+        "eased",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "regioned",
+          "status": "covered",
+          "note": "click/typing zoom regions"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "caret containment per frame"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "scale ease, crop clamped"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "hidden while typing"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "caretzoom: 0 error(s), 0 warning(s), caretzoom_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "caretzoom-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the ScreenCraft host stays outside, no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "caretzoom-event-outside",
+        "severity": "error",
+        "message": "event(s) outside the frame: [1]",
+        "hint": "keep caret/click points in frame",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "caretzoom_ready": false,
+    "complete": true,
+    "caretzoom_verified": true,
+    "facts": {
+      "regions": 2,
+      "bursts": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "af36da618ca2ff7e547362c671231cc0f49c6284667acf411b594c7e31e3c8bf"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "regioned",
+        "tracked",
+        "eased",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "regioned",
+          "status": "covered",
+          "note": "click/typing zoom regions"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "caret containment per frame"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "scale ease, crop clamped"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "hidden while typing"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "caretzoom-licence": 1,
+      "caretzoom-event-outside": 1
+    },
+    "text": "caretzoom: 2 error(s), 0 warning(s), caretzoom_ready=False — BLOCKED\n[caretzoom-licence] licence 'GPL-3.0' is not MIT\n[caretzoom-event-outside] event(s) outside the frame: [1]"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "caretzoom-unlabelled-region",
+        "severity": "warning",
+        "message": "region(s) with no label: ['zoom-1', 'zoom-2']",
+        "hint": "label regions for chapters",
+        "guarantee": "regioned"
+      }
+    ],
+    "waived": [],
+    "caretzoom_ready": true,
+    "complete": true,
+    "caretzoom_verified": true,
+    "facts": {
+      "regions": 2,
+      "bursts": 2,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "978a174fa746eb48a5b48f4a5a72eeab0cb4a88be16f8ba92a3eb8900e2c65a2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "regioned",
+        "tracked",
+        "eased",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "regioned",
+          "status": "covered",
+          "note": "click/typing zoom regions"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "caret containment per frame"
+        },
+        {
+          "stage": "eased",
+          "status": "covered",
+          "note": "scale ease, crop clamped"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "hidden while typing"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "caretzoom-unlabelled-region": 1
+    },
+    "text": "caretzoom: 0 error(s), 1 warning(s), caretzoom_ready=True — SHIPS\n[caretzoom-unlabelled-region] region(s) with no label: ['zoom-1', 'zoom-2']"
+  },
+  "at_3_5": {
+    "time_s": 3.5,
+    "frame": 105,
+    "scale": 1.8,
+    "centre": [
+      822.0,
+      300.02
+    ],
+    "crop": [
+      288.667,
+      0.02,
+      1066.667,
+      600.0
+    ],
+    "region": "zoom-1",
+    "typing": true,
+    "cursor_visible": false
+  }
+}

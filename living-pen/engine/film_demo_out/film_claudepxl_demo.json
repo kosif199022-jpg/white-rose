@@ -1,0 +1,202 @@
+{
+  "title": "pxl-demo",
+  "duration_s": 4.0,
+  "canvas": {
+    "width": 24,
+    "height": 16,
+    "background": "sky"
+  },
+  "palette": [
+    {
+      "key": "sky",
+      "label": "sky blue",
+      "char": ".",
+      "hex": "#87ceeb"
+    },
+    {
+      "key": "grass",
+      "label": "grass green",
+      "char": "g",
+      "hex": "#3e9b4f"
+    },
+    {
+      "key": "sun",
+      "label": "sun yellow",
+      "char": "s",
+      "hex": "#f2c230"
+    },
+    {
+      "key": "wall",
+      "label": "wall cream",
+      "char": "w",
+      "hex": "#f4ead8"
+    },
+    {
+      "key": "roof",
+      "label": "roof red",
+      "char": "r",
+      "hex": "#b03040"
+    },
+    {
+      "key": "door",
+      "label": "door brown",
+      "char": "d",
+      "hex": "#7a4a21"
+    }
+  ],
+  "frames": [
+    {
+      "id": "dawn",
+      "label": "dawn frame",
+      "start_s": 0.0,
+      "end_s": 1.5,
+      "ops": 8,
+      "grid": [
+        "........................",
+        "....s...................",
+        "...sss..................",
+        "..sssss.....r...........",
+        "...sss......r...........",
+        "....s......r.r..........",
+        ".........rr...rr........",
+        "........rwwwwwwwr.......",
+        ".........wwwwwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg"
+      ],
+      "ink": 154,
+      "ink_ratio": 0.401042,
+      "clipped": 0,
+      "painted": 161,
+      "overdrawn": 7,
+      "replay_ok": true,
+      "sha256": "1f67f1c7f550e88271b7947112104ff94334f0d26d07865ba5f804045400f52d"
+    },
+    {
+      "id": "noon",
+      "label": "noon frame",
+      "start_s": 1.5,
+      "end_s": 3.0,
+      "ops": 8,
+      "grid": [
+        "........................",
+        "............s...........",
+        "...........sss..........",
+        "..........ssrss.........",
+        "...........srs..........",
+        "...........rsr..........",
+        ".........rr...rr........",
+        "........rwwwwwwwr.......",
+        ".........wwwwwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg"
+      ],
+      "ink": 152,
+      "ink_ratio": 0.395833,
+      "clipped": 0,
+      "painted": 161,
+      "overdrawn": 9,
+      "replay_ok": true,
+      "sha256": "df48a84c158b4d997789403528627fc56ffd175bbae387e48c1850d0cb2a511c"
+    },
+    {
+      "id": "dusk",
+      "label": "dusk frame",
+      "start_s": 3.0,
+      "end_s": 4.0,
+      "ops": 8,
+      "grid": [
+        "........................",
+        "....................s...",
+        "...................sss..",
+        "............r.....sssss.",
+        "............r......sss..",
+        "...........r.r......s...",
+        ".........rr...rr........",
+        "........rwwwwwwwr.......",
+        ".........wwwwwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        ".........wwddwww........",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg"
+      ],
+      "ink": 154,
+      "ink_ratio": 0.401042,
+      "clipped": 0,
+      "painted": 161,
+      "overdrawn": 7,
+      "replay_ok": true,
+      "sha256": "0b16d376794cab2daa807dd2f0a17f7039a0717d9a1123fa1020a2eb8f088131"
+    }
+  ],
+  "changed": [
+    {
+      "frame": "noon",
+      "changed_pixels": 24
+    },
+    {
+      "frame": "dusk",
+      "changed_pixels": 24
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "text": "sun rises over house",
+      "words_per_s": 2.0
+    },
+    {
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "text": "then sets down softly",
+      "words_per_s": 2.0
+    }
+  ],
+  "stats": {
+    "palette": 6,
+    "frames": 3,
+    "ops": 24,
+    "pixels": 384,
+    "bad_palette": [],
+    "duplicate_colours": [],
+    "duplicate_chars": [],
+    "duplicate_frames": [],
+    "background_unknown": false,
+    "unknown_ops": [],
+    "unknown_colours": [],
+    "invalid_ops": [],
+    "invalid_frames": [],
+    "overlaps": [],
+    "timeline_outside": false,
+    "frame_coverage": 1.0,
+    "clipped": 0,
+    "painted": 483,
+    "overdrawn": 23,
+    "overdraw_ratio": 0.047619,
+    "empty_frames": [],
+    "static_frames": [],
+    "replay_ok": true,
+    "unused_colours": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_palette": false,
+    "no_frames": false
+  },
+  "sha256": "c02699702b9b39aa7697ab5ff9a1ae1c917574c3e0449ecb9256f65d37dd728d"
+}

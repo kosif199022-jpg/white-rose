@@ -1,0 +1,302 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "phoneme_ready": true,
+    "complete": true,
+    "phoneme_verified": true,
+    "facts": {
+      "said": "allahumma ʃraħ liː sˤadriː wajassir liː ʔamriː",
+      "word_count": 7,
+      "phoneme_count": 32,
+      "total_s": 3.228,
+      "words_per_s": 2.168525,
+      "vocal_ratio": 1.0,
+      "unknown": [],
+      "target_s": 3.228,
+      "dialect": "msa",
+      "target_drift": 0.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "vocalised",
+        "converted",
+        "timing",
+        "dialect",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, dialect declared"
+        },
+        {
+          "stage": "vocalised",
+          "status": "covered",
+          "note": "tashkeel measured, not guessed"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "sun/wasl/shadda/tanwin/madd rules"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme+word track, rate bounded"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "MSA + Egyptian Cairene rules; other dialects block"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "track re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "phoneme: 0 error(s), 0 warning(s), phoneme_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 10,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "phoneme-film-unnamed",
+        "severity": "error",
+        "message": "the film is not named",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "phoneme-dialect-mismatch",
+        "severity": "error",
+        "message": "dialect 'levantine' declared but the converter speaks only MSA and Egyptian: its timing would be wrong for that delivery",
+        "hint": "declare msa/egyptian, or use another front end",
+        "guarantee": "dialect"
+      },
+      {
+        "code": "phoneme-unvocalised",
+        "severity": "error",
+        "message": "only 8% of letters vocalised (min 75%): timing would be guessed",
+        "hint": "vocalise the text (tashkeel) first",
+        "guarantee": "vocalised"
+      },
+      {
+        "code": "phoneme-unknown-chars",
+        "severity": "error",
+        "message": "3 character(s) not converted: 1 2 3",
+        "hint": "spell numbers/Latin out, or drop them",
+        "guarantee": "converted"
+      },
+      {
+        "code": "phoneme-rate-implausible",
+        "severity": "error",
+        "message": "4.94 words/s is outside 1.2..3.2",
+        "hint": "adjust rate or text length",
+        "guarantee": "timing"
+      },
+      {
+        "code": "phoneme-duration-off-target",
+        "severity": "error",
+        "message": "spoken 0.81s vs target 0.50s (62% off, max 15%)",
+        "hint": "trim text or change rate",
+        "guarantee": "timing"
+      },
+      {
+        "code": "phoneme-track-broken",
+        "severity": "error",
+        "message": "1 shipped phoneme(s) overlap or run zero-length",
+        "hint": "ship the converter track verbatim",
+        "guarantee": "timing"
+      },
+      {
+        "code": "phoneme-measured-mismatch",
+        "severity": "error",
+        "message": "shipped track is not the declared text's conversion",
+        "hint": "ship arabic_phoneme_timing output verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "phoneme-sha-mismatch",
+        "severity": "error",
+        "message": "track sha256 does not match the re-derived track",
+        "hint": "pin the converter sha256",
+        "guarantee": "output"
+      },
+      {
+        "code": "phoneme-output-failed",
+        "severity": "error",
+        "message": "the phoneme conversion failed",
+        "hint": "fix the conversion before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "phoneme_ready": false,
+    "complete": false,
+    "phoneme_verified": false,
+    "facts": {
+      "said": "aʃrħ lj sˤdrj ",
+      "word_count": 4,
+      "phoneme_count": 10,
+      "total_s": 0.81,
+      "words_per_s": 4.938272,
+      "vocal_ratio": 0.076923,
+      "unknown": [
+        "1",
+        "2",
+        "3"
+      ],
+      "target_s": 0.5,
+      "dialect": null,
+      "target_drift": 0.62
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "vocalised",
+        "converted",
+        "timing",
+        "dialect",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, dialect declared"
+        },
+        {
+          "stage": "vocalised",
+          "status": "covered",
+          "note": "tashkeel measured, not guessed"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "sun/wasl/shadda/tanwin/madd rules"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme+word track, rate bounded"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "MSA + Egyptian Cairene rules; other dialects block"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "track re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "phoneme-film-unnamed": 1,
+      "phoneme-dialect-mismatch": 1,
+      "phoneme-unvocalised": 1,
+      "phoneme-unknown-chars": 1,
+      "phoneme-rate-implausible": 1,
+      "phoneme-duration-off-target": 1,
+      "phoneme-track-broken": 1,
+      "phoneme-measured-mismatch": 1,
+      "phoneme-sha-mismatch": 1,
+      "phoneme-output-failed": 1
+    },
+    "text": "phoneme: 10 error(s), 0 warning(s), phoneme_ready=False — BLOCKED\n[phoneme-film-unnamed] the film is not named\n[phoneme-dialect-mismatch] dialect 'levantine' declared but the converter speaks only MSA and Egyptian: its timing would be wrong for that delivery\n[phoneme-unvocalised] only 8% of letters vocalised (min 75%): timing would be guessed\n[phoneme-unknown-chars] 3 character(s) not converted: 1 2 3\n[phoneme-rate-implausible] 4.94 words/s is outside 1.2..3.2\n[phoneme-duration-off-target] spoken 0.81s vs target 0.50s (62% off, max 15%)\n[phoneme-track-broken] 1 shipped phoneme(s) overlap or run zero-length\n[phoneme-measured-mismatch] shipped track is not the declared text's conversion\n[phoneme-sha-mismatch] track sha256 does not match the re-derived track\n[phoneme-output-failed] the phoneme conversion failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "phoneme-duration-near-target",
+        "severity": "warning",
+        "message": "spoken 3.23s vs target 3.55s",
+        "hint": "nudge rate to land on target",
+        "guarantee": "timing"
+      }
+    ],
+    "waived": [],
+    "phoneme_ready": false,
+    "complete": true,
+    "phoneme_verified": false,
+    "facts": {
+      "said": "allahumma ʃraħ liː sˤadriː wajassir liː ʔamriː",
+      "word_count": 7,
+      "phoneme_count": 32,
+      "total_s": 3.228,
+      "words_per_s": 2.168525,
+      "vocal_ratio": 1.0,
+      "unknown": [],
+      "target_s": 3.55,
+      "dialect": "msa",
+      "target_drift": 0.090704
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "vocalised",
+        "converted",
+        "timing",
+        "dialect",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, dialect declared"
+        },
+        {
+          "stage": "vocalised",
+          "status": "covered",
+          "note": "tashkeel measured, not guessed"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "sun/wasl/shadda/tanwin/madd rules"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme+word track, rate bounded"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "MSA + Egyptian Cairene rules; other dialects block"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "track re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "phoneme-duration-near-target": 1
+    },
+    "text": "phoneme: 0 error(s), 1 warning(s), phoneme_ready=False — SHIPS\n[phoneme-duration-near-target] spoken 3.23s vs target 3.55s"
+  }
+}

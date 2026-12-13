@@ -1,0 +1,22 @@
+{
+ "id": "el-ragel-wel-sit",
+ "name_ar": "الراجل والست",
+ "kind": "two-character song series (Instagram song reels re-made with the same couple)",
+ "style": "painted storybook illustration, soft digital painting, warm cinematic light, NOT glossy 3D",
+ "characters": {
+  "sit": "same face, big brown eyes, long brown hair in one thick side braid, crimson red belted wool coat-dress, dark tights, red ankle boots",
+  "ragel": "same face, messy dark-brown curly hair, thin round black glasses, burgundy scarf, long grey coat, white shirt or light sweater, dark trousers, black shoes"
+ },
+ "prompt_head": "Use the EXACT same two characters as the reference images: identical faces, identical hairstyles, identical outfits and the identical painted storybook illustration style (soft digital painting, warm cinematic light), as if drawn by the same artist in the same series. The woman: {sit}. The man: {ragel}. ",
+ "prompt_tail": " Vertical 9:16, absolutely no text, no letters, no writing, no watermark.",
+ "refs": {
+  "needed": ["the couple together", "the man alone", "the woman alone"],
+  "where": "owner's private refs (never in this public repo); pass them as image URLs with gen.py --ref, three times, couple first"
+ },
+ "lessons": [
+  "2026-11-26 «الملامح متغيرة»: sending only style references (scenes of another series) changed the faces and gave a velvet dress. Always send the three CHARACTER references first, and the outfit words above unchanged.",
+  "Grok paints words into signs when the prompt mentions a song or a title: keep the tail 'absolutely no text' and never put lyrics in a prompt.",
+  "An exact remake of a reel needs room to pan: generate 3:4 and crop, a 9:16 frame cut them at the knees.",
+  "Lyrics on screen are the reel's own captions in the same dialect, typeset (Amiri), word by word on the voice; the audio is copied untouched (-c:a copy)."
+ ]
+}

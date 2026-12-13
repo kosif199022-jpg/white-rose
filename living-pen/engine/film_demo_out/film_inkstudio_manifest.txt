@@ -1,0 +1,23 @@
+# inkstudio dawn-demo 8.000s 12 cels 2 layers 2 authors 96 frames 8 segments ghosts 28 formats gif,apng,webm,mp4,pngseq captions 100% sha ac0044dac79d535b
+cel b1 0.000..2.000 layer background author author-a hold 2.00s/24f ghosts 1 background hold
+cel f1 0.000..1.000 layer foreground author author-a hold 1.00s/12f ghosts 1 foreground step
+cel f2 1.000..2.000 layer foreground author author-b hold 1.00s/12f ghosts 2 foreground step
+cel b2 2.000..4.000 layer background author author-a hold 2.00s/24f ghosts 2 background hold
+cel f3 2.000..3.000 layer foreground author author-a hold 1.00s/12f ghosts 3 foreground step
+cel f4 3.000..4.000 layer foreground author author-b hold 1.00s/12f ghosts 3 foreground step
+cel b3 4.000..6.000 layer background author author-a hold 2.00s/24f ghosts 3 background hold
+cel f5 4.000..5.000 layer foreground author author-a hold 1.00s/12f ghosts 3 foreground step
+cel f6 5.000..6.000 layer foreground author author-b hold 1.00s/12f ghosts 3 foreground step
+cel b4 6.000..8.000 layer background author author-a hold 2.00s/24f ghosts 2 background hold
+cel f7 6.000..7.000 layer foreground author author-a hold 1.00s/12f ghosts 3 foreground step
+cel f8 7.000..8.000 layer foreground author author-b hold 1.00s/12f ghosts 2 foreground step
+export gif {'frames': 8, 'delays_cs': [100, 100, 100, 100, 100, 100, 100, 100], 'clamped_delays': 0, 'duration_s': 8.0, 'drift_s': 0.0}
+export apng {'frames': 8, 'delays': [[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]], 'duration_s': 8.0, 'drift_s': 0.0}
+export webm {'frames': 96, 'fps': 12.0, 'duration_s': 8.0, 'est_bytes': 1244160}
+export mp4 {'frames': 96, 'fps': 12.0, 'duration_s': 8.0, 'est_bytes': 1244160}
+export pngseq {'files': 96, 'pad': 4, 'first': 'dawn-demo_0000.png', 'last': 'dawn-demo_0095.png'}
+caption 0.000..2.000 draw the next cel
+caption 2.000..4.000 draw the next cel
+caption 4.000..6.000 draw the next cel
+caption 6.000..8.000 draw the next cel
+gap 0.000s conflicts [] overlaps []

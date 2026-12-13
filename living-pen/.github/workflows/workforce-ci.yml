@@ -1,0 +1,31 @@
+name: Workforce verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workforce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine requirements
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-hosny-amiri libraqm0
+          python -m pip install -r requirements.txt
+      - name: Test fixed worker and receipt contracts
+        env:
+          PYTHONPATH: engine
+        run: |
+          python -m unittest discover -s engine -p 'test_living_pen_workforce*.py'
+          python -m unittest discover -s engine -p 'test_living_pen_b5*.py'
+          python -m unittest test_living_pen_compiler_native test_living_pen_shader_native

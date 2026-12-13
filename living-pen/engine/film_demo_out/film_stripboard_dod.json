@@ -1,0 +1,125 @@
+{
+  "title": "schedule-demo",
+  "duration_s": 6.0,
+  "fps": 24,
+  "total_pages": 12.0,
+  "company_moves": 2,
+  "min_turnaround": 15.0,
+  "sha256": "1ecf9c549dce48fbec9274173f3863bab4ca261869ba2fbca266c4b7127ef0e7",
+  "days": [
+    {
+      "day": "d1",
+      "index": 0,
+      "scenes": [
+        "sc1",
+        "sc2",
+        "sc3"
+      ],
+      "pages": 6.0,
+      "est_hours": 9.0,
+      "capacity_hours": 10.0,
+      "moves": 1,
+      "cast": [
+        "lead",
+        "partner",
+        "support"
+      ]
+    },
+    {
+      "day": "d2",
+      "index": 1,
+      "scenes": [
+        "sc4",
+        "sc5"
+      ],
+      "pages": 4.0,
+      "est_hours": 7.0,
+      "capacity_hours": 10.0,
+      "moves": 1,
+      "cast": [
+        "lead",
+        "partner",
+        "support"
+      ]
+    },
+    {
+      "day": "d3",
+      "index": 2,
+      "scenes": [
+        "sc6"
+      ],
+      "pages": 2.0,
+      "est_hours": 3.0,
+      "capacity_hours": 8.0,
+      "moves": 0,
+      "cast": [
+        "lead",
+        "partner"
+      ]
+    }
+  ],
+  "dod": [
+    {
+      "id": "lead",
+      "label": "lead role",
+      "first_day": "d1",
+      "last_day": "d3",
+      "first_index": 0,
+      "last_index": 2,
+      "work_days": 3,
+      "work_day_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "hold_days": 0,
+      "span_days": 3,
+      "scenes": 5
+    },
+    {
+      "id": "partner",
+      "label": "partner role",
+      "first_day": "d1",
+      "last_day": "d3",
+      "first_index": 0,
+      "last_index": 2,
+      "work_days": 3,
+      "work_day_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "hold_days": 0,
+      "span_days": 3,
+      "scenes": 4
+    },
+    {
+      "id": "support",
+      "label": "support role",
+      "first_day": "d1",
+      "last_day": "d2",
+      "first_index": 0,
+      "last_index": 1,
+      "work_days": 2,
+      "work_day_ids": [
+        "d1",
+        "d2"
+      ],
+      "hold_days": 0,
+      "span_days": 2,
+      "scenes": 3
+    }
+  ],
+  "turnarounds": [
+    {
+      "from_day": "d1",
+      "to_day": "d2",
+      "hours": 15.0
+    },
+    {
+      "from_day": "d2",
+      "to_day": "d3",
+      "hours": 18.0
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "glyphmorph_ready": true,
+    "complete": true,
+    "glyphmorph_verified": true,
+    "facts": {
+      "words": [
+        "الرحمن",
+        "الرحيم"
+      ],
+      "endpoint_iou": [
+        0.9549,
+        0.9581
+      ],
+      "ink_areas": [
+        9697,
+        9297,
+        8423,
+        9537,
+        10048
+      ],
+      "max_point_travel": 0.1915,
+      "centroid_travel": 0.0497,
+      "paired": 4,
+      "unpaired": 1,
+      "sha256": "ccbc685769d97217c67db1a62340207a2dc6f2e676e4800a2e1a7d186eb4fe1a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "contours",
+        "endpoints",
+        "motion",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "whole shaped words, never per-letter"
+        },
+        {
+          "stage": "contours",
+          "status": "covered",
+          "note": "outer/hole pairing by centroid"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "endpoint IoU vs source masks"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "travel + ink-area curve"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frames re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "glyphmorph: 0 error(s), 0 warning(s), glyphmorph_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "glyphmorph-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "glyphmorph-source-undeclared",
+        "severity": "error",
+        "message": "word source not declared",
+        "hint": "declare source (line the words come from)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "glyphmorph-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped frames are not the re-derived word morph",
+        "hint": "ship glyphmorph_frames(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "glyphmorph-output-failed",
+        "severity": "error",
+        "message": "the glyph-morph job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "glyphmorph_ready": false,
+    "complete": false,
+    "glyphmorph_verified": false,
+    "facts": {
+      "words": [
+        "الرحمن",
+        "الرحيم"
+      ],
+      "endpoint_iou": [
+        0.9549,
+        0.9581
+      ],
+      "ink_areas": [
+        9697,
+        9297,
+        8423,
+        9537,
+        10048
+      ],
+      "max_point_travel": 0.1915,
+      "centroid_travel": 0.0497,
+      "paired": 4,
+      "unpaired": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "contours",
+        "endpoints",
+        "motion",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "whole shaped words, never per-letter"
+        },
+        {
+          "stage": "contours",
+          "status": "covered",
+          "note": "outer/hole pairing by centroid"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "endpoint IoU vs source masks"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "travel + ink-area curve"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frames re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "glyphmorph-film-undeclared": 1,
+      "glyphmorph-source-undeclared": 1,
+      "glyphmorph-rendered-mismatch": 1,
+      "glyphmorph-output-failed": 1
+    },
+    "text": "glyphmorph: 4 error(s), 0 warning(s), glyphmorph_ready=False — BLOCKED\n[glyphmorph-film-undeclared] film not declared\n[glyphmorph-source-undeclared] word source not declared\n[glyphmorph-rendered-mismatch] shipped frames are not the re-derived word morph\n[glyphmorph-output-failed] the glyph-morph job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "glyphmorph-area-swing",
+        "severity": "warning",
+        "message": "thinnest frame keeps 45% of the endpoint ink",
+        "hint": "ink collapses mid-morph; check k=0.5",
+        "guarantee": "motion"
+      }
+    ],
+    "waived": [],
+    "glyphmorph_ready": false,
+    "complete": true,
+    "glyphmorph_verified": false,
+    "facts": {
+      "words": [
+        "نور",
+        "الرحمن"
+      ],
+      "endpoint_iou": [
+        0.9711,
+        0.9549
+      ],
+      "ink_areas": [
+        4342,
+        5257,
+        7042,
+        8815,
+        9697
+      ],
+      "max_point_travel": 0.2659,
+      "centroid_travel": 0.0157,
+      "paired": 4,
+      "unpaired": 1,
+      "sha256": "5681d0af8475360f64e4e5e831ada3bbd9a2a79493e737b6fc26da56e71744ba"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "words",
+        "contours",
+        "endpoints",
+        "motion",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "words",
+          "status": "covered",
+          "note": "whole shaped words, never per-letter"
+        },
+        {
+          "stage": "contours",
+          "status": "covered",
+          "note": "outer/hole pairing by centroid"
+        },
+        {
+          "stage": "endpoints",
+          "status": "covered",
+          "note": "endpoint IoU vs source masks"
+        },
+        {
+          "stage": "motion",
+          "status": "covered",
+          "note": "travel + ink-area curve"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "frames re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "glyphmorph-area-swing": 1
+    },
+    "text": "glyphmorph: 0 error(s), 1 warning(s), glyphmorph_ready=False — SHIPS\n[glyphmorph-area-swing] thinnest frame keeps 45% of the endpoint ink"
+  }
+}

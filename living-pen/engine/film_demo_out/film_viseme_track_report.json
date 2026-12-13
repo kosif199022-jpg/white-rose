@@ -1,0 +1,323 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "viseme_track_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "vocabulary",
+        "range",
+        "ordered",
+        "coverage",
+        "coarticulation",
+        "sparse"
+      ],
+      "pipeline": [
+        {
+          "stage": "vocabulary",
+          "status": "covered",
+          "note": "every channel names one of the fifteen Oculus/Meta visemes, each once"
+        },
+        {
+          "stage": "range",
+          "status": "covered",
+          "note": "every weight is in 0..1 and every time inside the scene"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "the keyframes on every channel run in strictly increasing time"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "the track declares its film, character and duration, has at least one channel, and every channel spans the whole scene"
+        },
+        {
+          "stage": "coarticulation",
+          "status": "covered",
+          "note": "no channel jumps faster than the Cohen-Massaro slope limit"
+        },
+        {
+          "stage": "sparse",
+          "status": "covered",
+          "note": "no keyframe is redundant by RDP thinning"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared track measurements; aligning audio to phonemes is the film_audio job"
+        },
+        {
+          "stage": "animate",
+          "status": "new",
+          "note": "the gate checks the viseme-track contract only; turning a track into a moving mouth is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "viseme_track: 0 error(s), 0 warning(s), viseme_track_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "viseme-track-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "viseme-track-no-character",
+        "severity": "error",
+        "message": "no character name is declared",
+        "hint": "name the character whose track this is",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "viseme-track-unknown-viseme",
+        "severity": "error",
+        "message": "channel 'XX' is not one of the fifteen visemes",
+        "hint": "name channels sil, PP, FF, TH, DD, kk, CH, SS, nn, RR, aa, E, I, O, U",
+        "guarantee": "vocabulary"
+      },
+      {
+        "code": "viseme-track-duplicate",
+        "severity": "error",
+        "message": "the aa channel is declared twice",
+        "hint": "declare each viseme channel once",
+        "guarantee": "vocabulary"
+      },
+      {
+        "code": "viseme-track-bad-time",
+        "severity": "error",
+        "message": "the DD channel has a keyframe at 2.00 s — outside the 1.60 s scene",
+        "hint": "keep every keyframe inside the scene",
+        "guarantee": "range"
+      },
+      {
+        "code": "viseme-track-not-spanning",
+        "severity": "error",
+        "message": "the E channel runs 0.40-1.60 s but the scene is 1.60 s — it does not span the scene",
+        "hint": "start every channel at the scene start and end it at the scene end",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "viseme-track-redundant",
+        "severity": "error",
+        "message": "the E keyframe at 0.68 s sits 0.000 from its neighbours' line — RDP thinning would have removed it",
+        "hint": "drop keyframes that add nothing to the curve",
+        "guarantee": "sparse"
+      },
+      {
+        "code": "viseme-track-not-spanning",
+        "severity": "error",
+        "message": "the O channel runs 0.00-1.52 s but the scene is 1.60 s — it does not span the scene",
+        "hint": "start every channel at the scene start and end it at the scene end",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "viseme-track-hard-cut",
+        "severity": "error",
+        "message": "the PP channel jumps 0.90 in 0.02 s (45.0/s) — past the 15.0/s coarticulation limit",
+        "hint": "let mouth shapes flow into each other — ramp over at least four frames",
+        "guarantee": "coarticulation"
+      },
+      {
+        "code": "viseme-track-unordered",
+        "severity": "error",
+        "message": "the RR channel's keyframes do not run in strictly increasing time",
+        "hint": "sort every channel's keyframes by time",
+        "guarantee": "ordered"
+      },
+      {
+        "code": "viseme-track-bad-weight",
+        "severity": "error",
+        "message": "the sil channel has weight 1.50 — outside 0..1",
+        "hint": "keep every weight in 0..1",
+        "guarantee": "range"
+      },
+      {
+        "code": "viseme-track-no-keyframes",
+        "severity": "error",
+        "message": "the I channel has no keyframes",
+        "hint": "give every channel at least one keyframe",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "viseme-track-steep",
+        "severity": "warning",
+        "message": "the U channel jumps 0.90 in 0.07 s (12.9/s) — close to the 15.0/s coarticulation limit",
+        "hint": "keep ramps clear of the slope limit",
+        "guarantee": "coarticulation"
+      }
+    ],
+    "waived": [],
+    "viseme_track_ready": false,
+    "complete": false,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "vocabulary",
+        "range",
+        "ordered",
+        "coverage",
+        "coarticulation",
+        "sparse"
+      ],
+      "pipeline": [
+        {
+          "stage": "vocabulary",
+          "status": "covered",
+          "note": "every channel names one of the fifteen Oculus/Meta visemes, each once"
+        },
+        {
+          "stage": "range",
+          "status": "covered",
+          "note": "every weight is in 0..1 and every time inside the scene"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "the keyframes on every channel run in strictly increasing time"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "the track declares its film, character and duration, has at least one channel, and every channel spans the whole scene"
+        },
+        {
+          "stage": "coarticulation",
+          "status": "covered",
+          "note": "no channel jumps faster than the Cohen-Massaro slope limit"
+        },
+        {
+          "stage": "sparse",
+          "status": "covered",
+          "note": "no keyframe is redundant by RDP thinning"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared track measurements; aligning audio to phonemes is the film_audio job"
+        },
+        {
+          "stage": "animate",
+          "status": "new",
+          "note": "the gate checks the viseme-track contract only; turning a track into a moving mouth is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "viseme-track-no-film": 1,
+      "viseme-track-no-character": 1,
+      "viseme-track-unknown-viseme": 1,
+      "viseme-track-duplicate": 1,
+      "viseme-track-bad-time": 1,
+      "viseme-track-not-spanning": 2,
+      "viseme-track-redundant": 1,
+      "viseme-track-hard-cut": 1,
+      "viseme-track-unordered": 1,
+      "viseme-track-bad-weight": 1,
+      "viseme-track-no-keyframes": 1,
+      "viseme-track-steep": 1
+    },
+    "text": "viseme_track: 12 error(s), 1 warning(s), viseme_track_ready=False — BLOCKED\n[viseme-track-no-film] no film name is declared\n[viseme-track-no-character] no character name is declared\n[viseme-track-unknown-viseme] channel 'XX' is not one of the fifteen visemes\n[viseme-track-duplicate] the aa channel is declared twice\n[viseme-track-bad-time] the DD channel has a keyframe at 2.00 s — outside the 1.60 s scene\n[viseme-track-not-spanning] the E channel runs 0.40-1.60 s but the scene is 1.60 s — it does not span the scene\n[viseme-track-redundant] the E keyframe at 0.68 s sits 0.000 from its neighbours' line — RDP thinning would have removed it\n[viseme-track-not-spanning] the O channel runs 0.00-1.52 s but the scene is 1.60 s — it does not span the scene\n[viseme-track-hard-cut] the PP channel jumps 0.90 in 0.02 s (45.0/s) — past the 15.0/s coarticulation limit\n[viseme-track-unordered] the RR channel's keyframes do not run in strictly increasing time\n[viseme-track-bad-weight] the sil channel has weight 1.50 — outside 0..1\n[viseme-track-no-keyframes] the I channel has no keyframes\n[viseme-track-steep] the U channel jumps 0.90 in 0.07 s (12.9/s) — close to the 15.0/s coarticulation limit"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "viseme-track-near-redundant",
+        "severity": "warning",
+        "message": "the E keyframe at 0.50 s sits 0.030 from its neighbours' line — nearly redundant",
+        "hint": "keep keyframes clear of their neighbours' line",
+        "guarantee": "sparse"
+      },
+      {
+        "code": "viseme-track-steep",
+        "severity": "warning",
+        "message": "the O channel jumps 0.90 in 0.07 s (12.9/s) — close to the 15.0/s coarticulation limit",
+        "hint": "keep ramps clear of the slope limit",
+        "guarantee": "coarticulation"
+      }
+    ],
+    "waived": [],
+    "viseme_track_ready": true,
+    "complete": true,
+    "used_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "vocabulary",
+        "range",
+        "ordered",
+        "coverage",
+        "coarticulation",
+        "sparse"
+      ],
+      "pipeline": [
+        {
+          "stage": "vocabulary",
+          "status": "covered",
+          "note": "every channel names one of the fifteen Oculus/Meta visemes, each once"
+        },
+        {
+          "stage": "range",
+          "status": "covered",
+          "note": "every weight is in 0..1 and every time inside the scene"
+        },
+        {
+          "stage": "ordered",
+          "status": "covered",
+          "note": "the keyframes on every channel run in strictly increasing time"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "the track declares its film, character and duration, has at least one channel, and every channel spans the whole scene"
+        },
+        {
+          "stage": "coarticulation",
+          "status": "covered",
+          "note": "no channel jumps faster than the Cohen-Massaro slope limit"
+        },
+        {
+          "stage": "sparse",
+          "status": "covered",
+          "note": "no keyframe is redundant by RDP thinning"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared track measurements; aligning audio to phonemes is the film_audio job"
+        },
+        {
+          "stage": "animate",
+          "status": "new",
+          "note": "the gate checks the viseme-track contract only; turning a track into a moving mouth is the film_character / characters_v23 job"
+        }
+      ]
+    },
+    "by_code": {
+      "viseme-track-near-redundant": 1,
+      "viseme-track-steep": 1
+    },
+    "text": "viseme_track: 0 error(s), 2 warning(s), viseme_track_ready=True — SHIPS\n[viseme-track-near-redundant] the E keyframe at 0.50 s sits 0.030 from its neighbours' line — nearly redundant\n[viseme-track-steep] the O channel jumps 0.90 in 0.07 s (12.9/s) — close to the 15.0/s coarticulation limit"
+  }
+}

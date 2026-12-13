@@ -1,0 +1,250 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "openscreen_ready": true,
+    "complete": true,
+    "openscreen_verified": true,
+    "facts": {
+      "clips": 2,
+      "frames": 300,
+      "duration_s": 10.0,
+      "zoom_regions": 2,
+      "sha256": "ed8acdc9ab7c9547fbd856c2c54e592dfa82fbecdf0910d7eef72a16c38e9287"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "trimmed",
+        "framed",
+        "zoomed",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "trimmed",
+          "status": "covered",
+          "note": "trims tile output"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "crop/pad/radius measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "eased zoom interpolation"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "smoothing travel measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "openscreen: 0 error(s), 0 warning(s), openscreen_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "openscreen-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the openscreen host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "openscreen-no-zooms",
+        "severity": "error",
+        "message": "project has no zoom regions",
+        "hint": "zoom what the viewer must see",
+        "guarantee": "zoomed"
+      }
+    ],
+    "waived": [],
+    "openscreen_ready": false,
+    "complete": true,
+    "openscreen_verified": true,
+    "facts": {
+      "clips": 2,
+      "frames": 300,
+      "duration_s": 10.0,
+      "zoom_regions": 0,
+      "sha256": "f98b709a9e2dac16ef4782250579a4ecc7aa000921cfe05c2481ed93c924ca97"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "trimmed",
+        "framed",
+        "zoomed",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "trimmed",
+          "status": "covered",
+          "note": "trims tile output"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "crop/pad/radius measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "eased zoom interpolation"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "smoothing travel measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "openscreen-licence": 1,
+      "openscreen-no-zooms": 1
+    },
+    "text": "openscreen: 2 error(s), 0 warning(s), openscreen_ready=False — BLOCKED\n[openscreen-licence] licence 'GPL-3.0' is not MIT\n[openscreen-no-zooms] project has no zoom regions"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "openscreen-unlabelled-zoom",
+        "severity": "warning",
+        "message": "zoom(s) with no label: ['search#0']",
+        "hint": "label every zoom for chapters",
+        "guarantee": "zoomed"
+      }
+    ],
+    "waived": [],
+    "openscreen_ready": true,
+    "complete": true,
+    "openscreen_verified": true,
+    "facts": {
+      "clips": 2,
+      "frames": 300,
+      "duration_s": 10.0,
+      "zoom_regions": 2,
+      "sha256": "0de0ca0b2afb379fbb4fb1ea74203731531a2883fbcc1a79ae95d5853c450e58"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "trimmed",
+        "framed",
+        "zoomed",
+        "cursor",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "trimmed",
+          "status": "covered",
+          "note": "trims tile output"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "crop/pad/radius measured"
+        },
+        {
+          "stage": "zoomed",
+          "status": "covered",
+          "note": "eased zoom interpolation"
+        },
+        {
+          "stage": "cursor",
+          "status": "covered",
+          "note": "smoothing travel measured"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "openscreen-unlabelled-zoom": 1
+    },
+    "text": "openscreen: 0 error(s), 1 warning(s), openscreen_ready=True — SHIPS\n[openscreen-unlabelled-zoom] zoom(s) with no label: ['search#0']"
+  },
+  "at_2_0": {
+    "time_s": 2.0,
+    "frame": 60,
+    "clip": "search",
+    "label": "Search",
+    "local_s": 2.0,
+    "source_t": 4.0,
+    "scale": 1.8,
+    "cx": 0.7,
+    "cy": 0.3,
+    "zoom_label": "Search",
+    "effective_crop": {
+      "x": 0.455556,
+      "y": 0.1,
+      "w": 0.444444,
+      "h": 0.444444
+    },
+    "content_rect": {
+      "x": 48.0,
+      "y": 48.0,
+      "w": 1184.0,
+      "h": 624.0,
+      "corner_radius": 24.0
+    },
+    "background": "#141824",
+    "cursor": {
+      "x": 0.6225,
+      "y": 0.3915
+    },
+    "caption": "search the dawn board"
+  }
+}

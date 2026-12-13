@@ -1,0 +1,267 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "silencecut_ready": true,
+    "complete": true,
+    "silencecut_verified": true,
+    "facts": {
+      "intervals": 4,
+      "cuts": 3,
+      "kept_segments": 4,
+      "removed_s": 5.55,
+      "output_duration_s": 14.45,
+      "cut_fraction": 0.2775,
+      "sha256": "437d2f06f87078c15e339f6eb6a8d4069ea705f860b9e463d6bd2b2947dd09cf"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "detected",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "silence log or energy samples declared"
+        },
+        {
+          "stage": "detected",
+          "status": "covered",
+          "note": "merged pauses, threshold candidates"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "kept pad, tiny merge, edit list, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "silencecut: 0 error(s), 0 warning(s), silencecut_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "silencecut-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (OhMyShot is GPL-3.0 record-only, DO-NOT-EMBED)",
+        "hint": "declare contract-only; the OhMyShot host stays outside, no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "silencecut-interval-outside",
+        "severity": "error",
+        "message": "interval(s) ['p4'] outside the clip",
+        "hint": "keep intervals inside the duration",
+        "guarantee": "tracked"
+      },
+      {
+        "code": "silencecut-caption-dropped",
+        "severity": "warning",
+        "message": "caption(s) dropped inside cuts: ['ship the film']",
+        "hint": "move captions onto kept speech",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "silencecut_ready": false,
+    "complete": true,
+    "silencecut_verified": true,
+    "facts": {
+      "intervals": 4,
+      "cuts": 3,
+      "kept_segments": 3,
+      "removed_s": 7.55,
+      "output_duration_s": 12.45,
+      "cut_fraction": 0.3775,
+      "sha256": "10a8ed429fdf60cd99e152cc93474462648c0f13833549fa41b82f5249f3430e"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "detected",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "silence log or energy samples declared"
+        },
+        {
+          "stage": "detected",
+          "status": "covered",
+          "note": "merged pauses, threshold candidates"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "kept pad, tiny merge, edit list, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "silencecut-licence": 1,
+      "silencecut-interval-outside": 1,
+      "silencecut-caption-dropped": 1
+    },
+    "text": "silencecut: 2 error(s), 1 warning(s), silencecut_ready=False — BLOCKED\n[silencecut-licence] licence 'MIT' is not contract-only (OhMyShot is GPL-3.0 record-only, DO-NOT-EMBED)\n[silencecut-interval-outside] interval(s) ['p4'] outside the clip\n[silencecut-caption-dropped] caption(s) dropped inside cuts: ['ship the film']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "silencecut-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled interval(s) ['p1', 'p2', 'p3', 'p4']",
+        "hint": "label every pause",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "silencecut_ready": true,
+    "complete": true,
+    "silencecut_verified": true,
+    "facts": {
+      "intervals": 4,
+      "cuts": 3,
+      "kept_segments": 4,
+      "removed_s": 5.55,
+      "output_duration_s": 14.45,
+      "cut_fraction": 0.2775,
+      "sha256": "1e191025b7961928690f690b80576927f7f6ea01eb201d2168f20715f79ba739"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "detected",
+        "cut",
+        "remapped",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "silence log or energy samples declared"
+        },
+        {
+          "stage": "detected",
+          "status": "covered",
+          "note": "merged pauses, threshold candidates"
+        },
+        {
+          "stage": "cut",
+          "status": "covered",
+          "note": "kept pad, tiny merge, edit list, cap"
+        },
+        {
+          "stage": "remapped",
+          "status": "covered",
+          "note": "source/output lookup through the list"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "drop/clamp counted, coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "silencecut-unlabelled": 1
+    },
+    "text": "silencecut: 0 error(s), 1 warning(s), silencecut_ready=True — SHIPS\n[silencecut-unlabelled] unlabelled interval(s) ['p1', 'p2', 'p3', 'p4']"
+  },
+  "at_6_0": {
+    "direction": "source",
+    "source_s": 6.0,
+    "output_s": 4.35,
+    "kept": true,
+    "segment_id": "keep-2",
+    "cut_id": null
+  },
+  "at_4_0_cut": {
+    "direction": "source",
+    "source_s": 4.0,
+    "output_s": 3.175,
+    "kept": false,
+    "segment_id": null,
+    "cut_id": "cut-1"
+  }
+}

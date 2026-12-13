@@ -1,0 +1,244 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "cinedeck_ready": true,
+    "complete": true,
+    "cinedeck_verified": true,
+    "facts": {
+      "lessons": 2,
+      "beats": 6,
+      "asset_bytes": 600000,
+      "timeline_coverage": 1.0,
+      "sha256": "83d3e07668bf01cabd4bf32388b1d844d281a77a6cca9be4e9860307bfb8994a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "outlined",
+        "timed",
+        "narrated",
+        "offline",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "lessons, beat kinds, ids"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "sequential tiling, beat lengths"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "words to speaking time per beat"
+        },
+        {
+          "stage": "offline",
+          "status": "covered",
+          "note": "local assets, byte budget"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "cinedeck: 0 error(s), 0 warning(s), cinedeck_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "cinedeck-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (romanticamaj/cinematic-deck MIT per listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "cinedeck-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "cinedeck_ready": false,
+    "complete": true,
+    "cinedeck_verified": true,
+    "facts": {
+      "lessons": 2,
+      "beats": 6,
+      "asset_bytes": 600000,
+      "timeline_coverage": 1.0,
+      "sha256": "c0502f9b9517d1e3f3ea4e087ae6b0569a7931437089976a7ddb698101dd72a4"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "outlined",
+        "timed",
+        "narrated",
+        "offline",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "lessons, beat kinds, ids"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "sequential tiling, beat lengths"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "words to speaking time per beat"
+        },
+        {
+          "stage": "offline",
+          "status": "covered",
+          "note": "local assets, byte budget"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "cinedeck-licence": 1,
+      "cinedeck-caption-coverage": 1
+    },
+    "text": "cinedeck: 2 error(s), 0 warning(s), cinedeck_ready=False — BLOCKED\n[cinedeck-licence] licence 'MIT' is not contract-only (romanticamaj/cinematic-deck MIT per listing only, unverified; host outside, no code copied)\n[cinedeck-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "cinedeck-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled lesson/beat(s) ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']",
+        "hint": "label every lesson and beat",
+        "guarantee": "outlined"
+      }
+    ],
+    "waived": [],
+    "cinedeck_ready": true,
+    "complete": true,
+    "cinedeck_verified": true,
+    "facts": {
+      "lessons": 2,
+      "beats": 6,
+      "asset_bytes": 600000,
+      "timeline_coverage": 1.0,
+      "sha256": "68bee1f041b383238b7c7c9053c342660272608c5dd3f36e62a65c4fce5ae1c5"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "outlined",
+        "timed",
+        "narrated",
+        "offline",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "lessons, beat kinds, ids"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "sequential tiling, beat lengths"
+        },
+        {
+          "stage": "narrated",
+          "status": "covered",
+          "note": "words to speaking time per beat"
+        },
+        {
+          "stage": "offline",
+          "status": "covered",
+          "note": "local assets, byte budget"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "cinedeck-unlabelled": 1
+    },
+    "text": "cinedeck: 0 error(s), 1 warning(s), cinedeck_ready=True — SHIPS\n[cinedeck-unlabelled] unlabelled lesson/beat(s) ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']"
+  },
+  "at_14_0s": {
+    "t": 14.0,
+    "lesson": "l2",
+    "beat": "b4",
+    "kind": "scene",
+    "progress": 0.5
+  }
+}

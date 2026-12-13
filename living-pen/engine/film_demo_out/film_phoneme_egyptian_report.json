@@ -1,0 +1,164 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "phoneme_ready": true,
+    "complete": true,
+    "phoneme_verified": true,
+    "facts": {
+      "said": "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma",
+      "word_count": 5,
+      "phoneme_count": 29,
+      "total_s": 2.806,
+      "words_per_s": 1.781896,
+      "vocal_ratio": 1.0,
+      "unknown": [],
+      "target_s": 2.806,
+      "dialect": "egyptian",
+      "target_drift": 0.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "vocalised",
+        "converted",
+        "timing",
+        "dialect",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, dialect declared"
+        },
+        {
+          "stage": "vocalised",
+          "status": "covered",
+          "note": "tashkeel measured, not guessed"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "sun/wasl/shadda/tanwin/madd rules"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme+word track, rate bounded"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "MSA + Egyptian Cairene rules; other dialects block"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "track re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "phoneme: 0 error(s), 0 warning(s), phoneme_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 3,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "phoneme-measured-mismatch",
+        "severity": "error",
+        "message": "shipped track is not the declared text's conversion",
+        "hint": "ship arabic_phoneme_timing output verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "phoneme-measured-dialect-mismatch",
+        "severity": "error",
+        "message": "shipped track is msa but the job declares egyptian",
+        "hint": "convert in the declared dialect",
+        "guarantee": "dialect"
+      },
+      {
+        "code": "phoneme-sha-mismatch",
+        "severity": "error",
+        "message": "track sha256 does not match the re-derived track",
+        "hint": "pin the converter sha256",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "phoneme_ready": false,
+    "complete": true,
+    "phoneme_verified": false,
+    "facts": {
+      "said": "ʔalbiː miʃtaːʔ lilganna joːm ilʔijaːma",
+      "word_count": 5,
+      "phoneme_count": 29,
+      "total_s": 2.806,
+      "words_per_s": 1.781896,
+      "vocal_ratio": 1.0,
+      "unknown": [],
+      "target_s": 2.806,
+      "dialect": "egyptian",
+      "target_drift": 0.0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "vocalised",
+        "converted",
+        "timing",
+        "dialect",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, text, dialect declared"
+        },
+        {
+          "stage": "vocalised",
+          "status": "covered",
+          "note": "tashkeel measured, not guessed"
+        },
+        {
+          "stage": "converted",
+          "status": "covered",
+          "note": "sun/wasl/shadda/tanwin/madd rules"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "phoneme+word track, rate bounded"
+        },
+        {
+          "stage": "dialect",
+          "status": "covered",
+          "note": "MSA + Egyptian Cairene rules; other dialects block"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "track re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "phoneme-measured-mismatch": 1,
+      "phoneme-measured-dialect-mismatch": 1,
+      "phoneme-sha-mismatch": 1
+    },
+    "text": "phoneme: 3 error(s), 0 warning(s), phoneme_ready=False — BLOCKED\n[phoneme-measured-mismatch] shipped track is not the declared text's conversion\n[phoneme-measured-dialect-mismatch] shipped track is msa but the job declares egyptian\n[phoneme-sha-mismatch] track sha256 does not match the re-derived track"
+  }
+}

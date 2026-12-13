@@ -1,0 +1,9 @@
+beat beat1 0.000..2.000s camera camA axis right depth hero>partner>table>door moves hero:hero_start>hero_mid,partner:partner_start>partner_mid meet wide
+beat beat2 2.000..4.000s camera camB axis right depth hero>partner>table>door moves hero:hero_mid>hero_end,partner:partner_mid>partner_end hero crosses
+beat beat3 4.000..6.000s camera camC axis right depth partner>hero>door>table moves hero:hero_end>hero_mid,partner:partner_end>partner_mid partner answers
+eyeline beat1 hero>partner screen right
+eyeline beat1 partner>hero screen left
+eyeline beat2 hero>partner screen right
+eyeline beat2 partner>hero screen left
+eyeline beat3 hero>partner screen right
+eyeline beat3 partner>hero screen left

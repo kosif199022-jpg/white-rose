@@ -1,0 +1,456 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "styles": [
+      "chalkboard",
+      "watercolour"
+    ],
+    "primary": "chalkboard",
+    "coverage": {
+      "total": 39,
+      "covered": 9,
+      "partial": 11,
+      "new": 19,
+      "by_family": {
+        "drawn on a board": {
+          "covered": 2,
+          "partial": 2,
+          "new": 0,
+          "styles": [
+            "whiteboard",
+            "chalkboard",
+            "notepad-doodle",
+            "blueprint"
+          ]
+        },
+        "hand-drawn and painted": {
+          "covered": 3,
+          "partial": 2,
+          "new": 1,
+          "styles": [
+            "pencil-sketch",
+            "urban-sketch",
+            "crayon-book",
+            "watercolour",
+            "one-line",
+            "cel-line-boil"
+          ]
+        },
+        "cartoon": {
+          "covered": 1,
+          "partial": 1,
+          "new": 1,
+          "styles": [
+            "flat-vector",
+            "80s-cel-anime",
+            "stick-figure"
+          ]
+        },
+        "paper and puppets": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "cut-out-collage",
+            "red-papercut",
+            "paper-pop-up",
+            "shadow-puppet"
+          ]
+        },
+        "print and craft": {
+          "covered": 1,
+          "partial": 2,
+          "new": 3,
+          "styles": [
+            "woodcut",
+            "engraving",
+            "silkscreen-poster",
+            "ukiyo-e",
+            "art-deco",
+            "stained-glass"
+          ]
+        },
+        "graphic and explainer": {
+          "covered": 1,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "memphis-diorama",
+            "sticker-explainer",
+            "math-diagram"
+          ]
+        },
+        "3D look": {
+          "covered": 0,
+          "partial": 1,
+          "new": 4,
+          "styles": [
+            "low-poly-island",
+            "brick-toy",
+            "glass-product",
+            "claymation",
+            "lidar-survey"
+          ]
+        },
+        "cinema eras": {
+          "covered": 1,
+          "partial": 1,
+          "new": 0,
+          "styles": [
+            "silent-film",
+            "newsreel"
+          ]
+        },
+        "screens and science": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "pixel-art-rpg",
+            "microscope",
+            "hologram-hud",
+            "circuit-board"
+          ]
+        },
+        "abstract": {
+          "covered": 0,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "liquid-motion",
+            "generative-abstract"
+          ]
+        }
+      }
+    },
+    "chosen": {
+      "covered": [
+        "chalkboard",
+        "watercolour"
+      ],
+      "partial": [],
+      "new": []
+    },
+    "by_code": {},
+    "text": "style crosswalk: 2 style(s) — 2 covered, 0 partial, 0 new (catalogue 9 covered / 11 partial / 19 new of 39), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "severity": "error",
+        "code": "style-crosswalk-unknown-style",
+        "message": "unknown style 'no-such-style'",
+        "hint": "rename it to one of the 39 catalogue slugs or drop it"
+      },
+      {
+        "severity": "error",
+        "code": "style-crosswalk-duplicate-style",
+        "message": "style 'hologram-hud' is listed 2 times",
+        "hint": "list each style once"
+      },
+      {
+        "severity": "error",
+        "code": "style-crosswalk-no-primary",
+        "message": "no primary style declared",
+        "hint": "name the film's one primary style"
+      },
+      {
+        "severity": "error",
+        "code": "style-crosswalk-new-no-recipe",
+        "message": "new style 'hologram-hud' has no recipe",
+        "hint": "write one line saying how the Pen will draw 'hologram-hud', or drop it"
+      }
+    ],
+    "styles": [
+      "chalkboard",
+      "hologram-hud",
+      "hologram-hud",
+      "no-such-style"
+    ],
+    "primary": null,
+    "coverage": {
+      "total": 39,
+      "covered": 9,
+      "partial": 11,
+      "new": 19,
+      "by_family": {
+        "drawn on a board": {
+          "covered": 2,
+          "partial": 2,
+          "new": 0,
+          "styles": [
+            "whiteboard",
+            "chalkboard",
+            "notepad-doodle",
+            "blueprint"
+          ]
+        },
+        "hand-drawn and painted": {
+          "covered": 3,
+          "partial": 2,
+          "new": 1,
+          "styles": [
+            "pencil-sketch",
+            "urban-sketch",
+            "crayon-book",
+            "watercolour",
+            "one-line",
+            "cel-line-boil"
+          ]
+        },
+        "cartoon": {
+          "covered": 1,
+          "partial": 1,
+          "new": 1,
+          "styles": [
+            "flat-vector",
+            "80s-cel-anime",
+            "stick-figure"
+          ]
+        },
+        "paper and puppets": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "cut-out-collage",
+            "red-papercut",
+            "paper-pop-up",
+            "shadow-puppet"
+          ]
+        },
+        "print and craft": {
+          "covered": 1,
+          "partial": 2,
+          "new": 3,
+          "styles": [
+            "woodcut",
+            "engraving",
+            "silkscreen-poster",
+            "ukiyo-e",
+            "art-deco",
+            "stained-glass"
+          ]
+        },
+        "graphic and explainer": {
+          "covered": 1,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "memphis-diorama",
+            "sticker-explainer",
+            "math-diagram"
+          ]
+        },
+        "3D look": {
+          "covered": 0,
+          "partial": 1,
+          "new": 4,
+          "styles": [
+            "low-poly-island",
+            "brick-toy",
+            "glass-product",
+            "claymation",
+            "lidar-survey"
+          ]
+        },
+        "cinema eras": {
+          "covered": 1,
+          "partial": 1,
+          "new": 0,
+          "styles": [
+            "silent-film",
+            "newsreel"
+          ]
+        },
+        "screens and science": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "pixel-art-rpg",
+            "microscope",
+            "hologram-hud",
+            "circuit-board"
+          ]
+        },
+        "abstract": {
+          "covered": 0,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "liquid-motion",
+            "generative-abstract"
+          ]
+        }
+      }
+    },
+    "chosen": {
+      "covered": [
+        "chalkboard"
+      ],
+      "partial": [],
+      "new": [
+        "hologram-hud"
+      ]
+    },
+    "by_code": {
+      "style-crosswalk-unknown-style": 1,
+      "style-crosswalk-duplicate-style": 1,
+      "style-crosswalk-no-primary": 1,
+      "style-crosswalk-new-no-recipe": 1
+    },
+    "text": "style crosswalk: 4 style(s) — 1 covered, 0 partial, 1 new (catalogue 9 covered / 11 partial / 19 new of 39), 4 error(s), 0 warning(s) — BLOCKED\n[style-crosswalk-unknown-style] unknown style 'no-such-style'\n[style-crosswalk-duplicate-style] style 'hologram-hud' is listed 2 times\n[style-crosswalk-no-primary] no primary style declared\n[style-crosswalk-new-no-recipe] new style 'hologram-hud' has no recipe"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "severity": "warning",
+        "code": "style-crosswalk-primary-new",
+        "message": "primary style 'hologram-hud' is new",
+        "hint": "the Pen has no renderer for it yet; the recipe note is a promise, not a renderer — build it before the shoot"
+      }
+    ],
+    "styles": [
+      "hologram-hud"
+    ],
+    "primary": "hologram-hud",
+    "coverage": {
+      "total": 39,
+      "covered": 9,
+      "partial": 11,
+      "new": 19,
+      "by_family": {
+        "drawn on a board": {
+          "covered": 2,
+          "partial": 2,
+          "new": 0,
+          "styles": [
+            "whiteboard",
+            "chalkboard",
+            "notepad-doodle",
+            "blueprint"
+          ]
+        },
+        "hand-drawn and painted": {
+          "covered": 3,
+          "partial": 2,
+          "new": 1,
+          "styles": [
+            "pencil-sketch",
+            "urban-sketch",
+            "crayon-book",
+            "watercolour",
+            "one-line",
+            "cel-line-boil"
+          ]
+        },
+        "cartoon": {
+          "covered": 1,
+          "partial": 1,
+          "new": 1,
+          "styles": [
+            "flat-vector",
+            "80s-cel-anime",
+            "stick-figure"
+          ]
+        },
+        "paper and puppets": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "cut-out-collage",
+            "red-papercut",
+            "paper-pop-up",
+            "shadow-puppet"
+          ]
+        },
+        "print and craft": {
+          "covered": 1,
+          "partial": 2,
+          "new": 3,
+          "styles": [
+            "woodcut",
+            "engraving",
+            "silkscreen-poster",
+            "ukiyo-e",
+            "art-deco",
+            "stained-glass"
+          ]
+        },
+        "graphic and explainer": {
+          "covered": 1,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "memphis-diorama",
+            "sticker-explainer",
+            "math-diagram"
+          ]
+        },
+        "3D look": {
+          "covered": 0,
+          "partial": 1,
+          "new": 4,
+          "styles": [
+            "low-poly-island",
+            "brick-toy",
+            "glass-product",
+            "claymation",
+            "lidar-survey"
+          ]
+        },
+        "cinema eras": {
+          "covered": 1,
+          "partial": 1,
+          "new": 0,
+          "styles": [
+            "silent-film",
+            "newsreel"
+          ]
+        },
+        "screens and science": {
+          "covered": 0,
+          "partial": 1,
+          "new": 3,
+          "styles": [
+            "pixel-art-rpg",
+            "microscope",
+            "hologram-hud",
+            "circuit-board"
+          ]
+        },
+        "abstract": {
+          "covered": 0,
+          "partial": 0,
+          "new": 2,
+          "styles": [
+            "liquid-motion",
+            "generative-abstract"
+          ]
+        }
+      }
+    },
+    "chosen": {
+      "covered": [],
+      "partial": [],
+      "new": [
+        "hologram-hud"
+      ]
+    },
+    "by_code": {
+      "style-crosswalk-primary-new": 1
+    },
+    "text": "style crosswalk: 1 style(s) — 0 covered, 0 partial, 1 new (catalogue 9 covered / 11 partial / 19 new of 39), 0 error(s), 1 warning(s) — SHIPS\n[style-crosswalk-primary-new] primary style 'hologram-hud' is new"
+  }
+}

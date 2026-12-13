@@ -1,0 +1,288 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "shots": [
+      {
+        "id": "s1",
+        "duration_s": 4.0,
+        "moves": [
+          {
+            "kind": "camera-push",
+            "start_s": 0.0,
+            "end_s": 4.0,
+            "params": {
+              "zoom": 0.12
+            }
+          },
+          {
+            "kind": "handheld",
+            "start_s": 0.0,
+            "end_s": 4.0,
+            "params": {
+              "amplitude_px": 3.0,
+              "frequency_hz": 15.05
+            }
+          }
+        ],
+        "transition_out": null
+      },
+      {
+        "id": "s2",
+        "duration_s": 3.0,
+        "moves": [
+          {
+            "kind": "rack-focus",
+            "start_s": 0.0,
+            "end_s": 3.0,
+            "params": {
+              "from_layer": "foreground",
+              "to_layer": "subject",
+              "max_blur": 14.0
+            }
+          }
+        ],
+        "transition_out": null
+      }
+    ],
+    "coverage": {
+      "total": 17,
+      "rendered": 12,
+      "partial": 2,
+      "recipe": 3,
+      "transitions": 10
+    },
+    "moves_used": [
+      "camera-push",
+      "handheld",
+      "rack-focus"
+    ],
+    "transitions_used": [],
+    "by_code": {},
+    "text": "camera moves: 2 shot(s), 3 move(s), 0 transition(s) -- SHIPS (0 error(s), 0 warning(s)); catalogue 12 rendered / 2 partial / 3 recipe of 17"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "camera-move-unknown-kind",
+        "severity": "error",
+        "message": "shot 'a' uses unknown move 'no-such-move'",
+        "hint": "pick one of the 17 catalogue moves"
+      },
+      {
+        "code": "camera-move-param-out-of-range",
+        "severity": "error",
+        "message": "shot 'a' dutch-tilt angle_deg is 45.0, outside -30-30",
+        "hint": "keep every move parameter inside its range"
+      },
+      {
+        "code": "camera-move-recipe-only",
+        "severity": "warning",
+        "message": "shot 'a' dutch-tilt has no Pen renderer yet",
+        "hint": "recipe only: tilt the horizon to make a moment uneasy"
+      },
+      {
+        "code": "camera-move-conflict",
+        "severity": "error",
+        "message": "shot 'a': camera-push overlaps snap-zoom (two scale moves)",
+        "hint": "one move per channel at a time; sequence them"
+      },
+      {
+        "code": "camera-move-conflict",
+        "severity": "error",
+        "message": "shot 'a': dutch-tilt overlaps freeze-frame (a freeze-frame with a moving move)",
+        "hint": "one move per channel at a time; sequence them"
+      },
+      {
+        "code": "camera-transition-unknown-kind",
+        "severity": "error",
+        "message": "shot 'a' transitions out with unknown 'no-such-transition'",
+        "hint": "pick one of the 10 catalogue transitions"
+      },
+      {
+        "code": "camera-transition-duration",
+        "severity": "error",
+        "message": "shot 'a' transition lasts 3.00 s, outside 0.1-2.0 s",
+        "hint": "keep transitions between 0.1 s and 2.0 s"
+      },
+      {
+        "code": "camera-move-static-shot",
+        "severity": "warning",
+        "message": "shot 'b' has no camera move",
+        "hint": "a locked-off shot is a choice; the Pen's cinema rule wants the camera to move, slowly"
+      },
+      {
+        "code": "camera-transition-no-next",
+        "severity": "error",
+        "message": "shot 'b' is the last shot but has a transition out",
+        "hint": "a transition needs a next shot to arrive in"
+      }
+    ],
+    "shots": [
+      {
+        "id": "a",
+        "duration_s": 4.0,
+        "moves": [
+          {
+            "kind": "no-such-move",
+            "start_s": 0.0,
+            "end_s": 1.0,
+            "params": {}
+          },
+          {
+            "kind": "camera-push",
+            "start_s": 0.5,
+            "end_s": 1.5,
+            "params": {
+              "zoom": 0.2
+            }
+          },
+          {
+            "kind": "snap-zoom",
+            "start_s": 1.0,
+            "end_s": 2.0,
+            "params": {
+              "factor": 1.5,
+              "snap_s": 0.275
+            }
+          },
+          {
+            "kind": "dutch-tilt",
+            "start_s": 2.0,
+            "end_s": 3.0,
+            "params": {
+              "angle_deg": 45.0
+            }
+          },
+          {
+            "kind": "freeze-frame",
+            "start_s": 2.5,
+            "end_s": 3.5,
+            "params": {}
+          }
+        ],
+        "transition_out": {
+          "kind": "no-such-transition",
+          "duration_s": 3.0
+        }
+      },
+      {
+        "id": "b",
+        "duration_s": 2.0,
+        "moves": [],
+        "transition_out": {
+          "kind": "whip",
+          "duration_s": 0.5
+        }
+      }
+    ],
+    "coverage": {
+      "total": 17,
+      "rendered": 12,
+      "partial": 2,
+      "recipe": 3,
+      "transitions": 10
+    },
+    "moves_used": [
+      "camera-push",
+      "dutch-tilt",
+      "freeze-frame",
+      "no-such-move",
+      "snap-zoom"
+    ],
+    "transitions_used": [
+      "no-such-transition",
+      "whip"
+    ],
+    "by_code": {
+      "camera-move-unknown-kind": 1,
+      "camera-move-param-out-of-range": 1,
+      "camera-move-recipe-only": 1,
+      "camera-move-conflict": 2,
+      "camera-transition-unknown-kind": 1,
+      "camera-transition-duration": 1,
+      "camera-move-static-shot": 1,
+      "camera-transition-no-next": 1
+    },
+    "text": "camera moves: 2 shot(s), 5 move(s), 2 transition(s) -- BLOCKED (7 error(s), 2 warning(s)); catalogue 12 rendered / 2 partial / 3 recipe of 17\n[camera-move-unknown-kind] shot 'a' uses unknown move 'no-such-move'\n[camera-move-param-out-of-range] shot 'a' dutch-tilt angle_deg is 45.0, outside -30-30\n[camera-move-recipe-only] shot 'a' dutch-tilt has no Pen renderer yet\n[camera-move-conflict] shot 'a': camera-push overlaps snap-zoom (two scale moves)\n[camera-move-conflict] shot 'a': dutch-tilt overlaps freeze-frame (a freeze-frame with a moving move)\n[camera-transition-unknown-kind] shot 'a' transitions out with unknown 'no-such-transition'\n[camera-transition-duration] shot 'a' transition lasts 3.00 s, outside 0.1-2.0 s\n[camera-move-static-shot] shot 'b' has no camera move\n[camera-transition-no-next] shot 'b' is the last shot but has a transition out"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "camera-move-partial-render",
+        "severity": "warning",
+        "message": "shot 's1' dolly-zoom renders only in part",
+        "hint": "renders via film_camera.zoom (counter-parallax not wired)"
+      },
+      {
+        "code": "camera-transition-recipe-only",
+        "severity": "warning",
+        "message": "shot 's1' transition 'whip' has no Pen renderer yet",
+        "hint": "recipe only: a fast pan blur wipes to the next scene"
+      }
+    ],
+    "shots": [
+      {
+        "id": "s1",
+        "duration_s": 3.0,
+        "moves": [
+          {
+            "kind": "dolly-zoom",
+            "start_s": 0.0,
+            "end_s": 3.0,
+            "params": {
+              "zoom": 1.5,
+              "counter": 0.5
+            }
+          }
+        ],
+        "transition_out": {
+          "kind": "whip",
+          "duration_s": 0.5
+        }
+      },
+      {
+        "id": "s2",
+        "duration_s": 2.0,
+        "moves": [
+          {
+            "kind": "camera-push",
+            "start_s": 0.0,
+            "end_s": 2.0,
+            "params": {
+              "zoom": 0.25
+            }
+          }
+        ],
+        "transition_out": null
+      }
+    ],
+    "coverage": {
+      "total": 17,
+      "rendered": 12,
+      "partial": 2,
+      "recipe": 3,
+      "transitions": 10
+    },
+    "moves_used": [
+      "camera-push",
+      "dolly-zoom"
+    ],
+    "transitions_used": [
+      "whip"
+    ],
+    "by_code": {
+      "camera-move-partial-render": 1,
+      "camera-transition-recipe-only": 1
+    },
+    "text": "camera moves: 2 shot(s), 2 move(s), 1 transition(s) -- SHIPS (0 error(s), 2 warning(s)); catalogue 12 rendered / 2 partial / 3 recipe of 17\n[camera-move-partial-render] shot 's1' dolly-zoom renders only in part\n[camera-transition-recipe-only] shot 's1' transition 'whip' has no Pen renderer yet"
+  }
+}

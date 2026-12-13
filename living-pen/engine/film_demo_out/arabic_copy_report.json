@@ -1,0 +1,84 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "by_rule": {},
+    "text": "arabic copy: 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 4,
+    "findings": [
+      {
+        "line": 0,
+        "code": "tatweel-in-source",
+        "severity": "error",
+        "message": "tatweel in 'حبيبـي' on line 0",
+        "hint": "remove the tatweel from the lyric source; justify_arabic_line adds it at render time"
+      },
+      {
+        "line": 0,
+        "code": "too-fast-to-read",
+        "severity": "error",
+        "message": "line 0 needs 2.2 s to read, on screen 0.5 s",
+        "hint": "hold the line longer or split it"
+      },
+      {
+        "line": 1,
+        "code": "repeated-word",
+        "severity": "warning",
+        "message": "'جميلة' twice in a row on line 1",
+        "hint": "delete the repeated word"
+      },
+      {
+        "line": 1,
+        "code": "mixed-digits",
+        "severity": "warning",
+        "message": "Western and Arabic-Indic digits on line 1",
+        "hint": "pick one digit style for the line"
+      },
+      {
+        "line": 1,
+        "code": "western-punctuation",
+        "severity": "warning",
+        "message": "',' next to Arabic on line 1",
+        "hint": "use ، for a comma, ؟ for a question, ؛ for a semicolon"
+      },
+      {
+        "line": 2,
+        "code": "partial-tashkeel",
+        "severity": "warning",
+        "message": "1 of 3 words vocalised on line 2",
+        "hint": "vocalise the whole line or none of it"
+      },
+      {
+        "line": 3,
+        "code": "presentation-forms",
+        "severity": "error",
+        "message": "presentation-form glyphs on line 3",
+        "hint": "retype the line in logical order; the renderer shapes it"
+      },
+      {
+        "line": null,
+        "code": "letter-spacing-arabic",
+        "severity": "error",
+        "message": "letter-spacing 2.0 px on Arabic text",
+        "hint": "set letter-spacing to 0 and stretch with justify_arabic_line (kashida)"
+      }
+    ],
+    "by_rule": {
+      "tatweel-in-source": 1,
+      "too-fast-to-read": 1,
+      "repeated-word": 1,
+      "mixed-digits": 1,
+      "western-punctuation": 1,
+      "partial-tashkeel": 1,
+      "presentation-forms": 1,
+      "letter-spacing-arabic": 1
+    },
+    "text": "arabic copy: 4 error(s), 4 warning(s) — BLOCKED\nline 0 [tatweel-in-source] tatweel in 'حبيبـي' on line 0\nline 0 [too-fast-to-read] line 0 needs 2.2 s to read, on screen 0.5 s\nline 1 [repeated-word] 'جميلة' twice in a row on line 1\nline 1 [mixed-digits] Western and Arabic-Indic digits on line 1\nline 1 [western-punctuation] ',' next to Arabic on line 1\nline 2 [partial-tashkeel] 1 of 3 words vocalised on line 2\nline 3 [presentation-forms] presentation-form glyphs on line 3\nplan [letter-spacing-arabic] letter-spacing 2.0 px on Arabic text"
+  }
+}

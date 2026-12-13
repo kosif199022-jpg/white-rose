@@ -1,0 +1,324 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "project_bible_ready": true,
+    "complete": true,
+    "resumable": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "journey",
+        "approvals",
+        "anchors",
+        "shots",
+        "continuity",
+        "checkpoint"
+      ],
+      "pipeline": [
+        {
+          "stage": "journey",
+          "status": "covered",
+          "note": "the film declares all nine stages, in order, each once, with a valid status"
+        },
+        {
+          "stage": "approvals",
+          "status": "covered",
+          "note": "the screenplay, Visual Bible and storyboard are approved separately, never all three at once, and nothing generates before all three approvals"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "every character and location declares a real anchor"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "every shot has a unique id naming a declared character and location"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "every continuity decision names a declared shot, every open issue names a shot, and the Bible declares the next safe step"
+        },
+        {
+          "stage": "checkpoint",
+          "status": "covered",
+          "note": "a copyable checkpoint resumes the project in another chat or agent"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts declared journey evidence; running a stage is the film_pipeline job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the project-bible contract only; turning a shot into frames is the film_pipeline / film_character job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "project_bible: 0 error(s), 0 warning(s), project_bible_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "project-bible-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this Bible belongs to",
+        "guarantee": "journey"
+      },
+      {
+        "code": "project-bible-unknown-stage",
+        "severity": "error",
+        "message": "stage 'colour' is not one of the nine journey stages",
+        "hint": "use discovery, screenplay, visual_bible, storyboard, sound, setup, generate, review, deliver",
+        "guarantee": "journey"
+      },
+      {
+        "code": "project-bible-duplicate-stage",
+        "severity": "error",
+        "message": "the discovery stage is declared twice",
+        "hint": "declare each journey stage once",
+        "guarantee": "journey"
+      },
+      {
+        "code": "project-bible-missing-stage",
+        "severity": "error",
+        "message": "the sound stage is not declared",
+        "hint": "declare all nine journey stages",
+        "guarantee": "journey"
+      },
+      {
+        "code": "project-bible-stage-order",
+        "severity": "error",
+        "message": "the stages do not run in journey order",
+        "hint": "order the stages discovery, screenplay, visual_bible, storyboard, sound, setup, generate, review, deliver",
+        "guarantee": "journey"
+      },
+      {
+        "code": "project-bible-no-approval",
+        "severity": "error",
+        "message": "the screenplay stage is done with no approval",
+        "hint": "approve the screenplay in its own record before marking it done",
+        "guarantee": "approvals"
+      },
+      {
+        "code": "project-bible-generate-before-approval",
+        "severity": "error",
+        "message": "generate is done while a screenplay, Visual Bible or storyboard approval is missing — a first session ends in a plan, not rendered video",
+        "hint": "approve the screenplay, Visual Bible and storyboard before generating",
+        "guarantee": "approvals"
+      },
+      {
+        "code": "project-bible-anchor-missing",
+        "severity": "error",
+        "message": "character 'boy' has no anchor",
+        "hint": "give every character an anchor that pins how they look",
+        "guarantee": "anchors"
+      },
+      {
+        "code": "project-bible-shot-unknown-character",
+        "severity": "error",
+        "message": "shot S03 names character 'elder' — not declared in the Bible",
+        "hint": "shoot only characters the Bible anchors",
+        "guarantee": "shots"
+      },
+      {
+        "code": "project-bible-duplicate-shot",
+        "severity": "error",
+        "message": "shot S02 is declared twice",
+        "hint": "declare each shot id once",
+        "guarantee": "shots"
+      },
+      {
+        "code": "project-bible-continuity-unknown-shot",
+        "severity": "error",
+        "message": "a continuity decision names shot 'S09' — not declared",
+        "hint": "pin every continuity decision to a declared shot",
+        "guarantee": "continuity"
+      },
+      {
+        "code": "project-bible-no-checkpoint",
+        "severity": "error",
+        "message": "no checkpoint text is declared",
+        "hint": "write the checkpoint that resumes this project in another chat or agent",
+        "guarantee": "checkpoint"
+      },
+      {
+        "code": "project-bible-checkpoint-not-copyable",
+        "severity": "warning",
+        "message": "the checkpoint is not marked copyable",
+        "hint": "mark the checkpoint copyable so it resumes anywhere",
+        "guarantee": "checkpoint"
+      }
+    ],
+    "waived": [],
+    "project_bible_ready": false,
+    "complete": false,
+    "resumable": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "journey",
+        "approvals",
+        "anchors",
+        "shots",
+        "continuity",
+        "checkpoint"
+      ],
+      "pipeline": [
+        {
+          "stage": "journey",
+          "status": "covered",
+          "note": "the film declares all nine stages, in order, each once, with a valid status"
+        },
+        {
+          "stage": "approvals",
+          "status": "covered",
+          "note": "the screenplay, Visual Bible and storyboard are approved separately, never all three at once, and nothing generates before all three approvals"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "every character and location declares a real anchor"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "every shot has a unique id naming a declared character and location"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "every continuity decision names a declared shot, every open issue names a shot, and the Bible declares the next safe step"
+        },
+        {
+          "stage": "checkpoint",
+          "status": "covered",
+          "note": "a copyable checkpoint resumes the project in another chat or agent"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts declared journey evidence; running a stage is the film_pipeline job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the project-bible contract only; turning a shot into frames is the film_pipeline / film_character job"
+        }
+      ]
+    },
+    "by_code": {
+      "project-bible-no-film": 1,
+      "project-bible-unknown-stage": 1,
+      "project-bible-duplicate-stage": 1,
+      "project-bible-missing-stage": 1,
+      "project-bible-stage-order": 1,
+      "project-bible-no-approval": 1,
+      "project-bible-generate-before-approval": 1,
+      "project-bible-anchor-missing": 1,
+      "project-bible-shot-unknown-character": 1,
+      "project-bible-duplicate-shot": 1,
+      "project-bible-continuity-unknown-shot": 1,
+      "project-bible-no-checkpoint": 1,
+      "project-bible-checkpoint-not-copyable": 1
+    },
+    "text": "project_bible: 12 error(s), 1 warning(s), project_bible_ready=False — BLOCKED\n[project-bible-no-film] no film name is declared\n[project-bible-unknown-stage] stage 'colour' is not one of the nine journey stages\n[project-bible-duplicate-stage] the discovery stage is declared twice\n[project-bible-missing-stage] the sound stage is not declared\n[project-bible-stage-order] the stages do not run in journey order\n[project-bible-no-approval] the screenplay stage is done with no approval\n[project-bible-generate-before-approval] generate is done while a screenplay, Visual Bible or storyboard approval is missing — a first session ends in a plan, not rendered video\n[project-bible-anchor-missing] character 'boy' has no anchor\n[project-bible-shot-unknown-character] shot S03 names character 'elder' — not declared in the Bible\n[project-bible-duplicate-shot] shot S02 is declared twice\n[project-bible-continuity-unknown-shot] a continuity decision names shot 'S09' — not declared\n[project-bible-no-checkpoint] no checkpoint text is declared\n[project-bible-checkpoint-not-copyable] the checkpoint is not marked copyable"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "project-bible-anchor-stub",
+        "severity": "warning",
+        "message": "the home anchor is 7 characters — a stub, not a real anchor",
+        "hint": "write anchors that pin the look, not a label",
+        "guarantee": "anchors"
+      },
+      {
+        "code": "project-bible-issue-no-shot",
+        "severity": "warning",
+        "message": "an open issue names no declared shot: check the mosque minaret against the reference",
+        "hint": "pin every open issue to the shot it blocks",
+        "guarantee": "continuity"
+      }
+    ],
+    "waived": [],
+    "project_bible_ready": true,
+    "complete": true,
+    "resumable": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "journey",
+        "approvals",
+        "anchors",
+        "shots",
+        "continuity",
+        "checkpoint"
+      ],
+      "pipeline": [
+        {
+          "stage": "journey",
+          "status": "covered",
+          "note": "the film declares all nine stages, in order, each once, with a valid status"
+        },
+        {
+          "stage": "approvals",
+          "status": "covered",
+          "note": "the screenplay, Visual Bible and storyboard are approved separately, never all three at once, and nothing generates before all three approvals"
+        },
+        {
+          "stage": "anchors",
+          "status": "covered",
+          "note": "every character and location declares a real anchor"
+        },
+        {
+          "stage": "shots",
+          "status": "covered",
+          "note": "every shot has a unique id naming a declared character and location"
+        },
+        {
+          "stage": "continuity",
+          "status": "covered",
+          "note": "every continuity decision names a declared shot, every open issue names a shot, and the Bible declares the next safe step"
+        },
+        {
+          "stage": "checkpoint",
+          "status": "covered",
+          "note": "a copyable checkpoint resumes the project in another chat or agent"
+        },
+        {
+          "stage": "run",
+          "status": "new",
+          "note": "the gate trusts declared journey evidence; running a stage is the film_pipeline job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the project-bible contract only; turning a shot into frames is the film_pipeline / film_character job"
+        }
+      ]
+    },
+    "by_code": {
+      "project-bible-anchor-stub": 1,
+      "project-bible-issue-no-shot": 1
+    },
+    "text": "project_bible: 0 error(s), 2 warning(s), project_bible_ready=True — SHIPS\n[project-bible-anchor-stub] the home anchor is 7 characters — a stub, not a real anchor\n[project-bible-issue-no-shot] an open issue names no declared shot: check the mosque minaret against the reference"
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "ship_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "motifs",
+        "custom",
+        "diff",
+        "decision",
+        "tacks",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "motifs",
+          "status": "covered",
+          "note": "every overlay is a declared motif with a known kind, a span inside the film and a deterministic render"
+        },
+        {
+          "stage": "custom",
+          "status": "covered",
+          "note": "a custom motif ships only with a written recipe"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "agent edits start from a restore checkpoint and every change names kind, span and detail"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "the diff is approved or reverted before shipping; an approval names its reviewer"
+        },
+        {
+          "stage": "tacks",
+          "status": "covered",
+          "note": "no open or outdated tack ships; every time-pinned question is resolved"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "a human must approve the motif render and the diff; auto checks alone never ship"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the gate trusts declared determinism; re-rendering frames to prove the same frame always yields the same pixels is not in the Pen yet"
+        },
+        {
+          "stage": "checkpoint_restore",
+          "status": "new",
+          "note": "the checkpoint is declared, not exercised — restoring from it is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "motif review: 0 error(s), 0 warning(s), ship_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 17,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "motif-unknown-kind",
+        "severity": "error",
+        "message": "motif 'title' has kind 'sparkle', not one of lower_third, countdown, text_fx, headline, stamp, paper, sticker, custom",
+        "hint": "use a built-in motif kind or 'custom' with a recipe",
+        "guarantee": "motifs"
+      },
+      {
+        "code": "motif-duplicate-name",
+        "severity": "error",
+        "message": "motif name 'title' is used twice",
+        "hint": "give every motif its own name",
+        "guarantee": "motifs"
+      },
+      {
+        "code": "motif-bad-span",
+        "severity": "error",
+        "message": "motif 'title' spans 1.0-1.0 s, not a positive span",
+        "hint": "give the motif a start before its end",
+        "guarantee": "motifs"
+      },
+      {
+        "code": "motif-outside-film",
+        "severity": "error",
+        "message": "motif 'count' spans 9.00-12.00 s, outside the 8.00 s film",
+        "hint": "keep every motif inside 0..duration_s",
+        "guarantee": "motifs"
+      },
+      {
+        "code": "motif-not-deterministic",
+        "severity": "error",
+        "message": "motif 'count' is not deterministic — the same frame must always render the same pixels",
+        "hint": "render the motif from code, frame by frame, with no wall-clock or random input",
+        "guarantee": "motifs"
+      },
+      {
+        "code": "motif-custom-no-recipe",
+        "severity": "error",
+        "message": "custom motif 'fx' has no recipe",
+        "hint": "write the authoring recipe for the custom motif",
+        "guarantee": "custom"
+      },
+      {
+        "code": "motif-diff-no-checkpoint",
+        "severity": "error",
+        "message": "agent edits have no restore checkpoint",
+        "hint": "take a one-click-restore checkpoint before the agent edits the timeline",
+        "guarantee": "diff"
+      },
+      {
+        "code": "motif-diff-unknown-kind",
+        "severity": "error",
+        "message": "change 'slide left' has kind 'moved', not added/removed/modified",
+        "hint": "mark every change added, removed or modified",
+        "guarantee": "diff"
+      },
+      {
+        "code": "motif-diff-bad-span",
+        "severity": "error",
+        "message": "change 'new title' spans 2.0-2.0 s, not a positive span",
+        "hint": "give the change a start before its end",
+        "guarantee": "diff"
+      },
+      {
+        "code": "motif-diff-outside",
+        "severity": "error",
+        "message": "change 'old stamp' spans 7.00-9.00 s, outside the 8.00 s film",
+        "hint": "keep every change inside 0..duration_s",
+        "guarantee": "diff"
+      },
+      {
+        "code": "motif-diff-no-detail",
+        "severity": "error",
+        "message": "a change names no detail",
+        "hint": "say what the change did, before and after",
+        "guarantee": "diff"
+      },
+      {
+        "code": "motif-diff-undecided",
+        "severity": "error",
+        "message": "shipping requested with the timeline diff neither approved nor reverted",
+        "hint": "approve all or revert all before shipping",
+        "guarantee": "decision"
+      },
+      {
+        "code": "motif-tack-open",
+        "severity": "error",
+        "message": "tack 'which font?' is still open — the agent waits on a human call",
+        "hint": "answer the tack or resolve it before shipping",
+        "guarantee": "tacks"
+      },
+      {
+        "code": "motif-tack-outdated",
+        "severity": "error",
+        "message": "tack 'ok?' is outdated — the content under it changed",
+        "hint": "re-answer the tack against the new content",
+        "guarantee": "tacks"
+      },
+      {
+        "code": "motif-tack-unresolved",
+        "severity": "warning",
+        "message": "tack 'timing?' is answered but not resolved",
+        "hint": "confirm the agent acted on the answer and resolve the tack",
+        "guarantee": "tacks"
+      },
+      {
+        "code": "motif-tack-bad-span",
+        "severity": "error",
+        "message": "tack 'timing?' spans 3.0-2.0 s, not a positive span",
+        "hint": "pin the tack to the stretch of time it covers",
+        "guarantee": "tacks"
+      },
+      {
+        "code": "motif-tack-unknown-status",
+        "severity": "error",
+        "message": "tack 'hmm' has status 'waiting', not open/answered/resolved",
+        "hint": "mark the tack open, answered or resolved",
+        "guarantee": "tacks"
+      },
+      {
+        "code": "motif-review-missing",
+        "severity": "error",
+        "message": "shipping requested with no human review of the motifs and the diff",
+        "hint": "a human must look at the motif render and the diff and approve them before shipping",
+        "guarantee": "review"
+      }
+    ],
+    "ship_ready": false,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "motifs",
+        "custom",
+        "diff",
+        "decision",
+        "tacks",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "motifs",
+          "status": "covered",
+          "note": "every overlay is a declared motif with a known kind, a span inside the film and a deterministic render"
+        },
+        {
+          "stage": "custom",
+          "status": "covered",
+          "note": "a custom motif ships only with a written recipe"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "agent edits start from a restore checkpoint and every change names kind, span and detail"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "the diff is approved or reverted before shipping; an approval names its reviewer"
+        },
+        {
+          "stage": "tacks",
+          "status": "covered",
+          "note": "no open or outdated tack ships; every time-pinned question is resolved"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "a human must approve the motif render and the diff; auto checks alone never ship"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the gate trusts declared determinism; re-rendering frames to prove the same frame always yields the same pixels is not in the Pen yet"
+        },
+        {
+          "stage": "checkpoint_restore",
+          "status": "new",
+          "note": "the checkpoint is declared, not exercised — restoring from it is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "motif-unknown-kind": 1,
+      "motif-duplicate-name": 1,
+      "motif-bad-span": 1,
+      "motif-outside-film": 1,
+      "motif-not-deterministic": 1,
+      "motif-custom-no-recipe": 1,
+      "motif-diff-no-checkpoint": 1,
+      "motif-diff-unknown-kind": 1,
+      "motif-diff-bad-span": 1,
+      "motif-diff-outside": 1,
+      "motif-diff-no-detail": 1,
+      "motif-diff-undecided": 1,
+      "motif-tack-open": 1,
+      "motif-tack-outdated": 1,
+      "motif-tack-unresolved": 1,
+      "motif-tack-bad-span": 1,
+      "motif-tack-unknown-status": 1,
+      "motif-review-missing": 1
+    },
+    "text": "motif review: 17 error(s), 1 warning(s), ship_ready=False — BLOCKED\n[motif-unknown-kind] motif 'title' has kind 'sparkle', not one of lower_third, countdown, text_fx, headline, stamp, paper, sticker, custom\n[motif-duplicate-name] motif name 'title' is used twice\n[motif-bad-span] motif 'title' spans 1.0-1.0 s, not a positive span\n[motif-outside-film] motif 'count' spans 9.00-12.00 s, outside the 8.00 s film\n[motif-not-deterministic] motif 'count' is not deterministic — the same frame must always render the same pixels\n[motif-custom-no-recipe] custom motif 'fx' has no recipe\n[motif-diff-no-checkpoint] agent edits have no restore checkpoint\n[motif-diff-unknown-kind] change 'slide left' has kind 'moved', not added/removed/modified\n[motif-diff-bad-span] change 'new title' spans 2.0-2.0 s, not a positive span\n[motif-diff-outside] change 'old stamp' spans 7.00-9.00 s, outside the 8.00 s film\n[motif-diff-no-detail] a change names no detail\n[motif-diff-undecided] shipping requested with the timeline diff neither approved nor reverted\n[motif-tack-open] tack 'which font?' is still open — the agent waits on a human call\n[motif-tack-outdated] tack 'ok?' is outdated — the content under it changed\n[motif-tack-unresolved] tack 'timing?' is answered but not resolved\n[motif-tack-bad-span] tack 'timing?' spans 3.0-2.0 s, not a positive span\n[motif-tack-unknown-status] tack 'hmm' has status 'waiting', not open/answered/resolved\n[motif-review-missing] shipping requested with no human review of the motifs and the diff"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "motif-diff-no-reviewer",
+        "severity": "warning",
+        "message": "the diff was approved but names no reviewer",
+        "hint": "record who approved the diff",
+        "guarantee": "decision"
+      },
+      {
+        "code": "motif-tack-unresolved",
+        "severity": "warning",
+        "message": "tack 'font size?' is answered but not resolved",
+        "hint": "confirm the agent acted on the answer and resolve the tack",
+        "guarantee": "tacks"
+      }
+    ],
+    "ship_ready": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "motifs",
+        "custom",
+        "diff",
+        "decision",
+        "tacks",
+        "review"
+      ],
+      "pipeline": [
+        {
+          "stage": "motifs",
+          "status": "covered",
+          "note": "every overlay is a declared motif with a known kind, a span inside the film and a deterministic render"
+        },
+        {
+          "stage": "custom",
+          "status": "covered",
+          "note": "a custom motif ships only with a written recipe"
+        },
+        {
+          "stage": "diff",
+          "status": "covered",
+          "note": "agent edits start from a restore checkpoint and every change names kind, span and detail"
+        },
+        {
+          "stage": "decision",
+          "status": "covered",
+          "note": "the diff is approved or reverted before shipping; an approval names its reviewer"
+        },
+        {
+          "stage": "tacks",
+          "status": "covered",
+          "note": "no open or outdated tack ships; every time-pinned question is resolved"
+        },
+        {
+          "stage": "review",
+          "status": "covered",
+          "note": "a human must approve the motif render and the diff; auto checks alone never ship"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "the gate trusts declared determinism; re-rendering frames to prove the same frame always yields the same pixels is not in the Pen yet"
+        },
+        {
+          "stage": "checkpoint_restore",
+          "status": "new",
+          "note": "the checkpoint is declared, not exercised — restoring from it is not verified by this gate"
+        }
+      ]
+    },
+    "by_code": {
+      "motif-diff-no-reviewer": 1,
+      "motif-tack-unresolved": 1
+    },
+    "text": "motif review: 0 error(s), 2 warning(s), ship_ready=True — SHIPS\n[motif-diff-no-reviewer] the diff was approved but names no reviewer\n[motif-tack-unresolved] tack 'font size?' is answered but not resolved"
+  }
+}

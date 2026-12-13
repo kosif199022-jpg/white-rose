@@ -1,0 +1,238 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "readback_ready": true,
+    "complete": true,
+    "readback_verified": true,
+    "facts": {
+      "read_back_version": "v2",
+      "agent_version": "v1",
+      "change_count": 3,
+      "nodes": 5,
+      "edges": 4,
+      "sha256": "f7c243e826fc2befa860621b2f6c5a8990436725bc26e68e8415b299c47b1511"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "readback",
+        "diffed",
+        "outlined",
+        "restorable",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "readback",
+          "status": "covered",
+          "note": "latest version, hashed chain"
+        },
+        {
+          "stage": "diffed",
+          "status": "covered",
+          "note": "human edits vs agent version"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "changed ids + bbox + seconds"
+        },
+        {
+          "stage": "restorable",
+          "status": "covered",
+          "note": "agent version pinned, undo steps"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG outlined"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "readback: 0 error(s), 0 warning(s), readback_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "readback-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+        "hint": "declare contract-only; the diagram host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "readback-stale",
+        "severity": "error",
+        "message": "read back v1 but the canvas has moved on; the agent is editing blind",
+        "hint": "read back the latest version first",
+        "guarantee": "readback"
+      },
+      {
+        "code": "readback-no-human-edit",
+        "severity": "warning",
+        "message": "no human version since the agent's; nothing was hand-edited",
+        "hint": "confirm the human finished editing",
+        "guarantee": "diffed"
+      }
+    ],
+    "waived": [],
+    "readback_ready": false,
+    "complete": true,
+    "readback_verified": true,
+    "facts": {
+      "read_back_version": "v1",
+      "agent_version": "v1",
+      "change_count": 0,
+      "nodes": 4,
+      "edges": 3,
+      "sha256": "c94bbc08d8f1fb889162f1a1c207b6a9532cdc56c6010620e30abeaa4008944b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "readback",
+        "diffed",
+        "outlined",
+        "restorable",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "readback",
+          "status": "covered",
+          "note": "latest version, hashed chain"
+        },
+        {
+          "stage": "diffed",
+          "status": "covered",
+          "note": "human edits vs agent version"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "changed ids + bbox + seconds"
+        },
+        {
+          "stage": "restorable",
+          "status": "covered",
+          "note": "agent version pinned, undo steps"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG outlined"
+        }
+      ]
+    },
+    "by_code": {
+      "readback-licence": 1,
+      "readback-stale": 1,
+      "readback-no-human-edit": 1
+    },
+    "text": "readback: 2 error(s), 1 warning(s), readback_ready=False — BLOCKED\n[readback-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[readback-stale] read back v1 but the canvas has moved on; the agent is editing blind\n[readback-no-human-edit] no human version since the agent's; nothing was hand-edited"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "readback-orphans",
+        "severity": "warning",
+        "message": "orphan node(s) with no edges: ['idea']",
+        "hint": "connect or remove orphans",
+        "guarantee": "diffed"
+      },
+      {
+        "code": "readback-disconnected",
+        "severity": "warning",
+        "message": "diagram has 2 disconnected components",
+        "hint": "connect the components",
+        "guarantee": "diffed"
+      }
+    ],
+    "waived": [],
+    "readback_ready": true,
+    "complete": true,
+    "readback_verified": true,
+    "facts": {
+      "read_back_version": "v2",
+      "agent_version": "v1",
+      "change_count": 4,
+      "nodes": 6,
+      "edges": 4,
+      "sha256": "32ca5d978aee7114e14fc3c8a48108d7c7343ff65fb4a4e6fe70919bd62803b2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "readback",
+        "diffed",
+        "outlined",
+        "restorable",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "readback",
+          "status": "covered",
+          "note": "latest version, hashed chain"
+        },
+        {
+          "stage": "diffed",
+          "status": "covered",
+          "note": "human edits vs agent version"
+        },
+        {
+          "stage": "outlined",
+          "status": "covered",
+          "note": "changed ids + bbox + seconds"
+        },
+        {
+          "stage": "restorable",
+          "status": "covered",
+          "note": "agent version pinned, undo steps"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "PNG sheet + SVG outlined"
+        }
+      ]
+    },
+    "by_code": {
+      "readback-orphans": 1,
+      "readback-disconnected": 1
+    },
+    "text": "readback: 0 error(s), 2 warning(s), readback_ready=True — SHIPS\n[readback-orphans] orphan node(s) with no edges: ['idea']\n[readback-disconnected] diagram has 2 disconnected components"
+  }
+}

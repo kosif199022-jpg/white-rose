@@ -1,0 +1,292 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "shots": 3,
+    "ref_shots": 3,
+    "total_s": 10.0,
+    "ref_total_s": 10.0,
+    "aspect": "9:16",
+    "brand_kit": {
+      "ink": "#7A1F2B"
+    },
+    "steps": [
+      {
+        "name": "breakdown",
+        "does": "reference broken into a Motion.md shot list; every shot marked keep or replace",
+        "shots": 3
+      },
+      {
+        "name": "rebuild",
+        "does": "shots rebuilt with the brand kit, copy and visuals on an editable timeline",
+        "shots": 3
+      },
+      {
+        "name": "compare",
+        "does": "same moment, original vs remake: timing, movement and sound adjusted until they match",
+        "pairs": 3
+      },
+      {
+        "name": "export",
+        "does": "MP4 exported; HTML source, media and Motion.md kept with it",
+        "keeps": [
+          "mp4",
+          "html",
+          "media",
+          "motion.md"
+        ]
+      }
+    ],
+    "breakdown": [
+      {
+        "ref_id": "hook",
+        "replace": [],
+        "kept": true
+      },
+      {
+        "ref_id": "demo",
+        "replace": [
+          "media",
+          "caption"
+        ],
+        "kept": false
+      },
+      {
+        "ref_id": "cta",
+        "replace": [
+          "story"
+        ],
+        "kept": false
+      }
+    ],
+    "compare": [
+      {
+        "id": "r1",
+        "ref_id": "hook",
+        "ref_start_s": 0.0,
+        "start_s": 0.0,
+        "start_delta_s": 0.0,
+        "duration_delta_s": 0.0,
+        "replace": []
+      },
+      {
+        "id": "r2",
+        "ref_id": "demo",
+        "ref_start_s": 3.0,
+        "start_s": 3.0,
+        "start_delta_s": 0.0,
+        "duration_delta_s": 0.0,
+        "replace": [
+          "media",
+          "caption"
+        ]
+      },
+      {
+        "id": "r3",
+        "ref_id": "cta",
+        "ref_start_s": 8.0,
+        "start_s": 8.0,
+        "start_delta_s": 0.0,
+        "duration_delta_s": 0.0,
+        "replace": [
+          "story"
+        ]
+      }
+    ],
+    "export": {
+      "keeps": [
+        "mp4",
+        "html",
+        "media",
+        "motion.md"
+      ]
+    },
+    "findings": [],
+    "text": "3 remake shots from 3 reference shots, 10.0 s against 10.0 s reference -- breakdown, rebuild, compare cuts, export with source kept.\n  r1 <- hook: +0.00 s start, +0.00 s duration [keep]\n  r2 <- demo: +0.00 s start, +0.00 s duration [media, caption]\n  r3 <- cta: +0.00 s start, +0.00 s duration [story]\nNo findings: every cut matches at the same moment and every change is marked."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 2,
+    "warnings": 2,
+    "shots": 3,
+    "ref_shots": 3,
+    "total_s": 12.5,
+    "ref_total_s": 10.0,
+    "aspect": "9:16",
+    "brand_kit": {},
+    "steps": [
+      {
+        "name": "breakdown",
+        "does": "reference broken into a Motion.md shot list; every shot marked keep or replace",
+        "shots": 3
+      },
+      {
+        "name": "rebuild",
+        "does": "shots rebuilt with the brand kit, copy and visuals on an editable timeline",
+        "shots": 3
+      },
+      {
+        "name": "compare",
+        "does": "same moment, original vs remake: timing, movement and sound adjusted until they match",
+        "pairs": 3
+      },
+      {
+        "name": "export",
+        "does": "MP4 exported; HTML source, media and Motion.md kept with it",
+        "keeps": [
+          "mp4",
+          "html",
+          "media",
+          "motion.md"
+        ]
+      }
+    ],
+    "breakdown": [
+      {
+        "ref_id": "hook",
+        "replace": [],
+        "kept": true
+      },
+      {
+        "ref_id": "demo",
+        "replace": [],
+        "kept": true
+      },
+      {
+        "ref_id": "cta",
+        "replace": [],
+        "kept": true
+      }
+    ],
+    "compare": [
+      {
+        "id": "r1",
+        "ref_id": "hook",
+        "ref_start_s": 0.0,
+        "start_s": 0.0,
+        "start_delta_s": 0.0,
+        "duration_delta_s": 1.0,
+        "replace": []
+      },
+      {
+        "id": "r2",
+        "ref_id": "demo",
+        "ref_start_s": 3.0,
+        "start_s": 4.0,
+        "start_delta_s": 1.0,
+        "duration_delta_s": 1.5,
+        "replace": []
+      },
+      {
+        "id": "r3",
+        "ref_id": "cta",
+        "ref_start_s": 8.0,
+        "start_s": 10.5,
+        "start_delta_s": 2.5,
+        "duration_delta_s": 0.0,
+        "replace": []
+      }
+    ],
+    "export": {
+      "keeps": [
+        "mp4",
+        "html",
+        "media",
+        "motion.md"
+      ]
+    },
+    "findings": [
+      {
+        "file": "remake.reference",
+        "line": 2,
+        "kind": "cut-drift",
+        "severity": "error",
+        "where": "shot r2",
+        "amount_units": 1.0,
+        "message": "remake.reference:2: error(cut-drift): remake shot 'r2' starts +1.00 s from its reference moment -- the compare cut must match at the same moment",
+        "ways": [
+          "shift shot 'r2' by -1.00 s",
+          "re-cut the reference so shot 'demo' starts where the remake does"
+        ]
+      },
+      {
+        "file": "remake.reference",
+        "line": 2,
+        "kind": "duration-drift",
+        "severity": "warning",
+        "where": "shot r2",
+        "amount_units": 1.5,
+        "message": "remake.reference:2: warning(duration-drift): remake shot 'r2' runs +1.50 s against its reference beat -- a beat that long or short reads as a different cut",
+        "ways": [
+          "trim or hold shot 'r2' to the reference beat",
+          "mark the beat change in the breakdown"
+        ]
+      },
+      {
+        "file": "remake.reference",
+        "line": 3,
+        "kind": "cut-drift",
+        "severity": "error",
+        "where": "shot r3",
+        "amount_units": 2.5,
+        "message": "remake.reference:3: error(cut-drift): remake shot 'r3' starts +2.50 s from its reference moment -- the compare cut must match at the same moment",
+        "ways": [
+          "shift shot 'r3' by -2.50 s",
+          "re-cut the reference so shot 'cta' starts where the remake does"
+        ]
+      },
+      {
+        "file": "remake.reference",
+        "line": 3,
+        "kind": "no-change",
+        "severity": "warning",
+        "where": "shot r3",
+        "amount_units": null,
+        "message": "remake.reference:3: warning(no-change): remake shot 'r3' changed the action but marked nothing to replace -- mark what changed (story/motion/media/image/sound/caption) or keep the reference action",
+        "ways": [
+          "list what shot 'r3' replaces",
+          "restore the reference action for shot 'r3'"
+        ]
+      }
+    ],
+    "text": "3 remake shots from 3 reference shots, 12.5 s against 10.0 s reference -- breakdown, rebuild, compare cuts, export with source kept.\n  r1 <- hook: +0.00 s start, +1.00 s duration [keep]\n  r2 <- demo: +1.00 s start, +1.50 s duration [keep]\n  r3 <- cta: +2.50 s start, +0.00 s duration [keep]\n2 errors, 2 warnings:\n  remake.reference:2: error(cut-drift): remake shot 'r2' starts +1.00 s from its reference moment -- the compare cut must match at the same moment\n  remake.reference:2: warning(duration-drift): remake shot 'r2' runs +1.50 s against its reference beat -- a beat that long or short reads as a different cut\n  remake.reference:3: error(cut-drift): remake shot 'r3' starts +2.50 s from its reference moment -- the compare cut must match at the same moment\n  remake.reference:3: warning(no-change): remake shot 'r3' changed the action but marked nothing to replace -- mark what changed (story/motion/media/image/sound/caption) or keep the reference action"
+  },
+  "frames": {
+    "first_pair": {
+      "t": 0.0,
+      "step": "compare",
+      "remake_shot": "r1",
+      "reference_shot": "hook",
+      "moment_s": 0.0,
+      "start_delta_s": 0.0,
+      "duration_delta_s": 0.0,
+      "replace": []
+    },
+    "mid_pair": {
+      "t": 4.0,
+      "step": "compare",
+      "remake_shot": "r2",
+      "reference_shot": "demo",
+      "moment_s": 1.0,
+      "start_delta_s": 0.0,
+      "duration_delta_s": 0.0,
+      "replace": [
+        "media",
+        "caption"
+      ]
+    },
+    "last_pair": {
+      "t": 15.0,
+      "step": "compare",
+      "remake_shot": "r3",
+      "reference_shot": "cta",
+      "moment_s": 7.0,
+      "start_delta_s": 0.0,
+      "duration_delta_s": 0.0,
+      "replace": [
+        "story"
+      ]
+    }
+  }
+}

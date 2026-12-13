@@ -1,0 +1,126 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "shot": "sunrise-disc",
+    "geometry": "160x90",
+    "duration": 2.0,
+    "fps": 30,
+    "probes": 5,
+    "passed_probes": 5,
+    "findings": [],
+    "proof": {
+      "ok": true,
+      "gates": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true
+      },
+      "failures": []
+    },
+    "text": "shot 'sunrise-disc': frame(t) contract 5/5 probes pass, 0 error(s) -- SHIPS\nNo findings: same t, same picture, declared size."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 9,
+    "warnings": 0,
+    "shot": "sunrise-disc",
+    "geometry": "160x90",
+    "duration": 2.0,
+    "fps": 30,
+    "probes": 5,
+    "passed_probes": 0,
+    "findings": [
+      {
+        "code": "frame-geometry",
+        "severity": "error",
+        "t": 0.0,
+        "frame": 0,
+        "message": "probe t=0.0000s (frame 0) is 160x80, not the declared 160x90",
+        "hint": "draw at the declared geometry or change the shot's declared size"
+      },
+      {
+        "code": "frame-geometry",
+        "severity": "error",
+        "t": 0.5,
+        "frame": 15,
+        "message": "probe t=0.5000s (frame 15) is 160x80, not the declared 160x90",
+        "hint": "draw at the declared geometry or change the shot's declared size"
+      },
+      {
+        "code": "frame-geometry",
+        "severity": "error",
+        "t": 1.0,
+        "frame": 30,
+        "message": "probe t=1.0000s (frame 30) is 160x80, not the declared 160x90",
+        "hint": "draw at the declared geometry or change the shot's declared size"
+      },
+      {
+        "code": "frame-geometry",
+        "severity": "error",
+        "t": 1.4666666666666666,
+        "frame": 44,
+        "message": "probe t=1.4667s (frame 44) is 160x80, not the declared 160x90",
+        "hint": "draw at the declared geometry or change the shot's declared size"
+      },
+      {
+        "code": "frame-geometry",
+        "severity": "error",
+        "t": 1.9666666666666666,
+        "frame": 59,
+        "message": "probe t=1.9667s (frame 59) is 160x80, not the declared 160x90",
+        "hint": "draw at the declared geometry or change the shot's declared size"
+      },
+      {
+        "code": "frame-nondeterministic",
+        "severity": "error",
+        "t": 0.0,
+        "frame": null,
+        "message": "G1 failed at t=0.0000s (mean pixel diff 0.003922) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw",
+        "hint": "make frame(t) a pure function of t: seed everything, read no clock, keep no random state"
+      },
+      {
+        "code": "frame-nondeterministic",
+        "severity": "error",
+        "t": 0.0,
+        "frame": null,
+        "message": "G2 failed at t=0.0000s (mean pixel diff 0.035294) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw",
+        "hint": "make frame(t) a pure function of t: seed everything, read no clock, keep no random state"
+      },
+      {
+        "code": "frame-nondeterministic",
+        "severity": "error",
+        "t": 0.0,
+        "frame": null,
+        "message": "G3 failed at t=0.0000s (mean pixel diff 0.529412) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw",
+        "hint": "make frame(t) a pure function of t: seed everything, read no clock, keep no random state"
+      },
+      {
+        "code": "frame-nondeterministic",
+        "severity": "error",
+        "t": 1.0,
+        "frame": null,
+        "message": "G4 failed: probe(s) t=1.0000s, t=0.5000s, t=0.0000s, t=1.9667s, t=1.4667s differ in shuffled order -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw",
+        "hint": "make frame(t) a pure function of t: seed everything, read no clock, keep no random state"
+      }
+    ],
+    "proof": {
+      "ok": false,
+      "gates": {
+        "g1": false,
+        "g2": false,
+        "g3": false,
+        "g4": false
+      },
+      "failures": [
+        "G1 failed at t=0.0000s (mean pixel diff 0.003922)",
+        "G2 failed at t=0.0000s (mean pixel diff 0.035294)",
+        "G3 failed at t=0.0000s (mean pixel diff 0.529412)",
+        "G4 failed: probe(s) t=1.0000s, t=0.5000s, t=0.0000s, t=1.9667s, t=1.4667s differ in shuffled order"
+      ]
+    },
+    "text": "shot 'sunrise-disc': frame(t) contract 0/5 probes pass, 9 error(s) -- BLOCKED\n  [frame-geometry] probe t=0.0000s (frame 0) is 160x80, not the declared 160x90\n  [frame-geometry] probe t=0.5000s (frame 15) is 160x80, not the declared 160x90\n  [frame-geometry] probe t=1.0000s (frame 30) is 160x80, not the declared 160x90\n  [frame-geometry] probe t=1.4667s (frame 44) is 160x80, not the declared 160x90\n  [frame-geometry] probe t=1.9667s (frame 59) is 160x80, not the declared 160x90\n  [frame-nondeterministic] G1 failed at t=0.0000s (mean pixel diff 0.003922) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw\n  [frame-nondeterministic] G2 failed at t=0.0000s (mean pixel diff 0.035294) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw\n  [frame-nondeterministic] G3 failed at t=0.0000s (mean pixel diff 0.666667) -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw\n  [frame-nondeterministic] G4 failed: probe(s) t=1.0000s, t=0.5000s, t=0.0000s, t=1.9667s, t=1.4667s differ in shuffled order -- frame(t) must draw the same picture for the same t, in any order, on a fresh draw"
+  }
+}

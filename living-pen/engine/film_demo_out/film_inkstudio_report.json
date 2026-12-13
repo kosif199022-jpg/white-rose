@@ -1,0 +1,315 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "inkstudio_ready": true,
+    "complete": true,
+    "inkstudio_verified": true,
+    "facts": {
+      "cels": 12,
+      "frames": 96,
+      "segments": 8,
+      "onion_ghosts": 28,
+      "formats": [
+        "gif",
+        "apng",
+        "webm",
+        "mp4",
+        "pngseq"
+      ],
+      "sha256": "ac0044dac79d535b9e647cc146a23bc53ed8aa922cbfccf27b81fafb4b67571a"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "celled",
+        "studio",
+        "exported",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cels declared"
+        },
+        {
+          "stage": "celled",
+          "status": "covered",
+          "note": "holds, flatten order, gaps"
+        },
+        {
+          "stage": "studio",
+          "status": "covered",
+          "note": "onion ghosts, author conflicts"
+        },
+        {
+          "stage": "exported",
+          "status": "covered",
+          "note": "gif/apng/webm/mp4/pngseq contract"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "inkstudio: 0 error(s), 0 warning(s), inkstudio_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "inkstudio-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only (inkstudio is GPL-3.0, record-only; contract only, host outside)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "inkstudio-cel-outside",
+        "severity": "error",
+        "message": "cel(s) ['f8'] outside the timeline",
+        "hint": "keep cels inside the duration",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "inkstudio_ready": false,
+    "complete": true,
+    "inkstudio_verified": true,
+    "facts": {
+      "cels": 12,
+      "frames": 96,
+      "segments": 8,
+      "onion_ghosts": 28,
+      "formats": [
+        "gif",
+        "apng",
+        "webm",
+        "mp4",
+        "pngseq"
+      ],
+      "sha256": "14b841d63eb5922a8171185c454e4755ba35f9a5ba8e10d5fe9ccfa90ece8a9d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "celled",
+        "studio",
+        "exported",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cels declared"
+        },
+        {
+          "stage": "celled",
+          "status": "covered",
+          "note": "holds, flatten order, gaps"
+        },
+        {
+          "stage": "studio",
+          "status": "covered",
+          "note": "onion ghosts, author conflicts"
+        },
+        {
+          "stage": "exported",
+          "status": "covered",
+          "note": "gif/apng/webm/mp4/pngseq contract"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "inkstudio-licence": 1,
+      "inkstudio-cel-outside": 1
+    },
+    "text": "inkstudio: 2 error(s), 0 warning(s), inkstudio_ready=False — BLOCKED\n[inkstudio-licence] licence 'GPL-3.0' is not contract-only (inkstudio is GPL-3.0, record-only; contract only, host outside)\n[inkstudio-cel-outside] cel(s) ['f8'] outside the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "inkstudio-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled cel(s) ['b1', 'f1', 'f2', 'b2', 'f3', 'f4', 'b3', 'f5', 'f6', 'b4', 'f7', 'f8']",
+        "hint": "label every cel",
+        "guarantee": "tracked"
+      }
+    ],
+    "waived": [],
+    "inkstudio_ready": true,
+    "complete": true,
+    "inkstudio_verified": true,
+    "facts": {
+      "cels": 12,
+      "frames": 96,
+      "segments": 8,
+      "onion_ghosts": 28,
+      "formats": [
+        "gif",
+        "apng",
+        "webm",
+        "mp4",
+        "pngseq"
+      ],
+      "sha256": "b5ce8d924818e92b3c277858965b8c1ab31b6e20233f0a3ec815943bb94f47c3"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "tracked",
+        "celled",
+        "studio",
+        "exported",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "tracked",
+          "status": "covered",
+          "note": "cels declared"
+        },
+        {
+          "stage": "celled",
+          "status": "covered",
+          "note": "holds, flatten order, gaps"
+        },
+        {
+          "stage": "studio",
+          "status": "covered",
+          "note": "onion ghosts, author conflicts"
+        },
+        {
+          "stage": "exported",
+          "status": "covered",
+          "note": "gif/apng/webm/mp4/pngseq contract"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "inkstudio-unlabelled": 1
+    },
+    "text": "inkstudio: 0 error(s), 1 warning(s), inkstudio_ready=True — SHIPS\n[inkstudio-unlabelled] unlabelled cel(s) ['b1', 'f1', 'f2', 'b2', 'f3', 'f4', 'b3', 'f5', 'f6', 'b4', 'f7', 'f8']"
+  },
+  "at_2_5": {
+    "t": 2.5,
+    "frame": 30,
+    "cels": [
+      "b2",
+      "f3"
+    ],
+    "layers": [
+      "background",
+      "foreground"
+    ],
+    "authors": [
+      "author-a"
+    ],
+    "ghosts": {
+      "b2": [
+        {
+          "cel": "b1",
+          "side": "prev",
+          "distance": 1,
+          "alpha": 0.35,
+          "tint": "#e5484d"
+        },
+        {
+          "cel": "b3",
+          "side": "next",
+          "distance": 1,
+          "alpha": 0.35,
+          "tint": "#3e9b4f"
+        }
+      ],
+      "f3": [
+        {
+          "cel": "f2",
+          "side": "prev",
+          "distance": 1,
+          "alpha": 0.35,
+          "tint": "#e5484d"
+        },
+        {
+          "cel": "f1",
+          "side": "prev",
+          "distance": 2,
+          "alpha": 0.21,
+          "tint": "#e5484d"
+        },
+        {
+          "cel": "f4",
+          "side": "next",
+          "distance": 1,
+          "alpha": 0.35,
+          "tint": "#3e9b4f"
+        }
+      ]
+    },
+    "gap": false
+  }
+}

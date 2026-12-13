@@ -1,0 +1,310 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "texture_atlas_ready": true,
+    "complete": true,
+    "texture_atlas_verified": true,
+    "facts": {
+      "occupancy": 0.635528564453125,
+      "sprite_count": 12,
+      "placed_count": 12,
+      "power_of_two": true,
+      "overlaps": [],
+      "tight_pairs": [],
+      "missing": []
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "placed",
+        "geometry",
+        "separation",
+        "efficiency",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, atlas, padding declared"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "every sprite exactly once"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "sizes and rotation judged"
+        },
+        {
+          "stage": "separation",
+          "status": "covered",
+          "note": "bounds, overlap, padding judged"
+        },
+        {
+          "stage": "efficiency",
+          "status": "covered",
+          "note": "occupancy + POT judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "pack",
+          "status": "covered",
+          "note": "texture_atlas_pack packs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "blitting pixels is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "texture_atlas: 0 error(s), 0 warning(s), texture_atlas_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "texture-atlas-no-name",
+        "severity": "error",
+        "message": "no atlas name is declared",
+        "hint": "name the atlas so shots can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "texture-atlas-sprite-unplaced",
+        "severity": "error",
+        "message": "sprite(s) ['d'] have no placement",
+        "hint": "place every sprite or drop it from the atlas",
+        "guarantee": "placed"
+      },
+      {
+        "code": "texture-atlas-size-mismatch",
+        "severity": "error",
+        "message": "sprite c placed 90x100, declared 100x100",
+        "hint": "placements carry the sprite's real size",
+        "guarantee": "geometry"
+      },
+      {
+        "code": "texture-atlas-out-of-bounds",
+        "severity": "error",
+        "message": "sprite c at 450,450 90x100 leaves the 512x512 atlas",
+        "hint": "keep every placement inside the atlas",
+        "guarantee": "separation"
+      },
+      {
+        "code": "texture-atlas-overlap",
+        "severity": "error",
+        "message": "placement(s) overlap: [('a', 'b')]",
+        "hint": "sprites must not share pixels",
+        "guarantee": "separation"
+      },
+      {
+        "code": "texture-atlas-occupancy-low",
+        "severity": "error",
+        "message": "occupancy 15.3%, under 35%: mostly air",
+        "hint": "shrink the atlas or pack more sprites",
+        "guarantee": "efficiency"
+      },
+      {
+        "code": "texture-atlas-job-failed",
+        "severity": "error",
+        "message": "the packing job failed",
+        "hint": "fix the failure before shipping the atlas",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "texture_atlas_ready": false,
+    "complete": false,
+    "texture_atlas_verified": false,
+    "facts": {
+      "occupancy": 0.152587890625,
+      "sprite_count": 4,
+      "placed_count": 3,
+      "power_of_two": true,
+      "overlaps": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "tight_pairs": [],
+      "missing": [
+        "d"
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "placed",
+        "geometry",
+        "separation",
+        "efficiency",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, atlas, padding declared"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "every sprite exactly once"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "sizes and rotation judged"
+        },
+        {
+          "stage": "separation",
+          "status": "covered",
+          "note": "bounds, overlap, padding judged"
+        },
+        {
+          "stage": "efficiency",
+          "status": "covered",
+          "note": "occupancy + POT judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "pack",
+          "status": "covered",
+          "note": "texture_atlas_pack packs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "blitting pixels is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {
+      "texture-atlas-no-name": 1,
+      "texture-atlas-sprite-unplaced": 1,
+      "texture-atlas-size-mismatch": 1,
+      "texture-atlas-out-of-bounds": 1,
+      "texture-atlas-overlap": 1,
+      "texture-atlas-occupancy-low": 1,
+      "texture-atlas-job-failed": 1
+    },
+    "text": "texture_atlas: 7 error(s), 0 warning(s), texture_atlas_ready=False — BLOCKED\n[texture-atlas-no-name] no atlas name is declared\n[texture-atlas-sprite-unplaced] sprite(s) ['d'] have no placement\n[texture-atlas-size-mismatch] sprite c placed 90x100, declared 100x100\n[texture-atlas-out-of-bounds] sprite c at 450,450 90x100 leaves the 512x512 atlas\n[texture-atlas-overlap] placement(s) overlap: [('a', 'b')]\n[texture-atlas-occupancy-low] occupancy 15.3%, under 35%: mostly air\n[texture-atlas-job-failed] the packing job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "texture-atlas-occupancy-thin",
+        "severity": "warning",
+        "message": "occupancy 54.2%, under 60%",
+        "hint": "a tighter pack wastes less GPU memory",
+        "guarantee": "efficiency"
+      },
+      {
+        "code": "texture-atlas-not-pot",
+        "severity": "warning",
+        "message": "atlas 512x600 is not power-of-two",
+        "hint": "POT atlases mip and wrap everywhere",
+        "guarantee": "efficiency"
+      }
+    ],
+    "waived": [],
+    "texture_atlas_ready": false,
+    "complete": true,
+    "texture_atlas_verified": false,
+    "facts": {
+      "occupancy": 0.5423177083333334,
+      "sprite_count": 12,
+      "placed_count": 12,
+      "power_of_two": false,
+      "overlaps": [],
+      "tight_pairs": [],
+      "missing": []
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "placed",
+        "geometry",
+        "separation",
+        "efficiency",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, atlas, padding declared"
+        },
+        {
+          "stage": "placed",
+          "status": "covered",
+          "note": "every sprite exactly once"
+        },
+        {
+          "stage": "geometry",
+          "status": "covered",
+          "note": "sizes and rotation judged"
+        },
+        {
+          "stage": "separation",
+          "status": "covered",
+          "note": "bounds, overlap, padding judged"
+        },
+        {
+          "stage": "efficiency",
+          "status": "covered",
+          "note": "occupancy + POT judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "job status judged"
+        },
+        {
+          "stage": "pack",
+          "status": "covered",
+          "note": "texture_atlas_pack packs for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "blitting pixels is the exporter's job"
+        }
+      ]
+    },
+    "by_code": {
+      "texture-atlas-occupancy-thin": 1,
+      "texture-atlas-not-pot": 1
+    },
+    "text": "texture_atlas: 0 error(s), 2 warning(s), texture_atlas_ready=False — SHIPS\n[texture-atlas-occupancy-thin] occupancy 54.2%, under 60%\n[texture-atlas-not-pot] atlas 512x600 is not power-of-two"
+  }
+}

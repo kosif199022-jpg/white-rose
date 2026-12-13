@@ -1,0 +1,437 @@
+{
+  "good": {
+    "status": "completed",
+    "dialect_code": "EG",
+    "diacritize": true,
+    "duration_s": 7.0,
+    "segment_count": 3,
+    "kept_segments": [
+      {
+        "index": 0,
+        "start_s": 0.0,
+        "end_s": 2.8,
+        "duration_s": 2.8,
+        "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+        "lang": "ar",
+        "dialect": "EG",
+        "no_speech_prob": 0.02,
+        "words": [
+          {
+            "word": "اللَّهُمَّ",
+            "start_s": 0.0,
+            "end_s": 0.8,
+            "prob": 0.96
+          },
+          {
+            "word": "اشْرَحْ",
+            "start_s": 0.9,
+            "end_s": 1.6,
+            "prob": 0.94
+          },
+          {
+            "word": "لِي",
+            "start_s": 1.7,
+            "end_s": 2.0,
+            "prob": 0.97
+          },
+          {
+            "word": "صَدْرِي",
+            "start_s": 2.1,
+            "end_s": 2.8,
+            "prob": 0.95
+          }
+        ],
+        "word_count": 4,
+        "chars_per_second": 10.714286
+      },
+      {
+        "index": 1,
+        "start_s": 3.0,
+        "end_s": 5.8,
+        "duration_s": 2.8,
+        "text": "وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+        "lang": "ar",
+        "dialect": "MSA",
+        "no_speech_prob": 0.03,
+        "words": [
+          {
+            "word": "وَيَسِّرْ",
+            "start_s": 3.0,
+            "end_s": 3.6,
+            "prob": 0.93
+          },
+          {
+            "word": "لِي",
+            "start_s": 3.7,
+            "end_s": 3.9,
+            "prob": 0.96
+          },
+          {
+            "word": "أَمْرِي",
+            "start_s": 4.0,
+            "end_s": 4.5,
+            "prob": 0.94
+          },
+          {
+            "word": "وَاحْلُلْ",
+            "start_s": 4.6,
+            "end_s": 4.9,
+            "prob": 0.92
+          },
+          {
+            "word": "عُقْدَةً",
+            "start_s": 4.95,
+            "end_s": 5.3,
+            "prob": 0.91
+          },
+          {
+            "word": "مِنْ",
+            "start_s": 5.35,
+            "end_s": 5.5,
+            "prob": 0.95
+          },
+          {
+            "word": "لِسَانِي",
+            "start_s": 5.52,
+            "end_s": 5.8,
+            "prob": 0.93
+          }
+        ],
+        "word_count": 7,
+        "chars_per_second": 19.285714
+      }
+    ],
+    "dropped_segments": [
+      {
+        "index": 2,
+        "start_s": 6.0,
+        "end_s": 6.6,
+        "duration_s": 0.6,
+        "text": "",
+        "lang": "ar",
+        "dialect": null,
+        "no_speech_prob": 0.93,
+        "words": [],
+        "conflict": false
+      }
+    ],
+    "kept_count": 2,
+    "dropped_count": 1,
+    "dropped_conflicts": 0,
+    "transcript": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+    "word_count": 11,
+    "speech_s": 5.6,
+    "dropped_s": 0.6,
+    "no_speech_share": 0.090909,
+    "speech_share": 0.8,
+    "lang_word_shares": {
+      "ar": 1.0
+    },
+    "code_switches": 0,
+    "non_arabic_share": 0.0,
+    "labelled_segments": 2,
+    "dialect_mismatch_share": 0.0,
+    "arabic_letters": 41,
+    "diacritic_marks": 34,
+    "diacritic_coverage": 0.829268,
+    "max_chars_per_second": 19.285714,
+    "word_timed_share": 1.0,
+    "mean_word_prob": 0.941818,
+    "source": {
+      "engine": "pen-jais-adapter",
+      "licence": "Apache-2.0",
+      "wer_percent": 12.4
+    },
+    "sha256": "f5520b470df9143955fad5b31c6f99058ccb0cb5eb93d299dd07a98b510a8c24"
+  },
+  "warn": {
+    "status": "completed",
+    "dialect_code": "EG",
+    "diacritize": true,
+    "duration_s": 7.0,
+    "segment_count": 3,
+    "kept_segments": [
+      {
+        "index": 0,
+        "start_s": 0.0,
+        "end_s": 2.8,
+        "duration_s": 2.8,
+        "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+        "lang": "ar",
+        "dialect": "EG",
+        "no_speech_prob": 0.02,
+        "words": [
+          {
+            "word": "اللَّهُمَّ",
+            "start_s": 0.0,
+            "end_s": 0.8,
+            "prob": 0.96
+          },
+          {
+            "word": "اشْرَحْ",
+            "start_s": 0.9,
+            "end_s": 1.6,
+            "prob": 0.94
+          },
+          {
+            "word": "لِي",
+            "start_s": 1.7,
+            "end_s": 2.0,
+            "prob": 0.97
+          },
+          {
+            "word": "صَدْرِي",
+            "start_s": 2.1,
+            "end_s": 2.8,
+            "prob": 0.95
+          }
+        ],
+        "word_count": 4,
+        "chars_per_second": 10.714286
+      },
+      {
+        "index": 1,
+        "start_s": 3.0,
+        "end_s": 5.8,
+        "duration_s": 2.8,
+        "text": "وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+        "lang": "ar",
+        "dialect": "SA",
+        "no_speech_prob": 0.03,
+        "words": [
+          {
+            "word": "وَيَسِّرْ",
+            "start_s": 3.0,
+            "end_s": 3.6,
+            "prob": 0.93
+          },
+          {
+            "word": "لِي",
+            "start_s": 3.7,
+            "end_s": 3.9,
+            "prob": 0.96
+          },
+          {
+            "word": "أَمْرِي",
+            "start_s": 4.0,
+            "end_s": 4.5,
+            "prob": 0.94
+          },
+          {
+            "word": "وَاحْلُلْ",
+            "start_s": 4.6,
+            "end_s": 4.9,
+            "prob": 0.92
+          },
+          {
+            "word": "عُقْدَةً",
+            "start_s": 4.95,
+            "end_s": 5.3,
+            "prob": 0.91
+          },
+          {
+            "word": "مِنْ",
+            "start_s": 5.35,
+            "end_s": 5.5,
+            "prob": 0.95
+          },
+          {
+            "word": "لِسَانِي",
+            "start_s": 5.52,
+            "end_s": 5.8,
+            "prob": 0.93
+          }
+        ],
+        "word_count": 7,
+        "chars_per_second": 19.285714
+      }
+    ],
+    "dropped_segments": [
+      {
+        "index": 2,
+        "start_s": 6.0,
+        "end_s": 6.6,
+        "duration_s": 0.6,
+        "text": "",
+        "lang": "ar",
+        "dialect": null,
+        "no_speech_prob": 0.93,
+        "words": [],
+        "conflict": false
+      }
+    ],
+    "kept_count": 2,
+    "dropped_count": 1,
+    "dropped_conflicts": 0,
+    "transcript": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+    "word_count": 11,
+    "speech_s": 5.6,
+    "dropped_s": 0.6,
+    "no_speech_share": 0.090909,
+    "speech_share": 0.8,
+    "lang_word_shares": {
+      "ar": 1.0
+    },
+    "code_switches": 0,
+    "non_arabic_share": 0.0,
+    "labelled_segments": 2,
+    "dialect_mismatch_share": 0.5,
+    "arabic_letters": 41,
+    "diacritic_marks": 34,
+    "diacritic_coverage": 0.829268,
+    "max_chars_per_second": 19.285714,
+    "word_timed_share": 1.0,
+    "mean_word_prob": 0.941818,
+    "source": {
+      "engine": "pen-jais-adapter",
+      "licence": "Apache-2.0",
+      "wer_percent": 24.0
+    },
+    "sha256": "367ab740f550cb06861ce29cb12d539d207413e635c26ad01542ceaa036f331a"
+  },
+  "bad": {
+    "status": "completed",
+    "dialect_code": "EG",
+    "diacritize": true,
+    "duration_s": 7.0,
+    "segment_count": 3,
+    "kept_segments": [
+      {
+        "index": 0,
+        "start_s": 0.0,
+        "end_s": 2.8,
+        "duration_s": 2.8,
+        "text": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي",
+        "lang": "ar",
+        "dialect": "EG",
+        "no_speech_prob": 0.02,
+        "words": [
+          {
+            "word": "اللَّهُمَّ",
+            "start_s": 0.0,
+            "end_s": 0.8,
+            "prob": 0.96
+          },
+          {
+            "word": "اشْرَحْ",
+            "start_s": 0.9,
+            "end_s": 1.6,
+            "prob": 0.94
+          },
+          {
+            "word": "لِي",
+            "start_s": 1.7,
+            "end_s": 2.0,
+            "prob": 0.97
+          },
+          {
+            "word": "صَدْرِي",
+            "start_s": 2.1,
+            "end_s": 2.8,
+            "prob": 0.95
+          }
+        ],
+        "word_count": 4,
+        "chars_per_second": 10.714286
+      },
+      {
+        "index": 1,
+        "start_s": 3.0,
+        "end_s": 5.8,
+        "duration_s": 2.8,
+        "text": "وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+        "lang": "ar",
+        "dialect": "MSA",
+        "no_speech_prob": 0.03,
+        "words": [
+          {
+            "word": "وَيَسِّرْ",
+            "start_s": 3.0,
+            "end_s": 3.6,
+            "prob": 0.93
+          },
+          {
+            "word": "لِي",
+            "start_s": 3.7,
+            "end_s": 3.9,
+            "prob": 0.96
+          },
+          {
+            "word": "أَمْرِي",
+            "start_s": 4.0,
+            "end_s": 4.5,
+            "prob": 0.94
+          },
+          {
+            "word": "وَاحْلُلْ",
+            "start_s": 4.6,
+            "end_s": 4.9,
+            "prob": 0.92
+          },
+          {
+            "word": "عُقْدَةً",
+            "start_s": 4.95,
+            "end_s": 5.3,
+            "prob": 0.91
+          },
+          {
+            "word": "مِنْ",
+            "start_s": 5.35,
+            "end_s": 5.5,
+            "prob": 0.95
+          },
+          {
+            "word": "لِسَانِي",
+            "start_s": 5.52,
+            "end_s": 5.8,
+            "prob": 0.93
+          }
+        ],
+        "word_count": 7,
+        "chars_per_second": 19.285714
+      }
+    ],
+    "dropped_segments": [
+      {
+        "index": 2,
+        "start_s": 6.0,
+        "end_s": 6.6,
+        "duration_s": 0.6,
+        "text": "",
+        "lang": "ar",
+        "dialect": null,
+        "no_speech_prob": 0.93,
+        "words": [],
+        "conflict": false
+      }
+    ],
+    "kept_count": 2,
+    "dropped_count": 1,
+    "dropped_conflicts": 0,
+    "transcript": "اللَّهُمَّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي",
+    "word_count": 11,
+    "speech_s": 5.6,
+    "dropped_s": 0.6,
+    "no_speech_share": 0.090909,
+    "speech_share": 0.8,
+    "lang_word_shares": {
+      "ar": 1.0
+    },
+    "code_switches": 0,
+    "non_arabic_share": 0.0,
+    "labelled_segments": 2,
+    "dialect_mismatch_share": 0.0,
+    "arabic_letters": 41,
+    "diacritic_marks": 34,
+    "diacritic_coverage": 0.829268,
+    "max_chars_per_second": 19.285714,
+    "word_timed_share": 1.0,
+    "mean_word_prob": 0.941818,
+    "source": {
+      "engine": "pen-jais-adapter",
+      "licence": "Apache-2.0",
+      "wer_percent": 38.0
+    },
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

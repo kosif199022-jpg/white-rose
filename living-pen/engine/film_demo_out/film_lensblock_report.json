@@ -1,0 +1,261 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "lensblock_ready": true,
+    "complete": true,
+    "lensblock_verified": true,
+    "facts": {
+      "objects": 3,
+      "cameras": 2,
+      "nodes": 7,
+      "shots": 3,
+      "framed_shots": 3,
+      "sha256": "9d0281c35699920ff58c245785785ebf5764df9284f8ceadd7ece7eb9a4b9478"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scene",
+        "cameras",
+        "graph",
+        "framing",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scene",
+          "status": "covered",
+          "note": "objects, kinds, positions, sizes"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "keyframed position/look_at/fov"
+        },
+        {
+          "stage": "graph",
+          "status": "covered",
+          "note": "typed nodes, cycle, reachability"
+        },
+        {
+          "stage": "framing",
+          "status": "covered",
+          "note": "frustum angle, distance, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "lensblock: 0 error(s), 0 warning(s), lensblock_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "lensblock-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (LensBlock MIT per comparison listing only, licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "lensblock-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "lensblock_ready": false,
+    "complete": true,
+    "lensblock_verified": true,
+    "facts": {
+      "objects": 3,
+      "cameras": 2,
+      "nodes": 7,
+      "shots": 3,
+      "framed_shots": 3,
+      "sha256": "09d10eb90e36a86be0b2dab2cdcc8a5751c9422250a7f947d7bdbd3e28cc4a61"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scene",
+        "cameras",
+        "graph",
+        "framing",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scene",
+          "status": "covered",
+          "note": "objects, kinds, positions, sizes"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "keyframed position/look_at/fov"
+        },
+        {
+          "stage": "graph",
+          "status": "covered",
+          "note": "typed nodes, cycle, reachability"
+        },
+        {
+          "stage": "framing",
+          "status": "covered",
+          "note": "frustum angle, distance, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "lensblock-licence": 1,
+      "lensblock-caption-coverage": 1
+    },
+    "text": "lensblock: 2 error(s), 0 warning(s), lensblock_ready=False — BLOCKED\n[lensblock-licence] licence 'MIT' is not contract-only (LensBlock MIT per comparison listing only, licence unverified; host outside, no code copied)\n[lensblock-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "lensblock-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['hero', 'partner', 'lantern']",
+        "hint": "label every object, camera and node",
+        "guarantee": "scene"
+      }
+    ],
+    "waived": [],
+    "lensblock_ready": true,
+    "complete": true,
+    "lensblock_verified": true,
+    "facts": {
+      "objects": 3,
+      "cameras": 2,
+      "nodes": 7,
+      "shots": 3,
+      "framed_shots": 3,
+      "sha256": "40cab4a173b64a853be5dd16613ddafedea40729740fdb74d7a1f1aa513011d0"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "scene",
+        "cameras",
+        "graph",
+        "framing",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "scene",
+          "status": "covered",
+          "note": "objects, kinds, positions, sizes"
+        },
+        {
+          "stage": "cameras",
+          "status": "covered",
+          "note": "keyframed position/look_at/fov"
+        },
+        {
+          "stage": "graph",
+          "status": "covered",
+          "note": "typed nodes, cycle, reachability"
+        },
+        {
+          "stage": "framing",
+          "status": "covered",
+          "note": "frustum angle, distance, occlusion"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "lensblock-unlabelled": 1
+    },
+    "text": "lensblock: 0 error(s), 1 warning(s), lensblock_ready=True — SHIPS\n[lensblock-unlabelled] unlabelled id(s) ['hero', 'partner', 'lantern']"
+  },
+  "at_1s": {
+    "t": 1.0,
+    "node": "shot1",
+    "kind": "shot",
+    "camera": "camA",
+    "subject": "hero",
+    "camera_state": {
+      "position": [
+        -5.333333,
+        2.0,
+        7.666667
+      ],
+      "look_at": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "fov": 48.666667
+    },
+    "progress": 0.5
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "strokeir_ready": true,
+    "complete": true,
+    "strokeir_verified": true,
+    "facts": {
+      "stroke_count": 5,
+      "point_count": 56,
+      "duration_s": 3.075,
+      "arc_length": 910.242,
+      "width_mode": "pressure",
+      "max_speed": 635.08,
+      "bbox": [
+        70.0,
+        79.0,
+        565.0,
+        285.0
+      ],
+      "sha256": "2aaa02698de01e12b1594f425236d26551cc0408ca25640b3b93f78ff8d28dd1"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "strokes",
+        "timing",
+        "width",
+        "licence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "strokes",
+          "status": "covered",
+          "note": "points validated, pen-up split"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "non-decreasing t, SVG timing"
+        },
+        {
+          "stage": "width",
+          "status": "covered",
+          "note": "pressure or speed, mode declared"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "engine + weights provenance"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "strokeir: 0 error(s), 0 warning(s), strokeir_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 4,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "strokeir-film-undeclared",
+        "severity": "error",
+        "message": "film not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "strokeir-weights-unlicensed",
+        "severity": "error",
+        "message": "weights licence 'unknown' unknown/unlicensed; model weights are DO-NOT-EMBED until licensed",
+        "hint": "declare weights_licence (or none-used)",
+        "guarantee": "licence"
+      },
+      {
+        "code": "strokeir-rendered-mismatch",
+        "severity": "error",
+        "message": "shipped IR is not the re-derived stroke IR",
+        "hint": "ship stroke_ir_compile(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "strokeir-output-failed",
+        "severity": "error",
+        "message": "the stroke-IR job failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "strokeir_ready": false,
+    "complete": false,
+    "strokeir_verified": false,
+    "facts": {
+      "stroke_count": 5,
+      "point_count": 56,
+      "duration_s": 3.075,
+      "arc_length": 910.242,
+      "width_mode": "pressure",
+      "max_speed": 635.08,
+      "bbox": [
+        70.0,
+        79.0,
+        565.0,
+        285.0
+      ],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "strokes",
+        "timing",
+        "width",
+        "licence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "strokes",
+          "status": "covered",
+          "note": "points validated, pen-up split"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "non-decreasing t, SVG timing"
+        },
+        {
+          "stage": "width",
+          "status": "covered",
+          "note": "pressure or speed, mode declared"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "engine + weights provenance"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "strokeir-film-undeclared": 1,
+      "strokeir-weights-unlicensed": 1,
+      "strokeir-rendered-mismatch": 1,
+      "strokeir-output-failed": 1
+    },
+    "text": "strokeir: 4 error(s), 0 warning(s), strokeir_ready=False — BLOCKED\n[strokeir-film-undeclared] film not declared\n[strokeir-weights-unlicensed] weights licence 'unknown' unknown/unlicensed; model weights are DO-NOT-EMBED until licensed\n[strokeir-rendered-mismatch] shipped IR is not the re-derived stroke IR\n[strokeir-output-failed] the stroke-IR job failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "strokeir-pressure-missing",
+        "severity": "warning",
+        "message": "width mode is speed, not real pressure",
+        "hint": "capture pressure or accept speed-derived width",
+        "guarantee": "width"
+      }
+    ],
+    "waived": [],
+    "strokeir_ready": false,
+    "complete": true,
+    "strokeir_verified": false,
+    "facts": {
+      "stroke_count": 5,
+      "point_count": 56,
+      "duration_s": 3.075,
+      "arc_length": 910.242,
+      "width_mode": "speed",
+      "max_speed": 635.08,
+      "bbox": [
+        70.0,
+        79.0,
+        565.0,
+        285.0
+      ],
+      "sha256": "ddcf14d1cae6f7e01cb126bffd018872aab29aaacc3e9a5a0a33e1ea618ab7ff"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "strokes",
+        "timing",
+        "width",
+        "licence",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and source declared"
+        },
+        {
+          "stage": "strokes",
+          "status": "covered",
+          "note": "points validated, pen-up split"
+        },
+        {
+          "stage": "timing",
+          "status": "covered",
+          "note": "non-decreasing t, SVG timing"
+        },
+        {
+          "stage": "width",
+          "status": "covered",
+          "note": "pressure or speed, mode declared"
+        },
+        {
+          "stage": "licence",
+          "status": "covered",
+          "note": "engine + weights provenance"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "IR re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "strokeir-pressure-missing": 1
+    },
+    "text": "strokeir: 0 error(s), 1 warning(s), strokeir_ready=False — SHIPS\n[strokeir-pressure-missing] width mode is speed, not real pressure"
+  }
+}

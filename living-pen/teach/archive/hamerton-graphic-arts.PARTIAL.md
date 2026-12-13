@@ -1,0 +1,11 @@
+# Hamerton — PARTIAL (count withdrawn §405)
+
+**Book:** Philip Gilbert Hamerton, *The Graphic Arts* (1882), archive.org id `graphicartstreat00hame_0`, file `graphicartstreat00hame_0_djvu.txt` (1,258,964 bytes / 21,223 lines, SHA-256 `9e58804886b4f2067a90a4c738d4ff09525c0af9ba95088daeee9f1b547b391b`).
+
+**What happened:** the lesson (`teach/archive/hamerton-graphic-arts.md`, 40 rules / 10 exercises, archive #72) was counted in §404 on QA259's PASS. A late reader report (W10-317) then arrived confirming what the lesson's own Honesty Note already states (lines 565–599): the read was a **coverage pass, not a literal line-by-line full read** — direct reading of long stretches of the Preface and Chapters I–XV, a first-sentence survey of **all 1,882 paragraphs**, plus a full read of the alphabetical index; the middle passages of some long chunks were NOT read word by word. QA259 had explicitly left the counting decision to the coordinator, and the coordinator counted it in §404 before the reader's report arrived. Under the owner's standing full-read rule and the §400 Audette precedent (count withdrawn for a sample-only read), **the count is withdrawn in §405: −40 rules / −10 exercises / −1 lesson**. Corrected totals: 478 / 19,159 / 4,839 (wave line 474 / 18,923 / 4,793; combined with attachments 490 / 19,595 / 4,959).
+
+**Why the Bleak House precedent does NOT apply:** Bleak House's windows tiled the whole text with no gaps (a full read by tiling). Hamerton's middle passages were explicitly not read word by word — this is a survey, like the Moby-Dick ~12% survey that stayed PARTIAL.
+
+**Resume (completion reader W10-359):** read the whole `graphicartstreat00hame_0_djvu.txt` **literally, line by line, L1–21223** (the surveyed parts are not delimited precisely enough to resume from, so a full literal re-read is the honest route), confirm or adjust the lesson's 40 rules against the full read, update the Honesty Note to a full-read claim (exact lines, size, SHA — already correct above), re-run the demo (exit 0, 6 figures byte-identical), lift the PARTIAL banner, then report for QA. Do NOT recount before QA passes.
+
+**Not blocked:** the source exists, is complete and readable; this is unfinished work, not an unfinishable book. Do NOT re-assign a survey reader.

@@ -1,0 +1,111 @@
+{
+  "schema": "living-pen.linux-workforce-batch.v1",
+  "main_base": "ef9b27a7d4a6fe12af24f733ba1cf1f990aeca7f",
+  "prior_branch": "e91fffd3eff41fcffc582504b6b2bc09a554b677",
+  "candidate_count": 173,
+  "current_linux_verified": 71,
+  "historical_or_current_verified": 96,
+  "historical_only_count": 25,
+  "pending_qualification": 73,
+  "research_only": 4,
+  "test_summary": {
+    "workforce": {
+      "total": 117,
+      "skipped": 29,
+      "ok": true
+    },
+    "new_adapters": {
+      "total": 13,
+      "skipped": 0,
+      "ok": true
+    }
+  },
+  "new_adapters": {
+    "SeExpr": {
+      "name": "SeExpr",
+      "proposed_job": "array and simulation",
+      "requirements": "numeric runtime, deterministic CPU baseline",
+      "executable": null,
+      "present": null,
+      "status": "research-only",
+      "verification": "verified_png",
+      "execution_route": "fixed-probe",
+      "registered_probe": true,
+      "executed": "SeExpr",
+      "version": "WDAS SeExpr v3.0.1",
+      "revision": "6b0fc581bd2284aa5593eb19762795a6847049a7",
+      "library_sha256": "8e2a777d73ef82497485a46763b6dc965ed7324a87097510faa018b49886d0be",
+      "points": 66,
+      "backend": "WDAS SeExpr2 C++ expression interpreter",
+      "geometry_sha256": "e197be2b008b7f31e8b6687e9b12c8da8e0475a44502355f974b309fa56e421e",
+      "native": true,
+      "fallback": false,
+      "artifact": "seexpr.png",
+      "artifact_sha256": "d4c19c96a421a44478b6f612443e0987614c7bb983fab4bdabce99a0f242c690",
+      "width": 256,
+      "height": 256
+    },
+    "BASIC-256": {
+      "name": "BASIC-256",
+      "proposed_job": "2D drawing and animation frameworks",
+      "requirements": "library, display/export backend and language dependencies",
+      "executable": null,
+      "present": null,
+      "status": "research-only",
+      "verification": "verified_png",
+      "execution_route": "fixed-probe",
+      "registered_probe": true,
+      "executed": "BASIC-256",
+      "version": "2.3.2 (official WASM)",
+      "native": true,
+      "fallback": false,
+      "backend": "BASIC-256 WebAssembly interpreter",
+      "points": 49,
+      "source_url": "https://github.com/uglymike17/basic256/releases/download/v2.3.2/BASIC256-WASM.zip",
+      "source_sha256": "3df883e0fc152c47a050bbadc38b1f7221fd404af0bbf25b4b0b161c5e1b2942",
+      "wasm_sha256": "c681ba9be00d00cb7beed2d157dc840c53147852898fadeed212d4be622ef247",
+      "browser_teardown": [
+        "Aborted(). Build with -sASSERTIONS for more info."
+      ],
+      "geometry_sha256": "8d765db4068c5ef6473bdb7d34fffb29cac576b23fb4a5a239cc04afd99e3a44",
+      "artifact": "basic-256.png",
+      "artifact_sha256": "fbd4b03b4969aad383bf3d8d21341af9289e60f2c26995bc551c64431d5ba336",
+      "width": 256,
+      "height": 256
+    },
+    "TIC-80": {
+      "name": "TIC-80",
+      "proposed_job": "2D drawing and animation frameworks",
+      "requirements": "library, display/export backend and language dependencies",
+      "executable": null,
+      "present": null,
+      "status": "research-only",
+      "verification": "verified_raster",
+      "execution_route": "fixed-probe",
+      "registered_probe": true,
+      "executed": "TIC-80",
+      "version": "TIC-80 v1.4.1 Linux x86_64",
+      "artifact": "tic-80.png",
+      "artifact_sha256": "5e421c3a883d8e97b9f8780958c4172be90f9fc0f290db29352968e7b5d1b92b",
+      "input_sha256": "299b49c975c11a0552d676aa19825b5db74e20e8f87e475ff050115e801b8bf7",
+      "fallback": false
+    },
+    "tldraw": {
+      "name": "tldraw",
+      "proposed_job": "3D and geometry engines",
+      "requirements": "headless exporter, asset and license verification",
+      "executable": null,
+      "present": null,
+      "status": "research-only",
+      "verification": "verified_raster",
+      "execution_route": "fixed-probe",
+      "registered_probe": true,
+      "executed": "tldraw",
+      "version": "5.7.0",
+      "artifact": "tldraw.png",
+      "artifact_sha256": "c75b8fdad97aa726547f47be250fcaebea0f7fd5114dda249014a78fb0d3868a",
+      "input_sha256": "299b49c975c11a0552d676aa19825b5db74e20e8f87e475ff050115e801b8bf7",
+      "fallback": false
+    }
+  }
+}

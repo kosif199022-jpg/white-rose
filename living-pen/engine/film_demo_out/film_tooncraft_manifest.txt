@@ -1,0 +1,12 @@
+# tooncraft dawn-demo 4.000s 2 symbols 3 bones 3 poses 48 frames depth 2 ends fore violations 0 captions 100% sha 1dafd625136bc511
+symbol torso 200x300 pivot 0.50,0.50 reuse 1 torso
+symbol arm 60x180 pivot 0.50,0.10 reuse 2 arm
+bone spine parent None length 200.0 rest -90.0 symbol torso limits -120.0..-60.0 range [-90.0, -80.0]
+bone upper parent spine length 150.0 rest 60.0 symbol arm limits 0.0..120.0 range [30.0, 60.0]
+bone fore parent upper length 130.0 rest 20.0 symbol arm limits -10.0..90.0 range [20.0, 60.0]
+pose 0.000 rest angles [('fore', 20.0), ('spine', -90.0), ('upper', 60.0)]
+pose 2.000 wave angles [('fore', 60.0), ('spine', -80.0), ('upper', 30.0)]
+pose 4.000 rest angles [('fore', 20.0), ('spine', -90.0), ('upper', 60.0)]
+caption 0.000..2.000 wave the arm
+caption 2.000..4.000 wave the arm
+orphans [] cycles [] unknown-symbols [] unknown-pose-bones [] unposed []

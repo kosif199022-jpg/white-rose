@@ -1,0 +1,281 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "avsync_ready": true,
+    "complete": true,
+    "avsync_verified": true,
+    "facts": {
+      "pair_count": 6,
+      "median_offset_ms": 13.5,
+      "drift_ms_per_s": 0.1429,
+      "residual_max_ms": 4.5,
+      "unmatched_share": 0.0,
+      "correction_shift_s": -0.0135,
+      "sha256": "0e08af91a746164fbf1b731a26f144cef91ae23e031e1dbac071bf2a1d6ea5e1"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pairs",
+        "offset",
+        "drift",
+        "unmatched",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, duration, events"
+        },
+        {
+          "stage": "pairs",
+          "status": "covered",
+          "note": "one-to-one nearest pairing"
+        },
+        {
+          "stage": "offset",
+          "status": "covered",
+          "note": "median + residual capped"
+        },
+        {
+          "stage": "drift",
+          "status": "covered",
+          "note": "least-squares ms/s capped"
+        },
+        {
+          "stage": "unmatched",
+          "status": "covered",
+          "note": "both sides counted, capped"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "avsync: 0 error(s), 0 warning(s), avsync_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 7,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "avsync-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "avsync-source-undeclared",
+        "severity": "error",
+        "message": "event source not declared",
+        "hint": "declare source (detector + version)",
+        "guarantee": "declared"
+      },
+      {
+        "code": "avsync-duration-undeclared",
+        "severity": "error",
+        "message": "clip duration not declared",
+        "hint": "declare duration_s",
+        "guarantee": "declared"
+      },
+      {
+        "code": "avsync-measured-mismatch",
+        "severity": "error",
+        "message": "shipped measurement is not the pairing of the declared events",
+        "hint": "ship av_sync_measure(...) verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "avsync-offset-large",
+        "severity": "error",
+        "message": "median offset 150.0ms (sound late); shift audio by -0.150s",
+        "hint": "apply correction_shift_s and re-measure",
+        "guarantee": "offset"
+      },
+      {
+        "code": "avsync-many-unmatched",
+        "severity": "warning",
+        "message": "33% of events unmatched",
+        "hint": "check the unmatched hits",
+        "guarantee": "unmatched"
+      },
+      {
+        "code": "avsync-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin events+pairs",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "avsync-output-failed",
+        "severity": "error",
+        "message": "the sync measurement failed",
+        "hint": "fix the job before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "avsync_ready": false,
+    "complete": false,
+    "avsync_verified": false,
+    "facts": {
+      "pair_count": 3,
+      "median_offset_ms": 150.0,
+      "drift_ms_per_s": 0.0,
+      "residual_max_ms": 0.0,
+      "unmatched_share": 0.333333,
+      "correction_shift_s": -0.15,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pairs",
+        "offset",
+        "drift",
+        "unmatched",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, duration, events"
+        },
+        {
+          "stage": "pairs",
+          "status": "covered",
+          "note": "one-to-one nearest pairing"
+        },
+        {
+          "stage": "offset",
+          "status": "covered",
+          "note": "median + residual capped"
+        },
+        {
+          "stage": "drift",
+          "status": "covered",
+          "note": "least-squares ms/s capped"
+        },
+        {
+          "stage": "unmatched",
+          "status": "covered",
+          "note": "both sides counted, capped"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "avsync-film-undeclared": 1,
+      "avsync-source-undeclared": 1,
+      "avsync-duration-undeclared": 1,
+      "avsync-measured-mismatch": 1,
+      "avsync-offset-large": 1,
+      "avsync-many-unmatched": 1,
+      "avsync-sha-mismatch": 1,
+      "avsync-output-failed": 1
+    },
+    "text": "avsync: 7 error(s), 1 warning(s), avsync_ready=False — BLOCKED\n[avsync-film-undeclared] film name not declared\n[avsync-source-undeclared] event source not declared\n[avsync-duration-undeclared] clip duration not declared\n[avsync-measured-mismatch] shipped measurement is not the pairing of the declared events\n[avsync-offset-large] median offset 150.0ms (sound late); shift audio by -0.150s\n[avsync-many-unmatched] 33% of events unmatched\n[avsync-sha-mismatch] sha256 does not pin events+pairs\n[avsync-output-failed] the sync measurement failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "avsync-offset-noticeable",
+        "severity": "warning",
+        "message": "median offset 57.5ms is noticeable",
+        "hint": "consider the correction shift",
+        "guarantee": "offset"
+      },
+      {
+        "code": "avsync-drift-noticeable",
+        "severity": "warning",
+        "message": "offset drifts 5.00ms/s",
+        "hint": "watch longer clips for drift",
+        "guarantee": "drift"
+      }
+    ],
+    "waived": [],
+    "avsync_ready": false,
+    "complete": true,
+    "avsync_verified": false,
+    "facts": {
+      "pair_count": 6,
+      "median_offset_ms": 57.5,
+      "drift_ms_per_s": 5.0,
+      "residual_max_ms": 12.5,
+      "unmatched_share": 0.0,
+      "correction_shift_s": -0.0575,
+      "sha256": "8ce86c8085707801b49efdff88340b37fe8d4b557cfe4c5cbba01e9c9e092cdb"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "pairs",
+        "offset",
+        "drift",
+        "unmatched",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, source, duration, events"
+        },
+        {
+          "stage": "pairs",
+          "status": "covered",
+          "note": "one-to-one nearest pairing"
+        },
+        {
+          "stage": "offset",
+          "status": "covered",
+          "note": "median + residual capped"
+        },
+        {
+          "stage": "drift",
+          "status": "covered",
+          "note": "least-squares ms/s capped"
+        },
+        {
+          "stage": "unmatched",
+          "status": "covered",
+          "note": "both sides counted, capped"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "output re-derived, sha"
+        }
+      ]
+    },
+    "by_code": {
+      "avsync-offset-noticeable": 1,
+      "avsync-drift-noticeable": 1
+    },
+    "text": "avsync: 0 error(s), 2 warning(s), avsync_ready=False — SHIPS\n[avsync-offset-noticeable] median offset 57.5ms is noticeable\n[avsync-drift-noticeable] offset drifts 5.00ms/s"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "shot": "two-characters-dua",
+    "total_cu": 36.0,
+    "budget_cu": 100.0,
+    "utilization": 0.36,
+    "remaining_cu": 64.0,
+    "elements": 4,
+    "breakdown": [
+      {
+        "kind": "character",
+        "seconds": 4.0,
+        "cost_per_s": 3.0,
+        "count": 2,
+        "cu": 24.0
+      },
+      {
+        "kind": "background",
+        "seconds": 4.0,
+        "cost_per_s": 1.0,
+        "count": 1,
+        "cu": 4.0
+      },
+      {
+        "kind": "text",
+        "seconds": 4.0,
+        "cost_per_s": 1.0,
+        "count": 1,
+        "cu": 4.0
+      },
+      {
+        "kind": "camera",
+        "seconds": 4.0,
+        "cost_per_s": 1.0,
+        "count": 1,
+        "cu": 4.0
+      }
+    ],
+    "findings": [],
+    "text": "shot 'two-characters-dua': effort budget 36.0 / 100.0 CU (36%), 4 element(s), 0 error(s), 0 warning(s) -- SHIPS\nNo findings: the shot costs 36.0 CU of its 100.0 CU budget, every element priced."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 2,
+    "warnings": 0,
+    "shot": "crowd-finale",
+    "total_cu": 180.0,
+    "budget_cu": 100.0,
+    "utilization": 1.8,
+    "remaining_cu": -80.0,
+    "elements": 5,
+    "breakdown": [
+      {
+        "kind": "character",
+        "seconds": 10.0,
+        "cost_per_s": 3.0,
+        "count": 3,
+        "cu": 90.0
+      },
+      {
+        "kind": "effect",
+        "seconds": 10.0,
+        "cost_per_s": 2.0,
+        "count": 2,
+        "cu": 40.0
+      },
+      {
+        "kind": "text",
+        "seconds": 10.0,
+        "cost_per_s": 1.0,
+        "count": 4,
+        "cu": 40.0
+      },
+      {
+        "kind": "camera",
+        "seconds": 10.0,
+        "cost_per_s": 1.0,
+        "count": 1,
+        "cu": 10.0
+      },
+      {
+        "kind": "hologram",
+        "seconds": 10.0,
+        "cost_per_s": null,
+        "count": 1,
+        "cu": 0.0
+      }
+    ],
+    "findings": [
+      {
+        "code": "effort-over-budget",
+        "severity": "error",
+        "message": "shot 'crowd-finale' costs 180.0 CU against a 100.0 CU budget (80% over) -- the machine cannot render this shot inside its budget",
+        "hint": "cut elements, shorten the shot, drop the resolution, or raise the budget deliberately -- do not just render and hope"
+      },
+      {
+        "code": "effort-unknown-kind",
+        "severity": "error",
+        "message": "kind 'hologram' has no price in the cost table and no cost_per_s, so it is counted at 0 CU -- the total understates the true render cost",
+        "hint": "price the kind in EFFORT_COST_TABLE or give the element an explicit cost_per_s"
+      }
+    ],
+    "text": "shot 'crowd-finale': effort budget 180.0 / 100.0 CU (180%), 5 element(s), 2 error(s), 0 warning(s) -- BLOCKED\n  [effort-over-budget] shot 'crowd-finale' costs 180.0 CU against a 100.0 CU budget (80% over) -- the machine cannot render this shot inside its budget\n  [effort-unknown-kind] kind 'hologram' has no price in the cost table and no cost_per_s, so it is counted at 0 CU -- the total understates the true render cost"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "good": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "words": 8,
+    "total_s": 5.8,
+    "motions_used": [
+      "fall",
+      "freeze",
+      "grow",
+      "hold",
+      "spin"
+    ],
+    "freeze_holds": [
+      {
+        "w": "ويتوقف",
+        "hold_s": 1.0
+      }
+    ],
+    "timeline": [
+      {
+        "w": "يسقط",
+        "line": 0,
+        "start": 0.0,
+        "end": 0.6,
+        "duration_s": 0.6,
+        "motion": "fall",
+        "hold_s": 0.0,
+        "easing": "bounce"
+      },
+      {
+        "w": "المطر",
+        "line": 0,
+        "start": 0.6,
+        "end": 1.2,
+        "duration_s": 0.6,
+        "motion": "hold",
+        "hold_s": 0.0,
+        "easing": "none"
+      },
+      {
+        "w": "ويدور",
+        "line": 0,
+        "start": 1.2,
+        "end": 1.8,
+        "duration_s": 0.6,
+        "motion": "spin",
+        "hold_s": 0.0,
+        "easing": "quad-out"
+      },
+      {
+        "w": "الفلك",
+        "line": 0,
+        "start": 1.8,
+        "end": 2.4,
+        "duration_s": 0.6,
+        "motion": "hold",
+        "hold_s": 0.0,
+        "easing": "none"
+      },
+      {
+        "w": "ويكبر",
+        "line": 0,
+        "start": 2.4,
+        "end": 3.0,
+        "duration_s": 0.6,
+        "motion": "grow",
+        "hold_s": 0.0,
+        "easing": "elastic"
+      },
+      {
+        "w": "الحلم",
+        "line": 0,
+        "start": 3.0,
+        "end": 3.6,
+        "duration_s": 0.6,
+        "motion": "hold",
+        "hold_s": 0.0,
+        "easing": "none"
+      },
+      {
+        "w": "ويتوقف",
+        "line": 0,
+        "start": 3.6,
+        "end": 4.2,
+        "duration_s": 0.6,
+        "motion": "freeze",
+        "hold_s": 1.0,
+        "easing": "fade-in"
+      },
+      {
+        "w": "الزمن",
+        "line": 0,
+        "start": 5.2,
+        "end": 5.8,
+        "duration_s": 0.6,
+        "motion": "hold",
+        "hold_s": 0.0,
+        "easing": "none"
+      }
+    ],
+    "findings": [],
+    "text": "8 words, 5.8 s, motions: fall, freeze, grow, hold, spin.\n  0.00-5.80 s: يسقط[fall] المطر[hold] ويدور[spin] الفلك[hold] ويكبر[grow] الحلم[hold] ويتوقف[freeze] الزمن[hold]\nFreeze holds: 'ويتوقف' 1.0 s.\nNo findings: every word does what it says, and every freeze holds a full second."
+  },
+  "bad": {
+    "passed": false,
+    "errors": 3,
+    "warnings": 0,
+    "words": 3,
+    "total_s": 1.32,
+    "motions_used": [
+      "freeze",
+      "repeat",
+      "spin"
+    ],
+    "freeze_holds": [
+      {
+        "w": "توقف",
+        "hold_s": 0.4
+      }
+    ],
+    "timeline": [
+      {
+        "w": "توقف",
+        "line": 0,
+        "start": 0.0,
+        "end": 0.5,
+        "duration_s": 0.5,
+        "motion": "freeze",
+        "hold_s": 0.4,
+        "easing": "fade-in"
+      },
+      {
+        "w": "يدور",
+        "line": 0,
+        "start": 0.9,
+        "end": 1.02,
+        "duration_s": 0.12,
+        "motion": "spin",
+        "hold_s": 0.0,
+        "easing": "quad-out"
+      },
+      {
+        "w": "يتكرر",
+        "line": 0,
+        "start": 1.02,
+        "end": 1.32,
+        "duration_s": 0.3,
+        "motion": "repeat",
+        "hold_s": 0.0,
+        "easing": "pulse"
+      }
+    ],
+    "findings": [
+      {
+        "file": "kinetic.words",
+        "line": 1,
+        "kind": "freeze-hold-short",
+        "severity": "error",
+        "where": "word 'توقف'",
+        "amount_units": 0.6,
+        "message": "kinetic.words:1: error(freeze-hold-short): word 'توقف' freezes for 0.40 s -- 'stop.' freezes picture AND sound for a full 1.0 s, or the freeze is a stutter",
+        "ways": [
+          "hold word 'توقف' for a full 1.0 s",
+          "drop the freeze and let word 'توقف' hold"
+        ]
+      },
+      {
+        "file": "kinetic.words",
+        "line": 1,
+        "kind": "motion-too-fast",
+        "severity": "error",
+        "where": "word 'يدور'",
+        "amount_units": 0.13,
+        "message": "kinetic.words:1: error(motion-too-fast): word 'يدور' moves (spin) for 0.12 s -- a moving word needs at least 0.25 s to be read",
+        "ways": [
+          "hold word 'يدور' for at least 0.25 s",
+          "give word 'يدور' the 'hold' motion"
+        ]
+      },
+      {
+        "file": "kinetic.words",
+        "line": 1,
+        "kind": "repeat-too-short",
+        "severity": "error",
+        "where": "word 'يتكرر'",
+        "amount_units": 0.3,
+        "message": "kinetic.words:1: error(repeat-too-short): word 'يتكرر' repeats for 0.30 s -- a repeat needs at least 0.60 s for two pulses",
+        "ways": [
+          "hold word 'يتكرر' for at least 0.60 s",
+          "give word 'يتكرر' a single motion instead of repeat"
+        ]
+      }
+    ],
+    "text": "3 words, 1.3 s, motions: freeze, repeat, spin.\n  0.00-1.32 s: توقف[freeze] يدور[spin] يتكرر[repeat]\nFreeze holds: 'توقف' 0.4 s.\n3 errors, 0 warnings:\n  kinetic.words:1: error(freeze-hold-short): word 'توقف' freezes for 0.40 s -- 'stop.' freezes picture AND sound for a full 1.0 s, or the freeze is a stutter\n  kinetic.words:1: error(motion-too-fast): word 'يدور' moves (spin) for 0.12 s -- a moving word needs at least 0.25 s to be read\n  kinetic.words:1: error(repeat-too-short): word 'يتكرر' repeats for 0.30 s -- a repeat needs at least 0.60 s for two pulses"
+  },
+  "frames": {
+    "fall_frame": {
+      "t": 0.3,
+      "word": "يسقط",
+      "motion": "fall",
+      "line": 0,
+      "moment_s": 0.3,
+      "progress": 0.5,
+      "frozen": false,
+      "transform": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotation_deg": 0.0,
+        "offset_x": 0.0,
+        "offset_y": -56.2,
+        "opacity": 1.0
+      }
+    },
+    "spin_frame": {
+      "t": 1.5,
+      "word": "ويدور",
+      "motion": "spin",
+      "line": 0,
+      "moment_s": 0.3,
+      "progress": 0.5,
+      "frozen": false,
+      "transform": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotation_deg": 270.0,
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "opacity": 1.0
+      }
+    },
+    "frozen_frame": {
+      "t": 4.6,
+      "word": "ويتوقف",
+      "motion": "freeze",
+      "line": 0,
+      "moment_s": 1.0,
+      "progress": 1.0,
+      "frozen": true,
+      "transform": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotation_deg": 0.0,
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

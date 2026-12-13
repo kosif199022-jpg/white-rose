@@ -1,0 +1,342 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "fontstack_ready": true,
+    "complete": true,
+    "fontstack_verified": true,
+    "facts": {
+      "families": [
+        "Amiri",
+        "Symbols"
+      ],
+      "required": 22,
+      "covered": 22,
+      "tofu": [],
+      "fallback_ratio": 0.052632,
+      "fallback_chars": 3,
+      "total_chars": 57,
+      "max_runs": 4,
+      "unused_fonts": [],
+      "per_font": [
+        {
+          "family": "Amiri",
+          "clusters": 33,
+          "chars": 54
+        },
+        {
+          "family": "Symbols",
+          "clusters": 3,
+          "chars": 3
+        }
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "clusters",
+        "shaping",
+        "budget",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and ordered stack declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every cluster covered, zero tofu"
+        },
+        {
+          "stage": "clusters",
+          "status": "covered",
+          "note": "base+mark never split fonts"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "Arabic runs keep init/medi/fina"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "fallback share bounded"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "resolution re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "fontstack: 0 error(s), 0 warning(s), fontstack_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 9,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "fontstack-film-unnamed",
+        "severity": "error",
+        "message": "the film is not named",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "fontstack-tofu",
+        "severity": "error",
+        "message": "1 codepoint(s) no font covers: U+1F54C",
+        "hint": "add a fallback font covering them, or change the words",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "fontstack-cluster-split",
+        "severity": "error",
+        "message": "1 shipped run(s) start with a mark: a base+mark cluster was split across fonts",
+        "hint": "resolve clusters whole, never per character",
+        "guarantee": "clusters"
+      },
+      {
+        "code": "fontstack-shaping-missing",
+        "severity": "error",
+        "message": "font 'Fake Arabic' carries 5 Arabic cluster(s) without init, medi, fina: joins will break",
+        "hint": "Arabic runs need init/medi/fina",
+        "guarantee": "shaping"
+      },
+      {
+        "code": "fontstack-marks-missing",
+        "severity": "error",
+        "message": "font 'Fake Arabic' carries tashkeel without mark, mkmk",
+        "hint": "tashkeel needs mark/mkmk",
+        "guarantee": "shaping"
+      },
+      {
+        "code": "fontstack-fallback-heavy",
+        "severity": "error",
+        "message": "fallback fonts carry 31.6% of characters (max 25%): the display font is not carrying the words",
+        "hint": "pick a primary font covering the text",
+        "guarantee": "budget"
+      },
+      {
+        "code": "fontstack-measured-mismatch",
+        "severity": "error",
+        "message": "shipped resolution is not the declared stack+texts resolution",
+        "hint": "ship font_stack_resolve output verbatim",
+        "guarantee": "output"
+      },
+      {
+        "code": "fontstack-sha-mismatch",
+        "severity": "error",
+        "message": "resolution sha256 does not match the re-derived resolution",
+        "hint": "pin the resolver sha256",
+        "guarantee": "output"
+      },
+      {
+        "code": "fontstack-output-failed",
+        "severity": "error",
+        "message": "the font-stack resolve failed",
+        "hint": "fix the resolve before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "fontstack_ready": false,
+    "complete": false,
+    "fontstack_verified": false,
+    "facts": {
+      "families": [
+        "Fake Arabic",
+        "Symbols"
+      ],
+      "required": 10,
+      "covered": 9,
+      "tofu": [
+        "U+1F54C"
+      ],
+      "fallback_ratio": 0.315789,
+      "fallback_chars": 6,
+      "total_chars": 19,
+      "max_runs": 4,
+      "unused_fonts": [],
+      "per_font": [
+        {
+          "family": "Fake Arabic",
+          "clusters": 7,
+          "chars": 12
+        },
+        {
+          "family": "Symbols",
+          "clusters": 6,
+          "chars": 6
+        }
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "clusters",
+        "shaping",
+        "budget",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and ordered stack declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every cluster covered, zero tofu"
+        },
+        {
+          "stage": "clusters",
+          "status": "covered",
+          "note": "base+mark never split fonts"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "Arabic runs keep init/medi/fina"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "fallback share bounded"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "resolution re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "fontstack-film-unnamed": 1,
+      "fontstack-tofu": 1,
+      "fontstack-cluster-split": 1,
+      "fontstack-shaping-missing": 1,
+      "fontstack-marks-missing": 1,
+      "fontstack-fallback-heavy": 1,
+      "fontstack-measured-mismatch": 1,
+      "fontstack-sha-mismatch": 1,
+      "fontstack-output-failed": 1
+    },
+    "text": "fontstack: 9 error(s), 0 warning(s), fontstack_ready=False — BLOCKED\n[fontstack-film-unnamed] the film is not named\n[fontstack-tofu] 1 codepoint(s) no font covers: U+1F54C\n[fontstack-cluster-split] 1 shipped run(s) start with a mark: a base+mark cluster was split across fonts\n[fontstack-shaping-missing] font 'Fake Arabic' carries 5 Arabic cluster(s) without init, medi, fina: joins will break\n[fontstack-marks-missing] font 'Fake Arabic' carries tashkeel without mark, mkmk\n[fontstack-fallback-heavy] fallback fonts carry 31.6% of characters (max 25%): the display font is not carrying the words\n[fontstack-measured-mismatch] shipped resolution is not the declared stack+texts resolution\n[fontstack-sha-mismatch] resolution sha256 does not match the re-derived resolution\n[fontstack-output-failed] the font-stack resolve failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "fontstack-unused-font",
+        "severity": "warning",
+        "message": "font(s) never used: Latin Display",
+        "hint": "drop dead fonts from the stack",
+        "guarantee": "budget"
+      }
+    ],
+    "waived": [],
+    "fontstack_ready": false,
+    "complete": true,
+    "fontstack_verified": false,
+    "facts": {
+      "families": [
+        "Amiri",
+        "Symbols",
+        "Latin Display"
+      ],
+      "required": 22,
+      "covered": 22,
+      "tofu": [],
+      "fallback_ratio": 0.052632,
+      "fallback_chars": 3,
+      "total_chars": 57,
+      "max_runs": 4,
+      "unused_fonts": [
+        "Latin Display"
+      ],
+      "per_font": [
+        {
+          "family": "Amiri",
+          "clusters": 33,
+          "chars": 54
+        },
+        {
+          "family": "Symbols",
+          "clusters": 3,
+          "chars": 3
+        },
+        {
+          "family": "Latin Display",
+          "clusters": 0,
+          "chars": 0
+        }
+      ]
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "coverage",
+        "clusters",
+        "shaping",
+        "budget",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and ordered stack declared"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "every cluster covered, zero tofu"
+        },
+        {
+          "stage": "clusters",
+          "status": "covered",
+          "note": "base+mark never split fonts"
+        },
+        {
+          "stage": "shaping",
+          "status": "covered",
+          "note": "Arabic runs keep init/medi/fina"
+        },
+        {
+          "stage": "budget",
+          "status": "covered",
+          "note": "fallback share bounded"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "resolution re-derived, sha pinned"
+        }
+      ]
+    },
+    "by_code": {
+      "fontstack-unused-font": 1
+    },
+    "text": "fontstack: 0 error(s), 1 warning(s), fontstack_ready=False — SHIPS\n[fontstack-unused-font] font(s) never used: Latin Display"
+  }
+}

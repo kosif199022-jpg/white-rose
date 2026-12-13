@@ -1,0 +1,326 @@
+{
+  "good": {
+    "status": "completed",
+    "params": {
+      "max_chars": 32,
+      "max_lines": 2,
+      "min_duration_s": 1.0,
+      "max_duration_s": 7.0,
+      "max_cps": 20.0,
+      "min_gap_s": 0.08,
+      "force_gap_s": 0.8
+    },
+    "cues": [
+      {
+        "start_s": 0.0,
+        "end_s": 2.9,
+        "speech_start_s": 0.0,
+        "speech_end_s": 2.9,
+        "duration_s": 2.9,
+        "text": "اللهم اشرح لي صدري، ويسر لي أمري.",
+        "lines": [
+          "اللهم اشرح لي",
+          "صدري، ويسر لي أمري."
+        ],
+        "words": [
+          {
+            "word": "اللهم",
+            "start_s": 0.0,
+            "end_s": 0.45
+          },
+          {
+            "word": "اشرح",
+            "start_s": 0.5,
+            "end_s": 0.9
+          },
+          {
+            "word": "لي",
+            "start_s": 0.95,
+            "end_s": 1.15
+          },
+          {
+            "word": "صدري،",
+            "start_s": 1.2,
+            "end_s": 1.65
+          },
+          {
+            "word": "ويسر",
+            "start_s": 1.75,
+            "end_s": 2.15
+          },
+          {
+            "word": "لي",
+            "start_s": 2.2,
+            "end_s": 2.4
+          },
+          {
+            "word": "أمري.",
+            "start_s": 2.45,
+            "end_s": 2.9
+          }
+        ],
+        "chars": 33,
+        "cps": 11.37931,
+        "break_after": "sentence",
+        "overflow": false,
+        "cost": 0.334944,
+        "index": 0
+      },
+      {
+        "start_s": 3.4,
+        "end_s": 6.15,
+        "speech_start_s": 3.4,
+        "speech_end_s": 6.15,
+        "duration_s": 2.75,
+        "text": "واحلل عقدة من لساني، يفقهوا قولي.",
+        "lines": [
+          "واحلل عقدة من",
+          "لساني، يفقهوا قولي."
+        ],
+        "words": [
+          {
+            "word": "واحلل",
+            "start_s": 3.4,
+            "end_s": 3.85
+          },
+          {
+            "word": "عقدة",
+            "start_s": 3.9,
+            "end_s": 4.3
+          },
+          {
+            "word": "من",
+            "start_s": 4.35,
+            "end_s": 4.55
+          },
+          {
+            "word": "لساني،",
+            "start_s": 4.6,
+            "end_s": 5.05
+          },
+          {
+            "word": "يفقهوا",
+            "start_s": 5.15,
+            "end_s": 5.65
+          },
+          {
+            "word": "قولي.",
+            "start_s": 5.7,
+            "end_s": 6.15
+          }
+        ],
+        "chars": 33,
+        "cps": 12.0,
+        "break_after": "end",
+        "overflow": false,
+        "cost": 1.9075,
+        "index": 1
+      }
+    ],
+    "cue_count": 2,
+    "word_count": 13,
+    "total_cost": 2.242444,
+    "max_cps": 12.0,
+    "max_lines_used": 2,
+    "sentence_breaks": 1,
+    "overflow_cues": 0,
+    "sha256": "28df615d6d5010aa6050da985cf13b2dda7964339ecad2aadd0d741f0549f7ab"
+  },
+  "warn": {
+    "status": "completed",
+    "params": {
+      "max_chars": 32,
+      "max_lines": 2,
+      "min_duration_s": 1.0,
+      "max_duration_s": 7.0,
+      "max_cps": 20.0,
+      "min_gap_s": 0.08,
+      "force_gap_s": 0.8
+    },
+    "cues": [
+      {
+        "start_s": 0.0,
+        "end_s": 2.03,
+        "speech_start_s": 0.0,
+        "speech_end_s": 2.03,
+        "duration_s": 2.03,
+        "text": "اللهم اشرح لي صدري، ويسر لي أمري.",
+        "lines": [
+          "اللهم اشرح لي",
+          "صدري، ويسر لي أمري."
+        ],
+        "words": [
+          {
+            "word": "اللهم",
+            "start_s": 0.0,
+            "end_s": 0.315
+          },
+          {
+            "word": "اشرح",
+            "start_s": 0.35,
+            "end_s": 0.63
+          },
+          {
+            "word": "لي",
+            "start_s": 0.665,
+            "end_s": 0.805
+          },
+          {
+            "word": "صدري،",
+            "start_s": 0.84,
+            "end_s": 1.155
+          },
+          {
+            "word": "ويسر",
+            "start_s": 1.225,
+            "end_s": 1.505
+          },
+          {
+            "word": "لي",
+            "start_s": 1.54,
+            "end_s": 1.68
+          },
+          {
+            "word": "أمري.",
+            "start_s": 1.715,
+            "end_s": 2.03
+          }
+        ],
+        "chars": 33,
+        "cps": 16.256158,
+        "break_after": "sentence",
+        "overflow": false,
+        "cost": 1.008813,
+        "index": 0
+      },
+      {
+        "start_s": 2.38,
+        "end_s": 4.305,
+        "speech_start_s": 2.38,
+        "speech_end_s": 4.305,
+        "duration_s": 1.925,
+        "text": "واحلل عقدة من لساني، يفقهوا قولي.",
+        "lines": [
+          "واحلل عقدة من",
+          "لساني، يفقهوا قولي."
+        ],
+        "words": [
+          {
+            "word": "واحلل",
+            "start_s": 2.38,
+            "end_s": 2.695
+          },
+          {
+            "word": "عقدة",
+            "start_s": 2.73,
+            "end_s": 3.01
+          },
+          {
+            "word": "من",
+            "start_s": 3.045,
+            "end_s": 3.185
+          },
+          {
+            "word": "لساني،",
+            "start_s": 3.22,
+            "end_s": 3.535
+          },
+          {
+            "word": "يفقهوا",
+            "start_s": 3.605,
+            "end_s": 3.955
+          },
+          {
+            "word": "قولي.",
+            "start_s": 3.99,
+            "end_s": 4.305
+          }
+        ],
+        "chars": 33,
+        "cps": 17.142857,
+        "break_after": "end",
+        "overflow": false,
+        "cost": 2.656888,
+        "index": 1
+      }
+    ],
+    "cue_count": 2,
+    "word_count": 13,
+    "total_cost": 3.665701,
+    "max_cps": 17.142857,
+    "max_lines_used": 2,
+    "sentence_breaks": 1,
+    "overflow_cues": 0,
+    "sha256": "795da8d8cef3de2509f4ea44aeafa7e45f7be415832973599fa75a7ebebb0088"
+  },
+  "bad": {
+    "status": "failed",
+    "params": {
+      "max_chars": 32,
+      "max_lines": 2,
+      "min_duration_s": 1.0,
+      "max_duration_s": 7.0,
+      "max_cps": 20.0,
+      "min_gap_s": 0.08,
+      "force_gap_s": 0.8
+    },
+    "cues": [
+      {
+        "start_s": 0.0,
+        "end_s": 0.52,
+        "speech_start_s": 0.0,
+        "speech_end_s": 0.5,
+        "duration_s": 0.52,
+        "text": "مزيفة",
+        "lines": [
+          "كلمةطويلةجداجداجداجداجداجداجداجدا"
+        ],
+        "words": [
+          {
+            "word": "كلمةطويلةجداجداجداجداجداجداجداجدا",
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        ],
+        "chars": 33,
+        "cps": 63.461538,
+        "break_after": "optimal",
+        "overflow": true,
+        "cost": 35.896834,
+        "index": 0
+      },
+      {
+        "start_s": 0.6,
+        "end_s": 1.6,
+        "speech_start_s": 0.6,
+        "speech_end_s": 1.0,
+        "duration_s": 1.0,
+        "text": "قصيرة.",
+        "lines": [
+          "قصيرة."
+        ],
+        "words": [
+          {
+            "word": "قصيرة.",
+            "start_s": 0.6,
+            "end_s": 1.0
+          }
+        ],
+        "chars": 6,
+        "cps": 6.0,
+        "break_after": "end",
+        "overflow": false,
+        "cost": 1.18,
+        "index": 1
+      }
+    ],
+    "cue_count": 2,
+    "word_count": 2,
+    "total_cost": 37.076834,
+    "max_cps": 63.461538,
+    "max_lines_used": 1,
+    "sentence_breaks": 0,
+    "overflow_cues": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

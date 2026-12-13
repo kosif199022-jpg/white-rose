@@ -1,0 +1,241 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "activeregion_ready": true,
+    "complete": true,
+    "activeregion_verified": true,
+    "facts": {
+      "samples": 4,
+      "episodes": 3,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "b46dabc75da3a4f292c6a69429a3005f4cb59ef803d6e194d2fdc3fc697f8ecf"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sampled",
+        "unioned",
+        "smoothed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "sampled",
+          "status": "covered",
+          "note": "timestamped activity rects"
+        },
+        {
+          "stage": "unioned",
+          "status": "covered",
+          "note": "window union, padding, aspect"
+        },
+        {
+          "stage": "smoothed",
+          "status": "covered",
+          "note": "exponential ease, hold, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "activeregion: 0 error(s), 0 warning(s), activeregion_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "activeregion-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the ai-screen-recorder host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "activeregion-sample-outside",
+        "severity": "error",
+        "message": "activity rect(s) outside the frame: ['act-5']",
+        "hint": "keep activity rects in frame",
+        "guarantee": "sampled"
+      }
+    ],
+    "waived": [],
+    "activeregion_ready": false,
+    "complete": true,
+    "activeregion_verified": true,
+    "facts": {
+      "samples": 5,
+      "episodes": 3,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "1cb4fcc4d615e7529c754a6fbc16b8a96f227b3fde2b8e902a6a4821689bd06c"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sampled",
+        "unioned",
+        "smoothed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "sampled",
+          "status": "covered",
+          "note": "timestamped activity rects"
+        },
+        {
+          "stage": "unioned",
+          "status": "covered",
+          "note": "window union, padding, aspect"
+        },
+        {
+          "stage": "smoothed",
+          "status": "covered",
+          "note": "exponential ease, hold, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "activeregion-licence": 1,
+      "activeregion-sample-outside": 1
+    },
+    "text": "activeregion: 2 error(s), 0 warning(s), activeregion_ready=False — BLOCKED\n[activeregion-licence] licence 'GPL-3.0' is not MIT\n[activeregion-sample-outside] activity rect(s) outside the frame: ['act-5']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "activeregion-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled sample(s): ['act-1', 'act-2', 'act-3', 'act-4']",
+        "hint": "label samples for chapters",
+        "guarantee": "sampled"
+      }
+    ],
+    "waived": [],
+    "activeregion_ready": true,
+    "complete": true,
+    "activeregion_verified": true,
+    "facts": {
+      "samples": 4,
+      "episodes": 3,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "ca7a3bc77b573d72eea99ae9f40384fedace982720b61edfec37a34e1669ad9a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "sampled",
+        "unioned",
+        "smoothed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "sampled",
+          "status": "covered",
+          "note": "timestamped activity rects"
+        },
+        {
+          "stage": "unioned",
+          "status": "covered",
+          "note": "window union, padding, aspect"
+        },
+        {
+          "stage": "smoothed",
+          "status": "covered",
+          "note": "exponential ease, hold, idle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "activeregion-unlabelled": 1
+    },
+    "text": "activeregion: 0 error(s), 1 warning(s), activeregion_ready=True — SHIPS\n[activeregion-unlabelled] unlabelled sample(s): ['act-1', 'act-2', 'act-3', 'act-4']"
+  },
+  "at_7_0": {
+    "time_s": 7.0,
+    "frame": 210,
+    "state": "active",
+    "zoom": 2.000029,
+    "centre": [
+      849.99,
+      679.941
+    ],
+    "crop": [
+      369.997,
+      409.944,
+      959.986,
+      539.992
+    ],
+    "active": [
+      "act-3"
+    ],
+    "labels": [
+      "caption"
+    ]
+  }
+}

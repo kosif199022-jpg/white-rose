@@ -1,0 +1,102 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "gates": 3,
+    "approved_gates": 3,
+    "beats": 3,
+    "frames": 2,
+    "keyframes": 3,
+    "by_code": {},
+    "text": "check-in: 3/3 gates approved, 3 beat(s), 2 frame(s), 3 key frame(s), 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 9,
+    "warnings": 0,
+    "findings": [
+      {
+        "gate": "story",
+        "code": "checkin-beat-gap",
+        "message": "beat numbers [1, 2, 4] are not 1..3 in order",
+        "hint": "number the beats 1, 2, 3 … with no gap",
+        "severity": "error"
+      },
+      {
+        "gate": "story",
+        "code": "checkin-beat-no-title",
+        "message": "beat 2 has no title",
+        "hint": "give every beat a one-line title",
+        "severity": "error"
+      },
+      {
+        "gate": "story",
+        "code": "checkin-unapproved-fact",
+        "message": "beat 4 cites 'the moon is made of cheese', which is not in the approved facts",
+        "hint": "check the fact against a source and add it to the approved list, or cut it",
+        "severity": "error"
+      },
+      {
+        "gate": "look",
+        "code": "checkin-too-few-frames",
+        "message": "look gate approved with 1 style frame(s) — at least 2",
+        "hint": "draw 2 full-size style frames and get a thumbs-up on each",
+        "severity": "error"
+      },
+      {
+        "gate": "look",
+        "code": "checkin-frame-unapproved",
+        "message": "style frame 'dawn cut-paper' has no thumbs-up",
+        "hint": "get a thumbs-up on the frame or redraw it",
+        "severity": "error"
+      },
+      {
+        "gate": "storyboard",
+        "code": "checkin-keyframe-no-transition",
+        "message": "key frame for beat 1 names no transition",
+        "hint": "name the transition out of this key frame",
+        "severity": "error"
+      },
+      {
+        "gate": "storyboard",
+        "code": "checkin-keyframe-no-sound",
+        "message": "key frame for beat 2 names no sound",
+        "hint": "name the sound that plays on this key frame",
+        "severity": "error"
+      },
+      {
+        "gate": "storyboard",
+        "code": "checkin-keyframe-unknown-beat",
+        "message": "key frame names beat 9, which has no beat in the story table",
+        "hint": "point the key frame at a real beat",
+        "severity": "error"
+      },
+      {
+        "gate": "storyboard",
+        "code": "checkin-keyframe-missing",
+        "message": "beat 4 has no key frame",
+        "hint": "draw one key frame for every beat",
+        "severity": "error"
+      }
+    ],
+    "gates": 3,
+    "approved_gates": 3,
+    "beats": 3,
+    "frames": 1,
+    "keyframes": 3,
+    "by_code": {
+      "checkin-beat-gap": 1,
+      "checkin-beat-no-title": 1,
+      "checkin-unapproved-fact": 1,
+      "checkin-too-few-frames": 1,
+      "checkin-frame-unapproved": 1,
+      "checkin-keyframe-no-transition": 1,
+      "checkin-keyframe-no-sound": 1,
+      "checkin-keyframe-unknown-beat": 1,
+      "checkin-keyframe-missing": 1
+    },
+    "text": "check-in: 3/3 gates approved, 3 beat(s), 1 frame(s), 3 key frame(s), 9 error(s), 0 warning(s) — BLOCKED\nstory [checkin-beat-gap] beat numbers [1, 2, 4] are not 1..3 in order\nstory [checkin-beat-no-title] beat 2 has no title\nstory [checkin-unapproved-fact] beat 4 cites 'the moon is made of cheese', which is not in the approved facts\nlook [checkin-too-few-frames] look gate approved with 1 style frame(s) — at least 2\nlook [checkin-frame-unapproved] style frame 'dawn cut-paper' has no thumbs-up\nstoryboard [checkin-keyframe-no-transition] key frame for beat 1 names no transition\nstoryboard [checkin-keyframe-no-sound] key frame for beat 2 names no sound\nstoryboard [checkin-keyframe-unknown-beat] key frame names beat 9, which has no beat in the story table\nstoryboard [checkin-keyframe-missing] beat 4 has no key frame"
+  }
+}

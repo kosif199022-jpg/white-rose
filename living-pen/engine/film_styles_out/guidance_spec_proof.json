@@ -1,0 +1,202 @@
+{
+  "check": {
+    "climax_s": 4.0,
+    "duration_s": 8.0,
+    "end_frame_s": 7.0,
+    "errors": [],
+    "hook_s": 0.0,
+    "line_count": 107,
+    "ok": true,
+    "sections": 12,
+    "warnings": []
+  },
+  "markdown_sha256": "da269c71e1c31fcc93434732c8275cefa9c5c1fba213513d75217628dc636a7c",
+  "spec": {
+    "build": {
+      "formulas": [
+        "keyword scale = 1 + 0.06 * sin(2π t / 2)",
+        "title y = 10% + 2% * ease_out(t)"
+      ],
+      "parts": {
+        "grain": "canvas2d",
+        "keyword": "dom",
+        "title": "dom"
+      },
+      "procedural": [
+        "paper grain: seeded value noise at 2% opacity",
+        "gold shimmer: sine pulse on keyword opacity"
+      ]
+    },
+    "doesnt_fit": [
+      "talking-head footage with a moving face"
+    ],
+    "donts": [
+      "never put the keyword in a second colour",
+      "never let the title exceed 2 lines",
+      "never freeze the grain — a still frame is a broken frame",
+      "never use a font without Arabic glyphs"
+    ],
+    "fits": [
+      "dua reels with one short line",
+      "lyric videos with a single keyword per line",
+      "title cards over a plain paper background"
+    ],
+    "frontmatter": {
+      "aspect": "9:16",
+      "category": "faceless",
+      "difficulty": 2,
+      "duration_s": 8.0,
+      "genre": "lyric-video",
+      "id": "gold-amiri-title",
+      "narration": false,
+      "technique": "dom",
+      "title": "Gold Amiri Title"
+    },
+    "layout": {
+      "safe_margins": {
+        "bottom": 5,
+        "left": 5,
+        "right": 5,
+        "top": 5
+      },
+      "zones": [
+        {
+          "h_pct": 25,
+          "name": "title",
+          "w_pct": 84,
+          "x_pct": 8,
+          "y_pct": 10
+        },
+        {
+          "h_pct": 8,
+          "name": "subtitle",
+          "w_pct": 76,
+          "x_pct": 12,
+          "y_pct": 38
+        },
+        {
+          "h_pct": 12,
+          "name": "keyword",
+          "w_pct": 40,
+          "x_pct": 30,
+          "y_pct": 55
+        }
+      ]
+    },
+    "long_content": {
+      "repeat_scenes": [],
+      "stays": [
+        "title + keyword"
+      ],
+      "transitions": [
+        "crossfade 0.3 s"
+      ]
+    },
+    "motion": {
+      "background_motion": "paper grain drifts slowly",
+      "camera": "static 9:16, no pan",
+      "never_stands_still": "grain and keyword shimmer move on every frame",
+      "new_element_every_s": 3.0,
+      "signature_easing": "ease-out cubic"
+    },
+    "one_line": "Gold Amiri title card: one gold keyword blooms inside a cream title over 8 seconds.",
+    "self_check": [
+      "Does the gold keyword appear in the first 1 s?",
+      "Is the title 2 lines or fewer?",
+      "Does the grain move on every frame?",
+      "Is the keyword the only gold element?",
+      "Does the end frame hold the full title?",
+      "Is every letter inside the 5% safe margins?"
+    ],
+    "slots": [
+      {
+        "example": "يا رب",
+        "limits": "≤ 2 lines, ≤ 24 chars/line",
+        "name": "title",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "example": "دعاء الصباح",
+        "limits": "≤ 40 chars",
+        "name": "subtitle",
+        "required": false,
+        "type": "text"
+      },
+      {
+        "example": "النور",
+        "limits": "1 word",
+        "name": "keyword",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "sound": {
+      "music": "soft oud pad, −20 LUFS bed",
+      "sfx": [
+        "paper rustle at 0.0 s",
+        "soft chime at 4.0 s"
+      ],
+      "voice": "none — on-screen text only"
+    },
+    "timeline": [
+      {
+        "easing": "ease-out cubic",
+        "element_in": "title",
+        "element_out": "—",
+        "hook": true,
+        "length_s": 1.0,
+        "second": 0.0,
+        "what": "title scales in from 96%"
+      },
+      {
+        "easing": "ease-out",
+        "element_in": "subtitle",
+        "element_out": "—",
+        "length_s": 1.0,
+        "second": 1.0,
+        "what": "subtitle fades in"
+      },
+      {
+        "climax": true,
+        "easing": "ease-in-out",
+        "element_in": "keyword",
+        "element_out": "—",
+        "length_s": 1.0,
+        "second": 4.0,
+        "what": "keyword turns gold and pulses"
+      },
+      {
+        "easing": "linear",
+        "element_in": "—",
+        "element_out": "—",
+        "end_frame": true,
+        "length_s": 1.0,
+        "second": 7.0,
+        "what": "full title held for the end"
+      }
+    ],
+    "visual": {
+      "depth": "title floats 8 px over the paper",
+      "font": "Amiri Bold",
+      "grain": 0.02,
+      "light": "soft top light, no hard shadow",
+      "line": "2 px gold rule under the keyword",
+      "palette": [
+        {
+          "hex": "#C9A227",
+          "role": "gold (keyword)"
+        },
+        {
+          "hex": "#F5EBD7",
+          "role": "cream (paper)"
+        },
+        {
+          "hex": "#1A1A1A",
+          "role": "ink (title)"
+        }
+      ],
+      "texture": "paper grain at 2% opacity"
+    }
+  }
+}

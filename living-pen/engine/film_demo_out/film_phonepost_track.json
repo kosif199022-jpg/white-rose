@@ -1,0 +1,335 @@
+{
+  "good": {
+    "frame_count": 105,
+    "frame_ms": 20.0,
+    "lag_ms": 100.0,
+    "duration_s": 2.1,
+    "speech_frames": 70,
+    "speech_share": 0.6667,
+    "segment_count": 2,
+    "segments": [
+      {
+        "start_s": 0.1,
+        "end_s": 0.9,
+        "start_frame": 10,
+        "end_frame": 50,
+        "frames": 40
+      },
+      {
+        "start_s": 1.2,
+        "end_s": 1.8,
+        "start_frame": 65,
+        "end_frame": 95,
+        "frames": 30
+      }
+    ],
+    "phone_runs": [
+      {
+        "phone": "a",
+        "start_s": 0.1,
+        "end_s": 0.3,
+        "start_frame": 10,
+        "end_frame": 20,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "l",
+        "start_s": 0.3,
+        "end_s": 0.5,
+        "start_frame": 20,
+        "end_frame": 30,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 0.5,
+        "end_s": 0.7,
+        "start_frame": 30,
+        "end_frame": 40,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "?",
+        "start_s": 0.7,
+        "end_s": 0.8,
+        "start_frame": 40,
+        "end_frame": 45,
+        "frames": 5,
+        "mean_prob": 0.2
+      },
+      {
+        "phone": "u",
+        "start_s": 0.8,
+        "end_s": 0.9,
+        "start_frame": 45,
+        "end_frame": 50,
+        "frames": 5,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "s",
+        "start_s": 1.2,
+        "end_s": 1.5,
+        "start_frame": 65,
+        "end_frame": 80,
+        "frames": 15,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 1.5,
+        "end_s": 1.8,
+        "start_frame": 80,
+        "end_frame": 95,
+        "frames": 15,
+        "mean_prob": 0.8
+      }
+    ],
+    "phone_inventory": {
+      "a": 35,
+      "s": 15,
+      "l": 10,
+      "u": 5
+    },
+    "uncertain_frames": 5,
+    "uncertain_share": 0.0714,
+    "mean_top_prob": 0.7571,
+    "mean_entropy": 0.419,
+    "mean_vad_speech": 0.9,
+    "dropped_short_runs": 0,
+    "merged_gaps": 0,
+    "is_transcript": false,
+    "source": {
+      "engine": "wakephonehubert",
+      "licence": "Apache-2.0",
+      "per_percent": 37.46
+    },
+    "status": "completed",
+    "sha256": "2e0ec274e372a92b4f378d32c68beed88ceba216ad57a06e2d560f9b2ebdd17f"
+  },
+  "warn": {
+    "frame_count": 105,
+    "frame_ms": 20.0,
+    "lag_ms": 200.0,
+    "duration_s": 2.1,
+    "speech_frames": 70,
+    "speech_share": 0.6667,
+    "segment_count": 2,
+    "segments": [
+      {
+        "start_s": 0.0,
+        "end_s": 0.8,
+        "start_frame": 10,
+        "end_frame": 50,
+        "frames": 40
+      },
+      {
+        "start_s": 1.1,
+        "end_s": 1.7,
+        "start_frame": 65,
+        "end_frame": 95,
+        "frames": 30
+      }
+    ],
+    "phone_runs": [
+      {
+        "phone": "a",
+        "start_s": 0.0,
+        "end_s": 0.2,
+        "start_frame": 10,
+        "end_frame": 20,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "l",
+        "start_s": 0.2,
+        "end_s": 0.4,
+        "start_frame": 20,
+        "end_frame": 30,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 0.4,
+        "end_s": 0.6,
+        "start_frame": 30,
+        "end_frame": 40,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "?",
+        "start_s": 0.6,
+        "end_s": 0.7,
+        "start_frame": 40,
+        "end_frame": 45,
+        "frames": 5,
+        "mean_prob": 0.2
+      },
+      {
+        "phone": "u",
+        "start_s": 0.7,
+        "end_s": 0.8,
+        "start_frame": 45,
+        "end_frame": 50,
+        "frames": 5,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "s",
+        "start_s": 1.1,
+        "end_s": 1.4,
+        "start_frame": 65,
+        "end_frame": 80,
+        "frames": 15,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 1.4,
+        "end_s": 1.7,
+        "start_frame": 80,
+        "end_frame": 95,
+        "frames": 15,
+        "mean_prob": 0.8
+      }
+    ],
+    "phone_inventory": {
+      "a": 35,
+      "s": 15,
+      "l": 10,
+      "u": 5
+    },
+    "uncertain_frames": 5,
+    "uncertain_share": 0.0714,
+    "mean_top_prob": 0.7571,
+    "mean_entropy": 0.419,
+    "mean_vad_speech": 0.9,
+    "dropped_short_runs": 0,
+    "merged_gaps": 0,
+    "is_transcript": false,
+    "source": {
+      "engine": "wakephonehubert",
+      "licence": "Apache-2.0",
+      "per_percent": 78.74
+    },
+    "status": "completed",
+    "sha256": "bc2cf87ad3146a5f4404fb62b5f411cbabdf6db96ad8056a1ede0a1ea8eaf5e4"
+  },
+  "bad": {
+    "frame_count": 105,
+    "frame_ms": 20.0,
+    "lag_ms": 100.0,
+    "duration_s": 2.1,
+    "speech_frames": 70,
+    "speech_share": 0.6667,
+    "segment_count": 2,
+    "segments": [
+      {
+        "start_s": 0.1,
+        "end_s": 0.9,
+        "start_frame": 10,
+        "end_frame": 50,
+        "frames": 40
+      },
+      {
+        "start_s": 1.2,
+        "end_s": 1.8,
+        "start_frame": 65,
+        "end_frame": 95,
+        "frames": 30
+      }
+    ],
+    "phone_runs": [
+      {
+        "phone": "a",
+        "start_s": 0.1,
+        "end_s": 0.3,
+        "start_frame": 10,
+        "end_frame": 20,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "l",
+        "start_s": 0.3,
+        "end_s": 0.5,
+        "start_frame": 20,
+        "end_frame": 30,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 0.5,
+        "end_s": 0.7,
+        "start_frame": 30,
+        "end_frame": 40,
+        "frames": 10,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "?",
+        "start_s": 0.7,
+        "end_s": 0.8,
+        "start_frame": 40,
+        "end_frame": 45,
+        "frames": 5,
+        "mean_prob": 0.2
+      },
+      {
+        "phone": "u",
+        "start_s": 0.8,
+        "end_s": 0.9,
+        "start_frame": 45,
+        "end_frame": 50,
+        "frames": 5,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "s",
+        "start_s": 1.2,
+        "end_s": 1.5,
+        "start_frame": 65,
+        "end_frame": 80,
+        "frames": 15,
+        "mean_prob": 0.8
+      },
+      {
+        "phone": "a",
+        "start_s": 1.5,
+        "end_s": 1.8,
+        "start_frame": 80,
+        "end_frame": 95,
+        "frames": 15,
+        "mean_prob": 0.8
+      }
+    ],
+    "phone_inventory": {
+      "a": 35,
+      "s": 15,
+      "l": 10,
+      "u": 5
+    },
+    "uncertain_frames": 5,
+    "uncertain_share": 0.0714,
+    "mean_top_prob": 0.7571,
+    "mean_entropy": 0.419,
+    "mean_vad_speech": 0.9,
+    "dropped_short_runs": 0,
+    "merged_gaps": 0,
+    "is_transcript": false,
+    "source": {
+      "engine": "wakephonehubert",
+      "licence": "Apache-2.0",
+      "per_percent": 37.46
+    },
+    "status": "completed",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

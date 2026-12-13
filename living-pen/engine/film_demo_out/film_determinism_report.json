@@ -1,0 +1,318 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "determinism_ready": true,
+    "repeat_verified": true,
+    "closure_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "render_closure_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "closure",
+        "seed",
+        "clock",
+        "repeat",
+        "env",
+        "stale"
+      ],
+      "pipeline": [
+        {
+          "stage": "closure",
+          "status": "covered",
+          "note": "every input that can change a pixel is in the content-hashed closure with a SHA-256 per input and for the whole closure"
+        },
+        {
+          "stage": "seed",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed; no unseeded draws"
+        },
+        {
+          "stage": "clock",
+          "status": "covered",
+          "note": "time comes from a rational frame clock (frame index / fps)"
+        },
+        {
+          "stage": "repeat",
+          "status": "covered",
+          "note": "two renders of the same closure produced identical SHA-256 frame hashes"
+        },
+        {
+          "stage": "env",
+          "status": "covered",
+          "note": "the render environment is pinned with every tool version recorded"
+        },
+        {
+          "stage": "stale",
+          "status": "covered",
+          "note": "the render's closure hash matches the current inputs"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared frame hashes; re-rendering and comparing frames is the seek_gates G1/G2/G3 job"
+        },
+        {
+          "stage": "hash",
+          "status": "new",
+          "note": "the gate trusts declared closure hashes; hashing the inputs itself is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "determinism: 0 error(s), 0 warning(s), determinism_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "determinism-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "closure"
+      },
+      {
+        "code": "determinism-input-unhashed",
+        "severity": "error",
+        "message": "closure input 'script.py' has no SHA-256 hash",
+        "hint": "hash every closure input with SHA-256",
+        "guarantee": "closure"
+      },
+      {
+        "code": "determinism-input-unhashed",
+        "severity": "error",
+        "message": "closure input 'font.ttf' has no SHA-256 hash",
+        "hint": "hash every closure input with SHA-256",
+        "guarantee": "closure"
+      },
+      {
+        "code": "determinism-no-seed",
+        "severity": "error",
+        "message": "no seed is declared",
+        "hint": "declare the seed every random draw is seeded from",
+        "guarantee": "seed"
+      },
+      {
+        "code": "determinism-unseeded-random",
+        "severity": "error",
+        "message": "the random source is not seeded from the declared seed",
+        "hint": "seed every random draw from the declared seed",
+        "guarantee": "seed"
+      },
+      {
+        "code": "determinism-unseeded",
+        "severity": "error",
+        "message": "3 unseeded draw(s) happened during the render",
+        "hint": "seed every random draw from the declared seed",
+        "guarantee": "seed"
+      },
+      {
+        "code": "determinism-wall-clock",
+        "severity": "error",
+        "message": "the clock is 'wall', not a rational frame clock",
+        "hint": "drive time from frame index / fps, never wall-clock or float accumulation",
+        "guarantee": "clock"
+      },
+      {
+        "code": "determinism-hash-mismatch",
+        "severity": "error",
+        "message": "the renders disagree at frame 1",
+        "hint": "re-render until every frame hash matches, then find what leaked outside the closure",
+        "guarantee": "repeat"
+      },
+      {
+        "code": "determinism-env-unpinned",
+        "severity": "error",
+        "message": "the render environment is not pinned",
+        "hint": "record every tool version the render used",
+        "guarantee": "env"
+      },
+      {
+        "code": "determinism-stale-render",
+        "severity": "error",
+        "message": "the render's closure hash does not match the current inputs",
+        "hint": "re-render from the current inputs — a stale render never ships",
+        "guarantee": "stale"
+      },
+      {
+        "code": "determinism-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'determinism-wrong-clock' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "determinism-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'determinism-nonexistent' matches no finding on this render",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "determinism_ready": false,
+    "repeat_verified": false,
+    "closure_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "render_closure_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "closure",
+        "seed",
+        "clock",
+        "repeat",
+        "env",
+        "stale"
+      ],
+      "pipeline": [
+        {
+          "stage": "closure",
+          "status": "covered",
+          "note": "every input that can change a pixel is in the content-hashed closure with a SHA-256 per input and for the whole closure"
+        },
+        {
+          "stage": "seed",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed; no unseeded draws"
+        },
+        {
+          "stage": "clock",
+          "status": "covered",
+          "note": "time comes from a rational frame clock (frame index / fps)"
+        },
+        {
+          "stage": "repeat",
+          "status": "covered",
+          "note": "two renders of the same closure produced identical SHA-256 frame hashes"
+        },
+        {
+          "stage": "env",
+          "status": "covered",
+          "note": "the render environment is pinned with every tool version recorded"
+        },
+        {
+          "stage": "stale",
+          "status": "covered",
+          "note": "the render's closure hash matches the current inputs"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared frame hashes; re-rendering and comparing frames is the seek_gates G1/G2/G3 job"
+        },
+        {
+          "stage": "hash",
+          "status": "new",
+          "note": "the gate trusts declared closure hashes; hashing the inputs itself is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {
+      "determinism-no-film": 1,
+      "determinism-input-unhashed": 2,
+      "determinism-no-seed": 1,
+      "determinism-unseeded-random": 1,
+      "determinism-unseeded": 1,
+      "determinism-wall-clock": 1,
+      "determinism-hash-mismatch": 1,
+      "determinism-env-unpinned": 1,
+      "determinism-stale-render": 1,
+      "determinism-accept-no-reason": 1,
+      "determinism-accept-unknown-code": 1
+    },
+    "text": "determinism: 12 error(s), 0 warning(s), determinism_ready=False — BLOCKED\n[determinism-no-film] no film name is declared\n[determinism-input-unhashed] closure input 'script.py' has no SHA-256 hash\n[determinism-input-unhashed] closure input 'font.ttf' has no SHA-256 hash\n[determinism-no-seed] no seed is declared\n[determinism-unseeded-random] the random source is not seeded from the declared seed\n[determinism-unseeded] 3 unseeded draw(s) happened during the render\n[determinism-wall-clock] the clock is 'wall', not a rational frame clock\n[determinism-hash-mismatch] the renders disagree at frame 1\n[determinism-env-unpinned] the render environment is not pinned\n[determinism-stale-render] the render's closure hash does not match the current inputs\n[determinism-accept-no-reason] finding 'determinism-wrong-clock' is accepted with no reason\n[determinism-accept-unknown-code] accepted code 'determinism-nonexistent' matches no finding on this render"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "determinism-sampled-repeat",
+        "severity": "warning",
+        "message": "repeatability was verified on sampled frames only, not every frame",
+        "hint": "compare every frame hash before calling the render repeatable",
+        "guarantee": "repeat"
+      },
+      {
+        "code": "determinism-tool-unversioned",
+        "severity": "warning",
+        "message": "tool 'ffmpeg' is pinned with no version recorded",
+        "hint": "record the version of every tool in the environment",
+        "guarantee": "env"
+      }
+    ],
+    "waived": [],
+    "determinism_ready": true,
+    "repeat_verified": true,
+    "closure_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "render_closure_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "closure",
+        "seed",
+        "clock",
+        "repeat",
+        "env",
+        "stale"
+      ],
+      "pipeline": [
+        {
+          "stage": "closure",
+          "status": "covered",
+          "note": "every input that can change a pixel is in the content-hashed closure with a SHA-256 per input and for the whole closure"
+        },
+        {
+          "stage": "seed",
+          "status": "covered",
+          "note": "every random draw is seeded from the declared seed; no unseeded draws"
+        },
+        {
+          "stage": "clock",
+          "status": "covered",
+          "note": "time comes from a rational frame clock (frame index / fps)"
+        },
+        {
+          "stage": "repeat",
+          "status": "covered",
+          "note": "two renders of the same closure produced identical SHA-256 frame hashes"
+        },
+        {
+          "stage": "env",
+          "status": "covered",
+          "note": "the render environment is pinned with every tool version recorded"
+        },
+        {
+          "stage": "stale",
+          "status": "covered",
+          "note": "the render's closure hash matches the current inputs"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared frame hashes; re-rendering and comparing frames is the seek_gates G1/G2/G3 job"
+        },
+        {
+          "stage": "hash",
+          "status": "new",
+          "note": "the gate trusts declared closure hashes; hashing the inputs itself is not in the Pen yet"
+        }
+      ]
+    },
+    "by_code": {
+      "determinism-sampled-repeat": 1,
+      "determinism-tool-unversioned": 1
+    },
+    "text": "determinism: 0 error(s), 2 warning(s), determinism_ready=True — SHIPS\n[determinism-sampled-repeat] repeatability was verified on sampled frames only, not every frame\n[determinism-tool-unversioned] tool 'ffmpeg' is pinned with no version recorded"
+  }
+}

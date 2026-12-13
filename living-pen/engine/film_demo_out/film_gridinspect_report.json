@@ -1,0 +1,224 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "gridinspect_ready": true,
+    "complete": true,
+    "gridinspect_verified": true,
+    "facts": {
+      "elements": 5,
+      "cols": 20,
+      "rows": 12,
+      "patches_applied": 1,
+      "off_grid": [],
+      "sha256": "2f044f1a1ab8024db32913b1368053da245550a77c02ab38fc828dbd6950a67b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "gridded",
+        "measured",
+        "patched",
+        "inspected",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "gridded",
+          "status": "covered",
+          "note": "labelled cells, major lines"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "deviation/overlap/occupancy"
+        },
+        {
+          "stage": "patched",
+          "status": "covered",
+          "note": "#id patches, unknown refused"
+        },
+        {
+          "stage": "inspected",
+          "status": "covered",
+          "note": "overlay PNG + SVG with ids"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "gridinspect: 0 error(s), 0 warning(s), gridinspect_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "gridinspect-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only (source licence unverified)",
+        "hint": "declare contract-only; the canvas host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "gridinspect-out-of-canvas",
+        "severity": "error",
+        "message": "element(s) outside the canvas: ['sun']",
+        "hint": "patch them back inside by #id",
+        "guarantee": "measured"
+      }
+    ],
+    "waived": [],
+    "gridinspect_ready": false,
+    "complete": true,
+    "gridinspect_verified": true,
+    "facts": {
+      "elements": 5,
+      "cols": 20,
+      "rows": 12,
+      "patches_applied": 1,
+      "off_grid": [],
+      "sha256": "b37c36f9dc200072a8da34fb158664e172442e677e04fd14cccbc620467626c0"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "gridded",
+        "measured",
+        "patched",
+        "inspected",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "gridded",
+          "status": "covered",
+          "note": "labelled cells, major lines"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "deviation/overlap/occupancy"
+        },
+        {
+          "stage": "patched",
+          "status": "covered",
+          "note": "#id patches, unknown refused"
+        },
+        {
+          "stage": "inspected",
+          "status": "covered",
+          "note": "overlay PNG + SVG with ids"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "gridinspect-licence": 1,
+      "gridinspect-out-of-canvas": 1
+    },
+    "text": "gridinspect: 2 error(s), 0 warning(s), gridinspect_ready=False — BLOCKED\n[gridinspect-licence] licence 'GPL-3.0' is not contract-only (source licence unverified)\n[gridinspect-out-of-canvas] element(s) outside the canvas: ['sun']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "gridinspect-off-grid",
+        "severity": "warning",
+        "message": "off-grid element(s): ['tree'] (snap targets in the compile output)",
+        "hint": "snap to the grid or accept the offset",
+        "guarantee": "measured"
+      }
+    ],
+    "waived": [],
+    "gridinspect_ready": true,
+    "complete": true,
+    "gridinspect_verified": true,
+    "facts": {
+      "elements": 5,
+      "cols": 20,
+      "rows": 12,
+      "patches_applied": 1,
+      "off_grid": [
+        "tree"
+      ],
+      "sha256": "6fa5fd2abe2c3f98e2d1f92ed219bba5d38b0db0c4278c9dbbe61756895b3ed2"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "gridded",
+        "measured",
+        "patched",
+        "inspected",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, contract-only licence"
+        },
+        {
+          "stage": "gridded",
+          "status": "covered",
+          "note": "labelled cells, major lines"
+        },
+        {
+          "stage": "measured",
+          "status": "covered",
+          "note": "deviation/overlap/occupancy"
+        },
+        {
+          "stage": "patched",
+          "status": "covered",
+          "note": "#id patches, unknown refused"
+        },
+        {
+          "stage": "inspected",
+          "status": "covered",
+          "note": "overlay PNG + SVG with ids"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "gridinspect-off-grid": 1
+    },
+    "text": "gridinspect: 0 error(s), 1 warning(s), gridinspect_ready=True — SHIPS\n[gridinspect-off-grid] off-grid element(s): ['tree'] (snap targets in the compile output)"
+  }
+}

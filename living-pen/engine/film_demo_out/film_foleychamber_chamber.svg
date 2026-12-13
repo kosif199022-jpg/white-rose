@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640">
+<rect width="1100" height="640" fill="#181820"/>
+<rect id="chamber" x="50" y="50" width="620" height="420" fill="none" stroke="#c8c8d7" stroke-width="2"/>
+<line id="door" x1="330.0" y1="50" x2="390.0" y2="50" stroke="#f2c230" stroke-width="6"/>
+<circle id="listener" cx="360.0" cy="460.0" r="9" fill="#ffffff"/>
+<polyline id="cue-c1" points="160.0,160.0 460.0,310.0" fill="none" stroke="#f2c230" stroke-width="4"/>
+<text x="170.0" y="160.0" fill="#b4c8ff" font-size="12">c1 door 0.2</text>
+<text x="470.0" y="310.0" fill="#b4c8ff" font-size="12">c1 door 1.0</text>
+<polyline id="cue-c2" points="560.0,110.0 400.0,360.0" fill="none" stroke="#78dca0" stroke-width="4"/>
+<text x="570.0" y="110.0" fill="#b4c8ff" font-size="12">c2 door 0.5</text>
+<text x="410.0" y="360.0" fill="#b4c8ff" font-size="12">c2 door 1.0</text>
+<polyline id="cue-c3" points="360.0,85.0 320.0,135.0" fill="none" stroke="#f082a0" stroke-width="4"/>
+<text x="370.0" y="85.0" fill="#b4c8ff" font-size="12">c3 door 0.8</text>
+<text x="330.0" y="135.0" fill="#b4c8ff" font-size="12">c3 door 1.0</text>
+<rect id="bar-c1" x="30.0" y="490" width="520.0" height="24" fill="#34486e"/>
+<text x="38.0" y="506" fill="#f0f0f5" font-size="12">c1 source squeak peak 0.456 72 frames</text>
+<rect id="bar-c2" x="376.7" y="524" width="520.0" height="24" fill="#34486e"/>
+<text x="384.7" y="540" fill="#f0f0f5" font-size="12">c2 source steps peak 0.480 72 frames</text>
+<rect id="bar-c3" x="758.0" y="558" width="173.3" height="24" fill="#34486e"/>
+<text x="766.0" y="574" fill="#f0f0f5" font-size="12">c3 source bell peak 0.209 24 frames</text>
+<text x="30" y="620" fill="#b4f0c8" font-size="13">foleychamber foley-demo: 3 sources, 3 cues, 144 frames, mix-peak 0.688</text>
+</svg>

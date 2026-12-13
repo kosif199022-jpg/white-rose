@@ -1,0 +1,239 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "a11ytarget_ready": true,
+    "complete": true,
+    "a11ytarget_verified": true,
+    "facts": {
+      "elements": 5,
+      "intents": 5,
+      "resolved": 5,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "b8ba66d2804f39aacee9d536abe60e2587bdc4621cd2280fea09ef715aed012a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "named",
+        "resolved",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "accessibility tree declared"
+        },
+        {
+          "stage": "resolved",
+          "status": "covered",
+          "note": "exact name/role resolution"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "target+pad crop, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "a11ytarget: 0 error(s), 0 warning(s), a11ytarget_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "a11ytarget-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not contract-only",
+        "hint": "declare contract-only until the agentcut licence is verified; host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "a11ytarget-unresolved",
+        "severity": "error",
+        "message": "intent(s) match no element: ['in-6']",
+        "hint": "fix the accessibility name/role",
+        "guarantee": "resolved"
+      }
+    ],
+    "waived": [],
+    "a11ytarget_ready": false,
+    "complete": true,
+    "a11ytarget_verified": true,
+    "facts": {
+      "elements": 5,
+      "intents": 6,
+      "resolved": 5,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "fd785ad8034fb604841b611ef1555d2bfe1d91e935478d75be34d1595cb3055e"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "named",
+        "resolved",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "accessibility tree declared"
+        },
+        {
+          "stage": "resolved",
+          "status": "covered",
+          "note": "exact name/role resolution"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "target+pad crop, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "a11ytarget-licence": 1,
+      "a11ytarget-unresolved": 1
+    },
+    "text": "a11ytarget: 2 error(s), 0 warning(s), a11ytarget_ready=False — BLOCKED\n[a11ytarget-licence] licence 'GPL-3.0' is not contract-only\n[a11ytarget-unresolved] intent(s) match no element: ['in-6']"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "a11ytarget-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled element(s) [] intent(s) ['in-1', 'in-2', 'in-3', 'in-4', 'in-5']",
+        "hint": "give every element a name + label source and every intent a caption",
+        "guarantee": "named"
+      }
+    ],
+    "waived": [],
+    "a11ytarget_ready": true,
+    "complete": true,
+    "a11ytarget_verified": true,
+    "facts": {
+      "elements": 5,
+      "intents": 5,
+      "resolved": 5,
+      "duration_s": 14.0,
+      "frames": 420,
+      "sha256": "22f16b9bded581d612b40a409f7782ef42d3a74f9e4a28b3ab3c9873c6523f65"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "named",
+        "resolved",
+        "framed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "named",
+          "status": "covered",
+          "note": "accessibility tree declared"
+        },
+        {
+          "stage": "resolved",
+          "status": "covered",
+          "note": "exact name/role resolution"
+        },
+        {
+          "stage": "framed",
+          "status": "covered",
+          "note": "target+pad crop, containment"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "a11ytarget-unlabelled": 1
+    },
+    "text": "a11ytarget: 0 error(s), 1 warning(s), a11ytarget_ready=True — SHIPS\n[a11ytarget-unlabelled] unlabelled element(s) [] intent(s) ['in-1', 'in-2', 'in-3', 'in-4', 'in-5']"
+  },
+  "at_4_5": {
+    "time_s": 4.5,
+    "frame": 135,
+    "zoom": 1.8,
+    "centre": [
+      1386.667,
+      340.0
+    ],
+    "crop": [
+      853.333,
+      40.0,
+      1066.667,
+      600.0
+    ],
+    "segment": "seg-2",
+    "target": "Export"
+  }
+}

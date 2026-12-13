@@ -1,0 +1,19 @@
+# focuszone dawn-demo 1920x1080 source 1920x1080 @30 fps capture 30 required 30, 14.000s, sha d5fcd45f11bf15dd
+beat intro wide 0.000..3.000 zoom 1.00x crop x=0 y=0 w=1920 h=1080 focus none contained 100.0% travel 0px speed 0px/s
+beat build focus 3.000..7.000 zoom 2.00x crop x=360 y=165 w=960 h=540 focus x=600 y=300 w=480 h=270 contained 100.0% travel 159px speed 266px/s
+beat detail focus 7.000..11.000 zoom 2.20x crop x=863.636 y=224.545 w=872.727 h=490.909 focus x=1100 y=350 w=400 h=240 contained 100.0% travel 461px speed 769px/s
+beat ship wide 11.000..14.000 zoom 1.00x crop x=0 y=0 w=1920 h=1080 focus none contained 100.0% travel 347px speed 579px/s
+t 0.000 beat intro wide scale 1.00x crop x=0 y=0 contained 100.0%
+t 1.000 beat intro wide scale 1.00x crop x=0 y=0 contained 100.0%
+t 2.000 beat intro wide scale 1.00x crop x=0 y=0 contained 100.0%
+t 3.000 beat build focus scale 1.00x crop x=0 y=0 contained 100.0%
+t 4.000 beat build focus scale 2.00x crop x=360 y=165 contained 100.0%
+t 5.000 beat build focus scale 2.00x crop x=360 y=165 contained 100.0%
+t 6.000 beat build focus scale 2.00x crop x=360 y=165 contained 100.0%
+t 7.000 beat detail focus scale 2.00x crop x=360 y=165 contained 55.0%
+t 8.000 beat detail focus scale 2.20x crop x=863.636 y=224.545 contained 100.0%
+t 9.000 beat detail focus scale 2.20x crop x=863.636 y=224.545 contained 100.0%
+t 10.000 beat detail focus scale 2.20x crop x=863.636 y=224.545 contained 100.0%
+t 11.000 beat ship wide scale 2.20x crop x=863.636 y=224.545 contained 100.0%
+t 12.000 beat ship wide scale 1.00x crop x=0 y=0 contained 100.0%
+t 13.000 beat ship wide scale 1.00x crop x=0 y=0 contained 100.0%

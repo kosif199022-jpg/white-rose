@@ -1,0 +1,334 @@
+{
+  "title": "barcode-demo",
+  "duration_s": 12.0,
+  "abrupt_delta": 0.45,
+  "low_saturation": 0.12,
+  "strip_width_px": 1000,
+  "samples": [
+    {
+      "id": "m1",
+      "label": "night open",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "duration_s": 2.0,
+      "color": "#20306E",
+      "rgb": [
+        32,
+        48,
+        110
+      ],
+      "dominant": "#20306E",
+      "dominant_weight": 0.6,
+      "hue_deg": 227.692308,
+      "hsl": [
+        227.692308,
+        0.549296,
+        0.278431
+      ],
+      "hsv": [
+        227.692308,
+        0.709091,
+        0.431373
+      ],
+      "saturation": 0.709091,
+      "lightness": 0.278431,
+      "value": 0.431373,
+      "luminance": 0.19245,
+      "family": "blue",
+      "temperature": "cool",
+      "strip_x_px": 0.0,
+      "strip_width_px": 166.666667
+    },
+    {
+      "id": "m2",
+      "label": "street blue",
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "duration_s": 2.0,
+      "color": "#2B4C9B",
+      "rgb": [
+        43,
+        76,
+        155
+      ],
+      "dominant": "#2B4C9B",
+      "dominant_weight": 0.6,
+      "hue_deg": 222.321429,
+      "hsl": [
+        222.321429,
+        0.565657,
+        0.388235
+      ],
+      "hsv": [
+        222.321429,
+        0.722581,
+        0.607843
+      ],
+      "saturation": 0.722581,
+      "lightness": 0.388235,
+      "value": 0.607843,
+      "luminance": 0.292894,
+      "family": "blue",
+      "temperature": "cool",
+      "strip_x_px": 166.666667,
+      "strip_width_px": 166.666667
+    },
+    {
+      "id": "m3",
+      "label": "river teal",
+      "start_s": 4.0,
+      "end_s": 6.0,
+      "duration_s": 2.0,
+      "color": "#2E7FA8",
+      "rgb": [
+        46,
+        127,
+        168
+      ],
+      "dominant": "#2E7FA8",
+      "dominant_weight": 0.6,
+      "hue_deg": 200.163934,
+      "hsl": [
+        200.163934,
+        0.570093,
+        0.419608
+      ],
+      "hsv": [
+        200.163934,
+        0.72619,
+        0.658824
+      ],
+      "saturation": 0.72619,
+      "lightness": 0.419608,
+      "value": 0.658824,
+      "luminance": 0.442116,
+      "family": "cyan",
+      "temperature": "cool",
+      "strip_x_px": 333.333333,
+      "strip_width_px": 166.666667
+    },
+    {
+      "id": "m4",
+      "label": "market green",
+      "start_s": 6.0,
+      "end_s": 8.0,
+      "duration_s": 2.0,
+      "color": "#35A58C",
+      "rgb": [
+        53,
+        165,
+        140
+      ],
+      "dominant": "#35A58C",
+      "dominant_weight": 0.6,
+      "hue_deg": 166.607143,
+      "hsl": [
+        166.607143,
+        0.513761,
+        0.427451
+      ],
+      "hsv": [
+        166.607143,
+        0.678788,
+        0.647059
+      ],
+      "saturation": 0.678788,
+      "lightness": 0.427451,
+      "value": 0.647059,
+      "luminance": 0.546603,
+      "family": "cyan",
+      "temperature": "cool",
+      "strip_x_px": 500.0,
+      "strip_width_px": 166.666667
+    },
+    {
+      "id": "m5",
+      "label": "garden light",
+      "start_s": 8.0,
+      "end_s": 10.0,
+      "duration_s": 2.0,
+      "color": "#7FB069",
+      "rgb": [
+        127,
+        176,
+        105
+      ],
+      "dominant": "#7FB069",
+      "dominant_weight": 0.6,
+      "hue_deg": 101.408451,
+      "hsl": [
+        101.408451,
+        0.310044,
+        0.55098
+      ],
+      "hsv": [
+        101.408451,
+        0.403409,
+        0.690196
+      ],
+      "saturation": 0.403409,
+      "lightness": 0.55098,
+      "value": 0.690196,
+      "luminance": 0.629241,
+      "family": "yellow",
+      "temperature": "warm",
+      "strip_x_px": 666.666667,
+      "strip_width_px": 166.666667
+    },
+    {
+      "id": "m6",
+      "label": "sunset gold",
+      "start_s": 10.0,
+      "end_s": 12.0,
+      "duration_s": 2.0,
+      "color": "#E9C46A",
+      "rgb": [
+        233,
+        196,
+        106
+      ],
+      "dominant": "#E9C46A",
+      "dominant_weight": 0.6,
+      "hue_deg": 42.519685,
+      "hsl": [
+        42.519685,
+        0.74269,
+        0.664706
+      ],
+      "hsv": [
+        42.519685,
+        0.545064,
+        0.913725
+      ],
+      "saturation": 0.545064,
+      "lightness": 0.664706,
+      "value": 0.913725,
+      "luminance": 0.773993,
+      "family": "orange",
+      "temperature": "warm",
+      "strip_x_px": 833.333333,
+      "strip_width_px": 166.666667
+    }
+  ],
+  "transitions": [
+    {
+      "from": "m1",
+      "to": "m2",
+      "at_s": 2.0,
+      "delta": 0.212272,
+      "abrupt": false
+    },
+    {
+      "from": "m2",
+      "to": "m3",
+      "at_s": 4.0,
+      "delta": 0.20673,
+      "abrupt": false
+    },
+    {
+      "from": "m3",
+      "to": "m4",
+      "at_s": 6.0,
+      "delta": 0.187129,
+      "abrupt": false
+    },
+    {
+      "from": "m4",
+      "to": "m5",
+      "at_s": 8.0,
+      "delta": 0.323904,
+      "abrupt": false
+    },
+    {
+      "from": "m5",
+      "to": "m6",
+      "at_s": 10.0,
+      "delta": 0.423039,
+      "abrupt": false
+    }
+  ],
+  "clusters": [
+    {
+      "family": "blue",
+      "samples": 2,
+      "duration_s": 4.0,
+      "share": 0.333333,
+      "mean_color": "#263E84"
+    },
+    {
+      "family": "cyan",
+      "samples": 2,
+      "duration_s": 4.0,
+      "share": 0.333333,
+      "mean_color": "#32929A"
+    },
+    {
+      "family": "orange",
+      "samples": 1,
+      "duration_s": 2.0,
+      "share": 0.166667,
+      "mean_color": "#E9C46A"
+    },
+    {
+      "family": "yellow",
+      "samples": 1,
+      "duration_s": 2.0,
+      "share": 0.166667,
+      "mean_color": "#7FB069"
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "text": "night colours drift toward dawn",
+      "words_per_s": 0.833333
+    },
+    {
+      "start_s": 6.0,
+      "end_s": 12.0,
+      "text": "gold light closes the piece",
+      "words_per_s": 0.833333
+    }
+  ],
+  "stats": {
+    "samples": 6,
+    "tiling_coverage": 1.0,
+    "gaps": [],
+    "overlaps": [],
+    "hue_histogram": [
+      0.0,
+      0.166667,
+      0.0,
+      0.166667,
+      0.0,
+      0.166667,
+      0.166667,
+      0.333333,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_saturation": 0.630854,
+    "mean_lightness": 0.454902,
+    "mean_value": 0.65817,
+    "mean_luminance": 0.47955,
+    "dark_share": 0.0,
+    "bright_share": 0.166667,
+    "warm_share": 0.333333,
+    "abrupt_cuts": [],
+    "max_delta": 0.423039,
+    "low_saturation_runs": [],
+    "bad_samples": [],
+    "bad_colours": [],
+    "duplicate_samples": [],
+    "timeline_outside": [],
+    "unlabelled": [],
+    "duplicate_labels": {},
+    "caption_coverage": 1.0,
+    "fast_captions": [],
+    "no_samples": false
+  },
+  "sha256": "56da269f0da630ff6e827c427d229c06dce7c25000f9da7df668ee1bd48cf15c"
+}

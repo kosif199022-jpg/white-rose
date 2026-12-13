@@ -1,0 +1,257 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "onianvil_ready": true,
+    "complete": true,
+    "onianvil_verified": true,
+    "facts": {
+      "frames": 8,
+      "unique_frames": 5,
+      "aliases": 3,
+      "saved_pixels": 2304,
+      "saved_bytes": 9216,
+      "sha256": "86a692ed6b3c702fd7416a8dea6339d6eded2817cda842bc04bd7b20aa204ae1"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "dedup",
+        "atlas",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "hashes, trims, tags, slices"
+        },
+        {
+          "stage": "dedup",
+          "status": "covered",
+          "note": "canonical map, saved pixels/bytes"
+        },
+        {
+          "stage": "atlas",
+          "status": "covered",
+          "note": "shelf-packing, overflow, occupancy"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds inside, tag ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "onianvil: 0 error(s), 0 warning(s), onianvil_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "onianvil-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (rbm13s/OniAnvil licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "onianvil-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "onianvil_ready": false,
+    "complete": true,
+    "onianvil_verified": true,
+    "facts": {
+      "frames": 8,
+      "unique_frames": 5,
+      "aliases": 3,
+      "saved_pixels": 2304,
+      "saved_bytes": 9216,
+      "sha256": "ab673d741251917bc082736a4ee6deda8179a9ba2e14b8036d382d9eac549c0c"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "dedup",
+        "atlas",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "hashes, trims, tags, slices"
+        },
+        {
+          "stage": "dedup",
+          "status": "covered",
+          "note": "canonical map, saved pixels/bytes"
+        },
+        {
+          "stage": "atlas",
+          "status": "covered",
+          "note": "shelf-packing, overflow, occupancy"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds inside, tag ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "onianvil-licence": 1,
+      "onianvil-caption-coverage": 1
+    },
+    "text": "onianvil: 2 error(s), 0 warning(s), onianvil_ready=False — BLOCKED\n[onianvil-licence] licence 'MIT' is not contract-only (rbm13s/OniAnvil licence unverified; host outside, no code copied)\n[onianvil-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "onianvil-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']",
+        "hint": "label every frame and tag",
+        "guarantee": "frames"
+      }
+    ],
+    "waived": [],
+    "onianvil_ready": true,
+    "complete": true,
+    "onianvil_verified": true,
+    "facts": {
+      "frames": 8,
+      "unique_frames": 5,
+      "aliases": 3,
+      "saved_pixels": 2304,
+      "saved_bytes": 9216,
+      "sha256": "66ebc97defe027caab503a1712cd5031710b09898cd4fa6fcee5c5e78b499ac6"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "frames",
+        "dedup",
+        "atlas",
+        "timed",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "hashes, trims, tags, slices"
+        },
+        {
+          "stage": "dedup",
+          "status": "covered",
+          "note": "canonical map, saved pixels/bytes"
+        },
+        {
+          "stage": "atlas",
+          "status": "covered",
+          "note": "shelf-packing, overflow, occupancy"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds inside, tag ranges"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "onianvil-unlabelled": 1
+    },
+    "text": "onianvil: 0 error(s), 1 warning(s), onianvil_ready=True — SHIPS\n[onianvil-unlabelled] unlabelled frame/tag id(s) ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']"
+  },
+  "at_0_75s": {
+    "t": 0.75,
+    "frame": "f1",
+    "index": 1,
+    "canonical": "f0",
+    "is_alias": true,
+    "atlas_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "tags": [
+      "idle"
+    ],
+    "progress": 0.5
+  }
+}

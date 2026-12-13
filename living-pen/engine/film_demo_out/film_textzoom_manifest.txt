@@ -1,0 +1,10 @@
+# textzoom dawn-demo 16.000s 4 blocks 160 frames target 28px zoom max 3.50x effective 8.0->28.0px below 73 captions 100% sha 6d97c0c96addfaab
+block t1 0.000..4.000 rect 200,150 420x90 font 8.0px required 3.50x applied 3.50x effective 28.0px readable True small print heading
+block t2 4.000..8.000 rect 900,300 380x80 font 10.0px required 2.80x applied 2.80x effective 28.0px readable True menu item price
+block t3 8.000..12.000 rect 300,700 460x80 font 12.0px required 2.33x applied 2.33x effective 28.0px readable True footnote line here
+block t4 12.000..16.000 rect 1100,700 400x90 font 14.0px required 2.00x applied 2.00x effective 28.0px readable True button label text
+caption 0.000..4.000 read the small text
+caption 4.000..8.000 read the small text
+caption 8.000..12.000 read the small text
+caption 12.000..16.000 read the small text
+reading order t1,t2,t3,t4 idle 0.000s

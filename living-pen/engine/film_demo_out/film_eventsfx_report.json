@@ -1,0 +1,265 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "eventsfx_ready": true,
+    "complete": true,
+    "eventsfx_verified": true,
+    "facts": {
+      "sounds": 4,
+      "events": 11,
+      "voices": 11,
+      "headroom_db": 17.01337,
+      "sha256": "b8d9c91ced351d4ca15876a9cf708c96f1271aef9d76d43f86c042dd02d6f611"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "library",
+          "status": "covered",
+          "note": "variations, gain, priority, cooldown, caps"
+        },
+        {
+          "stage": "events",
+          "status": "covered",
+          "note": "kind, time, sound ref, intensity, pan"
+        },
+        {
+          "stage": "sync",
+          "status": "covered",
+          "note": "offset applied, tolerance measured"
+        },
+        {
+          "stage": "voices",
+          "status": "covered",
+          "note": "round-robin, caps, stealing, drops"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, headroom, track JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "eventsfx: 0 error(s), 0 warning(s), eventsfx_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "eventsfx-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (SkillBay Event-Scored SFX licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "eventsfx-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "eventsfx_ready": false,
+    "complete": true,
+    "eventsfx_verified": true,
+    "facts": {
+      "sounds": 4,
+      "events": 11,
+      "voices": 11,
+      "headroom_db": 17.01337,
+      "sha256": "11aa1a1dbd34b6e9a757794c3fbe788d5cadc4c16307a04ac99985dcde35d6c4"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "library",
+          "status": "covered",
+          "note": "variations, gain, priority, cooldown, caps"
+        },
+        {
+          "stage": "events",
+          "status": "covered",
+          "note": "kind, time, sound ref, intensity, pan"
+        },
+        {
+          "stage": "sync",
+          "status": "covered",
+          "note": "offset applied, tolerance measured"
+        },
+        {
+          "stage": "voices",
+          "status": "covered",
+          "note": "round-robin, caps, stealing, drops"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, headroom, track JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "eventsfx-licence": 1,
+      "eventsfx-caption-coverage": 1
+    },
+    "text": "eventsfx: 2 error(s), 0 warning(s), eventsfx_ready=False — BLOCKED\n[eventsfx-licence] licence 'MIT' is not contract-only (SkillBay Event-Scored SFX licence unverified; host outside, no code copied)\n[eventsfx-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "eventsfx-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['wind', 'step', 'door', 'bell', 'gust', 'step1', 'step2', 'step3', 'door_open', 'bell1', 'bell2', 'door_close', 'step4', 'step5', 'bell3']",
+        "hint": "label every sound and event",
+        "guarantee": "library"
+      }
+    ],
+    "waived": [],
+    "eventsfx_ready": true,
+    "complete": true,
+    "eventsfx_verified": true,
+    "facts": {
+      "sounds": 4,
+      "events": 11,
+      "voices": 11,
+      "headroom_db": 17.01337,
+      "sha256": "ff8de32de03ae536f5183ed5bd836cf75582b6dbe983226a0c613aec5c52637f"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "library",
+        "events",
+        "sync",
+        "voices",
+        "cooldown",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "library",
+          "status": "covered",
+          "note": "variations, gain, priority, cooldown, caps"
+        },
+        {
+          "stage": "events",
+          "status": "covered",
+          "note": "kind, time, sound ref, intensity, pan"
+        },
+        {
+          "stage": "sync",
+          "status": "covered",
+          "note": "offset applied, tolerance measured"
+        },
+        {
+          "stage": "voices",
+          "status": "covered",
+          "note": "round-robin, caps, stealing, drops"
+        },
+        {
+          "stage": "cooldown",
+          "status": "covered",
+          "note": "suppression, headroom, track JSON/CSV"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "eventsfx-unlabelled": 1
+    },
+    "text": "eventsfx: 0 error(s), 1 warning(s), eventsfx_ready=True — SHIPS\n[eventsfx-unlabelled] unlabelled id(s) ['wind', 'step', 'door', 'bell', 'gust', 'step1', 'step2', 'step3', 'door_open', 'bell1', 'bell2', 'door_close', 'step4', 'step5', 'bell3']"
+  },
+  "at_2_6s": {
+    "t": 2.6,
+    "frame": 62,
+    "active": [
+      "gust",
+      "door_open"
+    ],
+    "sounds": [
+      "wind",
+      "door"
+    ],
+    "variations": {
+      "gust": 1,
+      "door_open": 1
+    },
+    "effective_gain_db": {
+      "gust": -41.9176,
+      "door_open": -17.521825
+    },
+    "pan": {
+      "gust": -0.4,
+      "door_open": 0.3
+    },
+    "next_event": {
+      "time_s": 4.0,
+      "event": "bell1"
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "poseguide_ready": true,
+    "complete": true,
+    "poseguide_verified": true,
+    "facts": {
+      "style": "realistic",
+      "joint_count": 17,
+      "bone_count": 16,
+      "height_head_units": 7.2,
+      "max_asymmetry": 0.0,
+      "balance_offset_head_units": 0.0,
+      "foreshortened": [],
+      "sha256": "99f9bfbf84c5edf5310ca439da271a3aba2e957f1a11cf8192c76747b106d1e4"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "proportions",
+        "symmetry-balance",
+        "angles-foreshorten",
+        "guide-overlay"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "required joints, bones, degenerate refused"
+        },
+        {
+          "stage": "proportions",
+          "status": "covered",
+          "note": "head units vs style range"
+        },
+        {
+          "stage": "symmetry-balance",
+          "status": "covered",
+          "note": "limb pairs + pelvis offset"
+        },
+        {
+          "stage": "angles-foreshorten",
+          "status": "covered",
+          "note": "joint angles, short segments flagged"
+        },
+        {
+          "stage": "guide-overlay",
+          "status": "covered",
+          "note": "grid/ground/horizon PNG+SVG"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "poseguide: 0 error(s), 0 warning(s), poseguide_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "poseguide-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the studio host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "poseguide-proportion",
+        "severity": "error",
+        "message": "height 7.20 head units outside chibi range 1.8-3.5",
+        "hint": "fix the pose or declare the style it really is",
+        "guarantee": "proportions"
+      }
+    ],
+    "waived": [],
+    "poseguide_ready": false,
+    "complete": true,
+    "poseguide_verified": true,
+    "facts": {
+      "style": "chibi",
+      "joint_count": 17,
+      "bone_count": 16,
+      "height_head_units": 7.2,
+      "max_asymmetry": 0.0,
+      "balance_offset_head_units": 0.0,
+      "foreshortened": [],
+      "sha256": "9ce9391458fbb339e07ef2e65db732e6bb038f03e3823a8e1b708ee3e4e2eb2a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "proportions",
+        "symmetry-balance",
+        "angles-foreshorten",
+        "guide-overlay"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "required joints, bones, degenerate refused"
+        },
+        {
+          "stage": "proportions",
+          "status": "covered",
+          "note": "head units vs style range"
+        },
+        {
+          "stage": "symmetry-balance",
+          "status": "covered",
+          "note": "limb pairs + pelvis offset"
+        },
+        {
+          "stage": "angles-foreshorten",
+          "status": "covered",
+          "note": "joint angles, short segments flagged"
+        },
+        {
+          "stage": "guide-overlay",
+          "status": "covered",
+          "note": "grid/ground/horizon PNG+SVG"
+        }
+      ]
+    },
+    "by_code": {
+      "poseguide-licence": 1,
+      "poseguide-proportion": 1
+    },
+    "text": "poseguide: 2 error(s), 0 warning(s), poseguide_ready=False — BLOCKED\n[poseguide-licence] licence 'GPL-3.0' is not the declared MIT\n[poseguide-proportion] height 7.20 head units outside chibi range 1.8-3.5"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "poseguide-no-ground",
+        "severity": "warning",
+        "message": "no ground line; feet float",
+        "hint": "declare ground_y at the ankles",
+        "guarantee": "guide-overlay"
+      }
+    ],
+    "waived": [],
+    "poseguide_ready": true,
+    "complete": true,
+    "poseguide_verified": true,
+    "facts": {
+      "style": "realistic",
+      "joint_count": 17,
+      "bone_count": 16,
+      "height_head_units": 7.2,
+      "max_asymmetry": 0.0,
+      "balance_offset_head_units": 0.0,
+      "foreshortened": [],
+      "sha256": "21ec45c19c6067138bf45ea99d52b3165a159cf6457e2f11c83ca16b6674a310"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "skeleton",
+        "proportions",
+        "symmetry-balance",
+        "angles-foreshorten",
+        "guide-overlay"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "skeleton",
+          "status": "covered",
+          "note": "required joints, bones, degenerate refused"
+        },
+        {
+          "stage": "proportions",
+          "status": "covered",
+          "note": "head units vs style range"
+        },
+        {
+          "stage": "symmetry-balance",
+          "status": "covered",
+          "note": "limb pairs + pelvis offset"
+        },
+        {
+          "stage": "angles-foreshorten",
+          "status": "covered",
+          "note": "joint angles, short segments flagged"
+        },
+        {
+          "stage": "guide-overlay",
+          "status": "covered",
+          "note": "grid/ground/horizon PNG+SVG"
+        }
+      ]
+    },
+    "by_code": {
+      "poseguide-no-ground": 1
+    },
+    "text": "poseguide: 0 error(s), 1 warning(s), poseguide_ready=True — SHIPS\n[poseguide-no-ground] no ground line; feet float"
+  }
+}

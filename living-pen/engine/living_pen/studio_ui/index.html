@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="living-pen-session" content="LOCAL_SESSION_TOKEN">
+<title>استوديو القلم الحي</title>
+<link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script>
+</head>
+<body>
+<header><div class="brand" aria-hidden="true">✦</div><div><p class="kicker">LIVING PEN STUDIO</p><h1>استوديو القلم الحي</h1></div><span id="runtime" class="pill">جاري فحص المحرك</span><a class="pill" href="/draw">لوحة الرسم برو</a></header>
+<main>
+<section class="workspace" aria-labelledby="preview-title">
+<div class="bar"><h2 id="preview-title">المعاينة</h2><label>الإطار <input id="frame" type="number" min="0" max="47" value="0" dir="ltr"></label><button id="render" class="primary">ارسم الإطار</button></div>
+<div class="canvas"><img id="image" hidden alt="معاينة من محرك القلم الحي"><span id="empty">اختر مشهدًا واضغط «ارسم الإطار»</span></div>
+<div class="bar actions"><span>تنزيل</span><button data-export="png">PNG</button><button data-export="svg">SVG</button><button data-export="json">JSON للهندسة</button><button data-export="mp4" disabled>MP4</button></div>
+<p id="status" role="status" aria-live="polite">جاري التحميل…</p>
+</section>
+<section class="editor" aria-labelledby="scene-title">
+<h2 id="scene-title">المشهد</h2><p>افتح مثال أو مشروع JSON. عدّل نقاط الرسم والألوان والتوقيت، واحفظ المشروع قبل إغلاق الصفحة.</p>
+<div class="bar"><button id="sample">افتح مثال</button><button id="paper-example">مثال الورق والحبر</button><button id="load">افتح ملف JSON</button><button id="save">احفظ المشروع</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<label class="paper-control">نوع الورق <select id="paper" aria-label="نوع الورق">
+<option value="">بدون نسيج ورق</option><option value="parchment">رقّ</option>
+<option value="cold_press">ورق خشن</option><option value="washi">واشي</option>
+<option value="hot_press">ورق ناعم</option><option value="midnight_vellum">رقّ داكن</option>
+</select></label>
+<label class="sr" for="scene">محرر مشهد JSON</label>
+<textarea id="scene" dir="ltr" spellcheck="false" wrap="off" placeholder="{ &quot;version&quot;: 1, … }"></textarea>
+<p class="hint">PNG بيعرض الرسم الفعلي. SVG وJSON للهندسة من غير نسيج الورق وتأثيرات الحبر والمطر.</p>
+</section>
+</main><footer>تشغيل محلي • ملفاتك تفضل على الجهاز</footer>
+</body></html>

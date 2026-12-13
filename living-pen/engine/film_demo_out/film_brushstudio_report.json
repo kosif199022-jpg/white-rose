@@ -1,0 +1,231 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "brushstudio_ready": true,
+    "complete": true,
+    "brushstudio_verified": true,
+    "facts": {
+      "brush_count": 3,
+      "stroke_count": 3,
+      "symmetry_strokes": 2,
+      "final_ink_coverage": 0.3672,
+      "unused_brushes": [],
+      "exports": [
+        "png",
+        "svg",
+        "apng"
+      ],
+      "final_picture_sha256": "f31eda24cd74c164a2b72576affadb50c94864db3efe276f4a4757401cf3f8c0",
+      "sha256": "e5727da8e1ab1550e1fe796e7de61708203dce7314fdd5b5b41901e7ee8d5584",
+      "tween_frames": 8,
+      "feedback_count": 2
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "brush-library",
+        "symmetry",
+        "preview-feedback",
+        "tween-frames",
+        "export-declared"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "brush-library",
+          "status": "covered",
+          "note": "size/opacity/hardness/spacing/texture/curve stamped"
+        },
+        {
+          "stage": "symmetry",
+          "status": "covered",
+          "note": "mirrored stamps counted"
+        },
+        {
+          "stage": "preview-feedback",
+          "status": "covered",
+          "note": "click/box mapped to pixels, ink measured"
+        },
+        {
+          "stage": "tween-frames",
+          "status": "covered",
+          "note": "frames rendered + hashed"
+        },
+        {
+          "stage": "export-declared",
+          "status": "covered",
+          "note": "svg generated, rest declared"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "brushstudio: 0 error(s), 0 warning(s), brushstudio_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "brushstudio-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not the declared MIT",
+        "hint": "declare the model licence; the studio host stays outside",
+        "guarantee": "declared"
+      },
+      {
+        "code": "brushstudio-invalid-input",
+        "severity": "error",
+        "message": "feedback box inside the preview",
+        "hint": "declare brushes first, keep feedback inside the preview",
+        "guarantee": "brush-library"
+      }
+    ],
+    "waived": [],
+    "brushstudio_ready": false,
+    "complete": true,
+    "brushstudio_verified": false,
+    "facts": {},
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "brush-library",
+        "symmetry",
+        "preview-feedback",
+        "tween-frames",
+        "export-declared"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "brush-library",
+          "status": "covered",
+          "note": "size/opacity/hardness/spacing/texture/curve stamped"
+        },
+        {
+          "stage": "symmetry",
+          "status": "covered",
+          "note": "mirrored stamps counted"
+        },
+        {
+          "stage": "preview-feedback",
+          "status": "covered",
+          "note": "click/box mapped to pixels, ink measured"
+        },
+        {
+          "stage": "tween-frames",
+          "status": "covered",
+          "note": "frames rendered + hashed"
+        },
+        {
+          "stage": "export-declared",
+          "status": "covered",
+          "note": "svg generated, rest declared"
+        }
+      ]
+    },
+    "by_code": {
+      "brushstudio-licence": 1,
+      "brushstudio-invalid-input": 1
+    },
+    "text": "brushstudio: 2 error(s), 0 warning(s), brushstudio_ready=False — BLOCKED\n[brushstudio-licence] licence 'GPL-3.0' is not the declared MIT\n[brushstudio-invalid-input] feedback box inside the preview"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "brushstudio-no-preview",
+        "severity": "warning",
+        "message": "no live preview; the human cannot watch or mark the canvas",
+        "hint": "declare the localhost preview or review the journal",
+        "guarantee": "preview-feedback"
+      }
+    ],
+    "waived": [],
+    "brushstudio_ready": true,
+    "complete": true,
+    "brushstudio_verified": true,
+    "facts": {
+      "brush_count": 3,
+      "stroke_count": 3,
+      "symmetry_strokes": 2,
+      "final_ink_coverage": 0.3672,
+      "unused_brushes": [],
+      "exports": [
+        "png",
+        "svg",
+        "apng"
+      ],
+      "final_picture_sha256": "f31eda24cd74c164a2b72576affadb50c94864db3efe276f4a4757401cf3f8c0",
+      "sha256": "330be1228863e127f495863f75d6db081ca64fe8e5dfa10c184bc71c450dca0e",
+      "tween_frames": 8,
+      "feedback_count": 0
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "brush-library",
+        "symmetry",
+        "preview-feedback",
+        "tween-frames",
+        "export-declared"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film, licence"
+        },
+        {
+          "stage": "brush-library",
+          "status": "covered",
+          "note": "size/opacity/hardness/spacing/texture/curve stamped"
+        },
+        {
+          "stage": "symmetry",
+          "status": "covered",
+          "note": "mirrored stamps counted"
+        },
+        {
+          "stage": "preview-feedback",
+          "status": "covered",
+          "note": "click/box mapped to pixels, ink measured"
+        },
+        {
+          "stage": "tween-frames",
+          "status": "covered",
+          "note": "frames rendered + hashed"
+        },
+        {
+          "stage": "export-declared",
+          "status": "covered",
+          "note": "svg generated, rest declared"
+        }
+      ]
+    },
+    "by_code": {
+      "brushstudio-no-preview": 1
+    },
+    "text": "brushstudio: 0 error(s), 1 warning(s), brushstudio_ready=True — SHIPS\n[brushstudio-no-preview] no live preview; the human cannot watch or mark the canvas"
+  }
+}

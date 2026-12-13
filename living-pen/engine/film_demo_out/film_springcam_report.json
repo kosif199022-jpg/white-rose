@@ -1,0 +1,245 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "springcam_ready": true,
+    "complete": true,
+    "springcam_verified": true,
+    "facts": {
+      "events": 5,
+      "frames": 227,
+      "output_duration_s": 7.55,
+      "targets": 3,
+      "sha256": "85e63f0943919aeca6c859ac9d9999ea9308d39a53b78513de03f087ae8ac34a"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "retimed",
+        "clustered",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "idle speedup mapping"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "click targets, key chips"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring overshoot/settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage on output"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "springcam: 0 error(s), 0 warning(s), springcam_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "springcam-licence",
+        "severity": "error",
+        "message": "licence 'GPL-3.0' is not MIT",
+        "hint": "declare MIT; the screenstudio-alternative host stays outside, no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "springcam-excessive-speedup",
+        "severity": "error",
+        "message": "idle speed 12x over 8x",
+        "hint": "cap idle speedup at 8x; motion strobes",
+        "guarantee": "retimed"
+      }
+    ],
+    "waived": [],
+    "springcam_ready": false,
+    "complete": true,
+    "springcam_verified": true,
+    "facts": {
+      "events": 5,
+      "frames": 184,
+      "output_duration_s": 6.116667,
+      "targets": 3,
+      "sha256": "63a4e77fd159fc4a157f2d3ce9aa0ea6b8563ad0c539468d6b5b198f3d018fc6"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "retimed",
+        "clustered",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "idle speedup mapping"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "click targets, key chips"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring overshoot/settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage on output"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "springcam-licence": 1,
+      "springcam-excessive-speedup": 1
+    },
+    "text": "springcam: 2 error(s), 0 warning(s), springcam_ready=False — BLOCKED\n[springcam-licence] licence 'GPL-3.0' is not MIT\n[springcam-excessive-speedup] idle speed 12x over 8x"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "springcam-unlabelled-click",
+        "severity": "warning",
+        "message": "click(s) with no label: ['event-1']",
+        "hint": "label clicks for chapters",
+        "guarantee": "clustered"
+      },
+      {
+        "code": "springcam-keyless-key",
+        "severity": "warning",
+        "message": "key event(s) with no key: ['event-3']",
+        "hint": "name the key for its chip",
+        "guarantee": "clustered"
+      }
+    ],
+    "waived": [],
+    "springcam_ready": true,
+    "complete": true,
+    "springcam_verified": true,
+    "facts": {
+      "events": 5,
+      "frames": 227,
+      "output_duration_s": 7.55,
+      "targets": 3,
+      "sha256": "6cb425d23039915c75ff97664208019c8a64d267a89d238adf5f7dea939c9644"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "retimed",
+        "clustered",
+        "sprung",
+        "captioned",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, MIT licence"
+        },
+        {
+          "stage": "retimed",
+          "status": "covered",
+          "note": "idle speedup mapping"
+        },
+        {
+          "stage": "clustered",
+          "status": "covered",
+          "note": "click targets, key chips"
+        },
+        {
+          "stage": "sprung",
+          "status": "covered",
+          "note": "spring overshoot/settle"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage on output"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "deterministic, hashed"
+        }
+      ]
+    },
+    "by_code": {
+      "springcam-unlabelled-click": 1,
+      "springcam-keyless-key": 1
+    },
+    "text": "springcam: 0 error(s), 2 warning(s), springcam_ready=True — SHIPS\n[springcam-unlabelled-click] click(s) with no label: ['event-1']\n[springcam-keyless-key] key event(s) with no key: ['event-3']"
+  },
+  "at_4_0": {
+    "time_s": 4.0,
+    "frame": 120,
+    "source_t_s": 6.85,
+    "target": "target-2",
+    "camera_centre": [
+      420.02,
+      287.75
+    ],
+    "scale": 1.8,
+    "speed_px_s": 1509.414,
+    "crop_rect": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1066.667,
+      "h": 600.0
+    }
+  }
+}

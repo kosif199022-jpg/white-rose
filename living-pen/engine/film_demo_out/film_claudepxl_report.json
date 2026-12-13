@@ -1,0 +1,259 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "claudepxl_ready": true,
+    "complete": true,
+    "claudepxl_verified": true,
+    "facts": {
+      "palette": 6,
+      "frames": 3,
+      "ops": 24,
+      "sha256": "c02699702b9b39aa7697ab5ff9a1ae1c917574c3e0449ecb9256f65d37dd728d"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "canvas",
+        "palette",
+        "ops",
+        "frames",
+        "replay",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "bounded canvas, declared background"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "key, label, char, hex per colour"
+        },
+        {
+          "stage": "ops",
+          "status": "covered",
+          "note": "fill/clear/rect/circle/line/point"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "timeline tiling, exact pixel grids"
+        },
+        {
+          "stage": "replay",
+          "status": "covered",
+          "note": "replay proof, clipped, overdraw, changed"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "claudepxl: 0 error(s), 0 warning(s), claudepxl_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "claudepxl-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (augusto-scarvalho/claude-pxl licence unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "claudepxl-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "captioned"
+      }
+    ],
+    "waived": [],
+    "claudepxl_ready": false,
+    "complete": true,
+    "claudepxl_verified": true,
+    "facts": {
+      "palette": 6,
+      "frames": 3,
+      "ops": 24,
+      "sha256": "12bce47a0556af1d73e9e502301765c4fd4ab46ca6a9846bf3583abb4f578eab"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "canvas",
+        "palette",
+        "ops",
+        "frames",
+        "replay",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "bounded canvas, declared background"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "key, label, char, hex per colour"
+        },
+        {
+          "stage": "ops",
+          "status": "covered",
+          "note": "fill/clear/rect/circle/line/point"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "timeline tiling, exact pixel grids"
+        },
+        {
+          "stage": "replay",
+          "status": "covered",
+          "note": "replay proof, clipped, overdraw, changed"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "claudepxl-licence": 1,
+      "claudepxl-caption-coverage": 1
+    },
+    "text": "claudepxl: 2 error(s), 0 warning(s), claudepxl_ready=False — BLOCKED\n[claudepxl-licence] licence 'MIT' is not contract-only (augusto-scarvalho/claude-pxl licence unverified; host outside, no code copied)\n[claudepxl-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "claudepxl-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled id(s) ['sky', 'grass', 'sun', 'wall', 'roof', 'door']",
+        "hint": "label every colour and frame",
+        "guarantee": "palette"
+      }
+    ],
+    "waived": [],
+    "claudepxl_ready": true,
+    "complete": true,
+    "claudepxl_verified": true,
+    "facts": {
+      "palette": 6,
+      "frames": 3,
+      "ops": 24,
+      "sha256": "ff11e7e4406197db07e4f49817a6d617ea1b5f4c395b048653594dcf1e278120"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "canvas",
+        "palette",
+        "ops",
+        "frames",
+        "replay",
+        "captioned"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "canvas",
+          "status": "covered",
+          "note": "bounded canvas, declared background"
+        },
+        {
+          "stage": "palette",
+          "status": "covered",
+          "note": "key, label, char, hex per colour"
+        },
+        {
+          "stage": "ops",
+          "status": "covered",
+          "note": "fill/clear/rect/circle/line/point"
+        },
+        {
+          "stage": "frames",
+          "status": "covered",
+          "note": "timeline tiling, exact pixel grids"
+        },
+        {
+          "stage": "replay",
+          "status": "covered",
+          "note": "replay proof, clipped, overdraw, changed"
+        },
+        {
+          "stage": "captioned",
+          "status": "covered",
+          "note": "coverage, reading speed, renders"
+        }
+      ]
+    },
+    "by_code": {
+      "claudepxl-unlabelled": 1
+    },
+    "text": "claudepxl: 0 error(s), 1 warning(s), claudepxl_ready=True — SHIPS\n[claudepxl-unlabelled] unlabelled id(s) ['sky', 'grass', 'sun', 'wall', 'roof', 'door']"
+  },
+  "at_2s": {
+    "t": 2.0,
+    "frame": "noon",
+    "progress": 0.333333,
+    "grid": [
+      "........................",
+      "............s...........",
+      "...........sss..........",
+      "..........ssrss.........",
+      "...........srs..........",
+      "...........rsr..........",
+      ".........rr...rr........",
+      "........rwwwwwwwr.......",
+      ".........wwwwwww........",
+      ".........wwddwww........",
+      ".........wwddwww........",
+      ".........wwddwww........",
+      "gggggggggggggggggggggggg",
+      "gggggggggggggggggggggggg",
+      "gggggggggggggggggggggggg",
+      "gggggggggggggggggggggggg"
+    ],
+    "ink": 152,
+    "sha256": "df48a84c158b4d997789403528627fc56ffd175bbae387e48c1850d0cb2a511c"
+  }
+}

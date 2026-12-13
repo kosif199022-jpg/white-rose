@@ -1,0 +1,11 @@
+# winfollow dawn-demo 14.000s 420 frames 4 windows 4 segments 3 switches follow 100% contained 100% max 1.75x captions 100% sha a1ff6d8de69b9520
+window editor 0.000..4.000 Code Code editor rect 240,140 1100x760 z 1 fit 1.26x
+window browser 4.000..8.000 Browser Docs browser rect 520,180 1180x720 z 1 fit 1.32x
+window terminal 8.000..11.000 Terminal Build terminal rect 300,420 900x520 z 1 fit 1.75x
+window preview 11.000..14.000 Preview Film preview rect 620,120 980x800 z 1 fit 1.21x
+segment seg-1 0.000..4.000 editor zoom 1.26x dwell 4.00s
+segment seg-2 4.000..8.000 browser zoom 1.32x dwell 4.00s
+segment seg-3 8.000..11.000 terminal zoom 1.75x dwell 3.00s
+segment seg-4 11.000..14.000 preview zoom 1.21x dwell 3.00s
+segment seg-5 14.000..14.000 gap zoom 1.00x dwell 0.00s
+camera path 1272px peak 1309px/s clamped 0f overlap 0.00s shadowed - gap 0.00s

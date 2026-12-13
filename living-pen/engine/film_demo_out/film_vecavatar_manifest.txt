@@ -1,0 +1,25 @@
+# vecavatar dawn-demo 8.000s 5 parts 4 visemes 2 gestures 10 cues 240 frames blinks 3 apex-max 0.0ms captions 100% sha bd48efb2c815f058
+part torso parent None pivot [540.0, 900.0] layer 1 rest 0.0
+part head parent torso pivot [0.0, -320.0] layer 3 rest 0.0
+part mouth parent head pivot [0.0, 60.0] layer 4 rest 0.0
+part arm_l parent torso pivot [-180.0, -220.0] layer 2 rest 10.0
+part arm_r parent torso pivot [180.0, -220.0] layer 2 rest -10.0
+viseme rest open 0.0 width 0.3
+viseme open open 0.9 width 0.5
+viseme wide open 0.3 width 1.0
+viseme round open 0.5 width 0.2
+gesture wave keyframes [(0.0, {'arm_r': -10.0}), (0.5, {'arm_r': -140.0}), (1.0, {'arm_r': -10.0})]
+gesture point keyframes [(0.0, {'arm_l': 10.0}), (0.5, {'arm_l': 80.0}), (1.0, {'arm_l': 10.0})]
+cue s1 speech 0.000..1.000 viseme open gesture None stressed False
+cue s2 speech 1.000..2.000 viseme wide gesture None stressed True
+cue s3 speech 2.000..3.000 viseme round gesture None stressed False
+cue s4 speech 3.000..4.000 viseme rest gesture None stressed False
+cue s5 speech 4.000..5.000 viseme open gesture None stressed False
+cue s6 speech 5.000..6.000 viseme wide gesture None stressed True
+cue s7 speech 6.000..7.000 viseme round gesture None stressed False
+cue s8 speech 7.000..8.000 viseme open gesture None stressed False
+cue g1 gesture 0.000..2.000 viseme None gesture wave stressed False
+cue g2 gesture 4.000..6.000 viseme None gesture point stressed False
+apex g1 wave at 1.000s offset 0.0ms misaligned False
+apex g2 point at 5.000s offset 0.0ms misaligned False
+blinks [1.4, 4.2, 7.0] unused-visemes [] unused-gestures []

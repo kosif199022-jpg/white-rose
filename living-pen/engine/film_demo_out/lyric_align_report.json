@@ -1,0 +1,74 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "words": 6,
+    "placed": 1,
+    "lines": 2,
+    "by_code": {},
+    "text": "lyric align: 6 word(s), 1 placed, 0 error(s), 0 warning(s) — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 5,
+    "warnings": 1,
+    "findings": [
+      {
+        "line": 0,
+        "code": "lyric_align-even-split-placed",
+        "severity": "error",
+        "message": "placed words share one duration — the fallback timing is an even split",
+        "hint": "re-align the line, or keep the placed words but give them measured (uneven) fallback spans"
+      },
+      {
+        "line": 0,
+        "code": "lyric_align-placed-per-word-fill",
+        "severity": "error",
+        "message": "placed word 1 'صل' fills word by word",
+        "hint": "a placed word has no reliable sung moment — fill the line steadily instead"
+      },
+      {
+        "line": 0,
+        "code": "lyric_align-missing-source",
+        "severity": "error",
+        "message": "word 3 'محمد' has no timing source",
+        "hint": "declare 'aligned' or 'placed' for every word — an undeclared timing reads as aligned and hides faked timings"
+      },
+      {
+        "line": 0,
+        "code": "lyric_align-bad-duration",
+        "severity": "error",
+        "message": "word 4 'رسول' has zero/negative duration (3.40s..3.40s)",
+        "hint": "a sung word needs a positive span"
+      },
+      {
+        "line": 0,
+        "code": "lyric_align-overlap",
+        "severity": "error",
+        "message": "word 5 'الله' starts at 3.20s before the previous word ends at 3.40s",
+        "hint": "word spans must not overlap in sung order"
+      },
+      {
+        "line": 1,
+        "code": "lyric_align-all-placed",
+        "severity": "warning",
+        "message": "every word in this line is placed — the line fills steadily, word timings are fallback",
+        "hint": "re-align the line when you can; shippable as steady fill"
+      }
+    ],
+    "words": 8,
+    "placed": 4,
+    "lines": 2,
+    "by_code": {
+      "lyric_align-even-split-placed": 1,
+      "lyric_align-placed-per-word-fill": 1,
+      "lyric_align-missing-source": 1,
+      "lyric_align-bad-duration": 1,
+      "lyric_align-overlap": 1,
+      "lyric_align-all-placed": 1
+    },
+    "text": "lyric align: 8 word(s), 4 placed, 5 error(s), 1 warning(s) — BLOCKED\nline 0 [lyric_align-even-split-placed] placed words share one duration — the fallback timing is an even split\nline 0 [lyric_align-placed-per-word-fill] placed word 1 'صل' fills word by word\nline 0 [lyric_align-missing-source] word 3 'محمد' has no timing source\nline 0 [lyric_align-bad-duration] word 4 'رسول' has zero/negative duration (3.40s..3.40s)\nline 0 [lyric_align-overlap] word 5 'الله' starts at 3.20s before the previous word ends at 3.40s\nline 1 [lyric_align-all-placed] every word in this line is placed — the line fills steadily, word timings are fallback"
+  }
+}

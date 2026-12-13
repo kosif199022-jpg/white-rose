@@ -1,0 +1,24 @@
+# Burton — Elementary Number Theory 7th ed. — reading progress (wave 5, math track)
+- Source: Scribd doc 551884841, https://www.scribd.com/document/551884841/Elementary-Number-Theory-7th-Edition
+- Total lines: 38608 (browser.open windows of ~497 lines)
+- Status: IN PROGRESS — window 1 done (lines 0-496): front matter, contents (Ch 1-16), preface.
+- Contents map: Ch1 Preliminaries; Ch2 Divisibility; Ch3 Primes; Ch4 Congruences; Ch5 Fermat; Ch6 Number-theoretic functions; Ch7 Euler; Ch8 Primitive roots; Ch9 Quadratic reciprocity; Ch10 Cryptography; Ch11 Special numbers; Ch12 Nonlinear Diophantine; Ch13 Sums of squares; Ch14 Fibonacci; Ch15 Continued fractions; Ch16 Modern developments; Misc problems; Appendixes; Answers; Index.
+- Resume: next window line_start=496.
+- Window 5 done (lines 2501-2919): Thm 2.2 divisibility props; gcd def; Thm 2.3 Bezout (gcd as linear combo, smallest positive combo); relatively prime; Thm 2.4 (1=ax+by iff coprime); Cor 1,2; Thm 2.5 Euclid's lemma; Thm 2.6 gcd characterisation.
+- Window 6 done (lines 2919-3385): §2.4 Euclidean Algorithm + lemma gcd(a,b)=gcd(b,r); worked gcd(12378,3054)=6, Bezout 132,-535; Lame bound 5x digits; least absolute remainders; Thm 2.7 gcd(ka,kb)=k gcd; lcm def; Thm 2.8 gcd*lcm=ab; lcm(3054,12378)=6300402.
+- Resume: next window line_start=3385.
+- Window 7 done (lines 3385-3849): §2.5 linear Diophantine ax+by=c; Thm 2.9 solvability iff d|c, general solution x=x0+(b/d)t, y=y0-(a/d)t; Ex 2.4 172x+20y=1000 unique positive solution (5,7); hundred-fowls problem.
+- Window 8 done (lines 3849-4269): Ch2 problems; Ch3 §3.1 Fundamental Theorem of Arithmetic; Thm 3.1 p|ab => p|a or p|b; Thm 3.2 unique factorisation; canonical form; gcd via min exponents; Thm 3.3 sqrt(2) irrational.
+- Window 9 done (lines 4269-4683): §3.2 Sieve of Eratosthenes; composite has prime divisor <= sqrt(a); Ex 2093=7*13*23; sieve to 100.
+- Window 10 done (lines 4683-5139): Thm 3.4 Euclid infinite primes; Euclid numbers p#+1; Thm 3.5 pn <= 2^(2^(n-1)); Bertrand's postulate pn<2^n; repunits.
+- Window 11 done (lines 5139-5535): §3.3 Goldbach conjecture; twin primes; arbitrarily long prime gaps via (n+1)!+k; Chebyshev bias pi(4,1) vs pi(4,3), first reversal x=26861; Thm 3.6 infinite primes 4n+3; Thm 3.7 Dirichlet (statement).
+- Window 12 done (lines 5535-5977): Thm 3.8 prime arithmetic progressions, d divisible by all primes < n; Euler polynomial n^2+n+41 (fails at 40,41); no nonconstant integer polynomial is always prime; Mills; Ch3 problems end. CHAPTER 3 COMPLETE.
+- Resume: next window line_start=5977 (Chapter 4, Theory of Congruences).
+- Window 13 done (lines 5977-6381): Ch4 §4.1 Gauss biography/Disquisitiones; §4.2 congruence def, least residues, complete residue systems; Thm 4.1 same remainder; Thm 4.2 algebra of congruences (reflexive/symmetric/transitive, add/multiply, powers).
+- Window 14 done (lines 6381-6811): Ex 41 | 2^20-1; factorial sum mod 12 = 9; Thm 4.3 cancellation ca=cb (mod n) => a=b (mod n/d), d=gcd(c,n); Cor 1-2 (coprime cancellation, prime modulus); §4.3 base-b representation (existence + uniqueness), binary, 105=(1101001)2; binary exponentiation algorithm, Ex 5^110 mod 131 = 60.
+- Window 15 done (lines 6811-7269): Thm 4.4 polynomial congruences P(a)=P(b); Thm 4.5 divisibility by 9 (digit sum); Thm 4.6 divisibility by 11 (alternating digit sum); Ex 1571724 divisible by 9 and 11; check digits (weighted mod 10, single-error detection, transposition blind spot |a-b|=5); §4.3 problems end.
+- HARD STOP 2026-12-02 ~15:3x +03: browser.open returned HTTP 429 (upstream rate limit, 3 attempts exhausted) on the window starting at line 7269. Per task pacing rule: STOPPED IMMEDIATELY, no retry. NO 429 before this point; 16 windows fetched cleanly.
+- STATUS: UNREAD/BLOCKED (partial read, NOT a completed lesson). Read lines 0-7269 of 38608 (18.8%). Fully read: front matter, Ch1 (induction, binomial), Ch2 (divisibility, gcd, Euclid, Diophantine), Ch3 (primes, sieve, Euclid, Goldbach, Dirichlet statement), Ch4 §§4.1-4.3.
+- RESUME: next window line_start=7269, same url_id/page 3868590226049896475, Scribd doc 551884841. §4.4 Linear Congruences and the Chinese Remainder Theorem starts at ~line 7269. Remaining: Ch4 §4.4, Ch5-16, misc problems, appendixes, answers, index (lines 7269-38608).
+- Text-layer quality so far: clean; formulas mostly legible but superscripts/exponents are flattened in the text layer (e.g. "2n" for 2^n, "a 2" for a^2) — resume worker should verify formulas against page images where ambiguous.
+- NO lesson file written (per standing rule: partial read does not count as a completed lesson). NO code written.

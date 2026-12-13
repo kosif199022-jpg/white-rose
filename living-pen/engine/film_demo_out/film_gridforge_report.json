@@ -1,0 +1,247 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "gridforge_ready": true,
+    "complete": true,
+    "gridforge_verified": true,
+    "facts": {
+      "sprites": 2,
+      "native_cells": 48,
+      "snap_error": 0.013889,
+      "mean_quantise_distance": 0.0,
+      "sha256": "fc309a40497ba9c94294c70e5a5ab2a982ac881e9751635f922ead46349f0762"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "native",
+        "snapped",
+        "quantised",
+        "alpha",
+        "timed",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "native",
+          "status": "covered",
+          "note": "cell declare/detect, remainder"
+        },
+        {
+          "stage": "snapped",
+          "status": "covered",
+          "note": "majority/centre, snap error"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "locked palette, distance, dither"
+        },
+        {
+          "stage": "alpha",
+          "status": "covered",
+          "note": "threshold, semi accounting"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds, caption coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "gridforge: 0 error(s), 0 warning(s), gridforge_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 2,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "gridforge-licence",
+        "severity": "error",
+        "message": "licence 'MIT' is not contract-only (isabellagreco1997/sprite-forge MIT per listing only, unverified; host outside, no code copied)",
+        "hint": "declare contract-only; no code copied",
+        "guarantee": "declared"
+      },
+      {
+        "code": "gridforge-caption-coverage",
+        "severity": "error",
+        "message": "captions cover only 0% of the timeline",
+        "hint": "caption at least half the timeline",
+        "guarantee": "timed"
+      }
+    ],
+    "waived": [],
+    "gridforge_ready": false,
+    "complete": true,
+    "gridforge_verified": true,
+    "facts": {
+      "sprites": 2,
+      "native_cells": 48,
+      "snap_error": 0.013889,
+      "mean_quantise_distance": 0.0,
+      "sha256": "87017f88b9c44cc8550c09917fc9678355e3aa7e5fd7c445ddb1f1a96609e952"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "native",
+        "snapped",
+        "quantised",
+        "alpha",
+        "timed",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "native",
+          "status": "covered",
+          "note": "cell declare/detect, remainder"
+        },
+        {
+          "stage": "snapped",
+          "status": "covered",
+          "note": "majority/centre, snap error"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "locked palette, distance, dither"
+        },
+        {
+          "stage": "alpha",
+          "status": "covered",
+          "note": "threshold, semi accounting"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds, caption coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "gridforge-licence": 1,
+      "gridforge-caption-coverage": 1
+    },
+    "text": "gridforge: 2 error(s), 0 warning(s), gridforge_ready=False — BLOCKED\n[gridforge-licence] licence 'MIT' is not contract-only (isabellagreco1997/sprite-forge MIT per listing only, unverified; host outside, no code copied)\n[gridforge-caption-coverage] captions cover only 0% of the timeline"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "gridforge-unlabelled",
+        "severity": "warning",
+        "message": "unlabelled sprite/palette id(s) ['hero', 'hero2', 'red', 'gold', 'sky', 'paper']",
+        "hint": "label every sprite and colour",
+        "guarantee": "native"
+      }
+    ],
+    "waived": [],
+    "gridforge_ready": true,
+    "complete": true,
+    "gridforge_verified": true,
+    "facts": {
+      "sprites": 2,
+      "native_cells": 48,
+      "snap_error": 0.013889,
+      "mean_quantise_distance": 0.0,
+      "sha256": "a526707dfe70d6d8b107a29a8913502c3fdf0ce399a5868fd2d23f81db1e02b0"
+    },
+    "coverage": {
+      "total": 7,
+      "enforced": 7,
+      "guarantees": [
+        "declared",
+        "native",
+        "snapped",
+        "quantised",
+        "alpha",
+        "timed",
+        "rendered"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "board, contract-only licence"
+        },
+        {
+          "stage": "native",
+          "status": "covered",
+          "note": "cell declare/detect, remainder"
+        },
+        {
+          "stage": "snapped",
+          "status": "covered",
+          "note": "majority/centre, snap error"
+        },
+        {
+          "stage": "quantised",
+          "status": "covered",
+          "note": "locked palette, distance, dither"
+        },
+        {
+          "stage": "alpha",
+          "status": "covered",
+          "note": "threshold, semi accounting"
+        },
+        {
+          "stage": "timed",
+          "status": "covered",
+          "note": "holds, caption coverage, speed"
+        },
+        {
+          "stage": "rendered",
+          "status": "covered",
+          "note": "sheet, SVG, chapters, manifest"
+        }
+      ]
+    },
+    "by_code": {
+      "gridforge-unlabelled": 1
+    },
+    "text": "gridforge: 0 error(s), 1 warning(s), gridforge_ready=True — SHIPS\n[gridforge-unlabelled] unlabelled sprite/palette id(s) ['hero', 'hero2', 'red', 'gold', 'sky', 'paper']"
+  },
+  "at_6_0s": {
+    "t": 6.0,
+    "sprite": "hero2",
+    "cell": 3,
+    "native": [
+      6,
+      4
+    ],
+    "progress": 0.5
+  }
+}

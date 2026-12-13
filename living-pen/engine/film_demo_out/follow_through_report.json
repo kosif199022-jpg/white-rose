@@ -1,0 +1,71 @@
+{
+  "children": [
+    "head",
+    "arm"
+  ],
+  "delay_ms": 110.0,
+  "duration_s": 2.0,
+  "issues": [],
+  "max_deviation": 7.2,
+  "passes": true,
+  "plan": {
+    "children": [
+      {
+        "delay_ms": 110.0,
+        "name": "head",
+        "own": {
+          "constant": 0.0
+        },
+        "strength": 0.45
+      },
+      {
+        "delay_ms": 150.0,
+        "name": "arm",
+        "own": {
+          "track": [
+            {
+              "t": 0.0,
+              "value": 0.0
+            },
+            {
+              "t": 1.0,
+              "value": 4.0
+            },
+            {
+              "t": 2.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "strength": 0.6
+      }
+    ],
+    "delay_ms": 110.0,
+    "duration_s": 2.0,
+    "loop": true,
+    "parent": [
+      {
+        "t": 0.0,
+        "value": 0.0
+      },
+      {
+        "t": 0.5,
+        "value": 12.0
+      },
+      {
+        "t": 1.0,
+        "value": -8.0
+      },
+      {
+        "t": 1.5,
+        "value": 6.0
+      },
+      {
+        "t": 2.0,
+        "value": 0.0
+      }
+    ],
+    "strength": 0.45
+  },
+  "strength": 0.45
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520">
+<rect width="1100" height="520" fill="#181820"/>
+<rect id="stage" x="40" y="40" width="660" height="390" fill="none" stroke="#c8c8d7"/>
+<rect id="piece-table" x="140.0" y="65.0" width="60.0" height="60.0" fill="#b03040"/>
+<text x="203.0" y="99.0" fill="#e6e6ee" font-size="11">table</text>
+<rect id="piece-door" x="230.0" y="50.0" width="60.0" height="60.0" fill="#3e9b4f"/>
+<text x="293.0" y="84.0" fill="#e6e6ee" font-size="11">door</text>
+<circle id="mark-hero_start" cx="125.0" cy="140.0" r="4" fill="#f0f0f5"/>
+<text x="132.0" y="144.0" fill="#b4b4c3" font-size="11">hero_start</text>
+<circle id="mark-hero_mid" cx="152.0" cy="146.0" r="4" fill="#f0f0f5"/>
+<text x="159.0" y="150.0" fill="#b4b4c3" font-size="11">hero_mid</text>
+<circle id="mark-hero_end" cx="164.0" cy="158.0" r="4" fill="#f0f0f5"/>
+<text x="171.0" y="162.0" fill="#b4b4c3" font-size="11">hero_end</text>
+<circle id="mark-partner_start" cx="215.0" cy="140.0" r="4" fill="#f0f0f5"/>
+<text x="222.0" y="144.0" fill="#b4b4c3" font-size="11">partner_start</text>
+<circle id="mark-partner_mid" cx="197.0" cy="143.0" r="4" fill="#f0f0f5"/>
+<text x="204.0" y="147.0" fill="#b4b4c3" font-size="11">partner_mid</text>
+<circle id="mark-partner_end" cx="191.0" cy="161.0" r="4" fill="#f0f0f5"/>
+<text x="198.0" y="165.0" fill="#b4b4c3" font-size="11">partner_end</text>
+<line id="path-beat1-hero" x1="125.0" y1="140.0" x2="152.0" y2="146.0" stroke="#b03040" stroke-width="3"/>
+<line id="path-beat1-partner" x1="215.0" y1="140.0" x2="197.0" y2="143.0" stroke="#3e9b4f" stroke-width="3"/>
+<line id="path-beat2-hero" x1="152.0" y1="146.0" x2="164.0" y2="158.0" stroke="#b03040" stroke-width="3"/>
+<line id="path-beat2-partner" x1="197.0" y1="143.0" x2="191.0" y2="161.0" stroke="#3e9b4f" stroke-width="3"/>
+<line id="path-beat3-hero" x1="164.0" y1="158.0" x2="152.0" y2="146.0" stroke="#b03040" stroke-width="3"/>
+<line id="path-beat3-partner" x1="191.0" y1="161.0" x2="197.0" y2="143.0" stroke="#3e9b4f" stroke-width="3"/>
+<line id="view-camA" x1="170.0" y1="380.0" x2="170.0" y2="140.0" stroke="#966ec8"/>
+<circle id="camera-camA" cx="170.0" cy="380.0" r="6" fill="#966ec8"/>
+<line id="view-camB" x1="80.0" y1="320.0" x2="164.0" y2="146.0" stroke="#87ceeb"/>
+<circle id="camera-camB" cx="80.0" cy="320.0" r="6" fill="#87ceeb"/>
+<line id="view-camC" x1="260.0" y1="320.0" x2="177.5" y2="159.5" stroke="#f4ead8"/>
+<circle id="camera-camC" cx="260.0" cy="320.0" r="6" fill="#f4ead8"/>
+<text x="730" y="60" fill="#e6e6ee" font-size="11">beat1 0.0..2.0s camA</text>
+<text x="730" y="80" fill="#e6e6ee" font-size="11">beat2 2.0..4.0s camB</text>
+<text x="730" y="100" fill="#e6e6ee" font-size="11">beat3 4.0..6.0s camC</text>
+<text x="30" y="490" fill="#b4f0c8" font-size="13">blockout block-demo: 2 pieces, 2 actors, 6 marks, 3 beats, axis right</text>
+</svg>

@@ -1,0 +1,137 @@
+{
+  "width": 720,
+  "height": 1280,
+  "current_picture_sha": "pic-v3",
+  "items": [
+    {
+      "id": "f1",
+      "kind": "click",
+      "rect": null,
+      "x": 0.5,
+      "y": 0.62,
+      "x_px": 360.0,
+      "y_px": 793.6,
+      "text": "sun disc too low behind hill",
+      "severity": "must",
+      "author": "human",
+      "picture_sha": "pic-v1",
+      "seq": 1,
+      "status": "resolved",
+      "resolution": {
+        "action": "fixed",
+        "note": "raised sun 60px",
+        "by": "agent",
+        "after_picture_sha": "pic-v2",
+        "duplicate_of": null
+      },
+      "stale": true,
+      "age": 3,
+      "evidence_ok": true
+    },
+    {
+      "id": "f2",
+      "kind": "box",
+      "rect": {
+        "x": 0.1,
+        "y": 0.08,
+        "w": 0.3,
+        "h": 0.12
+      },
+      "x": 0.25,
+      "y": 0.14,
+      "x_px": 180.0,
+      "y_px": 179.2,
+      "text": "title letters crowded here",
+      "severity": "should",
+      "author": "human",
+      "picture_sha": "pic-v1",
+      "seq": 2,
+      "status": "resolved",
+      "resolution": {
+        "action": "fixed",
+        "note": "letter spacing widened",
+        "by": "agent",
+        "after_picture_sha": "pic-v2",
+        "duplicate_of": null
+      },
+      "stale": true,
+      "age": 2,
+      "evidence_ok": true
+    },
+    {
+      "id": "f3",
+      "kind": "click",
+      "rect": null,
+      "x": 0.78,
+      "y": 0.3,
+      "x_px": 561.6,
+      "y_px": 384.0,
+      "text": "add one more bird",
+      "severity": "nice",
+      "author": "human",
+      "picture_sha": "pic-v2",
+      "seq": 3,
+      "status": "resolved",
+      "resolution": {
+        "action": "wontfix",
+        "note": "one bird keeps the dawn quiet",
+        "by": "agent",
+        "after_picture_sha": null,
+        "duplicate_of": null
+      },
+      "stale": true,
+      "age": 1,
+      "evidence_ok": true
+    },
+    {
+      "id": "f4",
+      "kind": "note",
+      "rect": null,
+      "x": 0.5,
+      "y": 0.9,
+      "x_px": 360.0,
+      "y_px": 1152.0,
+      "text": "caption sits too close to edge",
+      "severity": "must",
+      "author": "human",
+      "picture_sha": "pic-v2",
+      "seq": 4,
+      "status": "resolved",
+      "resolution": {
+        "action": "fixed",
+        "note": "caption lifted into safe area",
+        "by": "agent",
+        "after_picture_sha": "pic-v3",
+        "duplicate_of": null
+      },
+      "stale": true,
+      "age": 0,
+      "evidence_ok": true
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "resolved": 4,
+    "open": 0,
+    "open_must": 0,
+    "open_should": 0,
+    "open_nice": 0,
+    "human": 4,
+    "agent": 0,
+    "stale_open": 0,
+    "unpinned": 0,
+    "evidence_missing": 0,
+    "fixed": 3,
+    "wontfix": 1,
+    "duplicate": 0,
+    "resolution_rate": 1.0,
+    "oldest_open_age": 0,
+    "near_duplicate_pairs": [],
+    "by_kind": {
+      "click": 2,
+      "box": 1,
+      "note": 1
+    }
+  },
+  "sha256": "6fc7c666fde0395f774078ffe86d3c6feaef72bce3ce4a5dde06b9f378a71417"
+}

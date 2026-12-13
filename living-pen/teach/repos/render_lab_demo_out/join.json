@@ -1,0 +1,80 @@
+{
+ "out": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/night_boat.film",
+ "segments": 6,
+ "poster": {
+  "frame": 60,
+  "method": "picked and baked",
+  "file": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/night_boat.poster.bin"
+ },
+ "audio": {
+  "lufs": -14.0,
+  "true_peak": -9.79,
+  "mux": "late (after picture join)"
+ },
+ "gate": {
+  "ok": true,
+  "issues": [],
+  "warns": [],
+  "lufs": -14.0,
+  "true_peak": -9.79,
+  "size": 7920,
+  "fps": 30,
+  "seconds": 6.0,
+  "frames": 180,
+  "not_checked": [
+   "manual visual review (no human looked at the frames)",
+   "word-level audio alignment (no captions verified)",
+   "colour/exposure on real pixels (frames here are digests)"
+  ]
+ },
+ "shards": [
+  {
+   "shard": 0,
+   "setup_s": 0.071,
+   "render_s": 0.004,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg00.bin"
+  },
+  {
+   "shard": 1,
+   "setup_s": 0.07,
+   "render_s": 0.004,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg01.bin"
+  },
+  {
+   "shard": 2,
+   "setup_s": 0.07,
+   "render_s": 0.007,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg02.bin"
+  },
+  {
+   "shard": 3,
+   "setup_s": 0.069,
+   "render_s": 0.004,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg03.bin"
+  },
+  {
+   "shard": 4,
+   "setup_s": 0.069,
+   "render_s": 0.003,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg04.bin"
+  },
+  {
+   "shard": 5,
+   "setup_s": 0.068,
+   "render_s": 0.003,
+   "cores": 4,
+   "frames": 30,
+   "segment": "/home/hatch/workspace/living-pen-build/teach/repos/render_lab_demo_out/seg05.bin"
+  }
+ ]
+}

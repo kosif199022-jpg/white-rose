@@ -1,0 +1,14 @@
+# lensblock lens-demo 6.000s 3 objects 2 cameras 7 nodes 6 edges 3 shots framed 3 timeline 6.000s captions 100% sha 9d0281c35699920f
+object hero actor pos [0.0, 1.0, 0.0] radius 1.80 hero actor
+object partner actor pos [2.0, 1.0, 0.0] radius 1.80 partner actor
+object lantern prop pos [1.0, 0.5, 1.0] radius 0.80 lantern prop
+camera camA keys 2 [(0.0, 50.0), (3.0, 46.0)] wide camera
+camera camB keys 2 [(3.0, 44.0), (6.0, 42.0)] close camera
+node start start 0.000..0.000s camera none subject none
+node shot1 shot 0.000..2.000s camera camA subject hero
+node move1 camera-move 2.000..3.000s camera camA subject none
+node shot2 shot 3.000..5.000s camera camB subject partner
+node cut1 cut 5.000..5.000s camera none subject none
+node shot3 shot 5.000..6.000s camera camB subject lantern
+node end end 6.000..6.000s camera none subject none
+cycle none unreachable none out-of-frame none occluded none

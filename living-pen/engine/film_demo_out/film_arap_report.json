@@ -1,0 +1,320 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "arap_ready": true,
+    "complete": true,
+    "arap_verified": true,
+    "facts": {
+      "vertex_count": 45,
+      "triangle_count": 64,
+      "handle_count": 3,
+      "max_strain": 0.1391501263613224,
+      "mean_strain": 0.020556380074126974,
+      "flipped": 0,
+      "area_ratio_min": 0.8556474955105375,
+      "area_ratio_max": 1.1375135791816318,
+      "handle_error": 0.0,
+      "edge_count": 108
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mesh",
+        "handles",
+        "rigidity",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and mesh declared"
+        },
+        {
+          "stage": "mesh",
+          "status": "covered",
+          "note": "triangulation judged"
+        },
+        {
+          "stage": "handles",
+          "status": "covered",
+          "note": "pins honoured exactly"
+        },
+        {
+          "stage": "rigidity",
+          "status": "covered",
+          "note": "edge strain measured"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "flips and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "solve status judged"
+        },
+        {
+          "stage": "solve",
+          "status": "covered",
+          "note": "arap_deform solves for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "texturing the mesh is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "arap: 0 error(s), 0 warning(s), arap_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "arap-no-name",
+        "severity": "error",
+        "message": "no mesh name is declared",
+        "hint": "name the mesh so shots can cite it",
+        "guarantee": "declared"
+      },
+      {
+        "code": "arap-isolated-vertex",
+        "severity": "error",
+        "message": "vertex(es) [45] used by no triangle",
+        "hint": "triangulate every vertex or drop it",
+        "guarantee": "mesh"
+      },
+      {
+        "code": "arap-bad-handles",
+        "severity": "error",
+        "message": "handles must pin >= 2 distinct in-range vertices to [x, y] targets",
+        "hint": "pin the anchor and the moving handle",
+        "guarantee": "handles"
+      },
+      {
+        "code": "arap-handle-not-honoured",
+        "severity": "error",
+        "message": "a handle sits 214.663px from its target",
+        "hint": "pinned vertices land exactly on their targets",
+        "guarantee": "handles"
+      },
+      {
+        "code": "arap-strain-high",
+        "severity": "error",
+        "message": "worst edge strain 60.0%, over 45%: the mesh stretches like rubber",
+        "hint": "add handles or soften the move",
+        "guarantee": "rigidity"
+      },
+      {
+        "code": "arap-mean-strain-high",
+        "severity": "error",
+        "message": "mean edge strain 60.0%, over 12%",
+        "hint": "the whole mesh is deforming, not bending",
+        "guarantee": "rigidity"
+      },
+      {
+        "code": "arap-area-extreme",
+        "severity": "error",
+        "message": "triangle area ratios 2.56..2.56, outside 0.55..1.80",
+        "hint": "area must survive the bend",
+        "guarantee": "topology"
+      },
+      {
+        "code": "arap-solve-failed",
+        "severity": "error",
+        "message": "the ARAP solve failed",
+        "hint": "fix the failure before shipping the deformation",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "arap_ready": false,
+    "complete": false,
+    "arap_verified": false,
+    "facts": {
+      "vertex_count": 46,
+      "triangle_count": 64,
+      "handle_count": 2,
+      "max_strain": 0.6000000000000001,
+      "mean_strain": 0.6000000000000001,
+      "flipped": 0,
+      "area_ratio_min": 2.56,
+      "area_ratio_max": 2.56,
+      "handle_error": 214.66252583997982,
+      "edge_count": 108
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mesh",
+        "handles",
+        "rigidity",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and mesh declared"
+        },
+        {
+          "stage": "mesh",
+          "status": "covered",
+          "note": "triangulation judged"
+        },
+        {
+          "stage": "handles",
+          "status": "covered",
+          "note": "pins honoured exactly"
+        },
+        {
+          "stage": "rigidity",
+          "status": "covered",
+          "note": "edge strain measured"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "flips and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "solve status judged"
+        },
+        {
+          "stage": "solve",
+          "status": "covered",
+          "note": "arap_deform solves for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "texturing the mesh is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "arap-no-name": 1,
+      "arap-isolated-vertex": 1,
+      "arap-bad-handles": 1,
+      "arap-handle-not-honoured": 1,
+      "arap-strain-high": 1,
+      "arap-mean-strain-high": 1,
+      "arap-area-extreme": 1,
+      "arap-solve-failed": 1
+    },
+    "text": "arap: 8 error(s), 0 warning(s), arap_ready=False — BLOCKED\n[arap-no-name] no mesh name is declared\n[arap-isolated-vertex] vertex(es) [45] used by no triangle\n[arap-bad-handles] handles must pin >= 2 distinct in-range vertices to [x, y] targets\n[arap-handle-not-honoured] a handle sits 214.663px from its target\n[arap-strain-high] worst edge strain 60.0%, over 45%: the mesh stretches like rubber\n[arap-mean-strain-high] mean edge strain 60.0%, over 12%\n[arap-area-extreme] triangle area ratios 2.56..2.56, outside 0.55..1.80\n[arap-solve-failed] the ARAP solve failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "arap-strain-thin",
+        "severity": "warning",
+        "message": "worst edge strain 25.6%, over 20%",
+        "hint": "watch the tightest edge for stretching",
+        "guarantee": "rigidity"
+      },
+      {
+        "code": "arap-not-converged",
+        "severity": "warning",
+        "message": "the solve stopped before converging",
+        "hint": "run more iterations so the pose is settled",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "arap_ready": false,
+    "complete": true,
+    "arap_verified": false,
+    "facts": {
+      "vertex_count": 45,
+      "triangle_count": 64,
+      "handle_count": 3,
+      "max_strain": 0.2555773617872412,
+      "mean_strain": 0.03828868551907786,
+      "flipped": 0,
+      "area_ratio_min": 0.796646292414666,
+      "area_ratio_max": 1.2493052531206355,
+      "handle_error": 8.526512829121202e-14,
+      "edge_count": 108
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "mesh",
+        "handles",
+        "rigidity",
+        "topology",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and mesh declared"
+        },
+        {
+          "stage": "mesh",
+          "status": "covered",
+          "note": "triangulation judged"
+        },
+        {
+          "stage": "handles",
+          "status": "covered",
+          "note": "pins honoured exactly"
+        },
+        {
+          "stage": "rigidity",
+          "status": "covered",
+          "note": "edge strain measured"
+        },
+        {
+          "stage": "topology",
+          "status": "covered",
+          "note": "flips and area judged"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "solve status judged"
+        },
+        {
+          "stage": "solve",
+          "status": "covered",
+          "note": "arap_deform solves for real"
+        },
+        {
+          "stage": "render",
+          "status": "new",
+          "note": "texturing the mesh is the renderer's job"
+        }
+      ]
+    },
+    "by_code": {
+      "arap-strain-thin": 1,
+      "arap-not-converged": 1
+    },
+    "text": "arap: 0 error(s), 2 warning(s), arap_ready=False — SHIPS\n[arap-strain-thin] worst edge strain 25.6%, over 20%\n[arap-not-converged] the solve stopped before converging"
+  }
+}

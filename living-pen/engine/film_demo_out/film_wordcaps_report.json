@@ -1,0 +1,301 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "wordcaps_ready": true,
+    "complete": true,
+    "wordcaps_verified": true,
+    "facts": {
+      "word_count": 10,
+      "changed_ids": [
+        "w0003"
+      ],
+      "unchanged_count": 9,
+      "uncovered_s": 0,
+      "uncovered_ratio": 0.0,
+      "max_uncovered_span_s": 0.05,
+      "outside_speech_s": 0.0,
+      "max_drift_s": 0.0,
+      "verbatim": true,
+      "sha256": "5cebd32a5f11d07d1c588030ae4fe0688d36053a56e18ea3e05de43a026ada1b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "document",
+        "edits",
+        "coverage",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timing source declared"
+        },
+        {
+          "stage": "document",
+          "status": "covered",
+          "note": "stable-id editable intermediate"
+        },
+        {
+          "stage": "edits",
+          "status": "covered",
+          "note": "field-level audit, nothing silent"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "uncovered speech measured vs VAD"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "VTT recompiled verbatim, drift tiny"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "doc+audit+VTT sha256 pinned"
+        },
+        {
+          "stage": "burn-in",
+          "status": "new",
+          "note": "animated burn-in stays downstream"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "wordcaps: 0 error(s), 0 warning(s), wordcaps_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 8,
+    "warnings": 0,
+    "findings": [
+      {
+        "code": "wordcaps-film-undeclared",
+        "severity": "error",
+        "message": "film name not declared",
+        "hint": "declare film.name",
+        "guarantee": "declared"
+      },
+      {
+        "code": "wordcaps-source-undeclared",
+        "severity": "error",
+        "message": "caption timing source not declared",
+        "hint": "declare source.timings",
+        "guarantee": "declared"
+      },
+      {
+        "code": "wordcaps-document-bad",
+        "severity": "error",
+        "message": "shipped document is not the declared timings with the declared edits applied",
+        "hint": "ship caption_doc_render(...) verbatim",
+        "guarantee": "document"
+      },
+      {
+        "code": "wordcaps-edits-bad",
+        "severity": "error",
+        "message": "audit does not list exactly the declared edits",
+        "hint": "every edit audited, nothing silent",
+        "guarantee": "edits"
+      },
+      {
+        "code": "wordcaps-speech-uncovered",
+        "severity": "error",
+        "message": "31.5% of speech has no caption (max 10%)",
+        "hint": "caption the missing speech or cut it",
+        "guarantee": "coverage"
+      },
+      {
+        "code": "wordcaps-render-bad",
+        "severity": "error",
+        "message": "recompiled VTT is not verbatim/drift-free",
+        "hint": "ship the recompiled VTT verbatim",
+        "guarantee": "render"
+      },
+      {
+        "code": "wordcaps-sha-mismatch",
+        "severity": "error",
+        "message": "sha256 does not pin document+audit+VTT",
+        "hint": "pin the exact shipped bundle",
+        "guarantee": "output"
+      },
+      {
+        "code": "wordcaps-output-failed",
+        "severity": "error",
+        "message": "the caption render failed",
+        "hint": "fix the render before shipping",
+        "guarantee": "output"
+      }
+    ],
+    "waived": [],
+    "wordcaps_ready": false,
+    "complete": false,
+    "wordcaps_verified": false,
+    "facts": {
+      "word_count": 10,
+      "changed_ids": [],
+      "unchanged_count": 9,
+      "uncovered_s": 2.0,
+      "uncovered_ratio": 0.315457,
+      "max_uncovered_span_s": 2.0,
+      "outside_speech_s": 0.0,
+      "max_drift_s": 0.0,
+      "verbatim": true,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "document",
+        "edits",
+        "coverage",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timing source declared"
+        },
+        {
+          "stage": "document",
+          "status": "covered",
+          "note": "stable-id editable intermediate"
+        },
+        {
+          "stage": "edits",
+          "status": "covered",
+          "note": "field-level audit, nothing silent"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "uncovered speech measured vs VAD"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "VTT recompiled verbatim, drift tiny"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "doc+audit+VTT sha256 pinned"
+        },
+        {
+          "stage": "burn-in",
+          "status": "new",
+          "note": "animated burn-in stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "wordcaps-film-undeclared": 1,
+      "wordcaps-source-undeclared": 1,
+      "wordcaps-document-bad": 1,
+      "wordcaps-edits-bad": 1,
+      "wordcaps-speech-uncovered": 1,
+      "wordcaps-render-bad": 1,
+      "wordcaps-sha-mismatch": 1,
+      "wordcaps-output-failed": 1
+    },
+    "text": "wordcaps: 8 error(s), 0 warning(s), wordcaps_ready=False — BLOCKED\n[wordcaps-film-undeclared] film name not declared\n[wordcaps-source-undeclared] caption timing source not declared\n[wordcaps-document-bad] shipped document is not the declared timings with the declared edits applied\n[wordcaps-edits-bad] audit does not list exactly the declared edits\n[wordcaps-speech-uncovered] 31.5% of speech has no caption (max 10%)\n[wordcaps-render-bad] recompiled VTT is not verbatim/drift-free\n[wordcaps-sha-mismatch] sha256 does not pin document+audit+VTT\n[wordcaps-output-failed] the caption render failed"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "wordcaps-speech-gap",
+        "severity": "warning",
+        "message": "7.5% of speech has no caption",
+        "hint": "check the uncovered spans",
+        "guarantee": "coverage"
+      }
+    ],
+    "waived": [],
+    "wordcaps_ready": false,
+    "complete": true,
+    "wordcaps_verified": false,
+    "facts": {
+      "word_count": 10,
+      "changed_ids": [
+        "w0003"
+      ],
+      "unchanged_count": 9,
+      "uncovered_s": 0.35,
+      "uncovered_ratio": 0.074627,
+      "max_uncovered_span_s": 0.35,
+      "outside_speech_s": 0.0,
+      "max_drift_s": 0.0,
+      "verbatim": true,
+      "sha256": "76ed69ca899aa818b8312ece7fbe7b7f4b58d5199917dee708d318ba31bdb23b"
+    },
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "declared",
+        "document",
+        "edits",
+        "coverage",
+        "render",
+        "output"
+      ],
+      "pipeline": [
+        {
+          "stage": "declared",
+          "status": "covered",
+          "note": "film and timing source declared"
+        },
+        {
+          "stage": "document",
+          "status": "covered",
+          "note": "stable-id editable intermediate"
+        },
+        {
+          "stage": "edits",
+          "status": "covered",
+          "note": "field-level audit, nothing silent"
+        },
+        {
+          "stage": "coverage",
+          "status": "covered",
+          "note": "uncovered speech measured vs VAD"
+        },
+        {
+          "stage": "render",
+          "status": "covered",
+          "note": "VTT recompiled verbatim, drift tiny"
+        },
+        {
+          "stage": "output",
+          "status": "covered",
+          "note": "doc+audit+VTT sha256 pinned"
+        },
+        {
+          "stage": "burn-in",
+          "status": "new",
+          "note": "animated burn-in stays downstream"
+        }
+      ]
+    },
+    "by_code": {
+      "wordcaps-speech-gap": 1
+    },
+    "text": "wordcaps: 0 error(s), 1 warning(s), wordcaps_ready=False — SHIPS\n[wordcaps-speech-gap] 7.5% of speech has no caption"
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "good": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": [],
+    "waived": [],
+    "lip_sync_ready": true,
+    "vowels_present": true,
+    "mouth_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "visemes",
+        "vowel_match",
+        "boundaries",
+        "silence",
+        "hold",
+        "blink"
+      ],
+      "pipeline": [
+        {
+          "stage": "visemes",
+          "status": "covered",
+          "note": "every mouth segment uses a declared viseme and the track covers the whole scene with no gaps or overlaps"
+        },
+        {
+          "stage": "vowel_match",
+          "status": "covered",
+          "note": "the mouth shape over each spoken vowel matches that vowel (a open, e/i wide, o/u round)"
+        },
+        {
+          "stage": "boundaries",
+          "status": "covered",
+          "note": "every mouth-shape change lands on a phoneme boundary"
+        },
+        {
+          "stage": "silence",
+          "status": "covered",
+          "note": "the mouth is closed during silence"
+        },
+        {
+          "stage": "hold",
+          "status": "covered",
+          "note": "no single mouth shape is held past the frozen-mouth limit"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "every blink is a short closed-eye morph, spaced from the next blink"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared vowel and mouth times; recognising vowels from audio is the aligner / wave_align job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the lip-sync contract only; drawing the mouth shapes and blinks is the characters_v23 / film_motion job"
+        }
+      ]
+    },
+    "by_code": {},
+    "text": "lip_sync: 0 error(s), 0 warning(s), lip_sync_ready=True — SHIPS"
+  },
+  "bad": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 1,
+    "findings": [
+      {
+        "code": "lip-sync-no-film",
+        "severity": "error",
+        "message": "no film name is declared",
+        "hint": "name the film this check reads",
+        "guarantee": "visemes"
+      },
+      {
+        "code": "lip-sync-frame-count",
+        "severity": "error",
+        "message": "the frame count is 37, not 38 (duration 1.60 s x 24.00 fps)",
+        "hint": "declare the frame count that duration x fps gives",
+        "guarantee": "visemes"
+      },
+      {
+        "code": "lip-sync-bad-viseme",
+        "severity": "error",
+        "message": "the mouth segment at 1.06 s uses viseme 'smile', which the character does not declare",
+        "hint": "use only the character's declared visemes",
+        "guarantee": "visemes"
+      },
+      {
+        "code": "lip-sync-unknown-vowel",
+        "severity": "error",
+        "message": "the vowel at 1.22 s is 'x', which names no vowel (a, e, i, o, u — or an Arabic long vowel / haraka)",
+        "hint": "declare the vowel as a, e, i, o or u (Arabic ا/ي/و and َ/ِ/ُ map to a/i/u)",
+        "guarantee": "vowel_match"
+      },
+      {
+        "code": "lip-sync-vowel-mismatch",
+        "severity": "error",
+        "message": "the vowel 'a' at 0.65 s is mouthed 'round', not 'open'",
+        "hint": "mouth the vowel with its own shape (a open, e/i wide, o/u round)",
+        "guarantee": "vowel_match"
+      },
+      {
+        "code": "lip-sync-vowel-mismatch",
+        "severity": "error",
+        "message": "the vowel 'e' at 1.02 s is mouthed 'round', not 'wide'",
+        "hint": "mouth the vowel with its own shape (a open, e/i wide, o/u round)",
+        "guarantee": "vowel_match"
+      },
+      {
+        "code": "lip-sync-open-in-silence",
+        "severity": "error",
+        "message": "the mouth is 'open' during silence (0.00 s to 0.20 s)",
+        "hint": "close the mouth when nobody is speaking",
+        "guarantee": "silence"
+      },
+      {
+        "code": "lip-sync-open-in-silence",
+        "severity": "error",
+        "message": "the mouth is 'round' during silence (0.70 s to 0.90 s)",
+        "hint": "close the mouth when nobody is speaking",
+        "guarantee": "silence"
+      },
+      {
+        "code": "lip-sync-frozen-mouth",
+        "severity": "error",
+        "message": "the mouth holds 'round' for 0.86 s, past the 0.80 s frozen-mouth limit",
+        "hint": "move the mouth at least every 0.80 s",
+        "guarantee": "hold"
+      },
+      {
+        "code": "lip-sync-blink-flutter",
+        "severity": "warning",
+        "message": "two blinks land 0.03 s apart — under the 0.30 s gap",
+        "hint": "space blinks at least 0.30 s apart",
+        "guarantee": "blink"
+      },
+      {
+        "code": "lip-sync-blink-outside",
+        "severity": "error",
+        "message": "the blink at 1.70 s lies outside the scene (0 to 1.60 s)",
+        "hint": "declare blinks only inside the scene",
+        "guarantee": "blink"
+      },
+      {
+        "code": "lip-sync-accept-no-reason",
+        "severity": "error",
+        "message": "finding 'lip-sync-wrong-code' is accepted with no reason",
+        "hint": "accept a finding only with its exact code and a reason",
+        "guarantee": "accepted"
+      },
+      {
+        "code": "lip-sync-accept-unknown-code",
+        "severity": "error",
+        "message": "accepted code 'lip-sync-nonexistent' matches no finding on this render",
+        "hint": "accept only a finding this gate actually raised, with its exact code",
+        "guarantee": "accepted"
+      }
+    ],
+    "waived": [],
+    "lip_sync_ready": false,
+    "vowels_present": true,
+    "mouth_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "visemes",
+        "vowel_match",
+        "boundaries",
+        "silence",
+        "hold",
+        "blink"
+      ],
+      "pipeline": [
+        {
+          "stage": "visemes",
+          "status": "covered",
+          "note": "every mouth segment uses a declared viseme and the track covers the whole scene with no gaps or overlaps"
+        },
+        {
+          "stage": "vowel_match",
+          "status": "covered",
+          "note": "the mouth shape over each spoken vowel matches that vowel (a open, e/i wide, o/u round)"
+        },
+        {
+          "stage": "boundaries",
+          "status": "covered",
+          "note": "every mouth-shape change lands on a phoneme boundary"
+        },
+        {
+          "stage": "silence",
+          "status": "covered",
+          "note": "the mouth is closed during silence"
+        },
+        {
+          "stage": "hold",
+          "status": "covered",
+          "note": "no single mouth shape is held past the frozen-mouth limit"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "every blink is a short closed-eye morph, spaced from the next blink"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared vowel and mouth times; recognising vowels from audio is the aligner / wave_align job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the lip-sync contract only; drawing the mouth shapes and blinks is the characters_v23 / film_motion job"
+        }
+      ]
+    },
+    "by_code": {
+      "lip-sync-no-film": 1,
+      "lip-sync-frame-count": 1,
+      "lip-sync-bad-viseme": 1,
+      "lip-sync-unknown-vowel": 1,
+      "lip-sync-vowel-mismatch": 2,
+      "lip-sync-open-in-silence": 2,
+      "lip-sync-frozen-mouth": 1,
+      "lip-sync-blink-flutter": 1,
+      "lip-sync-blink-outside": 1,
+      "lip-sync-accept-no-reason": 1,
+      "lip-sync-accept-unknown-code": 1
+    },
+    "text": "lip_sync: 12 error(s), 1 warning(s), lip_sync_ready=False — BLOCKED\n[lip-sync-no-film] no film name is declared\n[lip-sync-frame-count] the frame count is 37, not 38 (duration 1.60 s x 24.00 fps)\n[lip-sync-bad-viseme] the mouth segment at 1.06 s uses viseme 'smile', which the character does not declare\n[lip-sync-unknown-vowel] the vowel at 1.22 s is 'x', which names no vowel (a, e, i, o, u — or an Arabic long vowel / haraka)\n[lip-sync-vowel-mismatch] the vowel 'a' at 0.65 s is mouthed 'round', not 'open'\n[lip-sync-vowel-mismatch] the vowel 'e' at 1.02 s is mouthed 'round', not 'wide'\n[lip-sync-open-in-silence] the mouth is 'open' during silence (0.00 s to 0.20 s)\n[lip-sync-open-in-silence] the mouth is 'round' during silence (0.70 s to 0.90 s)\n[lip-sync-frozen-mouth] the mouth holds 'round' for 0.86 s, past the 0.80 s frozen-mouth limit\n[lip-sync-blink-flutter] two blinks land 0.03 s apart — under the 0.30 s gap\n[lip-sync-blink-outside] the blink at 1.70 s lies outside the scene (0 to 1.60 s)\n[lip-sync-accept-no-reason] finding 'lip-sync-wrong-code' is accepted with no reason\n[lip-sync-accept-unknown-code] accepted code 'lip-sync-nonexistent' matches no finding on this render"
+  },
+  "warn": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "code": "lip-sync-long-hold",
+        "severity": "warning",
+        "message": "the mouth holds 'closed' for 0.70 s, past the 0.60 s warn line",
+        "hint": "keep a single mouth shape under 0.60 s",
+        "guarantee": "hold"
+      },
+      {
+        "code": "lip-sync-blink-flutter",
+        "severity": "warning",
+        "message": "two blinks land 0.03 s apart — under the 0.30 s gap",
+        "hint": "space blinks at least 0.30 s apart",
+        "guarantee": "blink"
+      }
+    ],
+    "waived": [],
+    "lip_sync_ready": true,
+    "vowels_present": true,
+    "mouth_present": true,
+    "coverage": {
+      "total": 6,
+      "enforced": 6,
+      "guarantees": [
+        "visemes",
+        "vowel_match",
+        "boundaries",
+        "silence",
+        "hold",
+        "blink"
+      ],
+      "pipeline": [
+        {
+          "stage": "visemes",
+          "status": "covered",
+          "note": "every mouth segment uses a declared viseme and the track covers the whole scene with no gaps or overlaps"
+        },
+        {
+          "stage": "vowel_match",
+          "status": "covered",
+          "note": "the mouth shape over each spoken vowel matches that vowel (a open, e/i wide, o/u round)"
+        },
+        {
+          "stage": "boundaries",
+          "status": "covered",
+          "note": "every mouth-shape change lands on a phoneme boundary"
+        },
+        {
+          "stage": "silence",
+          "status": "covered",
+          "note": "the mouth is closed during silence"
+        },
+        {
+          "stage": "hold",
+          "status": "covered",
+          "note": "no single mouth shape is held past the frozen-mouth limit"
+        },
+        {
+          "stage": "blink",
+          "status": "covered",
+          "note": "every blink is a short closed-eye morph, spaced from the next blink"
+        },
+        {
+          "stage": "measure",
+          "status": "new",
+          "note": "the gate trusts declared vowel and mouth times; recognising vowels from audio is the aligner / wave_align job"
+        },
+        {
+          "stage": "draw",
+          "status": "new",
+          "note": "the gate checks the lip-sync contract only; drawing the mouth shapes and blinks is the characters_v23 / film_motion job"
+        }
+      ]
+    },
+    "by_code": {
+      "lip-sync-long-hold": 1,
+      "lip-sync-blink-flutter": 1
+    },
+    "text": "lip_sync: 0 error(s), 2 warning(s), lip_sync_ready=True — SHIPS\n[lip-sync-long-hold] the mouth holds 'closed' for 0.70 s, past the 0.60 s warn line\n[lip-sync-blink-flutter] two blinks land 0.03 s apart — under the 0.30 s gap"
+  }
+}
