@@ -1,0 +1,323 @@
+{
+  "capabilities": 394,
+  "sample_application": {
+    "compile_hash": "23f2d9ab8e57a4318f761c4910633e19076eb413bd017e7cd8c5400fca6cc018",
+    "identity_ok": 1,
+    "opaque_src": 188,
+    "outputs": {
+      "depth": "turnwarp/head_depth.png",
+      "sheet": "turnwarp/head_sheet.png",
+      "spec": "turnwarp/head_spec.json"
+    },
+    "poses": 5,
+    "title": "turnwarp-head-demo"
+  },
+  "sha256": "09f828acaa370c93a009dd909b9643a11ddcbe713fdf75f69f0e422a39b43a90",
+  "turnwarp_failure": {
+    "by_code": {
+      "turnwarp-licence": 1,
+      "turnwarp-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "lattice",
+        "turn",
+        "tilt",
+        "identity",
+        "monotonic",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the free-form lattice offsets are bilinearly interpolated ov",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "one turn handle squeezes x by cos(turn*angle) about the cent",
+          "stage": "turn",
+          "status": "covered"
+        },
+        {
+          "note": "tilt shears y by x-offset and depth, and foreshortens y by c",
+          "stage": "tilt",
+          "status": "covered"
+        },
+        {
+          "note": "turn=tilt=bend=0 reproduces the source art cell for cell; a ",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "depth-weighted centroid x rises strictly as turn goes -0.8 -",
+          "stage": "monotonic",
+          "status": "covered"
+        },
+        {
+          "note": "opaque cells, bbox, centroid shift and per-cell displacement",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "warping the same bundle twice gives byte-identical sheet, de",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "warping and checks run locally; no account, telemetry or hos",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, depth and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "23f2d9ab8e57a4318f761c4910633e19076eb413bd017e7cd8c5400fca6cc018",
+      "identity_ok": 1,
+      "opaque_src": 188,
+      "poses": 5,
+      "turnwarp_ready": false
+    },
+    "findings": [
+      {
+        "code": "turnwarp-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'Apache-2.0' is not contract-only (jaisurya-dev-art/rigby2d, Apache-2.0 as Pen documented 2026-12-13; 2.5D turn/warp deformers turning a flat drawing in depth; house pattern contract-only, host editor/runtimes outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "turnwarp-local",
+        "guarantee": "local",
+        "hint": "warp and rasterise locally",
+        "message": "renderer 'cloud-turnwarp' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "text": "turnwarp: 2 error(s), 0 warning(s), turnwarp_ready=False — BLOCKED\nturnwarp-licence [error] licence 'Apache-2.0' is not contract-only (jaisurya-dev-art/rigby2d, Apache-2.0 as Pen documented 2026-12-13; 2.5D turn/warp deformers turning a flat drawing in depth; house pattern contract-only, host editor/runtimes outside, no code or art copied)\nturnwarp-local [error] renderer 'cloud-turnwarp' is not local",
+    "turnwarp_ready": false,
+    "turnwarp_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "turnwarp_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "lattice",
+        "turn",
+        "tilt",
+        "identity",
+        "monotonic",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the free-form lattice offsets are bilinearly interpolated ov",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "one turn handle squeezes x by cos(turn*angle) about the cent",
+          "stage": "turn",
+          "status": "covered"
+        },
+        {
+          "note": "tilt shears y by x-offset and depth, and foreshortens y by c",
+          "stage": "tilt",
+          "status": "covered"
+        },
+        {
+          "note": "turn=tilt=bend=0 reproduces the source art cell for cell; a ",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "depth-weighted centroid x rises strictly as turn goes -0.8 -",
+          "stage": "monotonic",
+          "status": "covered"
+        },
+        {
+          "note": "opaque cells, bbox, centroid shift and per-cell displacement",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "warping the same bundle twice gives byte-identical sheet, de",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "warping and checks run locally; no account, telemetry or hos",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, depth and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "23f2d9ab8e57a4318f761c4910633e19076eb413bd017e7cd8c5400fca6cc018",
+      "identity_ok": 1,
+      "opaque_src": 188,
+      "poses": 5,
+      "turnwarp_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "text": "turnwarp: 0 error(s), 0 warning(s), turnwarp_ready=True — SHIPS",
+    "turnwarp_ready": true,
+    "turnwarp_verified": true,
+    "waived": [],
+    "warnings": 0
+  },
+  "turnwarp_warnings": {
+    "by_code": {
+      "turnwarp-loose-displacement": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "lattice",
+        "turn",
+        "tilt",
+        "identity",
+        "monotonic",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the free-form lattice offsets are bilinearly interpolated ov",
+          "stage": "lattice",
+          "status": "covered"
+        },
+        {
+          "note": "one turn handle squeezes x by cos(turn*angle) about the cent",
+          "stage": "turn",
+          "status": "covered"
+        },
+        {
+          "note": "tilt shears y by x-offset and depth, and foreshortens y by c",
+          "stage": "tilt",
+          "status": "covered"
+        },
+        {
+          "note": "turn=tilt=bend=0 reproduces the source art cell for cell; a ",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "depth-weighted centroid x rises strictly as turn goes -0.8 -",
+          "stage": "monotonic",
+          "status": "covered"
+        },
+        {
+          "note": "opaque cells, bbox, centroid shift and per-cell displacement",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "warping the same bundle twice gives byte-identical sheet, de",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "warping and checks run locally; no account, telemetry or hos",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet, depth and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "23f2d9ab8e57a4318f761c4910633e19076eb413bd017e7cd8c5400fca6cc018",
+      "identity_ok": 1,
+      "opaque_src": 188,
+      "poses": 5,
+      "turnwarp_ready": true
+    },
+    "findings": [
+      {
+        "code": "turnwarp-loose-displacement",
+        "guarantee": "limits",
+        "hint": "declare a ceiling near the measured displacement or accept the slack",
+        "message": "displacement ceiling 900 allows warping far beyond the measured 277; a tight ceiling keeps the drawing intact",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "text": "turnwarp: 0 error(s), 1 warning(s), turnwarp_ready=True — SHIPS\nturnwarp-loose-displacement [warning] displacement ceiling 900 allows warping far beyond the measured 277; a tight ceiling keeps the drawing intact",
+    "turnwarp_ready": true,
+    "turnwarp_verified": true,
+    "waived": [],
+    "warnings": 1
+  }
+}

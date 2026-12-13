@@ -1,0 +1,291 @@
+{
+  "capabilities": 394,
+  "normlit_failure": {
+    "by_code": {
+      "normlit-licence": 1,
+      "normlit-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "normal",
+        "encode",
+        "relight",
+        "flip",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each opaque pixel's unit normal is derived from the Sobel gr",
+          "stage": "normal",
+          "status": "covered"
+        },
+        {
+          "note": "the normal map uses tangent-space RGB: a flat surface sits n",
+          "stage": "encode",
+          "status": "covered"
+        },
+        {
+          "note": "the relit sprite adds ambient, diffuse and specular terms fr",
+          "stage": "relight",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring the light across x swaps which slopes brighten: th",
+          "stage": "flip",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: opaque pixels at or above thei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering one heightfield twice yields byte-identical normal",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "gradient, encoding, relighting and checks run locally; no ac",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "normal map, relit sprite and spec shipped verbatim and hashe",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "bright_pixels": 38,
+      "compile_hash": "9a7a884f13e1a6a1a07d1f7e82437caf6c2ea3f99fcb918535585f76127aa046",
+      "mirror_diff_pixels": 438,
+      "normlit_ready": false,
+      "opaque": 444,
+      "shadow_pct": 39
+    },
+    "findings": [
+      {
+        "code": "normlit-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (JaySpiffy/GameAssetStudio and xikhar/pixelcore, MIT as Pen documented 2026-12-13; normal-map lighting of a heightfield sprite; house pattern contract-only, host generators/art outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "normlit-local",
+        "guarantee": "local",
+        "hint": "derive and relight locally",
+        "message": "renderer 'cloud-normlit' is not local",
+        "severity": "error"
+      }
+    ],
+    "normlit_ready": false,
+    "normlit_verified": true,
+    "ok": false,
+    "text": "normlit: 2 error(s), 0 warning(s), normlit_ready=False — BLOCKED\nnormlit-licence [error] licence 'MIT' is not contract-only (JaySpiffy/GameAssetStudio and xikhar/pixelcore, MIT as Pen documented 2026-12-13; normal-map lighting of a heightfield sprite; house pattern contract-only, host generators/art outside, no code or art copied)\nnormlit-local [error] renderer 'cloud-normlit' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "normlit_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "normal",
+        "encode",
+        "relight",
+        "flip",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each opaque pixel's unit normal is derived from the Sobel gr",
+          "stage": "normal",
+          "status": "covered"
+        },
+        {
+          "note": "the normal map uses tangent-space RGB: a flat surface sits n",
+          "stage": "encode",
+          "status": "covered"
+        },
+        {
+          "note": "the relit sprite adds ambient, diffuse and specular terms fr",
+          "stage": "relight",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring the light across x swaps which slopes brighten: th",
+          "stage": "flip",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: opaque pixels at or above thei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering one heightfield twice yields byte-identical normal",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "gradient, encoding, relighting and checks run locally; no ac",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "normal map, relit sprite and spec shipped verbatim and hashe",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "bright_pixels": 38,
+      "compile_hash": "9a7a884f13e1a6a1a07d1f7e82437caf6c2ea3f99fcb918535585f76127aa046",
+      "mirror_diff_pixels": 438,
+      "normlit_ready": true,
+      "opaque": 444,
+      "shadow_pct": 39
+    },
+    "findings": [],
+    "normlit_ready": true,
+    "normlit_verified": true,
+    "ok": true,
+    "text": "normlit: 0 error(s), 0 warning(s), normlit_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "normlit_warnings": {
+    "by_code": {
+      "normlit-loose-shadow": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "normal",
+        "encode",
+        "relight",
+        "flip",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "each opaque pixel's unit normal is derived from the Sobel gr",
+          "stage": "normal",
+          "status": "covered"
+        },
+        {
+          "note": "the normal map uses tangent-space RGB: a flat surface sits n",
+          "stage": "encode",
+          "status": "covered"
+        },
+        {
+          "note": "the relit sprite adds ambient, diffuse and specular terms fr",
+          "stage": "relight",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring the light across x swaps which slopes brighten: th",
+          "stage": "flip",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: opaque pixels at or above thei",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering one heightfield twice yields byte-identical normal",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "gradient, encoding, relighting and checks run locally; no ac",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "normal map, relit sprite and spec shipped verbatim and hashe",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "bright_pixels": 38,
+      "compile_hash": "9a7a884f13e1a6a1a07d1f7e82437caf6c2ea3f99fcb918535585f76127aa046",
+      "mirror_diff_pixels": 438,
+      "normlit_ready": true,
+      "opaque": 444,
+      "shadow_pct": 39
+    },
+    "findings": [
+      {
+        "code": "normlit-loose-shadow",
+        "guarantee": "limits",
+        "hint": "declare a ceiling within five points of the measured shadow or accept the slack",
+        "message": "shadow ceiling 60% allows far more shadow than measured (39%); a tight ceiling keeps the form lit",
+        "severity": "warning"
+      }
+    ],
+    "normlit_ready": true,
+    "normlit_verified": true,
+    "ok": true,
+    "text": "normlit: 0 error(s), 1 warning(s), normlit_ready=True — SHIPS\nnormlit-loose-shadow [warning] shadow ceiling 60% allows far more shadow than measured (39%); a tight ceiling keeps the form lit",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "bright_pixels": 38,
+    "compile_hash": "9a7a884f13e1a6a1a07d1f7e82437caf6c2ea3f99fcb918535585f76127aa046",
+    "mirror_diff_pixels": 438,
+    "opaque": 444,
+    "outputs": {
+      "normal": "normlit/dome-ridge_normal.png",
+      "relit": "normlit/dome-ridge_relit.png",
+      "spec": "normlit/dome-ridge_spec.json"
+    },
+    "shadow_pct": 39,
+    "title": "normlit-dome-ridge-demo"
+  },
+  "sha256": "f0db0475445556d0de146fcc530e7a9327435bf17203e8dd0b534cf7d09a27af"
+}

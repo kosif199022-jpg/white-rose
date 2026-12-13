@@ -1,0 +1,340 @@
+{
+  "capabilities": 394,
+  "poselib_failure": {
+    "by_code": {
+      "poselib-licence": 1,
+      "poselib-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "library",
+        "apply",
+        "mask",
+        "blend",
+        "mirror",
+        "fk",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named poses store per-bone rotation deltas over the setup po",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "applying a pose at mix m sets each bone to setup + m*delta; ",
+          "stage": "apply",
+          "status": "covered"
+        },
+        {
+          "note": "a masked apply touches only the masked bones; every other bo",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "blending two poses at weight t interpolates every delta line",
+          "stage": "blend",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring swaps declared left/right pairs and sign-flips eve",
+          "stage": "mirror",
+          "status": "covered"
+        },
+        {
+          "note": "joint positions come from real forward kinematics over the b",
+          "stage": "fk",
+          "status": "covered"
+        },
+        {
+          "note": "joint reach, pose spread and per-shot ink are measured from ",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses and shots at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "posing the same bundle twice gives byte-identical sheet and ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "posing and checks run locally; no account, telemetry or host",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "d64c2325351507426345f2fe36c4e7d55d5b6fc7e2ddb83f7284146530f54519",
+      "mirror_err_x100": 0,
+      "poselib_ready": false,
+      "poses": 4,
+      "shots": 7
+    },
+    "findings": [
+      {
+        "code": "poselib-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (iamgatz/Bone-2D, MIT as Pen documented 2026-12-10; pose library for a 2D skeleton; house pattern contract-only, host editor/export outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "poselib-local",
+        "guarantee": "local",
+        "hint": "pose and check locally",
+        "message": "renderer 'cloud-poselib' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "poselib_ready": false,
+    "poselib_verified": true,
+    "text": "poselib: 2 error(s), 0 warning(s), poselib_ready=False — BLOCKED\nposelib-licence [error] licence 'MIT' is not contract-only (iamgatz/Bone-2D, MIT as Pen documented 2026-12-10; pose library for a 2D skeleton; house pattern contract-only, host editor/export outside, no code or art copied)\nposelib-local [error] renderer 'cloud-poselib' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "poselib_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "library",
+        "apply",
+        "mask",
+        "blend",
+        "mirror",
+        "fk",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named poses store per-bone rotation deltas over the setup po",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "applying a pose at mix m sets each bone to setup + m*delta; ",
+          "stage": "apply",
+          "status": "covered"
+        },
+        {
+          "note": "a masked apply touches only the masked bones; every other bo",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "blending two poses at weight t interpolates every delta line",
+          "stage": "blend",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring swaps declared left/right pairs and sign-flips eve",
+          "stage": "mirror",
+          "status": "covered"
+        },
+        {
+          "note": "joint positions come from real forward kinematics over the b",
+          "stage": "fk",
+          "status": "covered"
+        },
+        {
+          "note": "joint reach, pose spread and per-shot ink are measured from ",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses and shots at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "posing the same bundle twice gives byte-identical sheet and ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "posing and checks run locally; no account, telemetry or host",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "d64c2325351507426345f2fe36c4e7d55d5b6fc7e2ddb83f7284146530f54519",
+      "mirror_err_x100": 0,
+      "poselib_ready": true,
+      "poses": 4,
+      "shots": 7
+    },
+    "findings": [],
+    "ok": true,
+    "poselib_ready": true,
+    "poselib_verified": true,
+    "text": "poselib: 0 error(s), 0 warning(s), poselib_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "poselib_warnings": {
+    "by_code": {
+      "poselib-loose-mirror": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "library",
+        "apply",
+        "mask",
+        "blend",
+        "mirror",
+        "fk",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named poses store per-bone rotation deltas over the setup po",
+          "stage": "library",
+          "status": "covered"
+        },
+        {
+          "note": "applying a pose at mix m sets each bone to setup + m*delta; ",
+          "stage": "apply",
+          "status": "covered"
+        },
+        {
+          "note": "a masked apply touches only the masked bones; every other bo",
+          "stage": "mask",
+          "status": "covered"
+        },
+        {
+          "note": "blending two poses at weight t interpolates every delta line",
+          "stage": "blend",
+          "status": "covered"
+        },
+        {
+          "note": "mirroring swaps declared left/right pairs and sign-flips eve",
+          "stage": "mirror",
+          "status": "covered"
+        },
+        {
+          "note": "joint positions come from real forward kinematics over the b",
+          "stage": "fk",
+          "status": "covered"
+        },
+        {
+          "note": "joint reach, pose spread and per-shot ink are measured from ",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: poses and shots at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "posing the same bundle twice gives byte-identical sheet and ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "posing and checks run locally; no account, telemetry or host",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "d64c2325351507426345f2fe36c4e7d55d5b6fc7e2ddb83f7284146530f54519",
+      "mirror_err_x100": 0,
+      "poselib_ready": true,
+      "poses": 4,
+      "shots": 7
+    },
+    "findings": [
+      {
+        "code": "poselib-loose-mirror",
+        "guarantee": "limits",
+        "hint": "declare a mirror ceiling at or under 50 or accept the slack",
+        "message": "mirror ceiling 500 (x100) allows over half a pixel of asymmetry (0 measured); a tight ceiling keeps the mirror exact",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "poselib_ready": true,
+    "poselib_verified": true,
+    "text": "poselib: 0 error(s), 1 warning(s), poselib_ready=True — SHIPS\nposelib-loose-mirror [warning] mirror ceiling 500 (x100) allows over half a pixel of asymmetry (0 measured); a tight ceiling keeps the mirror exact",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "compile_hash": "d64c2325351507426345f2fe36c4e7d55d5b6fc7e2ddb83f7284146530f54519",
+    "mirror_err_x100": 0,
+    "outputs": {
+      "sheet": "poselib/figure_sheet.png",
+      "spec": "poselib/figure_spec.json"
+    },
+    "poses": 4,
+    "shots": 7,
+    "title": "poselib-figure-demo"
+  },
+  "sha256": "5f4897530afc6b4dd1b1a3662dae374e6a4949feaf8be32006915b4aa4931005"
+}

@@ -1,0 +1,309 @@
+{
+  "capabilities": 394,
+  "sample_application": {
+    "clips": 3,
+    "compile_hash": "d10aee6d9fa048151a273d28429f91a99a6a497824fb75d9ad4a2f0fda2496b0",
+    "coverage_pct": 8,
+    "distinct_frames_shown": 6,
+    "frames": 8,
+    "outputs": {
+      "scene": "sheetstage/walker_scene.png",
+      "sheet": "sheetstage/walker_sheet.png",
+      "spec": "sheetstage/walker_spec.json"
+    },
+    "title": "sheetstage-walker-demo"
+  },
+  "sha256": "5add37368fafbe28a68a9ab9d541ffa1c63f58906cbabc7fca726addf897c582",
+  "sheetstage_failure": {
+    "by_code": {
+      "sheetstage-licence": 1,
+      "sheetstage-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "slice",
+        "metadata",
+        "timing",
+        "composite",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sheet is sliced on its declared grid: every frame is cel",
+          "stage": "slice",
+          "status": "covered"
+        },
+        {
+          "note": "every clip declares role, name, trigger, state, direction, l",
+          "stage": "metadata",
+          "status": "covered"
+        },
+        {
+          "note": "frame-at-time follows the loop mode exactly: loop wraps at t",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "placements composite onto the stage in ascending z with per-",
+          "stage": "composite",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, overlap, distinct frames shown and per-sample opaq",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: clips at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "compositing the same sheet twice gives byte-identical scene,",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "slicing, timing, compositing and checks run locally; no acco",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "scene, sheet and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 2,
+    "facts": {
+      "clips": 3,
+      "compile_hash": "d10aee6d9fa048151a273d28429f91a99a6a497824fb75d9ad4a2f0fda2496b0",
+      "coverage_pct": 8,
+      "distinct_frames_shown": 6,
+      "frames": 8,
+      "sheetstage_ready": false
+    },
+    "findings": [
+      {
+        "code": "sheetstage-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (NO6KIKO/gorest-2d-animation-spritesheet-generator, MIT as Pen documented 2026-12-13; spritesheets composited into preview scenes with editable clip metadata; house pattern contract-only, host app/agent/cloud outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "sheetstage-local",
+        "guarantee": "local",
+        "hint": "slice and composite locally",
+        "message": "renderer 'cloud-sheetstage' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "sheetstage_ready": false,
+    "sheetstage_verified": true,
+    "text": "sheetstage: 2 error(s), 0 warning(s), sheetstage_ready=False — BLOCKED\nsheetstage-licence [error] licence 'MIT' is not contract-only (NO6KIKO/gorest-2d-animation-spritesheet-generator, MIT as Pen documented 2026-12-13; spritesheets composited into preview scenes with editable clip metadata; house pattern contract-only, host app/agent/cloud outside, no code or art copied)\nsheetstage-local [error] renderer 'cloud-sheetstage' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "sheetstage_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "slice",
+        "metadata",
+        "timing",
+        "composite",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sheet is sliced on its declared grid: every frame is cel",
+          "stage": "slice",
+          "status": "covered"
+        },
+        {
+          "note": "every clip declares role, name, trigger, state, direction, l",
+          "stage": "metadata",
+          "status": "covered"
+        },
+        {
+          "note": "frame-at-time follows the loop mode exactly: loop wraps at t",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "placements composite onto the stage in ascending z with per-",
+          "stage": "composite",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, overlap, distinct frames shown and per-sample opaq",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: clips at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "compositing the same sheet twice gives byte-identical scene,",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "slicing, timing, compositing and checks run locally; no acco",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "scene, sheet and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 0,
+    "facts": {
+      "clips": 3,
+      "compile_hash": "d10aee6d9fa048151a273d28429f91a99a6a497824fb75d9ad4a2f0fda2496b0",
+      "coverage_pct": 8,
+      "distinct_frames_shown": 6,
+      "frames": 8,
+      "sheetstage_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "sheetstage_ready": true,
+    "sheetstage_verified": true,
+    "text": "sheetstage: 0 error(s), 0 warning(s), sheetstage_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "sheetstage_warnings": {
+    "by_code": {
+      "sheetstage-loose-clips": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 10,
+      "guarantees": [
+        "slice",
+        "metadata",
+        "timing",
+        "composite",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sheet is sliced on its declared grid: every frame is cel",
+          "stage": "slice",
+          "status": "covered"
+        },
+        {
+          "note": "every clip declares role, name, trigger, state, direction, l",
+          "stage": "metadata",
+          "status": "covered"
+        },
+        {
+          "note": "frame-at-time follows the loop mode exactly: loop wraps at t",
+          "stage": "timing",
+          "status": "covered"
+        },
+        {
+          "note": "placements composite onto the stage in ascending z with per-",
+          "stage": "composite",
+          "status": "covered"
+        },
+        {
+          "note": "coverage, overlap, distinct frames shown and per-sample opaq",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: clips at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "compositing the same sheet twice gives byte-identical scene,",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "slicing, timing, compositing and checks run locally; no acco",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "scene, sheet and spec shipped verbatim and hashed; hashes re",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 10
+    },
+    "errors": 0,
+    "facts": {
+      "clips": 3,
+      "compile_hash": "d10aee6d9fa048151a273d28429f91a99a6a497824fb75d9ad4a2f0fda2496b0",
+      "coverage_pct": 8,
+      "distinct_frames_shown": 6,
+      "frames": 8,
+      "sheetstage_ready": true
+    },
+    "findings": [
+      {
+        "code": "sheetstage-loose-clips",
+        "guarantee": "limits",
+        "hint": "declare the measured clip count as the floor or accept the slack",
+        "message": "clips floor 1 is below the 3 clips measured; a tight floor keeps every clip accounted for",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "sheetstage_ready": true,
+    "sheetstage_verified": true,
+    "text": "sheetstage: 0 error(s), 1 warning(s), sheetstage_ready=True — SHIPS\nsheetstage-loose-clips [warning] clips floor 1 is below the 3 clips measured; a tight floor keeps every clip accounted for",
+    "waived": [],
+    "warnings": 1
+  }
+}

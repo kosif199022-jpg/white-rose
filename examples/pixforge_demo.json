@@ -1,0 +1,318 @@
+{
+  "capabilities": 394,
+  "pixforge_failure": {
+    "by_code": {
+      "pixforge-licence": 1,
+      "pixforge-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "vfx",
+        "inspect",
+        "tile",
+        "commands",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sprite is a JSON recipe: palette + grid; every grid symb",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "procedural VFX frames are generated, not painted: sparkle/ri",
+          "stage": "vfx",
+          "status": "covered"
+        },
+        {
+          "note": "palette quality is measured: used colours within the declare",
+          "stage": "inspect",
+          "status": "covered"
+        },
+        {
+          "note": "a seamless tile really wraps: left/right and top/bottom edge",
+          "stage": "tile",
+          "status": "covered"
+        },
+        {
+          "note": "the command manifest is machine-readable and exact: declared",
+          "stage": "commands",
+          "status": "covered"
+        },
+        {
+          "note": "same recipe, same pixels: sprite and VFX sheet re-render byt",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sprite and VFX sheet shipped verbatim and hashed; compile sh",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "21abb7af3aeef992a100b523c4b7e8e025797b5c7c1edcc5675bd8688663e8e3",
+      "palette_used": 7,
+      "pixforge_ready": false,
+      "recipe_hash": "3bdd08628a08f89416fa02e225299bec8c4789b23bba9bb404c5fd0580781413",
+      "render": [
+        96,
+        96
+      ],
+      "sprite": [
+        12,
+        12
+      ],
+      "vfx_frames": 8
+    },
+    "findings": [
+      {
+        "code": "pixforge-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Tolgrim-arch/PixelAI-Tools, MIT as Pen documented 2026-12-12; sprites from reproducible recipes; house pattern contract-only, host tools/recipes/assets outside, no code, recipe or asset copied)",
+        "severity": "error"
+      },
+      {
+        "code": "pixforge-local",
+        "guarantee": "local",
+        "hint": "render and check locally",
+        "message": "renderer 'cloud-pixforge' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "pixforge_ready": false,
+    "pixforge_verified": true,
+    "text": "pixforge: 2 error(s), 0 warning(s), pixforge_ready=False — BLOCKED\npixforge-licence [error] licence 'MIT' is not contract-only (Tolgrim-arch/PixelAI-Tools, MIT as Pen documented 2026-12-12; sprites from reproducible recipes; house pattern contract-only, host tools/recipes/assets outside, no code, recipe or asset copied)\npixforge-local [error] renderer 'cloud-pixforge' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "pixforge_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "vfx",
+        "inspect",
+        "tile",
+        "commands",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sprite is a JSON recipe: palette + grid; every grid symb",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "procedural VFX frames are generated, not painted: sparkle/ri",
+          "stage": "vfx",
+          "status": "covered"
+        },
+        {
+          "note": "palette quality is measured: used colours within the declare",
+          "stage": "inspect",
+          "status": "covered"
+        },
+        {
+          "note": "a seamless tile really wraps: left/right and top/bottom edge",
+          "stage": "tile",
+          "status": "covered"
+        },
+        {
+          "note": "the command manifest is machine-readable and exact: declared",
+          "stage": "commands",
+          "status": "covered"
+        },
+        {
+          "note": "same recipe, same pixels: sprite and VFX sheet re-render byt",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sprite and VFX sheet shipped verbatim and hashed; compile sh",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "21abb7af3aeef992a100b523c4b7e8e025797b5c7c1edcc5675bd8688663e8e3",
+      "palette_used": 7,
+      "pixforge_ready": true,
+      "recipe_hash": "3bdd08628a08f89416fa02e225299bec8c4789b23bba9bb404c5fd0580781413",
+      "render": [
+        96,
+        96
+      ],
+      "sprite": [
+        12,
+        12
+      ],
+      "vfx_frames": 8
+    },
+    "findings": [],
+    "ok": true,
+    "pixforge_ready": true,
+    "pixforge_verified": true,
+    "text": "pixforge: 0 error(s), 0 warning(s), pixforge_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "pixforge_warnings": {
+    "by_code": {
+      "pixforge-loose-colours": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 9,
+      "guarantees": [
+        "recipe",
+        "vfx",
+        "inspect",
+        "tile",
+        "commands",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the sprite is a JSON recipe: palette + grid; every grid symb",
+          "stage": "recipe",
+          "status": "covered"
+        },
+        {
+          "note": "procedural VFX frames are generated, not painted: sparkle/ri",
+          "stage": "vfx",
+          "status": "covered"
+        },
+        {
+          "note": "palette quality is measured: used colours within the declare",
+          "stage": "inspect",
+          "status": "covered"
+        },
+        {
+          "note": "a seamless tile really wraps: left/right and top/bottom edge",
+          "stage": "tile",
+          "status": "covered"
+        },
+        {
+          "note": "the command manifest is machine-readable and exact: declared",
+          "stage": "commands",
+          "status": "covered"
+        },
+        {
+          "note": "same recipe, same pixels: sprite and VFX sheet re-render byt",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code, recipe or asset bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering and checks run locally; no account, telemetry or h",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sprite and VFX sheet shipped verbatim and hashed; compile sh",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 9
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "fc1e6681332665685af99693339ebd0fe15cc8b51a73fde212b8c7f5c04b2fef",
+      "palette_used": 7,
+      "pixforge_ready": true,
+      "recipe_hash": "cbf36ffdbaf01ce1c8763a82acad3b86f7b35b80df620e51a1274d63d0afc3c3",
+      "render": [
+        96,
+        96
+      ],
+      "sprite": [
+        12,
+        12
+      ],
+      "vfx_frames": 8
+    },
+    "findings": [
+      {
+        "code": "pixforge-loose-colours",
+        "guarantee": "inspect",
+        "hint": "declare the measured colour count as the cap or accept the slack",
+        "message": "colour cap 10 leaves palette budget the sprite does not use (7 colours measured); a tight cap keeps the palette honest",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "pixforge_ready": true,
+    "pixforge_verified": true,
+    "text": "pixforge: 0 error(s), 1 warning(s), pixforge_ready=True — SHIPS\npixforge-loose-colours [warning] colour cap 10 leaves palette budget the sprite does not use (7 colours measured); a tight cap keeps the palette honest",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "compile_hash": "21abb7af3aeef992a100b523c4b7e8e025797b5c7c1edcc5675bd8688663e8e3",
+    "outputs": {
+      "sprite": "pixforge/lantern_sprite.png",
+      "vfx": "pixforge/lantern_vfx.png"
+    },
+    "palette_used": 7,
+    "recipe_hash": "3bdd08628a08f89416fa02e225299bec8c4789b23bba9bb404c5fd0580781413",
+    "render": [
+      96,
+      96
+    ],
+    "sprite": [
+      12,
+      12
+    ],
+    "title": "pixforge-lantern-demo",
+    "vfx_frames": 8
+  },
+  "sha256": "e87ae3d0880cac241341ebdad5cac9b72bb3c396aa8b5244f9d1c01a0242f96d"
+}
