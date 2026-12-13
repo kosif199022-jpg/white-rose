@@ -1,0 +1,344 @@
+{
+  "capabilities": 399,
+  "rowsheet_failure": {
+    "by_code": {
+      "rowsheet-licence": 1,
+      "rowsheet-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "key",
+        "keying",
+        "speck",
+        "split",
+        "trim",
+        "atlas",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the key colour is detected from the four sheet corners (per-",
+          "stage": "key",
+          "status": "covered"
+        },
+        {
+          "note": "background pixels within threshold of the key go fully trans",
+          "stage": "keying",
+          "status": "covered"
+        },
+        {
+          "note": "connected components smaller than min_component px are dropp",
+          "stage": "speck",
+          "status": "covered"
+        },
+        {
+          "note": "poses split on empty columns; gaps of at most merge_gap empt",
+          "stage": "split",
+          "status": "covered"
+        },
+        {
+          "note": "every frame is trimmed to its ink: ink touches all four fram",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "frames bake into one atlas row of common cells, feet-aligned",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "boxes, ink, dropped specks, atlas size, atlas ink and transp",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames at or above their floor",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "extracting the same bundle twice gives byte-identical atlas ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0+MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "extraction and checks run locally; no account, telemetry or ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "atlas and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 2,
+    "facts": {
+      "atlas_h": 77,
+      "atlas_w": 174,
+      "compile_hash": "144cb1fd61d186fa6d3e29f46cc00d300b6c6927a54fa61069c8d2be82085e3a",
+      "dropped_specks": 18,
+      "frames": 4,
+      "rowsheet_ready": false
+    },
+    "findings": [
+      {
+        "code": "rowsheet-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'Apache-2.0' is not contract-only (aldegad/sprite-gen Apache-2.0 and isabellagreco1997/sprite-forge MIT as Pen documented; pose-row extraction; house pattern contract-only, host tools outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "rowsheet-local",
+        "guarantee": "local",
+        "hint": "extract and check locally",
+        "message": "renderer 'cloud-rowsheet' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "rowsheet_ready": false,
+    "rowsheet_verified": true,
+    "text": "rowsheet: 2 error(s), 0 warning(s), rowsheet_ready=False — BLOCKED\nrowsheet-licence [error] licence 'Apache-2.0' is not contract-only (aldegad/sprite-gen Apache-2.0 and isabellagreco1997/sprite-forge MIT as Pen documented; pose-row extraction; house pattern contract-only, host tools outside, no code or art copied)\nrowsheet-local [error] renderer 'cloud-rowsheet' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "rowsheet_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "key",
+        "keying",
+        "speck",
+        "split",
+        "trim",
+        "atlas",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the key colour is detected from the four sheet corners (per-",
+          "stage": "key",
+          "status": "covered"
+        },
+        {
+          "note": "background pixels within threshold of the key go fully trans",
+          "stage": "keying",
+          "status": "covered"
+        },
+        {
+          "note": "connected components smaller than min_component px are dropp",
+          "stage": "speck",
+          "status": "covered"
+        },
+        {
+          "note": "poses split on empty columns; gaps of at most merge_gap empt",
+          "stage": "split",
+          "status": "covered"
+        },
+        {
+          "note": "every frame is trimmed to its ink: ink touches all four fram",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "frames bake into one atlas row of common cells, feet-aligned",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "boxes, ink, dropped specks, atlas size, atlas ink and transp",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames at or above their floor",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "extracting the same bundle twice gives byte-identical atlas ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0+MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "extraction and checks run locally; no account, telemetry or ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "atlas and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "atlas_h": 77,
+      "atlas_w": 174,
+      "compile_hash": "144cb1fd61d186fa6d3e29f46cc00d300b6c6927a54fa61069c8d2be82085e3a",
+      "dropped_specks": 18,
+      "frames": 4,
+      "rowsheet_ready": true
+    },
+    "findings": [],
+    "ok": true,
+    "rowsheet_ready": true,
+    "rowsheet_verified": true,
+    "text": "rowsheet: 0 error(s), 0 warning(s), rowsheet_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "rowsheet_warnings": {
+    "by_code": {
+      "rowsheet-loose-merge": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "key",
+        "keying",
+        "speck",
+        "split",
+        "trim",
+        "atlas",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the key colour is detected from the four sheet corners (per-",
+          "stage": "key",
+          "status": "covered"
+        },
+        {
+          "note": "background pixels within threshold of the key go fully trans",
+          "stage": "keying",
+          "status": "covered"
+        },
+        {
+          "note": "connected components smaller than min_component px are dropp",
+          "stage": "speck",
+          "status": "covered"
+        },
+        {
+          "note": "poses split on empty columns; gaps of at most merge_gap empt",
+          "stage": "split",
+          "status": "covered"
+        },
+        {
+          "note": "every frame is trimmed to its ink: ink touches all four fram",
+          "stage": "trim",
+          "status": "covered"
+        },
+        {
+          "note": "frames bake into one atlas row of common cells, feet-aligned",
+          "stage": "atlas",
+          "status": "covered"
+        },
+        {
+          "note": "boxes, ink, dropped specks, atlas size, atlas ink and transp",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames at or above their floor",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "extracting the same bundle twice gives byte-identical atlas ",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract Apache-2.0+MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "extraction and checks run locally; no account, telemetry or ",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "atlas and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "atlas_h": 77,
+      "atlas_w": 174,
+      "compile_hash": "144cb1fd61d186fa6d3e29f46cc00d300b6c6927a54fa61069c8d2be82085e3a",
+      "dropped_specks": 18,
+      "frames": 4,
+      "rowsheet_ready": true
+    },
+    "findings": [
+      {
+        "code": "rowsheet-loose-merge",
+        "guarantee": "limits",
+        "hint": "declare a merge_gap at or under 12 or accept the slack",
+        "message": "merge_gap 24 bridges over 12 empty columns; neighbouring poses may fuse into one frame (4 measured)",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "rowsheet_ready": true,
+    "rowsheet_verified": true,
+    "text": "rowsheet: 0 error(s), 1 warning(s), rowsheet_ready=True — SHIPS\nrowsheet-loose-merge [warning] merge_gap 24 bridges over 12 empty columns; neighbouring poses may fuse into one frame (4 measured)",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "atlas_h": 77,
+    "atlas_w": 174,
+    "compile_hash": "144cb1fd61d186fa6d3e29f46cc00d300b6c6927a54fa61069c8d2be82085e3a",
+    "dropped_specks": 18,
+    "frames": 4,
+    "outputs": {
+      "atlas": "rowsheet/idle_atlas.png",
+      "spec": "rowsheet/idle_spec.json"
+    },
+    "title": "rowsheet-idle-demo"
+  },
+  "sha256": "a8668d6b2be61d99c21dc038866cf450c36b11a7332451cf4a1decde0da99afc"
+}

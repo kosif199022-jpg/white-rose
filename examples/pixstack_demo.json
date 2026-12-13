@@ -1,0 +1,348 @@
+{
+  "capabilities": 399,
+  "pixstack_failure": {
+    "by_code": {
+      "pixstack-licence": 1,
+      "pixstack-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hull",
+        "painter",
+        "rotation",
+        "squash",
+        "turntable",
+        "ink",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a voxel survives only where top, front and side views all co",
+          "stage": "hull",
+          "status": "covered"
+        },
+        {
+          "note": "slices draw ground-first, each lifted one step above the las",
+          "stage": "painter",
+          "status": "covered"
+        },
+        {
+          "note": "each slice rotates by the declared angle with nearest-neighb",
+          "stage": "rotation",
+          "status": "covered"
+        },
+        {
+          "note": "pitch squash compresses every slice vertically by the declar",
+          "stage": "squash",
+          "status": "covered"
+        },
+        {
+          "note": "the sheet renders every declared angle bottom-aligned on one",
+          "stage": "turntable",
+          "status": "covered"
+        },
+        {
+          "note": "ink pixels per angle are measured from the real renders and ",
+          "stage": "ink",
+          "status": "covered"
+        },
+        {
+          "note": "slices, voxels, ink per angle and sheet size are measured fr",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: slices and angles at or above ",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "stacking the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "carving, rendering and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 2,
+    "facts": {
+      "angles": 8,
+      "compile_hash": "f7598baa80192fcc6df4f7dd7b0c12ed8fa64b05858265e46edb47c7342eaa0e",
+      "ink_max": 162,
+      "ink_min": 126,
+      "pixstack_ready": false,
+      "slices": 9
+    },
+    "findings": [
+      {
+        "code": "pixstack-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (danielwh2/sprite-stacking, MIT as Pen documented 2026-12-06; sprite-stack renderer; house pattern contract-only, host code/samples outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "pixstack-local",
+        "guarantee": "local",
+        "hint": "carve, render and check locally",
+        "message": "renderer 'cloud-pixstack' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "pixstack_ready": false,
+    "pixstack_verified": true,
+    "text": "pixstack: 2 error(s), 0 warning(s), pixstack_ready=False — BLOCKED\npixstack-licence [error] licence 'MIT' is not contract-only (danielwh2/sprite-stacking, MIT as Pen documented 2026-12-06; sprite-stack renderer; house pattern contract-only, host code/samples outside, no code or art copied)\npixstack-local [error] renderer 'cloud-pixstack' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "pixstack_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hull",
+        "painter",
+        "rotation",
+        "squash",
+        "turntable",
+        "ink",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a voxel survives only where top, front and side views all co",
+          "stage": "hull",
+          "status": "covered"
+        },
+        {
+          "note": "slices draw ground-first, each lifted one step above the las",
+          "stage": "painter",
+          "status": "covered"
+        },
+        {
+          "note": "each slice rotates by the declared angle with nearest-neighb",
+          "stage": "rotation",
+          "status": "covered"
+        },
+        {
+          "note": "pitch squash compresses every slice vertically by the declar",
+          "stage": "squash",
+          "status": "covered"
+        },
+        {
+          "note": "the sheet renders every declared angle bottom-aligned on one",
+          "stage": "turntable",
+          "status": "covered"
+        },
+        {
+          "note": "ink pixels per angle are measured from the real renders and ",
+          "stage": "ink",
+          "status": "covered"
+        },
+        {
+          "note": "slices, voxels, ink per angle and sheet size are measured fr",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: slices and angles at or above ",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "stacking the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "carving, rendering and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "angles": 8,
+      "compile_hash": "f7598baa80192fcc6df4f7dd7b0c12ed8fa64b05858265e46edb47c7342eaa0e",
+      "ink_max": 162,
+      "ink_min": 126,
+      "pixstack_ready": true,
+      "slices": 9
+    },
+    "findings": [],
+    "ok": true,
+    "pixstack_ready": true,
+    "pixstack_verified": true,
+    "text": "pixstack: 0 error(s), 0 warning(s), pixstack_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "pixstack_warnings": {
+    "by_code": {
+      "pixstack-loose-ink": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hull",
+        "painter",
+        "rotation",
+        "squash",
+        "turntable",
+        "ink",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "a voxel survives only where top, front and side views all co",
+          "stage": "hull",
+          "status": "covered"
+        },
+        {
+          "note": "slices draw ground-first, each lifted one step above the las",
+          "stage": "painter",
+          "status": "covered"
+        },
+        {
+          "note": "each slice rotates by the declared angle with nearest-neighb",
+          "stage": "rotation",
+          "status": "covered"
+        },
+        {
+          "note": "pitch squash compresses every slice vertically by the declar",
+          "stage": "squash",
+          "status": "covered"
+        },
+        {
+          "note": "the sheet renders every declared angle bottom-aligned on one",
+          "stage": "turntable",
+          "status": "covered"
+        },
+        {
+          "note": "ink pixels per angle are measured from the real renders and ",
+          "stage": "ink",
+          "status": "covered"
+        },
+        {
+          "note": "slices, voxels, ink per angle and sheet size are measured fr",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: slices and angles at or above ",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "stacking the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "carving, rendering and checks run locally; no account, telem",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "angles": 8,
+      "compile_hash": "f7598baa80192fcc6df4f7dd7b0c12ed8fa64b05858265e46edb47c7342eaa0e",
+      "ink_max": 162,
+      "ink_min": 126,
+      "pixstack_ready": true,
+      "slices": 9
+    },
+    "findings": [
+      {
+        "code": "pixstack-loose-ink",
+        "guarantee": "limits",
+        "hint": "declare an ink ceiling at or under 1000 or accept the slack",
+        "message": "ink ceiling 5000 allows over 1000 px per angle (162 measured); a tight ceiling catches a runaway stack",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "pixstack_ready": true,
+    "pixstack_verified": true,
+    "text": "pixstack: 0 error(s), 1 warning(s), pixstack_ready=True — SHIPS\npixstack-loose-ink [warning] ink ceiling 5000 allows over 1000 px per angle (162 measured); a tight ceiling catches a runaway stack",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "angles": 8,
+    "compile_hash": "f7598baa80192fcc6df4f7dd7b0c12ed8fa64b05858265e46edb47c7342eaa0e",
+    "ink_max": 162,
+    "ink_min": 126,
+    "outputs": {
+      "sheet": "pixstack/house_sheet.png",
+      "spec": "pixstack/house_spec.json"
+    },
+    "sheet_size": [
+      784,
+      98
+    ],
+    "slices": 9,
+    "title": "pixstack-house-demo"
+  },
+  "sha256": "321f51cc7d1839adf88428ba7bc9da5c06070abbada88f87e9cf95e19e411647"
+}

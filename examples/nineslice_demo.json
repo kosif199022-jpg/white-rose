@@ -1,0 +1,322 @@
+{
+  "capabilities": 399,
+  "nineslice_failure": {
+    "by_code": {
+      "nineslice-licence": 1,
+      "nineslice-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "plan",
+        "corners",
+        "stretch",
+        "identity",
+        "crush",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the plan splits source and destination into nine regions: fo",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "rendered corners are pixel-identical to the source corners a",
+          "stage": "corners",
+          "status": "covered"
+        },
+        {
+          "note": "edges stretch on one axis only and the centre on both, neare",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "rendering at the source size returns the sprite unchanged, p",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "a destination smaller than the margins would crush the corne",
+          "stage": "crush",
+          "status": "covered"
+        },
+        {
+          "note": "corner identity, edge and centre stretch, identity, crush re",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: sizes at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same bundle twice gives byte-identical sheet a",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT OR Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "planning, rendering and checks run locally; no account, tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 2,
+    "facts": {
+      "centre_scale_max_x100": 350,
+      "compile_hash": "a54065f7b00223f41046ed39bf3dd2cefc29e1304c50ff68f294ca65d21616a2",
+      "corners_identical": 1,
+      "nineslice_ready": false,
+      "sizes": 3
+    },
+    "findings": [
+      {
+        "code": "nineslice-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (AniCraft study as Pen documented in delta be64b18, MIT OR Apache-2.0; 9-slice scaling for symbols; house pattern contract-only, host editor outside, no code or art copied)",
+        "severity": "error"
+      },
+      {
+        "code": "nineslice-local",
+        "guarantee": "local",
+        "hint": "plan and render locally",
+        "message": "renderer 'cloud-nineslice' is not local",
+        "severity": "error"
+      }
+    ],
+    "nineslice_ready": false,
+    "nineslice_verified": true,
+    "ok": false,
+    "text": "nineslice: 2 error(s), 0 warning(s), nineslice_ready=False — BLOCKED\nnineslice-licence [error] licence 'MIT' is not contract-only (AniCraft study as Pen documented in delta be64b18, MIT OR Apache-2.0; 9-slice scaling for symbols; house pattern contract-only, host editor outside, no code or art copied)\nnineslice-local [error] renderer 'cloud-nineslice' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "nineslice_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "plan",
+        "corners",
+        "stretch",
+        "identity",
+        "crush",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the plan splits source and destination into nine regions: fo",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "rendered corners are pixel-identical to the source corners a",
+          "stage": "corners",
+          "status": "covered"
+        },
+        {
+          "note": "edges stretch on one axis only and the centre on both, neare",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "rendering at the source size returns the sprite unchanged, p",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "a destination smaller than the margins would crush the corne",
+          "stage": "crush",
+          "status": "covered"
+        },
+        {
+          "note": "corner identity, edge and centre stretch, identity, crush re",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: sizes at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same bundle twice gives byte-identical sheet a",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT OR Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "planning, rendering and checks run locally; no account, tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 0,
+    "facts": {
+      "centre_scale_max_x100": 350,
+      "compile_hash": "a54065f7b00223f41046ed39bf3dd2cefc29e1304c50ff68f294ca65d21616a2",
+      "corners_identical": 1,
+      "nineslice_ready": true,
+      "sizes": 3
+    },
+    "findings": [],
+    "nineslice_ready": true,
+    "nineslice_verified": true,
+    "ok": true,
+    "text": "nineslice: 0 error(s), 0 warning(s), nineslice_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "nineslice_warnings": {
+    "by_code": {
+      "nineslice-loose-scale": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 11,
+      "guarantees": [
+        "plan",
+        "corners",
+        "stretch",
+        "identity",
+        "crush",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "the plan splits source and destination into nine regions: fo",
+          "stage": "plan",
+          "status": "covered"
+        },
+        {
+          "note": "rendered corners are pixel-identical to the source corners a",
+          "stage": "corners",
+          "status": "covered"
+        },
+        {
+          "note": "edges stretch on one axis only and the centre on both, neare",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "rendering at the source size returns the sprite unchanged, p",
+          "stage": "identity",
+          "status": "covered"
+        },
+        {
+          "note": "a destination smaller than the margins would crush the corne",
+          "stage": "crush",
+          "status": "covered"
+        },
+        {
+          "note": "corner identity, edge and centre stretch, identity, crush re",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: sizes at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "rendering the same bundle twice gives byte-identical sheet a",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT OR Apache-2.0; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "planning, rendering and checks run locally; no account, tele",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 11
+    },
+    "errors": 0,
+    "facts": {
+      "centre_scale_max_x100": 350,
+      "compile_hash": "a54065f7b00223f41046ed39bf3dd2cefc29e1304c50ff68f294ca65d21616a2",
+      "corners_identical": 1,
+      "nineslice_ready": true,
+      "sizes": 3
+    },
+    "findings": [
+      {
+        "code": "nineslice-loose-scale",
+        "guarantee": "limits",
+        "hint": "declare a centre-scale ceiling at or under 400 or accept the slack",
+        "message": "centre-scale ceiling 900 (x100) allows over 4x centre stretch (350 measured); a tight ceiling keeps the centre crisp",
+        "severity": "warning"
+      }
+    ],
+    "nineslice_ready": true,
+    "nineslice_verified": true,
+    "ok": true,
+    "text": "nineslice: 0 error(s), 1 warning(s), nineslice_ready=True — SHIPS\nnineslice-loose-scale [warning] centre-scale ceiling 900 (x100) allows over 4x centre stretch (350 measured); a tight ceiling keeps the centre crisp",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "centre_scale_max_x100": 350,
+    "compile_hash": "a54065f7b00223f41046ed39bf3dd2cefc29e1304c50ff68f294ca65d21616a2",
+    "corners_identical": 1,
+    "outputs": {
+      "sheet": "nineslice/panel_sheet.png",
+      "spec": "nineslice/panel_spec.json"
+    },
+    "sizes": 3,
+    "title": "nineslice-panel-demo"
+  },
+  "sha256": "1cd2c60d2801687f700e38f9a011706e25bd1621525d74e2d812ba138089fd93"
+}

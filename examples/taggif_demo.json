@@ -1,0 +1,346 @@
+{
+  "capabilities": 399,
+  "sample_application": {
+    "colours": 4,
+    "compile_hash": "6398e7348a937a8ccb5ee24d581d970cb947edcabfb811a18e60f18ba7cb0054",
+    "outputs": {
+      "bob": "taggif/bob_bob.gif",
+      "rewind": "taggif/bob_rewind.gif",
+      "sheet": "taggif/bob_sheet.png",
+      "spec": "taggif/bob_spec.json"
+    },
+    "source_frames": 4,
+    "tags": 2,
+    "title": "taggif-bob-demo",
+    "total_ms_max": 840
+  },
+  "sha256": "246f68844208249e98363c6d34ced4ebd47cbec948f1b3c9a6ca5f7680701487",
+  "taggif_failure": {
+    "by_code": {
+      "taggif-licence": 1,
+      "taggif-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "tags",
+        "durations",
+        "colours",
+        "alpha",
+        "scale",
+        "verify",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named tags expand to their exact play order: forward as decl",
+          "stage": "tags",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame durations (or fps) are written at GIF centisecond ",
+          "stage": "durations",
+          "status": "covered"
+        },
+        {
+          "note": "exact colours only: no dithering and no silent quantisation;",
+          "stage": "colours",
+          "status": "covered"
+        },
+        {
+          "note": "semi-transparent pixels threshold at alpha>=128 and are coun",
+          "stage": "alpha",
+          "status": "covered"
+        },
+        {
+          "note": "scale is a nearest-neighbour integer 1, 2, 4 or 8; any other",
+          "stage": "scale",
+          "status": "covered"
+        },
+        {
+          "note": "exported GIF bytes are decoded back and verified: frame coun",
+          "stage": "verify",
+          "status": "covered"
+        },
+        {
+          "note": "frames, tags, colours, ink, played frames, totals and GIF by",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames and tags at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "exporting the same bundle twice gives byte-identical GIF, sh",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering, export and checks run locally; no account, teleme",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "one GIF per tag plus sheet and spec shipped verbatim and has",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 2,
+    "facts": {
+      "colours": 4,
+      "compile_hash": "6398e7348a937a8ccb5ee24d581d970cb947edcabfb811a18e60f18ba7cb0054",
+      "source_frames": 4,
+      "taggif_ready": false,
+      "tags": 2,
+      "total_ms_max": 840
+    },
+    "findings": [
+      {
+        "code": "taggif-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (Pivxel/Pivxel, MIT as Pen documented 2026-12-13; animation tags + exact-colour GIF export; house pattern contract-only, host editor/assets outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "taggif-local",
+        "guarantee": "local",
+        "hint": "render and export locally",
+        "message": "renderer 'cloud-taggif' is not local",
+        "severity": "error"
+      }
+    ],
+    "ok": false,
+    "taggif_ready": false,
+    "taggif_verified": true,
+    "text": "taggif: 2 error(s), 0 warning(s), taggif_ready=False — BLOCKED\ntaggif-licence [error] licence 'MIT' is not contract-only (Pivxel/Pivxel, MIT as Pen documented 2026-12-13; animation tags + exact-colour GIF export; house pattern contract-only, host editor/assets outside, no code copied)\ntaggif-local [error] renderer 'cloud-taggif' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "taggif_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "tags",
+        "durations",
+        "colours",
+        "alpha",
+        "scale",
+        "verify",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named tags expand to their exact play order: forward as decl",
+          "stage": "tags",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame durations (or fps) are written at GIF centisecond ",
+          "stage": "durations",
+          "status": "covered"
+        },
+        {
+          "note": "exact colours only: no dithering and no silent quantisation;",
+          "stage": "colours",
+          "status": "covered"
+        },
+        {
+          "note": "semi-transparent pixels threshold at alpha>=128 and are coun",
+          "stage": "alpha",
+          "status": "covered"
+        },
+        {
+          "note": "scale is a nearest-neighbour integer 1, 2, 4 or 8; any other",
+          "stage": "scale",
+          "status": "covered"
+        },
+        {
+          "note": "exported GIF bytes are decoded back and verified: frame coun",
+          "stage": "verify",
+          "status": "covered"
+        },
+        {
+          "note": "frames, tags, colours, ink, played frames, totals and GIF by",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames and tags at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "exporting the same bundle twice gives byte-identical GIF, sh",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering, export and checks run locally; no account, teleme",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "one GIF per tag plus sheet and spec shipped verbatim and has",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "colours": 4,
+      "compile_hash": "6398e7348a937a8ccb5ee24d581d970cb947edcabfb811a18e60f18ba7cb0054",
+      "source_frames": 4,
+      "taggif_ready": true,
+      "tags": 2,
+      "total_ms_max": 840
+    },
+    "findings": [],
+    "ok": true,
+    "taggif_ready": true,
+    "taggif_verified": true,
+    "text": "taggif: 0 error(s), 0 warning(s), taggif_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "taggif_warnings": {
+    "by_code": {
+      "taggif-loose-colours": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "tags",
+        "durations",
+        "colours",
+        "alpha",
+        "scale",
+        "verify",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "named tags expand to their exact play order: forward as decl",
+          "stage": "tags",
+          "status": "covered"
+        },
+        {
+          "note": "per-frame durations (or fps) are written at GIF centisecond ",
+          "stage": "durations",
+          "status": "covered"
+        },
+        {
+          "note": "exact colours only: no dithering and no silent quantisation;",
+          "stage": "colours",
+          "status": "covered"
+        },
+        {
+          "note": "semi-transparent pixels threshold at alpha>=128 and are coun",
+          "stage": "alpha",
+          "status": "covered"
+        },
+        {
+          "note": "scale is a nearest-neighbour integer 1, 2, 4 or 8; any other",
+          "stage": "scale",
+          "status": "covered"
+        },
+        {
+          "note": "exported GIF bytes are decoded back and verified: frame coun",
+          "stage": "verify",
+          "status": "covered"
+        },
+        {
+          "note": "frames, tags, colours, ink, played frames, totals and GIF by",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: frames and tags at or above th",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "exporting the same bundle twice gives byte-identical GIF, sh",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract MIT; no code or art bundled or copied",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "rendering, export and checks run locally; no account, teleme",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "one GIF per tag plus sheet and spec shipped verbatim and has",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "colours": 4,
+      "compile_hash": "6398e7348a937a8ccb5ee24d581d970cb947edcabfb811a18e60f18ba7cb0054",
+      "source_frames": 4,
+      "taggif_ready": true,
+      "tags": 2,
+      "total_ms_max": 840
+    },
+    "findings": [
+      {
+        "code": "taggif-loose-colours",
+        "guarantee": "limits",
+        "hint": "declare a colour ceiling at or under 255 or accept the slack",
+        "message": "colour ceiling 999 exceeds the 255-colour transparent GIF palette (4 measured); a ceiling inside the palette keeps exact colours honest",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "taggif_ready": true,
+    "taggif_verified": true,
+    "text": "taggif: 0 error(s), 1 warning(s), taggif_ready=True — SHIPS\ntaggif-loose-colours [warning] colour ceiling 999 exceeds the 255-colour transparent GIF palette (4 measured); a ceiling inside the palette keeps exact colours honest",
+    "waived": [],
+    "warnings": 1
+  }
+}

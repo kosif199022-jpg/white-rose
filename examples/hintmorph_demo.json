@@ -1,0 +1,341 @@
+{
+  "capabilities": 399,
+  "hintmorph_failure": {
+    "by_code": {
+      "hintmorph-licence": 1,
+      "hintmorph-local": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hints",
+        "pinned",
+        "stretch",
+        "endpoints",
+        "frames",
+        "topology",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "hints are perimeter fractions in [0, 1) running in the same ",
+          "stage": "hints",
+          "status": "covered"
+        },
+        {
+          "note": "every hinted point shares one index in both resamples and la",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "points between two hints spread only over the matching stret",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "the first frame is the pinned source resample and the last i",
+          "stage": "endpoints",
+          "status": "covered"
+        },
+        {
+          "note": "frames ease source to target by smoothstep, one shared point",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "no frame self-intersects and no frame collapses under 35 per",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "hint count, hint and endpoint error, crossings, thinnest are",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: hints at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "morphing the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract-only; the Pen documented no host licence for the An",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "morphing and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 2,
+    "facts": {
+      "compile_hash": "f8b210c0aa573d9dc0f4a5658aacd60c5244dfe37cf49093c4f8a47905a4ff8e",
+      "frames": 9,
+      "hint_count": 5,
+      "hint_error_x10000": 0,
+      "hintmorph_ready": false
+    },
+    "findings": [
+      {
+        "code": "hintmorph-licence",
+        "guarantee": "licence",
+        "hint": "declare contract-only; no code copied",
+        "message": "licence 'MIT' is not contract-only (AniCraft/Animate shape-hints model as the Pen documented it, from scratch, no host licence recorded near the code; house pattern contract-only, host editor outside, no code copied)",
+        "severity": "error"
+      },
+      {
+        "code": "hintmorph-local",
+        "guarantee": "local",
+        "hint": "morph and check locally",
+        "message": "renderer 'cloud-hintmorph' is not local",
+        "severity": "error"
+      }
+    ],
+    "hintmorph_ready": false,
+    "hintmorph_verified": true,
+    "ok": false,
+    "text": "hintmorph: 2 error(s), 0 warning(s), hintmorph_ready=False — BLOCKED\nhintmorph-licence [error] licence 'MIT' is not contract-only (AniCraft/Animate shape-hints model as the Pen documented it, from scratch, no host licence recorded near the code; house pattern contract-only, host editor outside, no code copied)\nhintmorph-local [error] renderer 'cloud-hintmorph' is not local",
+    "waived": [],
+    "warnings": 0
+  },
+  "hintmorph_success": {
+    "by_code": {},
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hints",
+        "pinned",
+        "stretch",
+        "endpoints",
+        "frames",
+        "topology",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "hints are perimeter fractions in [0, 1) running in the same ",
+          "stage": "hints",
+          "status": "covered"
+        },
+        {
+          "note": "every hinted point shares one index in both resamples and la",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "points between two hints spread only over the matching stret",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "the first frame is the pinned source resample and the last i",
+          "stage": "endpoints",
+          "status": "covered"
+        },
+        {
+          "note": "frames ease source to target by smoothstep, one shared point",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "no frame self-intersects and no frame collapses under 35 per",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "hint count, hint and endpoint error, crossings, thinnest are",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: hints at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "morphing the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract-only; the Pen documented no host licence for the An",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "morphing and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "f8b210c0aa573d9dc0f4a5658aacd60c5244dfe37cf49093c4f8a47905a4ff8e",
+      "frames": 9,
+      "hint_count": 5,
+      "hint_error_x10000": 0,
+      "hintmorph_ready": true
+    },
+    "findings": [],
+    "hintmorph_ready": true,
+    "hintmorph_verified": true,
+    "ok": true,
+    "text": "hintmorph: 0 error(s), 0 warning(s), hintmorph_ready=True — SHIPS",
+    "waived": [],
+    "warnings": 0
+  },
+  "hintmorph_warnings": {
+    "by_code": {
+      "hintmorph-loose-hint": 1
+    },
+    "complete": true,
+    "coverage": {
+      "enforced": 12,
+      "guarantees": [
+        "hints",
+        "pinned",
+        "stretch",
+        "endpoints",
+        "frames",
+        "topology",
+        "measure",
+        "limits",
+        "deterministic",
+        "licence",
+        "local",
+        "ship"
+      ],
+      "pipeline": [
+        {
+          "note": "hints are perimeter fractions in [0, 1) running in the same ",
+          "stage": "hints",
+          "status": "covered"
+        },
+        {
+          "note": "every hinted point shares one index in both resamples and la",
+          "stage": "pinned",
+          "status": "covered"
+        },
+        {
+          "note": "points between two hints spread only over the matching stret",
+          "stage": "stretch",
+          "status": "covered"
+        },
+        {
+          "note": "the first frame is the pinned source resample and the last i",
+          "stage": "endpoints",
+          "status": "covered"
+        },
+        {
+          "note": "frames ease source to target by smoothstep, one shared point",
+          "stage": "frames",
+          "status": "covered"
+        },
+        {
+          "note": "no frame self-intersects and no frame collapses under 35 per",
+          "stage": "topology",
+          "status": "covered"
+        },
+        {
+          "note": "hint count, hint and endpoint error, crossings, thinnest are",
+          "stage": "measure",
+          "status": "covered"
+        },
+        {
+          "note": "declared limits are measured: hints at or above their floor,",
+          "stage": "limits",
+          "status": "covered"
+        },
+        {
+          "note": "morphing the same bundle twice gives byte-identical sheet an",
+          "stage": "deterministic",
+          "status": "covered"
+        },
+        {
+          "note": "contract-only; the Pen documented no host licence for the An",
+          "stage": "licence",
+          "status": "covered"
+        },
+        {
+          "note": "morphing and checks run locally; no account, telemetry or ho",
+          "stage": "local",
+          "status": "covered"
+        },
+        {
+          "note": "sheet and spec shipped verbatim and hashed; hashes recompute",
+          "stage": "ship",
+          "status": "covered"
+        }
+      ],
+      "total": 12
+    },
+    "errors": 0,
+    "facts": {
+      "compile_hash": "f8b210c0aa573d9dc0f4a5658aacd60c5244dfe37cf49093c4f8a47905a4ff8e",
+      "frames": 9,
+      "hint_count": 5,
+      "hint_error_x10000": 0,
+      "hintmorph_ready": true
+    },
+    "findings": [
+      {
+        "code": "hintmorph-loose-hint",
+        "guarantee": "limits",
+        "hint": "declare a hint-error ceiling at or under 10 or accept the slack",
+        "message": "hint-error ceiling 500 (x10000) allows over 0.1% of the diagonal of landing slack (0 measured); pinned means exact",
+        "severity": "warning"
+      }
+    ],
+    "hintmorph_ready": true,
+    "hintmorph_verified": true,
+    "ok": true,
+    "text": "hintmorph: 0 error(s), 1 warning(s), hintmorph_ready=True — SHIPS\nhintmorph-loose-hint [warning] hint-error ceiling 500 (x10000) allows over 0.1% of the diagonal of landing slack (0 measured); pinned means exact",
+    "waived": [],
+    "warnings": 1
+  },
+  "sample_application": {
+    "compile_hash": "f8b210c0aa573d9dc0f4a5658aacd60c5244dfe37cf49093c4f8a47905a4ff8e",
+    "frames": 9,
+    "hint_count": 5,
+    "hint_error_x10000": 0,
+    "outputs": {
+      "sheet": "hintmorph/moon-star_sheet.png",
+      "spec": "hintmorph/moon-star_spec.json"
+    },
+    "points": 64,
+    "title": "hintmorph-moon-star-demo"
+  },
+  "sha256": "ff91408fa99bd9c69f7dabc7f89aa34b8df64bf24737ee09f81f4b584a4c0c5a"
+}
