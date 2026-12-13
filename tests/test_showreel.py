@@ -407,7 +407,7 @@ class ShowreelRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.showreel", showreel.HANDLERS)
         self.assertIn("film.showreel", showreel.INFO)
-        self.assertEqual(len(core.HANDLERS), 394)
+        self.assertEqual(len(core.HANDLERS), 399)
         plan_dict = core.plan(
             "شوريل كود حتمي نقاط تحقق التقاط "
             "showreel deterministic checkpoints capture")
@@ -426,7 +426,7 @@ class Audit198FactoryTests(unittest.TestCase):
             delegates += src.count("return _gate_check(")
         # 169 migrated + showreel/samplecut/springseq/barcut/
         # motionstack/toonpose/shortpack bound at birth
-        self.assertEqual(bound, 224)
+        self.assertEqual(bound, 229)
         self.assertEqual(delegates, 0)
         shared = (root / "gate_report.py").read_text(
             encoding="utf-8")
