@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Check the local runtime; never download or install dependencies."""
 import sys
+# The installer prints Arabic examples even when Windows redirects stdout.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 if sys.version_info < (3,10):
     raise SystemExit("White Rose requires Python 3.10 or later")
 try:

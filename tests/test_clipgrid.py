@@ -260,7 +260,7 @@ class ClipgridRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.clipgrid", clipgrid.HANDLERS)
         self.assertIn("film.clipgrid", clipgrid.INFO)
-        self.assertEqual(len(core.HANDLERS), 407)
+        self.assertEqual(len(core.HANDLERS), 408)
         plan_dict = core.plan(
             "مصدر طويل شورتات clipgrid layouts hook policy")
         ids = [s["id"] for s in plan_dict["steps"]]

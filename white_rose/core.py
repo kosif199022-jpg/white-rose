@@ -6,6 +6,8 @@ _EXTENSIONS=(auditrisk,tbtrend,acctree,exactredraw,renderfleet,basmastamp,workfo
 _EXTENSIONS += (temporal_review,)
 from . import pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose
 _EXTENSIONS += (pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose)
+from . import local_html_capture
+_EXTENSIONS += (local_html_capture,)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:

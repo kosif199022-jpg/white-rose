@@ -45,6 +45,7 @@ OPTIONAL_PROGRAMS = {
     "lua5.4": "Fennel language layer (with the pinned Fennel profile)",
 }
 OPTIONAL_PYTHON = {
+    "playwright": "optional approved local HTML capture; existing Chromium browser required",
     "numpy": "dua_track, foil_sweep, creative_seven (requirements-optional.txt)",
     "pyxel": "pixel drawing (requirements/pyxel-3.0.6.lock)",
     "librosa": "audio features (runtime_profiles/librosa)",
