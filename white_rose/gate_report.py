@@ -236,7 +236,13 @@ def gate_num_finite_named(value, what):
             or not isinstance(value, (int, float)):
         raise ValueError(
             "%s must be a finite number" % what)
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError:
+        # Huge int (pen bea5ab4): refuse like inf/nan
+        # instead of leaking OverflowError.
+        raise ValueError(
+            "%s must be a finite number" % what)
     if not _math.isfinite(number):
         raise ValueError(
             "%s must be a finite number" % what)
