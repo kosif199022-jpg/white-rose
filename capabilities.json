@@ -2,7 +2,7 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 407,
+ "count": 408,
  "groups": {
   "audio": 7,
   "audit": 16,
@@ -19,7 +19,7 @@
   "physics": 1,
   "prompt": 4,
   "reader": 4,
-  "render": 15,
+  "render": 16,
   "rig": 3,
   "text": 15,
   "think": 9,
@@ -62,6 +62,7 @@
    "lua5.4": "Fennel language layer (with the pinned Fennel profile)"
   },
   "optional_python": {
+   "playwright": "optional approved local HTML capture; existing Chromium browser required",
    "numpy": "dua_track, foil_sweep, creative_seven (requirements-optional.txt)",
    "pyxel": "pixel drawing (requirements/pyxel-3.0.6.lock)",
    "librosa": "audio features (runtime_profiles/librosa)"
@@ -4966,7 +4967,7 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_black_rose.py",
-   "sample_output": null
+   "sample_output": "examples/black_rose_demo.json"
   },
   {
    "id": "think.request_router_gate",
@@ -4978,6 +4979,18 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_black_rose.py",
+   "sample_output": "examples/black_rose_demo.json"
+  },
+  {
+   "id": "render.local_html_capture",
+   "group": "render",
+   "module": "white_rose.local_html_capture",
+   "purpose": "التقاط HTML محلي موثوق بإذن صريح وبصمة المصدر إلى PNG وفيديو اختياري مع تحقق الإطارات؛ لا تثبيت أو رفع أو تشغيل تلقائي",
+   "inputs": "approved=true, source (absolute path), source_sha256, output (new absolute directory), width?, height?, fps?, frames?, encode?",
+   "doc": "Capture explicitly approved trusted local HTML, never arbitrary untrusted input.\n\nThe caller must obtain real owner approval before invoking the renderer.\nApproval plus exact file hash is required; no automatic execution or installation.\nLocal browser only; not a security sandbox. New output directory only.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_local_html_capture.py",
    "sample_output": null
   }
  ]

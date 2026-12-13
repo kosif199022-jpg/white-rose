@@ -469,7 +469,7 @@ class PixstackRegistryTests(unittest.TestCase):
         self.assertEqual(pixstack.CAPABILITY,
                          "film.pixstack")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 407)
+        self.assertEqual(len(core.HANDLERS), 408)
         self.assertIn("film.pixstack", core.HANDLERS)
 
     def test_factory_binding(self):

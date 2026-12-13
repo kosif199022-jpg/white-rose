@@ -362,7 +362,7 @@ class SemapixRegistryTests(unittest.TestCase):
         self.assertEqual(semapix.CAPABILITY,
                          "film.semapix")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 407)
+        self.assertEqual(len(core.HANDLERS), 408)
         self.assertIn("film.semapix", core.HANDLERS)
 
     def test_factory_binding(self):
