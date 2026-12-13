@@ -482,7 +482,7 @@ class RegistryTests(unittest.TestCase):
     def test_registered_159(self):
         ids = {c["id"] for c in core.capabilities()}
         self.assertIn("film.penfill", ids)
-        self.assertEqual(len(core.HANDLERS), 394)
+        self.assertEqual(len(core.HANDLERS), 399)
 
     def test_handler_hatch_mode(self):
         out = core.execute("film.penfill", {

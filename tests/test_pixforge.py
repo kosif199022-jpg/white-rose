@@ -382,7 +382,7 @@ class PixforgeRegistryTests(unittest.TestCase):
         self.assertIn("film.pixforge", pixforge.INFO)
         self.assertEqual(pixforge.CAPABILITY, "film.pixforge")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 394)
+        self.assertEqual(len(core.HANDLERS), 399)
         self.assertIn("film.pixforge", core.HANDLERS)
 
     def test_factory_binding(self):
