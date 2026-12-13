@@ -14,7 +14,7 @@ def music():
  pyxel.nseed(71)
  # Coherent wind and sea modulation at 96 Hz, interpolated to 48 kHz.
  swell=np.interp(t,np.arange(1009)/96,[pyxel.noise(i*.057,.43,.86) for i in range(1009)])
- y=.037*air+.12*low+(.12*foam+.35*low)*(1+.68*swell)*exp(-((t-4.37)/.24)**2)
+ y=.037*air+.12*low+(.12*foam+.35*low)*(1+.68*swell)*np.exp(-((t-4.37)/.24)**2)
  pi=np.pi;sin=np.sin;exp=np.exp
  for n in range(21):
   d=np.maximum(0,t-.5*n)
