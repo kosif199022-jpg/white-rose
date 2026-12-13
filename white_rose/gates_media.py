@@ -1196,8 +1196,13 @@ _NUMBER_RE = re.compile(r"-?\d+\.\d+|-?\d+\.|-?\.\d+")
 def _round_numbers(text, precision):
     def repl(match):
         value = round(float(match.group(0)), precision)
-        out = ("%.*f" % (precision, value)).rstrip("0").rstrip(".")
-        return out if out not in ("-0", "") else "0"
+        out = "%.*f" % (precision, value)
+        # Strip trailing zeros only after a decimal point: at
+        # precision 0 an unconditional rstrip would eat integer
+        # zeros (10 -> "1") and turn -0 into a bare "-".
+        if "." in out:
+            out = out.rstrip("0").rstrip(".")
+        return out if out not in ("-0", "", "-") else "0"
     return _NUMBER_RE.sub(repl, text)
 
 
