@@ -372,6 +372,21 @@ class SvgExportTests(unittest.TestCase):
         # stroke-width لا تُبتلع كـ width
         self.assertIn('stroke-width="2.5000"', out)
 
+    def test_precision_zero_keeps_integer_zeros(self):
+        # Regression (pen run304): precision 0 must not eat integer
+        # zeros (10.0 -> "1") or emit a bare "-" for -0.4.
+        out = gm.optimize_svg(
+            '<svg viewBox="0 0 100 100">'
+            '<rect x="10.0" y="100.0" width="20.0" height="5.0"/>'
+            '<path d="M -10.0 -0.4 L 0.0 20.5"/></svg>', 0)
+        self.assertIn('x="10"', out)
+        self.assertIn('y="100"', out)
+        self.assertIn('width="20"', out)
+        self.assertIn('d="M -10 0 L 0 20"', out)
+        r = gm.svg_export({"svg": SVG, "precision": 0})
+        self.assertIn('width="100"', r["optimized_svg"])
+        self.assertIn('d="M 10 21 L 80 91"', r["optimized_svg"])
+
     def test_already_minimal_warns_or_blocks(self):
         tiny = ('<svg viewBox="0 0 10 10">'
                 '<rect id="a" width="10" height="10"/></svg>')
