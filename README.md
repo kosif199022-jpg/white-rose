@@ -4033,3 +4033,23 @@ aldegad/sprite-gen وisabellagreco1997/sprite-forge
 التثبيت المرشحة `b1fdce1` لا تُثبَّت قبل
 الرفع. المضيف Pivxel/Pivxel عقد فقط (MIT
 كما دوّنها القلم، لا كود ولا رسم منسوخ).
+
+دلتا القلم حتى `ceb2b2c` بعد `b1fdce1` (dedup
+runs 276–280: طيّ `_list`/`_unlink` و`_str`/
+`_path_like`/`_local_file` و`_rgba` و`_png`
+و`_decimate`/`_entropy` في وحدات مشتركة عند
+القلم) تدقيقات داخلية بلا قدرة جديدة ومكافئها
+في الوردة `gate_report.py`/`core.py` المشتركان؛
+وإصلاح `_num` للأعداد الصحيحة الضخمة
+(`bea5ab4`) نُقل فعليًا: `gate_num_finite_named`
+يرفضها بـ `ValueError` بدل تسريب
+`OverflowError`، باختبار. المسجل يبقى 399 قدرة
+ونقطة التثبيت المرشحة `ceb2b2c` لا تُثبَّت قبل
+الرفع. وruns 281–284 (`_pack` dedup batch1
+حتى `8024176` ومرآة batch2 للمهارة `cd73ffc`
+و`_sha` dedup run284 حتى `b2aa5fb`) هبطت
+أثناء الدفعة وهي dedup داخلي بلا قدرة
+جديدة، ومكافئ `_sha` في الوردة `gate_hash`
+في `gate_report.py` المشترك (canonical JSON
+sha256) فلا churn؛ نقطة التثبيت المرشحة
+`b2aa5fb` لا تُثبَّت قبل الرفع.
