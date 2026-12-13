@@ -490,7 +490,7 @@ class XsheetRegistryTests(unittest.TestCase):
         self.assertIn("film.xsheet", xsheet.HANDLERS)
         self.assertIn("film.xsheet", xsheet.INFO)
         if "film.xsheet" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 408)
+            self.assertEqual(len(core.HANDLERS), 411)
             plan = core.plan(
                 "ورقة تعريض طبقات مقاطع رسوم ثبات "
                 "xsheet exposure sheet layers segments "

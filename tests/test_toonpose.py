@@ -349,7 +349,7 @@ class ToonposeRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.toonpose", toonpose.HANDLERS)
         self.assertIn("film.toonpose", toonpose.INFO)
-        self.assertEqual(len(core.HANDLERS), 408)
+        self.assertEqual(len(core.HANDLERS), 411)
         plan_dict = core.plan(
             "وضعية كرتون حتمية toonpose rig ik squash")
         ids = [s["id"] for s in plan_dict["steps"]]

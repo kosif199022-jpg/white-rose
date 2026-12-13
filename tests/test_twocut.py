@@ -235,7 +235,7 @@ class TwocutRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.twocut", twocut.HANDLERS)
         self.assertIn("film.twocut", twocut.INFO)
-        self.assertEqual(len(core.HANDLERS), 408)
+        self.assertEqual(len(core.HANDLERS), 411)
         plan_dict = core.plan(
             "موجز واحد قصتين twocut contrast styles")
         ids = [s["id"] for s in plan_dict["steps"]]
