@@ -325,7 +325,7 @@ class SnapforgeRegistryTests(unittest.TestCase):
         self.assertEqual(snapforge.CAPABILITY,
                          "film.snapforge")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 389)
+        self.assertEqual(len(core.HANDLERS), 394)
         self.assertIn("film.snapforge", core.HANDLERS)
 
     def test_factory_binding(self):

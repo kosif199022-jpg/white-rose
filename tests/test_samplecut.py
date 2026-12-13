@@ -422,7 +422,7 @@ class SamplecutRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.samplecut", samplecut.HANDLERS)
         self.assertIn("film.samplecut", samplecut.INFO)
-        self.assertEqual(len(core.HANDLERS), 389)
+        self.assertEqual(len(core.HANDLERS), 394)
         plan_dict = core.plan('عيّنة إعدادات مؤكدة OCR samplecut editonny sample first')
         ids = [s["id"] for s in plan_dict["steps"]]
         self.assertIn("film.samplecut", ids)

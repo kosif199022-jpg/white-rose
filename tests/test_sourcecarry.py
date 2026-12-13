@@ -391,7 +391,7 @@ class SourcecarryRegistryTests(unittest.TestCase):
         self.assertIn("film.sourcecarry",
                       sourcecarry.HANDLERS)
         self.assertIn("film.sourcecarry", sourcecarry.INFO)
-        self.assertEqual(len(core.HANDLERS), 389)
+        self.assertEqual(len(core.HANDLERS), 394)
         plan_dict = core.plan(
             "ما فقده المخرج sourcecarry مجرى ساقط")
         ids = [s["id"] for s in plan_dict["steps"]]
