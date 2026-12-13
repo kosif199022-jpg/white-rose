@@ -2,7 +2,7 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 408,
+ "count": 411,
  "groups": {
   "audio": 7,
   "audit": 16,
@@ -15,7 +15,7 @@
   "jp": 2,
   "look": 10,
   "media": 1,
-  "motion": 13,
+  "motion": 14,
   "physics": 1,
   "prompt": 4,
   "reader": 4,
@@ -26,7 +26,7 @@
   "three": 1,
   "tools": 1,
   "video": 1,
-  "visual": 21
+  "visual": 23
  },
  "rules": "AGENTS.md",
  "agent_guide": "docs/AI-AGENT-GUIDE.md",
@@ -4991,6 +4991,42 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": "tests/test_local_html_capture.py",
+   "sample_output": null
+  },
+  {
+   "id": "visual.action_line",
+   "group": "visual",
+   "module": "white_rose.drawing_dynamics",
+   "purpose": "رسم خط حركة C أو S وقياس تغيرات الانحناء وإخراج SVG",
+   "inputs": "kind?, width?, height?, samples?, bend?",
+   "doc": "Build a C or S action line and measure discrete signed curvature.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_drawing_dynamics.py",
+   "sample_output": null
+  },
+  {
+   "id": "motion.area_preserving_squash",
+   "group": "motion",
+   "module": "white_rose.drawing_dynamics",
+   "purpose": "تحريك الانضغاط والاستطالة مع حفظ مساحة الشكل ثنائي الأبعاد وتثبيت نسب ملامحه",
+   "inputs": "radius_x?, radius_y?, frames?, peak_stretch?, features?",
+   "doc": "Animate an ellipse and attached feature coordinates with conserved 2D area.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_drawing_dynamics.py",
+   "sample_output": null
+  },
+  {
+   "id": "visual.value_sphere",
+   "group": "visual",
+   "module": "white_rose.drawing_dynamics",
+   "purpose": "رسم كرة ضوئية بقيم الظل والإضاءة قبل اللون وإخراج PNG أصلي",
+   "inputs": "size?, rgb?, light?, ambient?",
+   "doc": "Render a value-first Lambertian sphere as an original RGB PNG.",
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_drawing_dynamics.py",
    "sample_output": null
   }
  ]

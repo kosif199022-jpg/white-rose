@@ -7,7 +7,8 @@ _EXTENSIONS += (temporal_review,)
 from . import pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose
 _EXTENSIONS += (pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose)
 from . import local_html_capture
-_EXTENSIONS += (local_html_capture,)
+from . import drawing_dynamics
+_EXTENSIONS += (local_html_capture, drawing_dynamics)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -792,6 +793,12 @@ def plan(task, available=None):
         add("film.cinema_shot","بريف لقطة سينمائية وفحص قواعد البيت قبل الرندر.")
         add("film.shot_sheet","جدول لقطات مجدول إطارًا إطارًا بفحص المجموع والرسومات.")
         add("film.sprite_manifest","مانيفست سبرايت مجمّع ومفحوص قبل الاستخدام.")
+    if anyof("gesture انحناء إيماءة action_line"):
+        add("visual.action_line","ارسم خط الحركة وقس الانحناء.")
+    if anyof("squash استطالة انضغاط"):
+        add("motion.area_preserving_squash","حافظ على مساحة الشكل أثناء التشوه.")
+    if anyof("sphere كرة تظليل"):
+        add("visual.value_sphere","ابدأ بدراسة القيمة الضوئية قبل اللون.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,

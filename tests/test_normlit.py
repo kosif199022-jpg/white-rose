@@ -399,7 +399,7 @@ class NormlitRegistryTests(unittest.TestCase):
         self.assertIn("film.normlit", normlit.INFO)
         self.assertEqual(normlit.CAPABILITY, "film.normlit")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 408)
+        self.assertEqual(len(core.HANDLERS), 411)
         self.assertIn("film.normlit", core.HANDLERS)
 
     def test_factory_binding(self):

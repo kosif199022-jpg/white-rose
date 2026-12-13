@@ -624,7 +624,7 @@ class CoeditRegistryTests(unittest.TestCase):
         self.assertIn("film.coedit", coedit.HANDLERS)
         self.assertIn("film.coedit", coedit.INFO)
         if "film.coedit" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 408)
+            self.assertEqual(len(core.HANDLERS), 411)
             plan_dict = core.plan(
                 "تحرير مشترك إنسان وكيل سجل أفعال "
                 "سجل عمليات سلسلة بصمات coedit "
