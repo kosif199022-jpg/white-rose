@@ -346,7 +346,7 @@ class ShortpackRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.shortpack", shortpack.HANDLERS)
         self.assertIn("film.shortpack", shortpack.INFO)
-        self.assertEqual(len(core.HANDLERS), 411)
+        self.assertEqual(len(core.HANDLERS), 412)
         plan_dict = core.plan(
             "استوديو شورت shortpack hooks outliers srt")
         ids = [s["id"] for s in plan_dict["steps"]]

@@ -297,7 +297,7 @@ class PoseguideGateTests(unittest.TestCase):
 class PoseguideRegistrationTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.poseguide", core.HANDLERS)
-        self.assertEqual(len(core.HANDLERS), 411)
+        self.assertEqual(len(core.HANDLERS), 412)
 
     def test_measure_mode(self):
         payload = bundle()

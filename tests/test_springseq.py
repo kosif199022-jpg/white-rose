@@ -428,7 +428,7 @@ class SpringseqRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.springseq", springseq.HANDLERS)
         self.assertIn("film.springseq", springseq.INFO)
-        self.assertEqual(len(core.HANDLERS), 411)
+        self.assertEqual(len(core.HANDLERS), 412)
         plan_dict = core.plan('نوابض كوريغرافيا springseq remotion spring choreography')
         ids = [s["id"] for s in plan_dict["steps"]]
         self.assertIn("film.springseq", ids)

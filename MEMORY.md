@@ -373,3 +373,8 @@ OpenCV 4.11.0 وFFmpeg فحصا 312 إطارًا و13 ثانية عند 24 إط�
 ### طريقة إضافة قيد
 
 أضف فوق آخر قيد التاريخ والهدف، الحالة، ما جُرّب ولماذا، الملفات والإصدارات، نتيجة الاختبار ومصدرها، الفشل والإصلاح، ما بقي وخطوة الاستئناف. اربط التصحيح بالقيد السابق. لا تنقل وسائط أو أسرارًا أو بيانات شخصية.
+
+
+### 2026-12-13: Living Pen paper surface
+
+Native procedural paper texture and pigment mobility map: 412 registry IDs, all prior 411 retained. See docs/LIVING-PEN-PAPER-SURFACE.md for evidence and limitations.
