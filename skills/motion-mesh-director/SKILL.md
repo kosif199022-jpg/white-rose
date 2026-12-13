@@ -1,11 +1,23 @@
 ---
 name: motion-mesh-director
-description: Direct fantasy action triptychs (مواجهات خيالية) with timed impacts and synthesized audio. Build, animate, or replace shots in code-driven 2.5D projected textured-mesh films using a C++17 perspective-correct rasterizer, deterministic SHA-256-locked motion curves, physics-based spray/contact effects, two-joint finger chains (IK + springs), visibility-aware finger skin weights, FABRIK chains and Verlet hair/scarf strands, ground lock against moving plates, bit-exact audio, and strict cadence/temporal Director QA with contact sheets, plus contact-slip, second-angle, 3D-proxy clearance, flash-rate and seek-determinism gates and an HTML event board. Use when the user asks to animate 2D artwork or stills into 2.5D video, replace a shot in an existing clip while keeping original audio, rig facial/body motion on textured meshes, or run cadence, temporal cut, contact, clearance and motion QA on rendered animation (فيلم 2.5D، تحريك شبكة خامات، استبدال لقطة، فحص جودة الحركة والإطارات، طرد من السما، ستورمباوند).
+description: Render real 3D battles with Blender or direct fantasy action triptychs (مواجهات خيالية) with timed impacts and synthesized audio. Build, animate, or replace shots in code-driven 2.5D projected textured-mesh films using a C++17 perspective-correct rasterizer, deterministic SHA-256-locked motion curves, physics-based spray/contact effects, two-joint finger chains (IK + springs), visibility-aware finger skin weights, FABRIK chains and Verlet hair/scarf strands, ground lock against moving plates, bit-exact audio, and strict cadence/temporal Director QA with contact sheets, plus contact-slip, second-angle, 3D-proxy clearance, flash-rate and seek-determinism gates and an HTML event board. Use when the user asks to animate 2D artwork or stills into 2.5D video, replace a shot in an existing clip while keeping original audio, rig facial/body motion on textured meshes, or run cadence, temporal cut, contact, clearance and motion QA on rendered animation (فيلم 2.5D، تحريك شبكة خامات، استبدال لقطة، فحص جودة الحركة والإطارات، طرد من السما، ستورمباوند).
 ---
 
 # Motion Mesh Director
 
 Build reproducible 2.5D projected textured-mesh animation and shot-replacement pipelines with deterministic motion curves, C++17 perspective-correct rasterization, bit-exact audio preservation, and fail-closed Director QA.
+
+## Blender 3D • مواجهات ثلاثية الأبعاد
+
+إذا طلب المستخدم مجسمات أو حركة فعلية فاختر scripts/arena3d بدل مسار الخامات. يخص وصف 2.5D أدناه المسار القديم فقط. استخدم Blender 4.3.2 وCycles على المعالج وFFmpeg وFFprobe وPython 3.12 مع numpy 2.3.5 وscipy 1.17.0 وopencv-python-headless 5.1.0.95 وpyxel 3.0.6. شغل من مجلد إخراج فارغ مع تفعيل البيئة.
+
+```sh
+sh "$ROOT/scripts/arena3d/build.sh"
+```
+
+عدّل المجسمات والحركة في arena.py. استخدم cameras.py لإضافة منظور عكسي وآخر واسع، ثم insert.py لمشهد قفزة الحوت واقتراب الأسد. افتح Arena-3D.blend واضغط مسافة للتشغيل. راجع 49 و133 و217 من زاويتين باستخدام angles.py. يتحقق من العظام وتغيّر مواضعها ويكتب geometry.json. يجمع finish.py الإطارات بعد تقليل التشويش ويولّد صوتاً أصلياً ويكتب Angles.jpg. راجع audit.json بعد التصدير.
+
+المشهد مستقل ومبني هندسيًا بلا صور خارجية. ثماني عظام منفردة للأطراف وتحويلات للأجزاء الأخرى. التوقيت مضبوط يدويًا، فلا تستنتج محاكاة تصادم أو استعادة ثلاثية الأبعاد للوجه. غيّر مواضع الملامح وتناسب الجسم من الكود وفق المرجع. افحص تلاقي اليد والخصم من كاميرتين قبل اعتماد كل تعديل.
 
 ## When to Use
 
