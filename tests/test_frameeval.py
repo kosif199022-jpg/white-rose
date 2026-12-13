@@ -496,7 +496,7 @@ class FrameevalRegistryTests(unittest.TestCase):
         self.assertIn("film.frameeval",
                       frameeval.INFO)
         if "film.frameeval" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 394)
+            self.assertEqual(len(core.HANDLERS), 399)
             plan = core.plan(
                 "تقييم إطار طبقات إطارات مفتاحية "
                 "تخفيف قناع مقنّعة دليل مجس مرئي "
