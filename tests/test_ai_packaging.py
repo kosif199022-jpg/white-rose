@@ -110,6 +110,19 @@ class McpTests(unittest.TestCase):
         self.assertEqual(json.loads(ran["content"][0]["text"])["status"], "executed_unreviewed")
 
 
+class WindowsEncodingTests(unittest.TestCase):
+    def test_redirected_arabic_output_uses_utf8(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+        install = subprocess.run([sys.executable, "install.py"], cwd=ROOT,
+                                 env=env, capture_output=True, timeout=120)
+        self.assertEqual(install.returncode, 0, install.stderr)
+        self.assertIn("\u0627\u0639\u0645\u0644", install.stdout.decode("utf-8"))
+        listing = subprocess.run([sys.executable, "-m", "white_rose", "capabilities"],
+                                 cwd=ROOT, env=env, capture_output=True, timeout=120)
+        self.assertEqual(listing.returncode, 0, listing.stderr)
+        self.assertEqual(len(json.loads(listing.stdout.decode("utf-8"))), len(core.HANDLERS))
+
+
 class ReleaseArchiveTests(unittest.TestCase):
     def test_archive_runs_from_a_clean_folder(self):
         sys.path.insert(0, str(ROOT / "tools"))

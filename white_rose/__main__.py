@@ -7,6 +7,11 @@ from . import agent_index, core
 
 
 def main():
+    # CLI JSON is UTF-8 on every platform, including redirected Windows pipes.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
     p=argparse.ArgumentParser(prog="white_rose")
     sub=p.add_subparsers(dest="mode",required=True)
     sub.add_parser("capabilities")
