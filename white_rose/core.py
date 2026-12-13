@@ -4,8 +4,8 @@ from . import auditrisk,tbtrend,acctree,exactredraw,renderfleet,basmastamp,workf
 
 _EXTENSIONS=(auditrisk,tbtrend,acctree,exactredraw,renderfleet,basmastamp,workforceprobe,directplan,skillgraph,msgqueue,book_rules,htmltl,motionpack,truedoc,coedit,txedit,leasecut,fcpbridge,edljson,movelib,soundcut,showreel,samplecut,springseq,barcut,motionstack,toonpose,shortpack,flipbook,sourcecarry,twocut,clipgrid,clipchat,seamstack,stagegate,lanequeue,shipflow,skillroute,stylecut,subloom,shotstack,layerrig,conformrig,silkmesh,gxinspect,twogate,meshdirector,comicdrama,hubboard,wordsect,packcheck,layoutaudit,sourcefreeze,frameclock,scenetype,onepage,sketchloop,noteforge,weftcut,glyphflip,clayset,clayscript,tweenflow,tiltstage,partpose,patchsmith,snapforge,semapix,atlaspack,gridpix,capsuleclaim,tile47,pixforge,normlit,sheetstage,turnwarp,poselib,nineslice,hintmorph,pixstack,rowsheet,taggif,adplan,mockedit,talkhead,stagetime,editrun,bestcut,cutlist,tackdiff,threegate,beatgrid,mathtrack,isostory,actlock,keeplist,liveface,scrubqa,toontime,rigbridge,frameeval,codeframe,flabridge,beatweave,assetgrid,boardtable,axisline,boardclock,revdeck,stepbill,contmem,slatelog,scriptbreak,moviebarcode,shootcal,xsheet,gitboard,motionenergy,eventsfx,reelcue,stripboard,foleychamber,camdirector,blockingroom,claudepxl,bonedry,blockout,lensblock,onianvil,spookygroup,storycanvas,pincel,gridforge,cinedeck,pixvec,layerforge,framecap,vecavatar,wordsync,voiceprof,narrsync,bisub,subdub,tooncraft,inkstudio,textzoom,cursorloop,undostack,talkingcut,silencecut,winfollow,suggestzoom,clickcluster,lookspring,camkey,a11ytarget,edgesettle,activeregion,springseg,clickblock,settlezoom,elemzoom,caretzoom,tracklay,springcam,focuszone,recordly,openscreen,autokast,demoreel,aidemo,animatic,demostudio,vertfilm,liveboard,algostory,coordgrid,flowdesc,gridinspect,readback,snaplook,particles,stylecard,manimscene,pixelfx,audiofeat,shotcraft,blendermcp,rapier,feedback,scatter,poseguide,brushstudio,paintback,cosprite,inklayer,egwhisper,metroasr,tinyvoca,deadcode,cohereasr,ctcdecode,jaisasr,keylib,fusealign,darija,snapwords,pgrid,subalign,phonepost,g2plattice,strokeir,glyphmorph,penfill,retake,doodla,foldkey,arabic_fold,kinetic_text,text_on_path,lyric_anchor,vad_gate,word_caption,wordcaps,rawi,fontstack,phoneme_timing,handtime,codeswitch,notation,cueseg,diactag,avsync,shapeoracle,auto_grade,grade_lut,arabic_spelling,caption_qa,font_qa,gates_cue_cinema,gates_sheet_sprite,drawing_craft,film_scenes,gates_delivery,gates_media,gates_morph,gates_motion,gates_story,advisor,approval_board,arabic_copy,arabic_justify,audit_controls,beat_map,bg_rotation,cap_pack,character_camera,coa_map,collision,delivery_check,director,drawing,evidence_bundle,export_hd,film_plan,film_qa,film_render,font_match,font_metrics,fts_index,html_report,ink_sim,job_retry,kinetic_words,layers,look,look_grade,lrc,lyric_layout,materiality,media_manifest,montage,motion_craft,pdf_text,period_close,permission_log,production,promo_mj,reader,reencode,reel_assemble,reel_render,render_tools,rig_motion,scene_history,shot_analysis,shot_board,template_catalog,video_analysis,wave_align,walk_cycle,whiteboard_paint,word_track,filmstyles,blender_connect,languages)
 _EXTENSIONS += (temporal_review,)
-from . import pathtrace,bpyscene,meshkit,notan,procedural,jpkit
-_EXTENSIONS += (pathtrace,bpyscene,meshkit,notan,procedural,jpkit)
+from . import pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose
+_EXTENSIONS += (pathtrace,bpyscene,meshkit,notan,procedural,jpkit,owner_pack,black_rose)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -301,6 +301,21 @@ def plan(task, available=None):
         add("film.rawi","بوابة نموذج الكلام المثبّت: مراجعة وهاش ورخصة ولهجة وإفصاح صوت اصطناعي قبل تنزيل أي وزن.")
     if anyof("مكدس خطوط بدائل خط سقوط خط توفو عنقود تشكيل fontstack fallback tofu cluster"):
         add("film.fontstack","بوابة مكدّس الخطوط البديلة: حلّ العناقيد كاملة ضد النصوص واحكم على التوفو والتشكيل وحصة البدائل قبل الشحن.")
+    if anyof("خط خطوط إعادة كتابة حبر iou font rewrite"):
+        add("text.font_rewrite_gate","اكتب من جديد بخط حقيقي وقس ارتفاع الحبر وIoU.")
+        add("text.font_pack_registry","سجل أدوار حزمة الخطوط المفتوحة وتراخيصها.")
+    if anyof("دعاء ريل dua intake"):
+        add("film.dua_intake_gate","صنف مصادر ريل الدعاء وافحص ثوابت التسليم.")
+    if anyof("أدوات توصيل دكتور toolchain doctor connect"):
+        add("tools.toolchain_doctor","احكم على فحوصات كل الأدوات والمهارات واللابتوب.")
+    if anyof("مهارات خارجية تثبيت external skill intake"):
+        add("think.external_skill_intake","لا تثبيت قبل المصدر والترخيص وموافقة المالك.")
+    if anyof("كشف حساب تدقيق رصيد جاري مكرر statement audit black rose وردة سوداء"):
+        add("finance.statement_audit_gate","دقق كشف الحساب: رصيد جاري ومكرر وتواريخ ومبالغ شاذة.")
+    if anyof("توجيه طلب مستوى جهد router effort وردة سوداء"):
+        add("think.request_router_gate","صنف الطلب سريع/روتيني/تحليل/كتابة ثقيلة.")
+    if anyof("طرد عاصفة starparcel stormbound cadence"):
+        add("film.parcel_qa_gate","افحص إيقاع الإطارات والذيل الأسود والفلاش.")
     if anyof("فونيم فونيمات منطوق نطق تشكيل توقيت نطق phoneme spoken vocalised"):
         add("film.phoneme_timing","بوابة توقيت الفونيمات: حوّل النص المشكول لصورة منطوقة موقّتة واحكم على التشكيل والمجهول والمعدل واللهجة قبل الشحن.")
     if anyof("يدوي توقيت يدوي كتابة فوق دمج توقيت إعادة محاذاة handtime hand timed retime overwrite"):

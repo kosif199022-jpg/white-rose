@@ -133,7 +133,10 @@ def edit(project_path, output, *, pulse=None):
     with tempfile.TemporaryDirectory(prefix=".white-rose-",dir=output.parent) as temp:
         temp=Path(temp)
         common=["-hide_banner","-loglevel","error","-nostdin","-nostats","-filter_threads","1","-filter_complex_threads","1"]
-        encoding=["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-threads","2"]
+        # Single-threaded encode: multi-threaded x264 produced differing
+        # bitstreams for identical input under load, breaking the
+        # video-preservation guarantee audio mastering relies on.
+        encoding=["-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-threads","1"]
         for i,(src,start,frames,hold) in enumerate(cuts):
             target=temp/f"piece{i:03}.mp4"
             look_filter=""
