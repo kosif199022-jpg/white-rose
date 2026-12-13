@@ -484,7 +484,7 @@ class RowsheetRegistryTests(unittest.TestCase):
         self.assertIn("rowsheet_plan",
                       rowsheet.rowsheet_check.__doc__)
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 399)
+        self.assertEqual(len(core.HANDLERS), 407)
         self.assertIn("film.rowsheet", core.HANDLERS)
 
     def test_demo_file_hash(self):

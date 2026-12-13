@@ -446,7 +446,7 @@ class HintmorphRegistryTests(unittest.TestCase):
         self.assertEqual(hintmorph.CAPABILITY,
                          "film.hintmorph")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 399)
+        self.assertEqual(len(core.HANDLERS), 407)
         self.assertIn("film.hintmorph", core.HANDLERS)
 
     def test_factory_binding(self):
