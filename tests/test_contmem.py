@@ -543,7 +543,7 @@ class ContmemRegistryTests(unittest.TestCase):
         self.assertIn("film.contmem", contmem.HANDLERS)
         self.assertIn("film.contmem", contmem.INFO)
         if "film.contmem" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 389)
+            self.assertEqual(len(core.HANDLERS), 394)
             plan = core.plan(
                 "ذاكرة استمرارية إنتاج مراجع خصائص "
                 "مؤكدة قواعد تصحيح مراقب مطابقة مطالبة "
