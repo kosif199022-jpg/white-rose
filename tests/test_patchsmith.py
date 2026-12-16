@@ -323,7 +323,7 @@ class PatchsmithRegistryTests(unittest.TestCase):
         self.assertEqual(patchsmith.CAPABILITY,
                          "film.patchsmith")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 412)
+        self.assertEqual(len(core.HANDLERS), 418)
         self.assertIn("film.patchsmith", core.HANDLERS)
 
     def test_factory_binding(self):

@@ -6,3 +6,6 @@ white_rose_plan, white_rose_describe, white_rose_run).
 
 @AGENTS.md
 @docs/AI-AGENT-GUIDE.md
+
+Before an important task (film, reel, new capability, release) run the four questions in
+`skills/ask-bigger/SKILL.md`; skip them for chat and one-line edits.

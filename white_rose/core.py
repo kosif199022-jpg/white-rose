@@ -10,6 +10,8 @@ from . import local_html_capture
 from . import drawing_dynamics
 from . import paper_surface
 _EXTENSIONS += (local_html_capture, drawing_dynamics, paper_surface)
+from . import pen_optics, acting_beats, spectral_grain, constellation
+_EXTENSIONS += (pen_optics, acting_beats, spectral_grain, constellation)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -802,6 +804,16 @@ def plan(task, available=None):
         add("visual.value_sphere","ابدأ بدراسة القيمة الضوئية قبل اللون.")
     if anyof("procedural paper texture paper_surface washi parchment ورق ملمس"):
         add("visual.procedural_paper_surface","Generate a seeded paper surface and pigment mobility map.")
+    if anyof("فرينل انعكاس زجاج ماء مبلول مطر مصباح ضباب fresnel optics reflection wet puddle lamp fog glow"):
+        add("look.optics_fresnel","احسب الانعكاس بفرينل وتناقص الضوء قبل قرار الإضاءة.")
+        add("visual.wet_reflection","انعكاس الشارع المبلول بوزن زاوية النظر.")
+        add("visual.lamp_glow","هالة المصباح في الضباب بالمربع العكسي وبير-لامبرت.")
+    if anyof("نظرة رمشة تمثيل عين gaze blink acting look"):
+        add("motion.acting_beats","رمشة تخفي انتقال العين ثم ثبات، على نبض دقيق.")
+    if anyof("ملمس ورق حبيبات قماش grain spectral canvas"):
+        add("visual.spectral_grain","ملمس بطيف محدد يُقاس ميله على الناتج.")
+    if anyof("نجوم نجمة دعاء نجمي constellation star dua"):
+        add("film.constellation_timeline","افحص خط زمن الريل النجمي قبل الرندر.")
     if not selected:
         add("think.retrieve_rules","راجع المواد المعتمدة للعثور على نقطة بداية. هذه ليست إجابة تلقائية.")
     return {"task":task,"type":"plan_only","steps":selected,

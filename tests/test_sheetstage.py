@@ -418,7 +418,7 @@ class SheetstageRegistryTests(unittest.TestCase):
         self.assertEqual(sheetstage.CAPABILITY,
                          "film.sheetstage")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 412)
+        self.assertEqual(len(core.HANDLERS), 418)
         self.assertIn("film.sheetstage", core.HANDLERS)
 
     def test_factory_binding(self):
