@@ -2,11 +2,12 @@
  "schema": "white-rose.capabilities/1",
  "name": "white-rose",
  "version": "0.6.20",
- "count": 418,
+ "count": 419,
  "groups": {
   "audio": 7,
   "audit": 16,
   "blender": 1,
+  "design": 1,
   "direct": 22,
   "edit": 21,
   "film": 238,
@@ -5111,6 +5112,18 @@
    "status": "implemented_unverified",
    "external_calls": false,
    "payload_examples": null,
+   "sample_output": null
+  },
+  {
+   "id": "design.slop_audit",
+   "group": "design",
+   "module": "white_rose.slop_audit",
+   "purpose": "فحص علامات الواجهة المولّدة بالذكاء الاصطناعي في HTML/CSS/Tailwind (تدرج بنفسجي، نص متدرج، توهج، إيموجي أيقونات، كلام دعائي، حركة نابضة) مع قواعد العربية وRTL، بالسطر والإصلاح (مقتبس من unslop، CC BY 4.0)",
+   "inputs": "source, max_per_sign?",
+   "doc": null,
+   "status": "implemented_unverified",
+   "external_calls": false,
+   "payload_examples": "tests/test_slop_audit.py",
    "sample_output": null
   }
  ]

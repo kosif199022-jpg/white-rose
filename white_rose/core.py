@@ -10,8 +10,8 @@ from . import local_html_capture
 from . import drawing_dynamics
 from . import paper_surface
 _EXTENSIONS += (local_html_capture, drawing_dynamics, paper_surface)
-from . import pen_optics, acting_beats, spectral_grain, constellation
-_EXTENSIONS += (pen_optics, acting_beats, spectral_grain, constellation)
+from . import pen_optics, acting_beats, spectral_grain, constellation, slop_audit
+_EXTENSIONS += (pen_optics, acting_beats, spectral_grain, constellation, slop_audit)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -812,6 +812,8 @@ def plan(task, available=None):
         add("motion.acting_beats","رمشة تخفي انتقال العين ثم ثبات، على نبض دقيق.")
     if anyof("ملمس ورق حبيبات قماش grain spectral canvas"):
         add("visual.spectral_grain","ملمس بطيف محدد يُقاس ميله على الناتج.")
+    if anyof("واجهة موقع صفحة تصميم سلوب ui ux slop landing dashboard html css tailwind"):
+        add("design.slop_audit","افحص علامات الواجهة المولّدة قبل التلميع (unslop).")
     if anyof("نجوم نجمة دعاء نجمي constellation star dua"):
         add("film.constellation_timeline","افحص خط زمن الريل النجمي قبل الرندر.")
     if not selected:

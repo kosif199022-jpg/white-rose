@@ -2,6 +2,12 @@
 
 اقرأ أحدث قيد أولًا، ثم ارجع إلى الدليل المرتبط بالمهمة. [الدستور](AGENTS.md) · [دليل التشغيل](README.md) · [فهرس القدرات](capabilities.json) · [تاريخ التغييرات](https://github.com/kosif199022-jpg/white-rose/commits/main/)
 
+## 2026-12-16 | تثبيت مهارات المالك التسع الخارجية وقدرة design.slop_audit
+
+وافق المالك: «ثبتها كلها وطور بها الوردة البيضاء». حُددت تسع مهارات من لقطة شاشته (10-12 مقطوعة ولم تُثبت): Impeccable وUnslop وHallmark وUI UX Pro Max وHyperFrames وArchify وCloudflare Security Audit وMatt Pocock وSuperpowers، بتراخيص MIT وApache-2.0 وCC BY 4.0. ثُبتت 67 مهارة في ~/.claude/skills بجلسة السحابة (مؤقتة)، ومعها الرخصة الأصلية؛ code-review لمات بوكوك ثُبتت باسم matt-code-review لتعارضها مع الأمر المدمج. لم يُشغَّل أي سكربت منها. أُضيف skills/external/EXTERNAL_SKILLS.json مثبتًا بالالتزامات وtools/install_external_skills.py (جُرّب على 3 مهارات من الالتزامات المثبتة) وskills/external/README.md يربط كل مهارة باستخدامها في الوردة.
+تطوير أصلي: design.slop_audit (419) يعيد صياغة قائمة علامات unslop كفحص حتمي لنص HTML/CSS/Tailwind بالسطر والإصلاح، مع قواعد العربية وRTL (dir/lang، التتبع، الخصائص الفيزيائية، الترقيم اللاتيني، خلط الأرقام، الكلام الدعائي العربي)، ويُرجع نسبة الفضل المطلوبة بالرخصة. 5 اختبارات نجحت بعد إصلاح خطأين كشفتهما: نمط التتبع العربي، و\d في بايثون يطابق الأرقام الهندية.
+الاختبارات الشاملة: 475 ملفًا؛ 9 فشلت وهي تفشل بنفسها على الأساس 882ef2c (smoke_v04 وdemostudio وfilm_render وfont_qa وnoteforge وopenscreen وreadback وrecordly وreel_render)؛ 16 فشلت فقط أثناء نافذة تغيير العدد ونجحت عند الإعادة؛ test_ai_packaging يحتاج نسخة نظيفة وأعيد بعد الالتزام.
+
 ## 2026-12-16 | تفكيك كل ملفات القلم الحي وست قدرات جديدة واطلب أكبر
 
 فُك الأرشيف كاملًا على Linux: تحققت بصمات 5,381/5,381 ملفًا. أضيف tools/decompose_living_pen.py: تحليل ثابت لكل ملف (AST لبايثون وتعبيرات منتظمة لجافاسكريبت وعناوين Markdown فقط، بلا تشغيل ولا نص كتب)، ودور ومجال وأقرب قدرات الوردة بحكم covered/partial/gap. النتيجة في docs/living-pen-decomposition: 1,560 وحدة كود، 18,791 دالة، 784 صنفًا، 191 أمر CLI، 0 أخطاء تحليل؛ covered 857 وpartial 1,504 وgap 932 وnot_applicable 2,088. الحكم تقدير لفظي للترتيب وليس إثبات تطابق سلوك.

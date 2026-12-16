@@ -381,7 +381,7 @@ class Tile47RegistryTests(unittest.TestCase):
         self.assertIn("film.tile47", tile47.INFO)
         self.assertEqual(tile47.CAPABILITY, "film.tile47")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 418)
+        self.assertEqual(len(core.HANDLERS), 419)
         self.assertIn("film.tile47", core.HANDLERS)
 
     def test_factory_binding(self):

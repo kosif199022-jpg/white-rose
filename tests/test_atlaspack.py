@@ -378,7 +378,7 @@ class AtlaspackRegistryTests(unittest.TestCase):
         self.assertEqual(atlaspack.CAPABILITY,
                          "film.atlaspack")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 418)
+        self.assertEqual(len(core.HANDLERS), 419)
         self.assertIn("film.atlaspack", core.HANDLERS)
 
     def test_factory_binding(self):
