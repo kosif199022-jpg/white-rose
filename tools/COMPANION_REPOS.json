@@ -1,0 +1,32 @@
+{
+ "schema": "white_rose.companions.v1",
+ "decided_by_owner": "2026-12-16 «المستودعات اللي مش مسموح بدمج قدراتها بشكل كامل تتحط ضمن الأدوات اللي أي agent يثبتها الأول»",
+ "rule": "Companion repositories are TOOLS, not libraries: White Rose never imports them (AGENTS.md). An agent installs them at start-up (tier start) or when a wish needs them (tier on_demand), runs them as separate programs, and records which one it used.",
+ "default_dir": "~/white-rose-companions",
+ "repos": [
+  {"name": "black-dragon-skill", "title": "التنين الذهبي (Golden Dragon)", "repo": "kosif199022-jpg/black-dragon-skill", "branch": "main",
+   "commit": "74312374fa076f4977e21de832cc0b7096e0ded0", "tier": "start", "size_mb": 99,
+   "why_not_merged": "مستودع المالك المستقل وعقله الجامع؛ الدستور يمنع استيراده", "provides": "rd.py plan/think/check، الحلبة، قواعد ريل الدعاء، صفحة الفيديو",
+   "serves": ["prompt", "think", "audit", "video", "captions"], "selftest": "python -I -X utf8 scripts/rd.py selftest"},
+  {"name": "kosif-tool", "title": "KOSIF TOOL (أطلس الموشن)", "repo": "kosif199022-jpg/kosif-tool", "branch": "main",
+   "commit": "8536d861bebedf51c61f48ecec22d525a8fbde16", "tier": "start", "size_mb": 336,
+   "why_not_merged": "314 أسلوبًا بمراجع ومبدعين لهم حقوق؛ يُستخدم كأداة بحث وإخراج", "provides": "kosif.py search/scaffold، hub.py find، montage_pro، web-film",
+   "serves": ["motion", "edit", "render", "look", "video"], "selftest": "python3 .claude/skills/kosif-superpowers/scripts/boot.py"},
+  {"name": "fastify-motion-bro", "title": "Fastify Motion Bro", "repo": "kosif199022-jpg/fastify-motion-bro", "branch": "main",
+   "commit": "cb7fbd2502e38f0c536c2be2e119e85663ec5995", "tier": "start", "size_mb": 1,
+   "why_not_merged": "استوديو أسئلة وإنتاج بمسارات خاصة به (رخصة غير معلنة)", "provides": "مسارات موشن مرحلية: stickman، kinetic-flow، car-exploded…",
+   "serves": ["motion", "video", "draw"]},
+  {"name": "100-superskills", "title": "100 مهارة خارقة", "repo": "kosif199022-jpg/100-superskills", "branch": "main",
+   "commit": "af7a5dc3778c0e68ef935349a5c1650d15688277", "tier": "on_demand", "size_mb": 120,
+   "why_not_merged": "مهارات مركّبة من أطلس طرف ثالث (رخصة NOASSERTION)", "provides": "110 مهارة لـ Claude وChatGPT",
+   "serves": ["think", "prompt"]},
+  {"name": "ai-style-atlas-prompts", "title": "أطلس برومبتات الأساليب", "repo": "kosif199022-jpg/ai-style-atlas-prompts", "branch": "main",
+   "commit": "e557c99378b731c0c13b6dc3e742897daa38b6c9", "tier": "on_demand", "size_mb": 5, "private": true,
+   "why_not_merged": "مستودع خاص ببرومبتات أساليب؛ يُقرأ كمرجع ولا يُنسخ", "provides": "برومبتات أساليب صور وفيديو",
+   "serves": ["prompt", "look"]},
+  {"name": "golden-dragon-alloy-private", "title": "الوردة الحمراء والقلم الحي (السبيكة)", "repo": "kosif199022-jpg/golden-dragon-alloy-private", "branch": "main",
+   "commit": "3e878f3d9bfc5fb39fe5d966d0af2d4393fc1410", "tier": "on_demand", "size_mb": 1332, "private_content": true,
+   "why_not_merged": "فيه ذاكرة المالك الخاصة وقاعدة معرفة كاملة؛ الدستور يمنع النقل. اتفكك ودُرس في docs/living-pen-decomposition", "provides": "rose.py pen (ink-film، dua-constellation، channel-scene…)، القلم الحي الأصلي",
+   "serves": ["draw", "motion", "video", "captions"], "selftest": "python3 red-rose/rose.py --help"}
+ ]
+}

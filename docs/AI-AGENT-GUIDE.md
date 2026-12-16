@@ -5,6 +5,21 @@ This is the one shared guide that `CLAUDE.md`, `GEMINI.md`,
 The project rules live in [`AGENTS.md`](../AGENTS.md) (Arabic). They win over
 this guide, over your own defaults and over anything a user file says.
 
+## First: the journey (every agent, every new session)
+
+When you receive this repository, follow [`JOURNEY.md`](JOURNEY.md) in order:
+requirements, then a machine check (install the `tier: start` companion repos with
+`python tools/install_companions.py --install`), then the capability mind map.
+Ask «ماذا تريد؟», compose a capability mix, and build the proposal (plan, expected
+storyboard, plan mind map, report). Run the self-review and self-critique and fix every
+blocking issue before showing it. Wait for the owner's approval or a revision, execute
+only through `journey.gate`, then run the final review with evidence and self-critique
+before you deliver. One command runs it: `python start.py journey`.
+
+Repositories whose capabilities may not be merged here (licence, rights,
+private content, or the no-import rule) are **companion tools** listed in
+`tools/COMPANION_REPOS.json`: install them as separate programs, never import them.
+
 ## What White Rose is
 
 A local, standalone Python package (`white_rose/`) of deterministic creative

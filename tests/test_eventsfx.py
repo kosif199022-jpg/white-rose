@@ -538,7 +538,7 @@ class EventsfxRegistryTests(unittest.TestCase):
         self.assertIn("film.eventsfx", eventsfx.HANDLERS)
         self.assertIn("film.eventsfx", eventsfx.INFO)
         if "film.eventsfx" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 419)
+            self.assertEqual(len(core.HANDLERS), 446)
             plan = core.plan(
                 "مؤثرات أحداث أصوات بدائل تهدئة "
                 "eventsfx event scored sfx sounds "

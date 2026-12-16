@@ -1,0 +1,16 @@
+{
+ "schema": "white_rose.owner_skills.v1",
+ "note": "The owner's own production skills. They live outside this repository (they carry fonts, footage and third-party data) and are installed by the owner into ~/.claude/skills. White Rose never imports them; journey.machine_check only reports whether each is present and which programs it needs.",
+ "skills": [
+  {"name": "el-ragel-wel-sit", "title": "الراجل والست", "what": "ريلز أغاني رومانسية بالشخصيتين الكرتون، كلام عربي كلمة كلمة وصوت الريل الأصلي بالبايت",
+   "needs": ["python", "ffmpeg", "node"], "paid_steps": "Higgsfield images/clips after the owner's yes", "received": "2026-12-16", "sha256_16": "1665a8147dcac4c4"},
+  {"name": "maharat-al-dua", "title": "مهارات الدعاء V27", "what": "إعادة بناء ريلز الدعاء والأذكار 1080x1920 بخطوط البيت وحواف SDF وبوابة تسليم",
+   "needs": ["python", "ffmpeg", "ffprobe"], "received": "2026-12-16", "sha256_16": "d6546484dbdc0920"},
+  {"name": "maven-map-v2", "title": "Maven Map v2", "what": "شورتس خرائط تاريخية وجغرافية على صور أقمار صناعية مع مشاهد كرتون مرسومة بالكود",
+   "needs": ["node", "ffmpeg", "python"], "license_note": "rights/MAVEN-RIGHTS.txt; Natural Earth data", "received": "2026-12-16", "sha256_16": "cddbb99d64c4ab8b"},
+  {"name": "maven-craft", "title": "Maven Craft", "what": "أفلام Copperwild الفوكسل في Blender: 15 بطلًا و5 أشرار و5 أماكن، 9:16 أو 16:9",
+   "needs": ["blender", "ffmpeg", "python"], "received": "2026-12-16", "sha256_16": "186b9cd7f985e375"},
+  {"name": "cinema-skill", "title": "Cinema Skill", "what": "لقطات سينمائية 4K وموشن جرافيك ثلاثي في Blender من مرجع يوافق عليه المالك",
+   "needs": ["blender"], "paid_steps": "Higgsfield reference frame after the owner's yes", "received": "2026-12-16", "sha256_16": "35a7d4bf690811f2"}
+ ]
+}

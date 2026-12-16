@@ -584,7 +584,7 @@ class MovelibRegistryTests(unittest.TestCase):
     def test_registered(self):
         self.assertIn("film.movelib", movelib.HANDLERS)
         self.assertIn("film.movelib", movelib.INFO)
-        self.assertEqual(len(core.HANDLERS), 419)
+        self.assertEqual(len(core.HANDLERS), 446)
         plan_dict = core.plan(
             "مكتبة حركة دراسة مرجعيات رفعات رسمية "
             "حركات مقاسة ريمكس movelib motion library")

@@ -12,6 +12,10 @@ from . import paper_surface
 _EXTENSIONS += (local_html_capture, drawing_dynamics, paper_surface)
 from . import pen_optics, acting_beats, spectral_grain, constellation, slop_audit
 _EXTENSIONS += (pen_optics, acting_beats, spectral_grain, constellation, slop_audit)
+from . import golden_formula, sovereign_studio, sovereign_advanced, sovereign_media_render
+_EXTENSIONS += (golden_formula, sovereign_studio, sovereign_advanced, sovereign_media_render)
+from . import journey
+_EXTENSIONS += (journey,)
 _MODULES=(audit,knowledge,media,visual)+_EXTENSIONS
 HANDLERS={}
 for module in _MODULES:
@@ -814,6 +818,40 @@ def plan(task, available=None):
         add("visual.spectral_grain","ملمس بطيف محدد يُقاس ميله على الناتج.")
     if anyof("واجهة موقع صفحة تصميم سلوب ui ux slop landing dashboard html css tailwind"):
         add("design.slop_audit","افحص علامات الواجهة المولّدة قبل التلميع (unslop).")
+    if anyof("رحلة journey ماذا تريد ابدأ start متطلبات requirements خريطة ذهنية mind map"):
+        add("journey.start","ابدأ رحلة الوردة: المتطلبات ثم فحص الجهاز ثم خريطة القدرات ثم ماذا تريد.")
+    if anyof("الصيغة الذهبية golden formula برومبت طبقات 7-layer 10-layer aesthetic score"):
+        add("prompt.golden_formula","بناء وتدقيق برومبت الصيغة الذهبية (7-10 طبقات) مع قواعد الحديد وتقييم جمالي.")
+    if anyof("platform dna منصات veo runway midjourney kling sora flux grok nanobanana تكييف"):
+        add("prompt.platform_dna","تكييف البرومبت لـ 8 منصات ذكاء اصطناعي مع فحص التوكنات.")
+    if anyof("خطاف فيروسي viral hook zeigarnik pattern interrupt أول 3 ثواني"):
+        add("prompt.viral_hook","هندسة خطافات الانتباه لأول 3 ثوانٍ وفحص ميزانية الكلمات.")
+    if anyof("بروتوكول كونان بوتر فرعوني أكشن conan potter pharaoh tao جروك"):
+        add("direct.creative_protocols","تطبيق البروتوكولات التطورية الخمسة على المشهد.")
+    if anyof("قصة سينمائية story dna chr- loc- clt- بطاقات شخصيات حوار استمرارية"):
+        add("direct.story_dna_protocol","بروتوكول القصة السيادي وتكويد الكيانات وفحص ميزانية الحوار والاستمرارية.")
+    if anyof("مجلس الخبراء الجوهرة الزرقاء الجوهرة الذهبية omni council تفكير عميق"):
+        add("think.omni_council","بروتوكول التفكير ذو الـ 10 خطوات ومجلس الخبراء السيادي.")
+    if anyof("تحليل جنائي بصري forensic deconstruct مربعات الوجوه bbox إطارات الإلهام"):
+        add("visual.forensic_deconstruct","المحلل الجنائي البصري ومفكك الفيديو.")
+    if anyof("ترسانة الأدوات cinema arsenal خزنة dna backup كل الاكواد"):
+        add("think.cinema_arsenal","فهرس أدوات استوديو المخرج الذكي وخزنة DNA ببصمة SHA-256.")
+    if anyof("تحسين تكراري iterative refine ثلاث جولات تحسين برومبت"):
+        add("prompt.iterative_refine","تحسين البرومبت عبر 3 جولات مرئية مع إصلاح الكلمات العامة وتقرير فرق قبل/بعد.")
+    if anyof("خط إنتاج شامل sovereign pipeline بضغطة واحدة مشروع كامل"):
+        add("direct.sovereign_pipeline","تشغيل خط الإنتاج السيادي الكامل من الفكرة حتى برومبتات المنصات وبصمة DNA.")
+    if anyof("مرساة اتساق consistency anchor تقدم العمر age progression facs انحراف شخصية"):
+        add("direct.consistency_anchor","قفل هوية الشخصية بألوان Hex ووحدات FACS ومحاكي تغيّر العمر وفحص الانحراف.")
+    if anyof("فيزياء أكشن action physics slow-mo انسياب بطيء 120fps مسار قذف"):
+        add("motion.action_physics","حساب مسار الحركة والطاقة الحركية وإطارات الانسياب البطيء 120/240fps.")
+    if anyof("هوية بصرية brand identity شعار wcag mockup براند"):
+        add("look.brand_identity","تصميم هوية بصرية بتناغم لوني HSL وتدقيق تباين WCAG 2.1 وبرومبتات الشعار والـ Mockups.")
+    if anyof("تمديد فيديو veo extend فيلم طويل seamless extend الإطار الأخير"):
+        add("direct.veo_extend","تخطيط تمديد مقاطع الفيديو الطويلة بقفل الإطار الأخير وسرعة الكاميرا وجسر الصوت.")
+    if anyof("تصيير صورة ستوريبورد png contact sheet إطار بطل إنتاج صور"):
+        add("render.sovereign_storyboard_png","تصيير صورة PNG سينمائية فعلية أو شبكة 2x2 بالبروتوكولات.")
+    if anyof("تصيير فيديو ريل mp4 إنتاج فيديو فعلي animated reel"):
+        add("render.sovereign_reel_mp4","تصيير فيديو MP4 متحرك فعليًا مع صوت محيطي وتدقيق ffprobe.")
     if anyof("نجوم نجمة دعاء نجمي constellation star dua"):
         add("film.constellation_timeline","افحص خط زمن الريل النجمي قبل الرندر.")
     if not selected:

@@ -4,7 +4,7 @@ from white_rose import core, owner_pack
 
 class OwnerPackTests(unittest.TestCase):
     def test_registry_count(self):
-        self.assertEqual(len(core.HANDLERS), 419)
+        self.assertEqual(len(core.HANDLERS), 446)
         for cid in owner_pack.HANDLERS:
             self.assertIn(cid, core.HANDLERS)
 

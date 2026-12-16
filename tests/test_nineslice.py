@@ -407,7 +407,7 @@ class NinesliceRegistryTests(unittest.TestCase):
         self.assertEqual(nineslice.CAPABILITY,
                          "film.nineslice")
         from white_rose import core
-        self.assertEqual(len(core.HANDLERS), 419)
+        self.assertEqual(len(core.HANDLERS), 446)
         self.assertIn("film.nineslice", core.HANDLERS)
 
     def test_factory_binding(self):
