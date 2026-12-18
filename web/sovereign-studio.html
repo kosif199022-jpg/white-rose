@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو السيادة | الوردة البيضاء</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090c12;--panel:#111724;--panel2:#161e2e;--border:#253149;
+  --text:#f3f6fc;--muted:#9fb0cc;--gold:#f5b041;--cyan:#38bdf8;--emerald:#34d399;--rose:#fb7185;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top right,#132038 0%,var(--bg) 52%);color:var(--text);font:15px/1.65 "Segoe UI",Tahoma,system-ui,sans-serif;min-height:100vh}
+.shell{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(22,30,46,.95),rgba(13,18,30,.98));border:1px solid var(--border);margin-bottom:16px}
+.brand h1{margin:0;font-size:clamp(1.3rem,2.8vw,1.9rem);letter-spacing:-.2px;display:flex;align-items:center;gap:10px}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--border);background:var(--panel2);color:var(--text)}
+.badge.live{border-color:rgba(52,211,153,.45);color:var(--emerald);background:rgba(52,211,153,.09)}
+.badge.offline{border-color:rgba(56,189,248,.45);color:var(--cyan);background:rgba(56,189,248,.09)}
+.badge.gold{border-color:rgba(245,176,65,.45);color:var(--gold);background:rgba(245,176,65,.09)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:11px;font:inherit;font-weight:600;transition:.16s}
+.tab:hover{color:var(--text);border-color:#3b4d70}
+.tab.active{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(245,176,65,.14));color:var(--text);border-color:var(--cyan)}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:860px){.workspace{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 12px;font-size:1.1rem;color:var(--gold);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{margin:14px 0 8px;font-size:.96rem;color:var(--cyan)}
+
+label{display:block;font-size:.86rem;color:var(--muted);margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0b101b;color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:540px){.row2,.row3{grid-template-columns:1fr}}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button.primary{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;color:#08101c;background:linear-gradient(135deg,var(--cyan),var(--gold));transition:.15s}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;color:var(--text);background:var(--panel2)}
+button.ghost:hover{border-color:var(--cyan)}
+
+.out-box{min-height:220px}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{font-size:.78rem;padding:4px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+.pill.ok{border-color:rgba(52,211,153,.5);color:var(--emerald)}
+.pill.warn{border-color:rgba(251,113,133,.5);color:var(--rose)}
+.prompt-block{background:#090d16;border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;white-space:pre-wrap;word-break:break-word;position:relative}
+.copy-btn{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--cyan);font-size:.75rem;padding:4px 9px;border-radius:7px;float:right;margin-left:8px}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.metric{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.metric .val{font-size:1.25rem;font-weight:800;color:var(--gold)}
+.metric .lbl{font-size:.76rem;color:var(--muted)}
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.swatch{border-radius:10px;padding:12px;border:1px solid var(--border);font-size:.82rem}
+.round-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px;margin:8px 0}
+.guidance{background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.88rem}
+pre.json-view{background:#080b12;border:1px solid var(--border);border-radius:10px;padding:12px;direction:ltr;text-align:left;overflow:auto;max-height:360px;font-size:.8rem;color:#c7d8f0}
+.muted{color:var(--muted);font-size:.86rem}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <h1>🌹 استوديو السيادة — الوردة البيضاء</h1>
+      <p>واجهة تفاعلية محلية لتشغيل قدرات «كل الأكواد» الـ 14 المدمجة في نواة الوردة البيضاء (428 قدرة)</p>
+    </div>
+    <div class="badges">
+      <span id="conn-badge" class="badge offline">⚡ وضع المتصفح المستقل (Offline)</span>
+      <span class="badge gold">16 قدرة سيادية • 0 استدعاءات خارجية</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="render_img">🖼️ إنتاج صور PNG</button>
+    <button class="tab" data-tab="render_vid">🎥 إنتاج فيديو فعلي</button>
+    <button class="tab" data-tab="pipeline">🎬 الخط الشامل</button>
+    <button class="tab" data-tab="refine">🔄 التحسين 3 جولات</button>
+    <button class="tab" data-tab="platforms">🌐 منصات DNA (8)</button>
+    <button class="tab" data-tab="anchor">🎭 مرساة الشخصية والعمر</button>
+    <button class="tab" data-tab="physics">💥 فيزياء الأكشن</button>
+    <button class="tab" data-tab="brand">🎨 الهوية وWCAG</button>
+    <button class="tab" data-tab="extend">🎞️ تمديد Veo</button>
+    <button class="tab" data-tab="hooks">📢 خطافات 3 ثوانٍ</button>
+  </nav>
+
+  <div class="workspace">
+    <section class="card" id="form-panel"></section>
+    <section class="card out-box" id="output-panel">
+      <h2>📊 المخرجات المباشرة <button class="ghost" id="toggle-json" style="font-size:.78rem;padding:5px 10px">عرض JSON</button></h2>
+      <div id="rendered-output" class="muted">اضغط «تنفيذ القدرة» لتشغيل المحرك ومشاهدة النتائج الفورية هنا.</div>
+      <pre id="raw-json" class="json-view" hidden></pre>
+    </section>
+  </div>
+</div>
+
+<script>
+const state = { tab: "pipeline", liveApi: false, lastResult: null, showJson: false };
+
+// Detect local White Rose Python bridge if served via `python3 -m white_rose.studio_server`
+fetch("/api/health").then(r => r.ok ? r.json() : null).then(d => {
+  if (d && d.ok) {
+    state.liveApi = true;
+    const b = document.getElementById("conn-badge");
+    b.className = "badge live";
+    b.textContent = `🟢 متصل بنواة الوردة البيضاء (${d.registered} قدرة)`;
+  }
+}).catch(() => {});
+
+// === Built-in Offline Deterministic Mirrors (100% functional without server) ===
+const PROTOCOLS = {
+  conan: { code:"FORENSIC_CONAN_GATE", lighting:"Neo-Noir hard key 4500K with venetian shadow slashes and 6:1 contrast ratio", camera:"50mm prime at eye level with deliberate push-in on visual evidence", palette:["#141824","#2B3A4A","#C89B3C"] },
+  potter: { code:"ATMOSPHERIC_POTTER_CORE", lighting:"Warm 2700K amber practical candlelight with soft 3:1 fill and volumetric dust motes", camera:"35mm warm prime at f/2.0 with creamy bokeh and gentle floating dolly", palette:["#2B1B12","#8A4B1C","#E3A857"] },
+  pharaoh: { code:"EPIC_PHARAOH_LAYOUT", lighting:"Low-angle golden-hour 3400K Tyndall sunbeams piercing colossal stone pillars", camera:"14mm-24mm wide anamorphic low angle looking up to emphasize monumental scale", palette:["#1E1A16","#A67C37","#E6B84C"] },
+  action: { code:"ACTION_WILLY_SURVIVAL", lighting:"High-contrast 5200K directional rim light separating silhouettes from debris", camera:"28mm handheld tracking at 120fps slow-motion apex on impact", palette:["#12151C","#E85D2A","#F2A649"] },
+  tao: { code:"TAO_GROK_PROMPTING", lighting:"Soft 36in octabox Rembrandt 4200K key with clean dual corneal catchlights", camera:"85mm f/1.4 prime at eye level with shallow focus on iris and skin pores", palette:["#1E1B18","#D4A88C","#2E4052"] }
+};
+
+const BUZZ_UPGRADES = {
+  "4k":"shot on ARRI Alexa 35 with organic 35mm film grain",
+  "8k":"micro-surface tactile detail and crisp optical resolution",
+  "hq":"razor-sharp prime lens micro-contrast",
+  "masterpiece":"deliberate rule-of-thirds composition with layered depth",
+  "warm light":"2700K tungsten key light diffused through a 36in octabox",
+  "wooden":"weathered hand-planed oak grain with matte oil finish",
+  "soft fabric":"tactile brushed wool and crushed velvet weave"
+};
+
+function scorePrompt(txt, neg="") {
+  const l = txt.toLowerCase();
+  const checks = [
+    /\b(\d{2,3}mm|f\/\d|arri|hasselblad|anamorphic)\b/.test(l),
+    /\b(\d{4}k|rembrandt|chiaroscuro|octabox|rim light)\b/.test(l),
+    /\b(velvet|linen|wool|silk|leather|oak|pores|grain|weathered)\b/.test(l),
+    /\b(dust motes|mist|fog|rain|haze|volumetric|bokeh)\b/.test(l),
+    /\b(rule of thirds|close-up|wide|low angle|dolly|tracking|contrapposto)\b/.test(l),
+    /(#[0-9a-f]{6}|\bteal\b|\bamber\b|\bpalette\b|\bgrade\b)/.test(l),
+    Boolean(neg.trim())
+  ];
+  return Math.min(10, +(2.1 + checks.filter(Boolean).length).toFixed(1));
+}
+
+function offlineExecute(cap, p) {
+  if (cap === "prompt.iterative_refine") {
+    let r1 = (p.prompt || "").replace(/^(a photo of|an image of|a picture of)\s+/i, "");
+    const r1c = [];
+    for (const [k,v] of Object.entries(BUZZ_UPGRADES)) {
+      const re = new RegExp(`(?<![a-z0-9])${k}(?![a-z0-9])`, "gi");
+      if (re.test(r1)) { r1 = r1.replace(re, v); r1c.push(`استبدال "${k}" ← "${v}"`); }
+    }
+    const s0 = scorePrompt(p.prompt || ""), s1 = scorePrompt(r1);
+    const proto = PROTOCOLS[p.protocol] || PROTOCOLS.pharaoh;
+    const r2 = `${r1.replace(/\.+$/,"")}. ${proto.camera}. ${proto.lighting}. subtle volumetric atmosphere with airborne dust motes.`;
+    const s2 = scorePrompt(r2);
+    const neg = "blurry, distorted anatomy, extra fingers, plastic skin, watermark, flat lighting";
+    const r3 = `${r2} cinematic warm-amber #E3A857 and deep-teal #1F4E5F color grade with crisp eye catchlights.` + (p.entity_codes?.length ? ` [Anchors: ${p.entity_codes.join(", ")}]` : "");
+    const s3 = scorePrompt(r3, neg);
+    return { initial_score:s0, final_score:s3, total_improvement:+(s3-s0).toFixed(1), final_prompt:r3, negative_prompt:neg,
+      rounds:[
+        {round:1,title:"قواعد الحديد وترقية الكلمات العامة",score_before:s0,score_after:s1,after:r1,changes:r1c.length?r1c:["تنظيف أول 5 كلمات"]},
+        {round:2,title:"حقن العدسة والإضاءة والبروتوكول",score_before:s1,score_after:s2,after:r2,changes:[`حقن ${proto.code}`]},
+        {round:3,title:"الملمس الدقيق والألوان والبرومبت السلبي",score_before:s2,score_after:s3,after:r3,changes:["إضافة تدريج الألوان وقفل الهوية والبرومبت السلبي"]}
+      ]};
+  }
+  if (cap === "prompt.platform_dna") {
+    const base = p.prompt || ""; const ar = p.aspect_ratio || "9:16"; const cam = p.camera_motion || "slow dolly-in";
+    return {
+      recommended_platform: p.dialogue ? "veo" : "midjourney",
+      adapted_count: 8,
+      platforms: {
+        veo: { name:"Veo 3.1", prompt:`${base}. Camera movement: ${cam}.` + (p.dialogue ? ` Spoken dialogue: "${p.dialogue}".` : "") },
+        runway: { name:"Runway Gen-4.5", prompt:`camera: [${cam}]. ${base}` },
+        midjourney: { name:"Midjourney V7", prompt:`${base} --ar ${ar} --style raw --stylize 250` },
+        kling: { name:"Kling 3.0", prompt:`[5s Start-to-End] Start Frame: ${base}. Motion Arc: ${cam}. End Frame: sustained emotional hold.` },
+        sora: { name:"Sora 2", prompt:`Continuous physical scene (6s): ${base}. Motion: ${cam}, natural air currents.` },
+        flux: { name:"Flux Pro", prompt: base + (p.text_in_image ? ` Crisp legible typography reading "${p.text_in_image}".` : "") },
+        grok: { name:"Grok TAO-7", prompt:`[TAO 7-Frame Micro-Consistency] ${base}. Micron skin pores, dual eye catchlights, zero drift.` },
+        nanobanana: { name:"NanoBanana DesignLab", prompt:`[NanoBanana:${p.nanobanana_mode||"cross_view"}] Consistent architectural/character view. Base: ${base}` }
+      }
+    };
+  }
+  if (cap === "direct.sovereign_pipeline") {
+    const idea = p.idea || ""; const low = idea.toLowerCase();
+    const active = Object.keys(PROTOCOLS).filter(k => (k==="pharaoh"&&/فرعوني|معبد|هرم|سيوة/.test(low))||(k==="conan"&&/غموض|لغز|تحقيق/.test(low))||(k==="action"&&/أكشن|مطاردة|قتال/.test(low))||(k==="potter"&&/سحر|ديزني|شموع/.test(low)));
+    const protos = active.length ? active : ["tao"];
+    const pr = PROTOCOLS[protos[0]];
+    const mp = `${idea}. ${pr.camera}. ${pr.lighting}. palette ${pr.palette.join(", ")}. [Anchors: CHR-001, LOC-001]`;
+    const plat = offlineExecute("prompt.platform_dna", { prompt: mp, aspect_ratio: p.aspect_ratio || "9:16" });
+    return {
+      project_title: p.title || "مشروع الوردة البيضاء",
+      council_summary: { primary_protocol: protos[0], all_protocols: protos, active_specialists:["director","cinematographer","story_architect","prompt_engineer"] },
+      story_dna: { declared_codes:["CHR-001","LOC-001"], continuity_audit:{ passed:true, issue_count:0 } },
+      scenes: [{
+        scene_number:1, duration_s:5,
+        arabic_guidance:`إرشاد المشهد 1: ارفع بطاقات المرجع (CHR-001, LOC-001) كمدخل مرجعي منفصل دون إدراجها كإطار داخل المشهد، واستخدم لهجة (${p.dialect||"العربية المصرية"}).`,
+        master_prompt: mp, aesthetic_score: scorePrompt(mp, "blurry"),
+        platform_prompts: { veo:plat.platforms.veo.prompt, midjourney:plat.platforms.midjourney.prompt, kling:plat.platforms.kling.prompt, grok:plat.platforms.grok.prompt }
+      }],
+      viral_hooks: offlineExecute("prompt.viral_hook", { subject: p.title || idea }).hooks.slice(0,2)
+    };
+  }
+  if (cap === "motion.action_physics") {
+    const v = +p.speed_mps||14, a = (+p.angle_deg||40)*Math.PI/180, m = +p.mass_kg||75, g = 9.81, fps = +p.base_fps||24, sfps = +p.slowmo_fps||120;
+    const vx = v*Math.cos(a), vy = v*Math.sin(a), tapex = vy/g, ttot = Math.max(0.2, 2*tapex), h = (vy*vy)/(2*g), rng = vx*ttot, ke = 0.5*m*v*v;
+    const fac = +(sfps/fps).toFixed(2), win = Math.min(0.6, ttot*0.35), ws = Math.max(0, tapex-win/2), we = Math.min(ttot, ws+win);
+    return {
+      kinematics:{ speed_mps:v, angle_deg:+p.angle_deg||40, peak_height_m:+h.toFixed(2), horizontal_range_m:+rng.toFixed(2), total_flight_s:+ttot.toFixed(2), impact_kinetic_energy_j:+ke.toFixed(1) },
+      slowmo_breakpoints:{ base_fps:fps, slowmo_fps:sfps, slowmo_factor:fac, ramp_in_frame:Math.round(ws*fps), ramp_out_frame:Math.round(we*fps), total_screen_time_s:+((ttot-win)+win*fac).toFixed(2), recommended_shutter_deg:v>=15?45:180 },
+      physics_prompt_directive:`Action physics: ${v} m/s at ${p.angle_deg||40}deg reaching ${h.toFixed(2)}m peak over ${rng.toFixed(2)}m. Ramp ${fps}fps -> ${sfps}fps (${fac}x) at frames ${Math.round(ws*fps)}..${Math.round(we*fps)}.`
+    };
+  }
+  if (cap === "look.brand_identity") {
+    const hex = (p.primary_hex||"#1B3B5F").toUpperCase();
+    const bg = p.dark_mode ? "#0B0E14" : "#F7F5F0", tx = p.dark_mode ? "#F4F6FA" : "#12151C";
+    const toRgb = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+    const lum = h => { const [r,g,b]=toRgb(h).map(c=>{const s=c/255;return s<=0.03928?s/12.92:((s+0.055)/1.055)**2.4;}); return 0.2126*r+0.7152*g+0.0722*b; };
+    const ratio = (a,b) => { const l1=lum(a), l2=lum(b); return +((Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05)).toFixed(2); };
+    const swatches = { primary:hex, secondary:"#2D6A7E", accent:"#E6B04C", background:bg, text:tx };
+    const audit = {};
+    for (const [k,v] of Object.entries(swatches)) {
+      const rw = ratio(v,"#FFFFFF"), rb = ratio(v,"#111111"), best = Math.max(rw,rb);
+      audit[k] = { hex:v, best_text_hex: rw>=rb?"#FFFFFF":"#111111", contrast_ratio:best, passes_aa:best>=4.5, passes_aaa:best>=7.0 };
+    }
+    return {
+      brand_name: p.brand_name, industry: p.industry, palette: swatches,
+      wcag_audit:{ body_text_on_background_ratio: ratio(bg,tx), body_passes_aaa: ratio(bg,tx)>=7.0, swatches: audit },
+      logo_prompt:`Minimalist geometric emblem for '${p.brand_name}' (${p.industry}) in ${hex} and #E6B04C on ${bg}, golden-ratio grid.`
+    };
+  }
+  if (cap === "direct.consistency_anchor") {
+    const age = (+p.age_years||28) + (+p.years_offset||0);
+    const facs = { determination:"AU4+AU7+AU17+AU24", joy:"AU6+AU12", anger:"AU4+AU5+AU7+AU23", fear:"AU1+AU2+AU4+AU26", grief:"AU1+AU4+AU15" }[p.emotion||"determination"] || "AU4+AU7";
+    return {
+      anchor:{ code:p.code||"CHR-001", name:p.name, target_age:age, skin_hex:p.skin_hex||"#C68642", hair_hex:p.hair_hex||"#1B1714", eye_hex:p.eye_hex||"#3A2D24" },
+      age_progression:{ years_offset:+p.years_offset||0, target_age:age, notes:[`Target age ${age} locked while preserving bone structure & ${p.eye_hex||"#3A2D24"} iris.`] },
+      prompt_lock_clause:`Identity Lock [${p.code||"CHR-001"} — ${p.name}]: age ${age}, skin ${p.skin_hex||"#C68642"}, hair ${p.hair_hex||"#1B1714"}, eyes ${p.eye_hex||"#3A2D24"}, FACS (${facs}), pose ${p.pose||"heroic"}.`
+    };
+  }
+  if (cap === "direct.veo_extend") {
+    const tot = +p.total_seconds||18, clip = +p.clip_seconds||6, n = Math.max(1, Math.ceil(tot/clip));
+    const segs = [];
+    for (let i=1;i<=n;i++) {
+      const s = (i-1)*clip, e = Math.min(tot, i*clip);
+      segs.push({ segment:i, start_s:s, end_s:e, transition_in:i===1?"tail_frame_lock":(p.transition||"continuous_motion"),
+        extend_prompt: i===1 ? `Continue directly from tail frame (${p.last_frame_state}) at ${p.lighting_kelvin||3200}K into: ${p.next_progression}.`
+          : `Seamless segment ${i}/${n}: inherit exit motion & ${p.lighting_kelvin||3200}K grade from segment ${i-1}; advance ${p.next_progression}.` });
+    }
+    return { total_seconds:tot, segment_count:n, segments:segs };
+  }
+  if (cap === "prompt.viral_hook") {
+    const s = p.subject || "المشهد السينمائي";
+    const list = [
+      { trigger:"pattern_interrupt", name_ar:"كسر النمط", hook_text:`توقف لحظة! السر الحقيقي في ${s} غير اللي تتوقعه تمامًا.`, visual_opening_0_to_3s:"Hard cut على لقطة قريبة جدًا في أول 1.2 ثانية." },
+      { trigger:"zeigarnik_loop", name_ar:"حلقة زيجارنيك المفتوحة", hook_text:`في تفصيلة واحدة في ${s} لو فاتتك في أول 3 ثواني، النتيجة كلها بتتغير...`, visual_opening_0_to_3s:"ابدأ من منتصف الحركة وأجّل الكشف للنهاية." },
+      { trigger:"curiosity_gap", name_ar:"فجوة الفضول", hook_text:`ليه ${s} بيطلع سينمائي رغم إن 90% بيعملوه غلط؟`, visual_opening_0_to_3s:"شاشة مقسومة قبل/بعد على النبضة الأولى." }
+    ].map(h => ({ ...h, word_count: h.hook_text.split(/\s+/).length, fits_3s_budget: h.hook_text.split(/\s+/).length <= 14 }));
+    return { subject:s, retention_window_seconds:3, hooks:list };
+  }
+  return {};
+}
+
+async function runCap(capability, payload) {
+  let result;
+  if (state.liveApi) {
+    const resp = await fetch("/api/execute", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ capability, payload }) });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "API Error");
+    result = data.result;
+  } else {
+    result = offlineExecute(capability, payload);
+  }
+  state.lastResult = result;
+  document.getElementById("raw-json").textContent = JSON.stringify(result, null, 2);
+  renderResult(capability, result);
+}
+
+function copyText(btn, txt) {
+  navigator.clipboard?.writeText(txt);
+  const old = btn.textContent; btn.textContent = "تم النسخ ✓";
+  setTimeout(() => btn.textContent = old, 1200);
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function promptBlock(label, text) {
+  const safe = esc(text);
+  return `<h3>${esc(label)}</h3><div class="prompt-block"><button class="copy-btn" onclick="copyText(this, this.nextSibling.textContent)">نسخ</button><span>${safe}</span></div>`;
+}
+
+function renderResult(cap, r) {
+  const el = document.getElementById("rendered-output");
+  if (cap === "direct.sovereign_pipeline") {
+    const sc = r.scenes[0];
+    let html = `<div class="pill-row">
+      <span class="pill ok">البروتوكولات: ${esc((r.council_summary.all_protocols||[]).join(" + "))}</span>
+      <span class="pill">الأكواد: ${esc((r.story_dna.declared_codes||[]).join(", "))}</span>
+      <span class="pill ok">التقييم: ${sc.aesthetic_score}/10</span>
+    </div>
+    <div class="guidance">💡 ${esc(sc.arabic_guidance)}</div>
+    ${promptBlock("البرومبت الرئيسي (Golden Formula)", sc.master_prompt)}`;
+    for (const [k,v] of Object.entries(sc.platform_prompts||{})) html += promptBlock(`منصة ${k.toUpperCase()}`, v);
+    el.innerHTML = html;
+  } else if (cap === "prompt.iterative_refine") {
+    let html = `<div class="metric-grid">
+      <div class="metric"><div class="val">${r.initial_score}/10</div><div class="lbl">قبل التحسين</div></div>
+      <div class="metric"><div class="val">${r.final_score}/10</div><div class="lbl">بعد 3 جولات</div></div>
+      <div class="metric"><div class="val">+${r.total_improvement}</div><div class="lbl">القفزة الجمالية</div></div>
+    </div>`;
+    for (const rd of r.rounds) {
+      html += `<div class="round-card"><strong>الجولة ${rd.round}: ${esc(rd.title)}</strong> <span class="pill ok">${rd.score_before} → ${rd.score_after}</span><div class="muted" style="margin-top:4px">${esc((rd.changes||[]).join(" • "))}</div></div>`;
+    }
+    html += promptBlock("البرومبت النهائي المطوّر", r.final_prompt);
+    el.innerHTML = html;
+  } else if (cap === "prompt.platform_dna") {
+    let html = `<div class="pill-row"><span class="pill ok">المنصة المرشحة: ${esc(r.recommended_platform.toUpperCase())}</span><span class="pill">${r.adapted_count} منصات مكيّفة</span></div>`;
+    for (const [k,v] of Object.entries(r.platforms||{})) html += promptBlock(v.name || k, v.prompt);
+    el.innerHTML = html;
+  } else if (cap === "motion.action_physics") {
+    const k = r.kinematics, s = r.slowmo_breakpoints;
+    el.innerHTML = `<div class="metric-grid">
+      <div class="metric"><div class="val">${k.peak_height_m}m</div><div class="lbl">أقصى ارتفاع</div></div>
+      <div class="metric"><div class="val">${k.horizontal_range_m}m</div><div class="lbl">المدى الأفقي</div></div>
+      <div class="metric"><div class="val">${k.impact_kinetic_energy_j} J</div><div class="lbl">طاقة الاصطدام</div></div>
+      <div class="metric"><div class="val">${s.ramp_in_frame}→${s.ramp_out_frame}</div><div class="lbl">إطارات Slow-Mo (${s.slowmo_factor}x)</div></div>
+      <div class="metric"><div class="val">${s.total_screen_time_s}s</div><div class="lbl">مدة الشاشة</div></div>
+      <div class="metric"><div class="val">${s.recommended_shutter_deg}°</div><div class="lbl">زاوية الغالق</div></div>
+    </div>${promptBlock("توجيه الفيزياء للبرومبت", r.physics_prompt_directive)}`;
+  } else if (cap === "look.brand_identity") {
+    let html = `<div class="pill-row"><span class="pill ok">تباين النص/الخلفية: ${r.wcag_audit.body_text_on_background_ratio}:1 (${r.wcag_audit.body_passes_aaa?"AAA ✓":"AA"})</span></div><div class="swatch-grid">`;
+    for (const [role, sw] of Object.entries(r.wcag_audit.swatches||{})) {
+      html += `<div class="swatch" style="background:${sw.hex};color:${sw.best_text_hex}"><strong>${esc(role)}</strong><br>${esc(sw.hex)}<br>WCAG ${sw.contrast_ratio}:1 ${sw.passes_aaa?"AAA":sw.passes_aa?"AA":"!"}</div>`;
+    }
+    html += `</div>${promptBlock("برومبت الشعار الهندسي", r.logo_prompt)}`;
+    el.innerHTML = html;
+  } else if (cap === "direct.consistency_anchor") {
+    el.innerHTML = `<div class="pill-row"><span class="pill ok">${esc(r.anchor.code)} — العمر المستهدف: ${r.anchor.target_age}</span></div>
+      <div class="guidance">🧬 ${esc(r.age_progression.notes[0])}</div>
+      ${promptBlock("بند قفل الهوية (Identity Lock)", r.prompt_lock_clause)}`;
+  } else if (cap === "direct.veo_extend") {
+    let html = `<div class="pill-row"><span class="pill ok">${r.segment_count} مقاطع متصلة (${r.total_seconds}s)</span></div>`;
+    for (const seg of r.segments) html += promptBlock(`مقطع ${seg.segment} (${seg.start_s}s → ${seg.end_s}s | ${seg.transition_in})`, seg.extend_prompt);
+    el.innerHTML = html;
+  } else if (cap === "prompt.viral_hook") {
+    el.innerHTML = (r.hooks||[]).map(h => `<div class="round-card">
+      <strong>${esc(h.name_ar)}</strong> <span class="pill ${h.fits_3s_budget?"ok":"warn"}">${h.word_count} كلمة ${h.fits_3s_budget?"(مناسب لـ 3 ثوانٍ ✓)":"(طويل)"}</span>
+      <p style="margin:6px 0">${esc(h.hook_text)}</p>
+      <div class="muted">🎥 ${esc(h.visual_opening_0_to_3s)}</div>
+    </div>`).join("");
+  }
+}
+
+
+// === Real Browser Canvas PNG & Video Renderer (Offline Fallback) ===
+const VIS_PAL = {
+  pharaoh: { top:"#18121c", mid:"#844a22", bot:"#e8a848", acc:"#f5ce70", beam:"rgba(255,218,130,", sil:"#140e0c", lens:"24mm Anamorphic f/2.0", k:"3400K" },
+  potter:  { top:"#0e1220", mid:"#3a2218", bot:"#d08436", acc:"#ffc466", beam:"rgba(255,185,92,", sil:"#120d0e", lens:"35mm Cooke f/2.0", k:"2700K" },
+  conan:   { top:"#0a0e18", mid:"#1a283c", bot:"#4e6a88", acc:"#cea24a", beam:"rgba(175,208,240,", sil:"#080a10", lens:"50mm Noir f/1.8", k:"4500K" },
+  action:  { top:"#0c101a", mid:"#2e2430", bot:"#e05c2a", acc:"#38bdf8", beam:"rgba(255,136,72,", sil:"#0c0c10", lens:"28mm 120fps", k:"5200K" },
+  tao:     { top:"#12161e", mid:"#38302c", bot:"#a27c60", acc:"#ebd6c0", beam:"rgba(244,216,184,", sil:"#161212", lens:"85mm f/1.4", k:"4200K" }
+};
+
+function drawCinemaCanvas(ctx, w, h, proto, title, subtitle, t, showGuides) {
+  const st = VIS_PAL[proto] || VIS_PAL.pharaoh;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, st.top); g.addColorStop(0.58, st.mid); g.addColorStop(1, st.bot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+  const cx = w * (0.52 + (t - 0.5) * 0.14), cy = h * 0.42;
+  const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(w, h) * 0.65);
+  rg.addColorStop(0, st.beam + "0.62)"); rg.addColorStop(1, st.beam + "0)");
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+
+  // Volumetric sun shafts
+  ctx.save(); ctx.translate(cx, cy);
+  for (let i = 0; i < 8; i++) {
+    ctx.rotate(Math.PI / 4 + t * 0.04);
+    ctx.fillStyle = st.beam + "0.08)";
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-w * 0.05, h); ctx.lineTo(w * 0.05, h); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  // Horizon dunes
+  const hy = h * 0.67;
+  ctx.fillStyle = st.sil;
+  ctx.beginPath(); ctx.moveTo(0, h);
+  for (let x = 0; x <= w; x += 20) ctx.lineTo(x, hy - Math.sin((x / w + t * 0.2) * 6.2) * h * 0.035);
+  ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+  // Protocol architecture
+  if (proto === "pharaoh") {
+    const cw = w * 0.095 * (1 + t * 0.12);
+    ctx.fillRect(w * 0.1 - cw / 2, h * 0.08, cw, h);
+    ctx.fillRect(w * 0.9 - cw / 2, h * 0.08, cw, h);
+    ctx.beginPath(); ctx.moveTo(w * 0.5, hy - h * 0.22); ctx.lineTo(w * 0.24, hy + 15); ctx.lineTo(w * 0.76, hy + 15); ctx.closePath(); ctx.fill();
+  } else if (proto === "conan") {
+    ctx.fillStyle = "rgba(4,6,12,0.38)";
+    for (let y = 0; y < h * 0.65; y += Math.max(18, h / 22)) ctx.fillRect(0, y, w, h / 65);
+  } else if (proto === "action") {
+    const ax = w * (0.2 + 0.6 * t), ay = hy - h * 0.26 * (4 * t * (1 - t));
+    ctx.strokeStyle = st.acc; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(ax, ay, Math.min(w, h) * 0.07, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Hero silhouette + lantern glow
+  const hx = w * (0.48 - (t - 0.5) * 0.1), hb = h * 0.85, hh = h * 0.22 * (1 + t * 0.1), hr = hh / 8;
+  ctx.fillStyle = st.sil;
+  ctx.beginPath(); ctx.arc(hx, hb - hh + hr, hr, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(hx - hr * 1.8, hb - hh + hr * 2.1); ctx.lineTo(hx + hr * 1.8, hb - hh + hr * 2.1);
+  ctx.lineTo(hx + hr * 3.1, hb); ctx.lineTo(hx - hr * 3.4, hb); ctx.closePath(); ctx.fill();
+  const lx = hx + hr * 2.4, ly = hb - hh * 0.45;
+  const lg = ctx.createRadialGradient(lx, ly, 2, lx, ly, hr * 3);
+  lg.addColorStop(0, "rgba(255,248,220,0.95)"); lg.addColorStop(1, "rgba(255,200,100,0)");
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, ly, hr * 3, 0, Math.PI * 2); ctx.fill();
+
+  // Animated particles
+  for (let i = 0; i < 65; i++) {
+    const px = (((i * 97.3) % 100) / 100 + t * (proto === "conan" ? -0.2 : 0.12)) % 1;
+    const py = (((i * 53.7) % 100) / 100 + t * (proto === "conan" ? 0.9 : -0.35)) % 1;
+    const x = ((px + 1) % 1) * w, y = ((py + 1) % 1) * h;
+    if (proto === "conan") {
+      ctx.strokeStyle = "rgba(210,230,255,0.45)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + h * 0.03); ctx.stroke();
+    } else {
+      ctx.fillStyle = st.acc; ctx.globalAlpha = 0.65;
+      ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  if (showGuides) {
+    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1;
+    for (const f of [1/3, 2/3]) {
+      ctx.beginPath(); ctx.moveTo(w * f, 0); ctx.lineTo(w * f, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, h * f); ctx.lineTo(w, h * f); ctx.stroke();
+    }
+  }
+
+  // Letterbox HUD
+  const bh = Math.round(h * 0.075);
+  ctx.fillStyle = "rgba(6,8,12,0.94)";
+  ctx.fillRect(0, 0, w, bh); ctx.fillRect(0, h - bh, w, bh);
+  ctx.fillStyle = "#d7e0f0"; ctx.font = `bold ${Math.max(11, Math.round(w / 42))}px sans-serif`; ctx.textAlign = "left";
+  ctx.fillText(`WHITE ROSE SOVEREIGN  •  ${proto.toUpperCase()}  •  ${st.lens}  •  ${st.k}`, 14, bh * 0.62);
+  ctx.fillStyle = st.acc; ctx.font = `bold ${Math.max(13, Math.round(w / 32))}px sans-serif`;
+  ctx.fillText(`${title} — ${subtitle}`, 14, h - bh * 0.35);
+}
+
+async function renderRealImage(p) {
+  const el = document.getElementById("rendered-output");
+  if (state.liveApi) {
+    el.innerHTML = `<div class="muted">⏳ جاري تصيير الصورة PNG عبر نواة الوردة البيضاء (Pillow + numpy)...</div>`;
+    const resp = await fetch("/api/execute", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ capability:"render.sovereign_storyboard_png", payload:{ ...p, include_base64:true } }) });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "Render error");
+    const r = data.result;
+    const url = "data:image/png;base64," + r.png_base64;
+    state.lastResult = { ...r, png_base64: "[omitted]" };
+    document.getElementById("raw-json").textContent = JSON.stringify(state.lastResult, null, 2);
+    el.innerHTML = `<div class="pill-row"><span class="pill ok">PNG فعلي (Python)</span><span class="pill">${r.width}×${r.height}</span><span class="pill">${(r.size_bytes/1024).toFixed(1)} KB</span></div>
+      <img src="${url}" style="width:100%;max-height:460px;object-fit:contain;border-radius:12px;border:1px solid var(--border);margin:8px 0">
+      <div class="actions"><a class="primary" style="text-decoration:none" download="white_rose_${r.protocol}.png" href="${url}">⬇️ تحميل الصورة PNG</a></div>`;
+    return;
+  }
+  // Standalone Canvas real PNG generator
+  const c = document.createElement("canvas");
+  c.width = p.width || 720; c.height = p.height || 1080;
+  const ctx = c.getContext("2d");
+  if (p.mode === "grid_2x2") {
+    const pw = c.width / 2, ph = c.height / 2;
+    const panels = [["1. WIDE",0.1],["2. MEDIUM",0.38],["3. CLOSE-UP",0.68],["4. PAYOFF",0.92]];
+    panels.forEach(([lbl, tv], idx) => {
+      const sub = document.createElement("canvas"); sub.width = pw; sub.height = ph;
+      drawCinemaCanvas(sub.getContext("2d"), pw, ph, p.protocol, p.title, lbl, tv, p.show_guides);
+      ctx.drawImage(sub, (idx % 2) * pw, Math.floor(idx / 2) * ph);
+    });
+  } else {
+    drawCinemaCanvas(ctx, c.width, c.height, p.protocol, p.title, p.subtitle || "HERO FRAME", 0.45, p.show_guides);
+  }
+  const dataUrl = c.toDataURL("image/png");
+  state.lastResult = { mode:p.mode, protocol:p.protocol, width:c.width, height:c.height, engine:"browser_canvas_png" };
+  document.getElementById("raw-json").textContent = JSON.stringify(state.lastResult, null, 2);
+  el.innerHTML = `<div class="pill-row"><span class="pill ok">صورة PNG فعلية</span><span class="pill">${c.width}×${c.height}</span><span class="pill">${p.protocol.toUpperCase()}</span></div>
+    <img src="${dataUrl}" style="width:100%;max-height:460px;object-fit:contain;border-radius:12px;border:1px solid var(--border);margin:8px 0">
+    <div class="actions"><a class="primary" style="text-decoration:none" download="white_rose_${p.protocol}.png" href="${dataUrl}">⬇️ تحميل الصورة PNG</a></div>`;
+}
+
+async function renderRealVideo(p) {
+  const el = document.getElementById("rendered-output");
+  if (state.liveApi) {
+    el.innerHTML = `<div class="muted">⏳ جاري تصيير الفيديو H.264 MP4 + صوت محيطي عبر ffmpeg في الوردة البيضاء...</div>`;
+    const resp = await fetch("/api/execute", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ capability:"render.sovereign_reel_mp4", payload:{ ...p, include_base64:true } }) });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "Video render error");
+    const r = data.result;
+    const url = "data:video/mp4;base64," + r.mp4_base64;
+    state.lastResult = { ...r, mp4_base64: "[omitted]" };
+    document.getElementById("raw-json").textContent = JSON.stringify(state.lastResult, null, 2);
+    el.innerHTML = `<div class="pill-row"><span class="pill ok">MP4 H.264 فعلي (ffmpeg)</span><span class="pill">${r.width}×${r.height} • ${r.fps}fps</span><span class="pill">${r.duration_s}s • ${(r.size_bytes/1024).toFixed(1)} KB</span></div>
+      <video controls autoplay loop muted playsinline src="${url}" style="width:100%;max-height:460px;border-radius:12px;border:1px solid var(--border);margin:8px 0;background:#000"></video>
+      <div class="actions"><a class="primary" style="text-decoration:none" download="white_rose_${r.protocol}.mp4" href="${url}">⬇️ تحميل الفيديو MP4</a></div>`;
+    return;
+  }
+  // Standalone browser real-time Canvas -> MediaRecorder video
+  const c = document.createElement("canvas");
+  c.width = p.width || 540; c.height = p.height || 960;
+  const ctx = c.getContext("2d");
+  const durMs = Math.min(6000, Math.max(2000, (+p.duration_s || 3) * 1000));
+  el.innerHTML = `<div class="muted">🎬 جاري تسجيل الفيديو الفعلي (${(durMs/1000).toFixed(1)} ثانية)...</div>`;
+  const stream = c.captureStream(24);
+  const chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  const rec = new MediaRecorder(stream, { mimeType: mime });
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise(res => { rec.onstop = res; });
+  rec.start();
+  const start = performance.now();
+  await new Promise(resolve => {
+    function step(now) {
+      const t = Math.min(1, (now - start) / durMs);
+      drawCinemaCanvas(ctx, c.width, c.height, p.protocol, p.title, `REEL FRAME ${Math.round(t*100)}%`, t, false);
+      if (t < 1) requestAnimationFrame(step); else resolve();
+    }
+    requestAnimationFrame(step);
+  });
+  rec.stop();
+  await done;
+  const blob = new Blob(chunks, { type: "video/webm" });
+  const url = URL.createObjectURL(blob);
+  state.lastResult = { protocol:p.protocol, width:c.width, height:c.height, duration_s:durMs/1000, size_bytes:blob.size, engine:"browser_mediarecorder_webm" };
+  document.getElementById("raw-json").textContent = JSON.stringify(state.lastResult, null, 2);
+  el.innerHTML = `<div class="pill-row"><span class="pill ok">فيديو فعلي جاهز</span><span class="pill">${c.width}×${c.height}</span><span class="pill">${(blob.size/1024).toFixed(1)} KB</span></div>
+    <video controls autoplay loop playsinline src="${url}" style="width:100%;max-height:460px;border-radius:12px;border:1px solid var(--border);margin:8px 0;background:#000"></video>
+    <div class="actions"><a class="primary" style="text-decoration:none" download="white_rose_${p.protocol}.webm" href="${url}">⬇️ تحميل الفيديو</a></div>`;
+}
+
+const FORMS = {
+  render_img: () => `<h2>🖼️ إنتاج صورة سينمائية فعلية (PNG)</h2>
+    <label>عنوان المشهد</label><input id="ri_title" value="GUARDIAN OF SIWA">
+    <label>وصف اللقطة</label><input id="ri_sub" value="GOLDEN HOUR TEMPLE CORRIDOR">
+    <div class="row2">
+      <div><label>البروتوكول البصري</label><select id="ri_proto"><option value="pharaoh">فرعوني 3400K (Pharaoh)</option><option value="potter">سحر دافئ 2700K (Potter)</option><option value="conan">نوار جنائي 4500K (Conan)</option><option value="action">أكشن 5200K (Action)</option><option value="tao">بورتريه TAO 4200K</option></select></div>
+      <div><label>نوع الإخراج</label><select id="ri_mode"><option value="grid_2x2">شبكة 4 لقطات (2x2 Contact Sheet)</option><option value="hero">إطار بطل واحد (Hero Frame)</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label>الأبعاد</label><select id="ri_dim"><option value="720x1280">720×1280 (9:16 ريلز)</option><option value="1280x720">1280×720 (16:9 سينما)</option><option value="1080x1080">1080×1080 (1:1 مربع)</option></select></div>
+      <div><label>شبكة الأثلاث</label><select id="ri_guides"><option value="1">مفعّلة</option><option value="0">مخفية</option></select></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="const [w,h]=ri_dim.value.split('x').map(Number);renderRealImage({title:ri_title.value,subtitle:ri_sub.value,protocol:ri_proto.value,mode:ri_mode.value,width:w,height:h,show_guides:ri_guides.value==='1'})">توليد صورة PNG فعلية 🖼️</button></div>`,
+  render_vid: () => `<h2>🎥 إنتاج فيديو متحرك فعلي (MP4 / WebM)</h2>
+    <label>عنوان الريل</label><input id="rv_title" value="GUARDIAN OF SIWA">
+    <div class="row2">
+      <div><label>البروتوكول البصري</label><select id="rv_proto"><option value="pharaoh">فرعوني 3400K (Pharaoh)</option><option value="potter">سحر دافئ 2700K (Potter)</option><option value="conan">نوار جنائي 4500K (Conan)</option><option value="action">أكشن 5200K (Action)</option><option value="tao">بورتريه TAO 4200K</option></select></div>
+      <div><label>المدة (ثوانٍ)</label><input id="rv_dur" type="number" min="2" max="10" value="4"></div>
+    </div>
+    <div class="row2">
+      <div><label>الأبعاد</label><select id="rv_dim"><option value="540x960">540×960 (9:16 ريلز)</option><option value="960x540">960×540 (16:9 سينما)</option></select></div>
+      <div><label>صوت محيطي (خادم بايثون)</label><select id="rv_aud"><option value="1">مفعّل (AAC)</option><option value="0">صامت</option></select></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="const [w,h]=rv_dim.value.split('x').map(Number);renderRealVideo({title:rv_title.value,protocol:rv_proto.value,duration_s:+rv_dur.value,width:w,height:h,with_audio:rv_aud.value==='1'})">تصيير فيديو فعلي الآن 🎥</button></div>`,
+  pipeline: () => `<h2>🎬 خط الإنتاج السيادي الشامل</h2>
+    <label>عنوان المشروع</label><input id="f_title" value="حارس الواحة المنسية">
+    <label>الفكرة الرئيسية (Logline)</label><textarea id="f_idea" rows="3">مطاردة أكشن وغموض داخل معبد فرعوني قديم في صحراء سيوة عند الغروب</textarea>
+    <div class="row2">
+      <div><label>نسبة الأبعاد</label><select id="f_ar"><option value="9:16">9:16 (ريلز/تيك توك)</option><option value="16:9">16:9 (سينما)</option><option value="2.39:1">2.39:1 (أنا مورفيك)</option></select></div>
+      <div><label>اللهجة</label><input id="f_dialect" value="العربية المصرية السينمائية"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('direct.sovereign_pipeline',{title:f_title.value,idea:f_idea.value,aspect_ratio:f_ar.value,dialect:f_dialect.value})">تنفيذ الخط الشامل 🚀</button></div>`,
+  refine: () => `<h2>🔄 التحسين التكراري (3 جولات)</h2>
+    <label>الصق أي برومبت ضعيف أو مبدئي</label><textarea id="f_pr" rows="3">A photo of a desert explorer in 8k masterpiece with warm light and wooden torch</textarea>
+    <div class="row2">
+      <div><label>البروتوكول التطوري</label><select id="f_proto"><option value="pharaoh">فرعوني ملحمي (Pharaoh)</option><option value="conan">كونان الجنائي (Conan)</option><option value="potter">سحر 2700K (Potter)</option><option value="action">أكشن فيزيائي (Action)</option><option value="tao">جروك 7 إطارات (TAO)</option></select></div>
+      <div><label>أكواد الكيانات</label><input id="f_codes" value="CHR-001, LOC-001"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('prompt.iterative_refine',{prompt:f_pr.value,protocol:f_proto.value,entity_codes:f_codes.value.split(',').map(s=>s.trim()).filter(Boolean)})">تشغيل الـ 3 جولات ✨</button></div>`,
+  platforms: () => `<h2>🌐 محوّل المنصات الـ 8 (Platform DNA)</h2>
+    <label>البرومبت الأساسي</label><textarea id="f_bp" rows="3">Weathered explorer standing under colossal sandstone arches, 35mm prime at f/2.0, 3400K Tyndall sunbeams</textarea>
+    <div class="row2">
+      <div><label>حركة الكاميرا</label><input id="f_cam" value="slow cinematic dolly-in"></div>
+      <div><label>نسبة الأبعاد</label><select id="f_par"><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label>حوار (اختياري)</label><input id="f_dlg" placeholder="المفتاح كان هنا طول الوقت"></div>
+      <div><label>نص داخل الصورة (Flux)</label><input id="f_txt" value="WHITE ROSE"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('prompt.platform_dna',{prompt:f_bp.value,platforms:['all'],camera_motion:f_cam.value,aspect_ratio:f_par.value,dialogue:f_dlg.value,text_in_image:f_txt.value})">تكييف للـ 8 منصات 🌐</button></div>`,
+  anchor: () => `<h2>🎭 مرساة اتساق الشخصية ومحاكي العمر</h2>
+    <div class="row2"><div><label>اسم الشخصية</label><input id="f_aname" value="طارق"></div><div><label>الكود</label><input id="f_acode" value="CHR-001"></div></div>
+    <div class="row3">
+      <div><label>العمر الأساسي</label><input id="f_age" type="number" value="28"></div>
+      <div><label>تغيّر العمر (+/-)</label><input id="f_off" type="number" value="15"></div>
+      <div><label>التعبير (FACS)</label><select id="f_emo"><option value="determination">إصرار</option><option value="joy">فرح</option><option value="anger">غضب</option><option value="fear">خوف</option><option value="grief">حزن</option></select></div>
+    </div>
+    <div class="row3">
+      <div><label>لون البشرة Hex</label><input id="f_skin" value="#C68642"></div>
+      <div><label>لون الشعر Hex</label><input id="f_hair" value="#1B1714"></div>
+      <div><label>لون العين Hex</label><input id="f_eye" value="#3A2D24"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('direct.consistency_anchor',{name:f_aname.value,code:f_acode.value,age_years:+f_age.value,years_offset:+f_off.value,emotion:f_emo.value,skin_hex:f_skin.value,hair_hex:f_hair.value,eye_hex:f_eye.value})">قفل الهوية ومحاكاة العمر 🎭</button></div>`,
+  physics: () => `<h2>💥 حاسبة فيزياء الأكشن وSlow-Mo</h2>
+    <div class="row3">
+      <div><label>السرعة (m/s)</label><input id="f_spd" type="number" value="14"></div>
+      <div><label>الزاوية (درجة)</label><input id="f_ang" type="number" value="40"></div>
+      <div><label>الكتلة (kg)</label><input id="f_mass" type="number" value="78"></div>
+    </div>
+    <div class="row2">
+      <div><label>FPS الأساسي</label><input id="f_fps" type="number" value="24"></div>
+      <div><label>FPS البطيء</label><input id="f_sfps" type="number" value="120"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('motion.action_physics',{speed_mps:+f_spd.value,angle_deg:+f_ang.value,mass_kg:+f_mass.value,base_fps:+f_fps.value,slowmo_fps:+f_sfps.value})">احسب المسار والإطارات 💥</button></div>`,
+  brand: () => `<h2>🎨 مهندس الهوية البصرية وWCAG 2.1</h2>
+    <div class="row2"><div><label>اسم البراند</label><input id="f_bname" value="الوردة البيضاء"></div><div><label>المجال</label><input id="f_bind" value="AI Cinema Studio"></div></div>
+    <div class="row2">
+      <div><label>اللون الأساسي Hex</label><input id="f_bhex" value="#1B3B5F"></div>
+      <div><label>الوضع</label><select id="f_bdark"><option value="1">داكن (Dark Luxury)</option><option value="0">فاتح (Editorial Light)</option></select></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('look.brand_identity',{brand_name:f_bname.value,industry:f_bind.value,primary_hex:f_bhex.value,dark_mode:f_bdark.value==='1'})">توليد الهوية وفحص WCAG 🎨</button></div>`,
+  extend: () => `<h2>🎞️ مخطط تمديد الأفلام الطويلة (Veo Extend)</h2>
+    <label>حالة الإطار الأخير في المقطع الحالي</label><input id="f_last" value="Explorer pushes open heavy carved stone door">
+    <label>التطوّر التالي للمشهد</label><textarea id="f_next" rows="2">Steps into illuminated gold chamber and discovers floating desert map</textarea>
+    <div class="row3">
+      <div><label>المدة الكلية (ثانية)</label><input id="f_tot" type="number" value="18"></div>
+      <div><label>طول المقطع (ثانية)</label><input id="f_clip" type="number" value="6"></div>
+      <div><label>كلفن الإضاءة</label><input id="f_kelv" type="number" value="2700"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="runCap('direct.veo_extend',{last_frame_state:f_last.value,next_progression:f_next.value,total_seconds:+f_tot.value,clip_seconds:+f_clip.value,lighting_kelvin:+f_kelv.value})">توليد خطة التمديد 🎞️</button></div>`,
+  hooks: () => `<h2>📢 مهندس خطافات أول 3 ثوانٍ</h2>
+    <label>موضوع الفيديو أو الريل</label><input id="f_hsub" value="سر الإضاءة السينمائية">
+    <div class="actions"><button class="primary" onclick="runCap('prompt.viral_hook',{subject:f_hsub.value})">توليد الخطافات وفحص الميزانية 📢</button></div>`
+};
+
+function switchTab(id) {
+  state.tab = id;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.getElementById("form-panel").innerHTML = FORMS[id]();
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (b) switchTab(b.dataset.tab);
+});
+
+document.getElementById("toggle-json").addEventListener("click", () => {
+  state.showJson = !state.showJson;
+  document.getElementById("raw-json").hidden = !state.showJson;
+});
+
+switchTab("render_img");
+renderRealImage({
+  title: "GUARDIAN OF SIWA",
+  subtitle: "2x2 CINEMA CONTACT SHEET",
+  protocol: "pharaoh",
+  mode: "grid_2x2",
+  width: 720,
+  height: 900,
+  show_guides: true
+});
+</script>
+</body>
+</html>

@@ -31,6 +31,10 @@ EXTRAS = frozenset((
     "runtime_profiles/nadesiko/package-lock.json",
     "web/capabilities.html", "web/creator-lab.html", "web/intake.html",
     "examples/prompt.json",
+    # the journey every agent follows from the GitHub link (docs/JOURNEY.md)
+    "docs/JOURNEY.md", "tools/COMPANION_REPOS.json", "tools/install_companions.py",
+    "skills/external/EXTERNAL_SKILLS.json", "tools/install_external_skills.py",
+    "skills/owner/OWNER_SKILLS.json", "web/sovereign-studio.html",
 ))
 CODE_SUFFIXES = frozenset((
     ".py", ".java", ".ts", ".go", ".sh", ".rs", ".fnl", ".cjs", ".ps",

@@ -1,0 +1,338 @@
+{
+ "schema": "white_rose.external_skills.v1",
+ "approved_by_owner": "2026-12-16 «ثبتها كلها وطور بها الوردة البيضاء»",
+ "note": "Pinned upstream skills for Claude Code. Installed beside White Rose, never imported by its runtime.",
+ "repos": [
+  {
+   "repo": "pbakaus/impeccable",
+   "commit": "1139187a15c7177f082f1f9ab3f0ca08affa8773",
+   "license": "Apache-2.0",
+   "skills": [
+    {
+     "path": ".claude/skills/impeccable",
+     "install_as": "impeccable"
+    }
+   ]
+  },
+  {
+   "repo": "heydamir/unslop",
+   "commit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+   "license": "CC-BY-4.0",
+   "skills": [
+    {
+     "path": "skills/unslop",
+     "install_as": "unslop"
+    }
+   ]
+  },
+  {
+   "repo": "Nutlope/hallmark",
+   "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+   "license": "MIT",
+   "skills": [
+    {
+     "path": "skills/hallmark",
+     "install_as": "hallmark"
+    }
+   ]
+  },
+  {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "commit": "425e9b04ff3f37abb03b75401cb1861e521681fa",
+   "license": "MIT",
+   "skills": [
+    {
+     "path": ".claude/skills/banner-design",
+     "install_as": "banner-design"
+    },
+    {
+     "path": ".claude/skills/brand",
+     "install_as": "brand"
+    },
+    {
+     "path": ".claude/skills/design",
+     "install_as": "design"
+    },
+    {
+     "path": ".claude/skills/design-system",
+     "install_as": "design-system"
+    },
+    {
+     "path": ".claude/skills/slides",
+     "install_as": "slides"
+    },
+    {
+     "path": ".claude/skills/ui-styling",
+     "install_as": "ui-styling"
+    },
+    {
+     "path": ".claude/skills/ui-ux-pro-max",
+     "install_as": "ui-ux-pro-max"
+    }
+   ]
+  },
+  {
+   "repo": "heygen-com/hyperframes",
+   "commit": "5cbd5ef030284ca0bcb43fbf746e8427b165b994",
+   "license": "Apache-2.0",
+   "skills": [
+    {
+     "path": "skills/figma",
+     "install_as": "figma"
+    },
+    {
+     "path": "skills/hyperframes-cli",
+     "install_as": "hyperframes-cli"
+    },
+    {
+     "path": "skills/hyperframes-registry",
+     "install_as": "hyperframes-registry"
+    },
+    {
+     "path": "skills/hyperframes",
+     "install_as": "hyperframes"
+    },
+    {
+     "path": "skills/media-use",
+     "install_as": "media-use"
+    },
+    {
+     "path": "skills/remotion-to-hyperframes",
+     "install_as": "remotion-to-hyperframes"
+    },
+    {
+     "path": "skills/reverse-any-video",
+     "install_as": "reverse-any-video"
+    },
+    {
+     "path": "skills/slideshow",
+     "install_as": "slideshow"
+    },
+    {
+     "path": "skills/style-sampling",
+     "install_as": "style-sampling"
+    }
+   ]
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+   "license": "Apache-2.0",
+   "skills": [
+    {
+     "path": "archify",
+     "install_as": "archify"
+    },
+    {
+     "path": "archify-pr",
+     "install_as": "archify-pr"
+    }
+   ]
+  },
+  {
+   "repo": "cloudflare/security-audit-skill",
+   "commit": "8304034de403082b389a20eeef0e19ad4bc2078c",
+   "license": "MIT",
+   "skills": [
+    {
+     "path": "skills/security-audit",
+     "install_as": "security-audit"
+    }
+   ]
+  },
+  {
+   "repo": "mattpocock/skills",
+   "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+   "license": "MIT",
+   "skills": [
+    {
+     "path": "skills/engineering/ask-matt",
+     "install_as": "ask-matt"
+    },
+    {
+     "path": "skills/engineering/code-review",
+     "install_as": "matt-code-review"
+    },
+    {
+     "path": "skills/engineering/codebase-design",
+     "install_as": "codebase-design"
+    },
+    {
+     "path": "skills/engineering/diagnosing-bugs",
+     "install_as": "diagnosing-bugs"
+    },
+    {
+     "path": "skills/engineering/domain-modeling",
+     "install_as": "domain-modeling"
+    },
+    {
+     "path": "skills/engineering/grill-with-docs",
+     "install_as": "grill-with-docs"
+    },
+    {
+     "path": "skills/engineering/implement-spec",
+     "install_as": "implement-spec"
+    },
+    {
+     "path": "skills/engineering/implement",
+     "install_as": "implement"
+    },
+    {
+     "path": "skills/engineering/improve-codebase-architecture",
+     "install_as": "improve-codebase-architecture"
+    },
+    {
+     "path": "skills/engineering/pr",
+     "install_as": "pr"
+    },
+    {
+     "path": "skills/engineering/prototype",
+     "install_as": "prototype"
+    },
+    {
+     "path": "skills/engineering/research",
+     "install_as": "research"
+    },
+    {
+     "path": "skills/engineering/retro",
+     "install_as": "retro"
+    },
+    {
+     "path": "skills/engineering/setup-matt-pocock-skills",
+     "install_as": "setup-matt-pocock-skills"
+    },
+    {
+     "path": "skills/engineering/tdd",
+     "install_as": "tdd"
+    },
+    {
+     "path": "skills/engineering/to-spec",
+     "install_as": "to-spec"
+    },
+    {
+     "path": "skills/engineering/to-tickets",
+     "install_as": "to-tickets"
+    },
+    {
+     "path": "skills/engineering/triage",
+     "install_as": "triage"
+    },
+    {
+     "path": "skills/engineering/wayfinder",
+     "install_as": "wayfinder"
+    },
+    {
+     "path": "skills/engineering/wizard",
+     "install_as": "wizard"
+    },
+    {
+     "path": "skills/misc/git-guardrails-claude-code",
+     "install_as": "git-guardrails-claude-code"
+    },
+    {
+     "path": "skills/misc/migrate-to-shoehorn",
+     "install_as": "migrate-to-shoehorn"
+    },
+    {
+     "path": "skills/misc/scaffold-exercises",
+     "install_as": "scaffold-exercises"
+    },
+    {
+     "path": "skills/productivity/grill-me",
+     "install_as": "grill-me"
+    },
+    {
+     "path": "skills/productivity/grilling",
+     "install_as": "grilling"
+    },
+    {
+     "path": "skills/productivity/handoff",
+     "install_as": "handoff"
+    },
+    {
+     "path": "skills/productivity/teach",
+     "install_as": "teach"
+    },
+    {
+     "path": "skills/productivity/to-questionnaire",
+     "install_as": "to-questionnaire"
+    },
+    {
+     "path": "skills/productivity/wait-what",
+     "install_as": "wait-what"
+    },
+    {
+     "path": "skills/productivity/writing-for-agents",
+     "install_as": "writing-for-agents"
+    }
+   ]
+  },
+  {
+   "repo": "obra/superpowers",
+   "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+   "license": "MIT",
+   "skills": [
+    {
+     "path": "skills/brainstorming",
+     "install_as": "brainstorming"
+    },
+    {
+     "path": "skills/diagnosing-superpowers",
+     "install_as": "diagnosing-superpowers"
+    },
+    {
+     "path": "skills/dispatching-parallel-agents",
+     "install_as": "dispatching-parallel-agents"
+    },
+    {
+     "path": "skills/executing-plans",
+     "install_as": "executing-plans"
+    },
+    {
+     "path": "skills/finishing-a-development-branch",
+     "install_as": "finishing-a-development-branch"
+    },
+    {
+     "path": "skills/receiving-code-review",
+     "install_as": "receiving-code-review"
+    },
+    {
+     "path": "skills/requesting-code-review",
+     "install_as": "requesting-code-review"
+    },
+    {
+     "path": "skills/subagent-driven-development",
+     "install_as": "subagent-driven-development"
+    },
+    {
+     "path": "skills/systematic-debugging",
+     "install_as": "systematic-debugging"
+    },
+    {
+     "path": "skills/test-driven-development",
+     "install_as": "test-driven-development"
+    },
+    {
+     "path": "skills/using-git-worktrees",
+     "install_as": "using-git-worktrees"
+    },
+    {
+     "path": "skills/using-superpowers",
+     "install_as": "using-superpowers"
+    },
+    {
+     "path": "skills/verification-before-completion",
+     "install_as": "verification-before-completion"
+    },
+    {
+     "path": "skills/writing-plans",
+     "install_as": "writing-plans"
+    },
+    {
+     "path": "skills/writing-skills",
+     "install_as": "writing-skills"
+    }
+   ]
+  }
+ ]
+}

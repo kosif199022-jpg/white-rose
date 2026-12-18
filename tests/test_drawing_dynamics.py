@@ -43,7 +43,7 @@ class DrawingDynamicsTests(unittest.TestCase):
     def test_registry(self):
         for name in ("visual.action_line","motion.area_preserving_squash","visual.value_sphere"):
             self.assertEqual(agent_index.describe(name)["module"],"white_rose.drawing_dynamics")
-        self.assertEqual(len(core.HANDLERS),412)
+        self.assertEqual(len(core.HANDLERS), 446)
 
 if __name__=="__main__":
     unittest.main()

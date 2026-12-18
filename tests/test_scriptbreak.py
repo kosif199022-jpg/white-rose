@@ -662,7 +662,7 @@ class ScriptbreakRegistryTests(unittest.TestCase):
                       scriptbreak.HANDLERS)
         self.assertIn("film.scriptbreak", scriptbreak.INFO)
         if "film.scriptbreak" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 412)
+            self.assertEqual(len(core.HANDLERS), 446)
             plan = core.plan(
                 "تفكيك سيناريو سطر موقع عناصر أدلة "
                 "scriptbreak screenplay breakdown "

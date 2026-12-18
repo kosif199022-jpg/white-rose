@@ -616,7 +616,7 @@ class TruedocRegistryTests(unittest.TestCase):
         self.assertIn("film.truedoc", truedoc.HANDLERS)
         self.assertIn("film.truedoc", truedoc.INFO)
         if "film.truedoc" in core.HANDLERS:
-            self.assertEqual(len(core.HANDLERS), 412)
+            self.assertEqual(len(core.HANDLERS), 446)
             plan_dict = core.plan(
                 "وثائقي مصادر أولية سؤال افتتاحي "
                 "تفصيلة قابلة للفحص ادعاءات موثقة "
